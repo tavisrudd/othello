@@ -9,6 +9,7 @@ import sys
 from markdown import markdown
 import catalogue
 import discover
+from guides import Library
 
 here = Path(__file__).resolve().parent
 root = here.parents[2] / "papers/summary"
@@ -29,12 +30,14 @@ routes = ['Discover', 'Explore', 'Investigate', 'Ergodis']
 
 
 papers = {}
+library = Library(root, out)
 
 
 def page(path, title, body):
     if path.startswith('paper/'):
         for pdf in re.findall(r'href="([^"]+\.pdf)"',body):
             papers[pdf] = path + '/'
+    body = library.enrich(path, body)
     dest = out / path
     dest.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(path).parts) or './'

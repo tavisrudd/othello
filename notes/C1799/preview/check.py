@@ -1,11 +1,14 @@
 """Check the generated site using each page's actual base URL."""
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from urllib.request import Request, urlopen
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
 root = Path(sys.argv[1]).resolve()
 base = 'https://localhost/math-papers-summary/'
+urls = set()
 
 
 class Links(HTMLParser):
@@ -18,12 +21,13 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key not in ('href', 'src'):
                 continue
+            assert 'github.io/math-papers-summary/' not in value
             url = urljoin(self.url, value)
             if tag == 'base':
                 self.url = url
             if urlsplit(url).hostname == 'localhost':
-                assert url.startswith(base), url
-                target = root / unquote(urlsplit(url).path.removeprefix('/math-papers-summary/'))
+                urls.add(urlsplit(url).path)
+                target = root.parent / unquote(urlsplit(url).path.lstrip('/'))
                 if target.is_dir():
                     target /= 'index.html'
                 assert target.is_file(), (self.url, value)
@@ -33,3 +37,13 @@ pages = list(root.rglob('index.html'))
 for path in pages:
     Links(path)
 print(f'{len(pages)} pages passed local link checks')
+
+if len(sys.argv) > 2:
+    def probe(path):
+        request = Request(f'http://127.0.0.1:{int(sys.argv[2])}{path}', method='HEAD')
+        with urlopen(request, timeout=10) as response:
+            assert response.status == 200, path
+
+    with ThreadPoolExecutor(4) as workers:
+        list(workers.map(probe, sorted(urls)))
+    print(f'{len(urls)} local URLs responded successfully')

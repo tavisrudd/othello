@@ -29,6 +29,12 @@ CSS = """
 """
 
 
+def relative_urls(text):
+    return (text.replace('https://tavisrudd.github.io/math-papers-summary/', '')
+            .replace('https://tavisrudd.github.io/', '../')
+            .replace('../ergodis/', 'https://tavisrudd.github.io/ergodis/'))
+
+
 def generate(root, out, page, papers):
     readme = (root / 'README.md').read_text()
     section = readme.split('\n## Discover\n')[1].split('\n## Explore\n')[0]
@@ -42,7 +48,8 @@ def generate(root, out, page, papers):
             f'<h1>{escape(heading)}</h1><div class="starts">']
     for i, (field, links, question, answer) in enumerate(items, 1):
         pdf = re.search(r'\[Paper\]\(([^)]+)\)', links)[1]
-        links = f'[Overview]({papers[pdf]}) · ' + links.replace('[Paper]', '[PDF]')
+        overview = papers.get(pdf) or papers[relative_urls(pdf)]
+        links = f'[Overview]({overview}) · ' + links.replace('[Paper]', '[PDF]')
         html.append(f'''<article><div class="eyebrow"><span>{i:02}</span>{escape(field)}</div>
 <h2>{escape(question)}</h2>{markdown(answer)}
 <div class="dest">{markdown(links)}</div></article>''')
@@ -54,21 +61,20 @@ def generate(root, out, page, papers):
         if not (root / src).is_file():
             raise FileNotFoundError(src)
         description = body[:cover.start()].strip()
-        description = description.replace('https://tavisrudd.github.io/math-papers-summary/', '')
-        description = re.sub(r'\(guides/([^/]+)/#', r'(https://github.com/tavisrudd/math-papers-summary/tree/main/guides/\1#', description)
-        pdf = pdf.removeprefix('https://tavisrudd.github.io/math-papers-summary/')
+        description = description.replace('[Three parts](guides/information-at-the-cut/#three-parts)',
+                                          '[Start at plate 1](guides/information-at-the-cut/guide.pdf#page=2)')
         html.append(f'''<article class="feature">
 <a href="{escape(pdf)}"><img loading="lazy" src="{escape(src)}" alt="{escape(alt)}"></a>
 <div><h3>{escape(title)}</h3>{markdown(description)}</div></article>''')
-    page('discover', 'Discover', ''.join(html))
+    page('discover', 'Discover', relative_urls(''.join(html)))
     essay = readme.split('\n## Research Software: `ergodis`\n')[1].split('\n---')[0].strip()
     lead, rest = essay.split('\n\n', 1)
     schedule = re.search(r'schedule with ([\d,]+) requests', rest).group(1)
     elapsed = re.search(r'in \*\*([.\d]+) milliseconds\*\*', rest).group(1)
-    page('ergodis', 'Ergodis', f'''<div class="eyebrow">Research software</div>
+    page('ergodis', 'Ergodis', relative_urls(f'''<div class="eyebrow">Research software</div>
 <h1>Ergodis</h1><div class="solver">
 <aside>{markdown(lead)}
 <dl><dt>{schedule}</dt><dd>Scheduling requests</dd>
 <dt>{elapsed} ms</dt><dd>Time to solve the reduced problem</dd></dl>
 <a href="https://tavisrudd.github.io/ergodis/">Try Ergodis in the browser ↗</a></aside>
-<article>{markdown(rest)}</article></div>''')
+<article>{markdown(rest)}</article></div>'''))
