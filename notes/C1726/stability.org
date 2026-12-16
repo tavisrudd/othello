@@ -1,0 +1,169 @@
+#+title: C1726 • Bounded measurements and Gaussian reporting noise • 2026-12-15 • private
+
+* What can be estimated
+:PROPERTIES:
+:ID: org:01a27d3c-411b-7701-842c-dc607519a001
+:ADDED: [2026-12-15 Tue 22:03]
+:END:
+
+Take [[file:inverse.org][the isolated singleton and pair model]] with sorted weights.
+Allow an independent error on the reported scalar,
+
+  X = T + a + √v G,   G standard normal,   v≥0.
+
+This error is added after computing skewness. It differs from
+correlated errors in the original Gaussian readings, which are
+already in C. Both a and v may be unknown.
+
+For fixed n write m=n−1. With det C=1 the contrast model has
+p=m(m+3)/2−1 free parameters. Add m for unknown weights and
+one each for unknown a and v. Write D for this total. For
+almost every choice of 2D+1 frequencies in any open real
+interval, the population averages
+
+  E[cos(tX)+sin(tX)]
+
+identify the parameters and have full derivative rank everywhere.
+One common choice works for 3≤n≤N using the largest D in that
+range and distinct weights sorted within each size. The bound
+counts real averages. It says nothing about the degree needed
+in a consecutive ordinary moment list. The finite choice step
+uses the principle of Sontag's Theorem 2, see [[file:sources.org][source ledger]].
+We include the short real-line argument to handle derivatives.
+
+* Exact law and derivative
+:PROPERTIES:
+:ID: org:01a27d3c-411b-7701-842c-dc5f2b6ed388
+:ADDED: [2026-12-15 Tue 22:03]
+:END:
+
+The log moment generating function of X divided by t² tends
+to v/2 as t→+∞ by boundedness of T. Remove this Gaussian factor.
+The remaining law is compactly supported. Its extreme support
+points are a±max T because the directional density is positive
+everywhere and the cubic odd. Their midpoint gives a. Apply
+inverse.org after translation.
+
+Use a smooth frame on the changing contrast sphere near each
+parameter and integrate over a fixed unit sphere. The angular
+density f is smooth and strictly positive. Every frequency
+response is smooth in parameters and entire in frequency. This
+also holds in the variance parameter at zero, by continuing
+the Gaussian factor. If a tangent kills every scalar response,
+even and odd parts give zero derivative of the complex
+characteristic function. Analytic continuation gives the same
+for the moment generating function. Denote tangent derivatives
+by dots. Log differentiation yields for real t
+
+  0 = t² v̇/2 + t ȧ + E_t[t Ṫ + ḟ/f],
+
+where E_t uses density proportional to exp(tT) f on the fixed
+sphere. Both dotted functions inside are bounded for the given
+tangent, so v̇=0. As t tends to positive or negative infinity
+the tilted direction concentrates at the unique maximum or
+minimum, respectively. Outside any neighborhood the exponential
+weight loses a fixed positive height compared to a smaller
+neighborhood. Divide by t and take both limits. Oddness of Ṫ
+at antipodes gives ȧ=0.
+
+Now the tangent kills all smooth tests of T. For instance the
+vanishing moments give this by approximating the first derivative
+uniformly by polynomials on a common compact interval and then
+integrating. Apply the moving-height test of [[file:../C1724/skewness.org][C1724]] at each
+singleton. The differentiated phase contributes it times the
+height velocity times the nonzero leading term. The derivative
+of the cutoff is supported off critical values and gives rapid
+decay, while the density derivative is one power lower than
+the moving phase. Thus all weight velocities vanish. At fixed
+weights the same calculation for the density derivative at the
+selected directions gives zero derivative of every amplitude.
+The smooth ratio inversion annihilates the remaining tangent.
+
+* Finite selection and statistical stability
+:PROPERTIES:
+:ID: org:01a27d3c-411b-7701-842c-dc5ea7d76056
+:ADDED: [2026-12-15 Tue 22:03]
+:END:
+
+Let z index a pair of distinct parameters, dimension at most
+2D, and H(z,t) be the difference of their real responses. For
+the derivative claim instead take z a parameter and unit tangent
+in a chart, dimension at most 2D−1, and H the tangent response.
+In either case H(z,·) is entire and not identically zero.
+For k simultaneous zeros t_i, stratify by their finite orders
+l_i≥1. Each point of that stratum lies on the simultaneous
+equations ∂_t^{l_i−1}H(z,t_i)=0 with invertible diagonal Jacobian
+in the t_i. Locally this stratum lies in the graph of a smooth
+function of z. Countably many charts and orders suffice. When
+k>2D the projection of these graphs into frequency space is
+Lebesgue null by the lower dimension of their domains. At v=0
+use the smooth extension in v. Finite unions handle multiple
+values of n, since full laws also distinguish n.
+
+Fix a good tuple and a compact parameter set K in the stated
+locus. Use global Euclidean coordinates, for example a smooth
+orthonormal frame from the first m projected coordinate vectors,
+the components of b and independent entries of traceless log C.
+Write F for the measured vector. There exists c_K>0 with
+
+  ‖F(θ)−F(η)‖₂ ≥ c_K ‖θ−η‖₂    on K.
+
+Otherwise take a pair sequence with quotient tending to zero.
+Distinct limiting points contradict injectivity. At a common
+limit the normalized secant has a subsequence giving a unit
+kernel direction by smoothness. This also works at the variance
+boundary. Distinct compact size components have positive image
+separation. No usable numerical value for c_K follows automatically.
+
+For L independent reports at fixed parameters in K fit by least
+Euclidean distance to the sample vector. With probability at
+least 1−δ the parameter error is at most
+
+  (4/c_K) √(k log(2k/δ)/L).
+
+Indeed each measurement lies in [−√2,√2], so the scalar Hoeffding
+bound is 2 exp(−Lε²/4). Use a union bound and the triangle
+inequality at a minimizer. With unknown n select the nearest
+compact component first. Selection is correct when twice the
+measurement error is below the minimum image separation.
+
+For v>0 the full moving-weight Fisher matrix is finite and
+positive definite. In the augmented observation (U,X), conditional
+on U the response is normal with smooth mean T(U)+a and variance
+v. The complete score has finite second moment and differentiation
+under the integral is justified locally by Gaussian tails. The
+observed score is its conditional expectation. A zero information
+direction would annihilate every bounded frequency derivative.
+This reasoning assumes no mixture over changing Gaussian parameters.
+
+* Fewer averages with a known design and noiseless reports
+:PROPERTIES:
+:ID: org:01a27d3c-4118-7202-96df-9911b84446f0
+:ADDED: [2026-12-15 Tue 22:03]
+:END:
+
+For fixed known weights, a=v=0 and any given compact K, p+1
+bounded smooth real test functions suffice. For each selected
+height h use the real part of
+
+  (t/2π)^((n−2)/2) |det Hess|^{1/2}
+  × χ_h(T) exp(i[t(T−h)−π signature/4]).
+
+Use t positive and common, χ_h supported away from all other
+critical values and one near h. The expectations converge to
+the directional density evaluations in C¹ on a compact
+neighborhood of K. The phase is fixed, and the stationary phase
+remainder is uniform for the compact smooth family of amplitudes
+and their parameter derivatives. The reference evaluation is
+bounded away from zero. Thus the p ratios converge in C¹ to the
+smooth embedding of inverse.org. For all sufficiently large fixed
+t the ratios remain injective and bounded below on secants of K,
+by the same subsequence argument as above with C¹ convergence.
+Their underlying p+1 averages also have that property. Uniform
+polynomial approximation of the tests on the support preserves
+C¹ convergence in parameters because only f varies. Thus p+1
+polynomial averages also suffice, with uncontrolled degree.
+
+These compact-set statements give neither a universal bandwidth
+nor a computationally efficient fitting algorithm. A large
+stationary phase multiplier can be statistically expensive.
