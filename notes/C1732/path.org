@@ -42,20 +42,13 @@ Indeed its two label options agree on the two used splits.
 The win against x must also meet both opposite wins against
 its own pair, excluding the free split. Again i is forced.
 
-The pool for x against the six sites therefore contains no
-star, hence is a single triangle by cube connectivity. Each
-of the wins against y and z can separately be adjoined to
-this pool's constraints because y and z are adjacent to all
-six sites. Thus both wins belong to the triangle. Moreover
-the six sites retain their original labels or compatible
-alternatives in their pools against one another. The triangle
-at x cannot be one of their six original labels by opposite
-comparisons, nor either original label of y,z by the adjoined
-wins. Indeed the four exterior stars force each original
-triangle by their comparisons. The win of y against x must
-meet all wins of y against those stars by goodness of the
-exterior edges to x, so belongs to that triangle. Likewise
-for z. This exhausts eight labels, impossible.
+Against the four exterior stars each of x,y,z and the two
+other exterior triangles loses axis i to star i. Thus each
+has only a triangle in its pool, uniquely by connectivity.
+These five pools are disjoint: for any two of the sites,
+either win against the other can be adjoined at its own
+site by goodness of all edges from the other to the four
+stars. This would require five different triangles.
 
 * Moving the witness
 :PROPERTIES:

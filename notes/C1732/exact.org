@@ -1,0 +1,136 @@
+#+title: C1732 • The exact four-order maximum • 2026-12-15 • private proof
+
+* Result
+:PROPERTIES:
+:ID: org:01a27d75-ef7f-7520-9ecf-8548acb2dca4
+:ADDED: [2026-12-15 Tue 23:06]
+:END:
+
+Let M(n,4) maximize the number of edges of a simple n-vertex
+graph whose vertex-edge incidence order has dimension at most
+four. For every n≥8,
+
+  M(n,4) = floor(3n²/8) + 2n − 12.
+
+This proves the equality suggested at the end of Agnarsson's
+2002 paper, using his lower bound (see [[file:../C1729/audit.org][source and read depth]]).
+An alternative lower construction is in [[file:../C1721/window.org][C1721]]. For n≤8
+the maximum is binom(n,2), by restriction from eight. The
+upper proof below stands independently of the matching,
+asymptotic and case arguments in the preceding investigations.
+
+* Orders and four extreme sites
+:PROPERTIES:
+:ID: org:01a27d75-ef7f-7520-9ecf-85476f032a84
+:ADDED: [2026-12-15 Tue 23:06]
+:END:
+
+Represent vertices by an antichain of rank vectors in four
+strict orders. A pair is good if every other vertex beats
+both on at least one common axis, i.e. no outsider is below
+their coordinatewise maximum. All edges must be good. This
+follows by restricting a realizer to the vertices. Conversely
+map edges to the coordinatewise maxima of their endpoints.
+The outsider test and incomparability give exactly the
+incidence order under dominance. Break ties by a common
+linear extension.
+
+Write N=n−4. On N sites let B(N) maximize the number of
+good pairs that are balanced, each endpoint beating the
+other on two axes. Then
+
+  M(N+4,4)=4N+6+B(N).
+
+For completeness take positive ranks and successively turn
+the current maximum on each axis into a pure site retaining
+only that coordinate, setting the others to zero. Earlier
+pure sites are never selected again. Incomparability persists.
+Joins involving the modified site only decrease, and as an
+outsider it still beats everyone on its own axis. Thus good
+pairs survive. Conversely any interior configuration can be
+augmented by these four pure sites above all interior ranks
+on their respective axes. Break zero ties arbitrarily below
+the positive ranks. Pairs of pure sites are good and interior
+goodness is unchanged.
+
+For an interior y the pair with pure i fails exactly when
+some interior x beats y on i alone. Among all such x just
+the lowest on i makes a good pair with y, since an obstruction
+would be precisely another such x lower on i. Every good
+unbalanced interior pair is counted once this way, canceling
+one missing pair to a pure site. This proves the identity.
+
+* The clique argument
+:PROPERTIES:
+:ID: org:01a27d75-ef7e-756e-939a-e40bea0842e7
+:ADDED: [2026-12-15 Tue 23:06]
+:END:
+
+In the graph of good balanced pairs on N≥1 sites let Δ be
+the largest number of nonneighbors of a vertex, excluding
+itself. We claim
+
+  N ≤ 4Δ+8.
+
+Choose a nonempty clique maximizing the sum of its four
+coordinate maxima. Retain only the set K of sites attaining
+those maxima, so |K|≤4. It is still a maximizing clique.
+Every common neighbor x outside K lies below its maxima
+on all four axes, since otherwise K together with x improves
+the sum.
+
+For each u in K let J_xu be the two axes where x beats u.
+These pairs intersect pairwise by goodness of the edges
+inside K. Their total intersection is empty by the choice
+of K. Hence they are the three edges of a triangle on the
+axes, with possible repetition. Indeed two distinct pairs
+can be written ij,ik. A pair avoiding i must be jk and
+only these three pairs meet all three.
+
+Two common neighbors x,y cannot give the same triangle.
+For every u in K, goodness of yu forces J_xy to meet J_xu.
+Thus x beats y on at least two axes of its triangle. With
+the same triangle y would have to beat x on at least two
+of those same three axes. This is impossible even if xy
+is missing. There are exactly four choices of triangle.
+
+All other vertices outside K miss at least one vertex of K.
+Consequently N≤|K|(1+Δ)+4≤4Δ+8, as claimed.
+
+* Summation
+:PROPERTIES:
+:ID: org:01a27d75-ef7e-756e-939a-e40ab9b7e6b3
+:ADDED: [2026-12-15 Tue 23:06]
+:END:
+
+Put t₄(N)=floor(3N²/8), the balanced four-partite edge count.
+Deleting a vertex with Δ missing neighbors removes at most
+
+  N−1−(ceil(N/4)−2) = t₄(N)−t₄(N−1)+1
+
+edges. All remaining edges stay good and balanced. Starting
+at B(4)≤6 and summing gives B(N)≤t₄(N)+N−4 for N≥4.
+The normalization now gives the claimed upper bound since
+t₄(N+4)=t₄(N)+3N+6.
+
+* Direct attainment
+:PROPERTIES:
+:ID: org:01a27d76-29cd-7249-bfbd-8ceaa9892c67
+:ADDED: [2026-12-15 Tue 23:07]
+:END:
+
+For N≥4 split the sites as evenly as possible among four
+nonempty blocks indexed by two bits. Within a block give
+them consecutive local indices. Use lexicographic orders
+on the three fields (first bit, second bit, local index).
+At these respective levels the axes using increasing order
+are {1,2}, {1,3}, {1,4}. All other axes reverse that level.
+All comparisons are balanced.
+
+Against two targets, an outsider's wins intersect whenever
+the two first differences occur at different levels. At the
+same binary level the wins coincide. Thus the only possible
+obstruction is a strictly intermediate local index in the
+same block as both targets, and every such index obstructs.
+This gives all cross edges and exactly a path within each
+block, hence t₄(N)+N−4. Add the four pure sites as above.

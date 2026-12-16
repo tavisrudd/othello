@@ -1,0 +1,145 @@
+#+title: C1732 • Cycles in the balanced missing graph • 2026-12-15
+
+Tightness requires N≤16, settling M(21,4)=195. These necessary
+component conditions retain structural interest independently
+of the shorter all-size proof in [[file:exact.org][exact.org]].
+
+Use [[file:matching.org][the tight matching lemma]]. To test a cycle component,
+delete vertices of missing degree two outside it until the
+exterior is a matching. In each reduction of the cycle to a
+matching, call the surviving twelve-site instance a base.
+
+* Four-cycle
+:PROPERTIES:
+:ID: org:01a27d71-b0d5-765e-9df4-f9dce9fe2ef1
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+Opposite deletions leave two singleton cycle vertices. No
+balanced exterior pair can have a witness on the cycle.
+Otherwise the two bases force exactly two such witnesses,
+one in each surviving set, hence adjacent on the cycle.
+If their comparison is unbalanced they have a common winning
+axis against every exterior vertex by the twin argument,
+impossible for witnesses. If balanced, their own missing
+edge needs a witness, which is a third witness for the same
+exterior pair by strict containment of joins.
+
+The four star representatives therefore come from the exterior
+and their indices are fixed by comparisons with one another.
+Both cycle survivors are inactive triangles. No cycle vertex
+can win singly against a cycle neighbor: it would have to beat
+every exterior star on that axis. The wins of its triangle
+against the three stars of different index have empty
+intersection.
+
+Nor can an exterior vertex witness a cycle pair. With the
+same choices for exterior pairs in both bases its label is
+fixed. Indeed with the star representatives chosen, inactive
+triangles are determined by the stars. At a balanced pair
+the other label is determined by its star and the pair's
+fixed split. Switching any pair just exchanges its two
+labels and a twin switch preserves its star. Thus every
+exterior site can use the same label against all four cycle
+vertices, excluding disjoint wins. All cycle edges being
+balanced, one with minimal coordinatewise join must have an
+exterior witness. A cycle witness would form a smaller
+missing pair with an endpoint if adjacent to it on the
+cycle, and every third cycle vertex is so adjacent. This
+is a contradiction.
+
+* Five-cycle
+:PROPERTIES:
+:ID: org:01a27d72-fd59-722d-8797-32b850b9c244
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+Index modulo five. Retain edge 01 and singleton vertex 3
+by deleting 2,4. Rotate this choice. There are three exterior
+pairs and three exterior singletons. Each balanced exterior
+pair has a fixed exterior witness: otherwise each of five
+bases contains exactly one cycle witness, impossible since
+each cycle vertex survives three times.
+
+** Balanced cycle edges have exterior witnesses
+:PROPERTIES:
+:ID: org:01a27d71-b0d5-765e-9df4-f9dae4a8baa0
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+Suppose otherwise and take such an edge ab with minimal join.
+If its witnesses are independent on the cycle we may delete
+all of them, preserving tightness while making ab good.
+Hence two witnesses x,y are adjacent on the cycle. Their
+join is strictly smaller than that of a,b. If xy is balanced,
+minimality gives an exterior witness for xy, also witnessing
+ab. Otherwise let x beat y only on i. One endpoint a must
+beat x on i. Therefore ya is missing, since x cannot escape
+it. The cycle contains the path x,y,a,b, so xa,xb,yb are
+good balanced pairs. The wins of x,y against b are identical
+by balance and monotonicity, and include i. The two wins of
+x against a are off i and therefore also wins of y against
+a. Since y witnesses ab these are exactly its wins against
+a. Thus ya is balanced and missing with smaller join, again
+a contradiction.
+
+** An unbalanced cycle edge
+:PROPERTIES:
+:ID: org:01a27d71-b0d5-765e-9df4-f9d9e713031f
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+Suppose x wins singly on i against cycle neighbor y. Both
+beat every exterior site on i. Every base retains at least
+one of them because no two adjacent cycle vertices were
+deleted. Thus no exterior star representative can have
+index i. The retained cycle pair must be twins of index i
+in every base: balanced pairs have exterior witnesses and
+the other cycle survivor cannot be a witness by
+uniqueness. All five edges would then be oriented by the
+same singleton axis. A directed two-step path gives an
+unbalanced comparison of its endpoints by transitivity.
+An odd cycle cannot alternate sources and sinks.
+
+** All cycle edges balanced
+:PROPERTIES:
+:ID: org:01a27d72-fd59-722d-8797-32b70bced64b
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+A single exterior witness for every cycle edge is impossible.
+Its wins would alternate between complementary pairs around
+an odd cycle. Thus at least two different exterior singleton
+vertices serve as witnesses, each different from all exterior
+pair witnesses by the base containing its cycle edge.
+
+Take the fixed clique of exterior singletons and one member
+of each exterior twin pair, omitting the balanced pairs.
+Each of the three exterior pairs requires a star in a separate
+pool on this clique, either at its twin representative or at
+its witness. Each of the two additional cycle witnesses also
+has a star in its pool, by using its own base and choosing
+the endpoint putting the star there. These five pools are
+disjoint by opposite comparisons. There are only four stars.
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27d72-fd59-722d-8797-32b6ac52bb35
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+Longer paths (at least five vertices) yield a three-vertex
+path component by deleting the fourth vertex from one end.
+Cycles of length at least six reduce to such a path in one
+deletion. Apply [[file:path.org][the path obstruction]]. Thus every component
+is an isolated vertex, a single edge, a triangle or a path
+on four vertices. Each nontrivial component leaves one pair
+and costs at most one deletion in reduction to a matching.
+There are four pairs and twelve survivors, so N≤16. At N=16
+every tight instance has precisely four components of type
+triangle or four-vertex path, together with isolated vertices.
+
+At N=17 we therefore have D≥15. Equality is attained by
+the construction in [[file:../C1721/window.org][C1721]], with interior paths of sizes
+5,4,4,4 and all cross edges and four universal vertices.
+Hence M(21,4)=binom(21,2)−15=195.
