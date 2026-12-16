@@ -1,0 +1,145 @@
+#+title: C1731 | A single residual row and a saturated local comparison
+#+date: 2026-12-15
+
+* The line
+:PROPERTIES:
+:ID: org:01a27d64-5219-713a-98d1-9d2365172cd4
+:ADDED: [2026-12-15 Tue 22:47]
+:END:
+
+Keep the hypotheses and imports of [[file:common-ring.org][the common ring proof]],
+in particular both instances of D Theorem 3.6.3. Take one
+of the dyadic characters on each side, matching the level
+identification, and use its inverse for adjoint tests. In
+this note A, B, U and C refer to the projected summands.
+
+[[file:local-lines.org][The local and global dimensions]] give
+\[
+     B\simeq S_0,\qquad U\simeq S_1,\qquad
+     C\simeq H,\qquad B/GB\simeq H
+\]
+as modules over the indicated rings. Indeed a Hecke point
+is a single transfer by strong multiplicity one, and
+the dimensions of the two characteristic-zero fibres
+are one and six. Freeness makes these the ranks even at
+the residual character. The two ramified and unramified
+systems do not have to be identified in characteristic
+zero. Both common quotients are now free of rank one over
+the same finite-length ring.
+
+In particular there is a unique genuine Galois map up to
+scalar over the residue field K, and the fixed rows at
+the good fibre at 71 after the full retained equations
+have dimension one over K. This uses the trace algebra
+equality of common-ring.org and [[file:../C1722/steinberg.org][reconstruction]].
+The operators and additive rows in earlier notes used
+\(\mathbf F_{29}\). Here the dimension is for K-linear
+rows on one character, including the corresponding scalar
+extension on the elliptic target. A nonzero result can
+be followed by a coordinate over the prime field. The
+unprojected kernel level has two lines over K.
+
+* A vector-valued comparison
+:PROPERTIES:
+:ID: org:01a27d64-5219-713a-98d1-9d227ce5d578
+:ADDED: [2026-12-15 Tue 22:47]
+:END:
+
+Retain the notation of [[file:transfer.org][the incidence calculation]] but
+denote the bullet-to-circle operator by \(P^t\), to
+distinguish it from the inertia module C. For a model
+class with vertex values z let
+\[
+    j(z)=I^\circ\operatorname{inc}_\circ^* z_\circ+
+                   u P^t\operatorname{inc}_\bullet^* z_\bullet .
+\]
+Project all terms to the indicated away localization and
+character. The operator is defined before any localization.
+Use the proper family and auxiliary invariant tuples in
+transfer.org. Let \(C_{\rm mod}\) be the image in C of
+the fixed degree-six twist-three model classes, by strict
+generic restriction and the arithmetic edge. It suffices
+to take elements with descent to the residue Frobenius,
+including every class built there from B. Then
+\[
+     C_{\rm mod}\longrightarrow B/GB,\qquad
+     [z]\longmapsto j(z)\bmod GB                                  \tag{1}
+\]
+is well defined.
+
+Here is the integral point. For a vertical input v the
+identity of =sym5-fano-selmer=, =sections/06c-incidence.tex=
+on all spherical adjoint tests simultaneously gives
+\[
+   j(\partial_!\partial v)
+       =G \,(uD)^{-1}(I^\circ L_1+u^2 L_2)v_\bullet
+                \quad\text{in }B,                               \tag{2}
+\]
+where I, G and D are the corresponding circle operators.
+This is a vector identity. Decompose the adjoint of B
+rationally and use every eigenvector as g. Each is
+tempered locally by relevant base change and hyperspecial
+compatibility. Each has the same residual unordered
+parameters at w by the trace calculation. The marked-flag
+proof of the row relation uses only these properties and
+the spherical line of each test. It does not need a
+global period. The same-colour operators are symmetric.
+Thus (2) holds rationally by the perfect counting pairing.
+Its right side belongs integrally to GB because u and D
+are units on the whole localization. For D this follows
+from its formula in =06c-incidence.tex:296–310= on every
+rational eigensystem, hence an integral unit determinant.
+Likewise I is invertible. Torsion freeness of B proves (2)
+without any integral eigenvector decomposition. Classes
+with vanishing generic restriction have vertical component
+values by the supports argument in transfer.org. This
+proves (1), with the irrelevant overall vertical sign.
+
+For the explicit lift \(z(f)\) constructed in transfer.org,
+the same simultaneous argument gives
+\[
+                      j(0,z(f))=u^2 I^\circ D f .
+\]
+This is a unit operator on B. Hence (1) is surjective.
+Its domain is a submodule of C and its target has the
+same O-length as C. Consequently \(C_{\rm mod}=C\) and
+(1) is an isomorphism. This proves saturation directly.
+It requires neither the printed incidence determinant
+in the Rankin–Selberg paper nor its general Hypothesis
+3.2.10. Equality of lengths is essential here.
+
+* A usable residual functional
+:PROPERTIES:
+:ID: org:01a27d64-5219-713a-98d1-9d21d22271a0
+:ADDED: [2026-12-15 Tue 22:47]
+:END:
+
+By away equivariance (1) descends modulo the target maximal
+ideal to an isomorphism from the residual singular line
+to \(B/\mathfrak m_0 B\), where \(\mathfrak m_0\)
+is the maximal ideal of \(S_0\). A primitive exact adjoint
+definite eigenfunction g of the target gives a nonzero
+functional there. Indeed it annihilates the target
+differences modulo the uniformizer, and evaluation on
+a projected delta at any unit entry is a unit. Such g
+exists by [[file:definite.org][definite occurrence]]. Therefore for any model
+class as above
+\[
+  \text{nonzero projected singular value}
+      \quad\Longleftrightarrow\quad
+                 \langle j(z),g\rangle\ne0\pmod{\mathfrak p}.
+\]
+To see that this is the actual projected value, take a
+tame generator. On the Q-line at w the map from
+\(U/aU\) to \(U/\mathfrak m_1U\) simply reduces the
+entry, since \(a\in\mathfrak m_1\). All other lines have
+invertible Frobenius minus one after tame division.
+The comparison thus measures exactly the singular
+coordinate after the genuine map.
+
+For an ordinary unmarked surface this singular value MUST
+vanish by [[file:../C1722/pinning.org][pinning]]. The same identity can instead
+test a mixed derivative at w. In particular the existence
+of a delta with a unit vertex value on the local model
+does not imply that this delta comes from a global cycle.
+The ordinary trace at 71 is a separate arithmetic problem.
