@@ -21,6 +21,7 @@
 - [2026-12-15 Tue 18:06] [[file:../C1696/index.org][C1696]] — Three-plate private guide checked and delivered. No release change.
 - [2026-12-15 Tue 18:46] [[file:../C1700/index.org][C1700]] — Budget query bounds, fixed-capacity tie conventions and private interval control recorded. Priority open.
 - [2026-12-15 Tue 19:06] [[file:../C1702/index.org][C1702]] — Prior geometric bound identified. Private claim ledger and dimension-dependent query comparison recorded. Priority remains open.
+- [2026-12-15 Tue 19:32] [[file:../C1707/index.org][C1707]] — Two prior algorithms recover the wide-grid upper bounds. Finite-box proof and priority gaps recorded privately.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

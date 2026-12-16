@@ -1,0 +1,127 @@
+#+title: C1707 • Adversarial priority check • 2026-12-15 • private
+
+Zero sources read end to end here. Five partial primary texts, one
+journal metadata record, plus title screens. Keep the project private.
+I would only reconsider a separate paper around the finite-box result.
+This is a technical assessment, with no priority clearance.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27cb1-30d6-72d1-ad28-04d1ff6fa1a9
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Target [[file:../C1702/transfer.org][C1702]] at 268426cfb under the precise [[file:../C1700/report.org][C1700]] promise.
+This supplements [[file:../C1702/audit.org][the earlier ledger]]. Source depths, versions,
+hashes, access and query screens are in [[file:learning.org][learning]] and [[file:optimization.org][optimization]].
+Read the following implications as our deductions.
+
+- Algorithm. Direct predecessor in Bioch (March report, partial),
+  Theorem 6 and IdMIN. The two boundaries and the discrepancy step
+  are already present. His stability restriction on running time
+  can be bypassed for counting probes. KLV (v3, partial) §2.5 gives
+  a second route with the number of points plus final empty regions.
+  It needs a nondominated success. A tied answer must respect strict
+  subloads or be minimized using the scalar oracle. The two counts
+  differ by a top convention, since Bioch omits the maximum class.
+- Dimension exponent. Treat as inherited. KLV §5.1 supplies the
+  geometric order. The sorted sweep in the hypervolume preprint
+  (v2, partial, optimization ledger) also anticipates the moving
+  boundary. Even the converse follows by rank compression, spacing
+  and one spare winner. C1702 proves it independently. The integer
+  oracle reduction and the lower-bound indistinguishability step
+  are ours. None of the inspected passages states the paired minimax
+  theorem. That distinction carries little weight for the wide case.
+- Scalar cost. On wide grids ordinary coordinate bisection suffices
+  up to constants, since K log K is absorbed for d≥3, and N≥K²
+  for d=2. C1702's long-axis binary family pays for the extra term
+  when grids are enormous. At arbitrary density the old loop plus
+  backwards doubling and disjoint boxes gives the sharper charge.
+  Two independent reductions agree even on arbitrary discovery order.
+- Remaining candidate. [[file:boxes.org][Uniform finite-box comparison]] at 6af3cf782.
+  The new target is a shape-sensitive law on every three-resource
+  box, with an asymptotically exact comparison to a corner extremum
+  in arbitrary fixed dimension. The proof combines a one-winner
+  deletion estimate, band baselines and replicated staircases.
+  Priority open, especially finite-coordinate bounds in four-dimensional
+  orthant geometry and identification on products of short chains.
+  No claim about time complexity, randomized queries, unknown tie
+  priorities or a fast implementation in Ergodis.
+
+* Bounded extraction and closeout
+:PROPERTIES:
+:ID: org:01a27cb1-30d6-72d1-ad28-04d074d8d76b
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+I checked the conclusions of Bioch §6 through the stability discussion
+and KLV §6 future directions through local lower bounds, using the
+same cached versions as above (both still partial). Bioch points
+toward stable functions and dualization, KLV toward special structure
+and tighter search regions. I used Bioch's references [1]–[8] at
+title level for identification leads, KLV's earlier and later leads
+in [[file:../C1702/search.org][the prior graph screen]] and the optimization ledger, and the
+additional Bioch journal forward screen below.
+
+Two adjacent tests, both carried through in boxes.org. First, replace
+a dimension-only bound by the actual corner extremum. Deletion loses
+at most d successor witnesses per corner in the probability estimate.
+Second, price short coordinates by slicing and try to attain that
+price in three dimensions. A single staircase stops scaling when
+the middle side runs out. Stacking slabs fixes this. A proposed AB
+upper bound fails because a vertical line may keep improving.
+Sol checked the final slab argument and Terra checked the binary
+construction independently. No computations or new cards required.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27cb1-30d6-72d1-ad28-04cf2da8ed3c
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+- Settled. The apparent dimension transition depends on shape. The
+  shortest side sets a logarithmic crossover on polynomial boxes
+  with two long sides. When corners dominate the entropy term,
+  even the leading worst-case ratio tends to one by the coefficient
+  on failed probes. The winner at a corner need not survive deletion.
+- Open. The exact ratio in the crossover window needs leading
+  constants. No gap in the order theorem depends on that question.
+  For d≥4 a closed expression for M on arbitrary short boxes needs
+  further geometry. Neither problem was pursued in this pass.
+- Decision gate. First challenge the finite-grid extremal statement
+  directly against the geometric and monotone-learning literature.
+  A separate manuscript decision should follow that comparison.
+  No incidental out-of-scope lead to promote.
+
+* Additional screen and limits
+:PROPERTIES:
+:ID: org:01a27cb1-30d6-72d1-ad28-04ce4e94e1f4
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Web search, long response, 2026-12-15. First five or fewer returned
+blocks, titles and visible URL prefixes. Keep multivalued identification,
+grid-sensitive orthants or constrained Pareto bounds. Counts screened
+over returned blocks, duplicates retained. Reached the same Bioch
+and KLV records, also opened the report and v3 landing pages.
+: 3/3 "Dualisation" "identification of monotone discrete functions" Bioch number queries identification complexity extrema
+: 5/11 "maximal empty" orthants grid "number" small integer coordinates Pareto upper bounds hypervolume
+: 5/16 "monotone" identification discrete functions "query complexity" extremal vectors multivalued queries Bioch
+
+Bioch journal record, metadata only. Service counts disagree. Crossref
+is-referenced-by-count 8, OpenAlex cited_by_count 18 with meta.count
+15 and 15 returned, Semantic Scholar citationCount 14 with 14 returned.
+All responded HTTP 200 with parsed fields. No error counted as zero.
+Reviewed all 15 and 14 titles separately for identification from
+point values, finite-chain extremal counts or oracle lower bounds.
+The OpenAlex difference of three remains unresolved. No citation
+closure inferred. The March report may have separate citations.
+
+: https://api.crossref.org/works/10.1023/A:1018993014297
+: https://api.openalex.org/works/https://doi.org/10.1023/A:1018993014297
+: https://api.openalex.org/works?filter=cites:W2144120886&per_page=200&select=id,doi,title
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1023/A:1018993014297?fields=title,citationCount,citations.title
+
+Journal text behind subscription. MathSciNet NOT COVERED (institutional),
+Scholar NOT COVERED (automated access), zbMATH Open outside this pass.
+See the linked records for all prior gaps. No change to public material.
