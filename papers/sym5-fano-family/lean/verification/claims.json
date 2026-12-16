@@ -1,0 +1,59 @@
+{
+  "schema": "sym5-fano-family-lean-claims-v1",
+  "reviewer_module": "TavisRudd.Papers.Sym5FanoFamily.PaperInterface",
+  "reviewer_modules": [
+    "TavisRudd.Papers.Sym5FanoFamily.Cohomology.Restriction",
+    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Translations"
+  ],
+  "axiom_audit_module": "TavisRudd.Papers.Sym5FanoFamily.Verification.AxiomAudit",
+  "terminal_namespace": "TavisRudd.Papers.Sym5FanoFamily",
+  "claims": [
+    {
+      "manuscript_label": "thm:cofinite",
+      "coverage": "fragment",
+      "uses": [
+        "lem:content"
+      ],
+      "declarations": [
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one",
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.full_image",
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom",
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.kernelImage",
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.mem_kernelImage",
+        "TavisRudd.Papers.Sym5FanoFamily.Translations.stable"
+      ],
+      "objects": "Theorem 1.1, the paragraph “The two classes”. Fix one projective combination of the divided reductions. The paper uses geometric elliptic monodromy q with image S = SL₂(𝔽ℓ) and the residual symmetric fifth M.",
+      "hypotheses": "For each fixed prime ℓ ≥ 7 the paper uses independence from lem:content, a simple M and the central scalar −I acting by −1. Lean takes an abstract group homomorphism q, a prime-field representation on which ker q acts trivially, a nonzero cocycle class, simplicity and a scalar lift z. Only q(z) must commute with q(G).",
+      "conclusion": "The restriction has image M, giving all translations on the torsor. The paper deduces geometric connectedness and ultimately independence and saturation of the divided classes outside a finite exceptional set.",
+      "lean_conclusion": "Restriction to ker q is a homomorphism into the additive group. Its range consists exactly of the values t(n) for n in ker q and is stable under G. Every vector occurs if the representation is irreducible, the class is nonzero and the scalar a satisfies the unit condition on a − 1. The specialization uses a = −1 at any odd prime.",
+      "proof_route": "The paper uses inflation and the trivial action of inner automorphisms on cohomology. Lean compares the cocycle on gz and zg. If it vanishes on ker q, then g·t(z) − t(z) = (a − 1)t(g). The explicit primitive is (a − 1)⁻¹t(z). A nonzero class therefore gives a nonzero stable image, which simplicity forces to be the whole module. The common restriction step is registered under thm:division-degree.",
+      "cautions": "The kernel belongs to the chosen elliptic monodromy map, which can have smaller kernel than the action on M. The prime field lets addition supply scalar closure. The geometry of the covers, continuous cohomology comparison, content, monodromy, simplicity and the later specialization, local conditions and saturation arguments remain external.",
+      "statement_digest": "6f8e4806138df9be24ca77345a77fc0010bf80677babb33dffa87c28a5f6739e",
+      "passage_digest": "90a6ed910ee57fc418d74b1fc853135502773ab90ad6d9967fefe4c63a35f54f",
+      "context_digest": "c768ffa61a97f5a43107c339762e2265d26d13d369395d2e5512172ce9df535b",
+      "terminal_digest": "71510a30874b1c647593e75ec41a67804067463d687c78b5a4ec717071957a25"
+    },
+    {
+      "manuscript_label": "thm:division-degree",
+      "coverage": "fragment",
+      "uses": [
+        "thm:cofinite"
+      ],
+      "declarations": [
+        "TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel",
+        "TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing",
+        "TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree"
+      ],
+      "objects": "Theorem 1.2, the argument for (b₁,b₂)(C) = T². Here C is the kernel of the action on the full elliptic Tate module. Use q from Gℚ to H = Gℚ/C, even though the coefficients of the combination are residual.",
+      "hypotheses": "Use the same fibres as thm:cofinite and the residual independence of the two basis classes. For a nonzero scalar combination take its nonzero class with coefficients in T/ℓT and a lift of −I in H. Lean takes a representation over a commutative ring, a cocycle t, a homomorphism q and an element z acting by a scalar a with a − 1 invertible and q(z) commuting with q(G).",
+      "conclusion": "The paper deduces the full integral image T². It then proves divisibility of the field degree by s⁶ and constructs a field of that degree realizing precisely the prescribed lattice of index s.",
+      "lean_conclusion": "If t vanishes on ker q, it is a coboundary. If its class is nonzero, some n in ker q has t(n) ≠ 0. This applies to a supplied residual combination one at a time. If the kernel acts trivially, two classes coincide exactly when their representatives agree on the kernel.",
+      "proof_route": "A proper residual image would supply a nonzero scalar combination vanishing on C. The paper rules this out by inflation. The same explicit primitive as in the first passage gives the contradiction directly. The restriction argument does not require q to be surjective or the action to be faithful.",
+      "cautions": "The lift of −I, nonvanishing of every residual combination, continuous comparison and the two-copy argument using semisimplicity and Schur’s lemma are external. Lean does not deduce surjectivity onto two copies from simplicity of a single copy. Closedness, the integral Nakayama step and the field-degree arguments also remain external.",
+      "statement_digest": "d35a7a0671627faa95149ea9d516a330eccd6e1f8e856c6dcca4d511ce20b6ca",
+      "passage_digest": "10c96851b7b49a31a0adcde5d96ce26be8b06f8d1582b84631d972dcf903a6ee",
+      "context_digest": "a3578b38c44127ecf0a0ed05ac63a7acc516992bc7fd424c0382c6b8e31eba6a",
+      "terminal_digest": "587a14a186b912d1257c4e155b7362bb1f718e0e52c8b3b86c750dff03b329b9"
+    }
+  ]
+}

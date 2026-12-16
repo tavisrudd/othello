@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""In-memory negative controls. No command here invokes Lean or changes a source."""
+
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import check_formal_artifact as audit
+import review_claim
+
+
+class Correspondence(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(audit.CLAIMS.read_text())
+        self.restriction, self.translations = audit.reviewer_sources(self.data)
+
+    def check(self, edits=None, *, log=None, error=None):
+        read = Path.read_text
+        replacements = dict(edits or {})
+        args = ["--source-only"]
+        if log is not None:
+            path = audit.ROOT / "simulated-output"
+            replacements[path] = log
+            args = ["--axiom-log", str(path)]
+
+        def substitute(path, *a, **kw):
+            return replacements[path] if path in replacements else read(path, *a, **kw)
+
+        out, err = StringIO(), StringIO()
+        with patch.object(Path, "read_text", substitute), redirect_stdout(out), redirect_stderr(err):
+            if error:
+                with self.assertRaises(SystemExit):
+                    audit.main(args)
+                self.assertIn(error, err.getvalue())
+            else:
+                audit.main(args)
+                self.assertIn("PASS", out.getvalue())
+
+    def reject(self, path, before, after, error):
+        text = path.read_text()
+        self.assertIn(before, text)
+        self.check({path: text.replace(before, after, 1)}, error=error)
+
+    def test_checked_sources(self):
+        self.check()
+        for row in self.data["claims"]:
+            view = review_claim.render(row["manuscript_label"], True)
+            for key in ("statement_digest", "passage_digest", "lean_conclusion", "proof_route"):
+                self.assertIn(row[key], view)
+            for name in row["declarations"]:
+                self.assertIn(name, view)
+                self.assertIn(audit.expected_types()[name], view)
+            self.assertEqual(view.count("Recorded axioms  "), len(row["declarations"]))
+
+    def test_manuscript(self):
+        self.reject(audit.MANUSCRIPT, r"\label{thm:cofinite}", r"\label{other}", "theorem thm:cofinite")
+        self.reject(audit.MANUSCRIPT, r"s^6\mid[K:\Q]", r"s^5\mid[K:\Q]", "statement_digest")
+        self.reject(audit.MANUSCRIPT, "geometric elliptic monodromy", "another action", "passage_digest")
+        self.reject(audit.MANUSCRIPT, r"\emph{full} Tate module", "residual module", "context_digest")
+        self.reject(audit.MANUSCRIPT, "a nonzero scalar combination of the two projections",
+                    "some combination", "passage_digest")
+        self.reject(audit.MANUSCRIPT, r"\emph{The two classes.}", "Moved", "ambiguous passage")
+
+    def test_scope(self):
+        for field, value, error in [
+                ("coverage", "complete", "proof fragment"), ("declarations", [], "terminal assignment"),
+                ("uses", [], "proof dependencies"), ("proof_route", "", "proof_route"),
+                ("lean_conclusion", None, "lean_conclusion")]:
+            with self.subTest(field=field):
+                data = json.loads(audit.CLAIMS.read_text())
+                data["claims"][0][field] = value
+                self.check({audit.CLAIMS: json.dumps(data)}, error=error)
+        self.check({audit.GRAPH: ""}, error="stale dependency graph")
+        self.check({audit.VERIFICATION_README: ""}, error="missing coverage snapshot")
+
+    def test_sources(self):
+        self.reject(self.restriction, "/--", "/-", "non-doc comment")
+        self.reject(self.restriction, "IsUnit (a - 1)", "IsUnit (a + 1)", "terminal_digest")
+        self.reject(self.restriction, "theorem ", "private lemma ", "unsupported declaration")
+        self.reject(self.translations, "(kernelHom q hk t).range", "⊥", "terminal_digest")
+        self.reject(self.translations, "namespace ", "sorry\nnamespace ", "forbidden")
+        self.reject(audit.AXIOM_AUDIT, "#check @", "#check @unused.", "type audit terminal")
+        self.reject(audit.AXIOM_AUDIT, "#print axioms ", "#print axioms extra.", "axiom audit terminal")
+        self.reject(audit.EXPECTED_AXIOMS, "propext", "unreviewed", "unapproved")
+        types = audit.expected_types()
+        types[next(iter(types))] += " → False"
+        self.check({audit.EXPECTED_TYPES: json.dumps(types)}, error="terminal_digest")
+
+    def test_log_parser(self):
+        # Synthetic output exercises the parser only. It cannot certify a build.
+        types, axioms = audit.expected_types(), audit.expected_axioms()
+        log = ""
+        for name, typ in types.items():
+            log += f"info: AxiomAudit.lean:4:1: @{name} :\n  {typ}\n"
+            payload = ("depends on axioms: [" + ", ".join(axioms[name]) + "]"
+                       if axioms[name] else "does not depend on any axioms")
+            log += f"'{name}' {payload}\n"
+        self.check(log=log)
+        self.check(log=log + "error: failed\n", error="error diagnostic")
+        self.check(log=log.replace("propext", "foreign", 1), error="unapproved")
+        self.check(log=log.replace(" :\n  ", " : False →\n  ", 1), error="elaborated type mismatch")
+        self.check(log=log + log, error="repeats")
+        self.check(log="", error="axiom output mismatch")
+
+
+if __name__ == "__main__":
+    unittest.main()

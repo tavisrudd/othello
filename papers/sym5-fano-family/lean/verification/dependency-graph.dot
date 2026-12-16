@@ -1,0 +1,8 @@
+digraph selected_passages {
+  rankdir=LR;
+  "lem:content" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
+  "thm:cofinite" [style=filled, fillcolor="#fde8c8", tooltip="fragment"];
+  "thm:division-degree" [style=filled, fillcolor="#fde8c8", tooltip="fragment"];
+  "lem:content" -> "thm:cofinite" [style=solid];
+  "thm:cofinite" -> "thm:division-degree" [style=solid];
+}
