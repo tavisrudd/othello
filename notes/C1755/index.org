@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1755
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. New short paper, independent of Selmer and of manuscript release.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :ID: org:01a27ff6-6533-709f-816d-6195c68261b0
 :ADDED: [2026-12-16 Wed 10:46]
+:GROUPS: C1765
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1765 [2026-12-16 Wed 11:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-16 Wed 11:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 #+title: C1755 — Formalize the four triangles and complement bound in four-order-edges
 #+date: 2026-12-16
@@ -21,6 +30,9 @@
 :END:
 
 Formalize the four triangles and complement bound in four-order-edges
+
+Lean 1/5 in [[file:../C1765/index.org][C1765]] · [[file:../complete-ports/sequence.org][sequence.org]]
+[[file:../C1755/index.org][C1755]] → [[file:../C1756/index.org][C1756]] → [[file:../C1766/index.org][C1766]] → [[file:../C1767/index.org][C1767]] → [[file:../C1768/index.org][C1768]]
 
 * Scope and gate
 :PROPERTIES:

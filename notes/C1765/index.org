@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1765
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested the five-paper Lean order after C1747 on December 16.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a28020-6e9e-713a-8ee3-3c506283e67a
+:ADDED: [2026-12-16 Wed 11:32]
+:DEPENDS_ON: C1755 C1756 C1766 C1767 C1768
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1755 C1756 C1766 C1767 C1768 [2026-12-16 Wed 11:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1765 — Lean companions for five finite combinatorics and information papers
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28020-6e9e-713a-8ee3-3c4fc54c3d53
+:ADDED: [2026-12-16 Wed 11:32]
+:END:
+
+Lean companions for five finite combinatorics and information papers
+
+Author order in [[file:../complete-ports/sequence.org][sequence.org]]
+[[file:../C1755/index.org][C1755]] → [[file:../C1756/index.org][C1756]] → [[file:../C1766/index.org][C1766]] → [[file:../C1767/index.org][C1767]] → [[file:../C1768/index.org][C1768]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28020-6e9e-713a-8ee3-3c4ea15f7371
+:ADDED: [2026-12-16 Wed 11:32]
+:END:
+
+Own notes/C1765 and the Lean order in notes/complete-ports/sequence.org. Proofs belong to the five member cards.
+
+* TODO Lean companions for five finite combinatorics and information papers
+:PROPERTIES:
+:ID: org:01a28020-6e9d-7424-89f9-cc626dbe2e3e
+:ADDED: [2026-12-16 Wed 11:32]
+:END:
+
+Work in order, recording the report and remaining hypotheses on each member.
+
+- [ ] [[file:../C1755/index.org][C1755]] =four-order-edges=. Four triangles give the common-neighbor bound and N ≤ 4Δ + 8 with little infrastructure.
+- [ ] [[file:../C1756/index.org][C1756]] =ordered-allocation-tests=. Strict prefix witnesses and deterministic transcript agreement handle adaptive tests before packing.
+- [ ] [[file:../C1766/index.org][C1766]] =channel-information-profiles=. Two middle layers give a finite channel witness. Check equality per word and disjoint supports separately.
+- [ ] [[file:../C1767/index.org][C1767]] =surviving-multiple-losses=. The kernel projection criterion also applies to surviving-block-loss.
+- [ ] [[file:../C1768/index.org][C1768]] =edit-robust-summaries=. Visible parts and top tables require the full edit model before state counting.
+- [ ] Verify five clean replay records and compare remaining gaps. No release or mirror work.

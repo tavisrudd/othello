@@ -102,17 +102,6 @@ Related priorities outside this group's dependencies
 1. =sym5-fano-family= [[file:../C1736/index.org][C1736]] finishes the affine inertia bound at p = 7.
    Then [[file:../C1758/index.org][C1758]] bounds preimages by two for the two multipliers in
    thm:central-proportion. A zero product alone cannot select a factor.
-2. [[file:../C1755/index.org][C1755]] =four-order-edges= first among small papers. Four
-   triangles bound common neighbors and yield N ≤ 4Δ + 8 with little setup.
-3. [[file:../C1756/index.org][C1756]] =ordered-allocation-tests= next. Prove transcript agreement
-   for the adaptive witness on the actual run before axis packing.
-4. =channel-information-profiles= next candidate, added at 0d9605338
-   after the [[file:../C1747/2026-12-16-inventory.org][December screen]] (43 of 54 additions outside sym5).
-   In finite.tex:16–47, lem:layers, first show equal zero and one flip
-   masses, then use symmetry within each middle layer and copy opposite
-   tails with noise off. This gives a finite upper witness independently
-   of entropy theory. Equality per word and disjoint input supports take
-   more setup than the two preceding starts. Lower bound remains separate.
-   Follow with surviving-multiple-losses (projection reuse) and
-   edit-robust-summaries (state bound). For independent arithmetic,
-   optimal-selmer-fields has the cleanest orbit-counting start.
+2. The author selected the independent [[file:../C1765/index.org][C1765]] Lean cluster next.
+   See [[file:../complete-ports/sequence.org][the five-paper order]] for targets and reasons. This leaves
+   C1752 first within sym5-fano-selmer.

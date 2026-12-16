@@ -1,4 +1,22 @@
-#+title: Complete ports · private research order · updated December 15
+#+title: Complete ports · private research order · updated December 16
+
+* Lean companions in author order · [[file:../C1765/index.org][C1765]]
+:PROPERTIES:
+:ID: org:01a28020-f61a-70cf-ade7-39886ea9782b
+:ADDED: [2026-12-16 Wed 11:32]
+:END:
+
+Run the five first proof targets in this order. Finish the review and
+clean replay of each before advancing. These are scheduling decisions,
+with independent packages. The research order below is separate.
+See [[file:../C1747/index.org][C1747]] for the original comparison and [[file:../C1750/index.org][C1750]] for the
+separate sym5-fano-selmer work.
+
+1. [[file:../C1755/index.org][C1755]] =four-order-edges=. Four triangles give the common-neighbor bound and N ≤ 4Δ + 8 with little infrastructure.
+2. [[file:../C1756/index.org][C1756]] =ordered-allocation-tests=. Strict prefix witnesses and deterministic transcript agreement handle adaptive tests before packing.
+3. [[file:../C1766/index.org][C1766]] =channel-information-profiles=. Two middle layers give a finite channel witness. Check equality per word and disjoint supports separately.
+4. [[file:../C1767/index.org][C1767]] =surviving-multiple-losses=. The kernel projection criterion also applies to surviving-block-loss.
+5. [[file:../C1768/index.org][C1768]] =edit-robust-summaries=. Visible parts and top tables require the full edit model before state counting.
 
 * Use spare capacity around the cubic-threefolds push
 :PROPERTIES:
