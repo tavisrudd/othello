@@ -106,3 +106,52 @@ is subject to its separate geometric inputs. With it,
 equality requires \(r=a+1\), hence \(a\le2\).
 No upper bound on a follows just from the three local
 coordinates.
+
+* Witnesses need only arithmetic in U
+:PROPERTIES:
+:ID: org:01a27f91-f274-75c3-8b2b-60073c83d5ff
+:ADDED: [2026-12-16 Wed 08:56]
+:END:
+
+In fact B induces an isomorphism \(D\to D'\), where D
+is [[file:../C1733/budget.org][the original three-dimensional quotient]]. Hence even
+independent reductions in D of projected virtual units
+of U suffice as witnesses. Their B images lie in X by
+the integral identity on elements. No evaluation in J
+is needed for this part.
+
+Here are details to separate this from any global
+surjectivity assertion. On local multiplicative groups
+use the product of the norms over all completions of J
+above p. Both legs are unramified, so B preserves the
+depth-86 congruence and descends to D. On full local
+Kummer classes B realizes, up to sign, the reverse
+bracket map from I' to I. Indeed restrict to the local
+elliptic field W and use the same line calculation as
+in incidence.org, with w inverted and exponent 5.
+For this local calculation each coset representative
+acts on the tuple of all completions of L over p,
+permuting its factors. Equivalently use local Shapiro
+on the transitive set of lines, and for any given line
+choose a transporter in the local decomposition group.
+Changing that transporter by a right Borel factor
+uses exactly the homogeneity and determinant weights
+in the line formula. More explicitly if
+\(h=n(t)w^{-1}=d b\), d local and b upper triangular,
+the h term of the norm evaluated at the chosen place
+is \(\theta(b)d x\) in additive Kummer notation for
+x from U. The I' evaluation at \(h e_1\) has factor
+\(a(b)^{23}D(d)^{26-1}=a(b)^{-5}D(b)^3=\theta(b)\)
+on the log of dx. The bracket with the first vector
+is one. This proves the identification.
+
+The reverse bracket has image M by the polynomial
+calculation in lines.org. Over the local decomposition
+group of order 1680 this surjection splits, so its
+image on cohomology is the full six-dimensional local
+M-space inside local I-cohomology. The latter inclusion
+also splits. On that six-space the kernel of reduction
+to D' has dimension three by the break calculation
+above and the local finite comparison of ray.org.
+Thus B surjects onto D', as claimed. This reasoning
+does not require global units to fill local units.
