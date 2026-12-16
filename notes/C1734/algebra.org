@@ -1,0 +1,163 @@
+#+title: C1734 • Four-variable algebra priority screen • 2026-12-16 • private
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a27f3b-425b-7450-8c10-73323939d908
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+Zero sources read at full text. Nine partial reads and one
+secondary-only theorem below. The strongest later direct pointer
+is the explicit open question in Agnarsson and Epstein's 2018
+preprint, pp. 2–3. I found no all-size solution in this screen.
+This is evidence for the owning audit, with no change to a public
+verdict and no priority clearance. The search is specific to
+four-variable ideals, Scarf faces, corners, socles and Betti numbers.
+
+For p≥8 the [[file:../C1732/index.org][C1732]] formula and the existing exact reduction
+give c₄(p)=floor(3p²/8)+p−13. This substitution is ours. The
+same function is the maximal fourth quotient Betti number. The
+particular graph lower bound, the small values, the translation
+and the question all have predecessors. Attribute them separately.
+State the question for the maximum over ideals with a prescribed
+generator count, avoiding a claim about every individual ideal.
+
+* Texts
+:PROPERTIES:
+:ID: org:01a27f3b-425b-7450-8c10-733104ee7271
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+All partial reads below used the shared cache's PDF text. Each
+identifier is its cache key, followed by SHA-256. For arXiv
+preprints the source URL is https://arxiv.org/pdf/ followed by
+the numeric key. No conclusions about unread versions.
+
+- Partial. Agnarsson and Epstein, [[https://arxiv.org/abs/1801.02644v2][On monomial ideals and their socles]],
+  arXiv:1801.02644 v2 (2018),
+  17ced0fdaa92a51e28265dfd3bc9eb22894d93e8592c7b5ce09156f6333a4ade.
+  Introduction pp. 2–3, from the facet maximum definition through
+  the first retrieval questions. They identify the edge problem
+  in dimensions through five and explicitly describe exact c_d(k)
+  for each d≥4 as unknown at that time. They use k minimal generators.
+- Partial. Same authors, [[https://arxiv.org/abs/2302.10068v2][On posets, monomial ideals, Gorenstein
+  ideals and their combinatorics]], arXiv:2302.10068 v2 (2023),
+  747330d2ef8e69e73ddb7ca3e9406af242205e44643c13d4d69359b9e6facc54.
+  §4 discussion immediately preceding Corollary 4.7 and opening
+  of that corollary, plus bibliography entries for their earlier
+  article and Agnarsson 1997. They recall the order of growth
+  for the maximum docle with at most n generators. This passage
+  gives no status update on the exact problem.
+- Partial. Agnarsson, [[https://journals.msp.org/mscand/article/download/861/860][Extremal graphs of order dimension 4]],
+  2002 published PDF, 10.7146/math.scand.a-14358,
+  24df46c3778814632e3675e429f8651085530adbcfcff57b2ef9fe129799d34e.
+  §1 equation (1) and breakpoint discussion, end of derivation
+  and Proposition 1.3, Corollary 2.2 through following strict
+  inequality, Remark 3.2 to acknowledgements and reference 1.
+  Proposition 1.3 gives e₄(p)=c₄(p)+p+1. Equality in the lower
+  bound is suggested at the close of §3. See [[file:../C1729/audit.org][C1729]] for arithmetic.
+- Secondary only. Agnarsson, The number of outside corners of
+  monomial ideals (1997), 10.1016/S0022-4049(97)00002-9.
+  Theorem 35 via the preceding partial source §1 equation (1)
+  and reference 1, giving the 4–12 range and c₄(13)=63.
+  DOI identified by Crossref metadata, title confirmed via OA.
+- Partial. Agnarsson, Felsner and Trotter, [[https://trotter.math.gatech.edu/papers/109.pdf][The maximum number
+  of edges in a graph of bounded dimension, with applications
+  to ring theory]], published 1999 PDF, 10.1016/S0012-365X(98)00309-4,
+  fe161f70facba034a832990c905b693a9a1b181e8afa47e87850c7331ea2571d.
+  §5 final four-variable face identities through (6) and start
+  of Corollary 5.4. Their quotient Betti vector after β₀ is
+  (p,M,2M−2p,M−p−1) for M=e₄(p).
+- Partial. Bayer, Peeva and Sturmfels, Monomial Resolutions,
+  published 1998 PDF via Intl Press, 10.4310/mrl.1998.v5.n1.a3,
+  89f8747392c7a10e0487dd876c22464afae2a5553161b2403d2f8d9ee3751973.
+  Theorem 6.3 and immediately following discussion through
+  the r=13 strict inequalities. Cyclic-polytope bounds and
+  the previously attributed 77 at 13. Edge counts use index
+  one there, so take care when using the quotient convention.
+- Partial. Björner, Face Numbers of Scarf Complexes, Springer
+  published PDF (2000), 10.1007/s004540010026,
+  9936a2d1e7ec1cee95f655daf3dcc3279941c1d224d23d6b44f60b001343ed9c.
+  Abstract through the M-sequence description. The counts there
+  involve lattice orbits and lattice ideals, a different input.
+- Partial. Onn and Sturmfels, Cutting Corners, published 1999
+  PDF via RISC JKU bibliography publication_536.pdf,
+  10.1006/aama.1999.0645,
+  2b40546eb0eabe39b8eab34accda75ebe9dfe3b6b5edfaa32a9fe8d4adc4c5d4.
+  Title and separator discussion citing Theorem 19 (cache text
+  lines 585–594). Growth of staircase descriptions. Garbled
+  formula extraction, no quantitative reliance.
+- Partial. Gao and Zhu, Computing Irreducible Decomposition of
+  Monomial Ideals, arXiv:0811.3425 v1,
+  81f17428827c4366c5f63521fce817cdc168989a195161c417ee39cf9afc6d73.
+  Final output-size paragraph before §8 and reference 1.
+  Algorithmic growth estimate, no exact extremum in that passage.
+- Partial. Sáenz-de-Cabezón Irigaray, Combinatorial Koszul
+  Homology, Computations and Applications, arXiv:0803.0421 v1,
+  04242218e5c99e7fa89fdd9e2cf04ae3fb9c494d92cc4c6eed2c5872f366f462.
+  Remark 2.2.7 and Agn97 bibliography entry. Records a
+  nonpolynomiality observation for maximal standard monomials.
+
+* Forward titles and search record
+:PROPERTIES:
+:ID: org:01a27f3b-425b-7450-8c10-733072d684df
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+The 1997 seed identification request was
+: https://api.crossref.org/works?query.title=The%20number%20of%20outside%20corners%20of%20monomial%20ideals&rows=1&select=DOI,title
+All graph queries then used pinned identifiers.
+: https://api.openalex.org/works/https://doi.org/10.1016/S0022-4049(97)00002-9?select=id,title,open_access,cited_by_count
+: https://api.openalex.org/works?filter=cites:W1964868514&per_page=200&select=id,title,doi
+: https://api.crossref.org/works/10.1016/S0022-4049(97)00002-9
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/S0022-4049(97)00002-9?fields=title,citationCount,citations.title
+
+Crossref message.is-referenced-by-count 6. OA cited_by_count
+14 but meta.count 12 and 12 results, an unresolved discrepancy.
+S2 citationCount 13 and 13 returned including repeated titles.
+All curl -f requests succeeded with parseable JSON and required
+fields. No failed request treated as zero. Reviewed every OA
+and S2 returned title, first 110 characters, for extremal
+monomial counts, socles, corners, resolutions, decomposition
+and order dimension. Promoted the algebra leads above. No
+assumption that either graph is complete. The 1999 and 2002
+graph screens are in [[file:../C1729/audit.org][C1729]].
+
+Web search, long mode, individual queries. Counts are inspected
+over returned lines containing "(https://", duplicates included.
+Manually screened the first six title prefixes per query (up to
+96 characters before the URL) for the same topics. Additional
+URL inspection for the two arXiv leads and the RISC copy.
+The 0/0 query yielded no parsable headings and carries no weight.
+
+: 6/12 "maximal Betti numbers" "four variables" monomial ideals Agnarsson Trotter 2026
+: 6/18 "Scarf complexes" "face numbers" four upper bounds dimension 4 Betti 2026
+: 6/16 "outer corners" monomial ideals "four" maximum Agnarsson new bound
+: 6/12 "maximum betti numbers" monomial ideals "four variables" extremal bound 2025
+: 6/18 "The Number of Outside Corners of Monomial Ideals" 4 generators computer conjecture
+: 6/17 "monomial ideals" "maximum number of outside corners" Agnarsson four dimensions exact
+: 6/18 "monomial ideals" "largest Betti numbers" Bayer Peeva four 4 Agnarsson Trotter arxiv
+: 6/19 "maximum number of edges in a graph of bounded dimension" monomial ideals four variables Betti asymptotic Trotter
+: 6/18 "Maximum" "order dimension 4" Agnarsson polynomial ring exact bounds monomial Betti numbers Scarf
+: 6/18 "Cutting Corners" monomial ideals 0645 extremal
+: 6/14 "On monomial ideals and their socles" arxiv
+: 6/19 "On Posets, Monomial Ideals, Gorenstein Ideals" arxiv
+: 0/0 "monomial ideals" "docle" maximum socle dimension "Agnarsson" generators 2026
+: 6/18 "number of maximal standard monomials" Agnarsson upper bound exact conjecture socle 4
+: 4/4 "exact value" "Agnarsson" "socle" d 4 Scarf monomial ideals maximal cardinality type generators
+
+* Access gaps
+:PROPERTIES:
+:ID: org:01a27f3b-425b-7450-8c10-732f02429f9e
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+1997 publisher PDF returned HTTP 403 at
+: https://www.sciencedirect.com/science/article/pii/S0022404997000029/pdfft?isDTMRedir=true&download=true
+The two Springer PDF routes for 10.1007/s11083-019-09509-z and
+10.1007/s11083-024-09669-7 returned HTML, recorded as such in
+the cache. Check the published versions before attributing the
+2018 open statement to the journal article. MathSciNet NOT
+COVERED (institutional login), Google Scholar NOT COVERED
+(automation barrier), no independent zbMATH pass here. No
+inference of absence from these gaps or from unexamined texts.
