@@ -1,81 +1,88 @@
-#+title: C1777 — Where the extremal codes and Clifford cuts belong
+#+title: C1777 — Decision brief after the higher-degree test
 #+date: 2026-12-16
 
-* Decision requested later
-Recommend a standalone paper on equality in the transversal Singleton
-bound. Test [[file:../C1776/index.org][C1776]] before fixing its headline. The verified cubic case in
-[[file:../C1770/2026-12-16-equality.org][C1770]] already has its own question, proof and converse. A general
-classification would make the cubic theorem a specialization. Neither
-scope nor drafting has author approval. Private research framing only.
+* Proposed decision for Tavis
+Approve two independent papers, in this order. Both scopes are proposals.
+There is no manuscript, baseline PDF, author approval or cold review for
+either. No change to an existing release is requested. The earlier
+cubic-only positioning is preserved at e9fd63905 and 8a19bd42a.
 
-Lead with the quantum question. Which CSS codes attain the optimal
-active rate versus Z-distance tradeoff, and what logical tensors can
-they carry? Primary readers work on quantum error correction, magic
-distillation and fault-tolerant gates. Give algebraic coding theorists
-a self-contained route through Schur products and inverse theorems.
-Potential venues for discussion are Quantum and IEEE Transactions on
-Information Theory, especially the latter for a general classification.
+1. [[file:2026-12-16-singleton.org][Equality in the Transversal Singleton Bound]]. Lead with t≥3 and
+   d_Z≥3. The distance-two construction is the sharp boundary. Include
+   the algebra of the logical tensor and the exact linear splitting
+   criterion. Write for quantum coding theorists. Target the
+   information-theory community, with IEEE Transactions on Information
+   Theory as the venue model.
+2. [[file:2026-12-16-clifford.org][Clifford Equivalence and Product Decompositions of Cubic Phase States]].
+   A separate short paper for researchers in stabilizer operations and
+   magic states, with Quantum as venue model. Include the six-qudit
+   result here. Cite the normal forms of clebsch-cubic-phase. A future
+   cross-reference in that paper would be sufficient.
 
-* Mathematical spine and attribution
-- [[file:../C1373/2026-12-16-report.org][C1373]] proves the physical half-rate MDS obstruction, including
-  initially sparse weights. Its logical budget overlaps the proof of
-  Prakash Theorem 3.4. Keep credit there. The two examples have non-MDS
-  ambient codes and attain the general bound at distance two.
-- [[file:../C1770/2026-12-16-audit.org][C1770 ledger]] pins sources and limits the priority verdict. For cubic
-  equality and d_Z≥3, supports of radical words force product distance.
-  The imported product classification gives generalized Reed–Solomon H.
-  One missing divisor specifies the nested pair and weight line.
-  The quotient algebra recovers the linear tensor factors. Compare
-  the two affine constructions and the length-12 example over F_11.
-- [[file:../C1775/index.org][C1775]] asks whether the algebra also controls Clifford cuts of phase
-  states, including the unresolved example in clebsch-cubic-phase.
-  Decide separately between an update there and a general theorem here
-  with a cross-reference. Keep state factorization distinct from gate
-  extraction under arbitrary circuits.
+* Why this split
+- The cubic-only argument in [[file:../C1770/2026-12-16-equality.org][C1770]] uses isotropy. The minimal-support
+  replacement in [[file:../C1776/2026-12-16-equality.org][C1776]] covers it with the same threshold, classifies
+  every weight witness and explains why the threshold is sharp. A
+  second proof and a separate cubic coding paper would duplicate work.
+- The first paper asks which nested codes attain equality over finite
+  fields. The second asks what an arbitrary Clifford can do to a state
+  in prime dimension. It uses Pauli expectations and classical direct
+  sums. Neither theorem needs the other. Their intersection is a short
+  application for t=3, p≥5. Put that application in the second paper
+  if the first is citable, otherwise give the elementary algebra argument
+  locally without any claim about extremal codes.
+- Incorporating everything in clebsch-cubic-phase would bury a general
+  equivalence theorem in a construction and resource-cost paper. The
+  six-qudit conclusion follows from its stated normal form. Its original
+  observation about the limitation of the entropy test remains true.
 
-* Connections to check before use
-1. clebsch-cubic-phase ([[file:../C1102/index.org][C1102]]) supplies the rank formula, signed
-   trade mechanism and fixed normal forms. A distance-two boundary and
-   six-qudit application fit its construction and magic focus. Do not
-   duplicate the entire classification there.
-2. mds_css_transversal_groups ([[file:../C1224/index.org][C1224]], [[file:../C1240/index.org][C1240]]) starts with MDS.
-   Here MDS is forced. Delete d_Z−2 positions from H at cubic equality.
-   A radical word vanishing exactly there supplies the nonzero diagonal
-   conductor of the remaining half-rate projection. Apply the odd-prime
-   group theorem only to its associated construction, never automatically
-   to the original CSS pair.
-3. ame_lu concerns the stabilizer perfect tensor from this projected
-   MDS code. The unmodified homogeneous phase state is a different
-   object. See [[file:../C1773/2026-12-16-connections.org][C1773]] on its AME obstruction and quadratic phases.
-4. css-local-equivalence suggests classifying equivalent labelled prime
-   CSS pairs within the family. Its equivalence criterion alone does
-   not classify pairs equipped with a particular gate.
-5. limited-independence-leakage is a candidate application at d_Z≥5.
-   Check purity from the two stabilizer distances 2h and h+1, then the
-   site and endpoint hypotheses. transversal-survival has an LDPC
-   regime and transversal-leakage-cost a fixed generator regime. Neither
-   is automatic for this family. Treat these as context until verified.
+* Evidence and priority
+Zero full-text literature reads in this decision pass. Use the source
+versions, SHA-256 values, exact proof locations, read depths and search
+limits in [[file:../C1776/2026-12-16-audit.org][C1776]] and [[file:../C1775/2026-12-16-audit.org][C1775]]. This brief transmits those private rows.
+It supplies no new negative search verdict. Calibration is provisional.
+- [[file:../C1373/2026-12-16-audit.org][C1373]] retired the logical distance budget as a standalone target.
+  Credit Prakash for the inequality, radical argument and examples,
+  Mirandola–Zémor for product rigidity and Couvreur for the point
+  configuration language. The part to assess for priority is the passage
+  from a minimal relation to product distance and the full converse.
+- The private September memo already has linear indecomposability.
+  clebsch-cubic-phase has the rank formula and ten-qudit exclusion.
+  The second paper's candidates are recovery from doubled Pauli labels
+  and the implication from an arbitrary product cut to a direct sum.
+  Keep classical center uniqueness attributed separately.
+- Before public priority language, check updates and independent
+  responses to the equality question, including the secret-sharing
+  literature. For the second paper, check Clifford invariants and
+  equivalence of finite functions. A conflicting source goes back to
+  the appropriate claim ledger. Do not describe the current screens
+  as forward-citation closure.
+
+* Verified connections and limits
+[[file:2026-12-16-connections.org][Hypotheses, derivations and source register]]. The projected MDS code,
+the original CSS code and the logical phase state are three different
+objects. Keep the projection and leakage consequences optional. The
+labelled equivalence observation is useful if the first paper discusses
+how many of its parameters are redundant. No general code-with-gate
+classification is required for either paper.
 
 * Coordination
-On 2026-12-16 Codex thread 01a28022-ad9c-7462-a441-22a322ebfeec
-confirmed C1773 owns icosahedral-cubic-pencil and its summary, and
-left Clifford splitting and Singleton work here. [[file:../C1434/index.org][C1434]] concerns
-pencil point counts. Thread 01a27905-6e47-7f22-b75a-cbf52910600f
-confirmed no overlap from [[file:../C1769/index.org][C1769]], [[file:../C1771/index.org][C1771]] or [[file:../C1774/index.org][C1774]] (information
-profiles and AME verification). No joint edits or parallel drafts.
+On 2026-12-16 thread 01a28022-ad9c-7462-a441-22a322ebfeec confirmed
+ownership of [[file:../C1773/index.org][C1773]], icosahedral-cubic-pencil and its summary. Its separate
+AME obstruction and finite-pencil purity computation are at 5fb72556a,
+[[file:../C1773/2026-12-16-connections.org][connections note]]. [[file:../C1434/index.org][C1434]] concerns pencil point counts. Thread
+01a27905-6e47-7f22-b75a-cbf52910600f confirmed no overlap with
+[[file:../C1769/index.org][C1769]], [[file:../C1771/index.org][C1771]], [[file:../C1774/index.org][C1774]] and later reported [[file:../C1779/index.org][C1779]] on AME verification.
+No shared manuscript or guide edits. The decisions requested concern
+only the two proposed papers and their drafting order.
 
-* Follow-up after C1775
-The [[file:../C1775/2026-12-16-proof.org][proof]] now gives two general statements for p≥5. Clifford
-equivalence of flat cubic phase states reduces to linear equivalence
-of the cubics. A Clifford product cut with unspecified target factors
-reduces to a classical direct sum of the same sizes. This settles the
-six-qudit case given the published normal form and transfers C1770's
-primary decomposition to Clifford cuts. The second statement does
-not follow merely by assuming both targets cubic.
-
-Consider a separate short quantum-information result on Clifford
-orbits and cuts if the [[file:../C1775/2026-12-16-audit.org][priority screen]] holds up. Its natural audience
-is magic-state and Clifford-equivalence researchers. The other paper
-could use the splitting criterion as an application. No draft approved.
-Keep the finite-pencil purity observation in C1773 (5fb72556a, final
-subsection of its connections note) distinct from product exclusion.
+* Mystery ledger — ej + tt
+The apparent need for a cubic-only coding paper disappears once products
+are grouped into two factors. The all-degree projection argument also
+explains exactly which derived encoder has the larger transversal group.
+The labelled-prime check identifies G up to scalar for fixed locators,
+and the grouped-site leakage application works in every characteristic.
+No unresolved mathematical question is needed to choose the split.
+The priority gaps remain with the two linked ledgers. Placement, aliases
+and authority to draft belong to Tavis. No incidental lead outside the
+requested comparisons arose.

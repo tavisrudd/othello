@@ -1,0 +1,124 @@
+#+title: Proposed charter — Equality in the Transversal Singleton Bound
+#+date: 2026-12-16
+
+Author and decision owner Tavis Rudd. Proposed alias transversal-singleton-equality.
+Source 38692917a, [[file:../C1776/2026-12-16-equality.org][private proof]] and [[file:../C1776/2026-12-16-audit.org][ledger]]. No baseline manuscript or
+PDF. Approval pending. Current review disposition is at the end.
+
+* Reader and question
+Quantum coding theorists working on transversal gates and distillation
+want to know what a code attaining the rate versus Z-distance bound can
+look like. Model the paper on an information-theory classification article
+(IEEE Transactions on Information Theory, proposed fit). Assume CSS
+cosets, finite-field duality and distance. Define coordinate products
+and distinguish active dimension Kτ from encoded dimension K. For the
+adjacent algebraic coding reader explain once why a harmful Z check
+separates the two projected spaces. Use H,S for the nested spaces and
+reserve t for degree. Keep the distinction between tensor and physical
+gate next to the theorem.
+
+* Principal claims and placement
+Proposed thm:singleton-equality, proof sections “Recovering the constraints”
+through “Exact form and converse”. For (G_t) over finite fields, t≥3,
+Kτ>0, d_Z≥3, equality forces generalized Reed–Solomon H. Classify every
+witness by ordered evaluation points, multipliers and a degree-Kτ binary
+form avoiding those points. Include the converse. The single-block
+degree-t phase interpretation here assumes characteristic greater than t.
+
+1. Obtain the equality constraints from Prakash and projection agreement.
+2. Restrict to the support of a minimal power-dual relation. Expand why
+   H retains full rank there. This is the difficult step.
+3. Apply product growth on that support to force the radical MDS.
+4. Group the powers into two factors to use Mirandola–Zémor at distance
+   three independently of t.
+5. Recover the polynomial from inclusion and prove the converse.
+
+Open with the equality question, statement and proof idea. Illustrate
+the projective endpoint by t=4, q=11, h=4, k=2 and G=X²+Y². The length
+is 12 with d_Z=3. Follow the proof with the logical quotient algebra
+and the sharp linear splitting condition n+k≤q+1 for existence. End
+with the distance-two chains allowing unbounded length at fixed q>t.
+Show the interpolating weights so readers can verify the contrast.
+The boundary gives a configuration test, not a list of all configurations.
+
+Keep the proof algebraic and direct. No census, Lean or computational
+claim. No need for the original cubic proof or a general Clifford section.
+The [[file:2026-12-16-connections.org][labelled CSS observation]] is optional after the witness formula.
+Omit the AME group and leakage digressions from the main argument.
+No inherited protected prose. Mandatory blocks remain reserved.
+
+* Calibration (partial, preliminary)
+Zero full-text reads. Cache keys, hashes and versions per C1776 ledger,
+with the additional introduction passages identified here.
+- Shiroman Prakash, 2026, [[https://arxiv.org/abs/2612.00424v1][A Singleton bound for codes with transversal non-Clifford gates, and a Tsfasman–Vlăduţ–Zink construction for large alphabets]].
+  Introduction lines 123–131 separates Kτ from K before the bound.
+  Keep that distinction through Theorem 3.4 and use §6 to pose the question.
+- Diego Mirandola and Gilles Zémor, 2015 preprint v2, [[https://arxiv.org/abs/1501.06419v2][Critical pairs for the Product Singleton Bound]].
+  Theorem 1.2 highlights the symmetric case. State the two-factor
+  hypotheses of Proposition 5.4 at the precise point of application.
+- Alain Couvreur, 2011 preprint v3, [[https://arxiv.org/abs/0905.2345v3][The dual minimum distance of arbitrary-dimensional algebraic-geometric codes]].
+  Introduction lines 52–56 gloss minimal linkage in terms of independent
+  conditions. Give the single-relation test before the terminology and
+  keep Theorem 3.8's conic classification confined to the plane case.
+
+* Review disposition
+No assembled manuscript, cold read or export yet. No review credit from
+technical checks. Pending author approval of split, scope, audience and
+drafting. Before publication widen the screen as specified in the ledger.
+
+* Editorial checklist
+Checked items refer to 38692917a and the sections above. Item 1 uses
+the opening record, item 2 Reader and question, items 3 and 5 Principal
+claims and placement. Calibration remains provisional, with selected
+passages read. Approval, review and export are outstanding.
+** Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use =editorial-charter-template.md= and =editorial-identity-guide.md= in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+
+- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+  context envelope and role prompts in =prompts/=. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

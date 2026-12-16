@@ -1,0 +1,100 @@
+#+title: C1777 — Which theorems actually apply
+#+date: 2026-12-16
+
+Local readings are partial at fea6d5135. Zero full-text readings. Use
+[[file:../C1776/2026-12-16-equality.org][C1776]] at 38692917a, constraints at equality through exact form, with
+t≥3, d_Z=r+1≥3, h=k+r, k>0 and n=(t−1)(h−1)+r+1. Write H for the
+ambient space and S for its radical and X-check space. Both are MDS.
+These deductions are private, with no separate priority assessment.
+
+* Every projection to 2h sites
+Take any A of size 2h. Partition its complement into a set of size r−1
+and t−3 sets of size h−1. This uses exactly n−2h positions. Pick a
+word of S vanishing on the first set and one H word for each remaining
+set, vanishing there. The MDS property gives such nonzero words with
+no further zeros. Multiply w by all these words to get b. Then b has
+support A and annihilates H² by the t-linear constraint. For C=H_A,
+a [2h,h,h+1] MDS code, b_A C=C^⊥ by inclusion and dimension.
+At t=3 only the radical word is needed. This is puncturing H. The
+derived code is not the original quantum code.
+
+- mds_css_transversal_groups, sections/01-introduction.tex 16–28,
+  43–70, sections/02-geometry-ame-dictionary.tex 65–76 and
+  sections/03-diagonal-isoduality.tex 438–456,567–585,594–611.
+  The equal-amplitude state on C is a stabilizer AME(2h,q) state.
+  With one party used as input the remaining encoder is [[2h−1,1,h]].
+  For odd prime q its fixed-coordinate projective transversal logical
+  group is F_q² ⋊ SL₂(q). In prime-power notation its Euclidean-type
+  label group is Sp_(2e')(K_C), e'=[F_q:K_C], with Pauli kernel F_q².
+  The Choi twist matters and no splitting is assumed in characteristic two.
+- ame_lu, sections/01-introduction.tex 51–66. For this stabilizer state
+  and another stabilizer AME state on the same parties, an exact local
+  unitary equivalence allowing a permutation has Clifford factors.
+  This uses h≥2. No AME claim is made for the cubic phase resource.
+  For the latter every pure shift has nonzero expectation, already
+  obstructing a maximally mixed one-site reduction.
+
+* Labelled prime CSS equivalence
+css-local-equivalence, main.tex 27–61, thm:classification. Fix p prime
+and compare equality codes with the same t,h,r on labelled sites and
+standard zero-syndrome checks D=S and E=H^⊥. A proper nonzero MDS code
+of full support has no nontrivial coordinate summand. Indeed for a
+partition, summing the two projection ranks min(dim S,block size)
+would exceed dim S. Thus there is one common block. Since
+  dim E−dim D=n−h−r=(t−2)(h−1)>0,
+the exchange option is impossible. Product-unitary equivalence therefore
+holds iff a diagonal scaling Λ takes S to S' and H to H'.
+
+For identical ordered evaluation points and lifts this gives an exact
+parameter test. In the notation of C1776 the multiplier Λu/u' must
+preserve ev V_(h−1). It is scalar: any nonscalar diagonal map yields
+a nontrivial coordinate projector by polynomial interpolation on its
+distinct entries, contradicting indecomposability. Therefore the two
+spaces G V_(r−1) and G' V_(r−1) agree by injectivity of evaluation at
+degree h−1. Taking their polynomial gcd gives proportional G and G'.
+The converse uses Λ=u'/u. This fixes the evaluation data and does
+not identify configurations under relabelling or projective changes.
+
+More generally, for any such diagonal conversion, w'Λ^t is a compatible
+weight on the first pair, hence proportional to w by the weight-line
+result. The scalar can be removed by rescaling Λ if it is a tth power.
+This says what that conversion does to a weight line. It does not
+classify arbitrary product unitaries that conjugate a prescribed gate.
+
+* Operational consequence on the original CSS code
+limited-independence-leakage, main.tex 69–90 and 104–127,
+thm:threshold, threshold.tex 17–28. The X and Z stabilizer distances
+are n−r+1=(t−1)(h−1)+2 and h+1. The former equals 2h only in the
+cubic case here. Both exceed d_Z, and d_X=n−h+1>d_Z. Purity gives
+r-uniformity for the original q-dimensional sites. For r≥4 any
+continuous product-unitary path between code-preserving endpoints
+with physically nonscalar relative unitary has a common time when
+best-input survival is below exp(−2 floor(r/2)/64). This tests one
+instant, without earlier measurements or recovery.
+
+For p>t the identity and the weighted degree-t phase qualify by
+polarization and the nondegenerate trace pairing. In every characteristic
+one can instead take t encoded blocks and group the t physical qudits
+of each coordinate into a single site. Uniformity persists by expanding
+each local operator as a sum of operator tensors across blocks. The
+trace of the t-linear form defines a product phase across those grouped
+sites. Radical membership ensures coset invariance and scaling one
+input gives a nonzero trace value, hence an exact nonscalar endpoint.
+This last application changes the physical site convention explicitly.
+
+transversal-survival and transversal-leakage-cost, respective README.md
+line 9, partial. No qubit LDPC assumption, fixed Hamiltonian budget or
+prescribed logical Pauli is part of the equality theorem. No transfer
+of those quantitative conclusions is claimed.
+
+* State application and evidence boundary
+[[file:../C1775/2026-12-16-proof.org][C1775]], 8a19bd42a, orbit theorem, product theorem and applications.
+clebsch-cubic-phase, sections/01-trades.tex 182–200 and
+sections/02-spectrum.tex 1–32,109–150. Use its stated finite inputs,
+without claiming a replay. For prime p≥5 the two normal forms have
+a scalar direction whose Hessian kernel is precisely that line. Hence
+neither state admits a nontrivial Clifford cut. For the cubic equality
+family the independent product blocks are the primary factors of the
+logical algebra. Neither application implies higher-degree Clifford
+rigidity. The finite-pencil observation is separate (C1773 connections,
+5fb72556a, AME subsection and final paragraph, partial).

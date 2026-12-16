@@ -1,0 +1,124 @@
+#+title: Proposed charter — Clifford Equivalence and Product Decompositions of Cubic Phase States
+#+date: 2026-12-16
+
+Author and decision owner Tavis Rudd. Proposed alias cubic-phase-clifford-orbits.
+Source 8a19bd42a, [[file:../C1775/2026-12-16-proof.org][private proof]] and [[file:../C1775/2026-12-16-audit.org][ledger]]. No baseline manuscript or
+PDF. Approval pending. Current review disposition is at the end.
+
+* Reader and question
+Researchers studying stabilizer operations and magic resources need to
+decide whether two preparations are interchangeable under Clifford
+operations, or a joint state can be replaced by smaller factors. Model
+this as a short quantum-information paper (Quantum, proposed fit).
+Assume Weyl labels and Clifford conjugation. Fix the centered phase
+convention and explain the Hessian as the bilinear part of a finite
+difference. For the adjacent algebra reader explain how tensor product
+cuts pull back to symplectically orthogonal label spaces.
+
+* Principal claims and placement
+Proposed thm:cubic-orbit and thm:clifford-cuts correspond to “Orbit
+theorem” and “Product theorem”. For flat homogeneous cubic phases over
+prime fields p≥5, Clifford equivalence is linear equivalence of forms.
+A product of prescribed block sizes is possible iff the cubic has a
+linear direct sum of those sizes. Target factors are unspecified. No
+assumption that they are cubic, and no claim about arbitrary prescribed
+targets, postselection, antiunitaries or implementing a gate.
+
+1. Center the Weyl sum and identify its support and quadratic phase.
+2. Compare a label and its double to cancel the Clifford character and
+   recover the cubic, giving the orbit theorem.
+3. Independently project all pure shifts onto an arbitrary product cut.
+   Expand the argument that recombinations remain supported and cannot
+   contain any nonzero pure Z label. This is the hard inference.
+4. Use rank additivity to annihilate mixed contractions.
+5. Recover actual Pauli blocks for a radical-free cubic by its center.
+   Explain stabilizer directions separately.
+
+Open with a possible product cut of the six-qudit state. State both
+tests early. Use the one-coordinate cube-class test to check normalization.
+Return to F_7=4sI+3J after the proof. Its distinguished Hessian kernel
+rules out a cut where entropy was inconclusive. Cite the normal forms
+from clebsch-cubic-phase and identify the finite input dependency.
+Keep the ten-qudit result as a check. The centroid and cancellation are
+secondary. Use one short quotient-algebra application if warranted.
+Omit rate bounds, circuit synthesis and factory costs. No inherited
+protected prose. Mandatory blocks remain reserved.
+
+* Calibration (partial, preliminary)
+Zero full-text reads. Cache keys, hashes and versions per C1775 ledger,
+with additional passages below.
+- Ingemar Bengtsson, Kate Blanchfield, Earl Campbell and Mark Howard,
+  2014, [[https://arxiv.org/abs/1407.2713v3][Order 3 Symmetry in the Clifford Hierarchy]]. Abstract, §5 (30).
+  The three cosets give a familiar one-coordinate test. Explicitly
+  separate unitary Clifford equivalence from the §6 antiunitary extension.
+- Alejandro Borda Kuhlmann and Julián Rincón, 2026, [[https://arxiv.org/abs/2607.18400v1][Magic-protected entanglement and Clifford-irreducible structure in magic state space]].
+  §II opening lines 162–179 and Proposition II.1. State the existence
+  question on an orbit for one cut before treating all cuts. Their qubit
+  setting is outside our theorem.
+- Hua-Lin Huang, Huajun Lu, Yu Ye and Chi Zhang, 2021 preprint v2,
+  [[https://arxiv.org/abs/2009.12014v2][On Centers and Direct Sum Decompositions of Higher Degree Forms]].
+  Abstract and Proposition 2.1. Introduce disjoint variables before
+  idempotents. Distinguish their classical uniqueness from the new
+  question about Pauli subspaces.
+
+* Review disposition
+No assembled manuscript, cold read or export yet. No review credit from
+technical checks. Approval pending for a separate paper, its scope,
+audience and drafting. Check the prior-art gaps named in the ledger.
+
+* Editorial checklist
+Checked items refer to 8a19bd42a and the sections above. Item 1 uses
+the opening record, item 2 Reader and question, items 3 and 5 Principal
+claims and placement. Calibration remains provisional, with selected
+passages read. Approval, review and export are outstanding.
+** Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use =editorial-charter-template.md= and =editorial-identity-guide.md= in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+
+- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+  context envelope and role prompts in =prompts/=. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

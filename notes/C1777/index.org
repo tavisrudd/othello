@@ -48,3 +48,7 @@ headlines. Verify the proposed cross-paper implications, establish the
 priority boundary and recommend where the Clifford result belongs.
 Return the decision brief for author approval before drafting. Keep
 published-paper changes and any future cross-lane work separately owned.
+
+Decision packet at [[file:2026-12-16-positioning.org][positioning and coordination]] and [[file:2026-12-16-connections.org][verified connections]].
+Proposed charters and review dispositions for [[file:2026-12-16-singleton.org][transversal-singleton-equality]]
+and [[file:2026-12-16-clifford.org][cubic-phase-clifford-orbits]]. No authorization to draft yet.
