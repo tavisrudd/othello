@@ -157,5 +157,10 @@ the 82-paper atlas shown in the preview ([[file:../C1597/2026-12-16-report.org][
   build, using the tracked assets. Repeat without =--install= to check drift
   (104 generated files, 0 stale). The earlier preview-only instructions
   do not apply to the public tree. Rebuild after catalogue changes.
-- [ ] Record downstream identity and public deployment separately. The
-  portfolio has no local release tags or paper export registry entry.
+- [X] Local mirror commit =792005af0fedf367c4ba6b8a4a620f317e29a755= on
+  =main= has the exact authority subtree =ea49a6f8a042c98b749ddc40b7135956350e6c9e=.
+  No deletions or uncommitted files. All 99 pages also passed the link
+  check inside the mirror. No portfolio version tag or registry entry.
+- [ ] Tavis owns the push. The public root still showed the old Visual
+  guides page at handoff. After deployment check the live homepage,
+  Discover, atlas and guide routes against this snapshot before iterating.
