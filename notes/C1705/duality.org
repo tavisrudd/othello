@@ -699,6 +699,258 @@ and take primes with the specified representatives. Their
 normalized values in (6) disagree, contradicting reciprocity.
 This proves (4).
 
+* A second-order test for the positive classes
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-783b46a2d187
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+Under the very same hypothesis as (4),
+\[
+                         S_{\rm tr}^{+}=0.                     \tag{7}
+\]
+The first-order obstruction (4) supplies the uniqueness needed
+to take a second difference. The two differences can be taken
+in the same cyclic label, so this argument also applies to one
+semisimple plane.
+
+** Fixed and varying characters
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-783ab44e8cdd
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+Keep one choice of corrected labels and write \(\delta\) for
+one of them. Use two more fresh auxiliary characters with
+difference \(\psi\), both locally zero at the original pairs,
+all old exceptions and all previously fixed auxiliary pairs.
+The auxiliary-prime construction allows these zero values.
+Use the enlarged graphs for \(\delta+\psi,\ \delta-\psi\),
+keeping any other corrected label unchanged. For both signs
+all norms are zero, since forgetting a corrected label always
+forgets its original conductor and leaves trivial shifts at
+that conductor. Both leading derivatives still give z' of (3).
+Indeed normalize by the new unshifted auxiliary inverses as
+before. In the term with the old weight, forgetting both new
+conductors changes only lower terms, which vanish by the zero
+norms on the old labels. In the term with the new log in
+place of the old one, forget the corresponding original
+conductor. Both the new log and any other retained label
+vanish locally there, so the unshifted active operator kills
+the term. This argument concerns global classes, before
+localization at w.
+
+For \(s=0,1,-1\) put \(\alpha_s=\delta+s\psi\). In the divided
+norm-zero module above, set all other variables to zero and
+reduce the chosen variable U modulo \(U^3\). The action on M
+is now twisted by \(1+\alpha_s U+\alpha_s^2U^2/2\), since
+\(U=(\sigma-\sigma^{-1})/2\). Project to the positive part
+and fix the same degree-zero cocycle z as before. Write the
+resulting cocycles as \(z+U l_s+U^2 q_s\), where \(l_s\) is
+negative and \(q_s\) positive. We have
+\[
+  d l_s=-\alpha_s\cup z,\qquad
+  d q_s=-\alpha_s\cup l_s-\tfrac12\alpha_s^2\cup z .             \tag{8}
+\]
+Here \(\alpha_s^2\) is the pointwise square of a one-cochain.
+At each original pair the same Frobenius calculation also
+kills the degree-two coordinate in the finite quotient,
+since \(2<p-2\).
+
+The negative cocycle \((l_1+l_{-1})/2-l_0\) belongs in cohomology
+to \(S_{\rm tr}^{-}\). Indeed the Frobenius lifts at the marks
+are unchanged. At p use finiteness of all coefficients and at
+auxiliary places use acyclicity of M. Away from these places
+and w the stated unramified check applies. At w even the full
+local \(H^1(F_w,M)\) is positive: its unramified line is positive
+and the singular quotient is its dual, with c-invariant Tate
+pairing. Thus the negative localization is zero. By (4) the
+cocycle is a coboundary. Adjust the two varying lifts by a
+common coboundary starting in degree one to obtain
+\[
+                       (l_1+l_{-1})/2=l_0                      \tag{9}
+\]
+as cochains. Use an anti-invariant primitive by averaging.
+This adjustment lifts to the full truncated module and preserves
+the local conditions, including the finite-quotient calculation
+on each marked Frobenius. The fixed lift for \(s=0\) has not
+changed and was chosen before the fresh primes.
+
+** The deformed pairing
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-78392769e244
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+Put \(A_1=\kappa[\epsilon]/\epsilon^2\), and write \(V_\pm\)
+for \(M\otimes A_1\) with action twisted by \(1\pm\epsilon\delta\).
+Let c act by inversion of the deformation, i.e. by negating
+\(\epsilon\) in addition to its ordinary action. These are
+well-defined extensions across c since \(\delta\) is negative.
+The pairing
+\[
+        [\, ,\,]: V_+\times V_-\longrightarrow\mu_p
+\]
+is the coefficient of \(\epsilon\) in the extended Weil pairing.
+It is perfect and \(G_F\)-equivariant, with an extra minus sign
+under c. In \(V_+\) put
+\[
+      Z_0=z+\epsilon l_0,\qquad
+      T_0=(l_{-1}-l_1)/2+\epsilon(q_{-1}-q_1)/2.
+\]
+Then \(Z_0\) is a fixed positive cocycle, \(T_0\) is negative and
+\[
+                         d_{V_+}T_0=\psi\cup Z_0.              \tag{10}
+\]
+Indeed (8) and (9) give for the degree-one component, before
+adding the twist in the differential,
+\(\psi\cup l_0-\delta\cup((l_{-1}-l_1)/2)+
+(\delta\psi)\cup z\). The middle term cancels, and the last
+term is the twist of the action on the right of (10).
+
+Suppose \(0\ne y\in S_{\rm tr}^{+}\). Ordinary reciprocity
+against z shows \(y_w=0\), since all other pairs are
+orthogonal and the singular value of z is nonzero.
+Lift y to a positive cocycle Y for \(V_-\), unramified at w
+and at other good places away from the conductors and p,
+finite at p, and with zero Frobenius coordinate modulo
+coboundaries at every active pair. The first-order lifting
+proof above applies with signs interchanged. The submodule
+\(\epsilon M\) has reversed sign, so the strict degree-two
+obstruction and the subsequent localization obstruction
+both vanish by (4). Explicit local lifts at the marks have
+zero Frobenius and the original invariant tame vector. The
+old auxiliary places are acyclic by filtration. At w the
+character \(\delta\) splits. The remaining first-order part
+of Y there is negative, so \(Y_w=0\) in cohomology. All this
+uses only the fixed data before choosing the fresh primes.
+
+At a marked pair, classes for \(V_\pm\) with zero Frobenius
+coordinate modulo coboundaries are mutually orthogonal.
+Choose representatives zero on \(\phi\). Their tame values
+are \(\phi\)-fixed by the tame relation since each norm on
+these length-two modules vanishes. Both cocycles on their
+value submodules factor through the tame cyclic quotient of
+order p on which \(\tau\) generates, with \(\phi\) trivial.
+Indeed the value on \(\tau^p\) is zero and the action of
+\(\phi\) on the generated submodule is trivial. The two-cocycle
+given by the pairing on \((\tau^a,\tau)\) is polynomial in a of
+degree at most three: the first value uses \(a,\binom a2\),
+and the action on the second is linear in a. Its sum over a
+is zero. This sum detects the class in cyclic degree two,
+being the p-th power of the lifted generator in the central
+extension. Thus the local pairing vanishes. At p the two
+coefficients are finite and at other good unramified places
+unramified isotropy applies.
+
+** The second commutator
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-78380ef5ec91
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+We can now repeat (5)--(6) with \(Z_0,Y,T_0\) and the bracket.
+For precision choose a global cochain \(a_1\) with
+\(d a_1=Z_0\cup Y\). It exists by the local checks including
+\(Y_w=0\), and can be made negative since the bracket picks
+up the extra minus sign. Now select both fresh characters
+also split at all extra ramification of \(a_1\) and avoid
+all ramification of \(Z_0,Y,a_1\) at their new conductors.
+The construction of (8)--(10) uses these fresh primes. At
+the original pairs \(T_0\) is locally a cocycle with zero
+Frobenius coordinate modulo coboundaries in \(V_+\), by the
+calculation through degree two. Hence
+\[
+                  T_0\cup Y+\psi\cup a_1
+\]
+is c-invariant with zero local class off the two fresh pairs.
+At the latter, \(g-1\) is invertible on both deformations by
+reduction. The same product rule gives the local comparison
+using
+\[
+             a_1(g)+[Z_0(g),g(g-1)^{-1}Y(g)].
+\]
+
+On the intersection of the elliptic kernel H with \(\ker\delta\)
+the two evaluations \(Z_0,Y\) surject jointly onto
+\(V_+\oplus V_-\). First the reductions z,y are independent
+by the singular value at w. Restricting their joint full
+evaluation further from H to this intersection preserves
+surjectivity, since the possible lost quotient is trivial
+under \(G_F\) while central minus one acts negatively on
+both copies of M. There is an element of H with
+\(\delta=1\) by inertia at its active mark. Conjugating by
+this element and subtracting the original evaluation gives
+\((\epsilon v,-\epsilon u)\) for any pair of reductions
+\((v,u)\). This supplies all first-order coordinates as well.
+
+Consequently a commutator of elements in this intersection
+has zero evaluations and nonzero \(a_1\)-value, by taking one
+evaluation supported on each side with nonzero bracket.
+It fixes the abelian Kummer prescriptions and \(\delta\).
+Adjustment by p-th powers of inertia at the old t-prime
+again preserves all evaluations: \(\delta\) is unramified
+there, the deformations have acyclic local cohomology, and
+the inertia restrictions of both cocycles vanish. The two
+normalized local values therefore differ, contradicting
+reciprocity exactly as before. This proves (7).
+
+* Number of labels and the exact use of the singular value
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-783752c9d952
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+The arguments proving (4) and (7) apply unchanged to any positive
+number of mutually splitting active labels with a norm-zero class
+and its coherent auxiliary graphs. The hypotheses used are the
+local tests above, zero norms separately on each label, unit
+auxiliary normalizations and identical descended derivative upon
+adding fresh conductors split at the original marks. There is no
+bound on the total number of variables in the normalized module:
+the annihilator calculation truncates each variable separately.
+For a log introduced at a fresh prime, discarding the corresponding
+active conductor kills that term since *every* surviving label
+is locally trivial there. Products of the old logs kill the
+lower terms by the separate zero norms. This proves the needed
+stability for mutually splitting original data without using
+the two-mark formula (3). It includes one transvection, whose
+single coordinate cannot inject the two known rational classes.
+It gives no automatic transport to mutually splitting labels
+from an arbitrary larger collection.
+
+More exactly, (4) only needs the positive descended class z to
+be nonzero, since y there is negative and \(y_w=0\) automatically.
+For (7) one rules out every positive transverse y independent of z
+with \(y_w=0\). A nonzero singular value ensures both requirements
+for *every* nonzero positive transverse y by reciprocity. For a
+nonzero finite z only the independent ones are excluded by this
+proof. If the two reductions coincide, the bracket on the diagonal
+pair of lifts \(v+\epsilon u,\ v-\epsilon u\) gives the symmetric
+expression \(\langle u,v'\rangle-\langle v,u'\rangle\) on two such
+inputs. Its commutator cannot be used as for independent classes.
+
+* Consequence for one moving prime
+:PROPERTIES:
+:ID: org:01a27cb7-d62c-746c-acc3-78369eb3ba5b
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+For two transvection marks use the mutually splitting correction.
+For one plane take the zero slope in (3). Thus a *single* nonzero
+projected moment at residual depth forces both transverse groups
+to vanish. Every ordinary finite class with zero evaluations
+at the marks belongs to the transverse group. In particular
+\(S_f^+\) injects into the two finite coordinates. Its two known
+rational classes are independent by [[file:../C1690/2026-12-15-detector.org][the detector argument]],
+so its dimension is exactly two. By the propagated-condition
+identification of [[file:../C1690/finite-moment.org][the finite argument]] and the k-decomposition,
+this would give corank two over the rationals, zero quotient
+by the divisible subgroup at 29, and zero 29-primary finite-condition
+Selmer group for the twist by 5. This implication uses no density
+lower bound. It requires an actual surviving graph, which the
+argument has not produced.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a27cb3-afd7-772c-90dd-10a71244478f
@@ -721,7 +973,10 @@ This proves (4).
   most \(1/29^2\) in each positive linear family by C1704.
   This bound uses the ordinary correction in (3). With that
   correction zero it is pointwise exclusion for all w.
-- In either case the ordinary and transverse plus obstructions
-  are separate. Old local zeros may be replaced by an exact
-  annihilator test. No residual Selmer dimension, alternating
-  scalar or surviving projected value has been computed here.
+- The second difference eliminates the remaining positive
+  transverse obstruction from a single survival hypothesis.
+  For a varying curve, the old local annihilator test still
+  applies to the density bound. The pointwise argument requires
+  the self-dual and lifting checks used above. No residual
+  Selmer dimension, alternating scalar or surviving projected
+  value has been computed here.
