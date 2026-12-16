@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1737
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1733 gives a strict residual ray class test at conductor exponent 86. Test this finite alternative to square detection with the 71 and 971 detectors and acyclic prime classes.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27f6c-06ff-755f-970e-39db679f4d75
 :ADDED: [2026-12-16 Wed 08:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 08:44]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1737 — Certify the degree-840 ray quotient for the rational rank-two upper bound
 #+date: 2026-12-16
@@ -37,9 +42,4 @@ Private notes/C1737 only. Seek an unconditional upper certificate on the charact
 :ADDED: [2026-12-16 Wed 08:15]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Test the local unit image, possible reflection and smaller field reductions. Seek a certified ordinary character bound. Document barriers and the remaining certificate if incomplete.
