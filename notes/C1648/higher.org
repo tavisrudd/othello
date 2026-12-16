@@ -141,6 +141,7 @@ for these files. Full text means all lines read.
 
 - notes/C1639/tame.org · full text · lines 1–232 · SHA-256
   ffdf6e8093d381f67af642b38053d78adf62cf26f1a77be80c0a0aa7d9ca3fb7
+  2026-12-16: this hash matches the version before 0ba67ae9d, which changed only work attribution.
 - notes/C1639/cycles.org · full text · lines 1–150 · SHA-256
   1c8c0c912496b8b1078cdd2c02ddcba593da57a9ded2504f8e85597d10e51c66
 

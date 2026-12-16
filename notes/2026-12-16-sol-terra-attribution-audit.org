@@ -17,6 +17,11 @@ which are separate models.
   =gpt-6.3-astra=. The records are corrected at 587e00a89.
 - 30 of the 57 inherited the parent's conversation. 27 of the 57 also
   worked on a card whose record credits them with a check.
+- A second round corrected 47 records that credit Sol or Terra with
+  writing, proposing or applying something. They link to 18 runs, 7 of
+  them new to the list above. All 18 used =gpt-6.3-astra=, and 11
+  inherited the parent's conversation. Tavis approved this round after
+  reading the first. It is commit 0ba67ae9d.
 - The one Luna task name is correct. Its two children, =sol_audit= and
   =terra_audit=, also ran Luna. I found no wrong Luna credit.
 
@@ -36,7 +41,8 @@ the work. Card checklists link here instead.
 
 I changed "independently" to "separately" where the run inherited the
 conversation or worked on the card. I kept it where a fresh run only
-checked. Fresh means that the run started without the parent's
+checked. The work credits use the same names and a section headed "Work
+attribution correction". Fresh means that the run started without the parent's
 conversation. It says nothing about what the launch prompt disclosed.
 
 * Runs by name and model
@@ -62,8 +68,9 @@ repository for credits.
 
 [[file:2026-12-16-sol-terra-attribution-audit.tsv][The TSV]] has one row per thread. It gives the parent and child IDs, the
 model, the context, the model requested at launch, the transcript path
-relative to =~/.codex= and the relevant line numbers. The last two columns
-give the reviewed cards the run also worked on and the corrected records.
+relative to =~/.codex= and the relevant line numbers. The last three
+columns give the reviewed cards the run also worked on, the corrected
+review records and the corrected work records.
 Its =kind= column separates task names, launch prompts and two near names,
 =solmax= and =terraeven=.
 
@@ -77,6 +84,7 @@ git show 587e00a89 -- notes/C1730/2026-12-16-quintic.org
 
 It checks identity, model, context and launch arguments against the raw
 transcripts, and that each corrected record names its run or links here.
+It also checks the recorded file hashes listed under Limits.
 It does not check that a run did the review a sentence describes.
 
 * Limits
@@ -93,8 +101,10 @@ It does not check that a run did the review a sentence describes.
   text from PDFs. Deleted or remote transcripts are out of reach.
 - Two commit subjects mention Sol, 88b365a8e and 767bcbe69. Both refer
   to real Sol runs.
-- Some research notes record SHA-256 hashes of files corrected here. Those
-  in C1565 and C1674 match the versions before 587e00a89.
+- Five research notes record SHA-256 hashes of files corrected here. I kept
+  the hashes and added a dated line to each note naming the commit before
+  which its hash matches. The notes are [[file:C1565/literature.org][C1565 literature]],
+  [[file:C1565/overlap.org][C1565 overlap]], [[file:C1648/higher.org][C1648 higher]], [[file:C1674/labesse.org][C1674 labesse]] and [[file:C1674/peng.org][C1674 peng]].
 - I left the archive logs, card logs, quoted requests, filenames and the open
   checklist item in [[file:C1736/index.org][C1736]]. The C1688 closing note and its
   copy in the cubic-threefolds archive log still say "Sol and Terra
@@ -110,11 +120,11 @@ that may be right or wrong.
 - C1468 · [[file:C1468/2026-12-12-release.org][2026-12-12-release.org]]
 - main · [[file:main/2026-12-12-five-sample-e-return.md][2026-12-12-five-sample-e-return.md]], [[file:main/2026-12-12-older-results-review.md][2026-12-12-older-results-review.md]]
 
-* Credits for work, unchanged
+* Corrected work credits
 
-These credit Sol or Terra with writing, proposing or applying something.
-They are not review credits, so I left them. The runs I found for them
-used Astra, so the names are wrong here too.
+Corrected at 0ba67ae9d. Every one linked to a run. For records that the
+parent session committed, the link rests on the name, the run's messages
+or activity on the card, and timing.
 
 - C1439 · [[file:C1439/2026-12-11-c1439-cross-field-checks.md][2026-12-11-c1439-cross-field-checks.md]]
 - C1445 · [[file:C1445/2026-12-12-adelic-closure.md][2026-12-12-adelic-closure.md]], [[file:C1445/2026-12-12-distribution-v0.7.0.md][2026-12-12-distribution-v0.7.0.md]], [[file:C1445/2026-12-12-nilpotent-congruences.md][2026-12-12-nilpotent-congruences.md]]
@@ -169,7 +179,9 @@ The matching runs used the named model.
 - C1600 · [[file:C1600/proof.org][proof.org]], [[file:C1600/seed.org][seed.org]]
 - C1670 · [[file:C1670/audit.org][audit.org]], [[file:C1670/index.org][index.org]]
 
-* Corrected records
+* Corrected review credits
+
+Corrected at 587e00a89.
 
 - C1014 · [[file:C1014/sol-retrospective.org][sol-retrospective.org]]
 - C1445 · [[file:C1445/2026-12-12-seven-surface-and-two.md][2026-12-12-seven-surface-and-two.md]], [[file:C1445/editorial-evidence.md][editorial-evidence.md]]

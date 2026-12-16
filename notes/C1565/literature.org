@@ -135,6 +135,7 @@ edition is assessed. The scope of each partial read is listed.
   revision =9dec69944cf8a322e58bbcc9eb6b38a1f3928364=, read directly
   from the workspace. Reconstruction lemma and raised-level use.
   SHA-256 =9cbcfdab6e3d942abbcef99f37de8b277b5dded3b7157acdae6dd4b9cbf4b91a=.
+  2026-12-16: this hash matches the version before 587e00a89, which changed only reviewer attribution.
 - [B] Calegari and Gee, [[https://arxiv.org/pdf/1104.4827][Irreducibility of automorphic Galois representations of GL(n), n at most 5]].
   Read depth =partial=. =arXiv:1104.4827= v2. Section 4,
   Definition 4.2, Lemma 4.3 statement and start of proof, Corollary

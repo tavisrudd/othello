@@ -4,13 +4,26 @@ Read-only. Prints counts and never prints message text.
 """
 
 import csv
+import hashlib
 import json
 import re
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
 NOTES = Path(__file__).parent
 ROOT = Path.home() / ".codex"
+# Notes that record the hash of a file before its attribution was corrected.
+HASHED = (
+    ("587e00a89", "C1554/discriminant.org", "C1565/literature.org"),
+    ("587e00a89", "C1554/discriminant.org", "C1565/overlap.org"),
+    ("587e00a89", "C1554/hyperbolic-descent.org", "C1674/labesse.org"),
+    ("587e00a89", "C1555/descent-disposition.org", "C1674/labesse.org"),
+    ("587e00a89", "C1554/2026-12-14-direct-reduction.org", "C1674/peng.org"),
+    ("587e00a89", "C1554/hypotheses.org", "C1674/peng.org"),
+    ("587e00a89", "C1554/reconstruction.org", "C1674/peng.org"),
+    ("0ba67ae9d", "C1639/tame.org", "C1648/higher.org"),
+)
 TAGS = ('"session_meta"', '"turn_context"', '"token_usage_record"')
 
 
@@ -70,27 +83,40 @@ def check_spawns(parent, rows):
     check(not wanted, parent)
 
 
+def check_hashes():
+    for commit, name, note in HASHED:
+        old = subprocess.run(["git", "show", f"{commit}^:./{name}"],
+                             cwd=NOTES, capture_output=True, check=True).stdout
+        text = (NOTES / note).read_text()
+        check(hashlib.sha256(old).hexdigest() in text, f"{note} {name}")
+        check(f"before {commit}" in text, f"{note} {name}")
+
+
 def main():
     with Path(__file__).with_suffix(".tsv").open() as source:
         rows = list(csv.DictReader(source, delimiter="\t"))
     check(len(rows) == len({r["child"] for r in rows}), "duplicate run")
     parents = defaultdict(list)
-    corrected = set()
+    corrected = {"corrected_records": set(), "work_records": set()}
     for row in rows:
         check_child(row)
         if row["spawn_line"]:
             parents[row["parent"]].append(row)
-        for name in row["corrected_records"].split():
-            check(row["match"] == "no", name)
-            text = (NOTES / name).read_text()
-            token = "sol-terra-attribution-audit.org"
-            if not name.endswith("/index.org"):
-                token = row["child"]
-            check(token in text, f"{name} {row['child']}")
-            corrected.add(name)
+        for column, names in corrected.items():
+            for name in row[column].split():
+                check(row["match"] == "no", name)
+                text = (NOTES / name).read_text()
+                token = "sol-terra-attribution-audit.org"
+                if not name.endswith("/index.org"):
+                    token = row["child"]
+                check(token in text, f"{name} {row['child']}")
+                names.add(name)
     for parent, group in parents.items():
         check_spawns(parent, group)
-    print("Verified", len(rows), "threads and", len(corrected), "corrected records")
+    check_hashes()
+    print("Verified", len(rows), "threads")
+    for column, names in corrected.items():
+        print(column, len(names))
     for key, n in sorted(Counter((r["kind"], r["name"], r["model"], r["context"]) for r in rows).items()):
         print(n, *key)
 

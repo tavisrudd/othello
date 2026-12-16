@@ -144,3 +144,4 @@ assessment. The separation with D treated separately is my deduction.
   SHA-256 e53394a7a8b2d731432c369dfb285188fe0f1233118bfc99a81f094b7b0f1dc9.
 - Partial. notes/C1555/descent-disposition.org, lines 29–70,
   SHA-256 c2cee9b9d71c1183117e3f021c8739624b591e724b42dd24f8856608d562fbe8.
+- 2026-12-16: the hashes for hyperbolic-descent.org and descent-disposition.org match the versions before 587e00a89, which changed only reviewer attribution.

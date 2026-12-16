@@ -287,3 +287,4 @@ ledger or publication surface was changed.
   (closing lines checked in the synthesis), at repository commit
   =9dec69944cf8a322e58bbcc9eb6b38a1f3928364=.
   SHA-256 =9cbcfdab6e3d942abbcef99f37de8b277b5dded3b7157acdae6dd4b9cbf4b91a=.
+  2026-12-16: this hash matches the version before 587e00a89, which changed only reviewer attribution.

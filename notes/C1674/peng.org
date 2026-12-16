@@ -171,6 +171,7 @@ Local checkout under notes/C1554, Git versions and file SHA-256.
 - reconstruction.org a96a57990, partial, 1–181, Hodge lines,
   disconnected groups and the simple rank-seven case.
   d980f13ce5ce2051d6ba18bfa64fbe9e12ac0cae32e93a94b6373997de0d9620
+- 2026-12-16: the hashes for 2026-12-14-direct-reduction.org, hypotheses.org and reconstruction.org match the versions before 587e00a89, which changed only reviewer attribution.
 
 Web search, 2026-12-15, medium response, returned URL blocks /
 screened leading blocks including duplicates. Screened first-line
