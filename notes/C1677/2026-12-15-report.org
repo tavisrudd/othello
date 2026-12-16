@@ -142,8 +142,11 @@ descent pairs overlap in 3 and exhaust 3, −11 and −33.
 :ADDED: [2026-12-15 Tue 17:04]
 :END:
 
-The [[file:combined-referee.org][first combined review]] led to the stronger transfer
-and geometry checks. The [[file:final-referee.org][fresh final review]] found no
+The [[file:combined-referee.org][first combined review]] raised two issues. Apply
+the fixed-lift test on every contributing full finite isotype,
+then descend the sum. For the return transfer, use LTXZZ
+deformation 2.3.3(1) on the single regular conjugate self-dual
+cusp before invoking the tempered local calculations. The [[file:final-referee.org][fresh final review]] found no
 additional conjectural hypothesis in the assembled proof
 and requested substantial exposition work for publication.
 The [[file:tail-referee.org][separate extension review]] accepted the finite-layer
@@ -187,8 +190,9 @@ closeout tested which choices carry arithmetic information.
    Settled without joint residual independence.
 3. Which losses are forced? The local loss can be removed
    for a suitable tail. The model evaluation obstruction in
-   law.org can exceed what the graph sees. No equality of
-   those losses was proved. Computing a minimal period and
+   law.org bounds what the graph sees. Neither equality nor
+   strict inequality has been shown for the example.
+   Computing a minimal period and
    the polarized adjoint lengths would be needed to test
    whether the companion groups actually vanish integrally.
 4. Why does the number two persist at seven? The two
