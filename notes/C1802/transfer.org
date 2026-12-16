@@ -1,0 +1,166 @@
+#+title: Quadratic transfer in a coefficient progression
+#+date: 2026-12-16
+
+* Assertion
+:PROPERTIES:
+:ID: org:01a28130-b1fb-70e7-b1dd-dcb3c710a281
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Let ℓ be a prime congruent to 1 modulo 13 and −1 modulo 120.
+Let E/Q be non-CM, good at ℓ with full image on E[ℓ], and M/Q
+imaginary quadratic unramified at ℓ. Put T=Sym⁵ T_ℓ(E)(−2),
+V=T⊗Q_ℓ. Then the proposed extension of the implication is
+\[
+ L(\operatorname{Sym}^5 E,3)
+ L(\operatorname{Sym}^5 E\otimes\chi_M,3)\ne0
+ \quad\Longrightarrow\quad H^1_f(M,V)=H^1_f(M,T)=0 .
+\]
+Integral finite conditions are inverse images of the rational ones.
+The conclusion makes no assertion about the group with V/T coefficients.
+This is a private proof by adaptation of the *proof* of Theorem 6.19
+in sym5-fano-selmer v0.10.0 (263d985c330cec2e0a3d1120db76141d30205bad).
+That theorem is only stated at 29. Section stems refer to its sources.
+Detailed checks for this proof are [[file:period.org][the definite period]], [[file:geometry.org][the geometric comparison]],
+[[file:odd.org][the odd functional]] and [[file:loss.org][the adjoint and local argument]].
+They retain the indicated arguments of §§6b–6f and their imports.
+
+* Field, class and period
+:PROPERTIES:
+:ID: org:01a28130-b1fb-70e7-b1dd-dcb263403578
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Take E alone in odd-symmetric-nonvanishing Theorem 1.1
+(thm:common-tail, source 2ac99101d). The two hypotheses are its
+seeds at the unitary centre with exponent five. The order prime
+is admissible by full image. Take a layer k of degree ℓ past both
+thresholds and the threshold for splitting every prime dividing
+2ℓ N_E disc(M). Thus F=kM is abelian and unramified at ℓ, and
+all 2ℓ factors for F are nonzero. Here ℓ≥599 by the congruences.
+
+The closed elliptic commutator surjects onto SL₂(F_ℓ). In any
+lift of an elementary transvection 1+N, taking the ℓ-th power
+gives 1+ℓN modulo ℓ² by the degree-two insertion sum in 06f.
+Conjugates span the trace-zero Lie algebra and iteration gives
+every congruence quotient. This commutator survives restriction
+to F and the determinant stays onto since F is unramified at ℓ.
+We have full integral image over F, hence disjointness from
+the elliptic division tower and absolute irreducibility on
+the symmetric fifth over F(μ_ℓ).
+
+Assume a nonzero rational finite class. Clear denominators
+and divide to obtain an integral class primitive over Q, using
+compactness of correcting vectors as in 06f. The residual minus
+identity kills invariants over F, so restriction to F is injective
+in H¹ modulo ℓ by inflation–restriction. Thus the same class z
+is primitive over F even though ℓ divides the degree. Work over
+k with this class restricted from Q, without averaging over k.
+
+By the period argument, cyclic lifting gives the regular algebraic
+conjugate self-dual cusp Π₀ over F with nonzero central value.
+Use a single definite projection and the same outside support at
+every depth. Choose t>max(1000,2(ℓ+9)+1) completely split in F
+outside the fixed exceptions with elliptic Frobenius scalar of
+order 13. The residual determinant t then has order 13. Impose
+the primitive type at *all* places of k over t. The six primitive
+inertia characters of order t⁶−1 remain distinct, since 13
+divides none of 1,…,6. Both local splittings of M at ℓ are
+covered separately in the period argument. Fix the coefficient
+DVR O and the integral nonzero period of valuation a′ before n,w.
+
+* Affine and odd prescriptions at the moving place
+:PROPERTIES:
+:ID: org:01a28130-b1fb-70e7-b1dd-dcb1d685b527
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Write e=v_ϖ(ℓ), n≥1, m=en, u=1+ℓⁿ, and let α lift a generator a
+of F_ℓ^× by Teichmüller. Over k outside G_F prescribe the elliptic
+matrix u diag(α³,α²) modulo ℓ^{n+1}. On the elliptic kernel over
+F the translations of z fill T/ℓⁿ. Otherwise modulo ℓ the class
+inflates from a group whose central −I kills H¹, using absolute
+simplicity to exclude every proper nonzero image. Apply Nakayama.
+The prescribed action on the last monomial is u, one mod ℓⁿ,
+so varying the lift changes its squared cocycle coordinate by
+twice an arbitrary value. Prescribe a generator. Freeze both
+actions using the joint kernel normal over k.
+
+The odd comparison of 06b-packets is polarized. On the joint
+kernel its residual image contains the six inertial lines with
+primitive diagonal generator: inertia at t is trivial on the
+affine data. A Frobenius at t raised to 13ℓʲ for large j lies
+in that kernel and still cycles the lines. Apply the proof of
+lem:spectral-square with F_ℓ in place of F₂₉. For the product
+of the discriminant and the ℓ−1 evaluations the Laurent bound
+is ℓ+9 per variable. The difference bound is 2(ℓ+9)<t−1,
+so the absolute value of the base-t difference is below t⁶−1
+and a collision forces every digit to vanish. The torus, block
+and Sylow argument is unchanged in dimension six. Adjust within
+the kernel to make the six odd roots distinct outside F_ℓ.
+
+Chebotarev over k supplies a degree-one place above a rational
+prime p split in k and inert in M, off the fixed support.
+At the place w of F, q=p². On T the prescribed roots modulo
+ℓ^{n+1} are u²α^{2i}, 0≤i≤5, and q reduces at that precision
+to u⁴α¹⁰. Both extreme determinant valuations are m since
+u²−1 and u⁴−u² have ℓ-valuation n. The unramified coordinate
+is primitive. Both a² and a¹⁰ have order (ℓ−1)/2 divisible by
+13. Among the six residual roots the ratio q occurs only from
+first to last. The powers qʲ−1 for 1≤j≤7 are units. Dividing
+by p gives a^{±1}, a^{±3}, a^{±5}, omitting ±1 with just one
+pair p^{±1}. The six noncentral odd roots avoid the prime
+field, leaving just the singleton tensor match.
+
+* Integral comparison and descent
+:PROPERTIES:
+:ID: org:01a28130-b1fb-70e7-b1dd-dcb0b0d8488d
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Use the period and geometry checks for the two concentration
+steps and the split polynomial. At the auxiliary split test
+primes the local degrees are one. Keep the common multiplier
+and the M-line. Use all ℓ real places for the first descent,
+and ℓ−1 compact places and one distinguished place in the
+raised data. Keep the other ℓ−1 places above p good. Use
+the direct evaluation of the even incidence scalar in
+06c-incidence and the same odd units as in 06c-odd. The odd
+argument gives an integral invariant functional. The scalar
+for the seven translates has order t−1, coming from the
+inertial generator raised to (t⁶−1)/(t−1).
+
+In 06c-deformation retain the normalizer argument in full.
+Use the section C_ℓ ⋊ C₁₃ from translations and diag(λ,λ⁻¹)
+for λ of order 13, acting by λ². Lifting the Sylow subgroup
+to the torus normalizer, its preimage centralizes the torus
+by the six-weight bound. The central commutator test uses
+ℓ>6. The collision estimate is 21/ℓ<1, and 13 does not
+divide 6!, excluding the quotient action on the characters.
+The six-weight interpolation uses ℓ−1 values. For determinant d
+use ratio c=a² for square d and a otherwise, and take b²=d/c.
+Then diag(cb,b) has ratio of order (ℓ−1)/2 or ℓ−1. The six
+successive powers have a unique member without predecessor,
+so no nonidentity scalar preserves them. This gives the same
+multiplicity and generic discriminant tests. The six-translate
+determinant (5!)⁶ is a unit. The moving tame relation therefore
+leaves the single entry x and Zx=0 just as in 06c-deformation.
+
+Now use the fixed loss argument. The same adjoint groups after
+killing x provide a finite bound h₀ at every level. With b′
+killing the fixed bad localizations away from ℓ, choose n with
+en>a′+h₀+eb′. The boundary estimate and global coefficient map
+give a class with invariant of valuation a′+h₀+eb′ at w against
+ℓ^{b′}z. A single additive character detects this invariant.
+The pairing over Z_ℓ vanishes at every place above ℓ, and all
+other terms vanish by unramified isotropy or the fixed annihilation.
+This contradicts global reciprocity.
+
+Apply the rational result again to the quadratic twist. It keeps
+good reduction at ℓ, the derived residual image over M and the
+full determinant. Oddness exchanges the two factors. Restriction
+and corestriction identify these two rational finite groups with
+the two eigenspaces over M, by functoriality of the unramified
+and crystalline conditions and invertibility of two. The residual
+minus identity over M excludes invariants of V/T, proving the
+integral assertion as well.
