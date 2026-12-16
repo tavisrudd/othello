@@ -1,0 +1,92 @@
+#+title: sym5-fano-family · attaining the division degree
+#+date: 2026-12-15
+
+* Statement and scope
+
+At b9e21b9f3 compare papers/sym5-fano-family/sym5_fano_family.tex
+1250–1254, stopping after “gives integral cocycles there.” The next
+sentence starts on the same line. The two selected proof fragments
+remain fragments. The new result lives under
+=TavisRudd.Papers.Sym5FanoFamily= in the paper-local package.
+
+=Sharp.sharp_degree= takes the arithmetic representation, scalar
+lift, irreducibility and fixed-line data, comparison maps, lattice
+basis with independent residual classes and s = p^(a+d) as inputs.
+It constructs a finite intermediate field K in the given Galois
+extension Ω/ℚ, proves [K:ℚ] = s⁶, identifies its fixing subgroup and
+gives both continuous divisions. For each finite intermediate field
+L with integral divided classes, [K:ℚ] divides [L:ℚ]. This last
+statement uses ordinary group cohomology, so can be applied after
+forgetting continuity. The assertion concerns degrees only. There is
+no assertion that K is contained in every L.
+
+* Comparison
+
+- =Stabilizer.fiber_iff= proves that equality of residues at x and y
+  means x⁻¹y lies in the zero stabilizer. This implements the affine
+  orbit argument directly by identifying its fibers. The bijection
+  =cosets= and count =index= work without a normal stabilizer, in any
+  finite free rank and with either exponent possibly zero.
+- =ContinuousDivision.power_embedding= realizes the p-power image
+  as a closed subspace. The stabilizer is closed by taking preimages.
+  =exists_divided= chooses preimages uniquely, cancels p^a to prove
+  the cocycle identity and proves continuity via the embedding.
+  =integral= uses that witness for rational class equality.
+- =Realization.exists_field= gets compactness of the lattice from a
+  continuous surjection and uses the closed-subgroup form of infinite
+  Galois correspondence. The computed positive finrank implies that
+  the constructed extension is finite. =Sharp.sharp_degree= combines
+  this with =Lift.integral_image= and =Division.degree_dvd=.
+
+* Evidence and reviewers
+
+Guarded leaf runs (prefix 20261216-) were 032623-476d9c56,
+032716-99834b4e, 032737-b882cd16 and 032801-6e20c63a. The aggregate
+032818-1f344881 gave 51 complete types and exact axiom lists. All 38
+previous pairs still match. The diagonal control has no axioms and
+the remaining 50 use precisely propext, Classical.choice and Quot.sound.
+No project axiom was needed.
+
+Sol and Terra both passed the frozen mathematics at 325e8d754.
+Sol's clarification in the docstring of Divided was rechecked with
+both affected leaves and both reviewer targets in 032901-0505f789.
+Terra checked the coset orientation, index, continuity and same-line
+boundary in the comparison suite. Fresh Astra recommended acceptance
+of b9e21b9f3 with an optional wording improvement on competing fields,
+now applied in lean/README.md at 8d5aea7c6. Reviews were by inspection.
+
+From the paper directory run the following after the guarded command
+in lean/README.md with AXIOM_LOG set to the fresh audit stdout.
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+* Clean replay and disposition
+
+20261216-033013-5b5e216e began with git archive of b9e21b9f3
+(companion and TeX only). The README recipe used --foreground 45
+--quiet-wait 240 and queue await. Required pinned cache restoration,
+both targets, the trace gate, both comparisons, both reader views and
+18 test groups passed. The manuscript hash remains
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+The only subsequent package change was the README clarification.
+Both Make targets passed against this clean log.
+
+* Mystery ledger
+
+The ej + tt pass checked where the full kernel enters and whether
+more topology is required.
+
+- Settled. Attainment only needs simultaneous values on the ambient
+  group. The kernel condition enters the competing degree argument,
+  where the rational coboundary must vanish. Finite index alone was
+  never used to infer closedness.
+- Settled. One surjective cocycle already proves compactness of T.
+  Thus the two closed embeddings supply continuous division without
+  additional hypotheses on the quotient topology.
+- [[file:../C1714/index.org][C1714]] owns exclusion of further integral directions. Test each
+  coordinate on the intersection with the full kernel. The arithmetic
+  inputs and choice of elementary-divisor coordinates remain external.
+  No other unresolved issue or incidental discovery for this step.

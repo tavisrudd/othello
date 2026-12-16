@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1713
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1709 proves the lower bound. Continue thm:division-degree at the converse construction, through the two integral cocycles.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 20:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 20:39]
+  Note: Constructed the field and continuous divisions. Clean replay, 51 exact inventories and named reviews passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,28 +46,35 @@ Realize the sharp division degree by a stabilizer field in sym5-fano-family
 
 Own notes/C1713 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Realize the sharp division degree by a stabilizer field in sym5-fano-family
+* DONE Realize the sharp division degree by a stabilizer field in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27cd9-60af-7712-8ab7-d9f06e7886dd
 :ADDED: [2026-12-15 Tue 20:15]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:39] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 At sym5_fano_family.tex:1250–1254 prove attainment for the two
 chosen directions under the arithmetic inputs of [[file:../C1709/index.org][C1709]].
 Leave the exclusion of additional directions to the next step.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+- [X] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
   Reuse TavisRudd.Papers.Sym5FanoFamily and the existing pinned package.
-- [ ] Define the affine zero stabilizer for both reductions. Identify
+- [X] Define the affine zero stabilizer for both reductions. Identify
   its left cosets with pairs of residue classes using the cocycle law
   and joint surjectivity. Do not assume a normal stabilizer.
-- [ ] Prove closedness and construct an actual finite intermediate
+- [X] Prove closedness and construct an actual finite intermediate
   field of degree s⁶, including zero exponents. Show that dividing
   gives continuous integral cocycles and the C1709 class equalities.
-- [ ] Guarded leaves, aggregate and clean replay. Extend PaperFacing
+- [X] Guarded leaves, aggregate and clean replay. Extend PaperFacing
   and Verification.AxiomAudit, compare each type and axiom list, apply
   notes/formal-annotation-conventions.md and test passage drift.
   Keep thm:division-degree a fragment with explicit inputs.
-- [ ] Sol and Terra review frozen math. Resolve and recheck. Fresh
+- [X] Sol and Terra review frozen math. Resolve and recheck. Fresh
   Astra or Fable for cold journal reports per C1681. Record replay
   evidence, dispositions, ej + tt and mystery ledger. c check and commit.
+
+[[file:2026-12-15-stabilizer.org][Sharp degree via the stabilizer field]].
