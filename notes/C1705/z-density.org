@@ -1,0 +1,121 @@
+#+title: C1705 | A positive proportion of double zeros on the full modular curve
+#+date: 2026-12-15
+
+* Claim and dependencies
+:PROPERTIES:
+:ID: org:01a27cc3-9aa7-721a-a6eb-d15bdf7901af
+:ADDED: [2026-12-15 Tue 19:52]
+:END:
+
+Subject to the comparison and imported results in =sym5-fano-selmer=
+as applied in [[file:central.org][the single-companion argument]], there are
+\(\gg H^2\) rational \(z\in U'\) of height at most H such that
+\[
+ \begin{split}
+  w(\mathrm{Sym}^5 E_z)&=+1,\qquad
+  \operatorname{ord}_{s=3}L(\mathrm{Sym}^5 E_z,s)\ge 2,\\
+  \dim H^1_f(\mathbf Q,V_{z,29})&\ge1 .
+ \end{split}
+\]
+Here \(E_z\) and \(U'\) are as in =sym5-fano-family=. The count
+even holds for distinct j-invariants by the degree-four j-map.
+Positive proportion means positive lower density. We give no
+effective starting height. The coefficient prime is 29 throughout.
+There is no twist nonvanishing assumption in this statement.
+
+* Put the Fricke involution in a square
+:PROPERTIES:
+:ID: org:01a27cc3-9aa7-721a-a6eb-d15a28b517ed
+:ADDED: [2026-12-15 Tue 19:52]
+:END:
+
+Take \(z=27x/y\) with x,y in \([X,2X]\), coprime, squarefree,
+and both congruent to 1 modulo a fixed large multiple m of
+\(2\cdot3\cdot5\cdot11\cdot29\). Here m is just a modulus,
+independent of the divisor of the family classes. Then
+\[
+ z'=729/z=27y/x,\qquad
+ 5<z,z'<729/5,\qquad \delta(z)=(5z-729)/(z-5)<0 .
+\]
+This box is invariant under swapping the two coordinates.
+Both parameters are 27 modulo 29. Their elliptic models have
+good reduction at 29 by the discriminant formula, and \(\delta\)
+is a unit there. At the remaining small places take m sufficiently
+divisible to apply [[file:z-sign.org][the sign calculation]] at \((a,b)=(27x,y)\).
+We obtain, for a constant \(\sigma=\pm1\),
+\[
+        w_z=w_{z'}=\sigma\,\mu(x)\mu(y).
+\]
+No evaluation of the constant is needed. Exclude the finite
+exceptional sets of [[file:z-affine.org][the direct torsor]] and [[file:z-linear.org][the linear image]]
+and their Fricke partners, including parameters outside \(U'\).
+This costs \(O(1)\) primitive pairs. The full image excludes CM.
+
+* No polynomial parity conjecture
+:PROPERTIES:
+:ID: org:01a27cc3-9aa7-721a-a6eb-d15932f192bf
+:ADDED: [2026-12-15 Tue 19:52]
+:END:
+
+The total number of pairs before excluding the finite exceptions is
+\[
+   \frac{X^2}{m^2}\prod_{p\nmid m}(1-3/p^2+2/p^3)+o(X^2).
+\]
+Indeed modulo \(p^2\) allow either two units or exactly one entry
+of valuation one and the other a unit. For the tail beyond Y,
+the pairs with a square divisor in either coordinate are
+\(O(X^2/Y+X^{3/2})\) by counting multiples up to \(2X\).
+The remaining shared prime divisors cost \(O(X^2/Y)\) by
+\(\sum_{p>Y}\lfloor2X/p\rfloor^2\). Truncate first and then
+let Y grow. The product is positive.
+
+The signed sum with weight \(\mu(x)\mu(y)\) is \(o(X^2)\).
+The Möbius factors already impose squarefreeness. Excluding
+common prime divisors through Y leaves finitely many products of
+one-variable sums over residue classes for a fixed modulus.
+Each is \(o(X)\) by finite Fourier expansion and
+[[https://www.math.tecnico.ulisboa.pt/~czaja/ISEM/22internetseminar201819.pdf#page=155][Davenport's estimate, Theorem 13.2]], or the prime number theorem
+for the Möbius function in fixed progressions. The same tail
+bound suffices. Thus asymptotically half the pairs give two
+positive signs, for either value of the unknown constant.
+
+* Why one member vanishes
+:PROPERTIES:
+:ID: org:01a27cc3-9aa7-721a-a6eb-d158fe2088bd
+:ADDED: [2026-12-15 Tue 19:52]
+:END:
+
+Take those positive pairs. The direct Selmer class is nonzero
+and the elliptic image is full at 29. Apply the single-companion
+argument with the *imaginary* field \(\mathbf Q(\sqrt{\delta(z)})\).
+The rational 3-isogeny of =prop:zline-fricke= identifies the
+quadratic twist with the reciprocal curve up to isogeny. Hence
+\[
+             L(\mathrm{Sym}^5 E_z,3)
+             L(\mathrm{Sym}^5 E_{z'},3)=0 .
+\]
+Both functional equations have positive sign, so at least one
+order is at least two. This is the only use of the analytic
+vanishing argument. It cannot select which factor vanishes.
+Every unordered pair therefore supplies at least one parameter,
+and reduced fractions \(27x/y\) are injective in the primitive
+ordered pairs. Both heights are at most \(54X\). Take \(X=H/54\).
+In particular the lower asymptotic fraction of *all* the pairs
+in this restricted square giving the conclusion in the direct
+orientation is at least one quarter.
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27cc3-9aa7-721a-a6eb-d157941f76f7
+:ADDED: [2026-12-15 Tue 19:52]
+:END:
+
+The squarefree restriction was used only on the two independent
+cusp variables. On the original u-line their product is constrained
+by a quartic binary form. The box above even has \(\delta<0\),
+so it contains no rational u. This result is about the full
+modular curve and implies neither a positive proportion on the
+u-line nor an analytic upper bound nor a second independent
+rational class on the winning member. Over the imaginary quadratic
+field the two sign classes are independent and the base-change
+order is at least two on the entire positive-sign subfamily.
