@@ -57,7 +57,9 @@ cyclotomic tower. Over the cyclotomic residual extension SL₂ still
 acts absolutely irreducibly on the fifth power, since 5 < 89.
 The pairing uses only the invertibility of 5! here.
 
-Suppose the two central factors are nonzero. Use the common-tail
+Suppose the two central factors are nonzero. At each twist
+\(L_{\rm arith}(s)=L_{\rm unitary}(s-5/2)\), so our value at
+three is the unitary seed at one half. Use the common-tail
 theorem of odd-symmetric-nonvanishing with the original curve,
 exponent five and the two seeds 1 and \(\chi_{-8}\). Choose one
 sufficiently late cyclic real field k of degree 89 splitting
