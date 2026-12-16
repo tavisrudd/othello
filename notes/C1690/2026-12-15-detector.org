@@ -55,7 +55,8 @@ g++ -std=c++17 -O3 -Wall -Wextra -Werror "$d/star.cpp" -o "$tmp/star"
 choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/star.py" "$tmp/star" >"$tmp/result.json"
 cmp "$tmp/result.json" "$d/check29.json"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/replay.py" "$tmp/result.json"
+choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/replay.py" "$tmp/result.json" >"$tmp/replay.out"
+cmp "$tmp/replay.out" "$d/replay.out"
 #+end_src
 
 The final command is the longer independent comparison. The
@@ -136,7 +137,12 @@ eligibility assertion changed to 29. The second reference
 test uses the paper's NumPy enumeration, a reversed basis,
 the other edge representatives and Sage elliptic arithmetic
 on the four coordinates needed for B at 971, at both signs.
-It shares the geometric models. The certificate trusts these
+The comparison completed successfully with no stderr. All eight
+counts and logs at 971 (B, two markings) and all four full
+markings at 71 agree. The input was byte-identical to check29.json.
+The twelve lines in [[file:replay.out][replay.out]] have SHA-256
+=5d6cc433b05bb4d3d3c0c1ce254c2edff3b7600eef3ab0c84eefcc395065e08b=.
+This replay shares the geometric models. The certificate trusts these
 models, the §3 arithmetic diagonal, Sage, C++ integer and
 field arithmetic, and the group-theoretic interpretation.
 There is no proof-assistant coverage of this new computation.
