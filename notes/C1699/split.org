@@ -1,0 +1,205 @@
+#+title: C1699 · Split comparison at a prescribed marked prime
+#+date: 2026-12-15
+
+* Quantifiers
+:PROPERTIES:
+:ID: org:01a27c90-9adb-77f2-b232-6670111064ff
+:ADDED: [2026-12-15 Tue 18:56]
+:END:
+
+Fix one of the two rational primes Q in
+[[file:../C1690/two-place.org][the criterion]]. Require Q odd, completely split in the CM field,
+outside the fixed bad set (including 29), with hyperspecial
+product level there. For every moving level away from Q the
+polynomial of [[file:../../papers/sym5-fano-selmer/sections/06b-packets.tex][the packet comparison]] holds at Q itself. Its
+statement with a cofinite set depending on the level would
+not imply this. Here is a local replacement for the
+spreading-out paragraph of its proof. All refinements in
+this argument are on rational cohomology only.
+
+* A fine model at Q
+:PROPERTIES:
+:ID: org:01a27c90-9adb-77f2-b232-666f8946e28c
+:ADDED: [2026-12-15 Tue 18:56]
+:END:
+
+Work at the prime of the reflex field specified by the
+distinguished embedding, over the completed base \(\mathbf Z_Q\).
+Use the augmented group of that proof, with endomorphism
+algebra \(F'\times M\) and representation \(V\oplus M\),
+where \(M=\mathbf Q(\sqrt{-33})\). The action is
+\((g,s)\mapsto(sg,s)\). Use its positive trace forms with
+self-dual Q-lattices as in the local good reduction argument.
+In each summand choose a rational symplectic basis spanning
+the given local lattice at Q. Indeed symplectic elimination
+over \(\mathbf Z_{(Q)}\) applies to the intersection with
+the rational space. The global lattice spanned over the
+integers is principally polarized. The scalar orders
+preserving it form a product order O, stable under conjugation
+by self-duality, maximal at Q by localization. The closure
+of the group in the symplectic similitudes is reductive
+there by the split centralizer description.
+
+Take the intersection with principal Siegel level D prime
+to Q, divisible enough to refine the given compact open off
+Q and sufficiently small for the integral model theorem.
+These intersections are cofinal away from Q by the closed
+embedding. They are products since trivial action on the
+line modulo D forces the same scalar on V to act trivially
+there (the scalar from the line must also preserve the
+V-lattice). More explicitly, if the scalar order on V is
+smaller, choose the line lattice to have the same or a
+smaller order on M before taking principal levels. On the
+line take the intersection of O on V with M as lattice,
+and rescale its alternating form by a positive rational to
+make it unimodular. This scale is a Q-unit for a locally
+unimodular starting form. The line order then acts on V
+integrally at every prime.
+
+The Siegel space records full symplectic level up to a
+varying pairing multiplier. In characteristic zero the
+fine data with O-action distinguish points. A polarized
+marked isomorphism respecting O is a rational Hodge
+similitude in the centralizer and the remaining finite
+ambiguity belongs to the level intersection. Here use the
+actual lattice and multiplier normalization of the packet
+proof, so the order acts by endomorphisms. Even forgetting
+the action is injective for D sufficiently large. Two
+possible images of a fixed order generator agree on D-torsion
+by the marking. Their difference is D times an endomorphism
+by quotienting by that torsion. The Rosati squared norm
+\(\operatorname{Tr}_{H_1}(u^\dagger u)\) of each image is
+fixed by the representation, while a nonzero difference
+has squared norm at least \(D^2\) by positivity and integrality.
+Take D larger than twice all generator norms. The generic
+map is a closed immersion by properness and injectivity
+on points and tangents (in the symmetric domains the
+Hodge filtration determines the point and the domain is
+the corresponding open flag subdomain).
+
+Use Madapusi Pera, =arXiv:1211.1731=, §4.1, Corollary 4.1.7
+and §§4.3.2–3. The adjoint has a compact real factor for
+the other embedding and no rational unipotents. Thus the
+normalization X in the Siegel construction is projective,
+smooth of relative dimension \(N-1\), finite over its
+Siegel image. The hypotheses on the principal lattice,
+closed reductive embedding and hyperspecial level are
+exactly the local choices above. The Siegel family pulls
+back to X. The generic O-action of the PEL description
+extends uniquely. For clarity, over a normal integral
+component take the closure of each generic graph. Along
+a trait with generic point above the generic base point,
+the homomorphism extends by the Néron property of good
+reduction. These limits agree at a given geometric base
+point on every prime-to-Q torsion group, since generic
+maps of finite étale schemes extend uniquely over a normal
+base. Hence they agree as homomorphisms by torsion density.
+Every point of the closure is reached by specialization
+of this kind (take a valuation from a normalized blowup
+at the point locally, allowing residue extension). The
+projection to the source abelian scheme is therefore
+proper quasi-finite birational, hence an isomorphism by
+normality. All relations extend by density.
+
+* Separation in the special fibre
+:PROPERTIES:
+:ID: org:01a27c90-9adb-77f2-b232-666e48d0921a
+:ADDED: [2026-12-15 Tue 18:56]
+:END:
+
+Keep the action in the data. The fine space Y over Siegel
+recording these endomorphisms, their ring relations and
+Rosati involution is separated and locally of finite type.
+Indeed use the open graph loci in the relative Hilbert
+schemes of the square for finitely many generators. Equality
+of maps is closed by the separated graph functor, also on
+the product source for the group law. The unit, relations
+and adjoint conditions use the same equalizers. One can
+restrict to the finitely many polynomials met on X.
+The resulting map \(X\to Y\) is proper by separatedness
+and finite by finiteness over Siegel.
+
+At a closed point in its image the relative tangent dimension
+of Y is at most \(N-1\). Here are details of the bound.
+The marking is étale and homomorphisms are rigid. A
+first-order deformation injects via Kodaira–Spencer into
+\[
+ H^1(A,T_A)=\operatorname{Lie}(A)\otimes H^1(A,\mathcal O_A).
+\]
+Indeed vanishing of the gluing cocycle trivializes the
+variety, translation restores the origin and rigidity
+restores its group structure. The polarization identifies
+the second factor with the first and forces symmetry.
+Equivalently the obstruction to lifting a polarizing line
+bundle is contraction with its first Chern class into
+\(H^2(\mathcal O_A)=\bigwedge^2 H^1(\mathcal O_A)\):
+on overlaps apply the gluing derivations to the logarithms
+(differentials \(du/u\)) of the transition functions.
+Contraction on invariant vectors is the differential of
+the polarization, so this is antisymmetrization. One may
+use the pullback of the Poincaré bundle along the graph
+of the polarization, giving twice this map, since Q is odd.
+Functoriality for the order says postcomposition on Lie
+agrees with pullback on \(H^1(\mathcal O_A)\), i.e. the
+conjugate action on the second Lie factor. Only mutually
+conjugate summands pair. The Lie ranks are constant on X
+by the split idempotents and equal
+\((N-1,1),(N,0),(1,0)\). Symmetry thus leaves only
+\((N-1)\cdot1\) parameters.
+
+Consequently the absolute embedding dimension is at most
+N, while the local dimension is at least N by the finite
+map from X. Hence the local ring of Y is regular. Over
+this local ring the finite map is birational, since every
+source component meeting the fibre has full dimension,
+and the characteristic-zero map is injective and generically
+separable. Normality makes it an isomorphism there. This
+proves separation, also at geometric nonclosed points by
+specialization of the finite map. No smoothness assertion
+about the entire moduli space for a nonmaximal order is
+needed.
+
+* Application to the two norms
+:PROPERTIES:
+:ID: org:01a27c90-9adb-77f2-b232-666d4e36dee3
+:ADDED: [2026-12-15 Tue 18:56]
+:END:
+
+The rest of the correspondence proof now works at this
+very Q. Diagonal CM points give generic ordinariness on
+each component. Horizontal subgroups are finite over the
+source by the one-dimensional formal factor, and transported
+level, polarization and O-action identify the target by
+the preceding paragraph. In particular the paired paths
+with identical kernel and multiplier have identical targets
+even on the marked family (relative Frobenius transports
+the prime-to-Q marking over the split residue field).
+The branch lengths \(Q^i,1\) cancel against the successive
+coefficients of the polynomial. Restrict to torus constants
+and use pullback and rational trace down the prime-to-Q
+level refinement, which commute with the Q correspondence.
+No integral trace denominator is incurred by this identity.
+
+On each detected six-dimensional system of
+[[file:../../papers/sym5-fano-selmer/sections/06c-deformation.tex][the joint trace algebra]], Frobenius at Q is cyclic. On the
+residual fifth symmetric power the fifth difference of the
+extreme monomial has coefficient \(5!\) times a fifth
+power of a nonzero entry, so a cyclic basis lifts. The
+monic degree-six annihilator is the characteristic
+polynomial, including on each simultaneous spherical
+eigenspace in the multiplicities (commuting spherical
+operators are semisimple on the rational automorphic
+decomposition). With the same Tate normalization on both
+sides its coefficients, jointly with the target, lie in
+\(S^+\) by the trace identities for powers one through
+six and Newton inversion. The top generator is invertible
+there by its unit residual value. Thus all spherical
+operators in [[file:norm.org][the partial norms]] on the even side are these
+trace-algebra elements by torsion-freeness. Omitting the
+marked primes from the original simple-spectrum generators
+does not affect density. The common coefficient map therefore
+intertwines them with the target character. On the odd side
+use the fixed global spherical eigenfunctional, with the
+adjoint convention of the norm proof. This removes the
+finite-list workaround for preassigned good primes under
+the fixed packet and level hypotheses.
