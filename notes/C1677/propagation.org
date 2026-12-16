@@ -1,0 +1,125 @@
+#+title: C1677 · Propagation of a rank drop by one minor
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27c28-5c7c-73b2-9e82-a8e184e6aa1f
+:ADDED: [2026-12-15 Tue 17:02]
+:END:
+
+Use the pro-7 subproduct in [[file:control.org][the exact character formula]],
+with the untwisted fifth power over the rationals. For a finite
+character ψ write \(r_\psi\) for its Selmer dimension, and
+\(h_\psi\) for the length of its finite discrete quotient Ш over
+the integers O of \(D=\mathbf Q_7(\psi)\). Thus h counts
+length with the minimal character coefficients. Take any
+finite product of the original factors through which ψ factors.
+Take any cyclic quotient H of order \(7^m\) of the remaining
+product. Then
+\[
+ \sum_{i=1}^m \max_{\operatorname{ord}(\theta)=7^i,\ \theta\in\widehat H}
+                  (r_{\psi\theta}-r_\psi)_+
+ \ \le\ h_\psi .
+\]
+Here the positive part is used. In particular a rank-zero
+character, if found, forces rank zero for *every* twist on H
+at all but at most \(h_\psi\) orders, independently of m.
+The exceptional orders can depend on H. The conclusion for
+a rank-one character is persistence of rank at most one at
+all but that many orders. This bounds exceptional orders
+within one cyclic quotient, not across unrelated quotients.
+
+* One presentation at finite level
+:PROPERTIES:
+:ID: org:01a27c28-5c7c-73b2-9e82-a8e0024e743d
+:ADDED: [2026-12-15 Tue 17:02]
+:END:
+
+Write G for the finite product supporting ψ. The layer L
+corresponding to \(G\times H\) has Selmer dual Y presented
+by two generators over \(\mathbf Z_7[G\times H]\), by
+[[file:control.org][control]]. Choose any finite list of generating relations,
+which exists by finiteness over \(\mathbf Z_7\). Evaluate the
+G entries at ψ, and represent each resulting entry by a
+polynomial in X for a generator of H, with coefficients in O.
+
+Evaluation at \(X=\theta(\mathrm{generator})\) presents the
+dual of the discrete group of \(\psi\theta\), up to a free
+rank-one coefficient factor. Indeed the invariants formula
+of the control proof holds over L even if the character has
+a kernel, and Pontryagin duality turns invariants into
+coinvariants. In the dual the coefficient factor is the
+integer dual of the coefficient ring, free of rank one
+over it since it is a fractional ideal in a local field.
+Its group action is inverse character, so the group elements
+on Y specialize at the character itself. Use the integers
+of the joint value field. Extension from a smaller character
+field preserves ranks. At X=1 use just O. Duality preserves
+the elementary divisor lengths of the finite quotient.
+
+* Counting roots
+:PROPERTIES:
+:ID: org:01a27c28-5c7c-73b2-9e82-a8df6cc3204e
+:ADDED: [2026-12-15 Tue 17:02]
+:END:
+
+Set \(b=2-r_\psi\). If b is zero the claim is automatic.
+At X=1 the relation matrix has rank b. Its b-minors generate
+the ideal of valuation \(h_\psi\) by Smith form. Choose one
+of this valuation and denote the corresponding polynomial
+minor by f. At any root ζ giving θ, a rank increase by u
+forces the square submatrix to have corank at least u.
+Consequently \((X-\zeta)^u\) divides f, by multilinearity
+after making u rows vanish at ζ over the coefficient field.
+
+For each i select a root giving the maximum \(u_i\) in
+the statement. Over D its orbit contains at least
+\(\varphi(7^i)/[D:\mathbf Q_7]\) roots since the full local
+cyclotomic degree is \(\varphi(7^i)\). Each has distance
+from 1 of valuation \(1/\varphi(7^i)\) with \(v_7(7)=1\).
+All their linear factors, with multiplicities, divide f
+integrally in a common splitting ring by monic division.
+Different i give disjoint orbits. Thus
+\[
+   \frac{h_\psi}{[D:\mathbf Q_7]}
+        =v_7(f(1))\ \ge\
+         \frac{\sum_i u_i}{[D:\mathbf Q_7]},
+\]
+using total ramification of D. Keeping the exact orbit size
+gives the stronger inequality
+\[
+   \sum_{i=1}^m [D:D\cap\mathbf Q_7(\zeta_{7^i})]\,u_i
+                    \le h_\psi .
+\]
+Indeed the orbit has size
+\(\varphi(7^i)/[D\cap\mathbf Q_7(\zeta_{7^i}):\mathbf Q_7]\).
+For ψ of order \(7^a\) the weights are
+\(7^{\max(a-i,0)}\). Thus if \(7^{a-i}>h_\psi\),
+no character of that order on *any* independent factor can
+raise the rank. Also \(v_7(f(1))\)
+bounds the sum over i of the *average* positive increase among
+all primitive characters of order \(7^i\), by including every
+root instead of one orbit per i. The calculation uses a
+polynomial representative of a single minor before imposing
+\(X^{7^m}=1\). There is no derivative in a group ring quotient.
+
+* Consequence without a rank conjecture
+:PROPERTIES:
+:ID: org:01a27c28-5c7c-73b2-9e82-a8de0d1c3b0c
+:ADDED: [2026-12-15 Tue 17:02]
+:END:
+
+There is a least rank r among finite characters, attained
+by some ψ since the possible values are 0,1,2. On every
+independent cyclic factor of degree \(7^m\) with
+\(m>h_\psi\), at least one of the top \(h_\psi+1\) orders
+has *all* its characters attaining r after twisting by ψ.
+Hence the least rank recurs at arbitrarily large orders and
+with arbitrarily many distinct fresh ramification sets.
+If it is below two the corresponding finite quotients
+all have exactly \(2-r\) elementary divisors. If it is two
+the entire dual on the subproduct is free of rank two over
+the completed group algebra. Indeed a single pair of
+generators gives isomorphisms on every finite layer by
+the equality case of control, and pass to inverse limits.
+This alternative neither assumes nor decides which r occurs.
