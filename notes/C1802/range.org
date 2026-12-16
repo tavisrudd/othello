@@ -1,0 +1,65 @@
+#+title: One sufficient range containing both 29 and the progression
+#+date: 2026-12-16
+
+* Numerical conditions
+:PROPERTIES:
+:ID: org:01a28132-2366-7457-917c-ee0b0d156bb8
+:ADDED: [2026-12-16 Wed 16:31]
+:END:
+
+For an integrated statement in sym5-fano-selmer there is no need
+to put a second theorem next to the one at 29. The proof of
+[[file:transfer.org][quadratic transfer]] uses the following sufficient tests on ℓ.
+
+- ℓ is a prime at least 29 and ℓ−1 has a prime divisor r≥7.
+- (ℓ−1)/gcd(ℓ−1,10)>7.
+
+Here are all changes to the progression version. Use r in place
+of 13 for the order of the elliptic scalar at t. The determinant
+still has order r. The type remains primitive modulo ℓ since
+r divides none of 1,…,6. The affine kernel contains a Frobenius
+power rℓʲ still cycling six lines. Keep the full Sylow step in
+06b-packets, lines 90–115, as 3 can divide ℓ−1. The section
+C_ℓ ⋊ C_r acts faithfully via λ² for λ of order r, and r does
+not divide 6!. No r occurs in the collision bound 21/ℓ.
+Retain t>max(1000,2(ℓ+9)+1) for the Laurent comparison and the
+separate scalar of order t−1 for the seven translates.
+
+With a primitive generator a, use order (ℓ−1)/2 for a² and
+order (ℓ−1)/gcd(ℓ−1,10) for a¹⁰. These need not coincide.
+The former exceeds ten so differences −5,…,5 remain distinct,
+and the latter exceeds seven for all required units. In the
+determinant test use a² or a, of order ≥14. The interpolation,
+adequacy, unramified local widths and split concentration
+bounds use only ℓ≥29 and the same actual local degrees.
+No arithmetic step varies the fields within a single raising
+argument. The archimedean count remains ℓ places with ℓ odd.
+
+The released case is ℓ=29,r=7. The two tests also include
+every prime ℓ≡1 modulo 13, since division by gcd(ℓ−1,10)
+retains 13 and the smallest possible such prime exceeds 29.
+Under the first test the second excludes exactly 71. Indeed
+the order in question is divisible by r. If at most seven it
+equals r=7, and ℓ−1=7g with g=2 or 10. Only ℓ=71 survives
+the lower bound. This is a proof range, with no claim of failure
+of transfer outside it. For the family application use the
+narrower progression regardless, to obtain the simultaneous
+quadratic signs by [[file:../C1801/order-thirteen.org][the CRT construction]].
+
+* Quantifiers on the family
+:PROPERTIES:
+:ID: org:01a28132-2366-7457-917c-ee0ad83676e3
+:ADDED: [2026-12-16 Wed 16:31]
+:END:
+
+For any finite nonempty list of negative squarefree D, use
+one progression prime such that 3D and 5D are nonsquares for
+every member. The prime is fixed before applying Faltings.
+By [[file:../C1801/family.org][the fixed-field audit]] remove the finite geometric and residual
+exceptions for that prime. All remaining parameters on each
+slice have good reduction there. The rational direct class alone
+forces product vanishing by contraposition, so the vanishing
+holds cofinitely on each slice. The exceptional set may depend
+on the list. Separate prime choices for infinitely many D do not
+yield one finite exceptional set on the entire z-line.
+No selection of a vanishing orientation results from transfer.

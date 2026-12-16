@@ -49,7 +49,7 @@ We have full integral image over F, hence disjointness from
 the elliptic division tower and absolute irreducibility on
 the symmetric fifth over F(μ_ℓ).
 
-Assume a nonzero rational finite class. Clear denominators
+Assume a nonzero class in H¹_f(Q,V). Clear denominators
 and divide to obtain an integral class primitive over Q, using
 compactness of correcting vectors as in 06f. The residual minus
 identity kills invariants over F, so restriction to F is injective
@@ -123,7 +123,27 @@ steps and the split polynomial. At the auxiliary split test
 primes the local degrees are one. Keep the common multiplier
 and the M-line. Use all ℓ real places for the first descent,
 and ℓ−1 compact places and one distinguished place in the
-raised data. Keep the other ℓ−1 places above p good. Use
+raised data. Keep the other ℓ−1 places above p good.
+
+Distinguish the fixed split primes used to test genericity from
+the varying completely split primes P used to obtain the polynomial
+in 06b-packets, lines 324–446. At the latter use the M-line and
+the same full level split by the idempotents. The diagonal CM point
+has endomorphisms containing F^N × M up to isogeny. Complete
+splitting gives height-one pieces in each pair, hence ordinary
+points on every component. Only the distinguished height-N factor
+G has a variable i-space. On every one of the ℓ−1 other pairs
+the compact signature makes the selected kernel full, with zero
+complementary kernel. This kernel is unique, hence supplies no
+branch multiplicity. On both two-step paths it is taken twice,
+giving the same full selected P²-kernel and multiplier P².
+The distinguished étale and mixed branches still have lengths
+Pⁱ and 1. The same cancellation gives the polynomial on cohomology
+after passing to torus constants. The finite omissions for this
+polynomial may depend on the level. They do not enlarge the fixed
+ramification support for the adjoint argument.
+
+Use
 the direct evaluation of the even incidence scalar in
 06c-incidence and the same odd units as in 06c-odd. The odd
 argument gives an integral invariant functional. The scalar
