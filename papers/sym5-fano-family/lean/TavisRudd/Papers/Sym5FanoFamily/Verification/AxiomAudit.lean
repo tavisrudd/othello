@@ -28,6 +28,25 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image
+#print axioms TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_join
+#print axioms TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_dvd
+#print axioms TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.card_dvd_index
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_power
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_pair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.restrict
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.includeValues
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.IntegralOver
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.mod_lattice
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.fixed_fraction
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Denominators.zero_on_intersection
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Division.translationPair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Division.pair_surjective
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Division.index_dvd
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer
+
+set_option pp.deepTerms true
 
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel
@@ -50,3 +69,20 @@ with the records in the companion's verification directory.
 #check @TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact
 #check @TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff
 #check @TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image
+#check @TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_join
+#check @TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_dvd
+#check @TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.card_dvd_index
+#check @TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_power
+#check @TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_pair
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.restrict
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.includeValues
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.IntegralOver
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.mod_lattice
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.fixed_fraction
+#check @TavisRudd.Papers.Sym5FanoFamily.Denominators.zero_on_intersection
+#check @TavisRudd.Papers.Sym5FanoFamily.Division.translationPair
+#check @TavisRudd.Papers.Sym5FanoFamily.Division.pair_surjective
+#check @TavisRudd.Papers.Sym5FanoFamily.Division.index_dvd
+#check @TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd
+#check @TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer

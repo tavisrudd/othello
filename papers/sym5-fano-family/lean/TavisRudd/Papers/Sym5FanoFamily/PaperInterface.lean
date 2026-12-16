@@ -4,3 +4,9 @@ import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.Separation
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Joint
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.IntegralImage
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Lift
+import TavisRudd.Papers.Sym5FanoFamily.GroupTheory.RelativeIndex
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.PowerQuotient
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Denominators
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Division
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Degree
+import TavisRudd.Papers.Sym5FanoFamily.GroupTheory.IndexExample
