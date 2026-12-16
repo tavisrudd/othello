@@ -1,0 +1,135 @@
+#+title: C1778 · Marginal domination and restricted max-relative entropy
+#+date: 2026-12-16
+
+Zero sources read at full text. Three external primary texts read in part.
+These are positive comparisons only. No change to any novelty ledger.
+Private input, partial, C1774/report.org at 3c43d9856, sections on the
+common pair, pooled budget, and proof dependencies.
+
+* What is already available
+:PROPERTIES:
+:ID: org:01a2805a-9d2b-7570-b744-46f0b6b2253c
+:ADDED: [2026-12-16 Wed 12:35]
+:END:
+
+All primary readings below use the shared cache, PDF text extraction.
+Positions refer to extraction lines. Versions are the displayed arXiv
+versions only. The specialization to supported measurements is ours.
+
+- [[https://arxiv.org/abs/2206.04300v3][George and Chitambar, Cone-Restricted Information Theory]] · partial ·
+  arXiv:2206.04300 v3, SHA-256
+  ef61d5429c4f2446e09f35720c24f1bbf6fa98f0bba945af235d6fc00495088f.
+  Lines 943–961, 967–1004, 1284–1301, 4495–4512, 4999–5038.
+  Definition 7 already gives exactly the fixed-pair order quantity
+  below. Proposition 8 treats the conic programs with a support
+  hypothesis. Use the definition directly, allowing infinite values.
+  The discussion of additivity depends on the choice of cone sequence.
+- [[https://arxiv.org/abs/2405.05037v1][Rippchen, Sreekumar and Berta, Locally-Measured Rényi Divergences]] ·
+  partial · arXiv:2405.05037 v1, SHA-256
+  b3878a27cfeffb334e60d4bdf80ada9354a9171fa437b7df711028c330ec5171.
+  Lines 2587–2604, 2660–2716, 4168–4182, 4217–4218.
+  Proposition 12 treats particular separable and PPT classes. Proposition
+  13 gives an upper bound via a proper cone and a dual expression.
+  Here a cone spanned by effects on proper subsets can have empty
+  ambient interior. Use partial trace directly. The outlook's questions
+  on restricted exponents and other orders are distinct.
+- [[https://arxiv.org/abs/2209.10550v2][Regula, Lami and Wilde, Postselected quantum hypothesis testing]] ·
+  partial · arXiv:2209.10550 v2, SHA-256
+  c97bfaa1fb6db17c53f2c835b0264bec9016b9f36395184eb3bc203d426bca85.
+  Lines 1030–1041, 1092–1108. Section II D, Theorem 5 uses the
+  Hilbert projective metric with postselection, one given null and
+  a composite alternative. Our single domination factor controls
+  unconditional acceptance under a different measurement constraint.
+
+* Exact comparison
+:PROPERTIES:
+:ID: org:01a2805a-9d2b-7570-b744-46ef7058d865
+:ADDED: [2026-12-16 Wed 12:35]
+:END:
+
+Let K be the sum over allowed regions S of the cones of positive effects
+on S tensored with identity elsewhere, with arbitrary positive scaling.
+It is closed. In a convergent sequence of sums each positive summand
+has bounded trace, so take subsequences for the finitely many regions.
+Testing the dual cone amounts to checking positivity of each reduction.
+Thus in the logarithm base of Definition 7,
+\[
+ D^K_{\max}(\rho\Vert\sigma)
+   =\max_S D_{\max}(\rho_S\Vert\sigma_S).
+\]
+This also follows from maximizing the ratio of null and alternative
+probabilities of an outcome. Mixing regions cannot increase the largest
+ratio. Scaling an effect on any one region gives a binary measurement.
+The possible case of zero denominator and positive numerator gives infinity.
+
+For nonempty compact convex null and alternative sets define λ as the
+largest c in [0,1] with a pair obeying σ_S≥cρ_S simultaneously.
+Then −log λ is the minimum of that restricted divergence over the two
+sets. The C1774 affine criterion just asks whether λ equals one minus
+the optimal zero-alarm detection p. Indeed, a larger λ is impossible by
+testing the optimal verifier, and strict separation gives the converse.
+Treat this criterion as elementary testing duality. The mathematical
+work lies in evaluating both sides and exhibiting the pair and verifier.
+
+* Bounded extraction · two useful checks
+:PROPERTIES:
+:ID: org:01a2805a-9d2b-7570-b744-46ee6a13d462
+:ADDED: [2026-12-16 Wed 12:35]
+:END:
+
+The pre-existing fixed-pair quantity and ordinary minimax leave little
+basis for leading with the general criterion. Compare the second source's
+reference 13 and outlook, and the first source's conclusion above.
+The web discovery query below on the first title was not a citing-set
+enumeration. No forward-coverage inference. Two cheap tests follow.
+
+1. What survives if the curve bends? For any permitted randomized class
+   between single-region tests and supported leaf transcripts, let β(α)
+   be optimal worst alternative acceptance. Then
+   \[
+   \lambda=\inf_{\alpha<1}\frac{\beta(\alpha)}{1-\alpha}
+           =\lim_{\alpha\uparrow1}\frac{\beta(\alpha)}{1-\alpha}.
+   \]
+   The pair gives the lower bound. For every c>λ, strict separation
+   as in C1774 gives a randomized acceptance test with positive minimum
+   null acceptance and miss ratio below c. Scaling the test down gives
+   this bound at all sufficiently high false-alarm caps. At λ=1 use
+   the constant test. In particular all the classes have the same
+   terminal slope even when their values at zero are unknown.
+
+2. With independent copies, fixed region families per copy and arbitrary
+   joint effects supported on one allowed region per copy per leaf,
+   this slope multiplies. Tensor the minimizing pairs for the lower bound
+   on the miss ratio and use the product of the small acceptance tests
+   for the matching upper bound. For identical hypotheses and region
+   families the same effect and pair can be repeated. Thus λ^N is exact
+   even for the nonconvex sets of iid states from the convex one-copy
+   families. With different families and a requirement of identical states
+   across copies the lower bound needs a simultaneous minimizing pair.
+   The AME construction supplies one across all budgets. Its additional
+   achievement is equality along the whole curve, including zero alarm.
+   These checks do not address general entanglement cones.
+
+* Screen
+:PROPERTIES:
+:ID: org:01a2805a-9d2b-7570-b744-46ed69ff2dbc
+:ADDED: [2026-12-16 Wed 12:35]
+:END:
+
+Web short responses, 2026-12-16. Counts below are lines containing
+=(http= including repeated links, then the exact query. Inspected the
+first six such entries per query, clipped to 150 characters. Selected
+primary treatments of restricted max-divergence and postselected
+composite testing. Followed reference 13 for the underlying definition.
+
+- 25 · restricted measurements max relative entropy cone subset quantum measured Renyi infinity minimax
+- 20 · quantum composite hypothesis testing measured divergences minimax sets of states restricted measurements max relative entropy hockey stick
+- 19 · quantum resource theory projective robustness postselected hypothesis testing composite free measurements max relative entropy
+- 16 · quantum hypothesis testing maximum confidence likelihood ratio restricted measurements min max alpha tradeoff high type I error strong converse slope composite
+- 20 · quantum resource theory weight of informativeness quantum hypothesis testing restricted measurements exclusion ratio Dmax convex sets conic resource weight
+- 19 · quantum hypothesis testing locally measured Renyi divergences composite hypotheses minimax tensorization measured relative entropy restricted sets of states
+- 19 · "Cone-Restricted Information Theory" restricted measurement relative entropy quantum maximum 2026 divergences composite hypothesis testing arxiv George Chitambar
+
+All three selected primary versions obtained. Published versions, complete
+texts beyond passages listed, forward graphs, MathSciNet, zbMATH Open
+and Scholar NOT COVERED. The screen does not establish priority.
