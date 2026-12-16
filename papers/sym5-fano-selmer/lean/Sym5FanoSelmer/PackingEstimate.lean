@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Error allowance and the numerical packing bound
 
-An entrywise perturbation of a Gram matrix changes the quadratic form
+An entrywise perturbation of a Gram matrix increases the quadratic form
 by at most the dimension times the entrywise error times the sum of
 squared coordinates. This follows directly from the two-variable
 inequality for twice a product. We specialize to 48 coordinates and
@@ -29,7 +29,7 @@ variable {n : ℕ}
 noncomputable def value (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, ∑ j, A i j * x i * x j
 
-/-- For an entrywise error bound ε the total error is at most n ε
+/-- For an entrywise error bound ε the increase is at most n ε
 times the squared Euclidean norm. Symmetry is unnecessary. -/
 theorem error_le (A B : Fin n → Fin n → ℝ) (ε : ℝ) (hε : 0 ≤ ε)
     (he : ∀ i j, |B i j - A i j| ≤ ε) (x : Fin n → ℝ) :
@@ -56,6 +56,16 @@ theorem error_le (A B : Fin n → Fin n → ℝ) (ε : ℝ) (hε : 0 ≤ ε)
       simp only [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const,
         Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring
+
+/-- Interchanging the two arrays gives a bound on the absolute error.
+The same allowance works for either sign of each entry error. -/
+theorem absolute_error (A B : Fin n → Fin n → ℝ) (ε : ℝ) (hε : 0 ≤ ε)
+    (he : ∀ i j, |B i j - A i j| ≤ ε) (x : Fin n → ℝ) :
+    |value B x - value A x| ≤ n * ε * ∑ i, x i ^ 2 := by
+  refine abs_le.mpr ⟨?_, error_le A B ε hε he x⟩
+  have h := error_le B A ε hε (fun i j => by rw [abs_sub_comm]; exact he i j) x
+  rw [← neg_le_neg_iff, neg_sub, neg_neg]
+  exact h
 
 /-- The integral form obtained by subtracting 25 on the diagonal of
 the rounded scaled array. -/
@@ -85,7 +95,9 @@ theorem corrected_le (M : Fin 48 → Fin 48 → ℝ) (B : Fin 48 → Fin 48 → 
 
 /-- A conservative upper endpoint for the squared determinant and
 the rational lower bound for volume suffice to round the packing
-inequality down to the prescribed index bound. -/
+inequality down to the prescribed index bound. Here D is the squared
+absolute determinant of the logarithm matrix, vol is the volume of
+the symmetric body and d is the index of the larger subgroup. -/
 theorem index_bound (d : ℕ) (D vol : ℝ) (hD : D ≤ 1882169407600799)
     (hv : 145541563595939920671 / (2 * 10^15) ≤ vol)
     (hpack : (d : ℝ) ≤ 2^8 * (D / 290709) / vol) :
