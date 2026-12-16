@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1733
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1731 gives a definite triple count equivalent to a square moment at 349. The residual rank argument needs one nonzero moment.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27d8f-f3d3-7704-90f8-2109c9b0fa06
 :ADDED: [2026-12-15 Tue 23:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 07:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1733 — Test the corrected ternary period at exact cyclotomic order two
 #+date: 2026-12-15
