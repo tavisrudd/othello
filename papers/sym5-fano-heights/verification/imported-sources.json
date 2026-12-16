@@ -616,5 +616,65 @@
         "matched": "Use the fifth power of the good elliptic model at three and five, and after a finite Galois extension at two. Project the rational finite subgroup; restriction on cohomology with crystalline period-ring coefficients is injective by corestriction."
       }
     ]
+  },
+  "AndreCM": {
+    "citation": "AndreCM",
+    "pinpoint": "Proposition 2.1 and Theorems 2.8 and 3.14",
+    "used": "Kimura nilpotence for the difference projector",
+    "conventions": [
+      {
+        "aspect": "motive",
+        "requirement": "Finite-dimensional rational Chow motive",
+        "matched": "The symmetric power is a summand of a tensor power of a curve motive."
+      }
+    ]
+  },
+  "KPS": {
+    "citation": "KPS",
+    "pinpoint": "Corollary 2.11 and final display on p. 25 of the author version",
+    "used": "Height bound for isolated solutions",
+    "conventions": [
+      {
+        "aspect": "height",
+        "requirement": "Absolute logarithmic affine height",
+        "matched": "The joint bound includes 1 and sums over all six equations."
+      }
+    ]
+  },
+  "CMRank": {
+    "citation": "CMRank",
+    "pinpoint": "4356.g2, generator, ranks, torsion and Reliability",
+    "used": "Certified analytic rank and integral free generator",
+    "conventions": [
+      {
+        "aspect": "model",
+        "requirement": "Match the minimal curve and rigorous range",
+        "matched": "The short equation agrees and conductor 4356 and rank one lie in the proven range."
+      }
+    ]
+  },
+  "GZ": {
+    "citation": "GZ",
+    "pinpoint": "I §7 (7.2) and Theorem (7.3), consequence 2",
+    "used": "Rank-one derivative comparison",
+    "conventions": [
+      {
+        "aspect": "period",
+        "requirement": "Real period and rational point modulo rational factors",
+        "matched": "Two real components and twice-origin height change the quotient by rational factors."
+      }
+    ]
+  },
+  "BCDT": {
+    "citation": "BCDT",
+    "pinpoint": "Theorem A",
+    "used": "Modularity for the derivative formula",
+    "conventions": [
+      {
+        "aspect": "field",
+        "requirement": "Elliptic curve over the rationals",
+        "matched": "The CM quotient descends to the stated rational equation."
+      }
+    ]
   }
 }

@@ -99,7 +99,7 @@ The [evidence registry](evidence.json) records what each current command regener
 
 ## The CM anchor and the diagonal frames
 
-The [CM anchor replay](cm-anchor/) computes the target curve and the signs of its three Hecke factors. Its derivative evaluations give numerical evidence for three simple zeros. The projector and height identities are derived in the manuscript.
+The [CM anchor replay](cm-anchor/) computes the target curve and the signs of its three Hecke factors. Its derivative evaluations give numerical evidence for three simple zeros. The analytic rank of 4356c2 proves simplicity for the elliptic factor independently. The [CM graph calculation](cm-graph/) checks the reduction and recovers the point from the transported primitive. Appendix B proves the projector and height identities.
 
 The [diagonal gauge calculation](diagonal-haar/README.md) evaluates the type-II and chordal residues and the logarithmic coefficient at the two poles of the parameter. The manuscript identifies the absolute Haar mean by comparing the two equal slopes on the parameter line.
 

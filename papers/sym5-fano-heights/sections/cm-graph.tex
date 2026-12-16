@@ -1,0 +1,377 @@
+\section{An elliptic component of the CM height}\label{app:cm-graph}
+
+At the self-reciprocal fibre the mixed height vanishes by conjugation.
+Does either diagonal cycle have a nonzero projection to the elliptic
+factor? Two graph intersections turn this question into a calculation
+on a curve. Reduction at one prime proves nonvanishing. To find the
+point itself we return to the primitive used for the real heights.
+
+\begin{proposition}[The elliptic projection]\label{prop:cm-graph}
+\coverage{absent}\uses{prop:cm-anchor,prop:diagonal-haar,prop:marked-source-specialization}
+\evidence{cmGraph,green}\imports{Rudd,Gu,Kunnemann,AndreCM,KPS,CMRank,BCDT,GZ}
+Use the full first trace \(A=A_{3\sqrt{-3}}\) of
+Section~\ref{sec:anchor} and the positive quotient map of
+\cite[\S2]{Rudd}. In this appendix write
+\[
+ E=E_{27}\colon y^2=x^3-1815x-29282,\qquad
+ P=(209/4,1089/8).
+\]
+Write \(H_1=h(A_1,A_1)\) as in Remark~\ref{rem:cm-factor-heights}.
+For \(b\in\operatorname{End}(E)\) let \(D_b\) be the graph of \(b\)
+with its two axis restrictions subtracted, and set
+\[
+ C_b(A)=\operatorname{alb}\,(\operatorname{pr}_5)_*
+       (A\cdot D_b^{12}\cdot D_b^{34}).
+\]
+Superscripts indicate the slots. For \(\gamma^2=[-3]\) we have
+\[
+ C_\gamma(A)=216P\quad\text{in }E(\Q)\otimes\Q,\qquad
+ H_1=-3240\,\widehat h_{2[O]}(P).
+\]
+The factor \(L(E,s-2)\) has a simple zero at three and
+\(\Omega_E H_1/L'(E,1)\in\Q^\times\), with \(\Omega_E\) the full
+real Néron period.
+\end{proposition}
+
+\subsection{The point and its height}
+
+The model is minimal. The analytic rank is one, and
+\(E(\Q)=\Z P\oplus\langle(-22,0)\rangle\) by the certified curve data
+for conductor 4356 \cite{CMRank}. We use the ranks and generator,
+without using a numerical value of the derivative.
+The normalized diagonal \(D_1\) is a biextension up to sign, and
+\(D_b=(b\times1)^*D_1\). Thus \(D_b\) is additive in \(b\) in
+\(\Pic(E^2)\), even integrally. Conjugation negates each copy of
+\(D_\gamma\) and fixes their product.
+
+Each marked surface contributes its image minus its inverse. Sum the
+two differences, apply the five integral odd projectors and sum the
+signed permutations. This gives an integral representative of \(240A\),
+since the full trace takes half the sum of the differences and the
+permutation average divides by \(120\). Its contraction gives a
+Galois-fixed point \(Q_0\). Write
+\[
+ x_A=C_\gamma(A)=mP,\qquad 240m\in\Z,\qquad
+ Q_0-[240m]P\in E(\Q)[2].
+\]
+
+\paragraph{Reduction at 97.}
+Reduce \(Q_0\) first and divide by \(240\) on the seven-primary part.
+For the two markings \(s=30,67\) the cubic Jacobian and genus-two
+discriminant tests of \cite[\S2]{Rudd} pass. Both elliptic curves
+have 84 points and \(97\not\equiv1\bmod7\). We can therefore use
+\cite[Theorem~3.2]{Rudd}. Here are the inputs for its fixed-line
+formula, with generator \((46,12)\) on the root model scaled by
+\(6\) from \([{-16335},790614]\) (coordinate multipliers \(6^2,6^3\)).
+For the four permutations in one-line notation
+\(013254,024153,045231,120534\) on \(0,\ldots,5\), the five edge
+logs in each row have shapes
+\[
+ (a,a,b,b,0),\quad(c,0,0,0,0),\quad(d,0,0,0,0),\quad(e,e,e,0,0).
+\]
+The tuples \((a,b,c,d,e)\) are \((0,0,5,3,3)\) and \((0,0,4,2,3)\),
+respectively. The enumeration doubles the edges to remove two-torsion
+and multiplies the logs by \(4\bmod7\). Solving the detector equations
+of that theorem gives the row \((0,2,2,5,3)\) on these tuples.
+Eight times the dot product is \(6\bmod7\) in both markings.
+
+Take their half-sum and apply \(9\phi_{27}\) by isogeny transport.
+Each of the two graph pullbacks contributes the degree three.
+Divide the resulting coordinates by \(18^2,18^3\) to reach \(E\).
+This gives \((39,34)\) for the Frobenius contraction on the
+seven-primary part (projector \([36]\)). Frobenius \(F\) commutes
+with the reduced CM action and has trace 14 and norm 97. Thus
+\(F=7\pm4\gamma\) in the ordinary endomorphism algebra.
+Transposing a pair of slots fixes \(D_1\) and negates the cycle,
+so terms containing \(D_1\) vanish on this part. By additivity
+\(C_F=16 C_\gamma\) there. Division by 16 gives \((28,70)\),
+the negative of the reduction \((28,27)\) of \(P\), of order seven.
+Hence \(m\equiv6\bmod7\), in particular \(m\ne0\).
+
+\paragraph{Why the height multiplier is \(5/72\).}
+Let \(S\) denote the signed permutation average, ordinary symmetrization
+on the odd tensor realization. In rational Chow motives take
+\(\Gamma=S(D_\gamma\otimes D_\gamma\otimes1)\) from the elliptic
+summand into the fifth symmetric power, with the two Tate factors
+understood. In a symplectic CM eigenbasis \(e,f\) the graph tensor
+is \(\pm\sqrt{-3}(e\otimes f+f\otimes e)\), by applying \(\gamma\)
+to one leg of the alternating diagonal tensor. Hence
+\[
+ \Gamma e=-12 S(e^3f^2),\qquad \Gamma f=-12 S(e^2f^3).
+\]
+The two averages pair to \(1/10\). Each word pairs only with its
+complement among ten words, with two negative slot pairings and
+reordering sign \((-1)^{10}\). Thus \(\Gamma^t\Gamma=72/5\)
+by faithfulness on elliptic endomorphisms.
+
+Restrict the projector of Remark~\ref{rem:cm-factor-heights}
+to the fifth symmetric power and denote by \(\pi\) the resulting projector
+at \(D^2=-3\). Each graph pairs opposite eigenlines already in motives,
+since simultaneous action on its two slots multiplies it by three.
+Thus \(\pi\Gamma=\Gamma\) and \(\Gamma^t\pi=\Gamma^t\). The difference
+\(\pi-(5/72)\Gamma\Gamma^t\) is an idempotent with zero realization,
+since just the two averaged words above span this eigenspace.
+It vanishes by finite dimensionality of curve motives, tensor closure
+and Kimura nilpotence \cite[Proposition~2.1 and Theorems~2.8, 3.14]{AndreCM}.
+Now \(\Gamma^t A=x_A\) in the elliptic Picard group, whence
+\(\pi A=(5/72)\Gamma x_A\).
+
+The absolute height pairing transposes these correspondences by the
+arithmetic projection formula \cite[\S\S1.5--1.7]{Kunnemann}. One can
+work over a common semistable extension with vertically orthogonal
+lifts, intersect with the closure of the correspondence on the product
+and divide by the field degree. Thus \(H_1\) is \(5/72\) times the
+divisor self-pairing of \(x_A\). To check the sign, apply the three
+identities of \cite{Gu} used in Section~\ref{sec:finite}, here with \(g=q=1,d=0,L=[O]\).
+The grade-one projection of \([P]\) is
+\(([P]-[-P])/2=[P]-[O]\) in rational Chow. Its Fourier height is
+\(\widehat h_{[O]}(2P)-2\widehat h_{[O]}(P)=\widehat h_{2[O]}(P)\)
+and is the negative of the absolute self-pairing. Consequently
+\[
+ H_1=-(5/72)m^2\widehat h_{2[O]}(P).
+\]
+By modularity \cite[Theorem~A]{BCDT} and Gross--Zagier
+\cite[I, \S7, Theorem~(7.3), consequence~2]{GZ},
+\(L'(E,1)\) is a nonzero rational multiple of the real period
+times the height of a rational point of infinite order. In rank one
+changing that point to \(P\) costs a rational square. Passing to
+\(2[O]\) and including both real components also costs only rational
+factors. This proves the leading-term assertion before determining \(m\).
+It also proves that the elliptic projections of the two cycles
+are independent over \(\Q\) on the common field of definition.
+Indeed their height matrix is \(\operatorname{diag}(H_1,H_1/243)\)
+by Remark~\ref{rem:cm-factor-heights}, with both entries nonzero.
+
+\subsection{A bound independent of the logarithm}
+
+We need only \(|m|<10^{30}\). We obtain it from equations for lines
+and two moved divisors. In particular the precision required of the
+complex calculation can be fixed in advance.
+
+\paragraph{Removing the base point.}
+Write \(F_i\) for the unbased edge maps after the isogeny. Translation
+of the five maps by \(b\in E^5\) leaves the projected contraction
+unchanged. Indeed, make the construction over the parameter \(b\).
+After the two intersections, pushforward to \(E_b^5\times E\)
+gives a divisor. Subtract its restriction at zero in the family
+of line bundles on \(E\). The resulting map \(E^5\to\Pic^0(E)\)
+is a homomorphism, detected by the \(H^1\otimes H^1\) component.
+Before contraction test the symmetric output on pure powers
+\(\xi^{\otimes5}\), which span. Addition pulls each letter back to
+\(F_i^*\xi+\operatorname{pr}_i^*\xi\). The part of base degree one
+integrates four copies of the same elliptic letter through different
+edges. By the minimal-class formula in the proof of
+\cite[Theorem~3.2, Step~3]{Rudd} this is a sum of products of
+polarization pairings. Each pairing is an edge scalar times the
+alternating pairing of the common letter with itself, hence zero.
+This proves translation invariance for both signs of the surface.
+
+\paragraph{Moving the graphs.}
+The single-slot projectors transpose to the identity on the normalized
+graphs and on the last Albanese coordinate. For each signed permutation
+expand \(D_\gamma\) as fibres over \(O\) of
+\[
+ (X,Y)\longmapsto Y-\gamma X,\quad X,\quad Y
+ \qquad\text{with coefficients }1,-3,-1.
+\]
+Indeed the kernel of \(\gamma\) sums to zero. Move the two fibres in
+each product to general torsion values. This preserves rational Chow
+classes by pullback from \(\Pic(E)\). Torsion pairs are Zariski dense.
+For a nondominant map to \(E^2\) avoid its image. For a dominant one
+avoid the branch locus and the image of the complement of the chart
+below, also for both choices of sign in each target. Generic smoothness
+then gives reduced isolated solutions. Using just the two abscissas
+can only increase the count.
+
+\paragraph{Equations on the chart.}
+Eliminate one ambient label by the sum relation. In a two-pivot
+Grassmann chart the four coefficients of the binary cubic have
+degree at most three in six entries. For each edge take the five
+forms \((v,w,q,y,h)=(L_y,L_w,t x,y,w_{\rm old})\) of
+\cite[\S2]{Rudd}. Use \(\lambda=q/w\) on the line and write
+\[
+ (v,y,h)/w=(V_0,Y_0,H_0')+\lambda(V_1,Y_1,H_1').
+\]
+These coefficients are ratios of two-row minors. The projected line
+in the quotient plane is general. Indeed a general hyperplane through
+the base line cuts out a smooth cubic surface by Bertini off the line,
+and the tangent hyperplanes on the line fill at most a curve in the
+dual plane. A line on this surface skew to the base line projects
+onto the prescribed plane line. Thus we can require \(V_1\ne0\)
+and the chart conditions simultaneously on the irreducible Fano surface.
+
+At the two roots of \(\lambda^2=V_0+V_1\lambda\) the quotient points
+on the small root model have coordinates
+\((x_c+x_s\lambda^2,y_s(h+\lambda y)/w)\). The constants from the
+marked cubic are stored as \((x_s,x_c,y_s)\) in
+\path{charts.json}, each entry in the basis \(1,\sqrt3\).
+The chord has slope and intercept
+\[
+ l=\frac{y_s(H_1'+Y_0+Y_1V_1)}{x_s V_1},\qquad
+ b=y_s(H_0'+Y_1V_0)-l(x_c+x_sV_0).
+\]
+Hence \(x=l^2-2x_c-x_s(2V_0+V_1^2)\), \(y=-lx-b\) on the root.
+Put
+\[
+ W=x+\frac{26136}{x-99}+\frac{574992}{(x-99)^2},\qquad
+ (X,Y)=\phi(x,y)=(W/9,yW'/27).
+\]
+This is the quotient with kernel abscissa 99, as one checks by
+substitution and the differential. Scaling from \(E\) to the root
+by \(\sqrt{-3}\) and applying \(\phi\) gives a choice of \(\gamma\).
+For \(F_j-\gamma F_i\) use
+\[
+ ((Y_j+Y_{\gamma i})/(X_j-X_{\gamma i}))^2-X_j-X_{\gamma i}.
+\]
+Independence of the edge label vectors in the pullback formula of
+\cite[\S2]{Rudd} excludes an identically zero denominator.
+
+\paragraph{Heights and degrees.}
+Write \(h_x\) for absolute logarithmic abscissa height and
+\(\widehat h=\widehat h_{2[O]}\). We have
+\[
+ |h_x-\widehat h|<44,\qquad \widehat h(P)>1.
+\]
+Indeed the homogeneous doubling forms for coefficients \(a,b\) are
+\(X^4-2aX^2Y^2-8bXY^3+a^2Y^4\) and
+\(4X^3Y+4aXY^3+4bY^4\). The row sums cost less than \(e^{16}\).
+For the reverse inequality the adjugate of their Sylvester matrix
+expresses the resultant times \(X^7,Y^7\) by cubic multiples of the
+forms. Its entries are bounded by \(7!(3400000)^7\), so the eight
+terms cost less than \(e^{130}\) at infinity. At finite places they
+are integral and the resultant cancels by the product formula.
+Telescoping gives the first bound. The larger reduced coordinate
+of \(x(8P)\) has 257 bits, giving the lower bound
+\((256\log2-44)/64>1\).
+
+Give each variable and constant weight one and add weights under
+each binary arithmetic operation, without cancellation. Weight \(w\)
+bounds both degrees of a fraction and \(1001w\) bounds the joint
+logarithmic height of its coefficients with 1 included. Indeed use
+the larger polynomial sum norm at infinity and the maximum elsewhere,
+each enlarged to at least one. A sum costs at most an extra factor
+two at infinity. Each leaf has height below 1000. For torsion this
+follows from the doubling bound, for the marked forms from
+\(t=6/(s-1)\) and the linear changes in \cite[\S2]{Rudd}, and for
+the quotient constants from the conjugate numerators and denominators
+below \(10^{30}\) in the chart calculation.
+
+Each row form has at most seven terms, hence weight at most 14.
+The four cubic coefficients each cost less than 10000 by expanding
+six cubes and ten triples with at most three products per binary
+coefficient per triple. The recurrences above give weights
+\(1464,3039\) for \(x,y\), \(5862\) for \(X\), and at most
+\(188083\) for each moved equation including the torsion abscissa.
+Round the last bound up to \(D_*=200000\). Thus the product of
+degrees is at most \(B=3^4D_*^2\) and the joint coefficient height
+is below \(J=2\cdot10^9\), since \(6\cdot1001D_*<J\).
+
+Affine Bézout gives at most \(B\) isolated points. By
+\cite[Corollary~2.11 and the affine bound on p.~25]{KPS} each has
+affine height at most \(U=(6J+24)B\). Indeed the sum of reciprocal
+degrees is at most six, \(12\log7<24\), and the variety height
+sums nonnegative component heights, including isolated points.
+Extra components on denominators do no harm. Evaluation of the last
+coordinate gives \(h_x\le5862(U+1001)\). The triangle inequality
+for \(\sqrt{\widehat h}\) now gives
+\[
+ |m|\le 2\cdot2\cdot120\cdot25 B
+          \sqrt{5862(U+1001)+44}<10^{30}.
+\]
+We counted both signs, both markings, all permutations and the
+absolute coefficient sum \(5^2\), discarding the averaging denominators.
+
+\subsection{Separation in the elliptic torus}
+
+\paragraph{Recovering the period ambiguity.}
+The height calculation allowed a real flat shift at the type-II
+fibre. To identify a point we must control that shift modulo periods.
+Use the flat word lattice
+\(\Lambda=((H^1(E_u,\Z))^{\otimes5})^{S_5}\), dividing by
+\((2\pi i)^3\) to identify the third twist with these coordinates.
+The Jacobian quotient also divides out \(F^3\) before twisting.
+Each surface difference bounds an integral chain locally, since
+inversion fixes even homology and the homology is torsion free.
+Apply the same integral sum as for \(240A\) to these chains.
+Its jumps are in \(\Lambda\), with symmetry already imposed.
+
+The filtered changes of representative in
+Section~\ref{sec:projected-source} add derivatives of sections
+in \(F^3\), so changing the primitive accordingly preserves the
+Jacobian section. On \(r^6=u-\sqrt{27}\) use the equivariant polar
+correction in the proof of Proposition~\ref{prop:diagonal-haar}.
+The regular primitive with value zero at \(r=0\) transforms
+equivariantly by uniqueness. Its difference from the corrected
+geometric primitive is a flat constant \(c\). For local monodromy
+\(M\) we therefore have
+\(240(M-1)c\in\Lambda+F^3\) throughout a simply connected sector.
+One period works throughout by countability and the identity theorem.
+The intersection of these \(F^3\)'s is zero, since a binary quintic
+divisible by the cubes of two distinct Hodge lines vanishes and
+the elliptic \(j\) varies. Hence \(240(M-1)c\in\Lambda\).
+
+The weights \(\pm1,\pm3,\pm5\) on a primitive sixth root give
+\(\sum_{j=0}^5 M^j=0\). Thus \(6\) is an integral multiple of
+\(M-1\) in \(\Z[M]\) and \(1440c\in\Lambda\). Contraction by two
+integral graph classes takes this lattice into elliptic periods,
+with no further averaging. As \(6Q_0=[1440m]P\), multiplying the
+zero-origin logarithm by 1440 recovers this point up to orientation.
+We use the larger multiple \(D_0=483840\) of 1440 in the certificate.
+
+\paragraph{Contraction of the primitive.}
+Integrate \(v_A'=s_A(p^{5-j}q^j)_{j=0}^5\) with the matrix and
+scaling of Section~\ref{sec:green-continuation}. At \(u=i\sqrt{27}\)
+put \(e=(p,q)\), \(f=\bar e\), \(\delta=p\bar q-q\bar p\) and
+write \(v_A=\sum_j c_j S(e^{5-j}f^j)\). These are CM eigenletters.
+Rescaling the symplectic calculation above gives
+\[
+ \Gamma f=-12 S(e^2f^3)/\delta^2,\qquad
+ \Gamma^t S(e^2f^3)=-(6/5)\delta^2 f .
+\]
+Only the terms at \(j=2,3\) survive contraction and the former
+is holomorphic. The elliptic log on cochains \((a,b)\) is \(pb-qa\)
+up to sign. The coordinate scale relative to the minimal model
+is \(18(u^2-5)/1000=-576/1000\). Thus for \(dx/y\) the log is
+\[
+ Z=-(6/5)(-576/1000)\delta^3 c_3
+\]
+up to orientation.
+
+Let \(e_1=11+22\sqrt3,e_2=-22,e_3=11-22\sqrt3\),
+\(k=(e_2-e_3)/(e_1-e_3)\) and \(t=\sqrt{(e_1-e_3)/(209/4-e_3)}\).
+With \(K(k)\) using the parameter convention and \(R_F\) Carlson's
+symmetric integral, substitution in the integral from infinity gives
+the real period and the logarithm of \(P\) in period units
+\[
+ \Omega_0=\frac{4K(k)}{\sqrt{e_1-e_3}},\qquad
+ r_P=1-\frac{tR_F(1-t^2,1-kt^2,1)}{2K(k)} .
+\]
+Here \(\Omega_0=\Omega_E\) since the Néron differential is \(dx/(2y)\)
+and there are two real components. Adding a period to its conjugate
+shows that \(2D_0(mr_P\pm\Re Z/\Omega_0)\in\Z\) for one sign.
+
+\paragraph{The finite test.}
+The Taylor discs from the regular origin to 7 and then along
+\(7\to7+3i\to i\sqrt{27}\) give
+\[
+ |\Re Z/\Omega_0+216r_P+6588|<2\cdot10^{-70}.
+\]
+Put \(N=2D_0(10^{30}+216)\). The coprime integers
+\[
+ \begin{aligned}
+ a&=508568758111283346293811182845026563072099,\\
+ q&=900308373057102842952833031563591766660520
+ \end{aligned}
+\]
+satisfy \(q>2N\), \(2N|qr_P-a|<1\) and
+\(2\cdot10^{-70}<1/(4D_0q)\). For \(0<|n|\le N\),
+\(na/q\) is at least \(1/q\) from any integer. Thus \(nr_P\)
+is more than \(1/(2q)\) from every integer. For one choice of
+\(n=2D_0(m\pm216)\) the log comparison puts it closer than this.
+Hence \(m=\pm216\). Reduction at 97 selects \(+216\), and
+\(5\cdot216^2/72=3240\), proving Proposition~\ref{prop:cm-graph}.
+
+The fixed-line tables, height recurrences and interval calculations
+are in \path{verification/cm-graph/}. Its README distinguishes checks
+on the stored certificates from regeneration of the enumerations
+and Taylor discs.

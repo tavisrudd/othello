@@ -108,7 +108,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this version, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-0606de476f1d215aaaf469252d04e839e9fb79cd316ac9c5c2b7ecaaa84a814b
+98d1ecc9ab5eee4657cb54c700b303ef1ff3db59c8b504df428032da702fc6bd
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.
@@ -120,7 +120,16 @@ sha256sum sym5_fano_heights.pdf
 python3 verification/check.py
 python3 verification/crossing-example.py
 \end{verbatim}
-Table~\ref{tab:replay-scope} gives the scope of each check.
+Table~\ref{tab:replay-scope} describes the main comparison.
+For Appendix~\ref{app:cm-graph}, run
+\begin{verbatim}
+python3 -I -B verification/cm-graph/replay.py
+\end{verbatim}
+This checks the arithmetic from stored fixed-line logs and interval
+enclosures. The separate Sage and transport commands in
+\path{verification/cm-graph/README.md} regenerate the reduction and
+algebraic rank, and the logarithms, respectively. The analytic rank
+comes from the curve record \cite{CMRank}.
 
 \begin{table}[htbp]
 \centering\small

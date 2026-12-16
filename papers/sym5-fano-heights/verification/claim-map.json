@@ -658,5 +658,15 @@
     "cautions": "The common evaluation unit must agree on both split marking traits. The assertion determines primitivity, not the two-cycle index.",
     "statement_sha256": "43d3c8cd8cf4aee5f4b3daee56c8e295617235d122e541362c5a303adece611b",
     "terminal_sha256": null
+  },
+  "prop:cm-graph": {
+    "coverage": "absent",
+    "declarations": [],
+    "objects": "The full A trace at z=27 and its projection to the elliptic factor",
+    "hypotheses": "Both marked differences, positive quotient, integral word periods and the certified rank data of 4356c2",
+    "conclusion": "Contraction gives 216P modulo torsion. H1 is -3240 times the twice-origin height of P and agrees up to a rational factor with the shifted derivative divided by the real period.",
+    "cautions": "No evaluation of H3, H5 or their sum. The analytic rank is imported independently of the interval transport.",
+    "statement_sha256": "ed5255b565820f7713ea5f834aef9fd68a0cc6eaaf8793dc3cb232bd1b57a572",
+    "terminal_sha256": null
   }
 }
