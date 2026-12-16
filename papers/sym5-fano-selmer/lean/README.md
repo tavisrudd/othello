@@ -40,7 +40,7 @@ The companion makes no assertion about the analytic order.
    quantity. With the ratio identity and positive denominator at most
    22,776,299, the integers coincide. In `Sym5FanoSelmer.SelmerBasis`
    the denominator divides an index prime to seven. The class-group
-   comparison enters through the bound of δ by the numerator valuation.
+   comparison in `lem:integrality` enters through the bound of δ by the numerator valuation.
    The class-number identity, enclosures and index data are inputs.
 5. `Sym5FanoSelmer.IntegralPair` lifts the two specified elements over
    a local ring. `Sym5FanoSelmer.SevenAdic` transports the scalar action
@@ -48,16 +48,23 @@ The companion makes no assertion about the analytic order.
    `Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane` identifies the
    image plane under the stated injection, without assigning a particular
    unit to either cycle.
+6. `Sym5FanoSelmer.ReciprocalModels` proves the two model identities
+   in `lem:models`. A change with parameters (u,r,0,0) substitutes
+   X = u²X′ + r and Y = u³Y′. Solving gives X′ = (X−r)/u² and
+   Y′ = Y/u³. Thus r = −192 gives the positive shift, and the signed
+   scale −21/11 fixes the ordinate in the reciprocal map. The changes
+   witness isomorphisms over the rationals. The degree-three isogeny
+   in the preceding paragraph of the paper remains outside the proof.
 
 ## Verification
 
-Of 57 claims, 48 are absent, 9 are fragments, 0 are conditional deductions
-and 0 are complete. Of 61 reviewer terminals, 7 are auxiliary results.
+Of 57 claims, 47 are absent, 9 are fragments, 0 are conditional deductions
+and 1 is complete. Of 73 reviewer terminals, 7 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `Sym5FanoSelmer.PaperInterface`. The audit module
-is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 61 declarations, three
-use no axioms, 26 use propext and Quot.sound, and 32 also use
+is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 73 declarations, three
+use no axioms, 30 use propext and Quot.sound, and 40 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 

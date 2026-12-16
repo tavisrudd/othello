@@ -59,6 +59,8 @@ def manuscript_sections() -> tuple[Path, ...]:
     main = MANUSCRIPT.read_text(encoding="utf-8")
     if main.count(r"\input{formal-annotations}") != 1:
         fail("the manuscript must load formal-annotations.tex exactly once")
+    if re.search(r"\\begin\{(?:" + "|".join(THEOREM_ENVIRONMENTS) + r"|proof)\}", main):
+        fail("place theorem and proof environments in the checked sections")
     loaded: set[Path] = set()
 
     def visit(text: str) -> None:
@@ -80,7 +82,7 @@ def manuscript_environments() -> dict[str, str]:
     environments: dict[str, str] = {}
     environment_pattern = re.compile(
         r"\\begin\{(" + "|".join(THEOREM_ENVIRONMENTS) + r")\}"
-        r"(?:\[[^\]]*\])?(.*?)\\end\{\1\}",
+        r"(.*?)\\end\{\1\}",
         re.DOTALL,
     )
     for section in manuscript_sections():
@@ -97,6 +99,8 @@ def manuscript_environments() -> dict[str, str]:
             label = found[0]
             if label in environments:
                 fail(f"duplicate manuscript label {label}")
+            if r"\proves" in match.group(2):
+                fail(f"{label} contains a proof marker in the statement")
             environments[label] = match.group(2)
     return environments
 
@@ -156,6 +160,11 @@ def statement_digest(body: str) -> str:
     return hashlib.sha256(" ".join(stripped.split()).encode("utf-8")).hexdigest()
 
 
+PUBLIC_DECLARATION = re.compile(
+    r"^(?:noncomputable +)?(theorem|lemma|def|abbrev) +(\w+)(?=\s|:)"
+)
+
+
 def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
     """Read the declarations exported by the single-namespace modules.
 
@@ -171,6 +180,17 @@ def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
             fail(f"unexpected namespace in {source.name}")
         text = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
         text = re.sub(r"(?m)--.*$", "", text)
+        # Accept only the declaration syntax used here. An unsupported
+        # modifier, attribute or new declaration kind must get an explicit
+        # parsing rule before it can enter the audited interface.
+        for line in text.splitlines():
+            if re.search(r"\b(?:theorem|lemma|abbrev|def|axiom|instance|inductive|class|"
+                         r"opaque|structure|example|alias|export|initialize|syntax|macro|"
+                         r"elab|constant|mutual)\b|@\[", line):
+                if not (PUBLIC_DECLARATION.match(line) or
+                        re.match(r"^(?:private theorem \w+ |local instance : |"
+                                 r"attribute \[local instance\] \w)", line)):
+                    fail(f"unsupported declaration syntax in {source.name}: {line[:80]}")
         chunks = re.split(r"(?m)(?=^(?:variable|local|private|noncomputable|theorem|lemma|"
                           r"abbrev|def|end|open|namespace)\b)", text)
         context = []
@@ -178,7 +198,7 @@ def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
             if chunk.startswith(("variable ", "local ", "open ")):
                 context.append(chunk)
                 continue
-            match = re.match(r"(?:noncomputable\s+)?(theorem|lemma|def|abbrev)\s+(\w+)", chunk)
+            match = PUBLIC_DECLARATION.match(chunk)
             if not match:
                 continue
             kind, short = match.groups()
@@ -289,6 +309,8 @@ def check_evidence(entries: dict[str, dict]) -> None:
         for field in ("role", "checksum_manifest"):
             if not isinstance(entry.get(field), str) or not entry[field].strip():
                 fail(f"evidence bundle {identifier} has no nonempty {field}")
+        if entry["checksum_manifest"] != "verification/SHA256SUMS":
+            fail(f"evidence bundle {identifier} must use verification/SHA256SUMS as its checksum manifest")
         manifest_path = ROOT.parent / entry["checksum_manifest"]
         if not manifest_path.is_file():
             fail(f"evidence bundle {identifier} names a missing checksum manifest")
@@ -352,10 +374,6 @@ def annotated_claim(label: str, body: str, namespace: str) -> tuple[str, list[st
 
 def check_public_docstrings(source: Path, text: str) -> None:
     lines = text.splitlines()
-    declaration = re.compile(
-        r"^(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+"
-        r"([A-Za-z0-9_'.]+)"
-    )
     comment_depth = 0
     for index, line in enumerate(lines):
         if comment_depth:
@@ -368,7 +386,7 @@ def check_public_docstrings(source: Path, text: str) -> None:
         if opening_comments > closing_comments:
             comment_depth += opening_comments - closing_comments
             continue
-        match = declaration.match(line)
+        match = PUBLIC_DECLARATION.match(line)
         if match is None:
             continue
         previous = index - 1
@@ -380,16 +398,23 @@ def check_public_docstrings(source: Path, text: str) -> None:
         if previous < 0 or not lines[previous].rstrip().endswith("-/"):
             fail(
                 f"{source.relative_to(ROOT)}:{index + 1} public declaration "
-                f"{match.group(1)} has no immediately preceding docstring"
+                f"{match.group(2)} has no immediately preceding docstring"
             )
         opening = previous
-        while opening >= 0 and "/--" not in lines[opening]:
+        while opening >= 0 and "/-" not in lines[opening]:
             opening -= 1
-        if opening < 0:
+        if opening < 0 or not lines[opening].lstrip().startswith("/--"):
             fail(
                 f"{source.relative_to(ROOT)}:{index + 1} public declaration "
-                f"{match.group(1)} has a non-doc comment"
+                f"{match.group(2)} has a non-doc comment"
             )
+
+
+def axiom_list(payload: str, declaration: str) -> tuple[str, ...]:
+    names = tuple(part.strip() for part in payload.split(","))
+    if len(names) != len(set(names)) or set(names) - {"propext", "Classical.choice", "Quot.sound"}:
+        fail(f"unapproved or repeated axiom in {declaration}: {names}")
+    return names
 
 
 def expected_axioms() -> dict[str, tuple[str, ...]]:
@@ -403,9 +428,7 @@ def expected_axioms() -> dict[str, tuple[str, ...]]:
         declaration, payload = (part.strip() for part in line.split(":", 1))
         if declaration in result:
             fail(f"duplicate expected-axiom row for {declaration}")
-        result[declaration] = () if payload == "none" else tuple(
-            part.strip() for part in payload.split(",") if part.strip()
-        )
+        result[declaration] = () if payload == "none" else axiom_list(payload, declaration)
     return result
 
 
@@ -419,9 +442,7 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
     for match in pattern.finditer(text):
         declaration = match.group(1)
         payload = match.group(3)
-        axioms = () if payload is None else tuple(
-            part.strip() for part in payload.replace("\n", " ").split(",") if part.strip()
-        )
+        axioms = () if payload is None else axiom_list(payload, declaration)
         if declaration in result:
             fail(f"axiom log repeats {declaration}")
         result[declaration] = axioms
@@ -470,6 +491,9 @@ def main() -> None:
         fail("repeated axiom query")
     if audit_text.splitlines()[0] != "import Sym5FanoSelmer.PaperInterface":
         fail("axiom audit does not import the reviewer interface")
+    queries = re.sub(r"/-!.*?-/", "", audit_text, flags=re.DOTALL).splitlines()[1:]
+    if any(line.strip() and not re.fullmatch(r"#print axioms [\w.]+", line) for line in queries):
+        fail("unexpected command or terminal mismatch in axiom audit")
     if audited != terminals:
         fail(
             "axiom audit terminal mismatch: "
@@ -637,7 +661,7 @@ def main() -> None:
         f"Of {len(claims)} claims, {coverage_counts['absent']} are absent, "
         f"{coverage_counts['fragment']} are fragments, "
         f"{coverage_counts['conditional_deduction']} are conditional deductions and "
-        f"{coverage_counts['complete']} are complete. "
+        f"{coverage_counts['complete']} {'is' if coverage_counts['complete'] == 1 else 'are'} complete. "
         f"Of {len(terminals)} reviewer terminals, {len(machinery)} are auxiliary results."
     )
     for readme in (LEAN_README, VERIFICATION_README):

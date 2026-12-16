@@ -24,7 +24,7 @@ digraph manuscript {
   "lem:index-prime" [fillcolor="#ffffff", tooltip="absent"];
   "lem:integrality" [fillcolor="#ffffff", tooltip="absent"];
   "lem:marking-swap" [fillcolor="#ffffff", tooltip="absent"];
-  "lem:models" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:models" [fillcolor="#cdeccd", tooltip="complete"];
   "lem:ordinary" [fillcolor="#ffffff", tooltip="absent"];
   "lem:overgroup" [fillcolor="#ffffff", tooltip="absent"];
   "lem:packing" [fillcolor="#ffffff", tooltip="absent"];

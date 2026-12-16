@@ -64,6 +64,32 @@ class Correspondence(unittest.TestCase):
         self.reject(audit.SOURCE_ROOT / "SelmerBasis.lean", "hbound : d ≤ 22_776_299",
                     "hbound : d ≤ 22_776_300", "terminals of thm:selmer-basis")
 
+    def test_model_and_statement_scope(self):
+        sections = audit.MANUSCRIPT_ROOT / "sections"
+        self.reject(sections / "06c-integral-reciprocity.tex",
+                    "Integral reciprocity under (D)", "Integral reciprocity under (P)",
+                    "statement of prop:integral-reciprocity")
+        self.reject(audit.SOURCE_ROOT / "ReciprocalModels.lean", "ℚ := -21 / 11",
+                    "ℚ := 21 / 11", "terminals of lem:models")
+        self.reject(audit.MANUSCRIPT, r"\begin{document}",
+                    r"\begin{document}\begin{lemma}West\end{lemma}", "checked sections")
+        self.reject(sections / "02-fano-cycles.tex", r"\label{lem:models}",
+                    r"\label{lem:models}\proves{missing}", "proof marker")
+        self.reject(audit.EVIDENCE, '"verification/SHA256SUMS"', '"sym5_fano_selmer.tex"',
+                    "must use verification/SHA256SUMS")
+
+    def test_interface_and_axiom_policy(self):
+        module = audit.SOURCE_ROOT / "ResidualPair.lean"
+        self.reject(module, "/-- Proportional rows", "/- Proportional rows", "non-doc comment")
+        self.reject(module, "end Sym5FanoSelmer.ResidualPair",
+                    "@[simp] theorem extra : True := by trivial\nend Sym5FanoSelmer.ResidualPair",
+                    "unsupported declaration syntax")
+        self.reject(audit.AXIOM_AUDIT, "#print axioms ", "#check Nat\n#print axioms ",
+                    "unexpected command")
+        for value in ["sorryAx", "propext, propext", ""]:
+            with self.subTest(payload=value):
+                self.reject(audit.EXPECTED_AXIOMS, ": none", ": " + value, "unapproved")
+
     def test_proof_graph(self):
         section = audit.MANUSCRIPT_ROOT / "sections" / "05-integral-basis.tex"
         self.reject(section, r"\proves{thm:selmer-basis}", r"\proves{thm:unknown}", "unknown")

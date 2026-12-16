@@ -33,6 +33,18 @@ Sym5FanoSelmer.RationalSeparation.endpoint_bounds: propext, Classical.choice, Qu
 Sym5FanoSelmer.RationalSeparation.eq_of_gap: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.elliptic_models: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.multiplier: propext, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.quotient: propext, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.quotient_to_target: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.reciprocalChange: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.reciprocal_coefficients: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.reciprocal_specialization: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.root: propext, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.scale: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.target: propext, Quot.sound
+Sym5FanoSelmer.ReciprocalModels.targetChange: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ResidualPair.change_columns_iff: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ResidualPair.family_minors: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ResidualPair.independent_of_minor: propext, Classical.choice, Quot.sound

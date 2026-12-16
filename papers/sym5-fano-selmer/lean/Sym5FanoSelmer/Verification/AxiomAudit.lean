@@ -75,3 +75,15 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane
 #print axioms Sym5FanoSelmer.SelmerBasis.rational_dimension
 #print axioms Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data
+#print axioms Sym5FanoSelmer.ReciprocalModels.root
+#print axioms Sym5FanoSelmer.ReciprocalModels.quotient
+#print axioms Sym5FanoSelmer.ReciprocalModels.multiplier
+#print axioms Sym5FanoSelmer.ReciprocalModels.reciprocal_coefficients
+#print axioms Sym5FanoSelmer.ReciprocalModels.target
+#print axioms Sym5FanoSelmer.ReciprocalModels.scale
+#print axioms Sym5FanoSelmer.ReciprocalModels.reciprocal_specialization
+#print axioms Sym5FanoSelmer.ReciprocalModels.targetChange
+#print axioms Sym5FanoSelmer.ReciprocalModels.reciprocalChange
+#print axioms Sym5FanoSelmer.ReciprocalModels.quotient_to_target
+#print axioms Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient
+#print axioms Sym5FanoSelmer.ReciprocalModels.elliptic_models

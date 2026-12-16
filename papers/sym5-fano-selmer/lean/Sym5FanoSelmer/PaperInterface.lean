@@ -5,3 +5,4 @@ import Sym5FanoSelmer.UnitKernel
 import Sym5FanoSelmer.RationalSeparation
 import Sym5FanoSelmer.SevenAdic
 import Sym5FanoSelmer.SelmerBasis
+import Sym5FanoSelmer.ReciprocalModels
