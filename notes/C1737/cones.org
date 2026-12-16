@@ -1,0 +1,99 @@
+#+title: C1737 | Fifteen independent primitive units by archimedean separation
+#+date: 2026-12-16
+
+* A finite construction with no regulator input
+:PROPERTIES:
+:ID: org:01a27fac-6663-751b-90fe-09c62a8980eb
+:ADDED: [2026-12-16 Wed 09:25]
+:END:
+
+Let n=840 and let B denote the Minkowski bound of
+[[file:generators.org][the trace table]]. Fix the ordering of embeddings, and
+resolve lattice choices lexicographically in an integral
+basis. Use the fifteen free orbits of the scalar group
+on archimedean places of U. Fourteen come from the
+complex places of K and one from its split real place.
+The remaining orbit has stabilizer of order two.
+Choose one place v in each free orbit.
+
+Here is a formula by finite minima for a unit \(w_v\).
+Put \(R=\lceil4nB\rceil\) and
+\(J=\lceil 2^n B^2\rceil\). Give each embedding outside
+v weight \(t_\sigma=-j\log R\) and each of the h
+embeddings at v weight \((n-h)j\log R/h\), for
+\(0\le j\le J\). These weights sum to zero.
+For each j take a nonzero integral \(x_j\) satisfying
+\[
+     \sum_\sigma |\sigma x_j|e^{-t_\sigma}
+                       \le n B^{1/n}
+\]
+as in [[file:bounded.org][the lattice lemma]]. To avoid comparisons with
+a transcendental constant one can throughout replace
+B by its integer ceiling, including in R and J.
+The latter convention makes all comparisons algebraic.
+
+The ideals \((x_j)\) have norm at most B and there
+are at most J such ideals by the ideal series at two.
+Take the first repeated ideal, at indices k before j.
+Then \(w_v=x_j/x_k\) is a global unit. It has modulus
+strictly below one at every place outside v. Indeed
+each weighted coordinate is at most \(nB^{1/n}\)
+and at least
+\[
+ \left(\frac{n-1}{n B^{1/n}}\right)^{n-1}
+       >\frac{B^{1/n}}{3 B}
+\]
+by the nonzero integral norm and arithmetic-geometric
+means on the remaining coordinates. The ratio at
+any other embedding is below \(3nB/R\).
+Consequently the weighted log at v is positive.
+
+* Force the whole primitive rank
+:PROPERTIES:
+:ID: org:01a27fac-6663-751b-90fe-09c56fa7b0e2
+:ADDED: [2026-12-16 Wed 09:25]
+:END:
+
+Use the units, in multiplicative notation,
+\[
+        u_v=\frac{w_v\,\sigma^{18}(w_v)}
+                        {\sigma^{14}(w_v)\,\sigma^4(w_v)}
+\]
+where here \(\sigma=2I\) is the scalar generator.
+The operator \((1-s^{14})(1-s^4)\) vanishes exactly
+off the primitive characters and is a unit at every
+prime over 29 on the primitive part. Thus the \(u_v\)
+belong to M of [[file:divide.org][the division test]].
+
+For the rank proof first take all 420 translates of
+the \(w_v\). Restrict the matrix of weighted log
+columns to the 420 places in the free orbits, indexing
+each column by its unique positive place. In each
+column the positive diagonal is strictly larger than
+the sum of the absolute values of the other retained
+entries, since the omitted orbit is nonempty with
+strictly negative entries and the total sum is zero.
+Thus this square matrix is invertible. It intertwines
+the scalar action, so the columns contain fifteen
+copies of the regular representation. Applying the
+displayed operator retains exactly the twelve faithful
+characters per orbit, giving rank 180. Powers 0
+through 11 of s on each \(u_v\) give a basis of
+their span over the rationals by the degree of the
+cyclotomic polynomial. This supplies independent
+inputs to divide.org without requiring a full global
+unit system.
+
+* Boundaries
+:PROPERTIES:
+:ID: org:01a27fac-6663-751b-90fe-09c44b708b28
+:ADDED: [2026-12-16 Wed 09:25]
+:END:
+
+The formula defines actual units, with exponential
+search cost even before the growth of the weights.
+No repeated ideal or numerical unit from this formula
+has been evaluated here. In particular the archimedean
+signs certify independence and cannot certify a
+nonzero depth-86 image. A successful early collision
+at just one place can be tested separately.
