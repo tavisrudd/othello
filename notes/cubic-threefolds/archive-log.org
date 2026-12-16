@@ -193,6 +193,7 @@
 - [2026-12-15 Tue 22:36] [[file:../C1722/index.org][C1722]] — Isolated the ordinary surface trace and special-level quotient. Occurrence and arithmetic detection remain open in C1731.
 - [2026-12-15 Tue 22:44] [[file:../C1727/index.org][C1727]] — Full Tate scalar lift derived and composed with division degree. Clean replay and named reviews passed.
 - [2026-12-15 Tue 23:37] [[file:../C1731/index.org][C1731]] — Isolate the corrected ternary coefficient after the obstruction at 11
+- [2026-12-16 Wed 08:06] [[file:../C1730/index.org][C1730]] — Quintic chain supplies irreducibility, fixed line, generation and residual minus identity for division. Clean replay and reviews passed.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
