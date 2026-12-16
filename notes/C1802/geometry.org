@@ -1,0 +1,280 @@
+#+title: C1802 | Geometric inputs for the order-thirteen transfer
+#+date: 2026-12-16
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-561053a46efb
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Six external full texts reopened from the local cache. Read depth is
+partial for all six, zero read cover to cover. The locators below
+identify the statements checked. No novelty or literature-absence
+verdict is intended.
+
+The changed field degree and coefficient prime pass these geometric
+hypotheses. This is conditional on having the specified automorphic
+pair, levels and residual systems, including primitive tame types at
+every place over t, and the moving-place prescription. It does not
+prove those constructions. No use of an inverse of the real degree
+or of a torus class number survives in the integral arguments.
+
+I used [[file:../C1801/order-thirteen.org][the order-thirteen proposal]] (partial, prime choice and steps
+1–7) and [[file:../C1711/geometry.org][the degree-29 geometry check]] (partial, concentration,
+models, component comparison, incidence and graph sections) as local
+pointers. The manuscript reference is =sym5-fano-selmer= v0.10.0,
+=263d985c330cec2e0a3d1120db76141d30205bad=. I compared the local
+06b, 06c and 06f files bytewise to that tag. Depth partial, specifically
+06b-period 264–312 and 654–676, 06b-packets 26–40, 61–85,
+171–195 and 238–327, 06c-odd 59–132 and 528–561,
+06c-incidence 1–29, 103–151 and 255–309, 06c-boundary 123–139,
+06c-coordinate 54–90, and the field, period, moving-prime and
+reciprocity paragraphs of 06f-transfer. The arithmetic tests below
+check what changes in these passages. They do not replace a proof
+of all the inherited intersection identities.
+
+* Split primes and cohomological degree
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-560f6628646f
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+Write k for the totally real cyclic field of degree ℓ, M for the
+imaginary quadratic field, and F=kM. Distinguish the completely
+split testing prime P from the type prime t, the raising prime p
+and the coefficient prime ℓ. The endomorphism algebra F × M with
+conjugation is a product of stable type A factors. The extra M-line
+has norm multiplier. Sending (g,s) to (sg,s) identifies the
+augmented group with the isometry group times the line torus.
+Take the CM embedding on the line and extend it in all k slots.
+Use imaginary multipliers of signs giving positivity on each
+Hermitian factor. A neat product level gives the finite torus set.
+Constants inject into its permutation module by the diagonal, split
+as modules by evaluation at any point. This works with torsion.
+Evaluation need not commute with Galois.
+
+In Hamann–Lee §2.1.1 choose maximal orders at P and self-dual
+lattices there. Assumption 1.8 and Table (1) use the degree of
+each local extension, one at every split factor, not the number ℓ
+of such factors. There is a common similitude and ℓ blocks GL_N
+with one GL_1 block. Remark 1.9 accommodates the product description
+and s(G)=0. Use P>2, P≠ℓ, with hyperspecial level there.
+
+Choose P separately in each rank, congruent to 1 modulo ℓ.
+In rank six the split elliptic diagonal (a,a⁻¹) with a generating
+the prime-field units gives the distinct exponents ±1, ±3, ±5.
+It is the same prescription on every conjugate. In rank seven use
+a tame generator at t in the finite normal closure of the residual
+systems. It fixes F and the cyclotomic field. The elliptic scalar of
+order 13 makes t of order 13 modulo ℓ, hence ℓ does not divide
+t⁶−1. The six conjugate inertia characters of order t⁶−1 remain
+distinct and nontrivial on reduction. Conjugation sends the generator
+to a generator at the corresponding place. The extra root is 1.
+Local compatibility here is on the cuspidal rank-six source by the
+deformation paper, Proposition 2.3.3(2)(a), followed by the indicated
+unramified changes. Distinct inertia characters force the commuting
+nilpotent operator to vanish. This is not an application to a
+cuspidal rank-seven representation. Chebotarev may avoid each fixed
+exceptional set. These choices give the generic character of
+Hamann–Lee Definition 1.1. No coroot compares different blocks.
+Inside one block the ratios avoid 1 and P to either sign, so the
+unramified and tame cohomology rows vanish.
+
+For the first descent, signature (3,3) in all slots gives dimension
+9ℓ. The adjoint is simple over the rationals by transitivity on
+absolute factors, hence Remark 1.16 gives Assumption 1.15. Theorem
+5.2 gives only the ordinary lower bound 9ℓ needed here. The upper
+bound nine at each place is a separate representation-theoretic
+input. For the two graph varieties a compact real factor excludes
+rational unipotents and properness makes the Igusa boundary empty.
+Ordinary and compact support bounds coincide in degree N−1, hence
+five and six respectively. Restrict to torus constants and localize
+further. Finite generation, the coefficient sequence and Nakayama
+give integral concentration and freeness in that degree. There is
+no inference from rational concentration alone to integral freeness.
+
+* Good integral models and the coefficient places
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-560e0926d033
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+At each good odd prime with hyperspecial data use the augmented
+group above. Choose dual lattices at split pairs, self-dual ones
+at unramified nonsplit places and the unit lattice on the M-line.
+Use local units for the imaginary trace multipliers with the required
+archimedean signs by approximation. Étale trace duality gives a
+self-dual alternating lattice. A symplectic basis over the localized
+integers gives a principally polarized lattice over the integers
+with that localization. Use orders preserving it, maximal at the
+test prime. After unramified splitting the order centralizer in
+similitudes is the split common-multiplier product, so the integral
+embedding is closed and reductive by descent. Refine away from the
+test prime to neat compatible Siegel and induced levels as in
+Madapusi Pera §4.1.1. Thus §4.3.2 and Theorem 4.3.3 give smoothness,
+and Corollary 4.1.7 gives projectivity by the compact adjoint factor.
+This calculation concerns the one-noncompact-place varieties.
+
+At ℓ the field k splits completely and M is unramified. This permits
+both the split and unramified quadratic completions of F, with perfect
+residue field. Bhatt–Morrow–Scholze Theorem 14.6(i) applies to the
+completed smooth proper cover. Descend crystallinity on rational
+cohomology by pullback and trace. In degrees five and six the
+Hodge ranges before twisting are [0,5] and [0,6]. Smooth proper
+base change gives the good unramified assertion away from ℓ.
+Shrinking ancillary levels in this argument is local. It must leave
+the tested hyperspecial place unchanged. Arbitrary further omissions
+for fixed-level split polynomial identities do not enlarge the
+support allowed for ramification.
+
+For the graph use 06c-coordinate's rational projector on degrees
+eleven and twelve. Geometric degree twelve vanishes on that
+localization by Künneth. Pull back the projected cycle to the product
+of the two smooth projective covers. Use rational Betti relations
+among its finitely many cycle classes before extending scalars.
+Their closures are homologically trivial by comparison and smooth
+proper specialization at an auxiliary prime. Nizioł Theorem 3.2
+applies to the closures in codimension six over the complete DVR.
+Only the rational finite test divides by the degree of the cover.
+The integral edge must already exist. For its contracted extension
+and finite quotients the interval [−3,2] has width five. In LTXZZ
+Definitions 2.2.4–5 and Lemmas 2.2.6–7 the base is unramified at ℓ
+and 5 ≤ (ℓ−2)/2. For the zero pairing apply Lemma 2.2.7 over
+the rational ℓ-adic integers after forgetting coefficients, detecting
+values by additive characters. Over a ramified coefficient ring
+the lemma only bounds the pairing by the inverse different modulo
+the integers.
+
+* Raising place, torus and intersection
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-560d948c1841
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+The moving p is odd, split in k and inert in M, outside the
+ramified and bad levels. The reflexive closure in LTXZZ 3.3.2–4
+is F by Galoisness. The chosen place is very special inert, with
+residue field of order q=p² upstairs. For §5.1 use a CM type
+containing the distinguished embedding, a rank-one skew-Hermitian
+F-module principal at p, neat auxiliary level, and a totally positive
+integer of k of valuation one at the selected place and zero at
+its siblings by approximation, clearing denominators away from p.
+This F-module is separate from the M-line above.
+
+Start with self-dual definite lattices everywhere over p.
+By 5.2.6 change only the distinguished lattice to dual quotient
+of length one and change one real signature to (5,1). Add the
+unit line to everything in rank seven by 5.10.1. The paired neat
+level satisfies containment in 3.1.11(3) by taking the intersection.
+For the definite bullet lattice add p⁻¹ times three maximal isotropic
+basis vectors in a hyperbolic basis. Its dual equals p times that
+lattice, and adding the unit line gives the length-one quotient
+in odd rank. These are the required chains in 5.4.6 and 5.10.13.
+Theorem 5.2.5 supplies strict semistability and projectivity via
+the proper generic fibre. Formula (5.2) and Lemma 5.2.7 identify
+the generic and nearby groups. At each of the ℓ−1 sibling places
+Remark 5.2.8 supplies good reduction, using k≠Q. One cannot apply
+a hyperspecial argument to the entire p-level.
+
+Use the open and closed torsor of Definition 3.5.4. On a strict
+trait its points form a finite set freely and transitively acted
+on by the stated quotient. Invariant families over those indices
+are equivalent to data at one index by translation. Exactness here
+is special to such families. A connected component has one index,
+hence trivial stabilizer. Definition 3.5.8 sums one representative
+per component orbit, exactly the components over one index.
+Use the entire family in descent, with Frobenius followed by return
+translation at that index. The two definite label sets are fixed
+by 5.3.6 and 5.4.6. The frame of 5.6.1 given by tensoring the
+auxiliary variety with the projective lattice is preserved under
+transport of the auxiliary factor. The selected local Hermitian
+space still has residue field of order p². The other ℓ−1 places
+do not supply further factors in this frame calculation.
+
+In §5.11 take n=6, r₀=r₁=3. Use the product over the auxiliary
+torsor and the actual graph from Notation 5.11.1. Theorem
+5.11.5(3) is the geometric identity on the bullet product for
+a paired level. Its relative coefficient is (p+1)². It gives
+the diagonal sum with the even circle operator I and the odd
+circle operator T. The additional factor p+1 is the manuscript's
+row normalization. The coefficient convention in §1.3 permits
+finite rings with p invertible and continuous coefficients over
+the integers of a finite ℓ-adic extension. No numerical
+coprimality condition with [k:Q] occurs. The local geometric
+identity is used here, not a global reciprocity theorem with
+extra automorphic hypotheses.
+
+Odd incidence uses 5.8.6, 5.9.2(3) and B.4.3. In the latter
+the residue parameter is p downstairs. Neither a root 1 nor
+a root −p or −1/p can occur among the six noncentral roots
+outside the prime field. Thus both odd products are units.
+In even rank keep the direct calculation in 06c-incidence.
+In arXiv v3, Proposition 5.8.8 displays p+3 where Theorem
+5.7.8 gives p³+1 as the second factor. The latter theorem
+counts the components at relative position j by the product
+of p^(2i−1)+1 for i=1 through 3−j. Its projective fibres have
+dimension 3−j−1. This discrepancy is already addressed by
+the tagged calculation. The numerical specialization of that
+calculation uses exactly one zero among
+xᵢ=αᵢ+αᵢ⁻¹−p−p⁻¹, no αᵢ=−1, and p²≠1 modulo ℓ.
+Indeed the even exponents are ±1,±3,±5 for a primitive a,
+p reduces to a⁵ and a¹⁰ has order (ℓ−1)/2 divisible by 13.
+Thus p+1, I and the term
+(p+1)(p⁸−p¹⁰) times the product of the two nonzero xᵢ
+are units. This leaves D a unit when G reduces to zero.
+The unique extreme difference still has valuation en.
+No comparison of unit values between different coefficient primes
+is required.
+
+* Sources and read depth
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-560c615c412d
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+All six entries are partial reads of cached PDF text extractions.
+The source PDF hashes were recomputed. Locators give the clauses
+checked, including statement openings for the longer local
+geometry results. These checks concern hypotheses and conclusions.
+
+- [[https://arxiv.org/abs/2309.08705v6][Hamann–Lee v6]], partial. =arXiv:2309.08705=.
+  Definition 1.1, Table (1), Assumptions 1.8 and 1.15,
+  Remarks 1.9 and 1.16, §2.1.1 type A, Theorem 5.2.
+  =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=.
+- [[https://arxiv.org/abs/2108.06998v1][Liu–Tian–Xiao–Zhang–Zhu deformation v1]], partial.
+  =arXiv:2108.06998=, Proposition 2.3.3.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+- [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu v3 (LTXZZ)]], partial.
+  =arXiv:1912.11942=, §1.3 coefficient convention,
+  2.2.4–7, 3.1.11, 3.3.2–4, 3.5.4–8, §5.1 setup,
+  5.2.5–8, 5.3.4, 5.3.6, 5.4.4, 5.4.6, 5.5.3,
+  5.6.1–2, 5.7.4, 5.7.7–8, 5.8.6, 5.8.8, 5.9.2(3),
+  5.10.1, 5.10.13, 5.11.1, 5.11.5, B.1.3(1), B.2.6, B.4.3.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://arxiv.org/abs/1211.1731v6][Madapusi Pera v6]], partial. =arXiv:1211.1731=.
+  §4.1.1 levels, Corollary 4.1.7, §4.3.2, Theorem 4.3.3.
+  =837b3cf0f903126f08057ada808e031d101f2fab49d7837619a14ad05d00d155=.
+- [[https://arxiv.org/abs/1602.03148v3][Bhatt–Morrow–Scholze v3]], partial.
+  =arXiv:1602.03148=, Theorem 14.6(i).
+  =285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a=.
+- [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł, On the image of p-adic regulators]], partial.
+  =web:niziol-imagereg=, Inventiones 127 (1997), opening hypotheses
+  and Theorem 3.2 on p. 395.
+  =f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846=.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28130-b732-7521-940a-560b91b322a2
+:ADDED: [2026-12-16 Wed 16:29]
+:END:
+
+The closeout check isolated three possible hidden degree costs.
+The split concentration test sees local degrees one, the torus
+trace takes orbit representatives, and the inverse of the cover
+degree enters only after rationalization. All three are resolved
+for this substitution. The printed even incidence discrepancy
+is independent of ℓ. Retaining the direct calculation avoids
+relying on that display. The remaining inputs are the global pair
+and its local types, the affine prescription, the invariant odd
+functional and the fixed adjoint bound. This audit does not certify
+those arguments or the entire variable transfer.
