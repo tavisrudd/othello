@@ -1,0 +1,110 @@
+#+title: C1733 | Three local dimensions and the remaining global cost
+#+date: 2026-12-16
+
+* A cheaper sufficient test
+:PROPERTIES:
+:ID: org:01a27f6d-3448-7374-9708-56c297dd3722
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+Use the field U, prime P and character of [[file:ray.org][the ray sieve]].
+Write \(\Delta=\mathrm{Gal}(U/K)\) of order 28 and
+\(e_\theta=28^{-1}\sum_{\delta\in\Delta}\theta(\delta)^{-1}\delta\)
+on exponent-29 modules. Use the arithmetic action on
+ideals and units. Then
+\[
+   D=e_\theta((O_U/P^{86})^\times/((O_U/P^{86})^\times)^{29})
+                    \quad\text{has dimension three}.
+\]
+Indeed locally U is totally tamely ramified. The order-28
+subgroup acts via the scalar subgroup on the elliptic
+two-space. For a uniformizer of U the action on its
+leading term is the fundamental character restricted to
+that subgroup, by the unramified quadratic extension in
+ray.org. This is exactly \(\theta\) since \(2s-r=1\).
+Thus only depths 1,29,57,85 occur with this character,
+and the 29th powers remove exactly depth 29. In detail,
+every unit has a unique root-of-unity part and principal
+part. The former contributes nothing. At depths 1 and 2
+the pth power has leading depth 29 times the original
+depth, and starting at 3 all pth powers vanish in this
+truncation. Depth 58 has the wrong character. Exactness
+of character projection gives the claim.
+
+Let b bound \(\dim e_\theta(\mathrm{Cl}(U)/29)\).
+Suppose a independent directions of D are represented
+by global units or by elements whose fractional ideals
+are 29th powers of ideals coprime to P. Then the full
+ray candidate space of lines.org at this smaller modulus
+has dimension at most
+\[
+                              3-a+b .
+\]
+Indeed use the exact ray sequence, then right exactness
+of reduction and exactness of character projection.
+The indicated elements die in the ray quotient by their
+principal ideal description. Thus **\(a\ge b+1\) suffices
+without any prime sieve**. In particular with zero class
+component a single unit with nonzero projected first
+unit grade suffices. A unit already defined over K
+cannot serve since its character is trivial.
+
+* Incorporating known primes
+:PROPERTIES:
+:ID: org:01a27f6d-3448-7374-9708-56c1e4707d2d
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+The same bound holds after adjoining a set of prime
+classes to be killed. Replace b by the corresponding
+ordinary class quotient bound and allow also fractional
+ideals supported on that set times arbitrary 29th powers
+in the definition of a. Take a Galois-stable set under
+\(\Delta\). For just acyclic primes keep the same target
+\(a\ge b+1\). If both detectors are killed as well, aim
+instead at \(b=0,a=3\) for the strict space. In either
+form the ordinary upper bound is essential. Producing
+many principal relations without certifying an upper
+bound on the omitted ideal classes would not prove the
+result.
+
+At a prime of type 349 each of the two K-primes splits
+in U over K. Indeed its residue degree is 15, and the
+fifteenth power of Frobenius acts trivially on V. Thus
+only two projected prime generators are needed despite
+the 56 primes of U. At type seven the two fixed lines
+have nontrivial character on their stabilizer, so only
+the four moving orbits contribute. At 71 and 971 the
+elliptic orders are 14 and 28 and each moving orbit
+contributes at most one direction. The two eigenlines
+again contribute none by \(a^{-5}D^3\) on those lines.
+Hence the detector primes alone supply at most three
+directions. This is a bound on the input size and does
+not claim independence.
+
+* Link back to the definite tangent problem
+:PROPERTIES:
+:ID: org:01a27f6d-3448-7374-9708-56c07a4d9edd
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+In a first-order deformation of the sixth-dimensional
+elliptic symmetric power over F, the infinitesimal
+cocycle lies in its endomorphisms. As an elliptic module
+these decompose as
+\(\bigoplus_{j=0}^5\operatorname{Sym}^{2j}V^* D^j\).
+Indeed in bidegree (5,5) use the polarization of
+degree \(2j\) multiplied by \(5-j\) powers of the
+determinant bracket, with the overall determinant twist.
+The polarizations are nonzero by restriction to the
+diagonal before multiplication, and the simple summands
+are distinct by their dimensions, summing to 36.
+For j positive use (1) of lines.org over F. The
+characters are \((D/a^2)^j\), with field degrees
+\(30\cdot28/\gcd(j,28)\) over F. The scalar summand
+requires only ordinary characters. These are upper
+spaces before imposing local or polarization conditions.
+They describe why the same induction method applies to
+the localized tangent problem, without implying any
+global separator or any bound on the length from tangent
+dimension alone.
