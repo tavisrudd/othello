@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1753
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -23,6 +23,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-16 Wed 14:16]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 14:38]
+  Note: Derived divisibility, counts, kernel injection and trivial quotient under explicit comparisons. Clean replay and final audit passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -46,49 +50,56 @@ Derive the discrete seven-primary quotient criterion in sym5-fano-selmer
 
 Own notes/C1753 and papers/sym5-fano-selmer/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
 
-* TODO Derive the discrete seven-primary quotient criterion in sym5-fano-selmer
+* DONE Derive the discrete seven-primary quotient criterion in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27ff6-63b6-7662-8a22-16fb5a18bb7f
 :ADDED: [2026-12-16 Wed 10:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
 
 Start with sections/06d-leading-term.tex:19–64, thm:sha-seven.
 
-- [ ] Let S be seven-primary torsion and B ≤ S seven-divisible.
+- [X] Let S be seven-primary torsion and B ≤ S seven-divisible.
   Show S[7] ⊆ B implies S = B by lifting 7x in B and subtracting.
   Exhibit why divisibility matters using Z/49 and its order-seven
   subgroup. Avoid assuming that taking 7-torsion is right exact.
-- [ ] Reuse SelmerBasis.residual_bound with W = S[7] and an explicit
+- [X] Reuse SelmerBasis.residual_bound with W = S[7] and an explicit
   injection into the two-form kernel. Justify finiteness via the
   injection. Derive |B[7]| = 49 from B ≃ (ℚ₇/ℤ₇)² and deduce
   S[7] = B[7]. Identify the trivial quotient.
-- [ ] Keep the integral Selmer group, S and rational image B distinct.
+- [X] Keep the integral Selmer group, S and rational image B distinct.
   Expose the global and local comparison, Kummer injection and
   arithmetic realization of the basis. No inference at 29.
 
 Verification checklist
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Seven-primary criterion, review and replay]].

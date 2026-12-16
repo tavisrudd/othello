@@ -1,0 +1,108 @@
+#+title: C1753 · The discrete quotient criterion for sym5-fano-selmer
+#+date: 2026-12-16
+
+* Result
+
+=Discrete.quotient= proves that the discrete group S has exactly
+49 elements killed by seven, that they lie in the rational image B,
+that B is all of S and that S/B is subsingleton. All implications
+use the same S and B. The result is conditional. The paper claim
+=thm:sha-seven= stays absent. See the [[file:../../papers/sym5-fano-selmer/lean/verification/README.md][reader guide]] and
+sections/06d-leading-term.tex lines 1–64 at ffcbddc59.
+
+* Proof and comparison
+
+- Lines 1–17 define S using the local images for D = V/T. B is
+  the image of the rational Selmer group. Its presentation as
+  (ℚ₇/ℤ₇)² depends on the integral lattice inside the rational group.
+  Lean takes the resulting additive equivalence as the basis input.
+- Lines 24–46 supply the injective global comparison and the local
+  conditions. The formal argument needs an injection on S[7].
+  The scalar action, H⁰ vanishing, multiplication sequence, integral
+  boundary and unramified calculations, vanishing at two and ordinary
+  comparison at seven are external. The model treats the away
+  conditions as membership in a subgroup and the ordinary condition
+  as a predicate.
+- Lines 48–54 use the Kummer injection on that subgroup. Its target
+  in Lean is the finite-dimensional residual space V. The evaluation
+  and moment vanishing hypotheses yield the joint kernel map.
+  =SelmerBasis.residual_bound= with W = S[7] uses the injective
+  unit map, row identity and δ = 0. The kernel has dimension two.
+  Its cardinality is 49, so the injection proves finiteness before
+  we compare natural cardinalities.
+- Lines 56–64 use divisibility. =SevenQuotient.same= identifies
+  the residue of a numerator with its projected seventh. Every
+  killed class has such a numerator. Therefore one coordinate
+  contributes seven choices. =Discrete.image= derives 49 and
+  divisibility from two coordinates. =Discrete.finish= proves the
+  natural inclusion B[7] → S[7] bijective. =PrimaryLift.exhaust=
+  lifts 7x in B and subtracts, inducting on an exponent for x.
+
+* Directed review
+
+Fresh journal-style directed source comparison against the manuscript
+and the residual bound at 8c0afceec. Verified gpt-6.3-astra thread
+01a280bf-ac72-7693-ac88-f52b86749ec0, turn
+01a280bf-adeb-7773-9f6f-b9022ad52ddf. Accepted as auxiliary evidence.
+The reviewer verified the finiteness argument, noncircular lifting
+and obstruction. No claim of whole-paper review, model diversity
+or independent compilation. API lookups were separate.
+
+The review identified two wording issues. At 6dbd72996 the terminal
+docstring and auxiliary reason specify the residual space V and
+moment vanishing only on the subgroup away. The reader guide also
+distinguishes the two meanings of V. A source comparison after
+removing docstrings gave identical Lean code.
+
+* Validation
+
+| change | commit | guarded run suffix |
+|--------+--------+--------------------|
+| PrimaryLift | bb7532007 | 20261216-211814-8796b14d |
+| SevenQuotient | 58c0159a7 | 20261216-212257-8fec075b |
+| Discrete | 8c0afceec | 20261216-212433-de553457 |
+| aggregate and hashes | ffcbddc59 | 20261216-212514-fa3d1b6e |
+
+All 199 earlier types and axiom lists were preserved. The 13 new
+declarations have separate digests and label-specific reasons. Among
+212 declarations, 24 have no axioms, four use propext only, 36 use
+propext and Quot.sound and 148 also use Classical.choice. No project
+axiom was added. The reader command for thm:sha-seven with --types
+shows the absent status and points to the auxiliary criterion.
+
+The same reviewer verified both wording corrections at 6dbd72996
+in follow-up turn 01a280c1-1ee0-7650-bdb7-5b72835808f4.
+
+Clean replay of the paper archive from ffcbddc59 passed in run
+20261216-212632-6defeb01. The guarded build used
+lean/scripts/lean-build-queue.py build with --lean-root pointing
+to the extracted lean directory, --cores 20-23 --profile single
+--threads 1 --foreground 45 --quiet-wait 240 --error-lines 8
+--cache-mode require, targeting PaperInterface and Verification.AxiomAudit
+under TavisRudd.Papers.Sym5FanoSelmer. Existing unused section variable
+warning at Arithmetic/Truncation.lean line 31. Final aggregate after
+the documentation changes at 6dbd72996 passed in run 20261216-213710-d42517a8.
+Both passed =make formal formal-audit AXIOM_LOG=<audit stdout.log>=
+with the drift tests, 45 sources, 62 claims and 94 auxiliaries.
+No manuscript, pin, mirror, release or validation policy changes.
+
+* Mystery ledger
+
+Post-gate ej + tt pass.
+
+- Why is taking torsion safe here? The lifting argument only needs
+  division inside B. In ℤ/49 the subgroup killed by seven contains
+  7 and misses 1. Every internal multiple by seven is zero. Thus
+  the coset of 1 is nonzero and killed by seven, yet no element
+  killed by seven represents it. =PrimaryLift.obstruction= checks
+  the witnesses. This settles the exactness concern.
+- Why exactly rank two? The upper bound uses only the dimension of
+  the joint kernel. The two factors in the rational image already
+  supply 49 distinct killed elements. Equality also forces the
+  injected S[7] to fill that kernel by the same finite cardinal
+  argument. The arithmetic realization of both maps is external.
+- The lifting lemma works at any natural multiplier and needs no
+  uniform exponent. It gives no result at 29 without the matching
+  upper bound and image comparison. No further mystery in this
+  deduction. C1750 owns the remaining interface comparison.
+  No incidental lead for the discovery track.
