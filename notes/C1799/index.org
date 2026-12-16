@@ -57,3 +57,16 @@ gates. Leave GitHub settings, push and publication to Tavis.
    keyboard navigation, theme contrast, plate alt text, and links in both
    GitHub Markdown and Pages, including =guides/<slug>/guide.pdf= and
    =atlas/atlas.pdf=. Record checks and hand off the validated local mirror.
+
+Preview feedback from Tavis (2026-12-16) — “a bit barren and off style.
+fonts too small etc.” Review both the landing page and interactive atlas.
+
+- Give the first screen a mathematical subject. Pair a prominent title and
+  short introduction with a real, captioned figure from the portfolio.
+  Show clear routes into papers, guides and the map alongside it.
+- Replace the landing page's Georgia styling. Verify the actual fonts loaded
+  in Chromium. Try 20–22px prose with 1.5 line spacing and larger navigation,
+  captions and map controls. Check legibility at 100% zoom on desktop and
+  phone, especially the current atlas's 13–14px secondary text.
+- Compare the first screen side by side with the Ergodis reference and a
+  White Atlas cover before extending the design across the catalogue.
