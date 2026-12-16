@@ -1,0 +1,102 @@
+#+title: C1748 | sym5-fano-selmer | Transfer and integral independence
+#+date: 2026-12-16
+
+* Editorial identity and authorization
+:PROPERTIES:
+:ID: org:01a27ff3-a3b1-7427-a306-7fd89e807d01
+:ADDED: [2026-12-16 Wed 10:43]
+:END:
+
+Tavis Rudd approved two coordinated in-place revisions in this session.
+Baseline fda27e309, standalone c27fd8f v0.9.0, sym5_fano_selmer.pdf,
+version DOI 10.5281/zenodo.25263800. This supersedes the decision in
+[[file:../C1690/brief.org][C1690]] to hold the second direction. Retain its specialist
+arithmetic geometry audience, title and fixed example. Keep the
+[[file:../C1562/brief.org][C1562 calibration and adjacent reader]] including the three provisional
+pinpoints on Peng, LTXZZ and Liu. Preserve protected passages and
+the eight plates about the existing proof.
+
+The main statements remain thm:selmer-basis and thm:analytic-order.
+Two cycles give independent specializations, class and unit data bound
+the rank at seven, and a nonzero class at 29 contradicts nonvanishing
+by a single local contribution to reciprocity. Companion values isolate
+the rational zero. Show the reader why this comparison can be transported
+with fixed losses. Add thm:quadratic-transfer after the fixed proof and
+a separate saturated-plane consequence at 29 near thm:fano-class-29.
+Distinguish rational and integral Selmer groups from discrete torsion.
+Leave the rank upper at 29, field search and height quotient out.
+The count by parameter height belongs in sym5-fano-family.
+
+Evidence comes from [[file:../C1690/2026-12-15-detector.org][the finite records]], [[file:../C1690/specialize.org][the specialization argument]],
+[[file:../C1711/theorem.org][the transfer proof]] and its imported references. No new Lean
+coverage is claimed. A fresh combined review must test the actual
+dependence of the count on the transfer and the finite trust boundary.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a27ff3-a3b1-7427-a306-7fd711934ef2
+:ADDED: [2026-12-16 Wed 10:43]
+:END:
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a27ff3-a3b1-7427-a306-7fd6ea4838b0
+:ADDED: [2026-12-16 Wed 10:43]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a27ff3-a3b1-7427-a306-7fd5d07a6883
+:ADDED: [2026-12-16 Wed 10:43]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a27ff3-a3b1-7427-a306-7fd4fe9237cf
+:ADDED: [2026-12-16 Wed 10:43]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
