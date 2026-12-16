@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | Arithmetic and comparison inputs, including transport of the adapted basis to cocycles with independent reductions. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | The arithmetic identification of the lattice and the input cocycles, including the initial residual independence. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -67,14 +67,29 @@ a basis of N with two elements, assume M is torsion-free over the
 ℓ-adic integers and assume the quotient M/N is finite. Multiplication
 by its order embeds M in N. This proves finite generation and equality
 of ranks, so one can apply Smith normal form. Absorb the unit factors
-into the basis of M to get bases y of N and z of M satisfying
+into the basis of M to get bases y of N and w of M satisfying
 
-    yᵢ = ℓ^{aᵢ} zᵢ,    |M/N| = ℓ^(a₁ + a₂).
+    yᵢ = ℓ^{aᵢ} wᵢ,    |M/N| = ℓ^(a₁ + a₂).
 
 Lean numbers the two coordinates 0 and 1. Either exponent can be zero.
 The adapted basis y can differ from the one supplied at the start.
 `AdaptedBasis.order` uses the same exponents for the two target
 quotients of the rank-six lattice. Their product has order |M/N|⁶.
+
+## Changing the cocycle basis
+
+Start with `Transport.of_independent`. The original basis E of N
+carries the supplied cocycles b,c. Their
+independent reductions enter only here. Extend this pair linearly to
+a family B on N. For each fixed n, B(n) is a continuous cocycle by
+expanding n in the two basis vectors.
+
+`BasisTransport.realizes` proves that for every linear map L from N to T,
+one element g of C realizes **all** its values. Indeed joint attainment
+gives g with the desired values on E. The two linear maps n ↦ B(n)(g)
+and L therefore agree. Prescribing the values of L on the adapted basis
+y gives joint attainment for B(y₁), B(y₂) on the same full kernel.
+This argument needs no new residual independence hypothesis on y.
 
 ## From the integral image to the degree bound
 
@@ -108,18 +123,20 @@ that coordinate. The index of the fixing subgroup equals [K : ℚ] by
 `IntermediateField.finrank_eq_fixingSubgroup_index`. With d = 6 this
 gives both divisibility and a lower bound once the paper’s lattice
 index s is identified with ℓ^(a₁ + a₂). The abstract basis calculation
-provides this equality. Applying the field theorem to that basis still
-requires arithmetic transport.
+provides this equality, and the linear family supplies the cocycles
+on that same basis.
 
 ## Attaining the degree for the chosen pair
 
-Start with `Sharp.sharp_degree`. It produces a finite intermediate field K
-whose degree divides that of every finite intermediate field L admitting
-integral representatives for the divided pair. All fields here lie in
-the same ambient Galois extension.
+`Transport.of_joint` applies `Realization.exists_field` to the transported
+pair B(y₁), B(y₂). The resulting field K works for all rational coefficient
+pairs at once. Its degree divides that of every finite intermediate field
+L admitting integral representatives for the divided pair. All fields lie
+in the same ambient Galois extension. `Sharp.sharp_degree` gives the
+degree statement separately for cocycles already in adapted coordinates.
 
-The common zero stabilizer consists of g for which b(g) and c(g)
-vanish modulo the respective powers of ℓ. By the cocycle law, two
+The common zero stabilizer consists of g for which B(y₁)(g) and
+B(y₂)(g) vanish modulo the respective powers of ℓ. By the cocycle law, two
 elements x,y have the same residue pair exactly when x⁻¹y lies in
 this subgroup. `Stabilizer.cosets` therefore gives a bijection of its
 left cosets with W, using the simultaneous attainment already proved
@@ -137,10 +154,12 @@ pointwise division identity and equality in rational cohomology.
 
 ## Testing the exact lattice
 
-Start with `ExactLattice.exact_of_independent`. Over the field it
-constructs, take α and β in the **original** basis. The criterion for
-integrality is ‖α ℓ^{a₁}‖ ≤ 1 and ‖β ℓ^{a₂}‖ ≤ 1. These are the
-conditions on the coefficients of the divided basis. The separate
+In the transport argument, take α and β in the **adapted basis y of N**
+before dividing the two directions. The criterion for
+integrality is ‖α ℓ^{a₁}‖ ≤ 1 and ‖β ℓ^{a₂}‖ ≤ 1. The scaled
+coefficients α ℓ^{a₁} and β ℓ^{a₂} are the coordinates in the divided basis w.
+`Transport.coordinates_iff` identifies the bounds with existence of an
+element of M with those two scaled coordinates in w. The separate
 `ExactLattice.criterion` takes the joint image on C, the stabilizer and
 the divided witnesses as inputs. It does not require Ω/ℚ to be Galois.
 
@@ -164,8 +183,8 @@ cohomology. `Witness.Pointwise` gives the stronger conclusion that the
 combination itself is the image of a continuous integral cocycle.
 
 The comparison reaches the final proof sentence. The construction of
-the arithmetic lattice and the passage from y to integral cocycles
-with the stated residual independence remain external.
+the arithmetic lattice and the identification of the original cocycles
+with the specified classes remain external.
 
 ## Read a comparison
 

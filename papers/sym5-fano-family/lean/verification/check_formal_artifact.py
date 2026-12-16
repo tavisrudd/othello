@@ -122,7 +122,7 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "Cohomology.ContinuousDivision", "PaperFacing.Realization", "PaperFacing.Sharp",
             "Arithmetic.Multiplier", "Cohomology.Combination", "Cohomology.Witness",
             "PaperFacing.ExactLattice", "Arithmetic.ElementaryDivisors",
-            "PaperFacing.AdaptedBasis")]:
+            "PaperFacing.AdaptedBasis", "Cohomology.BasisTransport", "PaperFacing.Transport")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -343,7 +343,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                      "RelativeIndex.", "PowerQuotient.", "Denominators.", "Division.", "Degree.",
                      "IndexExample.", "Stabilizer.", "ContinuousDivision.", "Realization.", "Sharp.",
                      "Multiplier.", "Combination.", "Witness.", "ExactLattice.",
-                     "ElementaryDivisors.", "AdaptedBasis."))
+                     "ElementaryDivisors.", "AdaptedBasis.", "BasisTransport.", "Transport."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):

@@ -20,7 +20,7 @@ class Correspondence(unittest.TestCase):
          self.denominators, self.division, self.degree, self.control,
          self.stabilizer, self.continuous_division, self.realization, self.sharp,
          self.multiplier, self.combination, self.witness, self.exact_lattice,
-         self.elementary_divisors, self.adapted_basis) = (
+         self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -90,7 +90,7 @@ class Correspondence(unittest.TestCase):
                      "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample",
                      "Stabilizer", "ContinuousDivision", "Realization", "Sharp",
                      "Multiplier", "Combination", "Witness", "ExactLattice",
-                     "ElementaryDivisors", "AdaptedBasis"):
+                     "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -179,6 +179,46 @@ class Correspondence(unittest.TestCase):
                 ("Nat.card (M ⧸ N) ^ 6", "Nat.card (M ⧸ N) ^ 5")]:
             with self.subTest(target_order=before):
                 self.reject(self.adapted_basis, before, after, "terminal_digest")
+
+    def test_basis_transport(self):
+        for before, after in [
+                ("e.constr ℤ_[p] ![b, c]", "e.constr ℤ_[p] ![b, b]"),
+                ("(L : N →ₗ[ℤ_[p]] T)", "(L : N →ₗ[ℤ_[p]] T) (hL : L = 0)"),
+                ("∃ g ∈ C, ∀ n, family", "∀ n, ∃ g ∈ C, family"),
+                ("family e b c n g = L n", "family e b c n g = L (e 0)"),
+                ("family e b c (y 1) g = v", "family e b c (y 0) g = v"),
+                ("Continuous (family e b c n)", "Continuous (family e b c (e 0))")]:
+            with self.subTest(transport=before):
+                self.reject(self.basis_transport, before, after, "terminal_digest")
+        self.reject(self.transport, "/--", "/-", "non-doc comment")
+
+    def test_realization_of_inclusion(self):
+        for before, after in [
+                ("w.equivFun m 1", "w.equivFun m 0"),
+                ("β * (p : ℚ_[p]) ^ a 1", "β * (p : ℚ_[p]) ^ a 0"),
+                ("Coordinates w a α β ↔ InLattice", "Coordinates w a α β → InLattice"),
+                ("∀ α β : ℚ_[p]", "∃ α β : ℚ_[p]"),
+                ("IntegralOver L.fixingSubgroup j hj (a 1) c", "IntegralOver L.fixingSubgroup j hj (a 0) c"),
+                ("index ^ 6 ∣ Module.finrank ℚ L", "index ^ 5 ∣ Module.finrank ℚ L"),
+                ("(hall : ∀ x y : T, ∃ g ∈ C", "(hall : ∀ x y : T, ∃ g ∈ (⊤ : Subgroup _)"),
+                ("Realizes w a (Nat.card (M ⧸ N))", "Realizes w a 1")]:
+            with self.subTest(realization=before):
+                self.reject(self.transport, before, after, "terminal_digest")
+
+    def test_original_independence(self):
+        head, body = self.transport.read_text().split("theorem of_independent")
+        signatures = audit.source_signatures((self.transport,))
+        self.assertNotIn("LinearIndependent", signatures["Transport.of_joint"])
+        self.assertEqual(signatures["Transport.of_independent"].count("LinearIndependent"), 1)
+        for before, after in [
+                ("(E : Module.Basis (Fin 2) ℤ_[p] N)", "(E : Module.Basis (Fin 2) ℤ_[p] M)"),
+                ("(b n)) = s n", "(c n)) = s n"),
+                ("![H1π A s, H1π A t]", "![H1π A t, H1π A t]"),
+                ("family E b c (y 1)", "family E b c (E 1)")]:
+            with self.subTest(original=before):
+                self.assertIn(before, body)
+                text = head + "theorem of_independent" + body.replace(before, after, 1)
+                self.check({self.transport: text}, error="terminal_digest")
 
     def test_multiplier(self):
         self.reject(self.multiplier, "j (r • x) = (r : ℚ_[p]) • j x",
