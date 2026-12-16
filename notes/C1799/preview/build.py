@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from itertools import combinations
 from math import cos, sin, pi
+import json
 import re
 import sys
 
@@ -29,6 +30,21 @@ routes = ['Discover', 'Explore', 'Investigate', 'Ergodis']
 (out / 'site.js').write_text((here/'site.js').read_text())
 
 
+# Use the public atlas copy verbatim, including scope and draft qualifiers.
+atlas_data = json.loads((root/'docs/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+headlines = {}
+for key, entry in atlas_data['papers'].items():
+    if key == 'ERG':
+        continue
+    name = entry['title']
+    if key == 'cubic_theta_notes':
+        name = name.removesuffix(' (Working Notes)')
+    if key == 'clebsch_rigidity__clebsch_rigidity_computational_companion':
+        name += ' (companion)'
+    assert name not in headlines
+    headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
+
+previews = {}
 papers = {}
 library = Library(root, out)
 
@@ -38,6 +54,14 @@ def page(path, title, body):
         for pdf in re.findall(r'href="([^"]+\.pdf)"',body):
             papers[discover.relative_urls(pdf)] = path + '/'
     body = library.enrich(path, body)
+    if path.startswith('paper/'):
+        field, headline = headlines.pop(title)
+        image = re.search(r'<section class="guide">.*?<img [^>]*src="([^"]+)"', body, re.S)
+        attrs = f'data-field="{escape(field)}" data-headline="{escape(headline)}"'
+        if image:
+            attrs += f' data-cover="{escape(image[1])}"'
+        previews[path + '/'] = attrs
+    body = re.sub(r'href="(paper/[^"]+/)"', lambda m: m[0] + ' ' + previews[m[1]], body)
     dest = out / path
     dest.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(path).parts) or './'
@@ -102,6 +126,7 @@ def diagram():
 
 
 subjects = catalogue.generate(root, out, page)
+assert not headlines, list(headlines)
 discover.generate(root, out, page, papers)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
 page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>

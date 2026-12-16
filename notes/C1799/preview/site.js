@@ -82,3 +82,75 @@ function setupExperiment() {
   shift.oninput = update;
   splits[0].click();
 }
+
+// Previews never consume a click or touch gesture. Read the link normally
+// if the device has no precise hovering pointer or the window is small.
+addEventListener('DOMContentLoaded', () => {
+  const links = document.querySelectorAll('a[data-headline]');
+  if (!links.length) return;
+  const desktop = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 800px) and (min-height: 540px)');
+  const tip = document.createElement('aside');
+  tip.id = 'paper-preview';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  tip.innerHTML = '<div><div class="eyebrow"></div><p></p></div><img alt="">';
+  document.body.append(tip);
+  const picture = tip.querySelector('img');
+  let current, timer;
+
+  function close() {
+    clearTimeout(timer);
+    current?.removeAttribute('aria-describedby');
+    current = null;
+    tip.hidden = true;
+  }
+
+  function show(link, pointerX) {
+    if (!desktop.matches) return;
+    const box = link.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) return;
+    const {field, headline, cover} = link.dataset;
+    tip.querySelector('.eyebrow').textContent = field;
+    tip.querySelector('p').textContent = headline;
+    picture.hidden = !cover;
+    if (cover) picture.src = cover;
+    tip.hidden = false;
+    const gap = 10, edge = 16;
+    const below = innerHeight - box.bottom - gap - edge;
+    const above = box.top - gap - edge;
+    if (tip.offsetHeight > Math.max(above, below)) return close();
+    const top = below >= tip.offsetHeight ? box.bottom + gap : box.top - tip.offsetHeight - gap;
+    const left = Math.min(pointerX ?? box.left, document.documentElement.clientWidth - tip.offsetWidth - edge);
+    tip.style.left = Math.max(edge, left) + 'px';
+    tip.style.top = top + 'px';
+    link.setAttribute('aria-describedby', tip.id);
+  }
+
+  function schedule(link, x) {
+    if (!desktop.matches) return;
+    close();
+    current = link;
+    timer = setTimeout(() => show(link, x), x === undefined ? 0 : 260);
+  }
+  function leave() {
+    clearTimeout(timer);
+    timer = setTimeout(close, 120);
+  }
+  for (const link of links) {
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') schedule(link, e.clientX);
+    });
+    link.addEventListener('pointerleave', () => { if (current === link) leave(); });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) schedule(link);
+    });
+    link.addEventListener('blur', () => { if (current === link) close(); });
+  }
+  tip.addEventListener('pointerenter', () => clearTimeout(timer));
+  tip.addEventListener('pointerleave', leave);
+  desktop.addEventListener('change', close);
+  window.addEventListener('resize', close);
+  window.addEventListener('scroll', close, {passive: true});
+  document.addEventListener('pointerdown', close, {passive: true});
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+});
