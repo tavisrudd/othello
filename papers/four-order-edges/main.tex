@@ -1,0 +1,265 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Extremal graphs and the dimension of incidence posets},
+ pdfkeywords={order dimension, incidence poset, extremal graph, Betti numbers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tf}{t_4}
+\title{The Maximum Number of Edges in a Graph
+of Incidence Dimension at Most Four}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a simple graph on \(n\ge 8\) vertices whose incidence
+poset has dimension at most four has at most
+\(\lfloor 3n^2/8\rfloor+2n-12\) edges. This attains Agnarsson's
+lower bound. After a reduction to pairs that split four orders
+evenly, we choose a clique by its coordinate maxima and assign
+distinct triangles on the four coordinates to its common neighbors.
+The formula also determines the maximal total Betti numbers of
+quotients by monomial ideals in four variables.
+\end{abstract}
+
+\section{The edge maximum}
+
+The incidence poset of a finite simple graph has its vertices and
+edges as elements, with \(v<e\) exactly when \(v\) is an endpoint of
+\(e\). Its dimension is the least number of linear orders whose
+intersection is the poset. Write \(M(n,4)\) for the largest number
+of edges on \(n\) vertices when this dimension is at most four.
+Let \(\tf(n)=\lfloor 3n^2/8\rfloor\), the number of edges in the
+balanced complete four-partite graph.
+
+\begin{theorem}\label{thm:maximum}
+For \(n\ge 8\),
+\[
+ M(n,4)=\tf(n)+2n-12.
+\]
+For \(1\le n<8\), \(M(n,4)=\binom n2\).
+\end{theorem}
+
+The main step is a local bound. In an auxiliary graph on \(N=n-4\)
+vertices we find at most four vertices whose common neighborhood
+has size at most four. Every other vertex must miss an edge to
+one of the chosen vertices. This gives a vertex of small enough
+degree to prove the exact bound by deletion.
+
+Agnarsson, Felsner and Trotter \cite[Theorem~1.3]{aft} proved
+\(M(n,4)/n^2\to 3/8\) using the product Ramsey theorem and the
+Erd\H{o}s--Stone theorem. Their remark after Corollary~3.3 records
+Agnarsson's lower bound. In the notation above, that bound is
+\(\tf(n)+2n-12\) for \(n\ge8\)
+\cite[Corollary~2.2]{agnarsson}. Agnarsson suggested equality
+at the end of \cite[Section~3]{agnarsson}.
+Felsner \cite[Problem~2]{felsner} asked for a bound of the form
+\(3n^2/8+Cn\) and sought an elementary geometric proof.
+Theorem~\ref{thm:maximum} gives the smallest possible \(C\), namely
+\(2\). We address the convention on orders in that question below.
+
+\section{Four orders}
+
+Represent each vertex by its ranks in four linear orders of the
+vertices. Say that \(x\) beats \(y\) on an axis if its rank there
+is larger, and write \(J_{xy}\) for the set of such axes.
+Call a pair \(uv\) \emph{good} if every other vertex \(x\)
+beats both endpoints on some axis, that is,
+\[
+ J_{xu}\cap J_{xv}\ne\varnothing.
+\]
+Equivalently, no other vertex lies below the coordinatewise
+maximum of \(u\) and \(v\).
+
+The incidence poset has dimension at most four precisely when
+the rank vectors can be chosen to form an antichain under
+coordinatewise comparison with every edge good.
+Indeed, restrict four orders realizing the poset to the vertices,
+repeating orders if necessary. An outsider must come above the
+edge in some order. Conversely, represent each edge by the
+coordinatewise maximum of its endpoints. Goodness excludes
+unwanted vertex--edge comparisons and separates any two edges
+by an endpoint belonging to just one of them. The antichain
+condition prevents an edge from lying below a vertex. Breaking
+coordinate ties by a common linear extension now gives four
+orders realizing the poset.
+
+Felsner's condition \((*)\) in \cite[Section~3]{felsner} requires
+only that edges be good. The same maximum holds under this
+condition alone. If \(u\) lies below \(v\) on every axis, then
+\(v\) has no possible neighbor other than \(u\), since \(u\)
+cannot escape any other edge at \(v\). Delete \(v\) and induct
+on the number of vertices, using that the stated maximum
+increases by at least one at every step from one vertex onwards.
+
+\subsection*{Counting only balanced pairs}
+
+Call a pair \emph{balanced} if each vertex beats the other on
+two axes. Let \(B(N)\) be the maximum number of good balanced
+pairs in an antichain of \(N\) rank vectors in four orders.
+The reduction rests on an exact cancellation.
+
+\begin{lemma}\label{lem:balance}
+For \(N\ge 1\), \(M(N+4,4)=4N+6+B(N)\).
+\end{lemma}
+
+\begin{proof}
+Start with positive ranks. On each axis in turn take the vertex
+currently highest there and set its other three coordinates to
+zero. Call the result the pure vertex of that axis. Each step
+chooses a different vertex, since earlier pure vertices have
+zero on the new axis. The changed vertex still beats everyone
+on its own axis and loses to each other vertex somewhere else.
+No good pair is lost. For a pair containing the changed vertex
+the coordinatewise maximum can only decrease, and as an outsider
+the changed vertex still wins on its own axis.
+
+Call the remaining \(N\) vertices interior. Conversely, to any
+interior antichain we may add four pure vertices, each above
+all interior vertices on its own axis. In both constructions
+break ties at zero arbitrarily below all positive coordinates.
+This preserves goodness, and interior pairs have exactly the
+same goodness as in the interior alone.
+
+All six pairs of pure vertices are good. For an interior vertex
+\(y\), its pair with pure vertex \(i\) fails precisely when
+some interior \(x\) has \(J_{xy}=\{i\}\). Of all such \(x\),
+exactly the lowest on axis \(i\) forms a good pair with \(y\).
+Indeed, an outsider obstructing \(xy\) must lie below \(y\)
+on the other three axes and hence above \(y\) on \(i\) by
+incomparability. It is exactly another such vertex lower than
+\(x\) on \(i\).
+
+Thus each missing pair between a pure and an interior vertex
+accounts for exactly one good unbalanced interior pair.
+Every good unbalanced pair occurs once, by its unique singleton
+win. Counting all good pairs proves the identity.
+\end{proof}
+
+\section{Four possible triangles}
+
+On the interior antichain form the graph whose edges are exactly
+the good balanced pairs. We choose a clique so that the axes
+on which a common neighbor wins cannot all have one axis in common.
+
+\begin{lemma}\label{lem:clique}
+In this graph on \(N\ge1\) vertices, let \(\Delta\) be the maximum
+degree of the complement. Then \(N\le 4\Delta+8\).
+\end{lemma}
+
+\begin{proof}
+Choose a nonempty clique maximizing the sum of its four coordinate
+maxima. Retain just the set \(K\) of vertices attaining these
+maxima. Then \(|K|\le4\) and \(K\) still attains the maximum sum.
+If \(x\) is a common neighbor of \(K\), it lies below all four
+maxima, since otherwise \(K\cup\{x\}\) would improve the sum.
+
+Consider the sets \(J_{xu}\) for \(u\in K\). Each has size two
+by balance. Any two intersect by goodness of the corresponding
+edge in \(K\). Their total intersection is empty because on each
+axis some member of \(K\) beats \(x\).
+
+The distinct sets must therefore be the three edges of a triangle
+on the axes. Indeed, after relabeling, two of them are
+\(\{1,2\}\) and \(\{1,3\}\). A pair avoiding \(1\) must be
+\(\{2,3\}\), and only these three pairs meet all three.
+
+Now let \(y\) be another common neighbor. For each \(u\in K\),
+goodness of \(yu\) forces \(J_{xy}\) to meet \(J_{xu}\).
+Thus \(x\) beats \(y\) on at least two axes of its triangle.
+If \(y\) had the same triangle it would beat \(x\) on at least
+two of the same three axes. This is impossible, even when
+\(x\) and \(y\) are nonadjacent.
+
+There are just four triangles. Every remaining vertex outside
+\(K\) misses an edge to some member of \(K\), so
+\[
+ N\le |K|+4+|K|\Delta\le4\Delta+8. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:maximum}]
+Delete a vertex with \(\Delta\) nonneighbors. The remaining
+edges stay good and balanced. By Lemma~\ref{lem:clique} the
+number of edges lost is at most
+\[
+ N-1-\bigl(\lceil N/4\rceil-2\bigr)
+ =\tf(N)-\tf(N-1)+1.
+\]
+Summing from \(B(4)\le6\) gives \(B(N)\le\tf(N)+N-4\) for
+\(N\ge4\). Apply Lemma~\ref{lem:balance} and use
+\(\tf(N+4)=\tf(N)+3N+6\).
+\end{proof}
+
+\section{Attainment and Betti numbers}
+
+\begin{proposition}\label{prop:attainment}
+For \(N\ge4\), all edges between four balanced parts and a path
+within each part can be realized as good balanced pairs.
+\end{proposition}
+
+\begin{proof}
+Use the four orders of \cite[Theorem~3.1]{aft}, permuting the
+axes and keeping track also of the pairs within a part.
+Index the four nearly equal parts by two bits. Give the vertices
+of each part consecutive local indices. Order the resulting
+triples lexicographically on each axis. At the three successive
+fields, the sets of axes using increasing order are respectively
+\[
+ \{1,2\},\qquad \{1,3\},\qquad \{1,4\}.
+\]
+The other axes reverse the field in question. Each comparison
+is balanced, since the first differing field determines it.
+
+Against two targets an outsider's wins intersect whenever the
+first differences occur at different fields. Indeed any side
+of one of the three splits meets either side of another.
+At the same binary field the two wins coincide. Hence the only
+obstruction is a strictly intermediate local index within the
+same part, and every such index obstructs.
+\end{proof}
+
+This gives \(\tf(N)+N-4\) pairs. Lemma~\ref{lem:balance} proves
+attainment for \(n\ge8\), including the complete graph on eight
+vertices. Restriction gives the smaller complete graphs and
+finishes Theorem~\ref{thm:maximum}.
+
+\begin{corollary}\label{cor:betti}
+Let \(R\) be a polynomial ring in four variables over a field.
+For \(n\ge4\), write \(m=M(n,4)\). As \(I\) ranges over monomial
+ideals minimally generated by \(n\) monomials, the respective
+maxima of the total Betti numbers \(\beta_1,\ldots,\beta_4\)
+of \(R/I\) are
+\[
+ (n,\ m,\ 2m-2n,\ m-n-1).
+\]
+\end{corollary}
+
+\begin{proof}
+This is the substitution of Theorem~\ref{thm:maximum} into
+the graph reduction of Agnarsson, Felsner and Trotter
+\cite[Section~5, equation~(6)]{aft}. In the quotient convention
+\(\beta_1\) counts the minimal generators of \(I\).
+\end{proof}
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{agnarsson}
+G. Agnarsson, \href{https://doi.org/10.7146/math.scand.a-14358}{Extremal graphs of order dimension 4},
+\emph{Math. Scand.} \textbf{90} (2002), 5--12.
+\bibitem{aft}
+G. Agnarsson, S. Felsner and W.~T. Trotter,
+\href{https://doi.org/10.1016/S0012-365X(98)00309-4}{The maximum number of edges in a graph of bounded dimension, with applications to ring theory},
+\emph{Discrete Math.} \textbf{201} (1999), 5--19.
+\bibitem{felsner}
+S. Felsner, \href{https://arxiv.org/abs/math/0601767v1}{Empty rectangles and graph dimension},
+arXiv:math/0601767v1 (2006).
+\end{thebibliography}
+\end{document}
