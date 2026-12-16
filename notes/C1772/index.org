@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1772
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a visual guide to the new paper before the C1760 portfolio guide.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a2802c-2e8b-7327-9f09-522ae690eac2
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1772 — Visual guide to channel-information-profiles
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2802c-2e8b-7327-9f09-52299c5ec158
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+Visual guide to channel-information-profiles
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2802c-2e8b-7327-9f09-52280363cc54
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+C1772, CLI lifecycle, paper visual_proof, README and Makefile, portfolio
+GUIDES and local mirrors. Apply White Atlas and verify renders and build.
+
+* TODO Visual guide to channel-information-profiles
+:PROPERTIES:
+:ID: org:01a2802c-2e8b-7327-9f09-52276c2fe8fa
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+See [[file:plan.org][scope and plate plan]] and [[file:../C1764/brief.org][approved revision]].

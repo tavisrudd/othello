@@ -1,0 +1,32 @@
+#+title: How much of a shared bit survives?
+#+date: 2026-12-16
+
+Tavis requested the whole-paper guide in chat. Reuse C1764's audience,
+information theorists and adjacent mathematical readers. At public
+channel-information-profiles v0.2.0 (59cb71e, authority bcf687e17),
+the question is when an ordered pair can agree exactly. Remember the
+difference between approaching a face and hitting it. No theorem on
+general capacity. GitHub landing checked 200, Pages main.pdf still 404.
+Guide URL https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf.
+
+* Sequence
+:PROPERTIES:
+:ID: org:01a2802e-3b21-7588-8dce-3457e8c3a429
+:ADDED: [2026-12-16 Wed 11:47]
+:END:
+
+- Cover and 1. Color four bit pairs by parity, cross their two copies.
+  Each coordinate is independent across the cut. Opening and eq:profile.
+- 2. Slice the ordered triangle at both coordinates. Read nested upper
+  sets and entropy weights. thm:profiles, sec:share. How does noise enter?
+- 3. Flip the hidden share in one column. Approximate then correct an
+  interior point by a ball map. sec:share and thm:profiles, Brouwer imported.
+- 4. Give weights to the triangle. Read the least vertex gain for a
+  split. cor:cut. What happens exactly on the diagonal?
+- 5. On a tied cut switch sides in a square. Merge proportional columns
+  and resample. lem:prior and thm:local. Can the value be chosen?
+- 6. Separate informative and lossy witnesses, then combine two blocks
+  on an entropy scale. thm:ties, cor:two. What is left at endpoints?
+- 7. Match middle weights at δ=1/3 then copy the two tails. Compare
+  no-flip mass with 1/2. lem:layers, Section 5 and thm:ends. Exact
+  length can be exponential, with arbitrary noisy separation still open.

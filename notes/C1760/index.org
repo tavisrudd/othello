@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1760
 :LANE:     complete-ports
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a separate cross-paper visual guide after C1759 publication, including C1470.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state WAITING → NEXT [2026-12-16 Wed 11:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state NEXT → STARTED [2026-12-16 Wed 11:45]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -46,3 +49,7 @@ Separate guide after C1759 publication. Start from the visual design guide and t
 :END:
 
 Tavis explicitly includes [[file:../C1470/2026-12-12-preview.org][C1470 atlas connections]]. Include the original [[file:../recent-advances-in-math.org::#anadim-information-theory][comparison]], [[file:../C1740/report.org][C1740]], [[file:../C1743/comparison.org][retraction]], [[file:../C1746/decisions.org][Gaussian decision rules]] and [[file:../C1759/index.org][the channel paper]]. Preserve public and private evidence boundaries.
+
+Tavis confirmed a separate portfolio guide alongside one-arithmetic-many-languages.
+Allowed paths C1760, papers/summary/guides/information-at-the-cut, portfolio
+README and GUIDES, and matching local mirror paths. See [[file:plan.org][scope and plate plan]].
