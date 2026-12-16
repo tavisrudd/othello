@@ -1,0 +1,87 @@
+\subsection{A central zero from one class}\label{subsec:conditional-zero}
+
+Set \(F^+=\Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\),
+\(T_{29}=\Sym^5 T_{29}(E)(-2)\) and \(T[n]=T_{29}/29^n\).
+We use arithmetic Frobenius on the Tate module.
+The Weil pairing identifies \(T_{29}\) with
+\((\Sym^5 H^1(E_{\overline\Q},\Z_{29}))(3)\)
+and pairs it perfectly with itself into \(\Z_{29}(1)\),
+since \(5!\) is a unit. Write \(z\) for the integral class of
+Theorem~\ref{thm:fano-class-29}, restricted to \(F\).
+
+Suppose that the central value over \(F\) is nonzero. It gives
+a nonzero period on a pair of definite unitary groups.
+We shall compare it with the class of a graph on a pair of
+indefinite unitary varieties. The comparison costs a fixed power
+of \(29\). At a suitable place the period measures the ramification
+of the graph, while \(z\) detects this ramification by local duality.
+Increasing the congruence precision beyond the fixed loss gives a
+single nonzero local invariant, contrary to global reciprocity.
+
+\begin{lemma}[The elliptic image]\label{lem:elliptic-image-29}\coverage{absent}\uses{thm:fano-class-29}\imports{analytic-automorphy}
+The image on \(T_{29}(E)\) over \(F\) is \(\GL_2(\Z_{29})\).
+The restriction of \(T[1]\) to \(G_{F(\mu_{29})}\) is absolutely
+irreducible. The reduction of \(z\) in \(H^1(F,T[n])\) has
+order \(29^n\) for every \(n\ge1\).
+\end{lemma}
+
+\begin{proof}
+At \(3\) the trace is \(-1\) by counting on the displayed model.
+The discriminant \(-11\) is nonsquare modulo \(29\), so
+the residual representation over \(\Q\) preserves no line.
+The Tate parameter at \(11\) has valuation three and gives
+the full upper unipotent subgroup by tame inertia. A conjugate
+has a different residual fixed line. In the integral basis formed
+by generators of the two fixed lines we have both elementary
+subgroups, which generate \(\SL_2(\Z_{29})\). This group is
+perfect, as commutation with \(\operatorname{diag}(2,1/2)\)
+already gives each elementary subgroup. Thus it survives
+abelian restriction. The determinant stays surjective since
+\(F\) is unramified at \(29\) and the cyclotomic extension
+of \(29\)-power conductor totally ramified there. The fifth
+symmetric power is absolutely irreducible on \(\SL_2(\F_{29})\)
+by the distinct diagonal weights and the upper and lower
+translations on polynomials of degree five.
+
+The reduction detected at \(71\) remains nonzero over \(F\)
+by corestriction, since the degree is four. The inclusion
+\(T[1]\to T[n]\) induces an injection on \(H^1\) by vanishing
+of invariants of the quotient. Thus multiplication by
+\(29^{n-1}\) on the indicated class is nonzero.
+\end{proof}
+
+\paragraph{Base change.}
+Let \(\Pi_0\) be the unitary base change of the symmetric
+fifth to \(F\). We give details since we need the factors
+at a specified prime, \(29\). Start with the cuspidal
+representation over \(\Q\) of \cite[Theorem~A]{NewtonThorne}.
+Apply cyclic base change successively through \(F^+\)
+and \(F\) \cite[III, Theorems~4.2(a) and~5.1]{ACBase}.
+At each step choose a good Frobenius outside the step subgroup
+acting trivially on \(E[29]\). The image lemma and Chebotarev
+allow this outside the finitely many exceptions to weak lifting.
+The unnormalized trace of the fifth power is \(6\) modulo
+\(29\), hence nonzero in characteristic zero. The nontrivial
+quadratic twist changes its sign, excluding self-twist and
+giving a cuspidal lift. At every prime outside \(2,3,11\)
+use the diagonal lift in the split case and norm pullback of
+the unramified inducing characters otherwise
+\cite[I, Theorem~6.2 and pp.~52--53]{ACBase}.
+At the complex places the doubled arguments are
+\(5,3,1,-1,-3,-5\) by restriction of Weil parameters.
+The lift is conjugate self-dual by strong multiplicity one.
+It is tempered everywhere by
+\cite[Proposition~2.3.3(1)]{LTXZZDeformation}.
+Its Galois representation with the \(|\det|^{-5/2}\)
+normalization is \(\Sym^5 H^1(E_{\overline\Q},\Q_{29})|_{G_F}\)
+by comparison at good places, Chebotarev and semisimplicity.
+
+In particular the orders of \(L(s,\Pi_0)\) at \(1/2\)
+and \(L(\Sym^5E/F,s)\) at \(3\) agree. At good primes
+this follows by raising each root to the residue degree.
+The finitely many omitted factors are regular and nonzero
+there by temperedness on the automorphic side and the
+potentially good and Tate descriptions on the elliptic side.
+
+\input{sections/06b-period}
+\input{sections/06b-packets}
