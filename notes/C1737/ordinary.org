@@ -1,124 +1,105 @@
-#+title: C1737 | Ordinary class group descent and the degree-840 threshold
+#+title: C1737 | Ordinary descent and the degree-840 threshold
 #+date: 2026-12-16
 
-* Degree threshold inside the elliptic splitting field
+* The scalar obstruction
 :PROPERTIES:
-:ID: org:01a27f88-9392-724b-89f9-99c02132b8d3
-:ADDED: [2026-12-16 Wed 08:46]
+:ID: org:01a27f89-6642-7180-ac05-fb8ebbf0fad6
+:ADDED: [2026-12-16 Wed 08:47]
 :END:
 
-Use (p=29), (G=mathrm{GL}_2(mathbf F_p)), the Borel (B) of the
-chosen line and its unipotent radical (N). Write (a,b) for the two
-diagonal entries, (D=ab), (L=mathbf Q(E[p])) and (Z) for the scalar
-subgroup. The character of [[file:../C1733/lines.org][the induction]] is
-(	heta=a^{-2}b^3), so it is faithful on (Z). Its Borel kernel is
-[
- H=Ntimes{operatorname{diag}(d^{-5},d^6):dinmathbf F_{29}^	imes},
- qquad U=L^H,qquad |H|=812.
-]
-In particular (Hsimeqmathrm{Gal}(L/U)) has surjective determinant.
-If (Jge H) and (J
-otsubset B), it contains two full unipotent
-root groups with different fixed lines, namely (N) and a conjugate
-by an element of (J) moving the line. In a basis of those lines these
-are the elementary upper and lower transvections, which generate
-(mathrm{SL}_2(mathbf F_{29})). Surjectivity of the determinant gives
-(J=G). Consequently every proper subfield of (U) other than
-(mathbf Q) lies between (K=L^B) and (U). Its ideal classes extend to
-classes fixed by a nontrivial subgroup of (Delta=operatorname{Gal}(U/K))
-and contribute zero to the (	heta)-component.
+Let \(L=\mathbf Q(E[29])\), \(G=\mathrm{GL}_2(\mathbf F_{29})\),
+Z the scalars, B the chosen Borel and N its unipotent radical.
+Write \(a,b\) for the two diagonal entries and \(D=ab\).
+The character in [[file:../C1733/lines.org][the induction]] is
+\(\theta=a^{-2}b^3\), faithful on Z. Its kernel in B is
+\[
+ H=N\rtimes\{\operatorname{diag}(d^{-5},d^6):d\in\mathbf F_{29}^\times\},
+ \quad U=L^H,\qquad |H|=812 .
+\]
+Any subgroup containing H but not in B contains two full
+unipotent root groups on distinct lines. They generate the
+special linear group by elementary matrices. Since H has
+surjective determinant this gives G. Thus every proper
+subfield of U except the rationals contains \(K=L^B\).
+Ideal extension from one of these smaller fields has zero
+projection to the faithful character, by invariance under
+a nontrivial subgroup of \(\Delta=B/H\).
 
-In fact for any (Jle G), if (Jcap Z=1), then (|J|le812).
-When (29mid |J|), a subgroup of order 29 is a full unipotent root
-group. If normalized by (J), then (J) is in its Borel and embeds
-into the projective Borel of order 812. Otherwise two such root groups
-force (mathrm{SL}_2subseteq J), contradicting (-1
-otin J).
-When (29
-mid |J|), view (J) as a projective subgroup. A geometric
-point stabilizer is cyclic, since the kernel of the affine multiplier
-map is a group of translations of characteristic 29. Its order is at
-most 30, since any projective semisimple element over (mathbf F_{29})
-has eigenvalue ratio of order dividing 28 or 30. Each nonidentity
-element fixes exactly two geometric points. Counting pairs of fixed
-points and nonidentity elements gives
-[
-   sum_i(1-1/m_i)=2-2/|J|,
-]
-where the (m_i>1) are stabilizer orders of the exceptional orbits.
-For nontrivial (J) there are two or three such orbits. Two force
-both orders to be (|J|). For three the ordered triples with reciprocal
-sum greater than one are ((2,2,m),(2,3,3),(2,3,4),(2,3,5)).
-These give orders (2m,12,24,60), respectively. Thus (|J|le60)
-in this case.
+More generally if \(J\le G\) and \(J\cap Z=1\), then
+\(|J|\le812\). If 29 divides its order, J contains a
+full root group. If J normalizes it, J embeds in the
+projective Borel of order 812. Otherwise two such root
+groups give minus identity, impossible. In the prime-to-29
+case J acts faithfully on the projective line. Each
+nonidentity element fixes exactly two geometric points.
+A point stabilizer is cyclic, since the affine multiplier
+has only translations in its kernel, and its order is at
+most 30 by the eigenvalue ratio. Counting fixed pairs
+for the exceptional orbits of stabilizer orders \(m_i>1\)
+gives
+\[
+              \sum_i(1-1/m_i)=2-2/|J|.
+\]
+For nontrivial J there are two or three such orbits.
+Two force both orders equal to \(|J|\). For three, the
+ordered triples of reciprocal sum above one are
+\((2,2,m),(2,3,3),(2,3,4),(2,3,5)\). They give orders
+\(2m,12,24,60\), respectively. Thus \(|J|\le60\) here.
 
-Every degree less than 840 subfield of (L) therefore has defining
-subgroup intersecting (Z) nontrivially. Since (Z) is central that
-intersection acts trivially on the whole coset permutation module.
-In characteristic zero or 29 the faithful scalar component is absent
-from every such permutation module. In particular a Brauer relation
-among subfields of (L) cannot express the coset character of (U)
-using smaller degrees alone. The same subgroup argument shows that
-extension of ideals from any smaller field to (L) lands in the kernel
-of the faithful scalar projection.
+Every subfield of L of degree below 840 therefore misses
+the faithful scalar component in its permutation module
+and in the image of its ideal classes under extension to L.
+A Brauer relation cannot express the permutation character
+of U by those smaller fields alone. This does not rule out
+methods using larger fields or different arithmetic inputs.
 
 * Restriction and reflection
 :PROPERTIES:
-:ID: org:01a27f88-9392-724b-89f9-99bf3cea077b
-:ADDED: [2026-12-16 Wed 08:46]
+:ID: org:01a27f89-6642-7180-ac05-fb8d26c89c7f
+:ADDED: [2026-12-16 Wed 08:47]
 :END:
 
-An ordinary unramified exponent-29 character of (U) restricts
-injectively to (L). Indeed a character in the kernel factors through
-(H), and the displayed diagonal group acts on (N) with ratio
-(d^{-11}), so ([H,H]=N) and (H^{m ab}) has order 28. This
-restriction is equivariant for (Z) and preserves unramifiedness.
-The injection is on characters, via the class-group norm in the
-opposite direction. Ideal extension has a different direction and
-its composite with norm is multiplication by (812), a multiple of 29.
+An unramified exponent-29 character of U restricts
+injectively to L. The kernel factors through H, and
+the diagonal group acts on N with ratio \(d^{-11}\),
+so \([H,H]=N\) and the abelianization has order 28.
+Restriction preserves unramifiedness and is equivariant
+for Z. This injection is on characters. The composite
+of ideal extension and norm multiplies by 812.
 
-For Kummer reflection over a field containing (mu_{29}) the reflected
-character is (D/	heta=a^3b^{-2}). This swaps the two Borel diagonal
-characters and has the same faithful scalar restriction. Its kernel
-also fixes a field of degree 840. Thus reflection does not replace this
-block with one visible in smaller fields of (L).
-The ordinary characteristic-zero principal series for these two Borel
-characters are isomorphic, by the double-coset inner product (the
-nontrivial Weyl double coset matches the swapped diagonal characters).
-That comparison concerns the ordinary induced representations and
-gives no class-group rank estimate in characteristic 29.
+The cyclotomic reflection \(D/\theta=a^3 b^{-2}\)
+interchanges the diagonal characters and is still faithful
+on Z. Its field again has degree 840. The two complex
+principal series are isomorphic for the corresponding
+Teichmüller lifts by the two Borel double cosets. This
+does not identify the modular class groups.
 
-* Discriminant and the remaining gate
+* Exact discriminant
 :PROPERTIES:
-:ID: org:01a27f88-9392-724b-89f9-99be2029df9e
-:ADDED: [2026-12-16 Wed 08:46]
+:ID: org:01a27f89-6642-7180-ac05-fb8c2d613712
+:ADDED: [2026-12-16 Wed 08:47]
 :END:
 
-The tame total ramification in [[file:../C1733/ray.org][the local
-calculation]] gives (29^{839}mid|operatorname{disc}(U)|). Complex
-conjugation has elliptic eigenvalues (1,-1), which remain (1,-1)
-as an unordered pair in the vector twist. There are 28 fixed nonzero
-vectors, so the signature is ((28,406)). The Minkowski bound for
-ideal norms is therefore at least
-[
-  (4/pi)^{406}rac{840!}{840^{840}}29^{839/2}.
-]
-This lower estimate on the enumeration threshold is already far
-beyond a bounded enumeration. It gives no estimate on how many
-projected classes survive the local and prime relations.
+The signature of U is (28,406) since complex conjugation
+fixes 28 nonzero twisted vectors. The absolute discriminant is
+\[
+                   2^{1120}11^{784}29^{839}.
+\]
+Use the conductor of the action on 840 nonzero twisted
+vectors. At 29 use [[file:../C1733/ray.org][total tame ramification]]. At
+11 tame transvection inertia has 28 fixed points and
+28 orbits of length 29. At 2 use the local calculation
+in sym5-fano-selmer, sections/06-analytic-order.tex,
+lines 82–102. The tame cubic and the wild quadratic
+survive reduction since the orders are prime to 29.
+Inertia acts freely of order six. Its positive upper
+groups through break one act by the order-two scalar.
+The tame and Swan contributions are therefore 700 and
+420. The determinant twist is unramified at 2 and 11.
+All remaining places are unramified.
 
-* Mystery ledger
-:PROPERTIES:
-:ID: org:01a27f88-9392-724b-89f9-99bdad28e6ac
-:ADDED: [2026-12-16 Wed 08:46]
-:END:
-
-The degree threshold explains why ordinary computations in smaller
-elliptic subfields fail to see the target faithful scalar block.
-Reflection preserves that obstruction through (D/	heta).
-The unresolved quantity is the dimension of the ordinary
-(	heta)-class quotient after the imposed primes, or a direct upper
-certificate for its interaction with the three ray directions.
-No class number or class-group rank has been computed here. The
-argument leaves open a certificate using arithmetic of a field of
-degree at least 840, or a method using fields outside (L).
+In particular the full Minkowski threshold is
+\((4/\pi)^{406}(840!/840^{840})\sqrt{|\mathrm{disc}(U)|}\).
+This describes the scale of plain ideal enumeration.
+It gives no small upper certificate on the character
+quotient.
