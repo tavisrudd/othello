@@ -1,3 +1,4 @@
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.DetectorDepth
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.AnalyticOrder
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.GraphProjection
 
@@ -12,13 +13,21 @@ open Filter Topology
 
 namespace TavisRudd.Papers.Sym5FanoSelmer.DirectOrder
 
-/-- A nonzero automorphic value must supply the period and the
-pre-projection data. Given those comparisons, the local laws,
+/-- The test at 71 forces full order at every depth under the
+coefficient comparisons. Given full order and a nonzero automorphic
+value, require the period and the data before projection. The local laws,
 Artin factorization and analytic inputs force order two over the
 rational field. No class with a prescribed coordinate is assumed. -/
 theorem order_two {O V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {π : O} {e : ℕ}
     (hπ : Irreducible π) (he : 0 < e)
     (hp : ∃ u : Oˣ, (29 : O) = π ^ e * ↑u)
+    {H A : Type*} [AddCommGroup H] [AddCommGroup A]
+    (x : H) (test : H →+ ZMod 29) (value : test x = 3)
+    (res : H →+ A) (cor : A →+ H) (degree : cor (res x) = (4 : ℕ) • x)
+    {D : ℕ → Type*} [∀ n, AddCommGroup (D n)]
+    (z : ∀ n, D n) (inc : ∀ n, A →+ D n) (inj : ∀ n, Function.Injective (inc n))
+    (compatible : ∀ n, inc n (res x) = (29^n : ℕ) • z n)
+    (kill : ∀ n, (29^(n+1) : ℕ) • z n = 0)
     {B C : ℂ} (compare : B ≠ 0 → C ≠ 0)
     {G : ℕ → Type*} {S : Finset V} {above : V → Prop} {primitive : ℕ → V → Prop}
     {finite unramified : ∀ n, V → G n → Prop}
@@ -27,7 +36,7 @@ theorem order_two {O V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRi
       V → AddCircle (1 : ℚ)}
     {bound : V → ℕ}
     (pairing : LocalConditions.laws S above primitive finite unramified coord inv bound)
-    (produce : C ≠ 0 → ∃ (P : O) (a h : ℕ), (∃ u : Oˣ, P = π ^ a * ↑u) ∧
+    (produce : C ≠ 0 → (∀ n, addOrderOf (z n) = 29^(n+1)) → ∃ (P : O) (a h : ℕ), (∃ u : Oˣ, P = π ^ a * ↑u) ∧
       GraphProjection.inputs S above primitive finite unramified coord a h)
     {L g : ℂ → ℂ} {t₃ t₁₁ t₃₃ : ℂ}
     (factor : B = L 3 * t₃ * t₁₁ * t₃₃)
@@ -42,6 +51,7 @@ theorem order_two {O V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRi
     factor h₃ h₁₁ h₃₃ hL hg hg0 heven second
   intro hc
   obtain ⟨P, a, h, hP, data⟩ := produce hc
+    (DetectorDepth.full x test value res cor degree z inc inj compatible kill)
   exact ⟨P, a, h, hP,
     GraphProjection.graphs S above primitive finite unramified coord hπ hP data⟩
 
