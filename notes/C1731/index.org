@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1731
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1722 reduces the 29 upper bound to one arithmetic trace. Astra proposed testing the Steinberg block, which removes the row defect under explicit transfer inputs.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27d58-1773-72f6-842b-78b1e10654cb
 :ADDED: [2026-12-15 Tue 22:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 22:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1731 — Detect the ordinary surface through the common 971 and 71 quotient
 #+date: 2026-12-15
