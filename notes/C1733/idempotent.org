@@ -192,3 +192,97 @@ It has not made the universal finite extension small.
 Neither the finite group algebra computation nor a
 successful scalar test for the surface has been carried
 out.
+
+* Optional reduction of the extension to precision one
+:PROPERTIES:
+:ID: org:01a27f5f-8bf8-7108-b6d8-1aa9aff3b4c1
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+There is a trade between extension size and local Hecke
+support. Use just the group \(\Gamma_1\) supplied at
+precision one by bound.org. This suffices for all
+residual corner products as written above. Even the
+ordinary rank n at precision \(b=34\) can be obtained
+using this smaller group and one-place operators.
+Here is an elementary trace lifting argument.
+
+Lift the same primitive idempotent construction to
+\(e_1=\sum a_d d\in O[\Gamma_1]\) by completeness.
+For each d choose a geometric Frobenius above a labelled
+split prime representing d, and write \(A_d\in A\) for
+the corresponding matrix tuple. Put \(p=29\). For each
+p-regular d (order m prime to p) put
+\[
+     U_d=A_d(A_d^m)^{-1/m},\qquad
+     (A_d^m)^{-1/m}=\sum_{l\ge0}
+                \binom{-1/m}{l}(A_d^m-1)^l .
+\]
+The coefficients are p-integral by p-adic continuity
+from nonnegative integers. The series converges since
+\(A_d^m-1\in pA\). Then \(U_d^m=1\). Set
+\(B(d)=\tau(U_d)\) there, and \(B(d)=0\) on the
+remaining group elements. The new formula is
+\[
+                      P=\sum_{d\in\Gamma_1} a_d B(d)
+                                   \quad\text{in }S.           \tag{2}
+\]
+This concerns P itself. One cannot substitute the same
+class function for arbitrary products in a nonsemisimple
+residual corner.
+
+First, torsion lifts of order dividing m that coincide
+modulo pA are conjugate in A. For lifts R,T average
+\(R^i T^{-i}\) over \(0\le i<m\) to get an intertwiner
+congruent to 1 and hence a unit. Thus B is a class
+function independent of the Frobenius choices, since
+conjugation by a group element lifts by any of its
+representatives.
+
+Put \(x=\sum a_d A_d\) in A. It agrees modulo pA with
+an idempotent f constructed as above, polynomially by
+iteration from x. Thus f commutes with x and
+\(x^{p^r}\to f\) as r grows. On the f summand x is 1
+modulo p, and on the complementary summand it is zero
+modulo p. Consequently \(\tau(x^{p^r})\to P\).
+
+Compare \(\tau(x^{p^r})\) with the linear evaluation of
+B on \(e_1^{p^r}=e_1\) by expanding both into words.
+Cyclic rotation leaves each summand unchanged in each
+expansion, by cyclicity of matrix trace and conjugacy
+in the group. Words of orbit size \(p^i\) with \(i\ge b\)
+therefore drop out modulo \(p^b\). For the remaining
+words let h be the p-part exponent index of the group,
+so \(p^h\) kills every p-element. Choose \(r\ge h+2b\).
+A word of orbit size \(p^i\) is a repetition of one
+block, whose product is d in the group and Y in the
+order. Write \(d'=d^{p^h}\), a p-regular element. Then
+\(Y^{p^h}\equiv U_{d'}\bmod pA\). Moreover the two
+commuting lifts needed for powering can be chosen here
+by using \(Y^{p^h}\) in place of \(A_{d'}\) in the
+binomial formula. Its resulting torsion lift T has
+\(T^{p^{r-i-h}}\) a prime-to-p torsion lift of
+\(d^{p^{r-i}}\) in the sense of reduction in A. Thus
+\[
+    \tau(Y^{p^{r-i}})\equiv
+    \tau(T^{p^{r-i-h}})=B(d^{p^{r-i}})\pmod {p^b S}.
+\]
+Indeed the commuting ratio is 1 modulo p and
+\(r-i-h\ge b\). This proves (2) modulo every \(p^b\).
+
+For implementation truncate the series at \(l=b-1\).
+Every term for d uses only traces of powers of \(A_d\)
+of exponent at most \(1+(b-1)m\). An alternative uses
+one power \(p^{b-1}\) of \(A_{d'}\) for the unique
+\(d'\) in the cyclic group of d with \(d'^{p^{b-1}}=d\).
+The same commuting-ratio argument gives B(d) modulo
+\(p^b\). Take the cheaper of the two supports. Each
+power trace is a polynomial in the six elementary
+Hecke operators at its own labelled prime by Newton
+recursion, using unit norm normalizations. The prime
+may be large, but the kernel has only one varying
+place. If using the smaller-centralizer device of
+separator.org, the extra tracer still needs its own
+precision justification. Formula (2) alone does not
+supply a precision-b identity tracer from a single
+precision-one first minuscule operator.
