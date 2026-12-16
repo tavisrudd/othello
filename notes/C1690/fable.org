@@ -1,0 +1,203 @@
+#+title: Cold referee report on sym5-fano-selmer
+#+date: 2026-12-15
+
+* Inferred readership and question
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa98191d87e
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+The intended reader works in arithmetic geometry, particularly Selmer groups,
+algebraic cycles or automorphic forms. A reader of explicit descent can follow
+the first theorem independently. The motivating question is whether concrete
+cycles can account for the full rank of a symmetric fifth power when the
+functional equation permits a nonzero central value. The proposed answer is
+two integral generators at seven and a double zero forced using one cycle
+at 29, finite-place reciprocity and a derivative enclosure. This concerns
+176c2. The paper leaves the exact leading coefficient and the untwisted
+29-adic rank open.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa8d51a9f3b
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+Fano surfaces supply the two cycles. The arithmetic diagonal on the surface
+turns a Frobenius intersection into sums on twisted forms. The rank upper
+bound comes from a residual moment condition and an ordinary condition on
+units. The class-number calculation separates a bounded-denominator rational
+from every possibility but one. A second application of the surface
+calculation detects a class modulo 29. Assuming nonvanishing over a CM
+field, the method would manufacture a class pairing with it at
+exactly one place. The essential difficulty is bounding the loss of precision
+as this place changes. Three nonzero twists identify the rational factor.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa70a36f0b7
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+I regard the fixed coefficient prime in the reciprocity argument as a major
+part of the contribution. An unspecified finite exceptional set in a
+rank-zero theorem could contain 29. The paper confronts this problem through
+the spherical level, the actual localized cohomology and a fixed adjoint
+deformation bound. The companion corollary shows how much of this method
+applies to arbitrary classes. Its restriction isomorphism compares two
+fields at each finite layer. It makes no rank stability assertion between
+successive real layers. The height comparison remains numerical and the
+valuation prediction conditional.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa6c6f14518
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+** Geometry, descent and the central order
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa5aa54fa14
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+The two antisymmetrizations have the correct signs. The odd degree of each
+elliptic factor cancels the permutation sign on cohomology. The possible
+arithmetic correction to the projected geometric diagonal is removed by the
+absence of the five-dimensional representation from the projected second
+cohomology. The displayed three rows give minors 4, 2 and 6. On the upper
+side the degree-six moment vanishes on quintics, the local quotient at
+seven has no residual invariants, and the minor on the first two units is
+6. The separation margin exceeds the enclosure error by more than a factor
+of five. The passage to the discrete quotient uses divisibility of the
+rational image and the local connecting homomorphism at eleven. These are
+the appropriate image conditions.
+
+At 71 the involution and order-three counts can also be checked by the
+displayed Lefschetz expression with trace -15. It gives 6027 and 4116.
+The graph contraction gives 26 modulo 29, the exceptional polynomial gives
+29 times 884, and the multiplier -8 sends the sum 144 to 8 modulo 29.
+The projector onto the 29-part is multiplication by 30 modulo 87.
+The degree-three isogeny contributes a separate 9 before transporting
+the final point. The rational survival argument correctly uses global
+invariants and corestriction. Local rational cohomology at 71 vanishes.
+In the derivative argument G(0)=2 cancels the Taylor factorial. Evenness
+alone and the derivative enclosure would still permit order zero.
+
+** The reciprocity argument
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa4ad523ced
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+The scalar order issue below was real and has been repaired. I find the
+remaining prime prescription consistent. The elliptic scalar at the tame
+place kills the residual elliptic action after the seventh power. Further
+29-powers preserve the six-cycle. At the moving place the ratio generator
+has order fourteen after squaring, leaving just the (5,0) inertia entry.
+The perturbation gives valuation en on both extremes, since its square
+and fourth power differ by a unit times 29^n.
+
+The odd functional needs the parity comparison within a full finite
+isotype. Away-from-p agreement alone would leave the local Witt class
+at p uncontrolled. The text makes this distinction. The incidence formula
+uses the relative coefficient (p+1)^2 from LTXZZ Theorem 5.11.5(3).
+The determinant of the two upper rows is u^2 I D. The combination
+(I,u^2) of these rows gives (0,u I D), recovering the claimed multiple
+of G after division by a unit. The singular-coordinate proof keeps torsion
+in U/xU. Its intersection argument uses reducedness only on the rational
+algebra acting on U before quotienting. The annihilator estimate therefore
+does give an extendible functional on the finite quotient. Choosing the
+additive character after evaluation avoids a possible loss from the
+different. The local pairing in LTXZZ Lemma 2.2.7 then uses base
+coefficients Z_29 and width five, within the stated half-range.
+
+** Companion fields and external inputs
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa32f10573c
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+I checked the common-tail statement in odd-symmetric-nonvanishing,
+thm:common-tail. Taking a maximum for the three seeds and splitting
+thresholds works, and full residual image includes degree powers of 29.
+For k nontrivial the two CM fields give pairs of characters
+(3,-33) and (3,-11). For the negative sign component the simultaneous
+negation of both elliptic roots changes the twisted quintic by -1 and
+the sign character cancels it. Restriction from Q to a layer of degree
+divisible by 29 is used rationally. The final integral descent uses the
+degree-four group and absence of residual invariants. These distinctions
+are essential and respected.
+
+I compared the relevant statements in the local source cache, including
+Hamann–Lee Assumptions 1.8 and 1.15, Remark 1.16 and Theorem 5.2,
+Labesse Theorem 5.1 and Corollary 5.3, Jiang–Wu Propositions 3.4 and
+4.2, Allen Theorem A(1), the two LTXZZ results above and Nizioł
+Theorem 3.2. In particular the ordinary bound is in the required
+direction, the return transfer covers split places, j=3 gives the
+six-space, and Allen tests the geometric condition only above 29.
+These are targeted checks of inputs. I have not independently established
+every matching identity in the trace formula, audited every source, or
+replayed the computation supplement. This report covers the full TeX
+manuscript and its included sections. The supplied compiled copy had
+SHA-256 e968cc868f41c525634cdad6efbd5add80626388590535250db4e189b835220e.
+I checked the live correction below in source.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa294652842
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+The initial version of “Seven translates” assumed a scalar of order seven.
+The order of t modulo 29 says nothing about divisibility of t-1 by seven.
+The revised passage takes a tame generator to the power (t^6-1)/(t-1),
+producing a scalar of order t-1. Its first seven powers are distinct, and
+that is all that both uses of the spectrum argument require. I checked the
+new passage and regard the issue as closed. There is no remaining major
+objection from this reading.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa1a6dba3fc
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+The introduction correctly separates the two coefficient primes. The
+short paragraph explaining why a single nonzero invariant is impossible
+is particularly helpful. In the long analytic section I would point
+readers directly from the opening of “A central zero from one class” to
+prop:integral-reciprocity and the final pairing calculation. This would
+give a precise target before the lengthy construction of the period.
+The explicit distinction between a polynomial annihilator and a
+characteristic polynomial should be retained.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4fa07271b927
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+1. In cor:cycles-in-selmer the description of Nizioł Theorem 3.2 passes
+   directly to cycles on the generic fibre. The source uses CH^i(X) for
+   the smooth projective model. State that one takes the closure and
+   applies the relative projector, as in thm:fano-class-29. This also
+   explains why the geometric class vanishes on the special fibre.
+2. In prop:griffiths the displayed map from H^1(C)(-2) to the untwisted
+   geometric fifth cohomology is the map before applying the common
+   twist (3). A short phrase would align it with the Kummer source
+   H^1(C)(1) and the target V in the preceding sentence.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27c43-8268-772d-a427-4f9f18374c37
+:ADDED: [2026-12-15 Tue 17:32]
+:END:
+
+Minor revision. The corrected argument makes a substantial case for a
+fixed-prime rank equality in a concrete example. The two local wording
+changes above would make the conventions easier to verify. Given the
+extent of the proof I would also obtain specialist verification of the
+automorphic transfer and computational evidence before a journal's final
+acceptance. My recommendation concerns the mathematical manuscript and
+does not constitute independent certification of the programs.
