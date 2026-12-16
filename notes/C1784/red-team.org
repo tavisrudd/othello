@@ -1,0 +1,155 @@
+#+title: C1784 | Red team of the portfolio guide | 16 December 2026
+
+* Decision
+
+Revise before posting. Keep the three sections. The cover's comparison
+and the distinction from capacity are defensible. The most persuasive
+result is easy to miss. On plate 4 the example follows at once from
+1 + x_B − 2x_A = (1 − x_A) + (x_B − x_A) ≥ 0. A specialist can read
+that far and think the entire result is data processing. The converse,
+which makes the test sharp, is deferred to plate 13.
+
+The reviewed PDF matches the Downloads copy at 6db260996. SHA-256
+5e9b5504fed5c0f914823400a07ecbb00b6deaa94d1e296f8419f2757d2b43ed.
+Plate numbers below exclude the cover. No public or guide changes.
+
+* Summary, significance and scope
+
+The original project gives an upper-set test for projections. In our
+channel-information-profiles the order is the less noisy order. The
+hard part is that the order accounts for *all* constraints in the
+closure, simultaneously for a fixed finite list. The guide can say that
+in one paragraph. State the result on plate 1, illustrate it on plate 4,
+and send the reader directly to plate 13 for the algorithm. Label Part II
+optional. The dated portfolio then serves curious readers without forcing
+a detour on the specialists. Give the gate and verification examples
+the status of analogies. Neither follows from the channel theorem.
+
+Suggested lead for plate 1:
+
+#+begin_quote
+Fix finitely many memoryless channels on a common finite input alphabet.
+Which receivers can retain almost all the information shared by two
+blocks while the rest retain almost none? Exactly the groups closed
+upwards in the less noisy order, with the identity included and the
+constant excluded. This gives a sharp test for every weighted sum of
+output entropies. Jump to plate 13 for the algorithm.
+#+end_quote
+
+On plate 4 replace most of the interior-tie detour with the proof idea.
+Give each intended receiver a row of shares of the same secret bit.
+For each excluded receiver hide one share in that row from it. A row
+decoder recovers all its shares with arbitrarily small error. An excluded
+receiver misses a share in every row. Encode twice independently given
+the bit. This approximates the required indicator. Emphasize approach,
+not exact attainment. Cite channel-information-profiles §§2.1–2.2,
+including its credit to the earlier single-eavesdropper argument.
+Keep the triangle. The corollary needs arbitrary weights to make the
+necessity direction visible. The preprint's seven-plate guide can carry
+the exact ties.
+
+* Correctness and major comments
+
+1. Plate 14, randomized encoding. The two messages select two
+   distributions on length-n input words. The first receiver's output
+   supports must be disjoint and the second receiver's laws identical.
+   The diagram alone gives a necessary condition. A deterministic word
+   per bit cannot work at ANY length. The x words must differ somewhere,
+   and there the probabilities of output one lie on opposite sides of
+   1/2. The theorem supplies the randomized upper bound. Use “Sending
+   one private bit can require exponentially many channel uses.” The
+   exponential is measured in bits of channel description. The two
+   receivers are incomparable. Varying t at fixed x changes only the
+   noisy reading. The first receiver recovers x perfectly and the other
+   cannot always do so. Close with “Three sums suffice for the ordered
+   pair on plate 4. Here a private bit can require exponentially many
+   channel uses.” See channel-information-profiles/main.tex 318–323
+   and finite.tex 62–81, Theorem 5.2.
+
+2. Plates 8–9, the sign check can miss every sign being wrong. The null
+   calculation is correct. Its interpretation is the danger. In the
+   fresh Gaussian model, put G_i = s_i H_i. For x = −s the residual is
+   w − 2a Σ G_i. The centered columns G_i − mean(G) are jointly Gaussian
+   and independent of the sum and w. Their projections onto the residual
+   direction have exactly the same centered law as for x = s. Skewness
+   discards the mean. Every test using this statistic alone has power
+   equal to its size against complete reversal. This is an exact
+   counterexample under the stated independent-row assumptions, not a
+   claim about the project's detector. Retitle the section “Can skewness
+   distinguish a sign vector from its negative?” Answer no and show why.
+   Update the preview on plate 5 too. Keep the null calculation explicitly
+   identified as an application in the guide. Plate 9 locates stationary
+   directions. Stationarity alone does not imply a corner. Attribute the
+   density correction at k = 3 to skewness-distribution/main.tex 119–124
+   and the height to skewness-k3/bounds.tex 14.
+
+3. Plates 1–4 and 13. Announce the algorithm's domain before “decides.”
+   Arbitrary real weights admit a mathematical criterion. A finite
+   decision procedure here takes rational tables and rational weights,
+   or a supplied order and rational weights. The input law is unrestricted.
+   Make clear that the graph cut is the last step. Comparing channels
+   requires its own test. Concavity of H(pB) − H(pA) can be checked by
+   clearing denominators in the second derivative inequality. No
+   polynomial-time bound for this step is claimed. The original projection
+   problem already uses the maximum-closure reduction. Credit the project
+   on plate 13 too. A negative sum proves that some split hurts. It does
+   not prove a strictly better block optimum. A nonnegative minimum
+   certifies independent repetition. See channel-information-profiles
+   Theorem 1.1 and §2.4, especially main.tex 287–316.
+
+4. Plate 10. Restrict the logical gate question to the fixed-site
+   transversal encoder. Choose one site of the equal superposition over
+   the odd-prime MDS code as input. The other 2m−1 sites encode one
+   logical qudit, m ≥ 2. Allow separate unitaries on those sites, no
+   permutations, modulo global phase. Name the X and Z Pauli axes.
+   The linear question is whether a NONZERO s exists. Restrict the
+   AME claim to equivalences between additive stabilizer AME states in
+   prime-power dimension. See mds_css_transversal_groups/sections/
+   01-introduction.tex 14–64 and ame_lu.
+
+5. Plate 11. The numbers and minimax mixture check out. Each outcome
+   effect is the identity outside at most nine sites. Permute the
+   registers and, in each partially inspected register, omit a uniformly
+   random site independently. Test the support of the target reduction.
+   The dots illustrate one draw. The lines give worst-case miss
+   probabilities at the two endpoint count laws. They are not the
+   miss probabilities of every state with those counts. See
+   ame-verification Theorem 1.1 and Example 4.2.
+
+* Exposition, attribution and minor comments
+
+- Use “Papailiopoulos’s project” consistently. The pinned manuscript has
+  a blank author field. The screenshot establishes his announcement.
+  “New Work Related to the Multi-User Channel Results Announced by
+  Dimitris Papailiopoulos” avoids implying sole authorship. Give the
+  unit bits per use and the quantifier any fixed positive additive error
+  over growing finite alphabets. No claim of independent verification of
+  the impossibility results, formalization, or novelty.
+- Plate 3 should say every nonempty upper set. A full shared secret
+  cannot be hidden from the identity. Plate 4's binary no-tie statement
+  is correct for dependent cuts with A nonconstant and inequivalent
+  ordered binary-input channels (Corollary 4.5). Keep these hypotheses.
+  If retaining the two tie tests, the two pairs may differ.
+- Plate 6 uses one-shot, fixed-length, zero-error broadcast, with one
+  distinct desired bit per receiver. Give the dependency claim for
+  differences of minimal repair maps on visible labels. The three-bit
+  XOR is elementary. It instantiates the project's circuit groupcast,
+  distinct from the expanded single-unicast instance. See its pinned
+  index-coding manuscript lines 821–841 and repair-prices.
+- Plate 7's cost comparison is sound. Keep the direction of the target.
+- Avoid “preprints published before his announcement” on the basis of
+  dates relative to our channel paper. The existing comparison is to
+  our own first release. Keep that explicit.
+
+* Review record
+
+Fresh cold read with a journal-style brief, gpt-6.3-astra,
+01a280a9-5b7c-7aa1-b6c7-7eb2f4d8b54e. Recommendation major revision.
+Directed checks, also gpt-6.3-astra, 01a280a9-7202-77f1-8c93-e0190a8d1983
+and 01a280a9-89c4-76b0-8429-abc41251c22d. Model and run IDs checked
+against session_meta and turn_context for each record. These are three
+runs of one model, one cold read. The two directed checks are not extra
+cold reads. The cold reader did not independently audit the papers.
+The two readings of the Gaussian example found the same reversal case.
+The report above incorporates my comparison with the source statements
+and the public project, plus the original pinned references in review.org.
