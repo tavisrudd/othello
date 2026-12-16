@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1431
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1422 capstone discussion 2026-12-09: closing reconstruction theorem for icosahedral-cubic-pencil (series Paper VI), item 3
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: d50c7d45-d532-4555-a9e4-8cc90e63ed8d
 :ID: org:01a25dc8-f09b-7786-8488-b4b591a044ba
 :ADDED: [2026-12-09 Wed 19:29]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:35]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1431 — Equivariant Torelli for the icosahedral cubic pencil: is the A5-period map P^1_z -> modular curve of degree one, and do point counts determine the member
 #+date: 2026-12-09
