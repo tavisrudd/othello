@@ -1,0 +1,16 @@
+#+title: sym5-fano-selmer · Direct rank comparison
+#+date: 2026-12-15
+
+Tavis Rudd approved the in-place revision after C1677, the
+companion application and a fresh mathematical referee read.
+Retain the readers, title, calibration and evidence discipline
+of [[file:../C1567/brief.org][C1567]] and [[file:../C1562/brief.org][C1562]]. Baseline 80b13baa2, sym5_fano_selmer.pdf.
+Override the conditional split only where the new proof passes.
+Preserve the Fano cycles and integral basis as the reader's
+entry to the rank equality. For the automorphic reader explain
+why a single 29-adic class suffices. Identify the nonzero
+period, vary one place, bound the denominator, use reciprocity
+and isolate the rational zero by the three companions.
+Use [[file:../C1677/assembly.org][the proof]] and [[file:../C1677/tower.org][the application]]. Remove displaced
+packet assumptions. Keep discrete growth results private.
+No leading coefficient assertion, priority or release.
