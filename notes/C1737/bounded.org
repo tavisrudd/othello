@@ -69,7 +69,7 @@ one can keep only a spanning set of each family.
 
 Before reduction modulo p, ideals supported on S
 away from P together with local residues generate
-the ray group. For the precise projected version,
+the projected p-primary ray group after projection. Indeed,
 first allow P in ordinary ideals, which generate
 the class group by Minkowski. Apply the exact
 p-adic scalar projector, which kills P. The ray
@@ -125,7 +125,8 @@ the ideal fixed and walk from zero to
 \]
 in finitely many steps of sup norm at most
 \((\log 2)/n\). Use the preceding lattice choices
-at all intermediate nodes. The endpoints admit
+at all intermediate nodes. Insert a stationary step
+if necessary, including for roots of unity. The endpoints admit
 \(x_0=1,\ x_{\rm end}=z^{-1}\). Set
 \(\mathfrak b_i=(x_i) I_i\), \(m_i=N I_i\).
 Every edge \(u=x_i/x_{i+1}\) is an S-unit since both
