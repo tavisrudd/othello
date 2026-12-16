@@ -18,7 +18,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type} [Field Ω] [Algebra ℚ Ω] [IsGal
   {T : Rep ℤ_[p] (Ω ≃ₐ[ℚ] Ω)} [TopologicalSpace T]
   {V : Rep ℚ_[p] (Ω ≃ₐ[ℚ] Ω)}
 
-/-- Pointwise division by a continuous integral cocycle, together with
+/-- A continuous integral representative after division by p^a, with
 the class equality used in degree divisibility. -/
 def Divided (H : Subgroup (Ω ≃ₐ[ℚ] Ω)) (i : T →+ V)
     (hi : ∀ g x, i (T.ρ g x) = V.ρ g (i x)) (a : ℕ) (b : cocycles₁ T) : Prop :=
