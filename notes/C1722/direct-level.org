@@ -1,0 +1,212 @@
+#+title: C1722 | Explicit direct surface, levels and arithmetic fibres
+#+date: 2026-12-15
+
+* Hermitian data and generic cycles
+:PROPERTIES:
+:ID: org:01a27d3e-d1bc-735a-9ee7-c83a235812e7
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+Put \(k=\mathbf Q(\sqrt5), F=k(\sqrt{-33})\) and choose the
+real embedding with \(\sqrt5>0\), extended to \(\tau_\infty\)
+on F. Use
+\[
+ d=19-12\sqrt5,\quad V=\langle1,1,1,1,1,d\rangle,\quad
+ W=\langle1,1,d\rangle\quad\text{on the last three coordinates}.
+\]
+The norm of d is \(361-720=-359\). The distinguished
+signatures are \((5,1),(2,1)\), the others positive definite.
+This realizes both spaces globally. In particular no extra
+local determinant sign has to be chosen for W at the
+distinguished prime \(w=(d)\) over 359. The standard lattices
+there have dual quotient of length one in both ranks.
+At the sibling they are self-dual. See [[file:marks/2026-12-15-marks.org][the arithmetic choices]]
+for splitting and the positive extreme at 359.
+
+Write \(G=\operatorname{Res}_{k/\mathbf Q}U(V)\),
+\(H=\operatorname{Res}_{k/\mathbf Q}U(W)\), embedded by
+identity on the first block. Use LTXZZ arXiv:1912.11942,
+§3.2, Definition 3.2.1. In either group h acts by
+\(\bar z/z\) on the last negative line and trivially
+elsewhere. Thus the inclusion respects h with the same
+reflex field F. The cocharacter singles out the chosen
+embedding and the smaller conjugacy class maps into the
+larger. Each complex domain is the ball of negative lines.
+Both groups are anisotropic modulo centre over the rationals
+by the compact real factor, so the varieties are projective.
+
+Take K the stabilizer in G of the standard integral lattice
+everywhere finite, except at 11 where we impose the kernel
+of reduction modulo \(11\mathcal O_F\) on that lattice.
+At 359 one can instead choose any compact open, keeping its
+actual intersection with H below. All rational primes outside
+\(2,3,5,11,359\) have unramified data and self-dual lattices,
+hence hyperspecial levels (dual lattices at split pairs).
+The principal 11 condition implies neatness. In the faithful
+restriction-of-scalars representation each eigenvalue there
+belongs to \(1+11\mathcal O_{\overline{\mathbf Q}_{11}}\),
+as do products and inverses. This group has no nontrivial
+roots of unity. The same holds for sublevels and conjugates.
+
+For \(z\in G(\mathbf A_f)\) put \(U_z=H(\mathbf A_f)\cap zKz^{-1}\).
+The map
+\[
+       i_z:\mathrm{Sh}_{U_z}(H)\longrightarrow Y=\mathrm{Sh}_K(G),
+                \qquad [L,h_f]\longmapsto [L,h_f z]
+\]
+uses the inclusion of negative lines and finite right
+translation. It is defined over F by functoriality of
+canonical models. Use the proper pushforward of the full
+fundamental cycle or of the indicated union of components.
+This gives codimension three on the fivefold, with cycle
+class in degree six twisted by three. The differential on
+balls is injective, so the map is generically finite onto
+its image on each component. All degrees and repeated
+branches count. No quotient by the compact-at-infinity
+complementary unitary group is taken. This is a direct
+cycle construction, requiring no assertion about properness
+or uniqueness of an intersection with a rank-seven graph.
+
+* A marked component
+:PROPERTIES:
+:ID: org:01a27d3e-d1bc-735a-9ee7-c839275f5f85
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+Take a completely split mark j of [[file:marks/2026-12-15-marks.org][the ray calculation]],
+choosing a place of k and one of its two branches in F.
+Use that projection for the general linear identification.
+Write \(O=\mathbf Z_j\), \(x\) for the first three coordinates
+and y for the W coordinates. Take \(z=1\) away from that
+factor and there take
+\[
+        z=\begin{pmatrix} I&0\\ I&jI\end{pmatrix},
+        \qquad zO^6=\{(x,y)\in O^3\oplus O^3:x\equiv y\bmod j\}.
+\]
+Any basis of this lattice gives the same map modulo K.
+The stabilizer in \(H_j=\mathrm{GL}_3(\mathbf Q_j)\)
+is exactly \(1+jM_3(O)\). Projection onto y first forces
+an integral automorphism, then the congruence on all
+pairs \((x,x)\) forces identity on reduction. Thus the
+determinant log is well-defined for this actual source
+level. The same holds for matrices stabilizing any specified
+intermediate marked lattice only if their determinant
+condition is checked separately.
+
+Let \(\chi\) be the order-29 character of the norm-one
+torus from the oriented ray construction in the cited note.
+More explicitly take the residue ratio on the conjugate
+pair, extend to the ray class group using the vanishing
+of the 29-part of the ordinary class group and the
+prime-to-29 unit ratios there, and descend the resulting
+anti-character by \(a\mapsto a/a^c\). This kills k-ideles
+by odd order. It is trivial on all other local compacts
+(the square of a norm-one unit is the ratio of that unit
+to its conjugate), and at infinity. Its inertia restriction
+at the mark is the chosen nonzero log up to normalization.
+Use the open and closed part \(\chi(\det h_f)=b\), in
+additive notation, before applying \(i_z\). This is
+independent of representatives. The reflex norm on the
+determinant uses just the negative line, hence the idele
+ratio up to inversion with no rank-three power. Choose
+the Artin indexing so Galois translates labels additively
+as in [[file:../C1699/norm.org][the determinant convention]], and take inverse
+translates for the derivative convention. Individual labelled
+cycles are defined over the cyclic ray extension, the full
+cycle over F. At an inert unramified prime upstairs the
+Frobenius in this extension is trivial since it is fixed
+by conjugation, which acts by inversion. At 29 unramified
+base change suffices for [[file:unramified.org][the descent lemma]] if splitting
+has not been imposed. A ray label on this H-source need
+not extend to an ambient graph stabilizer.
+
+* Smooth arithmetic observation
+:PROPERTIES:
+:ID: org:01a27d3e-d1bc-735a-9ee7-c8383db43ab9
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+Both \(P=61,1181\) split in k (residue one modulo five)
+and are inert from k to F at either place. Indeed the
+symbols for \(-1,3,11\) are respectively \(+,+,-\)
+at 61 and \(+,-,+\) at 1181. Thus \(F_v/\mathbf Q_P\)
+is unramified quadratic. These are special inert primes
+in Definition 3.3.4 of LTXZZ. The standard lattices work
+at both places over P in both ranks. Choose the CM type
+extending a fixed embedding of \(\mathbf Q(\sqrt{-33})\)
+containing \(\tau_\infty\). Its reflex is that quadratic
+field, so the local compositum with F in §4.1 is just
+\(F_v\). Take the auxiliary rank-one skew space from a
+pure imaginary unit at P of the prescribed sign, for
+example the appropriate sign of \(\sqrt{-33}\) with
+the trace pairing. Take neat auxiliary level away from P.
+A totally positive element of valuation one at the chosen
+prime of k and zero at its sibling exists by approximation.
+
+By Theorem 4.2.3 and (4.2) the relative model over the
+finite étale \(T_P\) is smooth projective and its generic
+fibre is the stated Shimura variety times the auxiliary
+set. This works at arbitrary neat prime-to-P levels here.
+For clarity one can descend the model itself. Definition
+3.5.4 and the functorial action in §4.2 give the finite
+étale torsor and the equivariant model over it. The group
+acts only on the auxiliary factor generically. Tensor
+the translates of a relatively ample line bundle to give
+a linearized ample bundle, so finite étale descent is
+effective and gives a smooth projective model over
+\(\mathcal O_{F_v}\) of the original generic variety.
+Equivalently compute on the whole family by invariant
+tuples, evaluated at one auxiliary point and transported
+to the others. Neither description divides by the torsor
+order. The observing Frobenius is arithmetic over
+\(\mathbf F_{P^2}\), not the degree-one action over k.
+
+Take the cycle closures with multiplicities on this model
+at a chosen split ray place. This suffices for the
+arithmetic specialization by smooth proper base change
+and compatibility of cycle classes with specialization.
+One can also close the graph of \(i_z\) in the product
+of the two models and push forward. No assumption about
+a closed immersion on integral models is needed.
+
+* The coefficient place and limits
+:PROPERTIES:
+:ID: org:01a27d3e-d1bb-778e-8a8d-dc77eea20aed
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+At 29 the field F splits completely since 29 splits in k
+and \(-33\equiv-4\bmod29\) is a square. Here use the
+unramified PEL construction of =sym5-fano-selmer=,
+=06b-packets.tex:241–265,293–315=, separately in both
+ranks. The auxiliary CM line is over \(\mathbf Q(\sqrt{-33})\).
+Its torus times the isometry group acts by \((g,s)\mapsto
+(sg,s)\) with common multiplier \(s\bar s\). The integral
+lattices above and imaginary multipliers unit at 29 give
+self-dual trace pairings after choosing signs for positivity.
+The orders are étale, the centralizer is reductive and
+the compact real factor excludes rational unipotents.
+Thus the smooth projective PEL comparison there applies
+after shrinking away from 29. Generic pullback and trace
+give a rational summand, and the auxiliary torus contributes
+the constant summand. This gives crystalline rational
+cohomology with weights in \([0,i]\) in degree i, hence
+\([-3,2]\) for \(H^5(Y)(3)\) in the convention of that
+paper. It does not give an integral retraction through
+arbitrary level indices. For a residual use one must still
+justify the chosen torsion-free localized or lattice input.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d3e-d1bb-778e-8a8d-dc762ad79607
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+The ambient signatures, determinant orientation, marked
+source and good observation models are fixed without
+choosing an odd representation. The existence of the
+desired M quotient or nonzero projected arithmetic class
+is not inferred from these levels. A nonzero test on a
+genuine M projection would itself certify occurrence.
+An unprojected cycle value or a prime list alone cannot
+do that.
