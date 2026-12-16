@@ -1,0 +1,71 @@
+#+title: Five selected Lean comparisons in author order
+#+date: 2026-12-16
+
+* Scope
+
+These are the first proof targets from [[file:../complete-ports/sequence.org][the authored sequence]].
+Each package lives at papers/<alias>/lean/ and uses Lean v4.32.0-rc1
+with Mathlib 571b8a8e54219b4d393f75f4b8653fac08197fcc. Each has
+subject modules, PaperFacing, a thin PaperInterface and a separate
+Verification.AxiomAudit under TavisRudd.Papers. The per-paper
+verification/ directory carries the exact source and type digests,
+axiom lists, viewer, graph and negative controls. The selected reader
+uses the existing label and adjacent proof with a preceding-context
+digest, following the scoped comparison in sym5-fano-family. No
+manuscript annotations were added. The selected rows do not measure
+whole-paper coverage. Each package supplies its own replay command.
+
+* Evidence and residual inputs
+
+| Order | Paper and report | Selected passage | Clean revision | Run directory suffix |
+|-------+------------------+------------------+----------------+----------------------|
+| 1 | [[file:../C1755/2026-12-16-report.org][four-order-edges]] | lem:clique | 912d691c1 | 20261216-184025-8b2be2e5 |
+| 2 | [[file:../C1756/2026-12-16-report.org][ordered-allocation-tests]] | lem:run | 9ada74a7c | 20261216-190035-ebd98935 |
+| 3 | [[file:../C1766/2026-12-16-report.org][channel-information-profiles]] | lem:layers | 9280e8a9c | 20261216-192233-e18622a0 |
+| 4 | [[file:../C1767/2026-12-16-report.org][surviving-multiple-losses]] | lem:projection | 3c278330a | 20261216-194115-443bf1a3 |
+| 5 | [[file:../C1768/2026-12-16-report.org][edit-robust-summaries]] | prop:states | 1e1f6243f | 20261216-200610-20cb257b |
+
+Read suffixes under =/cache/tavis/othello-lean-build/run-=. Final
+cross-check used each queue success state and its sole audit output
+against the current source, claim viewer and drift tests. All 55
+public declarations matched their printed types and axiom lists.
+No project axioms, native decisions or new classical imports.
+
+* What the comparisons establish
+
+1. =four-order-edges= proves the full clique lemma even for ranks
+   permitting ties. The pure-vertex reduction and deletion induction
+   remain separate.
+2. =ordered-allocation-tests= proves the strict witness and reference-run
+   implication at the level of exact query semantics. The menu realization
+   and axis packing remain. At b649750e3 two README files and claim
+   prose clarified the boundary range and payoff floor. Lean sources
+   match the clean revision.
+3. =channel-information-profiles= proves the two middle layer identities,
+   equality at each word and the finite tail correction under supplied
+   channel marginals and symmetry. Realization and lower bound remain.
+4. =surviving-multiple-losses= proves the full simultaneous projection
+   criterion with the spanning hypothesis. It specializes to
+   =surviving-block-loss=. No optimization theorem is claimed.
+5. =edit-robust-summaries= proves the state equivalences and thin
+   image using the paper's capped-count representation on any finite
+   partial order. Decoding these counts is explained in prose. No
+   asymptotic counting result is included.
+
+Each comparison had a separate fresh directed source review by
+gpt-6.3-astra. See the linked reports for the execution identifiers,
+minor findings and dispositions. These runs give separate contexts
+on the same model. The clean builds use the same Lean toolchain
+and their own audit snapshots. They do not give independent
+formalizations, full-paper referee reports or release approval.
+
+* Mystery ledger
+
+ej + tt. The two fragments have a common remaining task, namely
+connecting structured inputs to the checked abstraction. The cleanest
+next extension here is the two-axis proof in =ordered-allocation-tests=.
+Show that a positive unit optimum consists of one option, then use
+persistence for the same job or a joint selection for distinct jobs.
+This would remove a concrete hypothesis of axis_obstruction. No new
+card was allocated. No other unexplained discrepancy between the five
+proof boundaries and their scoped comparisons surfaced.

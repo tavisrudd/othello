@@ -1,0 +1,80 @@
+#+title: Visible states, legal sequences and threshold tables
+#+date: 2026-12-16
+
+* Mathematical comparison
+
+=edit-robust-summaries= at d7115901b, main.tex lines 99–108 and
+186–249. Take the product order on the grid and include scores in ℕ.
+The source treats any finite partial order. Strict predecessors and
+weak score comparison make ties count. The visible part keeps a zero
+at zero cells regardless of their predecessor counts.
+
+For t positive the predicate that the maximum reaches t is exactly
+existence of a qualifying cell in the lower cone. Such predicates
+determine the natural maximum, including zero. The j-th largest score
+with zero padding reaches t iff the capped threshold count reaches j,
+for 1 ≤ j ≤ k+1. Conversely that count is the number of entries reaching
+t. The additional t = 0 count is independent of the scores. Thus these
+are the paper's two representations of the same top table.
+
+The first k+1 places in a linear extension give the elementary
+predecessor bound. Positions are zero-based and unused cells may
+be assigned distinct later positions. For each cell x at every
+threshold t ≤ s(x), at most k qualifying predecessors imply the
+original score is retained. Conversely a positive retained score is
+its own largest such threshold, by the defining test. For the main
+argument choose a minimal lost witness instead. All of its more than
+k qualifying predecessors are retained. This handles both capped
+counts and batches of k updates without constructing a linear extension.
+
+A sequence is listed most recent first. Compression records each
+touched cell once with its final value. Every batch is implemented
+by writing once per cell. Even when all writes are bounded by S,
+zeroing any chosen set is permitted. Agreement on these deletions
+determines agreement on arbitrary batches, because updated cells
+contribute exactly the same threshold witnesses on both sides.
+The result allows k = 0. With no edits the only deletable set is
+empty. At a minimal differing visible cell choose the larger score
+as threshold. Delete the common qualifying predecessors. Their count
+is at most k, so the cell both changes the capped count and witnesses
+different query answers. The image characterization follows from
+pointwise decrease and the fixed point condition on positive cells.
+The later enumeration and space estimates are outside this comparison.
+
+* Evidence
+
+Guarded run 20261216-195352-19419878 checked Visibility. A failed
+arithmetic tactic on a constant function in States was replaced by
+the direct positive threshold contradiction. Run 20261216-195905-698ab021
+passed on the revised module.
+
+Fresh directed source review on f6d7f2adc. Verified gpt-6.3-astra,
+thread 01a28074-4f04-7bc2-b534-508140395061 and turn
+01a28074-50a1-72d0-929a-d3f8193b1adf. The reviewer accepted the
+bounded-sequence equivalence, thinness and finite-order argument,
+with no major issue. The reviewer requested explicit distinction
+between the threshold representations and implementation of maximum
+or list decoding. I rechecked those types and documented the
+mathematical correspondence in the comparison. No separate Lean
+decoder is claimed.
+
+Aggregate and audit 20261216-200347-c3de8b41 passed. The viewer locates
+the proposition on line 195 and proof on line 205. The paragraph naming
+k-thin functions lies between them. It is matched exactly and included
+in the context digest. Of 18 public declarations one uses no axioms,
+nine use propext and Quot.sound, eight also use Classical.choice.
+
+Clean replay of 1e1f6243f (git archive of lean/ and main.tex)
+in 20261216-200610-20cb257b passed the guarded aggregate trace.
+The source and log checks, four drift tests and viewer passed using
+the commands in lean/README.md.
+
+* Mystery ledger
+
+ej + tt. Why do common assignments reveal no more information than
+zeroing cells? The updated witnesses are shared, and the untouched
+threshold test is exactly the deletion experiment. Thus deletions
+suffice even when the legal writes have a fixed upper bound. Repeated
+writes only change the last value. This is proved in legal_sequences.
+No unresolved mystery or incidental discovery within the state
+characterization.

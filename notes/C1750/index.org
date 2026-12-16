@@ -102,6 +102,5 @@ Related priorities outside this group's dependencies
 1. =sym5-fano-family= [[file:../C1736/index.org][C1736]] finishes the affine inertia bound at p = 7.
    Then [[file:../C1758/index.org][C1758]] bounds preimages by two for the two multipliers in
    thm:central-proportion. A zero product alone cannot select a factor.
-2. The author selected the independent [[file:../C1765/index.org][C1765]] Lean cluster next.
-   See [[file:../complete-ports/sequence.org][the five-paper order]] for targets and reasons. This leaves
-   C1752 first within sym5-fano-selmer.
+2. See [[file:../C1765/index.org][C1765]] for the separate five-paper Lean cluster,
+   [[file:../complete-ports/sequence.org][its priority order]] and [[file:../C1765/2026-12-16-report.org][the comparison of verified results]].

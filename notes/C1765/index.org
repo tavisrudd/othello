@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1765
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested the five-paper Lean order after C1747 on December 16.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1755 C1756 C1766 C1767 C1768 [2026-12-16 Wed 11:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → DONE [2026-12-16 Wed 13:15]
+  Note: Five first proof targets completed in author order. Three full selected statements, two fragments, 55 audited declarations.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -39,10 +43,15 @@ Author order in [[file:../complete-ports/sequence.org][sequence.org]]
 
 Own notes/C1765 and the Lean order in notes/complete-ports/sequence.org. Proofs belong to the five member cards.
 
-* TODO Lean companions for five finite combinatorics and information papers
+* DONE Lean companions for five finite combinatorics and information papers
 :PROPERTIES:
 :ID: org:01a28020-6e9d-7424-89f9-cc626dbe2e3e
 :ADDED: [2026-12-16 Wed 11:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:15] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 Work in order, recording the report and remaining hypotheses on each member.
@@ -51,5 +60,7 @@ Work in order, recording the report and remaining hypotheses on each member.
 - [X] [[file:../C1756/index.org][C1756]] =ordered-allocation-tests=. Strict prefix witnesses and deterministic transcript agreement handle adaptive tests before packing.
 - [X] [[file:../C1766/index.org][C1766]] =channel-information-profiles=. Two middle layers give a finite channel witness. Check equality per word and disjoint supports separately.
 - [X] [[file:../C1767/index.org][C1767]] =surviving-multiple-losses=. The kernel projection criterion also applies to surviving-block-loss.
-- [ ] [[file:../C1768/index.org][C1768]] =edit-robust-summaries=. Visible parts and top tables require the full edit model before state counting.
-- [ ] Verify five clean replay records and compare remaining gaps. No release or mirror work.
+- [X] [[file:../C1768/index.org][C1768]] =edit-robust-summaries=. Visible parts and top tables require the full edit model before state counting.
+- [X] Verify five clean replay records and compare remaining gaps. No release or mirror work.
+
+[[file:2026-12-16-report.org][Five-paper comparison and replay evidence]].

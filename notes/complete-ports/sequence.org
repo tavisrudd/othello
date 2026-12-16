@@ -6,9 +6,9 @@
 :ADDED: [2026-12-16 Wed 11:32]
 :END:
 
-Run the five first proof targets in this order. Finish the review and
-clean replay of each before advancing. These are scheduling decisions,
-with independent packages. The research order below is separate.
+The [[file:../C1765/2026-12-16-report.org][five-paper report]] links the reviews, clean replays and remaining
+hypotheses in execution order. Each package is independent. The
+research order below is separate.
 See [[file:../C1747/index.org][C1747]] for the original comparison and [[file:../C1750/index.org][C1750]] for the
 separate sym5-fano-selmer work.
 
