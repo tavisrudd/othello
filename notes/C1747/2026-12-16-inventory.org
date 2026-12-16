@@ -1,0 +1,140 @@
+#+title: December paper screen · 9bfdd6fc5
+#+date: 2026-12-16
+
+* Selection and reading depth
+
+[[file:2026-12-16-priorities.org][Decisions and card order]]. The first pass covers the 54 paper directories
+with a README added in the December window. This is a repository event.
+It does not date discovery or publication. I read their README summaries
+and checked selected sources at the front of the list. The lower groups
+are triage suggestions, without a correctness or formal-coverage verdict.
+
+#+begin_src sh
+git log --since=2026-12-01T00:00:00-08:00 --diff-filter=A --format= --name-only 9bfdd6fc5 -- 'papers/*/README.md' | awk -F/ 'NF==3 && $2!="summary" {print $2}' | sort -u | paste -sd,
+#+end_src
+
+* Selmer, family and arithmetic
+
+- =sym5-fano-selmer= and =sym5-fano-family= have pinned packages.
+  The revised order and arithmetic exceptions are in the main report.
+- =sym5-fano-rigidity= has a useful next pair at prop:cup and lem:traces.
+  Establish the sign and trace elimination before integral lifting in
+  lem:lift. Its upper bound is over a function field. Keep it off the
+  path to bounds on individual number-field fibres.
+- =sym5-fano-heights= and =sym5-fano-second-fibre= can share an
+  argument propagating validated interval bounds through quotients
+  with strictly positive denominators. =sym3-bst-comparison= has a
+  similar task with different height and L-value inputs. Do not
+  identify a rational or force a zero from a small interval.
+- =optimal-selmer-fields=, optimal_selmer_fields.tex:63–117, is the
+  best independent arithmetic start. In a full signed permutation
+  group take D the sign kernel of J, A the coordinates it fixes and
+  H₀ the permutation image. Bound fixed dimension by the number of
+  H₀-orbits on A via evaluation at representatives. For r orbits use
+  m ≤ 2^(m−1) and the orbit of the ordered tuple to get
+  2^r[H:H_(X)] ≤ [G:J]. Exhibit the coordinate subgroup, including
+  r = 0. The field comparison, path capacity and arithmetic application
+  are distinct tasks. A fixed vector may be constant along an orbit.
+- =frobenius-avoidance=, thm:criterion, first encode the finite ratio
+  obstruction for each f dividing m. Retain the universal forbidden
+  set quantifier and the separate construction proving attainment.
+  In =odd-symmetric-nonvanishing= separate the fixed common tail
+  argument from thm:cyclic-count. Neither by itself supplies the
+  integral period comparison of the revised Selmer proof.
+- =paired-division-fields=, support.tex:99–150, starts with the
+  support and leading layer of a word trivial after deleting a mark.
+  Compare the deletion operation in =strand-deletion-images= only
+  after fixing the actual representations and filtrations. The
+  symmetric chart identity of =transvection-paths=, directions.tex:16,
+  makes a separate algebra exercise. Nonunique parameters cannot be
+  counted as distinct matrices.
+- =projective-nine-signs= starts with the explicit square classes
+  before the rank-zero classification of prop:rank. In
+  =symplectic-graph-reconstruction= isolate reconstruction of the
+  finite structures from the graph before lifting the group action.
+
+* Character orbits, cycles and geometry
+
+- =sym5-griffiths-tower= lem:amplification remains the most reusable
+  unstarted part of C1679. For a nontrivial cyclic p-group, movement
+  by its order-p subgroup implies trivial stabilizer. Independence
+  of distinct character vectors is a second step. For
+  =sym5-griffiths-density= add the torsion bound and separated signs.
+  Pass the full certificate hypotheses to =sym5-griffiths-exceptional=,
+  then track the curve reduction in =sym5-griffiths-level3= and the
+  field-dependent sheet tests in =sym5-griffiths-certificates=.
+  =sym5-griffiths-all-depth= still needs the Kummer and return data.
+  =sym3-griffiths-cofinite= has a different tower and torsion prime.
+  Only the group argument should be carried over without new checks.
+- =elliptic-integral-hodge= has existing C1315 and C1316. See
+  lem:class-formula, lem:balancing, lem:free-row, lem:separation.
+  Compare =cm-divisor-threshold= on content and factorial divisibility
+  only after specifying the integral lattice. =cubic-theta-notes=
+  needs a faithful model of the limiting construction first.
+- =icosahedral-cubic-pencil= and =conference-noise-metastability=
+  already have companions. Check their existing finite algebra
+  coverage before expansion. Preserve earlier namespaces.
+
+* Finite and algorithmic papers
+
+- =four-order-edges= and =ordered-allocation-tests= are the two new
+  starts since the baseline. See C1755 and C1756.
+- =edit-robust-summaries= main.tex:186–200 prop:states is next.
+  Show that equality of padded top-(k+1) tables, equality of visible
+  parts and edit indistinguishability coincide. Keep ties and zeros.
+  This is a different observation model from fixed prefix witnesses.
+- =surviving-multiple-losses= main.tex:117 lem:projection gives the
+  strongest two-paper reuse here. Assume the original columns span.
+  The projection of ker W onto deleted coordinates is surjective
+  exactly when all lost combinations can be cancelled. Specialize
+  to one failure in =surviving-block-loss=. Cost optimization and
+  algorithms remain downstream. In =repair-prices= use the distinct
+  attachment and span criterion of contexts.tex thm:context.
+- =ordered-reconstruction= starts with eq:scan and its path certificate.
+  Transfer to =private-multisampling= requires the separate zero-budget
+  identification in C1614. For =attention-subset-cost= separate finite
+  hard inputs from uniform approximation. In =limited-independence-leakage=
+  separate low-order expectation identities from the remainder estimate.
+- For =balanced-trace-decoding= test the finite moment identities.
+  For =projective-block-recovery= begin with the incidence count behind
+  recovery. In =punctured-conic-reconstruction= encode the prescribed
+  concurrences before reconstructing the arc. The recovery tasks use
+  different hypotheses.
+- =css-local-equivalence= starts with the labelled symplectic action.
+  =local-circuit-traversal=, =transversal-leakage-cost= and
+  =transversal-survival= require distinct locality and overlap
+  hypotheses. Start with the fixed finite operator inequalities
+  before the paths. For =cycle-power-cusps= separate a finite
+  feasibility witness from the analytic cusp statement.
+
+* Periods, moments and distributions
+
+- =phasor-moments=, =phasor-recurrences= and =radial-moment-inversion=
+  have useful finite coefficient identities. Isolate the recurrence
+  or inversion first. A verified recurrence alone gives no minimality.
+- =sunset-order= and =sunset-monodromy= need an explicit comparison
+  between the chosen period space and the algebraic operators before
+  an order or monodromy conclusion. Preserve the distinction between
+  closed periods and an integral with boundary.
+- =weighted-sphere-moments= and =skewness-distribution= have a
+  tractable first step in the finite stationary configurations.
+  =skewness-peaks= needs independent asymptotic error control.
+  For =skewness-k3= and =skewness-k3-five= verify changes of variables
+  and the chosen real cycle before connecting a period evaluation.
+  Do not infer interchangeability from the two sample sizes.
+
+* Earlier directories touched in December
+
+For orientation the broader top-level README or TeX change filter
+returns another 28 directories. These are earlier work and some
+non-paper support directories. This is an inventory check only.
+Retain C1679's separate seed-rank proposal for cubic-stabilization-irrationality.
+Use cubic-stabilization-m1 and clebsch-rigidity for audit and replay
+standards. No changes to those lanes are proposed.
+- =ame_lu=, =arcs_complete_outside_conic=, =blown-up-theta-lattice=, =chordal-conference-reconstruction=
+- =clebsch-cubic-phase=, =clebsch-factorization=, =clebsch-passages=, =clebsch-rigidity=
+- =clebsch-series-figures=, =compositional-recovery=, =conference-cut-spectra=, =continuation-graph-rigidity=
+- =cubic-gluing-resolvent=, =cubic-stabilization-irrationality=, =cubic-stabilization-m1=, =dihedral-schreier-node-kayles=
+- =discrepancy-one-flips=, =equivariant-robust-completion=, =expert-profiles=, =golden-operator=
+- =high_weight_grs_cosets=, =hodge-atom-marker-ledger=, =integral_secant_arcs=, =m0n-forgetful-rigidity=
+- =mds_css_transversal_groups=, =oeis-submissions=, =q13-passant-code=, =secant_hyperplane_defects=

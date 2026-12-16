@@ -1,0 +1,178 @@
+#+title: Lean priorities after the first two arithmetic companions
+#+date: 2026-12-16
+
+* Decision
+
+Start [[file:../C1751/index.org][C1751]] on the coefficient map in =sym5-fano-selmer=.
+It addresses the step where a local detector could disappear in a
+torsion quotient. The same loss estimate matters to the fixed curve,
+its companions and quadratic transfer. [[file:../C1753/index.org][C1753]] is the quickest
+independent result. [[file:../C1755/index.org][C1755]] is my first choice for a new small
+paper. [[file:../C1736/index.org][C1736]] stays ready as the continuation of the family proof.
+
+Use explanatory value, fewer unresolved inputs, reuse on actual
+statements and effort to a checkable result, in that order. Avoid
+ranking by number of declarations. No new imported axiom is needed
+to start any of these proofs.
+
+- [[file:../C1317/2026-12-16-plan.org][Selmer implementation plan against B1–B20]] with proof boundaries and effort.
+- [[file:2026-12-16-inventory.org][All 54 December additions and the earlier-directory screen]].
+- [[file:../C1679/2026-12-15-dependencies.org][December 15 baseline]], paper snapshot 92d5429ce. First comparison
+  9bfdd6fc5. Only =four-order-edges= and =ordered-allocation-tests=
+  were added as papers in that interval. The two arithmetic companions
+  changed substantially. The final check also includes the coordinated
+  revisions through a71614063 in [[file:../C1748/index.org][C1748]].
+
+* What changed
+
+| C1679 target | Now | Missing step |
+|--------------+-----+--------------|
+| Seven-adic basis | [[file:../C1681/2026-12-15-basis.org][C1681]] proves the conditional implication on one module. The detector, kernel, paired log index, packing and interval arguments feed it. | Realize the maps on the arithmetic classes, justify the geometry, unit data and class-group comparison. |
+| Central scalar and cocycles | [[file:../C1730/2026-12-16-quintic.org][C1730]] closed with the complete chain of conditional deductions to the degree theorem. | The action and cycle comparisons, two residual matrices, nonzero pure product and residual independence remain inputs. |
+| Cofinite specialization | Translation on the kernel and saturation in the plane are selected fragments. | Order and fixed points of affine inertia, genus, arithmetic specialization, content and local comparison. |
+| Analytic order | The revised manuscript gives a direct argument. The old (P)/(D) planning fork is obsolete here. | No Lean coverage of thm:analytic-order. The paper's older claim-proof-novelty-ledger.md B14, B18 and B19 still describe the earlier route at the reviewed revision. Reconcile under C1748. |
+| Quadratic transfer and saturation | New thm:quadratic-transfer and thm:saturated-29 in =sym5-fano-selmer=. New thm:central-proportion in =sym5-fano-family=. | All three lack formal deductions for their new conclusions. The family inventory deliberately selects only earlier passages. |
+| Griffiths, Hodge and stabilization | No reason to repeat the arithmetic bootstrap. | Keep the character-orbit path, Hodge free-row and separation plan and independent surface seed rank in the backlog. |
+
+The source check for =sym5-fano-selmer= at 9bfdd6fc5 reported 60
+claims and 125 declarations. At a71614063 it reports 62 claims,
+49 absent, 11 fragments and two complete. The complete ones are
+lem:models and lem:directed-fp. The latter proves the search theorem,
+leaving the arithmetic run separate. In =sym5-fano-family= there
+are 137 declarations and three selected fragments of two theorems.
+Do not combine the denominators or read them as percentages of proof.
+
+* Work order and dependencies
+
+1. [[file:../C1750/index.org][C1750]] groups the direct Selmer work. First prove [[file:../C1751/index.org][C1751]]
+   in sections/06c-coordinate.tex:4–34. On C = U/xU the implication
+   Z²v ∈ xU ⇒ Z³v = 0 ⇒ Zv = 0 shows ker Z ∩ ZC = 0.
+   Apply it after killing JC to get the annihilator bound, then
+   extend the prescribed cyclic map over O/(π^m). Test a nilpotent
+   block when the kernel hypothesis is dropped. Supply the actual
+   boundary estimate and operator comparison separately.
+2. [[file:../C1752/index.org][C1752]] can start at the output of prop:integral-reciprocity.
+   Choose b and the uniform losses before the depth with
+   en > a′ + h₀ + eb. Use one additive character detecting the
+   surviving coordinate. A global sum with just this nonzero term is
+   impossible. For 176c2 the three separate twist enclosures exclude
+   zeros at 3, −11 and −33. Thus a product zero forces the untwisted
+   zero. Even order and a nonzero second derivative give order two.
+   Keep the analytic estimates and packet comparisons as explicit
+   inputs. The companion rank corollary is not needed to choose the
+   rational factor.
+3. [[file:../C1757/index.org][C1757]] isolates the new restriction issue in
+   sections/06f-transfer.tex:66–76. A normal subgroup H with
+   A^H = 0 makes restriction on H¹ injective. Kill the restriction
+   by one coboundary and compare the two expressions for hg.
+   This preserves primitivity through degree 58 where multiplying
+   by the index is zero mod 29. The family translation argument uses
+   trivial action on the kernel, a different hypothesis. Keep both
+   signs, the common cyclic layer and the arithmetic comparisons.
+4. [[file:../C1754/index.org][C1754]] is the most informative finite calculation. In
+   sections/06a-fano-class-29.tex:118–207 distinguish the root logs
+   (8,0),(28,6) from the transported rows (3,0),(6,4) at 71,971.
+   The determinant 12 mod 29 gives two independent reductions.
+   Extend the pair to a basis in arbitrary finite rank. The conclusion
+   is a saturated rank-two summand. It does not bound the ambient
+   rank. Test the actual intermediate logs, both markings and
+   transport even if a wrong normalization leaves rank unchanged.
+5. [[file:../C1753/index.org][C1753]] uses the existing unit-kernel theorem with the discrete
+   S[7] injection. In a seven-primary group a seven-divisible
+   subgroup containing S[7] is all of S. Prove this by induction
+   on annihilating exponent. No analytic vanishing input is needed.
+   Distinguish the discrete group from its integral counterpart.
+6. For =sym5-fano-family= take [[file:../C1736/index.org][C1736]] first on the established
+   route. For *each* inertia action, supply a basis or conjugation.
+   Homogenizing the affine action increases the nilpotence bound
+   from six to seven, which suffices even at p = 7. Its fixed set
+   is empty or an affine line. The four bounds feed the genus estimate.
+   The fixed line for one element alone does not cover all four.
+7. [[file:../C1758/index.org][C1758]] can start at the new conclusion's finite count,
+   sym5_fano_family.tex:1952–2000 at eba21536d. Choose rt or p₃t
+   by the sign rule. Recover the multiplier by divisibility, keep
+   both heights ≤ 108rX and bound the number of input pairs giving
+   a selected successful parameter by two. Product zero cannot
+   choose one specified factor here. With both signs positive one
+   orientation has order at least two. Both have a nonzero rational
+   class at 29. Keep the squarefree sieve, exceptional sets, transfer
+   and functional equation explicit. This count is on the z-line.
+
+* What to add outside the two companions
+
+1. [[file:../C1755/index.org][C1755]] in =four-order-edges=, main.tex:154–188. A pairwise
+   intersecting family of two-subsets of four axes with empty
+   common intersection is a triangle. Two distinct common neighbors
+   cannot share a triangle even if nonadjacent. This leaves four
+   neighbors and N ≤ 4Δ + 8. Then pursue balance and deletion for
+   the upper bound. The construction and Betti application are separate.
+2. [[file:../C1756/index.org][C1756]] in =ordered-allocation-tests=, main.tex:189–201,
+   253–271. Start with strict prefix witnesses and deterministic
+   agreement of transcripts before the axis packing argument.
+   The adaptive witness belongs to the actual run. Quantifying
+   over one common fixed list would change the result.
+3. Next candidates are =surviving-multiple-losses= lem:projection
+   for reuse in =surviving-block-loss=, =edit-robust-summaries=
+   prop:states, and =optimal-selmer-fields= thm:general for the
+   cleanest independent arithmetic proof. See the inventory for
+   exact starts. Avoid opening packages merely to reserve names.
+
+* The private arithmetic problem
+
+[[file:../C1737/2026-12-16-report.org][C1737]] and [[file:../C1738/2026-12-16-report.org][C1738]] separate an unfinished arithmetic upper
+bound from the new saturation result. In the proposed residual
+sequence, the local dimension is three. With ordinary quotient
+dimension a and rank r of global relations satisfying the ideal test,
+the exact sequence predicts dimension 3 + a − r. State this without
+truncated subtraction as dim + r = 3 + a. Prove a ≤ m and exhibit
+m+1 independent relation images to get the upper bound two. Local
+directions are not global witnesses. Killing a finite sample gives
+an upper quotient test in one direction only. Defer a paper-facing
+certificate until the arithmetic inputs exist. No conclusion here
+about the 29-primary discrete quotient.
+
+* Verification and scope
+
+I ran both source checks and both formal Make targets (10 and 39
+tests respectively). During integration, 00fa3e600 had a section
+outside the input tree. The integrated revision a71614063 passes.
+No Lean compilation or clean replay was repeated for this planning
+review. The last C1730 clean replay covers ddc43d401. A new coverage
+claim will require the guarded audit and clean replay for its own
+source revision. The review changes no published coverage.
+
+#+begin_src sh
+make -C papers/sym5-fano-selmer formal
+make -C papers/sym5-fano-family/lean formal
+#+end_src
+
+Directed comparisons at 9bfdd6fc5 were by two existing Codex workers
+on OpenAI =gpt-6.3-astra=. I checked child turn contexts. The Selmer
+comparison used thread 01a27c00-88c6-7540-b323-c18d75475101,
+turn 01a27ff1-fa40-7fa3-96b8-28940b7b1676. The shorter-paper
+comparison used thread 01a27c00-969b-7ae0-9971-0549433182cd,
+turn 01a27ff2-0972-72c0-a7d2-19d1a5e193e8. These directed checks
+support the initial ranking. I checked the later C1748 revisions
+separately and updated the cards. No cold referee report is claimed.
+
+* Mystery ledger
+
+The post-check ej + tt pass asked which conclusions would survive
+removing an input. The following controls belong with the new cards.
+
+- Settled for planning. On C = k[Z]/(Z²), the class of Z is both
+  killed by Z and in its image. Torsion in the quotient precludes
+  a cancellation shortcut. C1751 must use the kernel condition on U.
+- Settled. In Z/49 the subgroup of order seven contains all the
+  seven-torsion but is proper. C1753 really uses divisibility.
+- Settled. Restriction to the trivial subgroup kills the nonzero
+  additive character C₂₉ → F₂₉. C1757 needs the invariant calculation.
+- Settled. The new C1758 count uses a two-to-one bound after the
+  multiplier choice. The earlier symmetric square and 54X estimate
+  are unnecessary. The two factor arguments of C1752 and C1758
+  have different conclusions.
+- Open. No ordinary class-group upper certificate is supplied by
+  the 29-adic determinant. C1737 owns that gap. The geometric
+  realizations in C1679 and the uniform loss inputs to reciprocity
+  remain outside the proposed algebraic deductions. No incidental
+  discovery arose from this comparison.

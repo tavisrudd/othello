@@ -1,0 +1,93 @@
+#+title: sym5-fano-selmer · implementation plan against the December ledger
+#+date: 2026-12-16
+
+* Decision
+
+The original scope of C1317 is the seven-adic basis. Its conditional
+mathematics and companion already exist. Keep the remaining arithmetic
+bridges explicit. The direct analytic proof has its own [[file:../C1750/index.org][C1750 group]].
+This planning note creates no new formal coverage. See the
+[[file:../C1747/2026-12-16-priorities.org][cross-paper order]] for sequencing and the C1748 revision.
+
+At 9bfdd6fc5 the paper's claim-proof-novelty-ledger.md B1–B20
+describes an earlier state, particularly B14 and B18–19. Use the
+current TeX environments, proof annotations and lean/verification/claims.json
+for the present scope. Section numbers below refer to the files under
+papers/sym5-fano-selmer/sections/. The older ledger should be reconciled
+by the manuscript owner before relying on its conditional wording.
+
+* Ledger decisions
+
+“Prove” applies to the specified mathematical implication. “Check”
+means a justified certificate on explicit inputs. “Supply” names a
+mathematical premise still needed from the paper or literature.
+“Defer” excludes the target from the present implementation. Costs are
+rough focused proof sessions after prerequisites, S one, M two to four,
+L five or more. External arithmetic realization is unestimated.
+
+| Row | Decision, remaining cut and effort |
+|-----+-------------------------------------|
+| B1 | Prove the basis implication, already in SelmerBasis. Supply actual Sel(T), membership and comparison on the same module. |
+| B2 | Defer full Chow maps. Prove the finite projector identities on a specified action, M. Supply cycle and realization semantics. |
+| B3 | Retain the complete lem:models. Supply geometric identification and the reciprocal correspondence. |
+| B4 | Prove graph functional linearity on the relevant quotient after the edge relations are specified, M. Supply the geometric construction. |
+| B5 | Supply specialization, cup product and cohomological comparisons. Check marking, calibration and orientation on generators, L. |
+| B6 | Prove the residual linear implication and detector arithmetic, present in fragments. Next check the six transport factors from group arithmetic, M, then complete line enumeration, L. Supply smoothness and the map evaluations. |
+| B7 | Defer prop:griffiths. It needs the actual Abel–Jacobi map and the algebraic-equivalence kernel. |
+| B8 | Prove the residual invariant to torsion-free implication with a specified coefficient sequence, M. Supply local crystalline and bad-prime comparisons and actual membership. |
+| B9 | Supply the image, induction, Shapiro and Kummer identifications. Check valuations and equivariance on a specified basis before using the injection, L. |
+| B10 | Prove the two-form rank calculation, already present. Supply the local ordinary comparison. Check unit coordinates and evaluations, M. |
+| B11 | Retain the index, packing and directed enumeration proofs. Check a concrete run against the proved search semantics, L. Supply class-number and overgroup comparison. |
+| B12 | Check the exact Hecke enclosure with both tails, L. Use proved rational separation. Supply the link from the numerator valuation to the dimension defect. |
+| B13 | Reuse residual_bound. Supply injection into its precise kernel. No rank conclusion from row counts alone. |
+| B14 | Defer analytic continuation and automorphy to cited inputs. Direct order-two deduction now has C1752. The published statement at 9bfdd6fc5 has no (P)/(D) antecedent. |
+| B15 | Historical remark only. No new dependency. |
+| B16 | Reuse the unit-plane result. Supply the arithmetic reduction map, without assigning a particular unit to a cycle. |
+| B17 | Check detector arithmetic at 71 in C1754, M. Supply geometric completeness and integral-to-rational comparison. |
+| B18 | Supply actual globalization, packet selection and comparison. Prove finite spectral and lattice implications separately, L. |
+| B19 | Prove the quotient and extension steps in C1751, M–L, and the reciprocity contradiction in C1752, M. Supply the annihilator, boundary test and local conditions. |
+| B20 | Prove factor isolation and parity in C1752, M. Separately check each numerical enclosure, L. |
+
+Later targets outside the old row scheme include thm:sha-seven
+([[file:../C1753/index.org][C1753]], S for group theory, M with the quotient model), cor:companion-rank
+(reuse the obstruction only after specializing the inputs), and
+thm:quadratic-transfer ([[file:../C1757/index.org][C1757]], S for abstract restriction,
+M for the coefficient and sign applications). The latter appeared
+as a separate section at 00fa3e600. At a71614063 it and
+thm:saturated-29 were integrated. The source audit now counts 62
+labels, including these two absent ones. For the latter, target
+extension of a residual pair to a basis of arbitrary finite rank
+(C1754, M after transport), without assuming rank two at 29.
+
+* Library and audit boundaries
+
+1. Use ResidualPair.independent_of_minor and the existing residue
+   tensor comparison. SelmerBasis.residual_bound takes an injection
+   into the kernel on the actual four-unit ambient data. The ambient
+   dimension bound does not build a Kummer map. The seven-primary
+   discrete group is a separate application of that lemma.
+2. In the pinned Mathlib, Algebra/Module/Injective.lean:399–412
+   supplies Module.Baer.injective and iff_injective. Prove the
+   extension property on ideals of the truncated valuation ring,
+   including zero and the unit ideal, before applying the library.
+   RepresentationTheory/Homological/GroupCohomology/LowDegree.lean
+   supplies the cocycle equation. Arithmetic continuity, local
+   duality and passage to Selmer groups need separate comparisons.
+   These are source leads, without new elaborations or claims of
+   absence in the entire library.
+3. Reuse the paper pin and TavisRudd.Papers.Sym5FanoSelmer.
+   Pair each coverage change with the TeX label and proof references,
+   explicit hypotheses and method, hashed statement and ordered terminal
+   list, evidence and imports, reviewer view and drift tests. A source
+   check is distinct from elaboration. Retain the guarded full audit,
+   exact types, axiom lists, named and verified reviews and clean replay
+   from C1681. Leave project-specific gaps as inputs. Never allow an
+   imported theorem to encode a computation or the paper's own claim.
+
+* Mystery ledger
+
+The ej + tt pass found a second use of the kernel bound, for S[7].
+The risk is the injection into the two-form kernel, not linear algebra.
+C1753 separates those obligations. The old conditional wording in
+the ledger is a documentation discrepancy for the C1748 manuscript
+revision. No independent mathematical mystery arose from this plan.
