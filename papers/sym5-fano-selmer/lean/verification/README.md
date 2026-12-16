@@ -98,7 +98,7 @@ in `elaborated_types.json` and the machinery list of `claims.json`.
   `prescribe` extends the map on the cyclic span. `CoefficientMap.extend`
   gives a linear functional sending the descended class to π^h₀ P.
 
-Divisibility by π^a suffices to construct the functional. Nonvanishing
-also needs an exact valuation and m > a + h₀. Uniformity in the place
+Divisibility by π^a suffices to construct the functional. For example,
+vπ(P) ≤ a and m > a + h₀ ensure a nonzero value. Uniformity in the place
 and exponent, geometric realization, Galois equivariance and crystalline
 descent remain separate. The full proposition retains its absent status.
