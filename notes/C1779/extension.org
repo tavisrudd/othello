@@ -1,0 +1,124 @@
+#+title: C1779 · Why two patterns can be necessary even at zero overlap
+#+date: 2026-12-16
+
+Private supplement to [[file:../C1778/counts.org][the count theorem]] at c52e6b11a. The first
+section applies to that theorem. The following sections give a general
+reduction and a stricter example. No changes to the earlier card.
+
+* Model and referee clarifications
+:PROPERTIES:
+:ID: org:01a28066-d981-747e-928f-7c6c843cb052
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+Use integers m,q≥2, n=2m, N≥1, 0≤B≤Nn and 0≤h_i≤n with Σh_i≤B.
+False-alarm level α and infidelity parameter δ lie in [0,1].
+For discrete outcomes require each leaf effect to act as identity
+outside a set of at most B sites. For a general POVM E let μ be its
+finite trace measure. In finite dimension its matrix entries have
+densities with respect to μ. The resulting density F is positive
+almost everywhere by testing a countable dense set of vectors.
+Require F to have the indicated support almost everywhere. This
+reduces to the same convention for atoms of positive trace. Merely
+checking singleton effects would allow an unrestricted global test
+with an independent continuous label. The restriction is imposed at
+the leaves, before unrestricted classical processing.
+
+Under the fixed pair, integrating the pointwise inequality gives the
+transcript laws μ₁=Vμ₀+(1−V)ν, with ν the normalized positive residual
+if V<1. Simulate by drawing from μ₀ on pass and ν on detection. At
+V=1 the two laws agree. Conversely the optimal verifier can thin its
+detections down to 1−V separately for each alternative. No fixed
+thinning rule independent of the alternative is asserted.
+
+For b=0 transfer out of the smallest slot until just a remain, possible
+because their total capacity is B. Use the affine expression through
+intermediate sizes only. If a=0 no slot can be active. For the count
+crossover the degree-two ratio is
+\(\binom{M-1}{j-2}/\binom{M-1}{j-1}=(j-1)/(M-j+1)\)
+for 1≤j≤M. This includes j=1 with zero numerator.
+
+* The underlying allocation game before symmetrization
+:PROPERTIES:
+:ID: org:01a28066-d981-747e-928f-7c6b4c69c10c
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+Allow distinct systems i with rank-one null P_i, Q_i=I−P_i, and a
+finite nonempty collection of feasible tuples of local region sizes h.
+Require each permitted leaf to use some region tuple with those sizes.
+Assume that at each permitted size there is a randomized pass test
+using regions of that size, perfectly complete with mean effect bounded
+by P_i+x_i(h_i)Q_i, 0≤x_i≤1. Require all combinations of their settings
+for a feasible size tuple to be permitted. Also assume a density τ_i
+on Q_i, independent of size, satisfying
+\((\tau_i)_S\ge x_i(|S|)(P_i)_S\)
+on each allowed region. The single-copy AME tests and the uniform
+one-site error ensemble meet these assumptions even with different
+AME sizes and dimensions.
+
+Measure the commuting alternatives Q_i conceptually, and let J be the
+random set of errors. Allow all joint states with law w in a nonempty
+compact convex set W of distributions on subsets. Define the game
+\[
+ V=\min_{\lambda}\max_{w\in W}
+ \sum_{h,J}\lambda_h w_J \prod_{i\in J}x_i(h_i)
+\]
+with λ any distribution over feasible tuples. The optimal worst-case
+detection at false-alarm cap α is 1−(1−α)V.
+
+Indeed, draw h from the minimizing distribution and run independent
+passes, accepting only on unanimous pass. The upper bound on the mean
+pass operator is diagonal in the error pattern projectors with precisely
+the indicated coefficients. This is valid on entangled inputs. Reject
+additionally with probability α on a pass. For the converse, the compact
+convex set of payoff vectors indexed by w meets the orthant of vectors
+at least V in every entry. Otherwise a separating nonnegative vector,
+normalized to sum one, beats V. Take such a maximizing w. Given J, put
+τ_i on J and P_i elsewhere, independently. This separable mixture has
+exactly that pattern law. On each allowed tuple of regions its reduction
+dominates the reduced null times the corresponding payoff, hence times V.
+Trace against the leaf density and integrate as above.
+
+For count-only promises W is the inverse image of the count constraint
+under summing pattern probabilities at each size. With identical copies
+and a symmetric budget one can permute settings uniformly. The
+resulting payoffs are the elementary symmetric means in C1778. The
+two-pattern reduction uses the additional AME threshold and linear
+response above it. It need not hold for unequal systems or arbitrary W.
+
+* Strict necessity with no null component
+:PROPERTIES:
+:ID: org:01a28066-d981-747e-928f-7c6a9dc904cc
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+Use four copies of any four-site AME, B=9. Impose
+\[
+ \pi_0=0,\qquad 7\pi_1\le 3(\pi_3+\pi_4).
+\]
+All alternatives are orthogonal to the global null, since a positive
+operator with zero target expectation annihilates the target. The
+largest miss against any randomized allocation occurs either at
+two errors surely or at one and three errors with probabilities
+3/10 and 7/10. Indeed move all mass at four to three, preserving
+feasibility and weakly increasing miss. At fixed mass at two, maximize
+the chance of one error by saturating the inequality. The result lies
+on the segment between the two stated laws.
+
+The two size patterns have these misses after uniform permutation.
+| pattern   | two errors | mixture of one and three |
+|-----------+------------+--------------------------|
+| 4,4,0,0   |        1/6 |                     3/20 |
+| 3,3,3,0   |       5/32 |                 427/2560 |
+
+For the second row the miss factors are 1,1/4,1/4,1/4. Their first
+three symmetric means are 7/16,5/32,13/256. Thus the two columns
+intersect at weight 81/209 on the first row and value 67/418. The
+column slopes have opposite signs. Each pure row does strictly worse.
+For any one fixed size pattern the C1778 simultaneous reduction gives
+one row no worse on both columns. The corresponding worst endpoint,
+realized with uniformly placed errors, bounds every measurement using
+only that pattern up to permutation. Thus even at zero null overlap,
+for every α<1 no single pattern suffices. This is a statement about
+support patterns, not the presence of a classical coin in a circuit.

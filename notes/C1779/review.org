@@ -1,0 +1,54 @@
+#+title: C1779 · Fresh Astra referee report and response
+#+date: 2026-12-16
+
+Record of the fresh-context referee's findings, condensed by the coordinator.
+Inputs limited to C1778/counts.org at c52e6b11a and C1774/report.org
+lines 23–101 for the single-copy lemma. No earlier reviews or priority
+claims supplied. The referee was asked for a journal report from the start.
+
+* Summary and significance
+:PROPERTIES:
+:ID: org:01a28066-d960-729e-88da-54d11775f215
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+A compact convex promise on error counts gives a minimax detection
+curve with just two candidate allocation patterns. The same adversary
+works for every false-alarm level at fixed budget. Simultaneous
+domination for all counts is the central step. The result includes
+joint effects with the stated support restriction. It charges sites per
+leaf rather than the union of supports across leaves. The strict example
+rules out a single support pattern. It makes no claim about the need
+for an external source of randomness.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a28066-d960-729e-88da-54d0996ff0ad
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+No substantive mathematical defect found. The two-half spectral proof
+and circular count give the required single-copy pass inequality.
+Perfect completeness removes the off-diagonal target blocks. After
+permutation the product upper bound is scalar on each count sector,
+so it controls coherent alternatives. Joint effects need no product
+factorization in the converse. Compact convex separation supplies one
+dual law. The affine continuation during transfers is valid at feasible
+endpoints. The referee checked the hypergeometric coupling, binomial and
+marginal promises, both endpoints, 45/61 and 19/61, the explicit
+crossover and the cubic boundary including m=2.
+
+* Exposition, comments and recommendation
+:PROPERTIES:
+:ID: org:01a28066-d960-729e-88da-54cfb95d144a
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+The referee found the order clear and recommended acceptance of the
+result after minor clarifications. No priority assessment. The main
+qualification is that a singleton-effect restriction for arbitrary
+continuous outcomes would be vacuous. A global test can append a
+continuous label. The other suggestions are to fix the parameter
+ranges, display the transcript kernel and make the b=0 transfer and
+coefficient ratio explicit. See [[file:extension.org][the response]] for all changes. The
+additional generalization and four-copy example there postdate this read.
