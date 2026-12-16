@@ -1,0 +1,70 @@
+#+title: Four-order complement bound
+#+date: 2026-12-16
+
+* Result and boundary
+
+=four-order-edges= at 9fa11603f, main.tex lines 69–78, 104–107,
+149–188. The selected comparison covers =lem:clique= completely.
+The six public declarations in =TavisRudd.Papers.FourOrderEdges=
+include a general classification of indexed pairs and the explicit
+star control. The four strict rank orders of an antichain are a special
+case. Even with ties an edge requires two strict wins each way. Testing
+all sets of distinct nonneighbors is equivalent to the paper's maximum
+degree bound by applying the test to the full set, then using monotonicity
+in the reverse direction. No axiom additions or manuscript edits.
+
+The four-slot objective on clique tuples attains the same maximum as
+the clique objective. Each clique yields a tuple by choosing attaining
+vertices, and each tuple has score at most the score of its image.
+A compatible vertex could replace one slot if it exceeded that maximum.
+The triangle classification handles repeated attaining vertices.
+Every edge of a shared triangle would need a strict comparison in
+both directions between the two neighbors. This forces an impossible
+two-coloring. Adjacency between the neighbors never enters. Counting
+the four nonneighbor sets directly can count one set twice.
+
+No reduction by pure vertices, deletion induction, extremal construction
+or Betti application follows from this result alone. Those parts of
+the paper are outside this first target. The package uses the scoped
+selection precedent from sym5-fano-family. The original label, proof
+and all preceding context are hashed separately. Full TeX macro
+adoption would need manuscript scope. No coverage of other labels
+is assigned or implied.
+
+* Review
+
+Fresh directed source report from gpt-6.3-astra, execution metadata
+thread 01a28025-5d29-7a82-a22a-50256c2259e5, initial turn
+01a28025-5d5a-7ae1-9baf-daeae2468a0c on 227c9cb1b. Accepted the
+complete statement comparison. Confirmed the degree equivalence,
+slot replacement, tie and repetition cases, empty common neighborhood,
+singleton and zero-degree cases. No major issue. The reviewer noted
+the weaker intermediate union estimate, now explicit in the claim map.
+Same reviewer follow-up 01a28027-f167-7081-975c-47a98fd94ee6 confirmed
+the expanded star and comparison at 912d691c1. No independent kernel
+replay by this reviewer.
+
+* Verification
+
+Guarded run directory suffixes 20261216-183405-f7473aed and
+20261216-183704-f1af1fbf passed on the two leaves. At 183752-5efe0c5a
+the printed star type broke after a local let. The checker refused
+the truncated line. Spelling out the spokes passed the existing type
+rule and the guarded leaves, aggregate and audit in 20261216-183938-d265c7f1.
+Exact lists use propext and Quot.sound, also Classical.choice except
+for star. The reader maps statement line 154 and proof line 159.
+
+Clean replay of 912d691c1 via git archive of the paper's lean/ and
+main.tex at 20261216-184025-8b2be2e5 passed the aggregate trace gate.
+Use lean/README.md replay commands with the extracted root. Source
+and captured-log modes, the four drift tests and reader view passed.
+
+* Mystery ledger
+
+ej + tt. Why four? The missing axis determines a three-element
+support, and repeated supports force a two-coloring of an odd cycle.
+That also settles why no mutual adjacency is needed. Retaining repeated
+representatives trades the sharper intermediate union estimate for
+a direct four-term sum, without weakening the final bound. No open
+mystery or incidental lead in this comparison. The steps from the
+clique estimate to the extremal theorem are separate proof targets.

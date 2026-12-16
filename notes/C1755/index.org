@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1755
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. New short paper, independent of Selmer and of manuscript release.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-16 Wed 11:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 11:52]
+  Note: Proved lem:clique in full, reviewed and cleanly replayed all six declarations.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,49 +46,56 @@ Lean 1/5 in [[file:../C1765/index.org][C1765]] · [[file:../complete-ports/seque
 
 Own notes/C1755 and papers/four-order-edges/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
 
-* TODO Formalize the four triangles and complement bound in four-order-edges
+* DONE Formalize the four triangles and complement bound in four-order-edges
 :PROPERTIES:
 :ID: org:01a27ff6-6533-709f-816d-61929b464fbf
 :ADDED: [2026-12-16 Wed 10:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:52] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 From [[file:../C1747/index.org][C1747]] · =four-order-edges=.
 
 Read main.tex:109–188 and C1734. Start at lem:clique.
 
-- [ ] Prove a pairwise intersecting family of distinct two-subsets
+- [X] Prove a pairwise intersecting family of distinct two-subsets
   of Fin 4 with empty total intersection consists of all three
   edges of one triangle. Include the star counterexample when the
   intersection condition is omitted.
-- [ ] Choose a clique maximizing coordinate maxima and retain the
+- [X] Choose a clique maximizing coordinate maxima and retain the
   attaining vertices. Derive balance and intersection hypotheses
   for each common neighbor from the specified graph. Inject common
   neighbors into the four triangles without assuming they are adjacent.
-- [ ] Count the remaining non-neighbors to obtain N ≤ 4Δ + 8.
+- [X] Count the remaining non-neighbors to obtain N ≤ 4Δ + 8.
   Identify what remains for lem:balance, deletion induction, the
   lower construction and Betti application. Do not gate publication.
 
 Verification checklist
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.FourOrderEdges use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.FourOrderEdges use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Proof, comparison and replay]].
