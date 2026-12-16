@@ -1,0 +1,34 @@
+#+title: Short guide • ordered-allocation-tests • 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27c5f-1377-759c-a8d7-35f2d57db5a3
+:ADDED: [2026-12-15 Tue 18:02]
+:END:
+Tavis asked for a short guide. Carry the approved C1692 argument
+into a private reading copy. Paper 5adc287ac, public v0.1.0 at
+7a87821. Repository landing page returned 200. Pages destination
+https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf
+reserved for a future publication decision. No change to the release.
+
+A combinatorial search reader asks when seeing the next answer saves
+fresh starts. A failed comparison rules out a whole region including
+the loads of later selections retaining an old high option. Show this
+turn directly. Import the uniform list bounds from thm:precision.
+
+* Plan
+:PROPERTIES:
+:ID: org:01a27c5f-1377-759c-a8d7-35f151de3338
+:ADDED: [2026-12-15 Tue 18:02]
+:END:
+- Cover. The failed point and the next success differ by one step.
+  What lets an append decrease a load? Section 5 turn.
+- 1. Eq:reading and sec:walk. Shade the rectangles at the diagonal
+  crossing in the six-unit example. Trace the four right-hand tests.
+  Can we actually step down while keeping every old offer?
+- 2. Sec:walk. Add the three jobs twice, exchange the high choice,
+  and compare with the failed load. Check the threshold, skips and
+  bonuses. How does that local move save lists?
+- 3. Sec:fixed, eq:offset and thm:precision. Count load distinctions
+  versus nested supports. Read the costs at q=n and s=r=n². Show
+  why this strategy needs at most four lists. All results analytic.

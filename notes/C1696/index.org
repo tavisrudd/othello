@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1696
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a short visual guide following the Zenodo release.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27c5e-b71e-7605-80cf-1e436025e0ab
+:ADDED: [2026-12-15 Tue 18:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 18:01]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1696 — Short visual guide to ordered-allocation-tests
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c5e-b71e-7605-80cf-1e421b21c782
+:ADDED: [2026-12-15 Tue 18:01]
+:END:
+
+Short visual guide to ordered-allocation-tests
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c5e-b71e-7605-80cf-1e4140f4024f
+:ADDED: [2026-12-15 Tue 18:01]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Short visual guide to ordered-allocation-tests
+:PROPERTIES:
+:ID: org:01a27c5e-b71d-756a-aa16-20b261c2d61f
+:ADDED: [2026-12-15 Tue 18:01]
+:END:
+
+Short private guide requested after release. [[file:../C1692/brief.org][Approved paper brief]].
+[[file:plan.org][Plan and review]]. Check the draft against v0.1.0. No release change.
