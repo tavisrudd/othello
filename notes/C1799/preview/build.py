@@ -25,8 +25,9 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
         dest.symlink_to(root / folder, target_is_directory=True)
 
 banner = 'The Hidden Structure Behind Hard Problems'
+wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
 routes = ['Discover', 'Explore', 'Investigate', 'Ergodis']
-(out / 'site.css').write_text((here/'site.css').read_text() + discover.CSS)
+(out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
 (out / 'site.js').write_text((here/'site.js').read_text())
 
 
@@ -78,7 +79,7 @@ def page(path, title, body):
 <script defer src="assets/package/dist/katex.min.js"></script>
 <script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
 <script src="site.js"></script></head>
-<body><header><div class="bar"><a class="brand" href="./">Tavis Rudd</a>
+<body><header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="./">{wordmark}</a>
 <nav>{nav}<a href="docs/">Atlas ↗</a></nav>
 <button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
 <main>{body}</main>
@@ -157,6 +158,8 @@ for asset in ['atlas.js', 'data.js', 'atlas.css']:
 atlas = (root/'docs/index.html').read_text()
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../investigate/')
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
+atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
+                      f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>')
 atlas = atlas.replace('</head>', """<link rel="stylesheet" href="../assets/fonts.css">
 <style>
 body {font-size:21px;line-height:1.42;background:#f2eee3}
@@ -164,4 +167,5 @@ body {font-size:21px;line-height:1.42;background:#f2eee3}
 #sheet {background:white}
 small {font-size:17px}
 </style></head>""")
-(maps/'index.html').write_text(atlas)
+brand_css = (here/'brand.css').read_text()
+(maps/'index.html').write_text(atlas.replace('</style>', brand_css + '</style>'))
