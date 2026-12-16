@@ -69,6 +69,10 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient
 #print axioms TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion
 #print axioms TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.finite_rank
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.scalar_card
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.adapted
+#print axioms TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order
 
 set_option pp.deepTerms true
 
@@ -134,3 +138,7 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient
 #check @TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion
 #check @TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.finite_rank
+#check @TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.scalar_card
+#check @TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.adapted
+#check @TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order

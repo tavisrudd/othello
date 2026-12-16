@@ -52,7 +52,7 @@ at most [K : ℚ]. Here K is a finite intermediate field of a Galois
 extension of ℚ. The two divided restrictions must admit integral
 representatives in rational group cohomology. Forgetting continuity
 suffices for this implication. The arithmetic classes, the choice of
-basis and the index identity s = p^(a+d) remain inputs. The converse for
+basis and index identity s = p^(a+d) are inputs to this theorem. The converse for
 the chosen pair is proved in `Sharp.sharp_degree` below.
 
 A rational coboundary can have a witness with larger denominator
@@ -114,8 +114,23 @@ the continuous divided cocycles using these coefficients. This gives
 pointwise equality with the rational combination before passing to
 cohomology. This argument requires continuity of addition on T and
 compatibility of the lattice inclusion with all p-adic integer scalars.
-The comparison with the arithmetic plane and the extraction of an
-adapted basis remain inputs.
+Identifying the arithmetic classes for the chosen basis remains an input.
+
+## Recovering the basis and index
+
+`AdaptedBasis.order` in `PaperFacing/AdaptedBasis.lean` starts with a
+torsion-free module M over the p-adic integers and a rank-two
+submodule N with finite quotient. In the application M is the
+prescribed larger lattice and N is the original one. Multiplication
+by the quotient order embeds M into N and proves finite generation
+and equality of ranks. Smith normal form supplies bases y of N and
+z of M with yᵢ = p^(aᵢ) zᵢ after absorbing the units into z.
+
+The same diagonal entries give s = |M/N| = p^(a₀+a₁), including unit
+entries. For a free rank-six lattice the two division targets therefore
+have product order s⁶. This supplies the numerical identity used above.
+Transporting the arithmetic cocycles and joint image to the resulting
+basis is a separate step.
 
 ## Independence and the basis
 
@@ -200,8 +215,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the sixty-two declarations. The diagonal example uses no axioms.
-The other sixty-one use only `propext`,
+each of the sixty-six declarations. The diagonal example uses no axioms.
+The other sixty-five use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 

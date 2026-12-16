@@ -18,3 +18,5 @@ import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.Multiplier
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Combination
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Witness
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.ExactLattice
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.ElementaryDivisors
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.AdaptedBasis
