@@ -54,22 +54,28 @@ This last statement requires the actual residual localization.
 In the rational spectral and integral six-translate arguments
 in =06c-deformation.tex:12–297= use an auxiliary global Galois
 element with elliptic reduction
-\(\operatorname{diag}(c^6,c^4)\) for \(c=-13\bmod29\) of
-order 28. Such a lift exists by the full image. Those
-arguments need no ramification at the auxiliary element,
-since it is only a spectral selector. Do not use the
-separate existence argument involving the boundary at w.
+\(\operatorname{diag}(a^6,a^4)\) for \(a=2\) of order
+28 modulo 29. Indeed \(a^4=16\), \(a^7=12\) and
+\(a^{14}=-1\). Such a lift exists by the full image.
+Those arguments need no ramification at the auxiliary
+element, since it is only a spectral selector. Do not use
+the separate existence argument involving the boundary at w.
 If no system is retained, set its lattice equal to zero.
 
-This matrix is \(c^4\operatorname{diag}(q,1)\) because
-\(c^2=q\). On the residual semisimplification of the
-complement the action factors through the elliptic image
-and elliptic scalars act tautologically. The polynomial
-argument proving these facts uses only the split relation,
-residual localization and density. The missing roots
-\(1,c^{10}\) of the auxiliary selector therefore exclude
-\(c^{-4}=7,c^6=20\) at x. This is a comparison of spectra
-and requires no relation between the integral lifts.
+On the residual semisimplification of the complement the
+action factors through the elliptic image and elliptic
+scalars act tautologically. The polynomial argument proving
+these facts uses only the split relation, residual localization
+and density. At \(\operatorname{diag}(a,a^{-1})\) the only
+possible exponents are \(\pm1,\pm3,\pm5\). Multiplication by
+\(a^5\) gives the auxiliary selector, whose missing roots
+\(1,a^{10}\) exclude both exponents \(\pm5\). Now raise the
+determinant-one diagonal to the fourth power and multiply by
+\(c=a^4=-13\) of order **seven**. This gives
+\(\operatorname{diag}(q,1)\) since \(c^2=q\). All six
+exponents remain distinct modulo seven, so the missing
+roots at x are \(c^{-4}=7,c^6=20\). This is a comparison
+of spectra and requires no relation between integral lifts.
 
 The detected lattice is \(V\otimes_S U\) with V free of rank
 six. By the projected-scalar argument of
