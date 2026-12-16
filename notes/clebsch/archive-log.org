@@ -29,6 +29,8 @@
 - [2026-12-16 Wed 12:55] [[file:../C1776/index.org][C1776]] — For t≥3, d_Z≥3 equality forces GRS and one divisor gives every weight witness. At d_Z=2 chains give unbounded length. Scope decision C1777.
 - [2026-12-16 Wed 13:00] [[file:../C1780/index.org][C1780]] — Pencil plates 5–6 and series plate 8 validated and mirrored locally. See validation.org.
 - [2026-12-16 Wed 13:01] [[file:../C1777/index.org][C1777]] — Proposed separate charters and verified connections in afe0c9e35. Tavis approval pending before drafting.
+- [2026-12-16 Wed 13:41] [[file:../C1782/index.org][C1782]] — Cubic orbit and product criteria survive bounded comparison. See 2026-12-16-audit.org for narrower prior results and earlier release credit.
+- [2026-12-16 Wed 13:41] [[file:../C1783/index.org][C1783]] — Retire rigidity headline after He Theorem 2. One extraction complete. C1786 tests all GRS weights and Liu–Chen overlap. No manuscript pivot.
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

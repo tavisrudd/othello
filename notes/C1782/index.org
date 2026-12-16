@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1782
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1777 split and requested priority audit with pj on conflict
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 13:24]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 13:41]
+  Note: Cubic orbit and product criteria survive bounded comparison. See 2026-12-16-audit.org for narrower prior results and earlier release credit.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -36,10 +40,15 @@ Tavis requested a priority audit with pj on a clash, 2026-12-16.
 
 Private audit in notes/C1782/ and approval record in notes/C1777/. No manuscript or release edits.
 
-* TODO Audit priority of cubic phase Clifford equivalence and product cuts
+* DONE Audit priority of cubic phase Clifford equivalence and product cuts
 :PROPERTIES:
 :ID: org:01a28087-3417-7070-869b-043413f3a192
 :ADDED: [2026-12-16 Wed 13:24]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Check exact implications against primary sources, record partial
