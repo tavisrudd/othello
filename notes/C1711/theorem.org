@@ -104,7 +104,7 @@ simplifications.
   powers in the multiplicity test have step order at least
   \((\ell-1)/2>10\), so only their initial member lacks a
   predecessor. The q-ratio has order
-  \((\ell-1)/\gcd(\ell-1,10)>7\). In particular at 43 both
+  \((\ell-1)/\gcd(\ell-1,10)>7\). In particular for the split generator at 43 both
   orders are 21. All the required small differences are units.
 - The vanishing threshold in geometry.org scales to \(9\ell\).
   The labelled weights, dimensions of local factors and
@@ -136,6 +136,6 @@ Its clarifications on the two inputs, primitivity and
 coefficient notation are incorporated above. The split case,
 the twist deduction and the variable range are additional
 arguments. The checks at 43 cover period, geometry and odd
-projection. The order-eleven substitution is a further deduction
-here. No assertion of priority or independent reconstruction of
+projection. The order-eleven substitution also passed a focused audit
+after the cold read. No assertion of priority or independent reconstruction of
 all inherited theorems is intended.
