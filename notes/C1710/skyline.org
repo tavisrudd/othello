@@ -1,0 +1,192 @@
+#+title: C1710 • Sharp skyline query orders • 2026-12-15 • private proof
+
+* Two costs
+:PROPERTIES:
+:ID: org:01a27cc9-2754-73e9-971c-affce9c4063b
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+Use p≥2 ordered attributes, smaller preferred, h=floor(p/2). A finite
+database has n distinct vectors, of which s are minimal (the skyline).
+Each query is a product. SQ allows a full axis, a lower ray or an
+equality per axis. RQ also allows intervals and upper rays. Return
+the first k≥1 matching tuples, or all if fewer, in a dominance-respecting
+order. Even a Boolean overflow flag is allowed. No count of matching
+rows, no arbitrary disjunctions, no extra filtering attributes. The
+domain can be an arbitrarily fine known finite grid. The algorithm
+must recover the entire skyline on every database without being
+given s or n. We measure worst deterministic adaptive cost on inputs
+of size n and skyline size s, with unbounded local computation.
+
+For fixed p,k, uniformly for 1≤s≤n, the sharp orders are
+
+  SQ    Θ_{p,k}(s^h)
+  RQ    Θ_{p,k}(min{s^h,n}).
+
+Both lower bounds allow the same publicly known ranking by increasing
+coordinate sum with fixed lexicographic ties. When only s is used to
+bound worst cost, both orders are Θ_p(s^h), even for arbitrarily
+large finite k if the size and domain can grow with k. See
+[[file:audit.org][the priority and model qualifications]].
+
+* Upper bounds
+:PROPERTIES:
+:ID: org:01a27cc9-2754-73e9-971c-affb5d8d3126
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+A first tuple returned on a downward box must be globally minimal.
+Every dominator would also match and precede it. Apply the unpruned
+search in [[file:../C1708/report.org][C1708]], ignoring all later ranks. A new skyline point or a
+permanent final empty box pays for each query. The known orthant
+bound, rederived in [[file:../C1702/transfer.org][C1702]], gives O_p(s^h). This bound needs only
+strict upper thresholds at observed coordinates or an unrestricted
+axis. One can use the continuous box formulation with outside
+sentinels even when the underlying data are discrete.
+
+RQ can also crawl the database. At any hit split its box into at
+most 2p disjoint subboxes by the first coordinate differing from
+that tuple and the sign of that difference. Recurse on those boxes.
+There are at most 1+2pn calls, since each nonempty node removes a
+different tuple. Interleave the two procedures until either finishes.
+
+* RQ lower bound, including equality filters and overflow
+:PROPERTIES:
+:ID: org:01a27cc9-2754-73e9-971c-affa9b88feba
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+Put L=k+3. Divide s blockers as evenly as possible into h pair
+groups of sizes t_j. In pair j use the t_j blockers
+
+  (Li+1, L(t_j−i−1)+1),   0≤i<t_j,
+
+with zero elsewhere. All are incomparable. Potential hidden rows
+choose independently in each pair
+
+  (Lu, L(t_j−u)),   0≤u≤t_j,
+
+and a spare coordinate is zero. There are H=∏(t_j+1)=Θ_p(s^h)
+potential rows, all with the same total. Each is incomparable to
+every blocker. The two coordinates in the blocker's own pair already
+force opposite strict comparisons. A group of size zero causes no
+difficulty as it has no blocker.
+
+Select any b≤H of the potential rows. They are absent. For each
+selected row and each pair where u<t_j put in k+1 fillers by
+replacing just this pair with
+
+  (Lu+r, L(t_j−u−1)+1),   1≤r≤k+1.
+
+Each filler lies above the blocker i=u. Keep duplicates just once,
+including coincidences with blockers. Its coordinate sum is smaller
+than the potential total by L−r−1≥1. If a query contains two selected
+rows, pick a differing pair and take the row with smaller u there.
+All its k+1 fillers for that pair lie between the two rows in every
+coordinate, so they also match. Thus this query is unchanged by
+inserting either row, even with overflow. If it matches no selected
+row it is unchanged too. Each query of the base transcript can
+distinguish at most one of the b single-insertion alternatives.
+Every insertion adds a minimal row. At least b queries are necessary.
+
+The base uses ≤s+h(k+1)b rows. Pad to n with distinct high dominated
+rows. If n≥2s take b=min{H,floor((n−s)/(h(k+1)))}. This gives the
+claimed order for fixed p,k apart from bounded small sizes. For all
+sizes a separate deletion test forces ≥s/(k+1) calls. Deleting a
+skyline row changes the output, and at most k returned rows plus
+one overflow witness per query can affect the transcript. This
+handles n<2s and bounded sizes as well. When n is unbounded take
+b=H. The construction also gives an H−1 lower bound when promised
+the size of one-insertion inputs, by answering as the base while
+two of those alternatives remain. In that variant both sizes are
+constant across alternatives, with skyline size s+1.
+
+* Why SQ can be expensive even when n=s
+:PROPERTIES:
+:ID: org:01a27cc9-2754-73e9-971c-aff9cee10933
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+Take s≥h(k+1), distribute floor(s/(k+1)) gaps as evenly as possible
+over h groups, writing t_j for the resulting positive gap counts.
+Again use the H choices of potential rows above. Replace the single
+blocker in each gap by k+1 blockers
+
+  (Li+r, L(t_j−i−1)+k+2−r),   r=1,…,k+1,
+
+with zeros elsewhere. Put any leftover (<k+1) blockers at distinct
+intermediate rational r in the first gap. All s blockers remain
+incomparable, with each gap's pair total Lt_j−1. Pad with high
+dominated rows if needed. The base has exactly s skyline points.
+
+Give each potential coordinate H distinct possible small positive
+increments below 1/3, independently on every axis including any
+spare. Use a common finite rational grid, or scale it to integers.
+All these variants are incomparable to the blockers, since crossing
+a gap leaves at least unit slack on the two opposing coordinates.
+Suppose the base transcript has fewer than H queries. In each
+potential row choose increments avoiding every equality value tested
+on the corresponding axis. The available domain was fixed in advance.
+No query with any equality hits the chosen variants. A remaining
+query containing two variants must in some pair span two different
+choices u<v. Its upper thresholds admit all k+1 blockers in gap u
+of that pair, since they are below the larger coordinate on each
+axis and zero elsewhere. Each precedes every variant in the ranking.
+Thus the transcript eliminates fewer than H single insertions,
+impossible. As H=Ω_{p,k}(s^h), this proves the SQ lower bound.
+For smaller s use the deletion test. This argument uses the unknown
+sizes promise. It would not force an additional search after a
+publicly known number of rows had been seen.
+
+* A direct check of the earlier counting argument
+:PROPERTIES:
+:ID: org:01a27cc9-2754-73e9-971c-aff84c629fa5
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+In the technical report discussed in the audit, the minimum in the
+last coordinate only guarantees a boundary in that direction. It
+does not imply maximality in every earlier direction. For an example
+in three dimensions take the permutations
+
+  (3,1,2), (2,3,1), (1,2,3), (1,3,2)
+
+with distinct positive perturbations less than 1/100 on a fine
+integer-scaled grid. These remain incomparable. Add the three
+sentinels with one coordinate 6 and the others zero. Select the first
+two permutations. Their procedure chooses the first point's x,
+the second's y and a z one grid step below the second point's z.
+Increasing x by one more step still admits no tuple. In fact no
+nonsentinel has z that low, and all three sentinel bounds are far
+away. So the claimed maximality condition fails. The example uses
+more skyline permutations than axes and survives the small noise.
+Independently, in p=3 there are at most 2s+1 final empty corners,
+by the sweep recurrence. Distinct selections cannot yield quadratically
+many such corners. This critique concerns the stated counting step,
+without attributing a corrected asymptotic symbol to the authors.
+
+* Refinement for RQ with variable page size
+:PROPERTIES:
+:ID: org:01a27cc9-81b3-7403-8575-bc55ba1e468f
+:ADDED: [2026-12-15 Tue 19:58]
+:END:
+
+In fact the RQ answer is Θ_p(1+min{s^h,n/k}), uniformly in k.
+Here distinct full tuples and the ability to split at equality matter.
+
+For k≥2 stop a crawl box when fewer than k rows return or the flag
+certifies completion. Otherwise among its k distinct returns some
+axis has largest multiplicity ≤k−(k−1)/p. Indeed if every modal
+value missed fewer than (k−1)/p rows, at least two rows would agree
+on every axis. Split before or after a median value of that axis.
+The counts strictly below and strictly above it sum to at least
+(k−1)/p and each is at most k/2. Put the larger of those two groups
+alone on one side. Both children then contain ≥(k−1)/(2p) rows.
+Leaves are disjoint, so this binary tree costs O_p(1+n/k) calls.
+For k=1 use the original crawl. Race against the orthant search.
+
+For n≥2s the RQ construction gives b=min{H,floor((n−s)/(h(k+1)))}.
+Use one mandatory call if rounding loses a constant. For n<2s the
+deletion test alone gives s/(k+1)≥n/(4k). The numeric crawl order is
+already known from rank-shrink (see audit). The binary split above
+gives an independent argument under the distinct-vector assumption.
