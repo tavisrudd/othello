@@ -1,5 +1,7 @@
 # When Adaptation Saves Lists in Two-Resource Allocation
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25262602-blue.svg)](https://doi.org/10.5281/zenodo.25262602) · Originally published 2026-12-16 ([10.5281/zenodo.25262603](https://doi.org/10.5281/zenodo.25262603))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF) ↗](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [TeX source](main.tex)
