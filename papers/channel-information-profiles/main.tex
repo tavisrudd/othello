@@ -26,7 +26,7 @@ finite list of channels. We prove that the less noisy order gives all
 constraints in the closure and that every relative interior point
 occurs at finite block length. The proof combines secret sharing with
 a continuous choice of the entropy of each secret. For profiles with
-no ties between distinct comparable channels at intermediate values,
+no intermediate ties between distinct comparable classes in this order,
 we give exact tests for finite realization. These tests yield a decision
 procedure for rational tables when the observations required to retain
 all information are deterministic. Even with four input letters and
@@ -35,8 +35,7 @@ bit length of the channel description.
 \end{abstract}
 
 \section{One input law for several observations}
-A bit can be visible twice and invisible a third time. Take two
-independent fair bits as one input letter and let the observations be
+Take two independent fair bits as one input letter. Observe
 the first bit, the second bit and their parity. On two sides of a cut,
 one can share the parity while keeping each individual bit independent
 across the cut. Draw a common fair bit $S$ and use
@@ -130,7 +129,8 @@ always give the same coordinate.
 \subsection{Separating a pair}
 We give the one-bit argument behind the construction. It is the
 usual random coding and output approximation argument for a wiretap
-channel. The uniformity in the prior will allow the bit entropy
+channel, as in the resolvability approach of Bloch and Laneman
+\cite{BL}. The uniformity in the prior will allow the bit entropy
 to vary continuously.
 
 \begin{lemma}\label{lem:pair}
@@ -380,8 +380,9 @@ this face. Apply the same ball argument within its affine hull.
 \end{proof}
 
 \subsection{When can two observations tie?}
-An intermediate tie lies outside the sufficiency statement. Its
-existence for a single ordered pair has a short test.
+Theorem~\ref{thm:ends} leaves open ties at prescribed intermediate
+values. For one ordered pair we can decide a weaker question.
+Can the channels tie at \emph{any} positive value, including one?
 
 \begin{proposition}\label{prop:tie}
 For $A\le B$, some finite profile satisfies $x_A=x_B>0$ if and only
@@ -436,6 +437,9 @@ AI-assisted material, and assumes responsibility for all content.
 anadim, \emph{Polynomial-Time Up-Set Cut Test for Single-Letter
 Optimality and Exact Refinement-Chain Caps},
 \href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{Information Theory, revision afdd40a}, 2026.
+\bibitem{BL}
+M. R. Bloch and J. N. Laneman, \emph{Strong Secrecy from Channel Resolvability},
+\href{https://arxiv.org/abs/1105.5419v3}{arXiv:1105.5419v3}.
 \bibitem{LSS}
 L. Lov\'asz, M. Saks and A. Schrijver,
 \href{https://ir.cwi.nl/pub/53/0053D.pdf}{\emph{A correction: Orthogonal representations and connectivity of graphs}},

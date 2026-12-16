@@ -1,0 +1,215 @@
+#+title: C1759 — Mathematical referee report on channel-information-profiles
+
+* Cold identity
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bcc5fd2b129
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+The opening question and the first definition address information theorists
+working on channel comparison and secrecy. Which fractions of one common
+mutual information can several memoryless channels retain simultaneously?
+The abstract and thm:profiles answer this in the limit by the less noisy
+order and exactly in the relative interior, with all faces included for
+deterministic observations. The paragraph following the theorem explains
+the mechanism. Share one bit per upper set, vary its entropy and use a
+fixed point to remove approximation error. The binary symmetric example
+separates finite attainment from approximation. The abstract restricts
+the endpoint tests to profiles without intermediate comparable ties.
+The introduction promises analytic constructions and finite tests, with
+no positive rate requirement.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bcbdf248af2
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+Cold mathematical report for revision 0d9605338, papers/channel-information-profiles.
+Run 01a28002-dcdd-78b1-b994-78202139370e, turn
+01a28002-dd97-7992-895a-ea3d3111c261, model gpt-6.3-astra verified
+from turn_context. Read main.tex, finite.tex, rank.tex and README.md.
+Checked the 13-page main.pdf by text extraction for pagination and sampled
+statement correspondence. No visual typesetting audit or rebuild. No
+charter, prior reviews, research notes or venue supplied. The mathematical
+evidence consists of proofs in the text and a graph representation theorem.
+No executable, formal proof or computational certificate is needed.
+
+* Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bcae49b4dbc
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+The result turns a family of single-letter comparisons into a simultaneous
+attainable region for normalized dependence. A useful consequence is an
+exact worst-case cut gain. Even its sign has to be interpreted carefully,
+as the paragraph following cor:cut explains. For a channel comparison
+audience the passage from pairwise inequalities to simultaneous finite
+attainment is enough to justify a paper. The deletion test adds independent
+value by deciding an unbounded block problem through a shrinking alphabet.
+The result concerns unrestricted input laws. It leaves general intermediate
+ties and general noisy exact receivers open. In particular a generic
+obstruction cannot decide a specific exceptional rational table.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bc9872ae61a
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+- thm:profiles and lem:pair. Conditional comparison uses fresh noise, so
+  conditioning on other outputs is legitimate. Both random coding errors
+  vanish because the two exponents have strict slack. Truncation costs the
+  discarded mass twice and the remaining deviation is bounded by the
+  square root of K/M. Taking the sum before fixing the lists gives control
+  under both secrets, essential for varying priors. Flipping one share per
+  row couples the full unauthorized observation. The common part argument
+  controls the information even at tiny secret entropy. The identity
+  parity construction makes J exact. Zero-weight secrets cause no
+  discontinuity, and F maps into the correct affine hull by necessity.
+  The closed ball argument thus proves actual finite attainment.
+- cor:cut. The sign of the gain is correct by entropy additivity after
+  splitting. Indicator approximation suffices for an infimum. Equivalent
+  channels can be handled by adding their coefficients. The Hessian sign,
+  support restriction and minimum-cut capacity offset agree with the order.
+- thm:ends. Equality at both outputs forces equality at each one-sided
+  replacement. Ratios of the signed column to input masses distinguish
+  conditional laws of the opposite side. When the first contraction
+  vanishes, a column of the transposed dependence matrix works on the
+  other side. Both choices have zero total mass and opposite signs on
+  separated words. The one-sided tests respectively transport the
+  conditional law and transport independence by a real linear map.
+  Exact slots preserve the face under concatenation. Strict comparisons
+  on remaining classes suffice for relative interior in that face.
+- prop:tie. Minimality is important. It leaves a strictly positive
+  conditional contribution despite redundant observations. The changed
+  subset is bounded above by the full B observation with the right
+  side still at A, itself bounded by the all-B value. Concavity then
+  forces affinity on a nontrivial chord. In the converse, conditioning
+  on the other output only changes mixture weights. Covariance ensures
+  the common value is positive. No fixed tied value is promised.
+- lem:layers through prop:two-uses. No flips puts the required mass on
+  each disjoint support. The two central binomial masses agree exactly.
+  Copying the tails uses only admissible noiseless words on the correct
+  side. The invertible rescaling and positive tilt preserve mixtures
+  after reweighting and preserve supports at A. The maximal-set argument
+  covers singleton intervals. The two-use partition cases exhaust all
+  disjoint supports after completion, and the singleton inequalities
+  give twice the squared odds at least one. The stated example attains
+  equality. For the endpoint profile a witness gives two conditionally
+  independent encodings, while thm:ends extracts a witness on one side.
+  Thus the exponential length example applies to the profile itself.
+- thm:deletion. Shortest-witness contraction never introduces collisions
+  since the removed coordinate had a single color. In lem:grid the
+  tests for distinct last axes use disjoint coordinates of the random
+  coloring even after the first-axis tests. The quadratic negative
+  exponent beats the count of targets. Tensor contraction extends
+  vanishing one line at a time. Quotient separation gives positive
+  weights on every row by averaging, including rows projecting to zero.
+  Their positivity permits the common small interpolation step in
+  lem:mix. Rational feasibility, enumeration below a proved failure
+  probability of one and a rational step give a terminating procedure.
+- thm:rank-two. The endpoint obstruction uses a clique, so it survives
+  losing the selected position. For a negative letter the weight-one
+  capacity grows linearly relative to all-first mass. For c at least b
+  the last words in R and S separate each other at the first position,
+  and their remaining cross pairs use cd or the two center edges.
+  The two span conditions have positive solutions even at c=b. For
+  c below b, the formula for t gives precisely the ratio d/(c-d)
+  between the remaining c and zero masses. The faster decay of
+  (1-d/c) relative to (1-d/b) supplies tail capacity. Conditional on
+  either index the random block always has law mu at B, giving the
+  claimed product after averaging. The two index cases ensure separation.
+- thm:signed. The biclique determinant argument covers the empty basis
+  at rank one. In the converse the connectivity deduction and the
+  full-row-rank shortcut are valid. The two oriented equations after
+  complexification are independent in the y derivative by the imported
+  neighbor condition. Returning through the real nonsingular minor is
+  essential. Uniqueness on the real slice of the extended chart and
+  openness of the complex projection exclude every polynomial identity
+  in x alone. Baire applies in the chart. Normalization preserves joint
+  independence of the ratios in the algebraic sense. Ranks of both
+  spans and their union are therefore preserved at every length.
+  The star probability counts both extremes under exchangeability.
+
+* Imports and uncertainties
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bc82ab4989d
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+Checked selected statements in the local literature cache. The corrected
+Lovász–Saks–Schrijver Theorem 1(i) to (iii) gives exactly the required
+independence of nonneighbors, with n=m and d=r. I use this theorem as
+imported. Makur–Polyanskiy Proposition 2 differs by an affine term as
+claimed. Rassouli–Gündüz Proposition 1 gives the kernel condition after
+transposing and identifying the private and useful channels. These
+comparisons in the manuscript are proportionate. I did not independently
+audit the priority of the results, the coordinate projection reference,
+Rauh or Zou et al. None supplies a missing step in the arguments above.
+
+Cache keys and PDF SHA-256 values for those statement checks
+- 10.1016/S0024-3795(00)00091-4 68354ebfaa7af2446ebb6add6989a17323156a6938214c92b0cd3feada5b319d
+- arXiv:1609.06877 v3 656369b245fe22b43efcf6e7db23676ab36aaffa11dc4b0afc9d92c431147b04
+- arXiv:1712.08500 v8 24dcc6a7ae92b050776b74ab2d24746e1ffc3908ce81498df5287f2c5a4235af
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bc78098f58c
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+The opening parity example makes simultaneous prescription concrete.
+The binary symmetric example then explains why the exact endpoint
+question remains after the closure proof. The two middle layers repay
+their space by solving both the quantitative example and the conversion
+of span conditions into genuine mixtures. The appendix keeps the
+complex analytic argument independent of the main construction.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a28005-1f25-71bc-a947-4bc67db0c453
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+No blocking or substantive mathematical findings. No required minor
+corrections. One optional clarification follows.
+
+M1 (preference), finite.tex immediately after lem:layers. The displayed
+growth rate concerns witness length while the abstract refers to block
+length. The two reductions checked above already prove the connection.
+A short cross-reference to the column extraction in thm:ends and the
+two independent encodings would help readers locate why optimizing
+over arbitrary cut laws cannot shorten the example.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a28005-1f24-719d-bb83-f905e142ddc2
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+No further required changes. I would accept on mathematical grounds.
+The simultaneous exact interior result and the finite deletion criterion
+each give a useful conclusion beyond a pairwise coding construction.
+The proofs address the change of quantifiers and positivity constraints
+that could otherwise invalidate those conclusions.
+
+* Calibrated follow-up on 0d9605338
+:PROPERTIES:
+:ID: org:01a28005-be35-7178-90ca-900b08ddf0cd
+:ADDED: [2026-12-16 Wed 11:03]
+:END:
+Same reader and thread, turn 01a28005-4dcb-7e22-b15e-d431c8b639ed,
+gpt-6.3-astra verified from turn_context. This is a follow-up only.
+The cold identity matches brief.org. For an IEEE Transactions on
+Information Theory reader the orientation of the less noisy comparison
+is explicit before the concavity test. Quotienting by equivalence and
+normalizing by J are clear. The definition of H as disjointness and G
+as overlap keeps the graph conventions straight. The exact endpoints,
+strict intermediate comparisons and limited tie test respect the scope.
+
+Checked the three calibration excerpts specified in the brief. The
+Makur–Polyanskiy direction matches after exchanging letter names.
+As in Zou et al., decoding and privacy are distinct obligations. Here
+they are met per secret without asserting a rate. For Rassouli–Gündüz
+one may take a full-support input law and remove unused output symbols
+to meet their marginal convention. Transposition gives exactly test
+three, which the text correctly distinguishes from perfect recovery.
+Additional cached source arXiv:1404.6474, PDF SHA-256
+bcabb59d7ff9ddd06b415f944a5ea705a82b3d02cf360b58e430c6e5219f76a0.
+
+No escalation or change of recommendation. M1 remains optional.
+This assessment excludes subsequent manuscript edits.

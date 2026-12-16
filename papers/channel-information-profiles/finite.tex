@@ -46,6 +46,13 @@ mass. Normalize them. At $A$ the first uses only weights at most $\ell$
 and the second only weights at least $\ell+1$.
 \end{proof}
 
+For $x_A=1$ and $x_B=0$, the least possible maximum of the two block
+lengths is exactly $N$. The column extraction in the proof of
+Theorem~\ref{thm:ends} produces a witness on one side of any such cut.
+Conversely, use a common fair bit to choose the witness law and draw
+the two words independently from it. The bit is recoverable at $A$
+on both sides, and the two $B$ outputs are independent.
+
 Taking $\delta=2^{-k}$ for $k\ge3$ gives $N=\Theta(2^k)$ with a
 four-letter alphabet and a rational table of $O(k)$ bits.
 More generally, the two classes of input letters can allow different
@@ -175,7 +182,8 @@ This includes every deterministic $A$. A color word records exactly
 which input words can be confused at $A$. To apply
 Lemma~\ref{lem:mix}, we must partition color words into two classes
 without introducing a new nonnegative functional supported on just
-one class. We use the following filling rule on a grid. Fill a point
+one class. We use a grid of color words. A filled point will mean that the functional
+vanishes on every input word of those colors. Fill a point
 when all other points on some axis line through it are filled.
 
 \begin{lemma}\label{lem:grid}
