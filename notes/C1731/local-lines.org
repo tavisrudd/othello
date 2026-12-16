@@ -1,0 +1,205 @@
+#+title: C1731 | Dimensions at the actual compact levels
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-6851574004bd
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+Use the fields, compact subgroups, BC conventions and references
+[L], [C] in [[file:definite.org][the definite proof]]. Consider a relevant
+characteristic-zero system congruent to the target on the
+retained split operators and occurring on the definite or
+raised side. Assume the global and local compatibility inputs
+there and in [[file:../C1722/steinberg.org][the Steinberg argument]]. Thus the attached
+representation is congruent to the elliptic target by density
+and absolute irreducibility, and the local data have the
+minimal inertia in [[file:rigidity.org][the rigidity check]]. Keep the exact compact
+subgroups of [[file:../C1722/split-two.org][the two-prime test]], including the full
+stabilizer at 3 and the two pro-unipotent Iwahoris at 11.
+
+At a finite place sum the fixed dimensions over the local
+packet on the prescribed hermitian space. The answer is one
+at every place except 2. At 2 it is two, decomposed into
+one copy each of \(\theta\) and \(\theta^{-1}\). Consequently
+the dimensions in the comparison of [L] Proposition 6.4.1
+are as follows, for each system in the respective support.
+
+| level at 2        | definite degree 0 | raised degree 5 |
+|-------------------+-------------------+-----------------|
+| full kernel       |                 2 |              12 |
+| one character     |                 1 |               6 |
+
+Both character rows are understood separately over splitting
+coefficients. These are dimensions at characteristic-zero
+Hecke eigensystems. This gives \(d_{\rm unr}=d_{\rm ram}=2\)
+at full kernel level and 1 on a single character, provided
+the freeness and support steps preceding that comparison hold.
+One cannot take a residual dimension from this table alone.
+
+* The split dyadic place
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-685064cc045d
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+The GL parameter is a sum of six characters. Indeed the
+three distinct inertia types each occur twice and are fixed
+by Frobenius, the monodromy is zero, and Frobenius is
+semisimple on the Weil–Deligne parameter. Temperedness makes
+the normalized characters unitary. Hence normalized GL
+principal induction is irreducible. On units the common
+quadratic character is \(\chi\), and the tame parts are
+\(\xi,1,\xi^{-1}\), twice each.
+
+Let J be the indicated (2,2,2) parahoric. The J action on
+the kernel-fixed space factors through its cyclic quotient
+of order six. In the compact picture, test \(\theta^a\) for
+each a modulo six. The relevant double cosets are
+\[
+ (B\cap\mathrm{GL}_6(O))\backslash\mathrm{GL}_6(O)/J
+    \simeq B(\mathbf F_4)\backslash\mathrm{GL}_6(\mathbf F_4)
+                         /P_{2,2,2}(\mathbf F_4).
+\]
+Here B denotes an upper triangular Borel. Each coset is an
+ordered partition of six positions into pairs, contributing
+one if the inducing characters on units match the character
+assigned to each pair, and zero otherwise. Indeed use
+permutation representatives and the independent diagonal
+entries in the intersection. This condition suffices since
+both characters are trivial on its triangular unipotents.
+The common wild character forces a odd. The tame characters
+exclude \(a=3\). For each of 1 and 5 there is precisely one
+matching partition. This proves the dyadic count, even when
+the two unramified factors within a pair differ. Inversion
+by duality interchanges the two lines.
+
+* The two places above 11
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-684f83ca21d2
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+Minimality gives one monodromy block with trivial Weil
+inertia. Its unitarily normalized parameter is
+\(\lambda\otimes S_6\) for an unramified unitary character
+\(\lambda\). Conjugate self-duality forces
+\(\lambda=\lambda^{-1}\). The sign is positive since the
+target has positive sign and its Frobenius trace is nonzero
+modulo 29. Indeed the untwisted geometric eigenvalues before
+unitary normalization are the six powers of 121 of exponents
+0 through 5, and 121 has order 14 modulo 29.
+
+On the quasi-split group this parameter has just one member.
+Its component group for both forms is of order two with
+central element the generator, so [C] Theorem 2.5.1(5)
+selects a unique character. By the Plancherel calculation
+in definite.org the member is Steinberg. For the prescribed
+compact \(I^+\) use the unnormalized flag induction of the
+trivial character. On the standard hyperspecial K with
+principal kernel \(K(1)\), the \(K(1)\)-fixed part is the
+permutation module on finite flags by Iwasawa and reduction.
+Invariants by \(I^+/K(1)\) are functions on the unipotent
+orbits. These are exactly the Bruhat cells since the torus
+fixes each Weyl representative flag. In passing to Steinberg,
+pullbacks from minimal partial flags identify the classes
+of the indicator functions of w and \(ws_i\) with opposite
+sign for each simple reflection. The quotient is one
+dimensional by connectivity and the alternating functional.
+All larger parabolics already factor through these. Exactness
+of compact invariants in characteristic zero proves the claim.
+
+* Unramified parameter at the ramified place over 3
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-684e721eed65
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+The Weil parameter over F is unramified with zero monodromy.
+The normalized Frobenius characters are unitary and paired by
+inversion. For clarity, their reductions are
+\(t^{\pm1},t^{\pm3},t^{\pm5}\), where t is the ratio of the
+two roots of the rational elliptic polynomial at 3. This
+follows by squaring those roots and dividing by the weight.
+Here \(t+t^{-1}=(-1)^2/3-2=8\bmod29\), so the pair sums at
+exponents 1,3,5 are \(8,24,1\), using the recurrence with
+initial values \(2,8\). They are distinct and avoid ±2.
+Thus no character is individually self-dual and the
+parameter has trivial component group. The induced
+representation in definite.org accounts for the entire
+quasi-split packet by [C] Theorem 2.5.3 and (7) there
+in the numbering of Theorem 2.5.1.
+
+The full self-dual lattice stabilizer K acts transitively
+on complete rational isotropic flags. Indeed intersect a
+maximal isotropic space with the lattice and choose an
+integral basis adapted to the saturated subflag. This is
+a direct summand. By unimodularity choose integral dual
+vectors pairing to the identity. Subtract half their
+Hermitian Gram matrix along the isotropic basis to make
+them isotropic and mutually orthogonal. The two bases
+span the lattice by their unimodular pairing. Transporting
+these frames proves transitivity. Consequently there is
+just one Borel–K double coset, and the unramified
+principal series has exactly one invariant line.
+
+* Other places and the global count
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-684dcf7c73fe
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+At 5 the CM extension over k is unramified and the level
+hyperspecial. Use ordinary spherical uniqueness as at all
+other good nonsplit places. In detail the unitary
+unramified parameter is a multiset of inverse pairs.
+For the given group the spherical parameter determines
+the Weyl orbit of the inducing characters by taking one
+from each pair, including repeated roots. The spherical
+Hecke character therefore determines the representation
+and its invariant line. Good split places are ordinary
+GL spherical cases. This also handles the unmodified
+places over 971.
+
+At the modified place on the raised side use [L]
+Lemma C.2.4 and its proof. The special maximal fixed
+member comes from the minimal induction with the trivial
+anisotropic \(U_2\) factor. Its GL transfer has one
+Steinberg of rank two and two unramified pairs. Temperedness
+forces unitary inducing characters. Removing the Steinberg
+block recovers their relative Weyl orbit and the special
+maximal fixed constituent has a one-dimensional space of
+invariants. This is precisely the local factor used before
+(D.2) on p. 175 of [L]. For the definite side at this place
+use hyperspecial uniqueness.
+
+Finally use [L] Proposition C.3.1, as in the first dimension
+formula on p. 175 preceding (D.2). At compact infinity the
+choice is trivial. At the noncompact real place the six
+cohomological discrete series with regular trivial-coefficient
+infinitesimal character each contribute one dimension in
+degree five. The global multiplicity is one for every
+combination, since the base change is a single relevant
+cuspidal representation. The argument uses only the local
+packet sum at this step. The subsequent transfer of test
+functions in (D.2) is unnecessary. For freeness arguments
+with the full kernel, the idempotents for the two characters
+at 2 are integral and commute with the retained Hecke and
+Galois actions, hence give projective summands of a free
+module over the local deformation algebra when its action
+is generated by these operators.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d63-2872-733a-81a8-684cb7344475
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+The extra factor two before projection comes from reversing
+the two tame labels at 2. Neither the ramified self-dual
+lattice nor the pro-unipotent choice adds a multiplicity.
+This calculation replaces the dimension comparison only.
+The deformation-theoretic freeness, existence of a raised
+system and the arithmetic cycle evaluation require their
+own arguments.
