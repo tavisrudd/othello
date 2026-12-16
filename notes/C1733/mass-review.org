@@ -1,0 +1,104 @@
+#+title: C1733 | Astra cold mathematical referee report on mass.org
+#+date: 2026-12-16
+
+* Summary, significance and scope
+:PROPERTIES:
+:ID: org:01a27f50-ab2e-7126-91b2-01b141f7f396
+:ADDED: [2026-12-16 Wed 07:45]
+:END:
+
+I read [[file:mass.org][mass.org]] at Git blob =c4add4dcbc6fff686ee6459a876593d4df847207=.
+The opening asks whether ordinary traces require listing centralizer
+classes. A reader working with algebraic modular forms on definite
+unitary groups gets a useful answer. The mass counts the classes
+at the final level because each stabilizer is trivial. The trace
+metric section makes this effective locally, and (D) specializes
+the answer to the ambient space for one character. The last section
+explains the practical limit. The method still requires orbital
+calculations. The ambient rank bounds precision for rank recovery
+but implies no localized nonvanishing.
+
+This is a useful technical lemma in the larger calculation. I see
+no claim of a new general mass formula. This review covers the
+private source, with the level specifications in C1731/recipe.org
+and C1722/dyadic.org and the trace convention in separator.org.
+I have not assessed the full trace algorithm, priority, a rendered
+paper or any numerical implementation.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27f50-ab2e-7126-91b2-01b047698524
+:ADDED: [2026-12-16 Wed 07:45]
+:END:
+
+No blocking or substantive defect found. I checked the unitary
+Tamagawa number against Taïbi, arXiv:1406.4247, p. 20 (cached PDF
+hash matches mass.org). Theorem 3.2.8 uses canonical and
+Euler-Poincaré measures. I checked the change of normalization
+directly from the Tamagawa convention as follows.
+
+- The determinant correction cancels globally by the product
+  formula. Étale descent preserves perfectness even at unramified
+  dyadic places. At infinity the successive volume ratio is
+  \(2^{m-1} \cdot 2\pi^m/(m-1)!\), agreeing with the stated product.
+  The convergence factor cancels just the first Euler term locally.
+  The remaining global denominator of the measure puts the first
+  L-value in the numerator of \(M\).
+- For each j the absolute gamma ratio in the functional equation
+  contributes \((2\pi)^j/(2(j-1)!)\) per real embedding.
+  The discriminant cancels since \(\sum_{j=1}^m(j-1/2)=m^2/2\).
+  Only odd j contribute conductor powers. This gives \(2^{1-md}\)
+  and, for rank six, conductor exponent \(-15/2\).
+- At 3 the Gram valuation is 21. The two congruence steps yield
+  \(Q^{21-36}\) beside the orthogonal order. Dividing its
+  normalized order by the even Euler factors leaves
+  \(2(1-Q^{-3})/(1-Q^{-6})\). Hence the conductor times inverse
+  correction is \((Q^3+1)/2\), giving \(730/2^{12}\) after
+  the global power of two.
+- At 11 the ten coordinates contribute five powers to the
+  density exponent in absolute value. The kernel size cancels
+  the dimension difference \(36-25-1\). Removing the last Euler
+  term and inserting the rank-one term gives inverse correction
+  \((q^6-1)/(q+1)\) before the flag index. The two line counts
+  are \((q^5+1)(q^2+1)) and (q^3+1\). Two split pairs and two
+  remaining unitary lines give the stated torus order.
+- The dyadic flag count follows by cancelling the unipotent powers
+  in the general linear orders. The determinant on block two
+  realizes the quadratic part and the first block supplies the
+  cubic part. The sixfold index therefore cancels on projection.
+  A finite arithmetic stabilizer embeds in a pro-11 group. An
+  element of order 11 would require dimension at least ten over
+  the unramified local extension, impossible here. This also
+  checks freeness at the coarser dyadic level. The finite-index
+  argument correctly allows intermediate stabilizers.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27f50-ab2e-7126-91b2-01afe4c1cd63
+:ADDED: [2026-12-16 Wed 07:45]
+:END:
+
+Retain the first-column explanation and the separation of the
+two congruence steps at 3. They expose precisely where a factor
+of two or a residue-field power could be lost.
+
+M1 (minor, trace metric section). The compact groups in the mass
+and index formulas must be open. Specify “compact open” at first
+use and restrict the correction product explicitly to finite v.
+This prevents a literal reading that allows zero-volume subgroups.
+
+M2 (preference, principal kernel paragraph). Identify the uniformizer
+and normalized valuation as those of the base field \(D_v\). The
+distinction matters when switching to the ramified uniformizer
+in the example. The proof already uses the correct convention.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f50-ab2e-7126-91b2-01aea561a6a0
+:ADDED: [2026-12-16 Wed 07:45]
+:END:
+
+Accept the mathematical argument for private use. Minor clarification
+M1 suffices for reuse in a manuscript. The exact formula, including
+the component factor at 3 and both places over 11, survives these
+checks. No new computation is required for this disposition.
