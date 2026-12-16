@@ -1,0 +1,124 @@
+#+title: C1705 · A single imaginary companion for the central zero
+#+date: 2026-12-15
+
+* Fibrewise implication
+:PROPERTIES:
+:ID: org:01a27ca6-bf87-76dc-b946-2a7b6f9bf45f
+:ADDED: [2026-12-15 Tue 19:20]
+:END:
+
+This is a dependency audit of the argument in =sym5-fano-selmer=,
+conditional on its comparison and cited inputs. Write
+V = Sym^5 T_29(E)(-2) ⊗ Q_29 and L_d(s) = L(Sym^5 E^(d),s).
+For a non-CM E/Q with good reduction at 29 and full mod-29
+image, the same argument gives
+
+  H^1_f(Q,V) ≠ 0  ⇒  L_1(3) L_d(3) = 0
+
+for each of d = -11 and -33 separately. Thus one nonzero imaginary
+companion suffices. No L_3 test is required. The argument also works
+with any imaginary quadratic M = Q(√d) unramified at 29, with
+the splitting character detail below. No coprimality with the bad
+primes of E away from 29 is used.
+
+* Proof by reusing the companion argument
+:PROPERTIES:
+:ID: org:01a27ca6-bf87-76dc-b946-2a7ad0f8b85a
+:ADDED: [2026-12-15 Tue 19:20]
+:END:
+
+Assume both values nonzero. Use =odd-symmetric-nonvanishing=,
+=odd_symmetric_nonvanishing.tex:61–91=, with the two seeds
+(E,5,1) and (E,5,χ_d). Choose one totally real cyclic k of
+degree 29 sufficiently late that both nonvanishings persist for
+every character of k and all primes dividing 2·29·N_E·disc(M)
+split in k. The theorem permits 29 by the full residual image.
+One could equally choose a sufficiently large admissible prime
+different from 29. A nontrivial layer keeps the real degree above
+one for the descent in =06b-period.tex:191–196=.
+
+Put F' = kM. By Artin factorization the central value over F'
+is nonzero. Now apply the proof in =sym5-fano-selmer=,
+=sections/06e-companions.tex:43–177=, for this ONE extension
+with its E' replaced throughout by E. Its twist by 3 served
+to pair two known nonzero factors. Here those factors are already
+the two assumed values, and the rest of that proof uses E' over
+F'. In particular the following checks survive.
+
+- Full residual image lifts to the required integral image by
+  the following argument. The closed derived group surjects onto
+  residual SL_2 by elementary commutators. A lift of I+e12 there
+  has 29th power I+29e12 modulo 29², since the correction terms
+  sum polynomials of degree at most two over the residue field
+  (expand the power with one correction inserted). Its conjugates
+  span the first trace-zero layer by upper and lower elementary
+  conjugations. Taking 29th powers gives every deeper layer,
+  so closure gives integral SL_2. Use the cyclotomic determinant.
+  The perfect special linear group survives abelian restriction,
+  and F' unramified at 29 leaves the determinant unrestricted.
+  Thus each cyclic base change still has Frobenii outside its
+  step subgroup trivial on E[29], excluding a self-twist by
+  trace 6 modulo 29. The scalar order-seven prescription at t
+  and the split regular generic prescriptions are unchanged.
+  The tests at 3 and 11 in =06b-packet-comparison.tex:24–48=
+  are just one way to prove the image hypothesis.
+- Replace the fixed support away from 29 by all bad primes,
+  ramification, level and ideal-class representatives as in
+  =06e-companions.tex=. The M-line supplies the PEL factor.
+  Both inert and split M at 29 are covered there. The graph
+  still changes signature at one real place and raises at one
+  degree-one place inert in F'/k. All fixed losses may depend
+  on E,k,M. No uniform bound over fibres is needed.
+- The splitting character in =06e-companions.tex:70–83= works
+  directly for units ±1. For extra units prescribe ε on
+  Ẑ^× · O_M^× inside the finite integral idelic units by
+  ε(uζ) = χ_{M,fin}(u) ζ^(-1) at the chosen complex embedding.
+  The two prescriptions agree on ±1 by oddness. This is continuous
+  since the subgroup is a finite union of closed cosets of the
+  rational units. At primes ramified in M alone the same prescription
+  works on the projected subgroup, since a nonrational root of
+  unity cannot be rational in a ramified completion. Pass to a
+  finite quotient separating its kernel and extend the character
+  of the subgroup. Use trivial local characters elsewhere. Then
+  ε(ζ)ζ = 1 for every unit, so the ideal class extension and
+  norm pullback proceed unchanged.
+- Restrict a nonzero rational Selmer class to F'. Rational
+  corestriction proves injectivity even for degree divisible by
+  29. Take a primitive integral multiple there using the lattice
+  and residual invariants argument in =06e-companions.tex:142–175=.
+  The sign is already plus. The local vanishing away from 29
+  in =06c-coordinate.tex:97–107= only uses potential good or
+  split multiplicative reduction. Good reduction at 29 supplies
+  the crystalline test. The same single invariant contradicts
+  reciprocity. This needs neither the detector at 71 nor a
+  second class nor a Selmer upper bound.
+
+* Exact order and remaining tests
+:PROPERTIES:
+:ID: org:01a27ca6-bf87-76dc-b946-2a790257b251
+:ADDED: [2026-12-15 Tue 19:20]
+:END:
+
+For root number +1, the zero gives order at least two by parity.
+Any proof of L_1''(3) ≠ 0 then suffices for equality. A strict
+positive lower bound is stronger than needed. Alternatively a
+nonzero second derivative of the completed function suffices
+once the zero is known. The conductor, sign, Euler factors and
+derivative enclosure of =06-analytic-order.tex= are specific to
+176c2. For sign -1 the zero is automatic and exact order two
+is impossible. A nonzero Selmer class alone does not choose
+the vanishing factor of a product. The continuation theorem
+preserves a nonzero seed and supplies no initial imaginary seed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27ca6-bf87-76dc-b946-2a780d9b7f38
+:ADDED: [2026-12-15 Tue 19:20]
+:END:
+
+The apparent need for three companion computations comes from
+factoring over one fixed biquadratic field. The moving real layer
+removes two of them. Which eligible imaginary twist has a certified
+nonzero central value, and whether the derivative test succeeds,
+remain fibrewise analytic questions. No claim of uniform nonvanishing
+or of a rank upper bound follows here.
