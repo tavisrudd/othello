@@ -1,0 +1,137 @@
+#+title: C1728 • Fixed Gaussian scales and relative approximation • 2026-12-15 • private
+
+* A flattening for the exact formula
+:PROPERTIES:
+:ID: org:01a27d46-3364-709c-ba26-6845a09a39f7
+:ADDED: [2026-12-15 Tue 22:14]
+:END:
+
+Use [[file:separation.org][the family and notation]] with d=9b. Write R=9^b. Divide
+the gain by ∏ A_i. For Gaussians this is positive at all means.
+For deterministic candidates restrict to positive coordinates.
+Define l=L/A, j=J/A, u=l+j=B/A. The three functions 1,l,j
+are independent in each axis. At positive infinity (l,j) tends
+to (0,0). At negative infinity for Gaussian means, or near zero
+for deterministic inputs, it tends to (1,0). Finally j is positive
+at some finite input. In the Gaussian case the low limit follows
+from E(Y−1)_+/E Y_+→0 by comparing the shifted normal densities
+on the positive half-line. Thus evaluation on the low limit,
+a middle input with j>0 and the high limit gives an invertible
+matrix. Equivalently use nearby finite inputs for ordinary rank.
+
+Use rows for one coordinate of each pair and columns for the
+other. Put coordinate 5 of each five-axis block on the row side.
+In the basis l,j the inner coefficient matrix records Boolean
+success, with l meaning low. For the four-axis block it has rank
+three. With high subsets on rows and columns it is the sum of
+the two pair indicators minus their product. The three nonempty
+subset monomials on the two bits are independent. Its all-low
+row and column vanish. For the five-axis block use low sets.
+The submatrix with rows {5},{1},{3} and columns ∅,{2},{4}
+is invertible by subtracting the first row from the other two.
+Rank is three by the expansion in separation.org. Again its
+all-low row and column vanish. Therefore the product inner
+matrix has rank R with all-low row and column zero. Subtracting
+∏ u_i adds one to the rank: the all-ones vectors on both sides
+are outside the column and row spaces. Adding ∏ 1 in the enlarged
+basis adds one more. Every product flattens to rank at most one.
+Thus exact signed rank is R+2. For fixed Gaussian scales the
+signed conclusion even holds on every open box of means by
+real analyticity and linear independence of the three factors.
+
+* Why each exterior coordinate costs another positive term
+:PROPERTIES:
+:ID: org:01a27d46-3364-709c-ba26-684411bbb521
+:ADDED: [2026-12-15 Tue 22:14]
+:END:
+
+Suppose k nonnegative products suffice for the normalized gain.
+On the finite three-level grid including both limits the same
+bound holds. Indeed normalize each nonzero term's factors to sum
+one and pass to a subsequence of finite-grid representations,
+using total mass to bound each coefficient. At all-low the gain
+is zero. At each of the d tuples obtained by moving one axis
+to the high limit it is one. Choose a contributing term for
+each such tuple. They are distinct by the all-low meet test.
+
+For each i let g_i be the ith factor of its chosen term, with
+g_i(high)>0. Apply on coordinate i the linear restriction
+
+  f ↦ ( f(t)−g_i(t) f(high)/g_i(high) )_{t=low,middle}.
+
+The tensor product of these maps kills all d chosen terms.
+It simply restricts l,j, which vanish at high and remain
+independent at the other two inputs. Thus the inner matrix
+minus ∏ u_i retains rank R+1. The transformed constant contributes
+at most rank one, so rank at least R remains. Each surviving
+product has ordinary rank at most one. Hence k≥d+R. This needs
+no global regularity of the proposed factors.
+
+* Relative error changes the answer
+:PROPERTIES:
+:ID: org:01a27d46-3364-709c-ba26-6843e89a2896
+:ADDED: [2026-12-15 Tue 22:14]
+:END:
+
+Keep the Gaussian standard deviations fixed and positive. Put
+
+  C=max_i exp(1/σ_i²),   ρ=C/(1+C).
+
+For any uniform relative tolerance ρ^{2b}≤δ<1 over all means,
+the exact minimum number of nonnegative products for an
+approximation is d. The lower bound uses the same limiting grid.
+The approximating values are bounded there along the finite
+grids by the relative-error condition. Pass to a converging
+subsequence. The all-low value must be zero and all d singleton
+values at least 1−δ. This already costs d.
+
+For the upper bound keep just the exterior tails. Set t_i=1−u_i.
+The midpoint identity for the three normal densities at means
+μ, μ−1, μ−2 and Cauchy–Schwarz against x_+ dx give
+
+  E(Y−1)_+ ≤ exp(1/(2σ²)) √(E Y_+ E(Y−2)_+).
+
+Consequently j_i²≤C t_i. Each block requires at least one
+entirely high pair among 12 and 34 (use the actual pair order
+in the four-axis block). In the five-axis block failure of both
+would require a forbidden cross pair of lows. Thus for a block
+with normalized inner gain G and U=∏ u_i we have
+
+  G ≤ min(U,C(1−U)).
+
+Indeed a specified high pair i,k contributes at most
+j_i j_k times all other u factors, and
+j_i j_k≤C(t_i+t_k)/2≤C(1−u_i u_k). The two resulting bounds
+sum to at most C times the probability of one or more failures
+in independent tests with success rates u_i u_k per pair and
+u_5 for the extra coordinate if present. This proves the claim.
+
+The relative error is ∏G/(1−∏U+∏G). Substitute the upper
+bound for every G. Holding the other U fixed, the resulting
+ratio is nondecreasing up to U=ρ and nonincreasing afterwards
+by direct cross multiplication. All U lie strictly between
+zero and one. At the maximum all 2b factors are ρ, giving
+ρ^{2b}. The accuracy threshold is sufficient, not claimed sharp.
+The bound is not uniform as a scale tends to zero.
+
+* A monotonicity check for deterministic candidates
+:PROPERTIES:
+:ID: org:01a27d46-3363-74c9-99eb-03cdaf8f393c
+:ADDED: [2026-12-15 Tue 22:14]
+:END:
+
+With nonnegative nondecreasing factors the exact deterministic
+rank rises to d+12^b. Take mixed first differences on unit cells
+with endpoints 0,1,2,3. They give the Boolean feasibility array
+by integration and each product becomes a nonnegative product
+of increments. Cells with a single exterior axis and all others
+low require d separate terms by meets, none usable on successful
+inner cells. Each inner product term is at most one and supported
+inside the successful inputs. Divide each factor by its maximum,
+leaving an overall multiplier at most one. Independent uniform
+thresholds on the rescaled factors express the term as a mixture
+of subcube indicators and zero. Each such subcube has absolute
+certificate weight at most one by separation.org. Hence at least
+12^b terms are needed inside. Clipped box lengths attain the bound.
+This increment argument applies to H itself. It does not assert
+the same lower bound for a single fixed Gaussian smoothing.
