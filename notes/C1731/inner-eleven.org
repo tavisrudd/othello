@@ -117,8 +117,12 @@ Write the lattice as two hyperbolic pairs \(e_i,f_i\),
 The second pair and the q-line constitute the H lattice.
 Choose the Iwahori given by the reduction flag of
 \(\langle e_1\rangle\subset\langle e_1,e_2\rangle\).
-Equivalently it stabilizes the successive enlargements
-by \(e_1/q\) and \(e_2/q\) in that order. The unitary
+Write \(\Lambda\) for the given lattice, with defect one.
+The initial vertex can be represented by
+\(\Lambda_0=\Lambda^\vee\), already including the q-line
+generator divided by q. It has the same stabilizer as
+\(\Lambda\). Equivalently I stabilizes the chain starting
+at \(\Lambda_0\) with successive enlargements by \(e_1/q\) and \(e_2/q\) in that order. The unitary
 groups here have no additional length-zero cosets in
 their Iwahori decomposition. Indeed all determinant values
 are realized inside I on the anisotropic lines and the
@@ -152,17 +156,17 @@ line in a fixed plane. The choices number \(q^3+1\)
 and \(q^2+1\) respectively, using the isotropic lines
 of a Hermitian three-space and the projective line.
 For the affine panel keep the intermediate lattice
-\(\Lambda_1=\Lambda+\langle e_1/q\rangle_O\) and final
+\(\Lambda_1=\Lambda_0+\langle e_1/q\rangle_O\) and final
 lattice. The choices for the initial lattice are the
 isotropic lines in \(\Lambda_1/\Lambda_1^\vee\) with
 form scaled by q, again a Hermitian three-space. In
 particular its hyperbolic basis is \(e_1/q,f_1\)
 and the last direction comes from dividing the q-line
 generator by q. The preimage of the orthogonal plane
-recovers the initial lattice.
+recovers \(\Lambda_0\).
 
 The intersection \(I_H\) is the Iwahori of H stabilizing
-the initial H lattice and its enlargement by \(e_2/q\).
+the dual of the given H lattice and its enlargement by \(e_2/q\).
 Its finite reflection a swaps \(e_2,f_2\), with parameter
 q by counting isotropic lines in the residual Hermitian
 plane. Its affine reflection b swaps \(e_2/q,f_2\), with
