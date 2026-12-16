@@ -1,0 +1,112 @@
+#+title: C1774 · Thinning and the exact boundary of balance · 2026-12-16
+
+* What follows from ame_lu
+:PROPERTIES:
+:ID: org:01a2804c-32ee-72f9-a0bc-7140eed7403c
+:ADDED: [2026-12-16 Wed 12:20]
+:END:
+Private proof comparison. Source passages read in part, local TeX of
+[[file:../../papers/ame_lu/sections/C-marginal-verification.tex][ame_lu, Weighted tests and the universal AME bound]], especially
+prop:universal-marginal-verification, its proof and the support reduction.
+Compare [[file:../C1769/report.org][C1769, Every support budget]] and [[file:../C1771/report.org][C1771, Independent check]].
+This is a mathematical implication, with no priority verdict.
+
+Fix a pure AME(2m,q) target ψ, m,q≥2, and work throughout on ψ⊥.
+For a set U of at most m sites let P_U be the pass projector for the
+support test on its complement, restricted to ψ⊥. Its range consists of
+traceless U operators applied to ψ. Indeed the matrix action on ψ is
+isometric for normalized trace by maximal mixing. Including the identity
+gives the full range by the Schmidt rank count q^{2|U|}. In particular
+P_U increases with U. The published universal result gives, for the
+uniform complementary library of omitted (m−1)-sets U,
+  E P_U ≤ (m−1)/(2m) I.
+
+Given U retain any random t-subset T with conditional site probabilities
+t/(m−1), 0≤t≤m−1. In the product operator basis on U with identity
+distinguished, P_T keeps exactly the nonempty supports contained in T.
+Each such inclusion requires one specified site. Therefore
+  E[P_T | U] ≤ t/(m−1) P_U,     E P_T ≤ t/(2m) I.
+This is the whole reduction. It works from any optimal starting law,
+also replacing m−1 by any positive starting size below m. Taking uniform
+subsets and randomizing the split gives the uniform t-set law. Averaging
+the inequality over site labels uses the published result for each
+split of the same target and needs no permutation symmetry of ψ.
+
+For any t<m a one-site traceless unitary error passes exactly when its
+site is omitted, by the range formula and maximal mixing on t+1 sites.
+Thus p=t/(2m) is a lower bound on the largest orthogonal pass probability,
+and equal site probabilities (balance) are necessary for attainment.
+Support projectors are minimal among perfectly complete effects by
+positivity, so worsening this bound cannot be repaired by changing
+the effects on those same supports. For t≥m full marginal rank makes
+perfectly complete local tests trivial. For t=0 the pass projector
+vanishes on ψ⊥.
+
+For 0<t<m−1 and conditional uniform thinning, equality in the first
+inequality above excludes every support of size at least two inside U
+since its inclusion probability is strictly smaller. For the uniform
+complementary library, a maximizing vector x therefore has P_U x equal
+to its projection onto the one-site errors in U. These site spaces are
+mutually orthogonal. Averaging squared norms gives p times the squared
+norm of the global one-site projection of x, so x lies in that span.
+The same conclusion holds after averaging splits. This argument does
+not assert strictness for arbitrary conditional laws or at the endpoints.
+
+* Exactly when unconditional balance suffices
+:PROPERTIES:
+:ID: org:01a2804c-32ee-72f9-a0bc-713fd113d375
+:ADDED: [2026-12-16 Wed 12:20]
+:END:
+For every fixed target as above and every 0≤t<m, all balanced laws
+attain the optimum if and only if 2t≤m.
+
+If 2t≤m, all nonidentity product basis errors of weight at most t
+applied to ψ form one orthonormal family since any pair uses at most m
+sites in total. The average pass operator is diagonal on their span,
+zero on its orthogonal complement in ψ⊥. Its norm for any law equals
+the largest site omission probability (zero for t=0). Indeed each
+nonempty support probability is bounded by any one of its site
+probabilities and singleton supports occur in the basis for t≥1.
+
+Now suppose 2t>m. Choose disjoint A,B of sizes a,b as equal as possible
+with a+b=m+1 and a≤b. Both sizes are at most t. The remaining C has
+m−1≥t sites. With probability p include A and fill to t uniformly from
+C. With probability p include B and fill from C. Otherwise take t sites
+uniformly from C alone. Every site of A or B has inclusion probability
+p. The same holds on C by symmetry and the fixed total size. Yet
+  E P_T ≥ p(P_A+P_B).
+The two ranges are not orthogonal. Otherwise all correlations of
+traceless operators on A and B vanish, forcing the joint marginal to
+equal the product of the maximally mixed marginals. Its actual rank
+is q^{m−1} by purity and maximal mixing on C, versus q^{m+1} for
+the product. Two unit range vectors of positive real overlap c then
+give norm at least 1+c for P_A+P_B by testing their normalized sum.
+Hence this balanced law strictly misses the optimum on every target.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a2804c-32ed-70b2-a413-8fb3d8419e8b
+:ADDED: [2026-12-16 Wed 12:20]
+:END:
+The role of conditional balance is settled. Single-site statistics
+control the entire spectrum up to 2t=m. Above it, correlations already
+on m+1 sites obstruct the same conclusion. This threshold concerns a
+guarantee for every balanced design. Uniform designs still attain the
+optimum on both sides.
+
+A quantitative check gives c≥sqrt((q²−1)/(q^{2a}−1)). In normalized
+trace orthonormal Hermitian bases on A and B, the squared sum of all
+joint expectations equals q^{m+1} Tr(ρ_AB²)=q² by Parseval. The identity
+pair contributes one, and terms with just one identity vanish. Among
+q^{2a}−1 traceless rows one has at least the mean squared norm. Its
+norm is exactly the length of the projection of that A error vector
+onto the B range, proving the claim. Mixing the bad design with a
+sufficiently small positive amount of uniform sampling even gives
+full support while preserving a strict deficit.
+
+The reduction settles the gap but supplies no distributional comparison
+for arbitrary transcript measurements. That separate step in C1769
+uses positivity for each leaf. Its one-site mixture above the threshold
+is common to the allowed measurements. For budgets at most m the
+argument instead uses the normalized orthogonal projector. No single
+alternative for both regimes is inferred here.
