@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1735
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis go after C1734 priority gap
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 07:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-16 Wed 07:48]
+  Note: Cambridge and HAL/ISTEX require institutional access. Await PDF DOI 10.1017/S0963548305007145. Finite test and common-neighbor bounds checked.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,7 +39,7 @@ Check Homomorphism and Dimension against four-order and signed clique results
 
 Private notes/C1735 and lifecycle. Retrieve source, verify bounds and map any overlaps or document inaccessible passages.
 
-* STARTED Check Homomorphism and Dimension against four-order and signed clique results
+* WAITING Check Homomorphism and Dimension against four-order and signed clique results
 :PROPERTIES:
 :ID: org:01a27f4a-0bc0-7787-bdb4-5698276cba2a
 :ADDED: [2026-12-16 Wed 07:38]
@@ -44,6 +48,13 @@ Private notes/C1735 and lifecycle. Retrieve source, verify bounds and map any ov
 - State "STARTED"       from "TODO" [2026-12-16 Wed 07:38] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- State "WAITING"       from "STARTED" [2026-12-16 Wed 07:48] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Check the [[file:../C1734/audit.org][open comparison]] including universal dimension.
+
+See [[file:report.org][disposition and proof checks]], [[file:audit.org][source ledger]],
+[[file:search.org][search record]] and [[file:transfer.org][finite test and sharp bounds]].
+Resume with the full Cambridge text, pp. 861–872.

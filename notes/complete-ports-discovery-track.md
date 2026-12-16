@@ -86,3 +86,7 @@ local signing equivalence.
 complete-graph specialization with C1717/five.org before attributing
 the five- and six-order reductions.
 **Evidence** Abstract and review only. **Status** Open lead.
+
+2026-12-16 — Universal dimension lead graduated -> C1735,
+notes/C1735/audit.org and notes/C1735/transfer.org. Direct
+comparison with the journal text remains open.

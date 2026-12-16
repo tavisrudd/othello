@@ -1,0 +1,61 @@
+#+title: C1735 • Universal dimension follow-up • 2026-12-16 • private
+
+* Result and hold
+:PROPERTIES:
+:ID: org:01a27f53-6f25-710a-b0b1-e23cb1b81b86
+:ADDED: [2026-12-16 Wed 07:48]
+:END:
+
+The [[file:audit.org][access record]] has zero full paper reads. The published
+abstract fixes the parameter. The available reviews and
+attributions do not settle the scope of the extremal results.
+No changes to four-order-edges. Await a legitimate copy of
+DOI 10.1017/S0963548305007145, then run the four comparisons
+in the ledger. The direct source is necessary for a definitive
+priority ruling.
+
+The [[file:transfer.org][mathematical comparison]] identifies the complete-graph
+specialization and gives a single finite test on arbitrary
+graphs. The same representative selection replaces the
+repeated thinning in C1721 with part size L+1. At dimensions
+4,5,6, respectively, the sharp bounds at r parts are 4,9,50
+common neighbors. At r−1 parts the sharp coefficients on
+edges per common neighbor are 5,10,51. The join examples
+approach these latter coefficients as the last path grows.
+
+* Review
+:PROPERTIES:
+:ID: org:01a27f53-6f25-710a-b0b1-e23b569de340
+:ADDED: [2026-12-16 Wed 07:48]
+:END:
+
+Sol checked the finite test and worked out the fixed-cut
+reservations and duplication argument. A fresh Astra referee
+accepted the proof with minor clarifications to definitions,
+existence, pool connectivity and cut persistence, applied at
+288b51913. A separate directed check of the final section
+confirmed its validity including simultaneous duplication.
+These checks concern the mathematics only.
+
+* Mystery ledger • ej + tt
+:PROPERTIES:
+:ID: org:01a27f53-6f25-710a-b0b1-e23aaf06bbbb
+:ADDED: [2026-12-16 Wed 07:48]
+:END:
+
+- Settled. A part need not be thinned relative to every other
+  part. Two disjoint internal wins give a single cut working
+  against all its common neighbors, irrespective of their
+  adjacency to each other.
+- Settled. Pools at anchors can vary with the edge under test.
+  A fixed cut inside a star forces a fixed pair of labels.
+  Simultaneous duplication shows why almost all anchor pools
+  are stars even without parity saturation.
+- Open. For general d without the size-r cover hypothesis the
+  edge bound gives q+2. To save one requires a joint counting
+  argument or an additional structural result. Nor is the
+  part size L+1 claimed minimal. These are separate questions
+  from the held priority check.
+- Open. Exact overlap with the 2005 paper remains gated on
+  reading it, including whether its bicoloration agrees with
+  the local cuts here. No further incidental leads.
