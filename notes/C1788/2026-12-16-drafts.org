@@ -1,0 +1,64 @@
+#+title: C1788 — Citation follow-up drafts for Tavis
+#+date: 2026-12-16
+
+* Shiroman Prakash
+Subject: An earlier cubic case of Proposition 2.2 and an equality example
+
+Dear Shiroman,
+
+I enjoyed reading your paper on the transversal Singleton bound. I wanted
+to point out a connection with my September 8 preprint, “Strength-two
+trades and transversal cubic gates.”
+
+The last statement of Theorem 1.1 gives the prime-field cubic case of
+your Proposition 2.2(i)–(ii) for p ≥ 5 without a Pauli correction. It
+allows mixed logical cubic terms. Your proposition goes further, in
+particular by treating higher degrees and allowing a Z correction in
+the converse.
+
+Would you be willing to cite Theorem 1.1 alongside the reference to
+Saha’s notes in the discussion following Proposition 2.2?
+
+Here’s the September version, with the original theorem numbering.
+https://doi.org/10.5281/zenodo.22666173
+
+On December 16, I also noticed that the translation family
+in Proposition 1.2 of that version attains your Theorem 3.4 bound. The
+Schur-square annihilator is the sign line, so the radical consists
+exactly of the constants. That gives Kτ = p − 1, d_Z = 2 and N = 2p.
+It’s a non-MDS example at the distance just below the one you ask
+about in Section 6.
+
+Best wishes,
+Tavis Rudd
+
+* Zixuan He
+Subject: A distance-two example for the threshold in your Theorem 2
+
+Dear Zixuan,
+
+Your equality rigidity theorem helped me see a feature of a family
+I posted on September 8. It gives a concrete example of why
+Theorem 2 of your December 3 paper needs d_Z ≥ 3.
+
+For every prime p ≥ 5, the translation trade in Proposition 1.2 gives
+N = 2p and d_Z = 2. The proof shows that the Schur-square annihilator
+is spanned by the sign vector, so the radical is the constant line and
+Kτ = p − 1. Thus 2Kτ + 3(d_Z − 1) = N + 1, yet N > p + 1. The ambient
+code has dimension p and contains a word of weight p, so it isn’t MDS.
+
+Here’s the original version.
+https://doi.org/10.5281/zenodo.22666173
+
+If you discuss the distance-two boundary in a revision, would you
+consider citing Proposition 1.2 as an example?
+
+On December 16, I also noticed a consequence for a fixed labelled
+equality pair. Since you prove that the radical and the dual of the
+Schur power are MDS with identical parameters, the admissible weights
+are unique up to scale. The multiplier lemma in Proposition 3.1 of
+my September 7 paper gives this directly.
+https://doi.org/10.5281/zenodo.22647559
+
+Best wishes,
+Tavis Rudd

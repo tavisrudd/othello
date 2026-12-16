@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1788
 :LANE:     priority
-:TODO_STATE: TODO
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested priority-lane follow-up on item 2 of the C1782/C1783 audit, 2026-12-16. Separate earlier cubic statements from the later MDS deduction.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :ID: org:01a280a1-01d8-74ee-beeb-ffaaba95850f
 :ADDED: [2026-12-16 Wed 13:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 13:56]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → WAITING [2026-12-16 Wed 13:57]
+  Note: Two dated drafts ready. Tavis owns contact with Prakash and He. Await his decision or an update.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 #+title: C1788 — Check citation follow-up with Prakash and He for clebsch-cubic-phase and mds_css_transversal_groups
 #+date: 2026-12-16
@@ -47,10 +56,15 @@ Keep evidence and any drafts in notes/C1788/. No manuscript edits.
 Tavis owns all contact. Record decisions and outcomes without copying
 private correspondence.
 
-* TODO Check citation follow-up with Prakash and He for clebsch-cubic-phase and mds_css_transversal_groups
+* DONE Check citation follow-up with Prakash and He for clebsch-cubic-phase and mds_css_transversal_groups
 :PROPERTIES:
 :ID: org:01a280a1-01d8-74ee-beeb-ffa78e96e6d6
 :ADDED: [2026-12-16 Wed 13:52]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:57] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Recheck latest versions, bibliographies and dates against the pinned
@@ -60,3 +74,35 @@ direct overlap from a useful example or a subsequent deduction.
 Return a dated contact or no-contact recommendation per author with
 precise locators. Prepare a short collegial draft for Tavis where
 warranted. Stop there pending his decision.
+
+** Disposition on 2026-12-16
+:PROPERTIES:
+:ID: org:01a280a5-74d0-720f-badf-51e547be91ad
+:ADDED: [2026-12-16 Wed 13:57]
+:END:
+[[file:2026-12-16-drafts.org][Two unsent drafts]]. Recommend Prakash first for the direct special
+case. Offer He the distance-two example and the optional corollary.
+No separate request on the doubling paper. Its p≥5 step follows
+immediately from coset constancy. No claim about who first knew the
+criterion or about dependence. Tavis owns both decisions.
+
+Timeline and evidence (2026 throughout)
+- Aug 3, mds_css_transversal_groups v0.1.0, half rate only. Sep 7,
+  v0.5.0, Proposition 3.1 in the needed generality. Sep 8,
+  clebsch-cubic-phase v0.1.0, Theorem 1.1 and Proposition 1.2.
+- Nov 30, Prakash v1. Dec 3, He equality v1.0. Dec 13, He doubling
+  v1.0. Dec 16, private equality work 0ed886c75 and 38692917a and
+  comparison 6af262807. The equality interpretation and application
+  of the conductor lemma are December deductions. No September claim
+  to the bound, rigidity, or these interpretations.
+- No new full-text reads. Source depths, hashes and version-specific
+  locators in the three linked records above. Rechecked cached partial
+  extracts R 88–91,129–170, P 363–383,506–514,1115–1118,1158–1160,
+  D 306–321. Repeated case-insensitive line search on P,H,D for
+  =rudd|clebsch|22647559|22666173= with zero hits in each including
+  references. Same extraction limits as C1783.
+- Metadata only, 2026-12-16. https://arxiv.org/abs/2612.00424 lists
+  v1 only. https://zenodo.org/api/records/{id} for 21766798, 22647559,
+  22666173, 24798578, 25143543 confirmed dates. Appending /versions/latest
+  for the latter four returned 25025396, 25024550 (both Dec 9), 24798578
+  and 25143543 respectively. Use the September PDFs for stable numbering.
