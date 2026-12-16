@@ -47,19 +47,19 @@
 :END:
 - [X] Frozen 81033fce5, 12 pages, SHA-256
   93159c7fb7f6250f1f920645beeb97326b95ce7120713afeb76b961b6bcc57d3.
-  Independent Astra and Fable, fresh contexts, manuscript and public
+  Two independent Astra readers in fresh contexts, manuscript and public
   files only. Full journal reports requested from the outset.
 - [X] Cold identity. Both inferred the coding/geometry audience,
   separate scalar orbits, common independence test and converse,
   fibre blocking in the quotient and the difference between the
   two equivalences. Both saw that the closing count concerns a family.
-  Astra read the four sources and README plus PDF text and checked
-  all proofs. No required mathematical change. No independent source
-  verification. Fable read those files and inspected pages 1, 2, 6,
-  7, 10 and 12. Correctness provisionally assumed. Accept with
+  The mathematical reader examined the four sources, README and PDF
+  text and checked all proofs. No required mathematical change. No independent source
+  verification. The literary reader (gpt-6.3-astra) read those files
+  and inspected pages 1, 2, 6, 7, 10 and 12. Correctness provisionally assumed. Accept with
   minor editorial revisions. Strongest passages were the reversal
   in §3, normalization in §5 and conclusion of §7.
-- [X] Calibrated comparison. Both found agreement. Fable retained
+- [X] Calibrated comparison. Both found agreement. The literary reader retained
   the opening charter sentence after calibration. Both supported
   a short bridge between the two decision problems, distinguishing
   a reference from the weaker orbit output. Astra checked both this

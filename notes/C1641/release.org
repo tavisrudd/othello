@@ -29,7 +29,7 @@ reviser. No overlapping blockers. Budget limited to local repairs.
 - Fresh blind comparisons against PDF 746d51ab280ec05b7f6123607006d5b5c2d0e48222f59c59bf26c8082825d4e0
   preferred the revision in opposite orders. Specialist Astra chose B,
   verified §6, M1, M2 and the determinants. Defer listing five indices by
-  the table as optional duplication of the companion lemma. Adjacent Fable
+  the table as optional duplication of the companion lemma. The adjacent Astra reader
   chose A, confirmed the route and requested explicit conditionality
   after prop:third-fibre. Accepted. Only pages 3, 4 and 22 changed after
   comparison, moving the table and adding that condition. Compared pixels

@@ -25,7 +25,7 @@ minor revision. I assigned and implemented the following local changes.
   credit the earlier result with precise quantifiers and computational
   dependency. No new check of the imported raw graph enumeration.
 - Blind comparison fd3549dd4 against b6a67d955. Specialist Astra chose B
-  and identified the revision at 95% confidence. Fable as adjacent
+  and identified the revision at 95% confidence. The adjacent Astra
   reader chose A with no remaining accessibility blocker. Both prefer
   the revision in opposite orders. Accepted both useful suggestions
   after comparison. Added the decomposition group explanation below

@@ -55,7 +55,7 @@ Keep the later rank-at-29 work private pending its evidence gate.
 :END:
 
 See [[file:brief.org][the approved scope]] and [[file:checklist.org][review dispositions and checks]].
-[[file:referee.org][Astra on the proof maps]] and [[file:fable.org][Fable on the assembled manuscript]].
+[[file:referee.org][Astra on the proof maps]] and [[file:fable.org][a separate Astra reader on the assembled manuscript]].
 The card's TeX files are integration drafts only. The authority
 is papers/sym5-fano-selmer. No release or export.
 

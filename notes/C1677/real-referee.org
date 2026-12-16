@@ -7,7 +7,7 @@
 :ADDED: [2026-12-15 Tue 16:42]
 :END:
 
-Fable, reviewing holomorphic.org at 807969ab1 with the first descent
+Astra (gpt-6.3-astra), reviewing holomorphic.org at 807969ab1 with the first descent
 and return transfer of assembly.org. The proposed replacement identifies
 an individual discrete-series pseudocoefficient trace on its regular
 infinitesimal-character block with a signed compact-type index. For

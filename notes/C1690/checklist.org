@@ -35,13 +35,13 @@
   unit check and nonsplit argument. Apply Artin formalism at
   omitted factors and use continuous characters. The proof over
   real fields of degree greater than one precedes descent to Q.
-- [X] [[file:fable.org][Fable]] read the assembled text without the brief or reports.
+- [X] [[file:fable.org][A fresh Astra reader]] read the assembled text without the brief or reports.
   The review PDF had SHA-256
   e968cc868f41c525634cdad6efbd5add80626388590535250db4e189b835220e.
   The pre-commit draft was assembled on 72a0c209a. Its seven
   translates needed seven distinct powers. Use the scalar of
   order t−1 from the tame type, with no imposed congruence at 7.
-  Fable checked the repair. Apply Nizioł on the model after
+  The same Astra reader checked the repair. Apply Nizioł on the model after
   closure and projection. Both changes are in ca43b58fe.
   In 5e22da65b make the common Tate twist explicit.
 - [X] Second pass with the brief confirmed the intended question,

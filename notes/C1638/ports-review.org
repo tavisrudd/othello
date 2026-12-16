@@ -24,16 +24,16 @@
 :ID: org:01a27a72-6907-7631-8eda-a184abda4cef
 :ADDED: [2026-12-15 Tue 09:04]
 :END:
-- [X] Cold Astra and Fable on 1da0ae62d. Both read all eight sources,
+- [X] Two independent cold Astra readers on 1da0ae62d. Both read all eight sources,
   README and sampled layout. Both inferred coding and representation
   readers, joint recovery at fixed field and radius with variable
   dimensions, and separate quantitative questions. Both recommended
   minor revision. Subsequent calibration confirmed the brief.
-- [X] Astra checked the pivot, kernel, small fields, dormant labels,
+- [X] The mathematical reader checked the pivot, kernel, small fields, dormant labels,
   maximal inputs, price, profile and adaptive arguments. Clarified
   column ranks and the varying target. Revisit checked the sharp
   construction including quotient dimension one.
-- [X] Fable valued the pivot, kernel, affine neighbours and final split.
+- [X] The literary reader (gpt-6.3-astra) valued the pivot, kernel, affine neighbours and final split.
   Addressed the narrow title with a subtitle, moved the four-axis
   example to page two, stated dependencies, distinguished radius and
   rank, specified both records and budget, and reordered examples.
@@ -43,7 +43,7 @@
   No priority assessment. Clarified integer radius at 4ea2ba007.
 - [X] Blind frozen comparison X 4ea2ba007 vs Y 1da0ae62d. Specialist
   Astra chose X for confidence in attribution, proof and sharpness.
-  Adjacent Fable chose X for accessibility of the opening example,
+  The adjacent Astra reader chose X for accessibility of the opening example,
   symbols and independent reading paths. Both sampled arguments.
   Retained the example after the theorem so the reader has definitions
   for the two ranks and pricing convention before the calculation.

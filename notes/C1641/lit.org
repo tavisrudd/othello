@@ -1,4 +1,4 @@
-#+title: sym5-fano-family | Fable | Cold literary referee | 2026-12-15
+#+title: sym5-fano-family | Astra (gpt-6.3-astra) | Cold literary referee | 2026-12-15
 
 * Inference from pp. 1–4 before the body or any calibration
 :PROPERTIES:

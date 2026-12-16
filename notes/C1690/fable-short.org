@@ -7,7 +7,7 @@
 :ADDED: [2026-12-15 Tue 18:26]
 :END:
 
-Fresh Fable reader, isolated manuscript de5ed158f assembled on
+Fresh Astra reader (gpt-6.3-astra), isolated manuscript de5ed158f assembled on
 c90a2b60f, before reading author replies. This records the report
 in condensed form. The earlier [[file:fable.org][full review]] remains separate.
 
