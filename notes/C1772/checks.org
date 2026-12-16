@@ -1,0 +1,26 @@
+#+title: Paper guide · validation
+#+date: 2026-12-16
+
+* Authority and review
+:PROPERTIES:
+:ID: org:01a28035-5886-7301-8d80-078b0bda70fa
+:ADDED: [2026-12-16 Wed 11:55]
+:END:
+
+See [[file:plan.org][plan]] and [[file:../C1764/checks.org][manuscript checklist]]. No paper text or protected
+block change. The author requested the visual guide. Revision 41d67fe02.
+The seven plates cover the abstract and use explicit mathematical
+diagrams. Clebsch, skewness-k3 and the portfolio exemplar inspected.
+The directed independent reader explained both parity coupling and the
+two-witness interpolation. Specified the relative ball and radius,
+separated the two positions and cleared the origin and s labels.
+No new mathematical claim. No change to the approved main proof.
+
+Reviewed colour and grayscale renders of all pages including the
+corrected diagrams. Fourteen panel labels pass the series check.
+Checked page count, author, language, subject, title, links, plate
+numbers, README accordion and isolated pinned make check including
+all PNGs. Firefox checked image loading, anchors, order and PDF targets
+at desktop and phone reading widths. Both disclosures compared with
+repair-prices. Twenty public paths including guide source, PDF and
+eight PNGs, zero audit findings. Guide and paper Pages URLs pending.
