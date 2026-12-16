@@ -1,0 +1,152 @@
+#+title: C1705 | Every fixed quadratic companion
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27ccf-1038-77de-9a88-9bfc59f7a3ff
+:ADDED: [2026-12-15 Tue 20:04]
+:END:
+
+Fix a squarefree integer \(D\ne0\). Write \(t=a/b\) and
+\[
+ B=5b^2-Da^2,\quad A=729b^2-5Da^2,\quad
+ z=A/B,\qquad \delta(z)=Dt^2.
+\]
+Exclude the finitely many missing parameters on this line.
+
+1. On positive lower proportions of rational t by height, the
+   two symmetric fifth signs of \(E_z,E_{729/z}\) are respectively
+   both positive and both negative. The constants may depend on D.
+2. For any fixed finite list of primes \(\ell\ge7\), outside a
+   finite set the two classes give saturated planes after division
+   by the family integer over \(\mathbf Q(\sqrt D)\), simultaneously
+   for that list. For nonsquare D the lines belong to opposite
+   eigenspaces. This follows immediately from [[file:z-affine.org][the z-line argument]].
+3. If D is negative then, under the fibrewise comparison and
+   imported hypotheses of [[file:central.org][the single-companion argument]] (or
+   [[file:vary-prime.org][its variable-prime version]]), a positive lower proportion
+   has rational central order at least two. The same is true
+   over the fixed field \(\mathbf Q(\sqrt D)\). No nonvanishing
+   seed is required. Over positive D this last deduction is
+   unavailable.
+
+The parameter height is essential. The conic slice is thin on
+the full z-line. The separate [[file:z-density.org][box argument]] counts by z-height.
+
+* Uniform sign argument for fixed D
+:PROPERTIES:
+:ID: org:01a27ccf-1038-77de-9a88-9bfb9765b396
+:ADDED: [2026-12-15 Tue 20:04]
+:END:
+
+For \(D=1\) use [[file:cycle.org][the original cycle]], since Fricke gives
+isogenous curves. Otherwise use the proof of [[file:imaginary.org][the imaginary case]]
+with the following substitutions. Include the primes of D in S.
+Use
+\[
+     c=D,\qquad r^2=5/D,\qquad k=27/D,\qquad
+     u_1u_2=-377D/27 .
+\]
+The matrices \(T(u)=\left(\begin{smallmatrix}u&5\\D&u\end{smallmatrix}\right)\)
+and g from the cycle proof give \(A=-D B(gv)\) and
+\(z(gv)=729/z(v)\). With \(D=-3\) this changes the sign
+of the off-diagonals relative to the earlier T convention,
+equivalent projectively to replacing each u by its negative.
+The trace condition holds unchanged. The two determinants
+are \(u_i^2-5D\), and their bad reductions remain disjoint
+outside S by the same identity \(377^2-135^2=242\cdot512\).
+
+There is just one extra local factor in (2). Since
+\(A-5B=704b^2\), the twist factor remains a square away from S.
+The factor \(A+27B=32(27b^2-Da^2)\) contributes the Jacobi
+symbol of −1 on the absolute S-free part of \(27b^2-Da^2\).
+Absorb it into s(v). As in the real case this is locally
+constant in primitive projective coordinates at S and infinity
+off its zeros. The signs of A and B do not otherwise matter:
+the two cusp tests are square classes of sixth-power multiples.
+The formula for \(W(gv)\) follows by applying the direct formula
+to gv. We use \(g^2=1\) projectively. The product of the four
+small pair factors is still +1 by taking \(u_1\) arbitrarily
+large at S *and over the reals*, so \(K_1\) approaches g and
+\(K_2\) approaches \(\mathrm{diag}(5,27)\). All local choices
+are finite in number and can be imposed by weak approximation.
+
+In place of 19 choose a large prime outside S splitting in both
+5 and D, avoiding 754 and the coefficient prime if already fixed.
+For example take 1 modulo \(40|D|\) by Dirichlet. Choose \(u_1\)
+with \(v_p(u_1^2-5D)=1\) there. The formula for A in the
+split-coordinate test (the top-left entry, unrelated to the
+numerator) gives \(-754/u_1\bmod p\) as before. Thus the
+switch is available, and it does not change a radical character.
+At any other exceptional prime a generic choice gives local
+product +1 in the support ratios.
+
+* Independence and square factors
+:PROPERTIES:
+:ID: org:01a27ccf-1038-77de-9a88-9bfaf42db891
+:ADDED: [2026-12-15 Tue 20:04]
+:END:
+
+The four transported forms have disjoint projective root sets
+for generic \(u_1\). In slope coordinates the roots of B are
+\(\pm r\). The T steps preserve them individually, whereas g
+takes them to \(\pm k/r\) disjointly since \(27\ne\pm5\).
+For a two-step overlap, \(gT(u_i)g\) must take some
+\(\pm r\) to some \(\pm r\). Its matrix is
+\(\left(\begin{smallmatrix}ku_i&Dk^2\\5&ku_i\end{smallmatrix}\right)\).
+For identical signs this would require \(Dk^2=5r^2\),
+which fails. For opposite signs it gives one linear equation
+with nonzero leading coefficient. Exclude those finitely many
+choices for either i. This also covers the split case \(D=5\).
+
+Choose four separate primes with
+\((5/p_i)=(D/p_i)=-1\) outside the finite set R of the earlier
+proof. Such a simultaneous Frobenius exists since the two
+quadratic characters are nontrivial and either independent or
+equal. Then B splits. Use exactly the valuation-two choice and
+the four equations of the imaginary argument, clearing fixed
+denominators and including any additional bad primes in R.
+For nonsplit B the lattice packing proof uses only
+\(0<|Q_i(v)|\ll\|v\|^2\) on nonzero integral vectors. It works
+also for an indefinite irreducible form. When \(D=5\) factor
+each \(Q_i\) over the rationals. Outside R, on primitive pairs,
+a square divisor comes from one of the two linear factors.
+Exclude the finitely many zero directions. Then \(p\ll\sqrt X\);
+for each linear form there are \(O(X^2/p^2+X)\) possibilities
+by solving for one coordinate, so the tail is
+\(O(X^2/Y+X^{3/2})\). This completes the two-sign proof.
+
+* Coefficient prime and arithmetic conclusion
+:PROPERTIES:
+:ID: org:01a27ccf-1038-77de-9a88-9bf986c7607f
+:ADDED: [2026-12-15 Tue 20:04]
+:END:
+
+For \(D<0\), choose any sufficiently large fixed prime \(\ell\)
+outside S satisfying the numerical tests of the variable-prime
+argument. If \(29\nmid D\), 29 itself suffices. Avoid determinant
+exceptions there by choosing \(u_1\) with both steps invertible
+projectively (taking \(u_1\) large there suffices). At most eight
+projective residues per frame must be avoided, namely zeros of
+\(abAB(27b^2-Da^2)\). For large \(\ell\) this suffices.
+At 29 there are also enough residues: A and B are degree two
+and the remaining quadratic has two possible roots, but
+\(g\) swaps the two cusp divisors and preserves the zero pair
+and the additive divisor. More directly, take \(u_1\) large
+at 29 as above. Modulo 29 the four frames then reduce to
+\(v,gv,Hgv,gHgv\), \(H=\mathrm{diag}(5,27)\).
+The bad set is g-stable by the displayed forms, so at most
+sixteen residues are forbidden among thirty. In either case
+all four curves have good reduction and the quadratic field
+is unramified at the chosen prime.
+
+Use [[file:z-linear.org][full residual image]] and the nonzero direct class
+cofinitely, discarding their exceptions in every frame. The
+rational Fricke isogeny of =sym5-fano-family=,
+=prop:zline-fricke=, converts the imaginary twist by D into
+the reciprocal factor. On a frame with both signs positive
+one of them has order at least two by the single-companion
+argument. Both parameters occur in this same line. The finite
+set of fixed rational projective transformations has bounded
+height distortion and bounded multiplicity. This proves the
+lower-proportion assertion for the direct orientation.
