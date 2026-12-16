@@ -19,25 +19,35 @@ open groupCohomology
 variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G] {Q : Type*} [Group Q]
   {A : Rep (ZMod p) G}
 
+/-- Restriction to the kernel is a homomorphism to the additive group.
+The source has additive notation and need not be commutative. -/
+def kernelHom (q : G →* Q) (hk : ∀ n ∈ q.ker, ∀ x : A, A.ρ n x = x)
+    (t : cocycles₁ A) : Additive q.ker →+ A where
+  toFun n := t n.toMul.val
+  map_zero' := cocycles₁_map_one t
+  map_add' n m := by
+    change t (n.toMul.val * m.toMul.val) = t n.toMul.val + t m.toMul.val
+    rw [(mem_cocycles₁_iff t).mp t.property, hk _ n.toMul.property, add_comm]
+
 /-- The additive image of the cocycle on the specified kernel. -/
 def kernelImage (q : G →* Q) (hk : ∀ n ∈ q.ker, ∀ x : A, A.ρ n x = x)
-    (t : cocycles₁ A) : AddSubgroup A where
-  carrier := {x | ∃ n ∈ q.ker, t n = x}
-  zero_mem' := ⟨1, q.ker.one_mem, cocycles₁_map_one t⟩
-  add_mem' := by
-    rintro _ _ ⟨n, hn, rfl⟩ ⟨m, hm, rfl⟩
-    refine ⟨m * n, q.ker.mul_mem hm hn, ?_⟩
-    rw [(mem_cocycles₁_iff t).mp t.property, hk m hm]
-  neg_mem' := by
-    rintro _ ⟨n, hn, rfl⟩
-    exact ⟨n⁻¹, q.ker.inv_mem hn, (hk n hn _).symm.trans (cocycles₁_map_inv t n)⟩
+    (t : cocycles₁ A) : AddSubgroup A :=
+  (kernelHom q hk t).range
+
+/-- Membership is actual attainment on the kernel, without taking a span. -/
+theorem mem_kernelImage (q : G →* Q) (hk : ∀ n ∈ q.ker, ∀ x : A, A.ρ n x = x)
+    (t : cocycles₁ A) (x : A) :
+    x ∈ kernelImage q hk t ↔ ∃ n ∈ q.ker, t n = x :=
+  ⟨fun ⟨n, hn⟩ => ⟨n.toMul.val, n.toMul.property, hn⟩,
+   fun ⟨n, hn, he⟩ => ⟨Additive.ofMul ⟨n, hn⟩, he⟩⟩
 
 /-- Conjugating a kernel element acts on its translation by the
 given linear representation. -/
 theorem stable (q : G →* Q) (hk : ∀ n ∈ q.ker, ∀ x : A, A.ρ n x = x)
     (t : cocycles₁ A) (g : G) {x : A} (hx : x ∈ kernelImage q hk t) :
     A.ρ g x ∈ kernelImage q hk t := by
-  obtain ⟨n, hn, rfl⟩ := hx
+  obtain ⟨n, hn, rfl⟩ := (mem_kernelImage q hk t x).mp hx
+  apply (mem_kernelImage q hk t _).mpr
   have hc : g * n * g⁻¹ ∈ q.ker := by
     rw [MonoidHom.mem_ker, map_mul, map_mul, map_inv, MonoidHom.mem_ker.mp hn,
       mul_one, mul_inv_cancel]
@@ -59,10 +69,12 @@ theorem full_image [Representation.IsIrreducible A.ρ]
     ⟨AddSubgroup.toZModSubmodule p (kernelImage q hk t), fun g _ => stable q hk t g⟩
   rcases eq_bot_or_eq_top W with h | h
   · obtain ⟨n, hn, hne⟩ := Restriction.exists_nonzero_on_kernel q z hz a hs ha t ht
-    have hm : t n ∈ W.toSubmodule := show t n ∈ kernelImage q hk t from ⟨n, hn, rfl⟩
+    have hm : t n ∈ W.toSubmodule :=
+      (mem_kernelImage q hk t _).mpr ⟨n, hn, rfl⟩
     rw [h] at hm
     exact (hne hm).elim
   · intro x
+    apply (mem_kernelImage q hk t x).mp
     change x ∈ W.toSubmodule
     rw [h]
     exact Submodule.mem_top
