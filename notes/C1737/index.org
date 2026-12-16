@@ -43,3 +43,7 @@ Private notes/C1737 only. Seek an unconditional upper certificate on the charact
 :END:
 
 Test the local unit image, possible reflection and smaller field reductions. Seek a certified ordinary character bound. Document barriers and the remaining certificate if incomplete.
+
+[[file:2026-12-16-report.org][Finite norm criterion, review dispositions and remaining arithmetic]].
+Next seek certified ordinary generation modulo A, with
+[[file:relations.org][primewise checks]] for principal witnesses.
