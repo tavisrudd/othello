@@ -1,0 +1,167 @@
+#+title: C1712 | A lower limit on the level of the finite observation
+#+date: 2026-12-15
+
+* A failed reduction in size
+:PROPERTIES:
+:ID: org:01a27d17-242b-75da-8b26-3a69f4497dee
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+At either place above the auxiliary t let \(K_r=\mathrm{GL}_r
+(\mathbf Z_t)\), \(K_r(1)\) its first congruence subgroup. Use
+the fixed definite pair in =sym5-fano-selmer=,
+=06b-period.tex:655–694,757–795,904–917=. The even side is
+hyperspecial at t. For the odd local representation
+\[
+                   \pi_{1,t}^{K_6 K_7(1)}=0
+\]
+under the block embedding. In particular one cannot just take
+the deep normal congruence subgroup in the period proof to be
+the first one. This is a constraint on using the known definite
+vectors in the rank test. It does not prove vanishing of an
+arbitrary residual graph.
+
+* From the oscillator to a finite induction
+:PROPERTIES:
+:ID: org:01a27d17-242b-75da-8b26-3a68028ea6d9
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+Here is the split local calculation at t, separately from the
+unramified calculation in the paper. The rank-six source is the
+depth-zero supercuspidal there. In the split oscillator use
+matrices of size seven by six, raw right variable \(u=g^{-t}\),
+with the two determinant moduli \(7/2,-3\) respectively and
+splitting characters unramified at t. In particular the target
+line has no unit character. This follows from the two half
+Jacobians of the matrix action, with target splitting character
+\(\chi_W=1\).
+
+Filter the Schwartz functions by rank, using extension by zero
+and restriction to the closed complement at each stage. For
+positive rank less than six, fibre over the source kernel.
+The proper source parabolic stabilizing it acts on the fibre
+through its Levi since the maps factor through the quotient.
+Thus this stratum has no supercuspidal source quotient by
+parabolic adjunction and vanishing of the opposite Jacquet
+module. Rank zero gives a character. Consequently the nonzero
+map to the source and target pair in the paper restricts
+nontrivially to the full-rank open set.
+
+Fibre there over the image hyperplane. The frame fibre is the
+regular matrix group in rank six. After the normalized induction
+correction for the target parabolic of shape (6,1), the target
+modulus on the six-block is \(-7/2\) and on the line it is zero.
+Contracting the commuting source action with the smooth dual
+of the supercuspidal gives its regular-module translate on
+the target block, up to duality and unramified twists. Explicitly
+on the frame fibre this is integration of the test function
+against the translated vector with the compensating determinant
+character. After absorbing that action into the vector-valued
+function this is Haar integration, whose kernel is spanned by
+differences of translates. Coinvariants commute with induction
+here by the compact picture. Hence the target (up to dual)
+is a quotient of the corresponding (6,1) induction. We need
+no assertion of irreducibility of that induction.
+
+Taking \(K_7(1)\)-invariants is exact over characteristic zero.
+The compact picture gives a quotient of
+\[
+      \operatorname{Ind}_{P_{6,1}(\mathbf F_t)}^{\mathrm{GL}_7(\mathbf F_t)}
+                                (D_6\boxtimes 1)
+\]
+where \(D_6\) is the finite cuspidal type or its dual. Indeed
+the first congruence invariants in the supercuspidal give just
+that type. In compact induction from centre times \(K_6\),
+use a diagonal Cartan representative modulo centre. At any
+strict gap between ordered exponents, the intersection with
+the conjugated first congruence subgroup contains, on reduction,
+the full rectangular unipotent radical across the gap in one
+direction. Its fixed space is zero by finite cuspidality. Only
+the central Cartan term remains.
+
+* Three hyperplanes
+:PROPERTIES:
+:ID: org:01a27d17-242b-75da-8b26-3a677e260de9
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+Put \(H=\mathrm{GL}_6(\mathbf F_t)\). Its three orbits on
+hyperplanes in \(\mathbf F_t^6\oplus\mathbf F_t\) are the
+first summand, hyperplanes containing the last axis, and
+graphs of nonzero scalar forms on the first summand. The
+stabilizers act on the inducing fibre respectively by
+
+1. the entire \(D_6\),
+2. restriction to \(\operatorname{diag}(\mathrm{GL}_5,1)\),
+3. restriction to the stabilizer of a nonzero covector.
+
+The first and third have no fixed vector by cuspidality, using
+the last column radical for the third. For the second, decompose
+under the last column radical. The zero character is absent.
+The upper left general linear group is transitive on the
+remaining characters, with covector stabilizer. Repeat in that
+stabilizer down the columns as in the paper. At each stage a
+zero character would fix a vector under the entire rectangular
+radical by the preceding character choices. Induction on the
+transitive character spaces therefore identifies the restriction
+to the mirabolic with a multiple of the induction of a
+nondegenerate character from the upper unitriangular subgroup.
+Restricting further to \(\mathrm{GL}_5\) gives a multiple of
+the corresponding Gelfand–Graev module, since the mirabolic
+is the product of that general linear group and the last
+column subgroup. This has no trivial quotient or submodule by
+reciprocity against the nontrivial character. Thus all three
+orbits have zero invariants. Averaging over H is integral at
+29 because t has order seven modulo 29. Consequently the same
+absence holds on reductions of stable lattices in this finite
+representation and their H-subquotients.
+
+* If the even level is changed
+:PROPERTIES:
+:ID: org:01a27d17-242b-75da-8b26-3a66faa52ce3
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+For perspective one can say exactly which complete-flag types
+could pair in the finite induction. Write \(\Gamma_r\) for
+the finite Gelfand–Graev representation. The orbit calculation
+gives the direct sum of \(D_6\), copies of
+\(\operatorname{Ind}_{P_{5,1}}^H(\Gamma_5\boxtimes1)\)
+and copies of \(\Gamma_6\). Multiplicities are immaterial here.
+The only common irreducibles with the complete flag module are
+\[
+ \mathrm{St}_6,\qquad
+ \operatorname{Ind}_{P_{5,1}}^H(\mathrm{St}_5\boxtimes1)
+                        -\mathrm{St}_6 .
+\]
+
+To check this without a character table, a nondegenerate
+unitriangular character occurs once on complete flags and
+never on proper partial flags. In the Bruhat cells indexed by
+ordered blocks the stabilizer contains a simple root subgroup
+unless the block positions decrease strictly in row order.
+That requires singleton blocks in reverse order. The remaining
+cell has trivial stabilizer. The alternating sum of partial
+flag characters with the complete flag term positive has norm
+one and pairs to one with the complete flag module. Indeed
+inner products count double cosets, the same as for symmetric
+groups by the intersection matrices of flags, and the alternating
+sum there is the sign character by the alternating chains of
+proper subsets. This proves the assertion for \(\Gamma_r\),
+with that alternating character denoted by \(\mathrm{St}_r\).
+For the induced term only complete-flag constituents in rank
+five contribute, by restricting the complete flag set to the
+parabolic and taking radical orbits. These orbits record the
+position of the last line quotient and a complete flag of the
+five-space. The induced alternating character corresponds by
+the same inner products to the symmetric-group induction of
+sign from five letters. Its norm squared is two and it contains
+the six-letter sign once, proving the second irreducible claim.
+Again the compact group H has order prime to 29.
+
+Changing the even level to admit these types requires a new
+period test. The existing hyperspecial construction does not
+supply one there. For the fixed construction the relevant
+next calculation is a deeper odd vector retaining \(K_6\)
+invariance, or an alternative residual coefficient map.
