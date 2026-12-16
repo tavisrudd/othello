@@ -1,0 +1,181 @@
+#+title: C1728 • Cross-field priority evidence • 2026-12-15 • private
+
+Zero full-text reads. Partial primary passages and targeted
+metadata. This is a comparison of the proposed contributions
+with identified overlaps. No priority clearance. The Bayesian
+and geometric background, including version, depth and access
+for the original box-count question and the earlier Gaussian
+reduction, remains in [[file:../C1725/sources.org][C1725]]. No paper claim ledger exists
+for this investigation.
+
+* Direct overlaps
+:PROPERTIES:
+:ID: org:01a27d4a-6fa9-76a0-bd49-578bfa66985f
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+- [[https://www.ijcai.org/Proceedings/16/Papers/147.pdf][Bova, Capelli, Mengel and Slivovsky, Knowledge Compilation Meets
+  Communication Complexity]]. Partial, IJCAI 2016 proceedings,
+  §5 (9), Proposition 14, Theorem 15, Proposition 16 and the
+  proof of Proposition 14, conclusion opening. Exactly the
+  disjunction of r disjoint pairs used by C1725. They bound
+  disjoint rectangle covers from below via the rank of the
+  nondisjointness matrix, at least 2^r−1. This covers the key
+  Boolean lower bound because subcubes are rectangles for that
+  split. Their structured circuit statement has an order
+  restriction. Do not infer hardness for arbitrary circuits.
+  Cache IJCAI16:147
+  547f2d6bf278efa0d58a7d9938a85b5e7d954dbaaf15774447192b5cb2892192
+- [[https://arxiv.org/abs/1204.5306v1][Bernasconi, Ciriani, Luccio and Pagli]]. Partial, preprint
+  arXiv:1204.5306v1, abstract and introduction pp. 1–2, reference
+  [13]. They state an earlier minimum disjoint sum-of-products
+  example with n/2 versus 2^{n/2}−1 terms. Attribution to Sasao
+  1995 is secondary only, via their p. 2. The workshop version
+  was not resolved in the targeted search. No reliance on its
+  precise function.
+  59080b0f499339a6b63d6e87849ce607e7fd585abe3bde5a3dac4f639611cded
+- [[https://openproceedings.org/2014/conf/icdt/BeameLRS14.pdf][Beame, Li, Roy and Suciu]]. Partial, ICDT 2014 proceedings,
+  opening on weighted model counting and p. 180 on DLDDs.
+  Computing the probability of a decomposable Boolean expression
+  in linear circuit size is standard. Inside our cube independently
+  normalized interval masses make precisely such a weighted count.
+  The factored evaluation is not a new counting algorithm.
+  Cache ICDT14:BeameLRS
+  331734603dce523ab21fd55c1f353f6a133742effcb57aeec58059cbe5cae543
+- [[https://arxiv.org/abs/2509.00265v2][McCormack, The Nondecreasing Rank]]. Partial, arXiv:2509.00265v2,
+  (3), Theorem 4, CDF paragraph preceding Theorem 5 and opening
+  of Conclusion and Future Directions. The nondecreasing rank
+  of a discrete CDF equals the nonnegative rank of its mass
+  tensor. This pre-empts any general identity claim for the
+  monotone inner grid. Here the pertinent comparison is with
+  the unrestricted nonnegative rank of the CDF and its exact
+  behavior in the smooth example. No inference about later
+  published revisions.
+  3e8fd70a5236da9a8192d9e96bda35536dc497d804589e2cf0101b957e9ed95c
+- [[https://arxiv.org/abs/2210.07132v1][Amiridi and Sidiropoulos]]. Partial, arXiv:2210.07132v1, abstract,
+  discussion of valid CDF columns and naive Bayes interpretation,
+  conversion to PMFs by differences on p. 6. Precedent for the
+  constrained model. Our nonmonotone factors cannot be used as
+  latent conditional CDFs.
+  06d21e64f18655c8c45504d15cfe3272fdfc7b6be5f9f0e1feddfd869a25896b
+- [[https://arxiv.org/abs/0903.4530v2][Lim and Comon]]. Partial, arXiv:0903.4530v2, abstract and
+  Proposition 6.2(a). Closedness of bounded nonnegative rank
+  for finite tensors is prior. We give the compactness argument
+  explicitly in gaussian.org.
+  addbfd5d13aaae52e214b6b57933c60e8ee33ce413321fa1ff2cb0f4ac518fe5
+
+* What the ratio does not prove
+:PROPERTIES:
+:ID: org:01a27d4a-6fa9-76a0-bd49-578a9e6b9e46
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+- [[https://arxiv.org/abs/1603.07779v1][Watson, Nonnegative Rank vs. Binary Rank]]. Partial, preprint
+  arXiv:1603.07779v1, abstract, Theorems 1–2 and following
+  discussion of tensor powers. Theorem 2(3) already has 9 and
+  12 for a single total Boolean matrix. Our 9 and 12 arise from
+  different objects, integrated nonnegative tensor rank and a
+  disjoint partition of the original Boolean function. Every
+  axis is a separate factor. Our proof neither solves a matrix
+  problem nor asserts multiplicativity of binary matrix rank.
+  396b6c564f9d659dcc6e411f240beafcacfad4509c08da129c7b71d949c34c69
+- [[https://arxiv.org/abs/2612.00585][Computer-verified results on binary rank of Kronecker powers]]
+  and [[https://arxiv.org/abs/2612.13174][Symmetry Reduction for Fractional Biclique Partitions of
+  Kronecker Powers]]. Abstract/metadata only, OpenAlex citing
+  records for these arXiv identifiers. Matrix partition powers
+  and fractional biclique partitions respectively. No use of
+  their numerical or asymptotic bounds.
+- [[https://arxiv.org/abs/2612.01636v2][Emmerich, On the Arithmetic Complexity of Hypervolume Indicator
+  Computation and Klee’s Measure Problem]]. Partial, technical
+  report arXiv:2612.01636v2, abstract through the permanent
+  reduction. The scope is general arithmetic complexity. Our
+  family admits linear arithmetic despite large expanded formulas.
+  121a22550dd5cdb17b2c2058c04a6a72786cbec902c9181cc064edef4b01f7d3
+
+* Forward screen on the matrix comparison
+:PROPERTIES:
+:ID: org:01a27d4a-6fa9-76a0-bd49-578921cd7a77
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+Published DOI 10.4086/cjtcs.2016.002 resolved from the preprint
+identifier via OpenAlex W2303197778. OpenAlex cited_by_count
+25, Crossref is-referenced-by-count 7, Semantic Scholar
+citationCount 17. Crossref returned the requested DOI with
+empty title. The other two matched the title. The OpenAlex
+cites list returned meta.count 21 and 21 works, a four-record
+discrepancy. Semantic Scholar supplied 17. No exhaustive claim.
+The initial preprint Crossref and Semantic Scholar calls gave
+404 and 429 respectively. Neither treated as zero. Snapshot
+files in /tmp/persistent/tavis/C1728. All 21 and 17 titles
+screened with the following literal test on lowercased titles
+
+: any(k in title.lower() for k in ('rank','partition','tensor','separation','cover','product'))
+
+Six and five hits respectively. The two Kronecker abstracts
+above were selected for the power comparison. Exact GETs
+: https://api.openalex.org/works/https://doi.org/10.48550/arXiv.1603.07779
+: https://api.crossref.org/works/10.48550/arXiv.1603.07779
+: https://api.semanticscholar.org/graph/v1/paper/arXiv:1603.07779?fields=title,citationCount,citations.title,citations.externalIds
+: https://api.openalex.org/works/https://doi.org/10.4086/cjtcs.2016.002
+: https://api.crossref.org/works/10.4086/cjtcs.2016.002
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.4086/cjtcs.2016.002?fields=title,citationCount,citations.title,citations.externalIds
+: https://api.openalex.org/works?filter=cites:W2303197778&per_page=200&select=id,title,doi,abstract_inverted_index
+
+* Web screening
+:PROPERTIES:
+:ID: org:01a27d4a-6fa9-76a0-bd49-5788177602bb
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+Long web responses, 2026-12-15. Brackets give result heading
+lines containing “(https://”. For queries 1–22, 417 headings
+gave 356 URL keys after removing fragments and trailing right
+parenthesis, keeping the last title. A case-insensitive filter
+retained 102 as a retrieval aid.
+
+: tensor rank|nonnegative rank|kronecker|compact dsop|model counting|communication complexity|hypervolume|cdf|probabilistic database
+
+For 23–25 inspected first three returned titles each and followed
+the nondecreasing-rank lead via the final lookup below.
+
+1. [18] "disjoint sum" products "2^n" read once DNF minimal disjoint cubes function x1 x2 + x3 x4 DSOP
+2. [18] "DSOP" "2^n" disjoint pairs exponential monotone DNF orthogonalization lower bound
+3. [30] non disjointness matrix partition number 2^n -1 Boolean rank disjoint cover communication complexity
+4. [18] "unambiguous" DNF "non-disjointness" exponential blowup tribes rectangle partition
+5. [27] "weighted model counting" read once Boolean formulas probabilistic databases probability linear time independent events
+6. [18] "non-disjointness" "Knowledge compilation" exponential partition 2n rectangles lower bound monotone
+7. [18] "disjoint sum of products" "exponential" unate functions minimum DSOP OR AND terms lower bound cubes compact
+8. [25] "nonnegative rank" disjoint sum of products partition tensor boolean rank separation binary tensor nonnegative
+9. [8] "expected hypervolume improvement" "weighted model counting" probabilistic databases tensor product rank box partition dominance
+10. [23] "hypervolume indicator" counting complexity Klee measure disjoint union hyperrectangles Boolean 2026
+11. [19] "nonnegative rank" "unambiguous" disjoint partition separations exponential tensor communication complexity nonnegative rank vs binary rank
+12. [18] Boolean function "subcube" partition "nonnegative rank" communication complexity disjoint rectangles binary rank
+13. [27] nonnegative tensor rank of cumulative distribution discretization independence separable CDF gaussian translates Kronecker binary disjoint union probability
+14. [19] "expected hypervolume improvement" circuit tensor decomposition nonnegative box formulas weighted model counting independent expected hypervolume factored
+15. [19] "disjoint sum-of-products" exact cover minimum 2^n-1 incompletely specified unate compact DSOP arxiv
+16. [24] "nonnegative rank" binary rank Watson Kronecker separation Obuchi 2026
+17. [20] "nonnegative tensor rank" binary tensor partition "nonnegative rank" product subcube nonnegative real tensor gap rank Boolean
+18. [18] "nonnegative rank" "cumulative" survival tensor discrete random variables CDF rank probability mass histogram weighted model count
+19. [18] "expected hypervolume improvement" "tensor" separable rank approximation factorized EI relative error hypervolume volumes
+20. [10] site:arxiv.org nonnegative approximations nonnegative tensors closed rank Lim Comon
+21. [10] site:arxiv.org tensor rank hidden variable model mixtures independent nonnegative cumulative distributions separable density CDF rank
+22. [12] "nonnegative rank" "hypervolume" Gaussian expected hypervolume function boxes rank separable hyperrectangle Gaussian process
+23. [18] Sasao "A Design Method for AND-OR-EXOR Three-Level Networks" 1995 pdf DSOP disjoint 2
+24. [23] "nonnegative rank" joint CDF vs PMF monotone tensor decomposition latent class ranks gap cumulative distribution function factorization
+25. [13] "Learning Multivariate CDFs" identifiability rank non-decreasing PDF latent variable decomposition rank difference CDF PMF
+26. Direct lookup “"The nondecreasing rank" matrices "nonnegative rank" nondecreasing arxiv”.
+
+* Gaps
+:PROPERTIES:
+:ID: org:01a27d4a-6fa8-7243-8a4c-30bdf46e5b0d
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+MathSciNet NOT COVERED (institutional), Google Scholar NOT COVERED,
+zbMATH not queried. No complete follow-up tree for Boolean
+circuits, the nondecreasing rank paper or CDF learning. The
+original Sasao workshop text remains unverified. The direct
+overlaps above justify narrowing the proposed contribution.
+This is not a negative verdict about Gaussian rank or the smooth
+latent-state gap. Neither currently carries a priority claim.
