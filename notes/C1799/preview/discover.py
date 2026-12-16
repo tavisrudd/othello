@@ -53,9 +53,9 @@ def generate(root, out, page, papers, paper_titles):
          'Why noise favours the junctions',
          'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. Across the whole network, thirty arcs meet at six such junctions. As the noise weakens, the clocks spend nearly all their time close to those six states.',
          'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
-        (2, 'absence', 'Twelve missing points', 'What can you see in the gaps?',
-         'Start with six points. Join every pair with a line. Can you recognise the original configuration from the points those fifteen lines miss?',
-         'Move the slider. Each chord of the hexagon picks two points in the plane. Blue rings mark all twelve points on their line. Rust circles show what the lines miss.',
+        (2, 'absence', 'Twelve missing points', 'Which words are hardest to correct?',
+         'A word has six positions, A to F, each holding a number from 0 to 10. A parity check gives zero for a valid word. Otherwise it gives a syndrome, a clue to which symbols need changing. Each point in the chart represents one syndrome direction.',
+         'One change reaches a labelled point. Two changes can reach any other point on a line joining a pair. Draw all fifteen lines with the slider. The twelve points still circled in rust need three changes. Words that far from the code are called deep holes.',
          'Why the last twelve matter',
          'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
          'The hexagon labels pairs only. The grid shows coordinates modulo 11, with the points at infinity in the strip.'),
@@ -79,7 +79,18 @@ def generate(root, out, page, papers, paper_titles):
 
     for n, (index,key,short,title,lead,task,why,answer,note) in enumerate(experiments, 1):
         field, links, _, _ = items[index]
-        inset = '<div id="chord-pairs"></div>' if key == 'absence' else ''
+        inset = ''
+        if key == 'absence':
+            inset = """<p>Pick a point to see a received word above a nearest codeword.
+            The arrows show a shortest way to correct it. Each example uses the all-zero codeword.</p>
+            <div id="chord-pairs"></div>
+            <details><summary>Why does a pair give a line?</summary>
+            <p>Each position contributes its symbol times a fixed column of three numbers.
+            Add the six contributions modulo 11 to get the syndrome. Changing just A and B
+            can only give combinations of columns A and B. Those combinations trace the line AB.</p>
+            <p>Multiplying a nonzero syndrome by any nonzero scalar leaves the minimum
+            number of changes intact. Each dot represents ten such syndromes.
+            Any three columns span the whole space, so three changes always suffice.</p></details>"""
         html.append(f'''<section class="exhibit" id="{key}">
 <div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
 <h2>{title}</h2><p>{lead}</p><p>{task}</p>{inset}

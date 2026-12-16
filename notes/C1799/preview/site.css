@@ -147,3 +147,14 @@ nav a {white-space:nowrap}
 #chord-pairs span {font:16px var(--mono);color:var(--muted)}
 .exhibit figure > #chord-pairs {margin:0 0 1em}
 .discovery .paper-source {display:block;font-size:1.15em;line-height:1.25;margin-bottom:.4em}
+.decoder {margin-top:.85em}
+.decoder .choices {display:flex}
+.decoder button {flex:1;border:1px solid var(--rule);min-height:44px;font-size:clamp(13px,1.2vw,16px)}
+.decoder button[aria-pressed=true] {background:var(--blue);color:var(--paper)}
+.syndrome {font:16px var(--mono);margin:1.1em 0 .6em}
+.word {display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:.7em;font:18px/1.45 var(--mono);text-align:center}
+.word div {padding:.25em 0}
+.word b,.word span {display:block;font-weight:400}
+.word span {font-size:15px;color:var(--muted)}
+.word .changed {background:color-mix(in srgb,var(--rust) 9%,transparent)}
+.word .changed b,.word .changed span {color:var(--rust)}
