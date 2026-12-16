@@ -1,0 +1,84 @@
+#+title: C1726 • How rapidly an identifiable mean becomes hidden • 2026-12-15 • private
+
+* A limit on stability
+:PROPERTIES:
+:ID: org:01a27d3d-8f8e-766a-9779-d4f3828717df
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+Keep n fixed. Take independent Y_i of variance 1/w_i and mean
+μ_i. Use the same weights in the statistic. Let w_i=1/n+εd_i,
+where ∑d_i=0 and d is fixed. The entries d_i may be chosen so
+all required subset masses are isolated for small ε>0, for
+example by subtracting 1/n from the design in [[file:inverse.org][inverse.org]].
+Observe X=T+√v G for any fixed v>0, with independent standard
+normal G. The reporting noise is important for this bound.
+
+There is a fixed unit contrast h perpendicular to the constant
+vector such that, at μ=0, Fisher information for the mean
+parameter μ=t h in one report is
+
+  I_h(ε) = O_{n,d,v}(ε^{2(n−1)}).
+
+For ε>0 with the separation property it is nevertheless positive
+by [[file:stability.org][stability.org]]. The original independent Gaussian experiment
+has information ∑ w_i h_i² tending to 1/n. Thus the loss is from
+scalar observation and the near symmetry, even when weights,
+noise variance and covariance are all known. This is an upper
+bound on a small eigenvalue, without a matching lower bound.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27d3d-8f8e-766a-9779-d4f2cd0a703f
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+Let g_i(w,x) be the derivative in μ_i of the density of X at
+μ=0. Permutations act equivariantly on g since permuting the
+observations and weights together leaves T unchanged. In a
+neighborhood of equal weights g is smooth in w. Indeed in fixed
+sphere coordinates the projected normal has identity covariance
+and projected mean Π diag(√w) μ. Its density differentiated at
+zero mean has bounded derivatives on compact weight neighborhoods.
+Integrate against the Gaussian reporting kernel at x−T_w(u).
+
+For k≥0 the kth Taylor coefficient in ε of g_i is a homogeneous
+degree-k polynomial of d invariant under all permutations fixing
+i. It can be written as a sum of powers d_i^j for j≤k with
+coefficients symmetric in all d and independent of i. To see
+this, first replace d by its projection onto sum zero to extend
+the polynomial equivariantly. Express the symmetric dependence
+on the other coordinates through power sums of degrees ≤k,
+then replace each such sum by the full sum minus d_i to that
+power. Equivariance gives the same formula at every index.
+
+Choose h of unit norm orthogonal to the n−1 vectors (d_i^j)_i
+for j=0,…,n−2. Consequently all Taylor terms through degree
+n−2 cancel in ∑ h_i g_i(w,x). For distinct d one can normalize
+h_i=1/∏_{j≠i}(d_i−d_j), by Lagrange interpolation.
+
+For completeness let |T_w|≤B on a compact neighborhood.
+The (n−1)st derivatives in ε of g_i are bounded in modulus by
+
+  C (1+|x|^{n−1}) exp(−((|x|−B)_+)²/(2v)),
+
+by differentiating the reporting kernel. The density at zero
+mean is bounded below by (2πv)^{−1/2} exp(−(|x|+B)²/(2v)).
+The squared envelope divided by this lower bound is integrable
+since its exponent is −x²/(2v)+O(|x|+1). Taylor's remainder
+therefore gives the asserted Fisher bound.
+
+* Beyond a single direction
+:PROPERTIES:
+:ID: org:01a27d3d-8f8d-709e-8222-33a0e202de57
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+More generally the orthogonal complement of powers 0,…,k−1
+has dimension at least n−k and information O(ε^{2k}) uniformly
+on its unit sphere for 1≤k≤n−1. By the minimum-maximum principle
+the jth largest eigenvalue on the ordinary contrast subspace
+is O(ε^{2j}) for 1≤j≤n−1. In particular the determinant is
+O(ε^{n(n−1)}). This makes precise why a compact estimation
+guarantee need not be uniform as a design approaches equal weights.
+It is a local information statement, not a global minimax rate.

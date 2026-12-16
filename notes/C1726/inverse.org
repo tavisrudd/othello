@@ -67,7 +67,7 @@ numbers are angular densities f(u) up to one common multiplier.
 
 Use both signs of u_i for i=1,…,m and only the positive u_{ij}
 for 1≤i<j≤m. These give p+1 directions and hence p ratios to
-one fixed direction. All are observable, including when n=3,
+one fixed direction u_0, chosen from the list. All are observable, including when n=3,
 where the positive pair is the antipode of the omitted singleton.
 Write Q=C^{-1}, g=Qb. Polar integration gives
 

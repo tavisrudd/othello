@@ -25,7 +25,9 @@ interval, the population averages
 
 identify the parameters and have full derivative rank everywhere.
 One common choice works for 3≤n≤N using the largest D in that
-range and distinct weights sorted within each size. The bound
+range and sorted weights satisfying singleton and pair isolation
+within each size. For the smaller count with known weights, fix
+the design at each size before choosing the tuple. The bound
 counts real averages. It says nothing about the degree needed
 in a consecutive ordinary moment list. The finite choice step
 uses the principle of Sontag's Theorem 2, see [[file:sources.org][source ledger]].
@@ -116,7 +118,7 @@ boundary. Distinct compact size components have positive image
 separation. No usable numerical value for c_K follows automatically.
 
 For L independent reports at fixed parameters in K fit by least
-Euclidean distance to the sample vector. With probability at
+Euclidean distance over K to the sample vector. With probability at
 least 1−δ the parameter error is at most
 
   (4/c_K) √(k log(2k/δ)/L).
@@ -125,10 +127,12 @@ Indeed each measurement lies in [−√2,√2], so the scalar Hoeffding
 bound is 2 exp(−Lε²/4). Use a union bound and the triangle
 inequality at a minimizer. With unknown n select the nearest
 compact component first. Selection is correct when twice the
-measurement error is below the minimum image separation.
+measurement error is below the minimum image separation. The
+parameter bound then applies on correct component selection.
 
 For v>0 the full moving-weight Fisher matrix is finite and
-positive definite. In the augmented observation (U,X), conditional
+positive definite. In the augmented observation (U,X), use the fixed sphere frame
+above for U. Conditional
 on U the response is normal with smooth mean T(U)+a and variance
 v. The complete score has finite second moment and differentiation
 under the integral is justified locally by Gaussian tails. The
