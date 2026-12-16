@@ -1,0 +1,52 @@
+#+title: C1738 | Detector evidence and scope of the replay
+#+date: 2026-12-16
+
+* What was reproduced
+:PROPERTIES:
+:ID: org:01a27f7d-8a65-7079-8e33-1f18d1d054ac
+:ADDED: [2026-12-16 Wed 08:34]
+:END:
+
+At revision 9e9fca4b41412f92240f7ad580d3ac8e5dc225ca the
+[[file:../C1690/check29.sha256][C1690 input manifest]] verified in full. I repeated the
+primary generation from the root, using the existing C1690
+kernel and its recorded Ergodis limitations. The small
+enumerator tests passed. The new file compared byte for
+byte with [[file:../C1690/check29.json][the committed certificate]], SHA-256
+=b4848e1b1a6984d44463240857274a63a1dd332e78bebe230285863f04414dde=.
+The rows were (3,0) and (6,4), in prime order 71,971.
+The determinant is 12 modulo 29. The following is the
+replay, with the temporary directory chosen outside Git.
+
+#+begin_src sh
+set -eo pipefail
+d=notes/C1690
+tmp=$(mktemp -d)
+sha256sum -c "$d/check29.sha256" --quiet
+g++ -std=c++17 -O3 -Wall -Wextra -Werror "$d/test_enumerate.cpp" -o "$tmp/probe"
+"$tmp/probe"
+g++ -std=c++17 -O3 -Wall -Wextra -Werror "$d/star.cpp" -o "$tmp/star"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/star.py" "$tmp/star" >"$tmp/result.json"
+cmp "$tmp/result.json" "$d/check29.json"
+#+end_src
+
+* What this leaves open
+:PROPERTIES:
+:ID: org:01a27f7d-8a65-7079-8e33-1f17bbc9fc1c
+:ADDED: [2026-12-16 Wed 08:34]
+:END:
+
+The replay used the original producer. It is susceptible
+to the same geometric conventions, transport assumptions
+and algebraic model errors. I checked the stored hash of
+the separate C1690 replay.out. I did not repeat that
+longer comparison. It covers the two B markings at 971
+and all four markings at 71. Its numerical task at 971
+is sufficient for the minor since the second entry at
+71 vanishes. The mathematical transport to a global
+Selmer class still requires [[file:../C1690/specialize.org][the specialization proof]].
+
+The two rows give the lower bound and allow a strict
+kernel test. They give no upper bound by themselves.
+They also say nothing about the 349 moment.
