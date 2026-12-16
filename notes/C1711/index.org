@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1711
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1705 produced a positive-proportion lower order theorem over the full modular curve and fixed imaginary conics. The fixed-curve corollary is insufficient.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27cd4-265d-704b-b303-071c3e3e37a3
 :ADDED: [2026-12-15 Tue 20:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 20:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1711 — Audit the fibrewise integral comparison for symmetric fifth central zeros at 29
 #+date: 2026-12-15
