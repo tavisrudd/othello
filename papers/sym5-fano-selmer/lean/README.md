@@ -10,6 +10,17 @@ into the kernel of two other forms bounds the dimension by two. The same
 two elements form an integral basis. Extension of scalars to the seven-adic
 numbers gives dimension two.
 
+To follow section 5 directly, start with
+`SelmerComparison.basis_of_ambient_classes` in
+`TavisRudd/Papers/Sym5FanoSelmer/PaperFacing/SelmerComparison.lean`.
+It takes a submodule of an ambient module, membership of the two
+classes and independence of their images after reduction. With the
+upper bound on the reduced submodule it returns a basis in the same
+order. A supplied comparison identifies the rational target. The
+variant `basis_of_ambient_detectors` derives independence from the two
+evaluation rows. Neither argument needs injectivity on all of the
+reduced submodule to pull back independence.
+
 The lattice in Lean is an arbitrary finite free module over the seven-adic
 integers. In the application it is the integral Selmer lattice. The elements
 are intended to be the Abel–Jacobi classes of the two cycles. Identifying
@@ -111,29 +122,53 @@ in the same tree. The public namespace is
 ## Verification
 
 Of 60 claims, 47 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 123 reviewer terminals, 7 are auxiliary results.
+and 2 are complete. Of 125 reviewer terminals, 7 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `TavisRudd.Papers.Sym5FanoSelmer.PaperInterface`. The audit module
-is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 123 declarations, four
-use no axioms, 31 use propext and Quot.sound, and 88 also use
+is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 125 declarations, four
+use no axioms, 31 use propext and Quot.sound, and 90 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 
-From the paper root, use Python 3 to check the annotation correspondence.
+From the paper root, use Python 3.11 or later to check the annotation correspondence.
 
 ```sh
 python3 -B lean/verification/check_formal_artifact.py --source-only
 ```
 
-For the kernel check, build the interface and the audit module with the
-pinned package, then elaborate the audit source against the built interface
-and save the complete standard output. The audit source is
-`TavisRudd/Papers/Sym5FanoSelmer/Verification/AxiomAudit.lean`. Check it from the paper root with
+The pinned versions are Lean `v4.32.0-rc1` and Mathlib
+`571b8a8e54219b4d393f75f4b8653fac08197fcc`. The following replay uses
+the development repository's guarded queue on a host with the indicated
+cores available. Start at the repository root with a clean package and
+its checked-in manifest. The queue and the Nix environment are external
+to the paper package.
 
-```sh
-python3 -B lean/verification/check_formal_artifact.py --axiom-log AXIOM_AUDIT_STDOUT
+```bash
+paper=papers/sym5-fano-selmer
+ns=TavisRudd.Papers.Sym5FanoSelmer
+lean/scripts/lean-build-queue.py build --lean-root "$paper/lean" \
+  --cores 20-23 --profile single --threads 1 --foreground 3600 \
+  --error-lines 8 --cache-mode require \
+  "$ns.PaperInterface" "$ns.Verification.AxiomAudit"
 ```
+
+Require successful completion of both targets and the final queue
+checks. Set `run` to the reported run directory. Use the complete
+standard output of the audit target from that run.
+
+```bash
+logs=("$run"/logs/"$ns.Verification.AxiomAudit.quiet"/*/*/stdout.log)
+test "${#logs[@]}" -eq 1 && test -f "${logs[0]}" &&
+  (cd "$paper" && python3 -B lean/verification/check_formal_artifact.py \
+    --axiom-log "${logs[0]}")
+```
+
+For a separate checkout with its own build environment, the input to
+the same checker is the full output from successful elaboration of
+`TavisRudd/Papers/Sym5FanoSelmer/Verification/AxiomAudit.lean` against
+the built interface. A cached build may omit the query output. In that
+case a fresh elaboration of the audit file is required.
 
 The source check alone never elaborates Lean. The audit compares each
 observed axiom list with `verification/expected_axioms.txt` and the output

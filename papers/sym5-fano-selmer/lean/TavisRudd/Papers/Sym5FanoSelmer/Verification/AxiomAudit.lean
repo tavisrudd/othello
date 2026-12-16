@@ -137,6 +137,8 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.index_bound
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.absolute_error
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_detectors
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_classes
 
 /-!
 # Elaborated types
@@ -268,3 +270,5 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.index_bound
 #check @TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.absolute_error
 #check @TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound
+#check @TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_classes
+#check @TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_detectors

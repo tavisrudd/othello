@@ -1,13 +1,18 @@
 # Claim audit
 
 Of 60 claims, 47 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 123 reviewer terminals, 7 are auxiliary results.
+and 2 are complete. Of 125 reviewer terminals, 7 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
 from the same data used by the gate. The statement revision is the
 SHA-256 digest of the normalized statement, including its title.
-Proof locations are computed from the current sources.
+The section digest also tracks changes to proofs under an unchanged
+statement. It hashes the sorted section filenames, each followed by a
+zero byte and the raw SHA-256 digest of that file. Locations point to
+the statement and its proof marker where one is present. Use
+`thm:selmer-basis --types` to compare the introduction with the proof in
+section 5 and inspect the exact hypotheses of the Lean declarations.
 
 The labels in `claims.json` cover the numbered definitions, lemmas,
 propositions, theorems and corollaries. Each row restates the mathematical

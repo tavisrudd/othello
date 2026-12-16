@@ -43,9 +43,10 @@ def render(label: str, show_types: bool) -> str:
             lines.append("Proof marker  " + locate(source, re.escape(proof)))
     lines.extend([f"Statement revision (SHA-256)  {row['statement_digest']}",
                   f"Section sources (SHA-256)  {snapshot.hexdigest()}", ""])
-    conclusion = "Lean conclusion under the stated hypotheses" if label == "thm:selmer-basis" else "Claim summary"
     for field, title in [("objects", "Objects"), ("hypotheses", "Hypotheses"),
-                         ("conclusion", conclusion), ("proof_route", "Lean argument and comparison with the paper"),
+                         ("conclusion", "Paper conclusion"),
+                         ("lean_conclusion", "Lean conclusion under the stated hypotheses"),
+                         ("proof_route", "Lean argument and comparison with the paper"),
                          ("cautions", "Scope and limitations")]:
         if field in row:
             lines.extend([f"## {title}", "", row[field], ""])

@@ -93,6 +93,8 @@ TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.rational_dimension: propext, Classic
 TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.reduced: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.residual_bound: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.unit_plane: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_classes: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_detectors: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.Reduction: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.basis_of_reduction: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.finrank_reduction: propext, Classical.choice, Quot.sound

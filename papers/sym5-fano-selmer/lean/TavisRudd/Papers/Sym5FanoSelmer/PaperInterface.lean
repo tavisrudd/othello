@@ -15,3 +15,4 @@ import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.RealLevel
 import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.SignedSearch
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingEstimate
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingSearch
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison
