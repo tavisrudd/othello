@@ -1,0 +1,789 @@
+#+title: C1690 · Two determinant derivatives and one singular coordinate
+#+date: 2026-12-15
+
+* Result of the attack
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-50302f3d78fe
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+Private conditional reduction for =sym5-fano-selmer=. No rank upper
+bound at 29 is asserted. Put \(l=29,\ k=\mathbf Q(\sqrt3),\
+F=k(\sqrt{-11}),\ T=\mathrm{Sym}^5T_l E(-2)\) for 176c2 and
+\(S=H^1_f(\mathbf Q,T)\), with inverse-image lattice conditions.
+Assume the two rational classes have independent reductions. The
+rows at 71 and 971 in the question concern this hypothesis only.
+The two auxiliary rational primes below have different requirements.
+
+Keep just *one* moving prime w of discriminant change. At two
+additional split primes use determinant labels on translated
+graphs, pushed back to the original spherical level. Take the
+mixed first moment of the labels on the definite side. A single
+sufficiently shallow value would imply
+\[
+                          \operatorname{rank} S\le2.
+\]
+The calculation needs no simultaneous discriminant change, and
+the adjoint denominator does not grow with the two conductors.
+It works with a vanishing ordinary period. A first moment at
+just one such prime would already contradict the assumed lower
+bound.
+
+There are three parts to the reduction.
+
+1. A purely local integral lemma proved below gives a norm
+   polynomial vanishing on reduction to any prescribed depth.
+   The proof uses invariant orbit sums, lattice minors and
+   restriction to a fixed axis of a tame cyclic group.
+2. Given the indicated geometric compatibilities, ordinary
+   graph reciprocity on all the labels at once gives a torsion
+   class over the product of two cyclic extensions. The norm
+   polynomials make its derivative descend even without mutual
+   splitting of the two primes. This yields the rank bound.
+3. The decisive missing input is a nonzero mixed moment modulo
+   the specified power, in actual suitable definite types.
+   The central-nonzero construction of the two types in C1677
+   cannot itself be assumed for the untwisted example. I give
+   the additional geometric checks needed for a single-pair
+   criterion and a version avoiding uniform split comparison.
+
+* Exact criterion
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502f589c53e1
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+Let \(n\ge1\), \(m=en\) with coefficient DVR O, \(e=v_\varpi(l)\),
+and \(R_m=O/\varpi^m\). Use the self-dual \(T_m=T\otimes R_m\).
+Use the hypotheses of [[file:../C1677/assembly.org][the direct proof]] downstream of obtaining
+the definite data, with one change. Require the even definite
+type with standard data \(\Pi_0\), the odd type with the
+singleton and the auxiliary six-block with the specified
+regularity, tame orbit at t, pole and avoidance inputs, and
+integral adjoint tests \(g,f\). *Do not require* a nonzero
+ordinary period. Take neat paired levels, away from 29
+hyperspecial outside the fixed support of the direct proof,
+and good level at 29. Keep the local zero tests at \(2,3,11,t\)
+of [[file:../C1677/exponent.org][the exponent calculation]]. Denote the fixed annihilator cost
+by \(h_0\) in O-valuation. An upper bound suffices.
+
+Pick two distinct rational primes \(Q_i\) split completely in F,
+away from all omissions, with a selected place of k and an
+ordered pair of places of F over it. Require
+\[
+ Q_i\equiv1\bmod l^n,\qquad
+ \rho_{E,l^n}(\operatorname{Frob}_{Q_i})\sim
+          \begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Use the cyclic quotient \(\Gamma_i\) of order \(l^n\) of the
+local residue units, globalized on the norm-one torus as
+below. Require its field \(L_i/F\) to split at 29. Write
+\(L=L_1L_2,\ \Gamma=\Gamma_1\times\Gamma_2\). Fix generators
+and write \(\log_i:\Gamma_i\to\mathbf Z/l^n\) for exponents.
+
+At the chosen split factor put \(H=\mathrm{GL}_6,\ G=\mathrm{GL}_7\),
+with H in the first block. Choose a local translated edge
+\((1,g_i')\) whose stabilizer
+\(K_H\cap g_i' K_G(g_i')^{-1}\) has determinant trivial on
+\(\Gamma_i\). An explicit choice is given below. All other
+local translates are identity. Put \(g'=g_1'g_2'\) and
+\(K'=K_6\cap g'K_7(g')^{-1}\) inside the definite six-group.
+For a definite argument x at this level let
+\(\gamma(x)=(\chi_i(\det x))_i\in\Gamma\), using the torus
+quotients below. Form the finite counting sums
+\[
+ B_\gamma=\sum_{x:\gamma(x)=\gamma} g(x) f(xg'),\qquad
+ B_{12}=\sum_\gamma\log_1(\gamma_1)\log_2(\gamma_2) B_\gamma
+                                      \quad\text{in }R_m .
+\]
+Here x runs through the definite double cosets at \(K'\),
+the odd argument uses the diagonal inclusion and the fixed
+real types are trivial. No group order is inverted.
+
+Assume the label, norm and split-comparison checks below.
+If \(h_0+v_\varpi(B_{12})=d<m\), then the kernel of
+\[
+       S \longrightarrow
+       \bigoplus_{i=1}^2 H^1_{\rm unr}(\mathbf Q_{Q_i},T/l^n)
+                   \simeq (\mathbf Z/l^n)^2                     \tag{1}
+\]
+is contained in \(l^{n-\lfloor d/e\rfloor}S\).
+In particular S has rank at most two. Any two classes
+independent modulo l then form an integral basis of S, since
+\(H^0(\mathbf Q,T/l)=0\) makes \(H^1(\mathbf Q,T)\)
+torsion-free and S saturated there. This is a finite-depth
+criterion. It does not ask for a tower of growing nonzeros.
+
+* The auxiliary fields and evaluation directions
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502efdeffc5b
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+Write \(D=U(1)_{F/k}\). The map \(a\mapsto a/a^c\)
+identifies the adelic torus quotient by rational points
+with the idelic quotient by \(F^\times\mathbf A_k^\times\),
+by Hilbert 90 locally and globally. At a split place use
+the ratio of the two residue units. The l-primary ray quotient
+with modulus the chosen pair has an anti-invariant cyclic
+factor of order \((Q_i-1)_l\) on these ratios. Indeed
+\(\mathrm{Cl}(F)[l^\infty]=0\) by the quadratic subfields,
+as in [[file:../C1677/adjoint.org][the adjoint calculation]]. Units have trivial l-primary
+ratio since a CM unit divided by its conjugate is a root
+of unity, and \(F\) contains no l-th root of unity of order l.
+The anti-invariant quotient kills the ideles of k. Use its
+quotient of order \(l^n\) to define \(\chi_i\) on D and
+\(L_i/F\) by reciprocity. At unmarked places this torus
+character is trivial on the local compact subgroup. For
+ramified places, a norm-one unit squared is already the
+ratio of a unit to its conjugate. The two fields are
+independent by their inertia groups. Conjugation acts by
+inversion on \(\Gamma\). Hence every inert w of the direct
+proof splits in L, since its Frobenius is a square in the
+nontrivial coset and that square equals its own inverse.
+
+For splitting above l take prime-to-l powers of each ideal
+above l to make it principal, and require the rational
+\(Q_i\) to split in the Galois closure of F with
+\(\mu_{l^n}\) and the \(l^n\)-th roots of the finitely
+many corresponding generators and their conjugates.
+This is solvable over the rationals. Reduction at \(Q_i\)
+then kills the ray classes of these ideals. No relation
+between the two conductors is required.
+
+One can prescribe the two rows of (1) on two given
+independent residual classes, without thereby knowing
+anything about \(B_{12}\). The elliptic image contains
+\(\mathrm{SL}_2(\mathbf Z/l^n)\) by the full residual
+image. For the lifting step take the l-th power of a lift
+of an upper unipotent. Modulo \(l^2\) the error in the
+lift disappears by summing translates of a polynomial of
+degree at most two over the residue field, leaving
+\(1+lE_{12}\). Power up the filtration and conjugate to
+span \(\mathfrak{sl}_2\) at each step. Determinants are
+cyclotomic. For two residual cocycles, restriction to
+the kernel of the level-\(l^n\) image is jointly surjective
+onto \((T/l)^2\). A proper image would give a nonzero
+scalar linear combination inflated from the linear group,
+by absolute simplicity and the scalar endomorphism ring.
+But central \(-I\) acts by \(-1\), killing this \(H^1\).
+Thus the combined affine image contains the semidirect
+product of both translation modules with the special
+linear group. This product is perfect by elementary
+matrices and the action of \(-I\). It survives every
+solvable splitting condition above. Chebotarev now gives
+the desired unipotent and arbitrary translations.
+In the fifth symmetric power the coinvariants of this
+unipotent are free cyclic over \(\mathbf Z/l^n\), by the
+triangular finite difference matrix with pivots 1 to 5.
+This proves the assertion about (1) and the row choices.
+
+* An integral relative spherical calculation
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502d07af1c96
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+This step works for any rank r. Write \(Q=Q_i\),
+\(K=\mathbf Q_Q\), \(\mathfrak o=\mathbf Z_Q\) and
+\(\pi=Q\). Consider pairs of lattices
+\((A,B)\) in \(K^r,K^{r+1}\) up to simultaneous
+\(\mathrm{GL}_r(K)\) on the first r coordinates.
+The free abelian group on these orbits can be viewed as
+invariant functions of finite orbit support. Use the basis
+of orbit *indicators*. A Hecke operator sums over intermediate
+lattices. Thus on the group with \(A=\mathfrak o^r\)
+these are sums over the entire compact orbit of B.
+Using a single lattice of that orbit as a vector in
+coinvariants would change the normalization.
+
+** Cyclicity with diagonal entries one
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502ca70da03f
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+Let \(D_0\) denote the indicator \(B=A\oplus\mathfrak o\).
+The map from the tensor product of the two integral spherical
+Hecke algebras, acting on \(D_0\), is an isomorphism of
+abelian groups. We give the proof to retain integrality
+when Q is one modulo l. The Hecke basis indexed by ascending
+integer tuples \(a=(a_1,\ldots,a_r), b=(b_1,\ldots,b_{r+1})\)
+has value at \((A,B)\) equal to the number of lattices C with
+\[
+       \operatorname{inv}(C:A)=a,\qquad
+       \operatorname{inv}(B:C\oplus\mathfrak o)=b.                \tag{2}
+\]
+Here \(\operatorname{inv}(C:A)\) lists the elementary exponents
+of C in an A-basis. This fixes the inverse convention on
+one Hecke factor. Reversing either convention below preserves
+the specialization at the root one.
+
+Set \(A=\mathfrak o^r\) and diagonalize the projection of B
+to the upper r-space as \(N=\sum\mathfrak o n_j\),
+\(n_j=\pi^{\alpha_j}e_j\), with ascending \(\alpha\).
+Let B on the vertical axis be \(\pi^t\mathfrak o\).
+Thus B is the graph modulo this vertical lattice of a map
+\(N\to K/\mathfrak o\), after scaling the last coordinate by
+\(\pi^{-t}\). Let \(y_j\ge0\) be the exponent of the order
+of the image of \(n_j\), zero for zero. Put
+\[
+ h_j=\max_i\{y_i-\max(\alpha_j-\alpha_i,0)\},\qquad h_{r+1}=0 .
+\]
+The minimum valuations of j-minors in the upper rows and
+of j-minors including the last row are respectively
+\[
+ \sum_{i\le j}\alpha_i,\qquad
+ \sum_{i<j}\alpha_i+t-h_j.                                      \tag{3}
+\]
+For the second minimum choose the column supplying the last
+coordinate. If it is among the first \(j-1\), replace it in
+the upper minor by column j. The vertical generator accounts
+for zero. For \(j=r+1\) use the full determinant only.
+
+These minima classify the orbit. Indeed adding
+\(\pi^{\max(\alpha_j-\alpha_i,0)} n_i\) to \(n_j\), for
+\(i\ne j\), is allowed by the common stabilizer of A and N.
+If \(y_j<h_j\), choose a maximizing i and this raises \(y_j\)
+to \(h_j\). The other values remain unchanged and (3) fixes
+the h's. Scale individual columns by units. We obtain the
+canonical graph with vertical entries \(\pi^{t-h_j}\)
+modulo \(\pi^t\). Hence orbits correspond exactly to
+\[
+             b_j=t-h_j,\qquad a_j=\alpha_j-b_j,\qquad b_{r+1}=t.
+\]
+The h's decrease by at most the successive gaps in \(\alpha\),
+so both tuples ascend. Conversely arbitrary ascending tuples
+give these invariants by the displayed canonical graph.
+
+By expansion of minors, (2) forces all minima (3) at least
+those for its indexed orbit. For an upper j-minor take
+the first j exponents in each tuple, for a last-row minor
+take the first \(j-1\) of a and first j of b. Total
+determinants agree. Only finitely many minima lie above
+any given list with the same determinant, since
+\(\alpha_1,b_1\) are bounded below and
+\(t+\sum\alpha_i\) is fixed. At equality one choice is
+\(C=\sum\mathfrak o\pi^{a_i}e_i\). The canonical graph
+in these coordinates has upper columns \(\pi^{b_i}e_i\)
+and last entries \(\pi^{b_i}\) modulo \(\pi^{b_{r+1}}\),
+so has precisely exponents b.
+
+For uniqueness write \(C=U\operatorname{diag}(\pi^a)A\)
+with U integral invertible. For \(I=[1,j]\) and any j rows J,
+apply the upper-minor bounds for B in this C-frame to
+the first j projected columns of the canonical graph.
+They say that the minors in those columns of
+\[
+                  W=\operatorname{diag}(\pi^{-a})
+                          U^{-1}\operatorname{diag}(\pi^a)
+\]
+are integral. At a gap \(a_j<a_{j+1}\), all minors of
+\(U^{-1}_{*,I}\) except the leading one are divisible
+by \(\pi\), so the leading one is a unit. The same leading
+minor of W is a unit. The lower rows of \(W_{*,I}\) are
+integral combinations of its first j rows by Cramer's rule.
+For each column k take j the last index with \(a_j=a_k\),
+allowing \(j=r\). In this column the first j entries
+are already integral, so the entire column is integral.
+Hence W is integral invertible and C is unique. This gives
+the claimed unitriangular isomorphism.
+
+For an explicit marked orbit take \(a_j=j,\ b_j=j\)
+including \(b_{r+1}=r+1\). A matrix preserving A and N
+is triangular on reduction. In the N-basis its entry
+\(i,j\) has valuation at least
+\(\max(\alpha_j-\alpha_i,0)\). In preserving the last
+coordinate of column j modulo \(\pi^t\), all off-diagonal
+terms therefore have valuation strictly larger than \(b_j\)
+by strict increase of a and b. The diagonal is one
+modulo \(\pi\). The determinant on this stabilizer is
+one on reduction, as required.
+
+** A common root kills the norm
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502b46e63712
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+For a marked orbit let P be its integral polynomial in
+the two Hecke algebras by cyclicity. Suppose its stabilizer
+has trivial determinant in \(\Gamma_i\). Over \(R_m\), evaluate at any
+two spherical characters whose standard root lists in the
+minuscule convention both contain one. Then
+\[
+                              P=0.                             \tag{4}
+\]
+By this root condition we mean that the polynomial with
+coefficients the signed minuscule eigenvalues has root one.
+No integral splitting of that polynomial is required.
+
+Use the cyclic subgroup of order \(l^n\) scaling the first
+axis of both spaces. Its fixed pairs split as direct sums
+on that axis and the complementary pair. Already a nontrivial
+element forces this decomposition since its nontrivial
+eigenvalue differs from one by a unit at Q. Thus nonfixed
+intermediate lattices in any Hecke sum at a fixed pair come
+in free orbits and disappear in \(R_m\). The marked orbit
+contains no fixed pair, since a pair split on this axis
+has stabilizer containing *every* unit on the axis.
+The restriction of \(D_0\) is the lower-rank diagonal times
+the indicator of zero difference of axis valuations.
+
+On a minuscule operator of degree j the restricted action
+is its lower-rank operator of degree j plus a unit axis
+shift times that of degree \(j-1\). A split modification
+either uses the axis or misses it. These and the inverse
+central translations generate the spherical algebras,
+by ordinary elementary-divisor triangularity, also obtained
+by the uniqueness argument above for one lattice chain.
+Sum the restricted functions over the axis difference,
+setting the shift to one. The lower-rank relative module
+is faithful on its diagonal by cyclicity. Thus P goes
+to the zero polynomial under adjoining the root one to
+each smaller list. This gives (4) by monic division.
+An inverse convention reverses the root list and inverts
+the entries, preserving the test.
+
+At rank six the target Hecke character has this property
+since \(Q_i=1\bmod l^n\), and the elliptic Frobenius
+is unipotent modulo \(l^n\). In rank seven the singleton
+gives it immediately. The powers of Q in the normalized
+exterior coefficients reduce to one, using the integral
+polynomial in [[file:06b-packets.tex][the split comparison]] for rank six. The
+condition is on the symmetric coefficients, not on choosing
+square roots modulo l. The singularity of the residual
+Satake parameter causes no division in this proof.
+
+* The geometric input and its precise scope
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502aac47c248
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+Here are the requirements on the one-place construction.
+For each needed w, at depth m, use the original spherical
+target levels at the auxiliary primes in the final cohomology
+groups. One may omit both auxiliary primes in forming the
+initial residual localization. The diagram has three sorts
+of edges, indexed by nonempty \(J\subset\{1,2\}\), using
+the translates at indices in J only, as well as the original
+untranslated edge. Set \(L_J=\prod_{j\in J}L_j\) for the
+compositum. The required output for each J is
+\[
+ b_J\in H^1(L_J,T_m).
+\]
+Use restriction to L on all of them when writing group-ring
+identities. Their local conditions after restriction are
+unramified outside \(w,29,2,3,11,t,Q_1,Q_2\) and torsion
+crystalline at 29. The exact requirements are
+
+- \(N_i b_J=P_{i,J} b_{J\setminus i}\), for \(i\in J\),
+  \(N_i=\sum_{\gamma\in\Gamma_i}\gamma\), with
+  \(P_{i,J}\in R_m[\prod_{j\in J\setminus i}\Gamma_j]\)
+  of augmentation zero.
+- In the singular coordinate at a fixed place over w the
+  conjugates of \(b_{12}\) have values
+  \[
+              u_w\varpi^{h_0} B_\gamma,\qquad u_w\in R_m^\times,    \tag{5}
+  \]
+  up to independent affine changes of the two log coordinates
+  with unit linear parts. The unit is common to the labels.
+
+The next paragraphs explain how to get these statements from
+the direct method. The extra checks relative to the written
+single-graph proof are important. I treat the geometric
+compatibilities here as explicit conditions for use until
+checked on the actual level models. The two algebraic lemmas
+above and the descent below are independent of these checks.
+
+** Labelling the translated graphs
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-50296fd3e691
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+On the indefinite even variety of signature \((5,1)\)
+at the distinguished place, determinant defines a map
+to the finite Shimura set of D. At the distinguished
+embedding the determinant cocharacter contributes one
+copy, up to inverse, and at the other it is trivial.
+Thus the reciprocity action is \(a/a^c\) up to inversion
+on the reflex ideles. Use functoriality of canonical
+models here. On the source at the intersection level
+of the graph translated by J the determinant quotient
+\(\prod_{j\in J}\Gamma_j\) is well defined. Fix the
+inverse-image open and closed piece labelled by the
+identity, over \(L_J\). Push to the original product
+level, taking the original inclusion followed by right
+translation on the odd factor. The object before right
+translation has the conjugate odd level and the exact
+intersection even level. Thus the source, graph and
+trace are all at ordinary paired levels. A single label
+has its full Galois orbit. The sum over one label
+coordinate simply forgets that coordinate.
+
+At w the strict model splits the labels. One way to see
+the extension is to use that the labels are already
+defined before ramified scalar extension, since w splits
+in L. An open and closed piece on the generic fibre
+extends on a regular flat model over the strict trait
+by taking the union of the corresponding irreducible
+components. Every component dominates the trait.
+The two restrictions at a shared boundary are consequently
+the same. On marked definite labels the desired identification
+is determinant up to a common translation. Indeed the
+specialization is equivariant for all prime-to-p translations
+in the separate tower, with p the rational prime under w.
+On a fixed circle tower these translations are transitive
+on definite labels by weak approximation at the places
+over p, using the rational Cayley chart to arrange the
+p-components. The Hecke rule on the generic determinant
+then proves the identification after choosing one origin.
+Changing a p-lattice across a marked incidence preserves
+it, since the characters are unramified on the compact
+local norm-one group at the changed place. In making this
+argument on PEL models one must use the descended torsor
+family throughout and take the trace at one index as in
+[[file:06c-odd.tex][the odd proof]]. In particular no projection onto a
+single geometrically connected component of that fibre
+is used.
+
+For (5) restrict the actual graph morphism on this open
+and closed piece before pushing down. The trace pairs
+\(g,f\) with their pullbacks at the conjugate paired
+levels. In the marked-plane calculation all incidence
+integrals at w are sums on branches, and all branches
+of a given term have the same label. Equivalently insert
+the open and closed indicator on the even side and use
+the projection formula. This is the termwise version
+of the evaluation at the end of [[file:06c-boundary.tex][the contraction]].
+The spherical operators there change only the p-mark.
+Thus the definite sum is \(B_\gamma\), with the same
+unit \(u I\phi_1(T_1^\circ)\) for all pieces. In particular
+one may not normalize each piece by the inverse of its
+covering degree.
+
+Use the finite arithmetic edge over \(L_J\) after pushforward,
+contracting by the same global odd functional. At w
+the extending class is the even trace of the pullback on
+the labelled piece, by adjunction on the generic fibre.
+The vertical row still applies on the original model.
+For the coefficient pushout, use [[file:../C1677/law.org][the simultaneous law]],
+enlarging E there to the submodule generated by all these
+local extensions and their retained translates. The row
+kills any integral relation modulo \(\varpi^m\), since the
+difference extends vertically. The annihilator s and
+\(C[Z]\cap ZC=0\) give one and the same coefficient map
+after multiplication by \(\varpi^{h_0}\). Explicitly the row
+descends after that multiplication to the image of E in
+\(U/(J_{\rm eig},\varpi^m)U\), where \(J_{\rm eig}\) is
+the target difference ideal. Extend there by self-injectivity
+of \(R_m\), then tensor with the rank-six factor.
+Separate choices of a pushout on each label would not suffice
+for an identity of global classes. Purity before pushout
+and the crystalline extension argument of [[file:06c-coordinate.tex][the coordinate proof]] apply over the fields \(L_J\), which split at 29.
+No new adjoint ramification at \(Q_i\) is introduced since
+the final cohomology is at the original level.
+
+** Partial norm calculation before taking derivatives
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-502875316afb
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+At a removed place i, view an orbit as the pair of right
+cosets of its two lattice representatives, modulo simultaneous
+left H. Its cycle is the pushforward from the intersection
+of the conjugate levels. Applying a spherical correspondence
+to the original graph gives the sum over the altered pairs.
+The coefficient of a given orbit in this cycle is the number
+of intermediate diagonal pairs ending at one representative,
+precisely (2), with the inverse convention set by pullback
+and trace. To verify the multiplicity, restrict to the
+common level recording the endpoints and intermediate
+lattice. Forgetting the intermediate lattice has degree
+the number of such lattices for the fixed endpoint. Equivalently
+for an endpoint stabilizer J' the marked intermediate choices
+split into its orbits, each counted with the index of its
+stabilizer in J'. The finite level maps are étale by neatness.
+This explains the use of the invariant basis in the local
+lemma. Multiplying by the size of the orbit of the endpoint
+again would give the wrong count.
+
+There is one modification if another label is retained.
+Rebasing the even argument by a local matrix of determinant
+valuation d shifts a surviving label j by the image of
+\(\pi^{\pm d}\) under \(\chi_j\). Units act trivially there.
+The shift is constant on the entire Hecke double coset.
+Hence in the above polynomial expression for the removed
+orbit, weight each even Hecke operator by the inverse shift
+on the surviving components. This is multiplicative by
+additivity of the determinant valuation. Augmentation
+recovers the original polynomial. Partial trace of a label
+is just this removed orbit, with other labels retained.
+These equalities can be checked as cycle pushforwards over
+the common label field on complex points with the indicated
+finite degrees, then applied to the arithmetic edge. In
+particular applying independent translates to a paired model
+morphism is unnecessary.
+
+On the odd input every spherical Hecke operator acts on
+contraction by the prescribed character. On the even input
+the coefficient map must intertwine the full spherical
+algebra at \(Q_i\) with the target modulo \(\varpi^m\).
+Under this last check the weighted polynomial specializes
+to \(P_{i,J}\), and (4) makes its augmentation zero. No
+identity asserting that each Galois-weighted polynomial
+itself vanishes is used.
+
+** The auxiliary split comparison
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-50279bc9c173
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+The trace algebra sees the full spherical algebra at a fixed
+\(Q_i\) as soon as the split polynomial is known there on
+the moving even cohomology. Indeed on each detected
+rank-six system its Frobenius has cyclic reduction by the
+residual unipotent, since the fifth symmetric power has one
+Jordan block. It is cyclic in characteristic zero as well.
+The annihilating degree-six polynomial on each rational
+Hecke summand must thus be its characteristic polynomial,
+even if that polynomial has repeated roots. These coefficients
+are in the joint trace algebra by Newton identities, as all
+integers up to six are units. Apply the identity on all
+rational summands, including after decomposing the multiplicity
+spaces under the extra commuting good spherical operators.
+Equality on the integral detected lattice follows by
+torsion-freeness. The common target reduction of the
+coefficient map now gives the desired full Hecke action.
+This needs no enlargement of the generating family of
+retained simple split primes.
+
+There is a quantifier here. The split theorem in
+[[file:06b-packets.tex][the current comparison]] says almost all primes at *fixed*
+level. One cannot invoke that phrasing at two fixed auxiliary
+primes for all moving w. Either do the following local model
+check, or use the cofinite-pair version below.
+
+A proposed local verification is to work at the chosen
+unramified split Q from the outset. Use the fine PEL data
+of the comparison, an order-stable lattice self-dual at Q,
+polarization type prime to Q, and principal level \(M\ge4\)
+away from Q. The actual fine data scheme near the required
+height and Lie ranks is smooth of relative dimension \(N-1\).
+Indeed use Serre--Tate with the split order idempotents.
+Polarization pairs the factors with their duals. Only the
+one-dimensional height-N group deforms, with \(N-1\) free
+parameters, by the filtration description of the deformation
+of a divisible group. Order actions and the Rosati condition
+are preserved by the split product and duality. The level
+is étale. One can bound the scheme by the finitely many
+Hilbert polynomials of the action graphs on generic components.
+
+The generic canonical model maps into these fine data
+as a union of components, by separation, properness and
+equality of dimensions, in characteristic zero. Its closure
+in the smooth fine space is again a union of components.
+For properness dominate it by the projective smooth Hodge
+model of [[file:../C1554/coefficient-geometry.org][the coefficient argument]] at a sufficiently deep
+prime-to-Q level. The principally polarized auxiliary lattice
+there can be chosen equal to the prescribed lattice at Q.
+The actual abelian family needed for the fine data differs
+from the pulled-back Siegel family by an isogeny of degree
+prime to Q, after clearing denominators prime to Q.
+The corresponding subgroup in prime-to-Q torsion extends
+over the normal base by finite étale extension of the
+subgroup, and the quotient is abelian. The action and
+polarization extend by extension of homomorphisms of
+abelian schemes over the normal base, and the full level
+by finite étaleness. The polarization degree is constant
+and positivity persists. Thus the proper model should
+map onto the closure, giving properness there. On that
+closure separation holds by construction, which is the
+point of the finite omission in the correspondence proof.
+This local argument would require checking the actual
+principal levels, realization of the prescribed family and
+representability and extension inputs before removing the
+uniformity condition in a single-pair statement.
+
+A workaround uses only the comparison already written.
+Fix n, the definite data and cost, and choose in advance
+one moving w for each nonzero reduction of S modulo
+\(l^n S\), by the affine test below. This is a finite
+list, of unknown size. Avoid the union of its exceptional
+sets when choosing the pair. If a sufficiently shallow
+moment exists outside *any* finite omissions with the same
+fixed data, this proves the bound without uniformity.
+For just a rank assertion one can even argue by contradiction
+with a fixed free saturated rank-three submodule and use
+only its finite list. This workaround does not certify
+that a single preselected pair lies outside the omissions.
+
+* Descent and proof of (1)
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-5026dfd0a30d
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+This implication uses only the two displayed requirements
+on the \(b_J\), the stated local conditions and the same
+affine prime choice as in the direct proof. In the group
+ring over \(R_m\) set
+\[
+ D_i=\sum_{a=0}^{l^n-1} a\sigma_i^a,\qquad
+             (\sigma_i-1)D_i=l^n-N_i=-N_i .
+\]
+The single norms \(N_i b_i\) vanish. Thus \(D_i b_i\)
+is invariant. For distinct i,j,
+\[
+       (\sigma_i-1)D_1D_2 b_{12}
+          =-P_{i,\{1,2\}}D_j b_j=0
+\]
+since the polynomial has zero augmentation. In particular
+the surviving Frobenius shift in a partial norm is harmless.
+The same induction works for any number of independent
+cyclic factors, provided the same partial norm rule holds
+for every subset.
+
+There are no invariants on \(T_m\) over L since its
+residual image still contains the special linear group.
+Hence the invariant class descends uniquely by
+inflation--restriction to \(c\in H^1(F,T_m)\). At 29
+the fields split. At the other unramified places of L
+the inertia groups are unchanged. Thus the only extra
+places where the pairing against a finite class may
+contribute are above the two \(Q_i\). At w restriction
+does not change the local field. By (5) its singular
+coordinate has valuation d. To check the origin of the
+labels, a translation in one log only introduces a
+constant times the other log and a constant term.
+The corresponding derivative norm and double norm
+are zero on \(b_{12}\), by exactly the displayed calculation.
+Inverting a generator or changing it by a unit merely
+multiplies the mixed coefficient by a unit. Thus no
+origin has to be chosen simultaneously for different w.
+
+Take a nonzero \(z\in\ker(1)\) with \(z=l^b z_0\) and
+\(z_0\) primitive in S, \(b<n\). Restriction to F preserves
+primitivity by degree four. Use the positive sign of
+[[file:../C1677/exponent.org][the finite affine test]] on \(z_0\bmod l^n\), choosing w
+with primitive unramified localization and all the odd
+avoidances. In particular the localization of z has
+valuation eb there. At the auxiliary primes its reduction
+is zero at *all* places of F because z is rational and
+the primes split completely. At the four bad rational
+primes use local zero. At 29 use the torsion crystalline
+orthogonality of the direct proof. At all remaining
+places away from w both classes are unramified.
+At w the local invariant of the Weil cup product with
+c has valuation \(eb+d\) if this is below m, by the
+perfect duality of the two extreme lines. Global
+reciprocity makes this impossible. Consequently
+\(b\ge n-\lfloor d/e\rfloor\), as claimed.
+
+The rank assertion now follows by reducing S modulo l.
+The surjection to the image of (1) induces an isomorphism
+modulo l since its kernel lies in lS. A subgroup of
+\((\mathbf Z/l^n)^2\) has at most two generators.
+With just one unipotent auxiliary prime this same proof
+would bound the rank by one for a shallow first moment.
+With no auxiliary prime the ordinary period would bound
+it by zero. Thus restricting the one-place proof to
+two different choices of the *same* unramified test
+does not supply what is missing. Once even one primitive
+class exists, for a w detecting that class all coordinates
+of the unmixed singular law must vanish at the tested
+precision by reciprocity.
+
+* A second possible test with one auxiliary prime
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-50255e7d09d9
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+One can keep a single first moment if its local evaluation
+costs two generators instead of one. Take \(Q=1\bmod l^n\)
+split as before and prescribe determinant-one elliptic
+Frobenius of exact order five modulo \(l^n\), with primitive
+fifth roots as its two eigenvalues over the unramified
+quadratic extension of \(\mathbf Z_l/l^n\). Such a matrix
+exists by \(5\mid l+1\). This time the fifth power has
+a fixed plane and all other residual roots are different
+from one. The unramified quotient is free of rank two.
+The common-root norm calculation, cyclic derivative and
+strict pairing go through. The same perfect-group
+argument allows arbitrary residual translations.
+
+There is a price. Residual cyclicity fails on that plane.
+In the finite-list version choose Q in the simultaneous
+simple-spectrum loci of the detected systems for the
+list of w's, at all labels. Those loci are open dense,
+by the argument of [[file:06c-deformation.tex][the trace algebra]], so meet the prescribed
+open Frobenius condition. In addition one still needs
+the shallow first moment *there*. For an isolated Q an
+actual Hecke comparison at that prime would be necessary.
+There is no nonzero assertion for this variant either.
+
+* Remaining gates and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c52-380b-766b-9f3f-5024734bb57a
+:ADDED: [2026-12-15 Tue 17:48]
+:END:
+
+- Settled here. The norm at either unipotent auxiliary
+  place has the required augmentation, integrally even
+  when \(l\mid Q_i-1\). Ordered minor bounds and a
+  fixed-axis restriction prove this for every marked
+  orbit with the specified stabilizer. The averaged
+  spherical period and its mixed moment have different
+  arithmetic roles. Cross splitting is unnecessary.
+- Settled conditionally on the geometric output. Two
+  cyclic derivatives with one singular coordinate cost
+  at most two local generators. The test is quantitative
+  at a single finite depth. Two unipotent directions
+  can be chosen independently on the known classes.
+- Open geometric checks. Verify the determinant labelling
+  and its termwise specialization for the relative graph
+  on the actual integral models, the common-level norm
+  multiplicities with those labels, and for a prescribed
+  single pair the auxiliary Hecke comparison. The
+  cofinite-pair formulation sidesteps the last issue.
+  These are not consequences of a rank-zero theorem
+  on unrelated twists.
+- Open arithmetic gate. Produce the definite pair with
+  the required fixed properties without assuming the
+  untwisted central nonzero. Prove for some n and suitable
+  translates that
+  \(\varpi^{h_0}B_{12}\ne0\) in \(R_m\), with a
+  certified cost bound, or prove a uniform result giving
+  such a pair beyond finite omissions. This is an
+  augmentation coefficient, substantially more specific
+  than nonvanishing at one complex character. For example
+  when \(h_0=0\), reduction of \(B_{12}\) modulo the
+  maximal ideal is the reduction of
+  \[
+     \frac{B(\zeta,\zeta)-B(\zeta,1)-B(1,\zeta)+B(1,1)}
+              {(\zeta-1)^2},\qquad
+     B(X,Y)=\sum_{i,j=0}^{l^n-1}B_{\sigma_1^i\sigma_2^j}X^iY^j
+  \]
+  for a primitive \(l^n\)-th root \(\zeta\), by finite
+  geometric sums. Mere nonvanishing of the numerator
+  gives no such reduction. Conversely a mixed unit
+  when \(h_0=0\) suffices even at depth one.
+  The known rows at 71 and 971 do not evaluate this
+  moment. No construction of it, leading coefficient
+  implication, or proof of the rank upper bound is
+  claimed.
+
+This is a directed deduction using the linked local proof
+records, not an external priority search or a new computation.
+The local model proposal uses the p-integral embedding and
+smoothness statement of Madapusi Pera, arXiv:1211.1731v6
+§4.3.2 and Theorem 4.3.3, read in part from the shared cache,
+PDF SHA-256
+=837b3cf0f903126f08057ada808e031d101f2fab49d7837619a14ad05d00d155=,
+with the projectivity input as in the linked coefficient note.
+It does not purport to verify all integral moduli hypotheses.
