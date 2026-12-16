@@ -1,0 +1,296 @@
+#+title: C1733 | Removing the certified Hecke separator by partial ranks and off-diagonal traces
+#+date: 2026-12-16
+
+* What a partial filter can certify
+:PROPERTIES:
+:ID: org:01a27f43-7371-7540-abbc-37043b980c93
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+Use the counting lattice of [[file:projector.org][the projector calculation]],
+one dyadic character, and any finite collection of good
+spherical operators outside the bad places. Include their
+adjoints. Write V for the full finite free O-space on this
+character, g for the exact primitive adjoint column, and
+\(v=\overline{F_2}^{\,t}\), using the integral vertex
+bracket and square label weights as in projector.org.
+Use the counting Hermitian form, perfect also after
+restriction to this character via the self-adjoint
+character idempotent. Use an unramified O with fraction
+field containing the dyadic values and residue field
+\(\kappa\), for instance the completion at 29 of
+\(\mathbf Z[\zeta_3]\).
+
+For any chosen finite list of operators define P to select
+the simultaneous *residual* generalized eigenspace with
+the target values on this list. The empty list is allowed.
+Put \(r=\operatorname{rank}_O PV\). This integral projector
+is self-adjoint because the exact target is compatible with
+adjoints and conjugation preserves the place over 29.
+In particular it fixes g. There is no condition that this
+list isolate the true maximal ideal.
+
+If a Gram matrix
+\[
+         \big(\langle P t_i v,P u_j v\rangle\big)_{ij}
+\]
+for integral Hecke words has rank at least r modulo 29,
+then \(F_2g\ne0\bmod29\). Indeed the left columns span
+the whole image of P after reduction. If the test failed,
+all would pair to zero with g by the adjoint eigenvalue
+equations. This is impossible by primitivity of g and the
+perfect pairing on the image. Any certified upper bound
+on r suffices instead. No congruence length, exact g,
+deformation estimate or spectral separator is required.
+The same proof works if P selects a larger adjoint-stable
+union of residual blocks containing the target.
+
+All these Gram entries use (1) of projector.org with
+the two separate weights \(\ell(h)^2\ell(h')^2\).
+When grouping by (2), sum these weights separately on
+the displayed J-class fibre. The two arguments are
+translated by the same determinant log of the representative
+of that class. Thus one may tabulate the five moments of
+this common shift. It is well defined since rational
+determinants have zero log and the intersection compact
+has trivial log. The class count alone generally does
+not suffice here. All fibres still have rank at most three.
+
+* A finite implementation of P
+:PROPERTIES:
+:ID: org:01a27f43-7371-7540-abbc-3703d828c52e
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+Fix an integer \(N\ge\operatorname{rank}_O V\), or any
+bound on a previously isolated summand if working inside
+that summand. Let \(29^a>N\). On a free O-module of rank
+at most N the power
+\[
+                   M=\#\mathrm{GL}_N(O/29^a)
+\]
+of any endomorphism reduces modulo \(29^a\) to the
+projector onto its invertible part. Indeed modulo 29 the
+Fitting decomposition is the direct sum of the generalized
+zero space and its invertible complement. Lift it integrally
+by coprime factorization of the characteristic polynomial
+over the complete DVR. On the former part the Nth power
+is divisible by 29, on the latter the invertible reduction
+modulo \(29^a\) has order dividing M by padding with identity.
+Here \(M\ge aN\). For a target Hecke value \(\alpha(t)\)
+use \(1-(t-\alpha(t))^M\) and multiply these factors.
+Write A for this polynomial approximation to P. All
+projectors commute by their construction. The exponent
+bound is deliberately crude and can be replaced by any
+proved common exponent with the requisite nilpotence bound.
+
+In principle even N can be obtained without the definite
+list. For instance forget level down to the compact
+stabilizing the underlying lattice and bound refinements
+by the finite compact index. Use the translated reference
+lattice, or conjugate all compacts back before forgetting
+level. Under the trace of the Hermitian form the genus
+lattices are positive integral quadratic lattices of
+rank 24 and fixed determinant. One may clear one common
+denominator. This yields the following elementary crude
+bound. For a rank m lattice of covolume D with minimum
+length at least b, a shortest vector has length at most
+\(2\sqrt m D^{1/m}\) by comparing a cube with a fundamental
+domain. It is primitive. Perpendicular projection along
+it has covolume at most \(D/b\) and minimum length at least
+\(\sqrt3 b/2\) by reducing the lifted component along the
+shortest vector to half its length. Recurse and lift a
+basis with the same half-length bound, starting at \(b=1\).
+This bounds every entry of a basis Gram matrix. Include
+the integral matrices of multiplication by a fixed integral
+basis of the CM field. Their operator norms are bounded
+by the largest archimedean absolute values, so their entries
+are bounded using the Gram bound and determinant. The
+trace pairing recovers all Hermitian entries from these
+data by nondegeneracy of the field trace. Counting possible
+bounded integer arrays times the refinement index gives
+an upper bound. It need not be practically small.
+
+* Computing ranks by off-diagonal traces
+:PROPERTIES:
+:ID: org:01a27f43-7371-7540-abbc-370237aefd57
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+Take pairwise distinct fresh completely split rational primes
+away from the chosen supports, with one split factor above
+each. Use its third minuscule operator \(B_i\), of type
+\((1,1,1,0,0,0)\), with \(\alpha(B_i)\) a 29-unit.
+Such primes exist by the target elliptic Chebotarev
+prescription with identity action, giving value
+\(\binom63=20\bmod29\). Let \(P_i\) be P times the
+invertible-part projector of \(B_i\) and its adjoint.
+For the trace trick use the following convention to ensure
+self-adjointness. The adjoint of \(B_i\) is \(B_i\) times
+an invertible central translation by reversal of elementary
+divisors. Hence their invertible parts coincide, and
+\(P_i\equiv A B_i^M\bmod29^a\). Each fixes g.
+
+Form the characteristic-zero scalar matrix
+\[
+              D_{ij}=\operatorname{Tr}_V(A B_i^{M-1}B_j).
+\]
+Its rank is at most N, because all the operators are
+simultaneously diagonalizable over the complex numbers.
+The entries are algebraic numbers in the dyadic field.
+Its diagonal modulo \(29^a\) records the integer ranks
+\(r_i=\operatorname{rank}P_i\), each between 1 and N.
+Only the off-diagonal entries will be computed. The
+distinction between i and j keeps one unpowered minuscule
+factor in every trace.
+
+Here are two finite criteria.
+
+1. Among sufficiently many i two \(B_i\) coincide as
+   operators modulo \(29^a\) by pigeonhole, for example
+   more than \((\#\kappa)^{aN^2}\) suffice. Then \(D_{ij}\)
+   for this pair gives \(r_i\) directly modulo \(29^a\).
+   If equality of a specific pair is independently proved,
+   only that pair is needed. Without such information,
+   checking every possible pair for a successful Gram rank
+   at the candidate integer suffices, ignoring candidates
+   whose residue has no lift in \([1,N]\).
+
+2. In fact \(2N+1\) indices suffice for a stronger
+   certificate without any repetition assumption.
+   Choose disjoint row and column lists I,J of equal
+   size k such that \(D_{I,J}\) is invertible. For
+   indices outside both lists compute
+   \[
+               d_i=D_{i,J}D_{I,J}^{-1}D_{I,i}.
+   \]
+   Suppose that on a leftover set L of size \(>N-k\)
+   every off-diagonal entry equals this reconstruction,
+   meaning \(D_{ij}=D_{i,J}D_{I,J}^{-1}D_{I,j}\) for
+   distinct i,j in L. This is an exact characteristic-zero
+   check. Then for all but at most \(N-k\) indices in L,
+   \(D_{ii}=d_i\). Indeed the Schur complement on L
+   is diagonal and has rank at most \(N-k\). A maximal
+   disjoint invertible minor always gives the required
+   off-diagonal identities by bordering. With \(2N+1\)
+   indices its leftover size is \(2N+1-2k>N-k\).
+   Size zero is allowed with reconstruction zero.
+
+For the second criterion, take more than \(N-k\) indices
+in L for which either \(d_i\) cannot be an integral
+diagonal with rank in \([1,N]\) modulo \(29^a\), or
+the Gram test for \(P_i\) reaches the candidate rank.
+At least one is then an actual successful Gram test.
+If \(k=N\), one more index and one Gram test suffice.
+If direct computation uses a smaller matrix, the displayed
+Schur criterion itself is enough whenever its inequalities
+hold. All reductions of candidates occur *after* exact
+division. These bounds certify a positive answer only.
+An insufficient Gram rank on an enlarged block does not
+settle the target.
+
+A useful saving after any rank bound on P is available
+is to replace N in the Schur inequality by that bound.
+For this use exact traces with P in place of A, or an
+exact algebraic polynomial for P on the known finite
+spectrum. A polynomial approximation to P does not in
+general have that smaller characteristic-zero rank.
+
+* Finite precision and an adaptive bound
+:PROPERTIES:
+:ID: org:01a27f43-7371-7540-abbc-370182baa896
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+There is also a division-free completion rule. Use only
+off-diagonal traces modulo \(29^a\). Suppose now B is
+any upper bound on \(\operatorname{rank}_O PV\), possibly
+much smaller than N. The trace matrix modulo \(29^a\)
+has image generated by at most B elements. Indeed its
+integral lift with P in place of A has rank at most B
+by simultaneous diagonalization on PV. Reduce a Smith
+form of that lift.
+
+Try diagonal values in \([1,B]\) until the completed
+matrix has at most B nonzero Smith entries modulo \(29^a\).
+Such a completion exists. Among \(2B+1\) candidate
+ranks from any one completion at least one is correct.
+The difference from the true matrix is diagonal, and
+its image lies in the sum of two modules generated by
+at most B elements each. Over \(O/29^a\) a submodule
+of a module generated by m elements needs at most m
+generators, by lifting to a submodule of \(O^m\).
+A diagonal matrix needs one generator per nonzero
+diagonal entry, even for nonunits, by reducing its
+image modulo the maximal ideal times that image.
+Thus at most \(2B\) ranks disagree. Verify the Gram
+criterion at every candidate rank to conclude. This is
+a finite test, potentially exponential in B.
+
+With a unit disjoint minor the Schur calculation works
+directly in this finite ring as well. The rank bound on
+the diagonal Schur complement then uses the number of
+nonzero Smith entries and becomes \(B-k\). In particular
+a previously certified bound on a partial block suffices
+for this version with no exact spectral projection.
+
+* Why only smaller groups enter the off-diagonal trace
+:PROPERTIES:
+:ID: org:01a27f43-7371-7540-abbc-370052697183
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+Insert the dyadic character projector and use the counting
+normalization on the full circle set. For any kernel U
+appearing in an off-diagonal trace, its support at the
+fresh j is the single positive third minuscule coset.
+The compact trace is
+\[
+ \sum_{x\in G(k)\backslash G_f/K}
+       \sum_{\gamma\in G(k)} U(x^{-1}\gamma x).
+\]
+Regroup by rational conjugacy classes. For each \(\gamma\)
+let Z be its centralizer. As in (2) of projector.org the
+contribution is
+\[
+ \sum_{z\in Z_f\backslash G_f/K}
+ U(z^{-1}\gamma z)
+ \#\bigl(Z(k)\backslash Z_f/(Z_f\cap zKz^{-1})\bigr).
+\]
+Only representatives in the support enter. Neatness
+justifies the counting, and compactness at infinity gives
+semisimplicity and finiteness. Characteristic polynomials
+are bounded at infinity by the unitary condition and have
+bounded denominators from local support. For each polynomial
+one still needs the contributing rational conjugacy classes
+and local orbital sets. This formula does not make them
+cheap.
+
+Every root has multiplicity at most three. Indeed a root
+of multiplicity at least four would belong to F since its
+degree times its multiplicity is at most six. At the split
+j the matrix and the uniformizer times its inverse preserve
+a lattice. All slopes are therefore in \([0,1]\), and sum
+to three. The repeated root would have integral slope
+zero or one, both impossible. Thus Z uses groups of rank
+at most three in the sense of Hermitian dimension over
+the corresponding endomorphism fields. Explicitly split
+the Hermitian space by the simple factors of the semisimple
+algebra \(F[\gamma]\). The adjoint acts by inversion on
+\(\gamma\) and conjugation on F. It fixes each primitive
+idempotent, since pairing a nonzero vector in a factor
+with itself would otherwise give zero. The form on each
+factor comes by field trace from a Hermitian form for
+this involution, by nondegeneracy of the field trace
+pairing. The centralizer there is its unitary group in
+dimension equal to the root multiplicity. This argument
+bounds the dimensions of the class-set factors, not
+the degrees of the auxiliary fields.
+
+The relative Gram entries and the compact off-diagonal
+traces therefore use smaller-dimensional arithmetic
+groups, plus local calculations on the original group.
+No list of degree-six definite classes or universal
+spectral separator occurs in the criterion. The large
+exponents, orbital sets and sample bounds have not been
+estimated as a feasible computation for 176c2.
