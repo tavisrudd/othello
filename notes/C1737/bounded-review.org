@@ -1,0 +1,122 @@
+#+title: C1737 | Referee report on ordinary generators and the bounded presentation
+#+date: 2026-12-16
+
+* Record and scope
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0935d46423
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+Fresh read of generators.org and bounded.org at 53b2bd7f4.
+The Codex session metadata records /root/astra_bounded, run
+01a27fa2-c0a6-72c1-8aa1-9bc30146c154. The turn_context record for
+01a27fa2-c0cd-7342-a745-0acf4778ba5e verifies model gpt-6.3-astra.
+I consulted the supporting calculations in relations.org, incidence.org,
+ordinary.org, three.org and C1733/budget.org. I take the cited curve,
+field, local comparison and incidence inputs as hypotheses. This review
+does not independently certify those inputs or a numerical rank.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0808c5cad6
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+The first note computes the residue degrees needed in the local ordinary
+cokernel. The second supplies a finite presentation of the global quotient,
+including its ray coordinates. Its useful idea is to move between small
+representatives along an ideal path and then vary the archimedean weights.
+This captures even units of large height without a regulator computation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0784945be8
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+A finite stopping criterion separates coverage of generators from the
+search for enough independent relations. The bound is far beyond feasible
+enumeration. Neither the dimension two assertion nor detector generation
+follows without further work. The first table describes local blocks before
+principal relations. Its pruning cannot simply be applied to the ray
+presentation without transporting the local corrections.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0609c73496
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+For split roots, the pairs of indices (0,1), (-1,2), (-2,3) give
+the three traces in order. For the last pair, 5 has inverse 17 modulo
+28, and 2 times 17 reduces to 6. Collisions are exactly congruences
+between indices modulo d. At d=4 the repeated pairs leave two directions
+for T5 and one for T1. At d=2 the three surviving weights include one
+fixed twisted line. In the nonsplit case the norm forces determinant
+one, giving the two odd orders 3 and 5. The fixed evaluation in the
+unipotent case avoids division by the orbit length. These checks agree
+with the degree table and the increasing-degree pivot rule.
+
+The lattice volume includes the factor two for each complex modulus in
+the sum over embeddings. The stated covolume then gives exactly B.
+On an edge the ideal of the ratio is b_i b_j^{-1} I_j I_i^{-1}.
+Consequently the denominator estimate uses the larger of 1 and m_i/m_j.
+The archimedean prefactor cancels the norm of b_j, leaving at most the
+larger of the two adjacent norm ratios times the stated constant.
+This verifies the uniform bound independently of path length.
+
+The projected presentation works integrally over the p-adic integers
+before tensoring down. Projection removes the valuation coordinate at P,
+and the sum-zero lift makes the graph row well defined on reduction.
+The reflected local rows vanish modulo p given local surjectivity of the
+reverse map and AB=p. Replacing AQ by (y)AQ consequently requires the
+negative local entry shown. The same identity kills p in the cokernel,
+so reduction loses no further information.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b05ee7498cf
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+The separation into a table, a presentation and a height lemma makes the
+argument easy to audit. The two meanings of B are locally distinguished.
+For reuse, a reader would benefit from a short warning beside the table
+that the bounded ray presentation starts from the entire projected prime
+space and incorporates incidence by relations.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b04ad3787a8
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+No blocking defect in the projected results under the stated inputs.
+The conditional input boundary should remain explicit in any application.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0364f56ad3
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+1. Qualify the opening sentence of “Why these rows suffice” by specifying
+   the projected p-primary ray group. Minkowski allows P in ordinary
+   representatives. Its removal is justified after projection. The
+   stronger unprojected assertion has no supplied proof and is unnecessary.
+2. Allow a stationary edge when both endpoints describe the same ideal
+   and weight vector. For z=-1 the two chosen endpoint elements can
+   then differ even though neither coordinate changes.
+3. In the literal enumeration, “squared box” means an embedding bound
+   equal to the square of the rounded height cutoff on the cleared element.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fa3-e37a-731d-9937-6b0206b504a0
+:ADDED: [2026-12-16 Wed 09:16]
+:END:
+
+Accept for private use with minor clarifications. The proof gives a
+finite, verifiable target and correctly identifies the remaining expense.
+Any later claim of a small upper bound will require separate evidence
+that the full set of generators is covered.
