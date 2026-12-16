@@ -9,7 +9,7 @@ bridges explicit. The direct analytic proof has its own [[file:../C1750/index.or
 This planning note creates no new formal coverage. See the
 [[file:../C1747/2026-12-16-priorities.org][cross-paper order]] for sequencing and the C1748 revision.
 
-At 9bfdd6fc5 the paper's claim-proof-novelty-ledger.md B1–B20
+At 9bfdd6fc5 the paper's claim-proof-novelty-ledger.md summary B1–B20
 describes an earlier state, particularly B14 and B18–19. Use the
 current TeX environments, proof annotations and lean/verification/claims.json
 for the present scope. Section numbers below refer to the files under
@@ -47,8 +47,10 @@ L five or more. External arithmetic realization is unestimated.
 | B18 | Supply actual globalization, packet selection and comparison. Prove finite spectral and lattice implications separately, L. |
 | B19 | Prove the quotient and extension steps in C1751, M–L, and the reciprocity contradiction in C1752, M. Supply the annihilator, boundary test and local conditions. |
 | B20 | Prove factor isolation and parity in C1752, M. Separately check each numerical enclosure, L. |
+| B21 | Prove the discrete quotient criterion in C1753 and check the three integral swaps separately. Defer the conjectural leading-term comparison. |
+| B22 | At b926dddb9 prove the two-row and direct-summand implication in C1754 and restriction in C1757. Check the 971 first-cycle enumeration separately. |
 
-Later targets outside the old row scheme include thm:sha-seven
+The appended rows go beyond the summary table. Effort for thm:sha-seven
 ([[file:../C1753/index.org][C1753]], S for group theory, M with the quotient model), cor:companion-rank
 (reuse the obstruction only after specializing the inputs), and
 thm:quadratic-transfer ([[file:../C1757/index.org][C1757]], S for abstract restriction,

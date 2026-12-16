@@ -65,6 +65,8 @@ thm:fano-class-29. Only the public calculation belongs in this map.
   and d⁻¹ Hᵗr from the five logs for each marking. Compare the
   intermediate pairs (8,0),(28,6) before transport and half-trace.
   Separate the polynomial identities from enumerator completeness.
+  At b926dddb9 ledger B22 the independent recount covers both cycles
+  at 71 and only B at 971. Track A at 971 as a distinct replay gap.
   At 71,971 the rows
   (3,0),(6,4) have minor 12. Use ResidualPair.independent_of_minor
   and extend the specified pair to a basis of a finite free module

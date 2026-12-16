@@ -15,7 +15,7 @@ statements and effort to a checkable result, in that order. Avoid
 ranking by number of declarations. No new imported axiom is needed
 to start any of these proofs.
 
-- [[file:../C1317/2026-12-16-plan.org][Selmer implementation plan against B1–B20]] with proof boundaries and effort.
+- [[file:../C1317/2026-12-16-plan.org][Selmer implementation plan against B1–B22]] with proof boundaries and effort.
 - [[file:2026-12-16-inventory.org][All 54 December additions and the earlier-directory screen]].
 - [[file:../C1679/2026-12-15-dependencies.org][December 15 baseline]], paper snapshot 92d5429ce. First comparison
   9bfdd6fc5. Only =four-order-edges= and =ordered-allocation-tests=
@@ -136,6 +136,10 @@ about the 29-primary discrete quotient.
 I ran both source checks and both formal Make targets (10 and 39
 tests respectively). During integration, 00fa3e600 had a section
 outside the input tree. The integrated revision a71614063 passes.
+At b926dddb9 both source checks passed again. The newly appended
+ledger row B22 describes the 29-adic results. Its independent
+enumeration covers A and B at 71 and only B at 971. C1754 should
+distinguish the first cycle at 971 from the independently recounted data.
 No Lean compilation or clean replay was repeated for this planning
 review. The last C1730 clean replay covers ddc43d401. A new coverage
 claim will require the guarded audit and clean replay for its own
