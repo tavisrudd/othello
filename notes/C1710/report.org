@@ -1,0 +1,138 @@
+#+title: C1710 • Which empty searches can an objective save? • 2026-12-15 • private
+
+Use [[file:../C1708/report.org][C1708]] throughout, with n hidden points, p≥2, finite
+nonempty fronts of unknown size, and arbitrary minimizing ties.
+Here n counts front points. The separate [[file:skyline.org][database result]] uses s
+for this count. See [[file:audit.org][claim ledger]] before any use.
+
+* Exact savings on a specified front
+:PROPERTIES:
+:ID: org:01a27ccb-06cf-7768-b947-a8ffbd035833
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+Let I_u=C(u) range over maximal empty boxes. A successful query
+(C(v),g) returning a at cost c certifies u precisely when
+
+  I_u ⊆ C(v) and g(z)<c for every z∈I_u.
+
+An empty reply certifies a maximal box only by testing it exactly.
+A legal finite transcript identifies its front if and only if every
+front point appeared and every final box was certified.
+
+Sufficiency follows because every additional incomparable point lies
+in a final box. For necessity use deletion (or singleton replacement)
+as in C1708. At any uncertified box choose, for each containing call,
+a point of the box with objective at least the returned value. Take
+a common coordinatewise upper bound in the box, increasing strictly
+and moving sufficiently near u to avoid all other calls and all
+downsets of existing points as in C1708. Its insertion preserves
+the entire transcript. Thus a finite collection of partial exclusions
+cannot substitute for one complete exclusion at a corner.
+
+This gives a finite exact optimization for the best worst-tie cost
+on P among universally correct deterministic strategies. A successful
+action has type (A,B), the nonempty set of minimizing answers and the
+set of certified corners. Keep only realized types. There are finitely
+many even for an infinite family, though recognizing them can require
+a separate feasibility oracle. Include empty actions for each corner.
+From remaining points R and corners H, pay one and replace the state
+by (R minus {a}, H minus B) with a chosen adversarially in A. Empty
+actions remove one corner only. Minimize one plus the maximum
+successor cost, starting with zero at the empty state. Ignore moves
+admitting a self-loop, since the adversary can force a wasted call.
+Single-point isolating boxes exist by finiteness. The transcript test
+gives the lower bound. Hardwire representative queries for this P,
+restart ordinary enumeration on an unexpected answer, and otherwise
+finish when the test passes. This proves attainability for each P.
+It does not give one strategy attaining the optimum on all P.
+
+** Two dimensions with a fixed g
+:PROPERTIES:
+:ID: org:01a27ccb-06cf-7768-b947-a8fe93db25dd
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+Sort points a_i=(x_i,y_i) by increasing x and decreasing y. Use
+x_{n+1}=y_0=M. The n+1 final corners are (x_{i+1},y_i), 0≤i≤n.
+The exact cost is n plus one for each corner u where
+
+  sup_{z∈I_u} g(z) > max g(a) over its existing adjacent points.
+
+Indeed any strictly larger containing query takes in at least one
+adjacent point. Its minimum cannot exceed that neighbor's cost.
+Querying (x_{i+1},y_{i−1}) as strict thresholds isolates a_i while
+containing both adjacent empty boxes. Thus these n calls realize
+all available certifications together. Equality at the supremum
+suffices because no interior z attains it. Check the remaining boxes
+directly and use the same fallback. For continuous g the answer is
+2n+1. The common g is essential to this simultaneous argument.
+
+* Generic fronts versus adaptive objectives
+:PROPERTIES:
+:ID: org:01a27ccb-06cf-7768-b947-a8fd8f20a430
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+For a fixed increasing g, all failures of (L) on axis j occur at a
+countable set of coordinate values. At a failure (y,j,u) choose
+rational other coordinates q strictly between y and u there.
+The monotone section t↦g(q,t), with t in position j, has left
+supremum at y_j at most g(y), strictly below its value there.
+Its disjoint nonempty jump intervals can be labeled by rationals.
+Take the countable union over q.
+
+Every box certified by a success requires such an exceptional value
+on every axis expanded by that query, by the support argument in
+C1708. Thus for any fixed countable menu almost every front pays
+n+|U(P)|, even with adaptive selection. Precisely, exclude the
+countable coordinate hyperplanes from the space of labeled n-tuples
+and restrict to antichains. Even fewer than continuum many functions
+cannot save a call on every front. The union of their exceptional
+levels has cardinality less than continuum, so one can place any
+finite coordinate order pattern off it, keeping ties and corner counts.
+This last statement makes no measure assertion about uncountable unions.
+In particular the worst case still has order n^floor(p/2).
+
+If an objective admits failures on only one axis it can certify at
+most one corner per call. All other thresholds must agree with that
+corner and distinct maximal corners are incomparable. This gives
+the lower bound max{n,|U(P)|} even when that axis changes per call.
+
+** Unrestricted objectives, exact worst case n+1
+:PROPERTIES:
+:ID: org:01a27ccb-06cf-7768-b947-a8fc59f32764
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+Allow all strongly increasing real objectives. With R the reported
+points, use a full-box query minimizing
+
+  h(x)+1{x∈↑R},    0<h(x)<1,
+
+where h is a rescaled coordinate sum. A repetition certifies completion.
+This is the disjunctive exclusion principle in [[file:adaptive.org][the prior accounts]].
+Costs of constructing and optimizing the growing penalty are free.
+
+For the matching lower bound keep an uncountable reservoir on a
+strictly incomparable line segment inside the box, disjoint from
+reported points. Every finite completion from the reservoir remains
+compatible. Start with no reported point. If uncountably many
+reservoir points miss a query, keep those and answer using the
+reported points alone. Otherwise uncountably many are inside.
+Choose one x with uncountably many others there of value ≥g(x).
+Such a point exists because the set of real values has a countable
+coinitial subset (a minimum or a sequence approaching the infimum,
+possibly minus infinity). Answer with the better of x and the best
+matching reported point, or x if none. Retain the uncountably many
+others, discarding x. This preserves the invariant with arbitrary
+ties. After at most n calls one can still complete to both n and
+n+1 points with the same answers. Hence some n-point instance
+requires at least n+1 calls. No measurability assumption is needed.
+With n given, n hits suffice and the same reservoir argument uses
+two distinct n-point completions before n calls.
+
+The penalty family indexed by finite R has continuum cardinality.
+The exceptional-level argument therefore gives a sharp cardinality
+threshold for attaining n+1 uniformly on all unknown fronts, since
+already a singleton costs p+1 away from the exceptional levels.
