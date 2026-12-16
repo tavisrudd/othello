@@ -1,0 +1,137 @@
+#+title: C1729 • Incidence dimension and box counts • 2026-12-15 • private
+
+* Results
+:PROPERTIES:
+:ID: org:01a27d5c-f4eb-7041-8ac9-e255f4ae38c5
+:ADDED: [2026-12-15 Tue 22:39]
+:END:
+
+For the maximum edge count M(n,d) at incidence dimension at most
+d, let D=binom(n,2)−M(n,d). The parameters L and r are the
+ordinary and signed clique thresholds.
+
+| d | L | r | exact through | M up to O(1) |
+| 4 | 12 | 4 | 20 | 3n²/8 + 2n |
+| 5 | 81 | 36 | 153 | 35n²/72 + 5n/4 |
+| 6 | 2646 | 1298 | 5242 | 1297n²/2596 + 674n/649 |
+
+- [[file:matching.org][Matching induction]]. D=max(0,n−L,2(n−L)−r) throughout the
+  exact interval. The lower inequality for D holds in every
+  dimension d≥4 for every n. The proof at zero deficit also
+  simplifies [[file:../C1721/window.org][C1721]]. Use that file for the lower constructions.
+  [[file:extension.org][The one-spare proof]] records the intermediate argument.
+- [[file:coefficient.org][Sampling]]. A vertex cover of size r in the flip graph
+  gives a sharp upper estimate in the table. In all three
+  cases C1721 attains it to bounded error. Near equality
+  forces complete cross edges and bounded imbalance after
+  bounded deletions. This says nothing about the optimal
+  additive constant.
+- [[file:audit.org][Targeted comparison and coverage]]. In particular the d=4
+  expression proposed by Agnarsson is exact from 8 to 20.
+  For n≥8 the gap over t₄(n)+2n−12 is nonnegative and bounded.
+
+* Transfers
+:PROPERTIES:
+:ID: org:01a27d5c-f4eb-7041-8ac9-e25496ac8d6f
+:ADDED: [2026-12-15 Tue 22:39]
+:END:
+
+Write v for the number of sites. Use [[file:../C1715/algebra.org][the corner identity]],
+[[file:../C1715/parity.org][its five-dimensional form]] and [[file:../C1724/bayes.org][the generic partition result]].
+The maxima H of empty lower boxes give the worst minimum
+number of boxes for the generic disjoint EHVI integration
+partition in that model.
+
+  H₄(v)=M(v+4,4)−v−5 = 3v²/8+4v+O(1).
+  H₅(v)=2M(v+5,5)−6(v+5)+11 = 35v²/36+56v/9+O(1).
+
+The exact four-objective substitution works through v=16.
+In five objectives for 1≤v≤148 it gives
+
+  H₅(v)=v²+3v+1−2 max(0,v−76,2(v−76)−36).
+
+Under (L), P_d=v+H_d has respective linear coefficients
+5 and 65/9. A literal qEHVI sum multiplies the box counts by
+the number of samples and 2^q−1 before pruning. This gives
+no time lower bound for arbitrary methods. The [[file:../C1715/transfer.org][two-deletion]]
+comparison has linear slack, so these linear coefficients
+cannot be read off for those budgets.
+
+For quotient Betti maxima substitute the table into AFT (6),
+(8) as recorded in [[file:../C1717/consequences.org][C1717]] and the audit. For indices from
+2 through d the resulting linear coefficients are (2,2,1)
+at d=4 and (5/4,−5,−35/4,−7/2) at d=5. For example the last
+entry is twice 5/4 minus 6. The identities give exact values
+through the tabulated endpoints with the earlier small-n
+conventions. In six variables only β₂ is asserted here.
+
+* Independent proof dispositions
+:PROPERTIES:
+:ID: org:01a27d5c-f4eb-7041-8ac9-e25309581dbc
+:ADDED: [2026-12-15 Tue 22:39]
+:END:
+
+Fresh Astra internal mathematical referee reads, condensed
+below. Scope was correctness and exposition. Priority is
+handled separately. No changes to predecessor cards.
+
+1. [[file:../C1721/linear.org][Linear remainder]]. Accept with minor revisions. The common
+   neighborhood bounds and degeneracy argument hold, including
+   signing without a twin edge and sampling without assuming
+   independence of the success events. In exposition introduce
+   the order test and signing up front. Given a target tolerance
+   ζ, choose the finite sample size first, then ε small and n
+   large. Leave |B_j|−4ηn≥ηn, apply the bound to Y intersected
+   with the sample neighborhood, and charge singleton types
+   at most 2^{dst}|X| incident edges.
+2. [[file:../C1721/window.org][Initial interval]]. Minor revisions. The sibling constructions
+   and transposition argument check out. Adjoining J_xy is
+   legal by the outsider checks on the edges from y. Use
+   [[file:../C1717/six.org][the single-flip argument]] for connectivity. Holding x fixed
+   forces J_xy in its label whichever other representatives
+   change, also excluding a mutual swap. Prefer the new
+   induction in a future presentation.
+3. [[file:coefficient.org][Coefficient]]. Minor clarifications applied to definitions,
+   notation and dependence on the additive tolerance. No
+   gap in twin probabilities, charging or the quadratic
+   imbalance estimate. Sol independently checked the count
+   and the extension from parity to a general cover.
+4. [[file:extension.org][One spare label]]. Accept with minor clarifications, applied.
+   The fixed-label budget includes the variable member.
+   Omission preserves all reservations and the four-label
+   case needs only two distinct extensions for signing.
+5. [[file:matching.org][Arbitrary deficit]]. Accept with minor clarifications, applied.
+   The reader checked every slack change, preservation of
+   reservations, strict dominance excluding mates and the
+   deletion argument. Sol checked the witness reductions
+   during development. No transposition result is needed.
+
+* Mystery ledger • ej + tt
+:PROPERTIES:
+:ID: org:01a27d5c-f4eb-7041-8ac9-e25285d30e31
+:ADDED: [2026-12-15 Tue 22:39]
+:END:
+
+- Settled. The coefficient comes from L−r available labels
+  per transversal. Counting heavy vertices in the same budget
+  as ordinary internal edges cancels the apparent free gain
+  from making vertices universal. The cover condition alone
+  suffices for this upper estimate.
+- Settled. The initial matching obstruction survives arbitrary
+  clique deficit at cost at most two missing pairs per lost
+  clique vertex. Reserving all endpoint choices at a common
+  witness explains why the induction closes even for k=2.
+  Whether that cost is best for positive deficit is open.
+- Open. For n=L+2r+1 the loss lies in {3r+2,3r+3}. To attain
+  the smaller value the missing graph must have maximum degree
+  two, since deleting a vertex of higher missing degree violates
+  the bound at n−1. Thus only paths, cycles and isolates need
+  consideration there. First test d=4,n=21, where the choices
+  are 196 and 195 edges respectively. The stronger target is
+  exact equality in Agnarsson's expression for every n≥8.
+  In a smallest counterexample all degrees exceed the proposed
+  increment n−ceil(n/4)+2. The maximum missing degree is then
+  at most ceil(n/4)−4.
+- Open. The cover hypothesis and attaining constructions beyond
+  six require separate work. The priority gaps are in the audit.
+  No incidental findings outside this card's intended questions.

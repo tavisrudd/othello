@@ -47,7 +47,7 @@ four-order equality follows.
   e₄(n)>3n²/8+2n−13 for n≥8 gives t₄(n)+2n−12 by integrality.
   Conversely substituting n=4a+b, 0≤b<4 in that corollary gives
   the same bound. The closing paragraph suggests equality.
-  We prove this for 8≤n≤18 by substitution in the finite
+  We prove this for 8≤n≤20 by substitution in the finite
   results, with bounded additive uncertainty thereafter.
 - Partial. Felsner, [[https://arxiv.org/abs/math/0601767v1][Empty Rectangles and Graph Dimension]],
   preprint arXiv:math/0601767v1, cache arXiv:math/0601767, SHA-256

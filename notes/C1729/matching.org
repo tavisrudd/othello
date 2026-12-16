@@ -1,0 +1,112 @@
+#+title: C1729 • Arbitrary clique deficit and an exact interval • 2026-12-15 • private
+
+* The matching inequality
+:PROPERTIES:
+:ID: org:01a27d5b-9aa1-72c4-bc39-5a7c4ae0a854
+:ADDED: [2026-12-15 Tue 22:38]
+:END:
+
+Use the notation and outsider criterion of [[file:coefficient.org][the coefficient proof]].
+For a graph in d orders whose only missing edges are p disjoint
+pairs, write m for its clique number (one position per pair or
+singleton) and a=L−m for its deficit from the maximum clique.
+Then
+
+  p ≤ r+2a.
+
+This replaces the one-spare-label case of [[file:extension.org][the first extension]].
+At a=0 it also replaces the original transposition argument in
+[[file:../C1721/window.org][C1721]]. No flip graph or parity hypothesis is needed for this
+upper bound.
+
+Some singleton positions may be marked. Each marked vertex f
+has b_f≥2 reserved labels, distinct maximal intersecting families
+containing all its wins against every other remaining vertex,
+including both ends of each pair. Write F for the marked set.
+Use the adjusted slack
+
+  A = L−m−∑_{f in F}(b_f−1).
+
+It is nonnegative. In any transversal the reserved labels
+and one extension per unmarked representative are all distinct
+by opposite comparisons. We prove p+|F| ≤ r+2A by induction
+on p. With no pairs, two distinct extensions at each marked
+vertex give a signing on F. They differ on a complementary
+split, so each win meets both sides. The conclusion follows.
+All reductions retain prior marks and labels. Dropping vertices
+removes constraints and adding an edge changes no comparison.
+
+** Witness reductions
+:PROPERTIES:
+:ID: org:01a27d5b-9aa1-72c4-bc39-5a7b74344fdc
+:ADDED: [2026-12-15 Tue 22:38]
+:END:
+
+A vertex z outside a missing pair xy witnesses it if J_zx and
+J_zy are disjoint, equivalently z lies below the coordinatewise
+maximum of x and y. Marked vertices cannot witness any pair.
+An unwitnessed pair can be made an edge, decreasing p by one
+and A by one. If a pair has just one witness and that witness
+is paired, delete the witness and add the edge. Its mate remains
+a singleton. This decreases p by two and A by one. Both moves
+give the claim from induction.
+
+If a vertex z witnesses k≥2 pairs, omit all k pairs, drop z's
+mate if present and mark z. Reserve 2^k labels there. For each
+choice of one endpoint of every omitted pair, extend the wins
+against the chosen endpoints together with all wins against
+other retained vertices. Any two targets are adjacent except
+possibly retained mates, and z witnesses no remaining pair
+(take k to count all pairs it witnesses). Thus the wins
+intersect pairwise. Distinct choices give distinct extensions
+because the wins against opposite endpoints are disjoint.
+Now p+|F| drops by at most k and A drops by 2^k−1−k, at least
+k/2 for k≥2. Again induction suffices.
+
+We may now assume every vertex witnesses at most one pair and
+every pair has a witness. If a pair has two witnesses u,v,
+these cannot be mates. Otherwise any witness of uv lies below
+their coordinatewise maximum and hence below the maximum of
+the original pair. Neither original endpoint can lie there
+below the maximum of u,v, which is strictly smaller on every
+axis by strict orders. Thus this witness would witness two
+different pairs. Omit the original pair, drop the mates of
+u,v if any and mark both. Reserve two labels at each by the
+same endpoint choices as above. The two sets of labels are disjoint by the
+comparison between u and v. Here p+|F| drops by at most one
+and A drops by one.
+
+The only remaining case has one unmarked singleton witness per
+pair, all different. They form a clique with F. Each witness
+has two extensions against that clique by adjoining either win
+against the endpoints of its pair. Therefore the whole clique
+is signable and p+|F|≤r. This completes the induction.
+
+* Loss and exact range
+:PROPERTIES:
+:ID: org:01a27d5b-9aa0-7356-9bcc-ecf98185f1a5
+:ADDED: [2026-12-15 Tue 22:38]
+:END:
+
+For any graph in d orders on n vertices, with loss D equal to
+its number of missing edges,
+
+  D ≥ max(0, n−L, 2(n−L)−r).
+
+The middle bound follows by deleting one vertex per missing
+edge. For the last bound, repeatedly delete a vertex missing
+at least two edges. Each step decreases the proposed right
+side 2(n−L)−r by two and costs at least two in loss. At the
+end only a matching is missing. There n=m+p and D=p, so the
+claim is exactly the matching inequality.
+
+For d=4,5,6 equality holds through n=L+2r. Use the clique and
+the two- and three-vertex paths of [[file:../C1721/window.org][C1721]] through L+r. At
+n=L+r+s with 0≤s≤r take s paths on four vertices and r−s
+on three, joined across parts and to the L−2r universal
+vertices. The paths contribute 3s+r−s=r+2s missing edges.
+Thus the proved intervals end at 20, 153 and 5242.
+
+At n=L+2r+1 equality in the displayed bound would require
+further analysis. The construction with one five-vertex path
+loses one more edge than this lower bound.
