@@ -1,0 +1,103 @@
+#+title: C1733 | Referee report on the ray class presentation
+#+date: 2026-12-16
+
+Cold read of ray.org, blob 336770a7a4ec195bbc444644b273846be74e6bdf.
+Model gpt-6.3-astra verified in turn_context for run
+01a27f6b-c8cf-7ec3-9110-3895a3bbff89. I assume lines.org and the
+referenced detector and Frobenius inputs.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c43d5aa694b2
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+The author presents the rational strict residual group by one
+equivariant ray dual. A Chebotarev argument detects failure of descent
+to the sextet by ordinary prime classes. A local dimension comparison
+replaces a crystalline condition by conductor at most 86.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c43c8a9a82aa
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+The practical gain is that a finite list of primes can certify a zero
+upper bound without matching line labels. A nonzero answer for a
+truncated list would be inconclusive. The note makes no claim to
+have computed this quotient or resolved the rank question.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c43bc5942bf4
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+I checked the cubic table at 29. Seven nonzero squares occur in each
+half and x=4 is the only zero. This gives 30 points including infinity.
+Height two gives the indicated valuation and transitive tame inertia.
+The twist remains transitive since 151 is prime to 840. The normalizer
+quotient has order two and Frobenius acts by the nonidentity power 29,
+so the remaining local extension is unramified quadratic.
+
+I checked [[https://www.comm.tcu.ac.jp/~shinh/rametalep/rametalep.pdf][Hattori, introduction, p. 1]]. The paragraph on crystalline
+torsion covers the required generality and gives Serre threshold
+5/28 after shifting by one. Tame scaling gives 150. Multiplication
+by 29 pairs the six weights as (1,29), (57,-27), (85,-55) modulo
+840. The repeated first pair costs only one dimension since every
+element in grade 29 lifts from a 29th power modulo depth 30.
+Thus the three independent finite dimensions exhaust the allowed
+space. Saturation, absence of local residual invariants and norm
+surjectivity at every unit depth justify the two changes of coefficients
+and field in this argument.
+
+For trace 14 the cube trace is 5, satisfying t²+t−1=0 modulo 29.
+The original trace fails that equation, giving order 15. The quotient
+has two fixed weights and the sextet has none. The norm operator maps
+onto the fixed plane since 15 is invertible. For order seven the four
+fixed weights likewise suffice, and a nontrivial eigenvalue on each
+fixed line forces the norm sum there to vanish. At the detectors the
+orders divide 28, so passage to the indicated power loses no
+coinvariants. These arguments establish both directions of the sieve.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c43ab1db5582
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+The separation of descent, tame structure and conductor makes the
+logical dependencies clear. The early distinction between the exact
+presentation and a finite certificate should be retained.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c4393567b007
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+None within the stated hypotheses.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c4383716b657
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+- Specify that the valuation quotient splits equivariantly by
+  semisimplicity. A chosen uniformizer need not itself be invariant.
+- At the Chebotarev step, mention that conjugation transports the
+  cocycle value on the fifteenth power linearly because this power
+  acts trivially. This makes the independence of prolongation immediate.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f6c-e3e8-76bd-9270-c437b793bd39
+:ADDED: [2026-12-16 Wed 08:16]
+:END:
+
+Accept as a private reduction with optional clarifications. The local
+dimension argument supplies sufficiency and the global sieve detects
+every nonzero obstruction. A numerical conclusion still requires a
+separate certificate.
