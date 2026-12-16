@@ -12,9 +12,9 @@ I find the proposed derived passage in =model.org= (version
 from lines 250–354 is the *formal* expression of (6) in marked
 relations, equivariant away from p, linear in the adjoint test.
 A numerical equality on lifted classes or even an equality on
-all finite cohomology would leave an obstruction. I have checked
-the use of that expression, not independently rederived the
-principal series generation and Bruhat calculation supplying it.
+all finite cohomology would leave an obstruction. The second
+pass below also checks the principal series generation, flag
+counts and formal elimination supplying the expression.
 This audit also takes the concentration, model and trace-lattice
 inputs of C1699 and =sym5-fano-selmer= as given.
 
@@ -219,3 +219,193 @@ Construction 5.4.6, Lemma 5.6.2 and Theorem 5.7.7(1).
 The cone argument is an internal deduction. The source does
 not assert this finite Hecke conclusion. No nonzero definite
 mixed evaluation or density result follows from the audit.
+
+* Second pass on the local algebra
+:PROPERTIES:
+:ID: org:01a27cbe-5a87-740d-b2c4-dbc9eb86561d
+:ADDED: [2026-12-15 Tue 19:46]
+:END:
+
+I find no defect in =model.org:126–354= at =6aa9f28df=.
+I use the normalized Satake and determinant input of
+=sym5-fano-selmer/sections/06c-incidence.tex:23–32,300–310=
+and its marked geometric identities at lines 335–456.
+Here p is the moving residue prime. It has order 28 modulo
+29. The check is over the split coefficient DVR and passes
+to every indicated finite precision.
+
+** Integral spherical generation
+:PROPERTIES:
+:ID: org:01a27cbe-5a87-740d-b2c4-dbc80191f686
+:ADDED: [2026-12-15 Tue 19:46]
+:END:
+
+The determinant at q has one vanishing factor among the six
+linear factors on reduction. As the roots are p times the
+normalized entries and the entries occur in reciprocal pairs,
+one may choose χ₃=χ(t₃⁰) congruent to p⁻¹ through the full
+precision. This uses distinct residual entries. With tⱼ⁰
+scaling eⱼ by p⁻¹ the half-modulus is p^(2(3−j)+1).
+Each later pair contributes two powers, the earlier pairs
+cancel and the long root contributes one. Consequently t₃=1
+in the coefficient quotient.
+
+For the input induction use ζ=χ⁻¹. On the rank-one root
+subgroup the upper unipotent integral has unit-ball term
+one. Triangular factorization on the shell of radius Q^j
+gives half-modulus Q^(−j) times ζ(α∨(p))^j, with integral
+torus and compact factors. The shell measure is
+(1−1/Q)Q^j. For the swaps Q=p² and the calculation is over
+the unramified quadratic field. The final reflection is the
+split rank-one calculation with Q=p. This yields the factor
+(1−x/Q)/(1−x), x=ζ(α∨(p)). For a locally constant section
+the compact term is constant on sufficiently distant shells,
+so the same geometric tail gives rational continuation.
+Composing on a reduced word gives the inversion product.
+
+For a long root x=χⱼ because α∨(p) is the inverse of tⱼ⁰.
+At the exceptional root the numerator is therefore 1−p⁻²
+on reduction. Using χ for the input instead would make it
+zero. All other long arguments avoid 1 and p. For short
+roots the exponents of products and ratios up to sign are
+2,4,6,8 relative to the stated generator, whereas p² has
+exponent ±10. Thus every denominator and numerator is a
+unit. No integral continuation of general intertwining
+operators is needed for this computation.
+
+Write N₀ for the integral upper unipotent and J for the
+upper Iwahori. For strictly contracting diagonal t the
+representatives are n t with n running through N₀ modulo
+t N₀ t⁻¹ on the right, by Iwahori factorization. There
+are δ(t)⁻¹ terms. Evaluation at 1 therefore has eigenvalue
+δ(t)^(−1/2)ζ(t) for the sum of right translations. The
+intertwining functionals give the Weyl conjugates over
+characteristic zero, all nonzero by the spherical calculation.
+The open contraction cone generates the full translation
+lattice by taking differences of sufficiently deep points.
+The 48 characters are distinct even on reduction, since
+the six reciprocal entries are distinct. Hence these
+functionals form a basis on J-invariants by Bruhat. For
+each other character a separating t gives a linear factor
+in the corresponding sum, normalized by an eigenvalue
+difference which is a unit. Multiplying gives the desired
+integral projector. The diagonalization is only used over
+characteristic zero.
+
+For clarity let f be the section supported on B w₀ N₀
+with value one at w₀. At w₀ n(y) a summand from n(x)t
+can be nonzero only if n(y)n(x) belongs to t N₀ t⁻¹.
+There is precisely one such representative for n(y) in
+N₀ and none otherwise. Outside the open Bruhat cell there
+are none since the translating elements belong to B.
+The factor for that one term is δ(t)^(−1/2)(w₀ζ)(t).
+This verifies the right eigenline independently of the
+intertwining calculation. The longest intertwining integral
+at 1 on f equals one by the volume of N₀. Thus the projected
+spherical vector is a unit times f.
+
+Right translation by t alone cuts the patch down to
+t N₀ t⁻¹ up to a unit. Its right cosets and the analogous
+cosets for powers of a fixed strictly contracting t give
+arbitrarily fine finite partitions of N₀. Translates of the
+patch cover the compact flag space. Disjointify a finite
+cover by clopen subsets, then subdivide within each patch
+until the section in that chart is constant. The transition
+factors are units. This gives integral generation, including
+sections not fixed by J.
+
+** Integral pairing and the formal calculation
+:PROPERTIES:
+:ID: org:01a27cbe-5a87-740d-b2c4-dbc78c916a27
+:ADDED: [2026-12-15 Tue 19:46]
+:END:
+
+For the volume check, any compact subgroup preserves a
+lattice in the six-dimensional space over the unramified
+quadratic field, by taking the span of the orbit of one
+lattice. Reduction has pro-p kernel and finite image in
+GL₆ over the residue field of size p². None of p^(2j)−1
+for 1≤j≤6 is divisible by 29. Thus compact open indices
+and Haar volumes relative to the circle compact are units.
+The pairing between opposite inductions on a compact
+congruence quotient pairs corresponding cells with their
+unit volumes. An invariant functional factors through
+averaging at that level, giving the smooth dual statement.
+
+The adjoint construction only needs an equivariant map
+from the definite functions to the output induction whose
+spherical value is the counting functional. It requires
+neither surjectivity nor an idempotent decomposition on
+reduction. The characteristic-zero map from the input
+induction sending its spherical vector to g exists by
+the spherical copy and unitary splitting in the cited
+paper at lines 458–495. The reciprocal Weyl parameters
+allow the chosen orientation. Integral generation shows
+that its values on an integral section are integral sums
+of translates of g. Thus they descend to the coefficient
+field and reduction is legitimate, including for a
+nonprimitive g. All cell formulas use fixed operations
+at p, linear in g. Neat counting and compact volume at p
+are compatible with both summing and lifting away marks.
+No away index is inverted.
+
+** Independent reconstruction of the flag equation
+:PROPERTIES:
+:ID: org:01a27cbe-5a87-740d-b2c4-dbc6621d8d03
+:ADDED: [2026-12-15 Tue 19:46]
+:END:
+
+Use the standard circle M₀ and the bullet Λ spanned by
+p⁻¹eᵢ,fᵢ. At the circle a coordinate maximum uses one
+vector from each pair. On each edge the remaining binary
+quotient gives a fixed positive choice and p negative
+choices in one upper orbit. Thus the deviations from d/u
+have ratio −1/p moving from positive to negative. For
+a bullet maximum with positive set S, its inverse image
+in Λ has basis p⁻¹eᵢ,p fᵢ for i in S and eᵢ,fᵢ otherwise.
+This is the image of M₀ by the stated diagonal. Pulling
+pΛ back by its inverse gives negative choices exactly on
+S. The a-value therefore has the multiplier ∏ tᵢ over S
+on both the constant term d/u and the deviation
+(−1/p)^|S| A.
+
+In the bullet frame eᵢ'=p⁻¹eᵢ,fᵢ the common mark for
+the positive third line has last pair e₃',p f₃. The
+reflection preserving it exchanges e₃' with p f₃.
+It factors as t₃⁰ times the ordinary third swap in that
+frame. Thus b₊₃=t₃ b₋₃. The all-positive maximum and
+the one switching only the last pair each have p⁴ lines
+with last chosen position nonzero. Their earlier lines
+agree. This justifies the cancellation after division by
+p⁴ and specialization t₃=1.
+
+For either specified last line the remaining quotient
+has two hyperbolic pairs. The fixed positive plane gives
+one choice. Of the planes meeting it in one line, the
+first coordinate line gives p choices of complement and
+the other p² lines give p³ choices in total. These are
+respectively the cells +− and −+. The transverse graphs
+are parametrized by skew-Hermitian two-by-two matrices
+and number p⁴. Hence in c₊₃−c₋₃ the constant contributions
+cancel and the coefficient of A is
+
+  (−1/p−1)(t₁t₂/p² − t₁ − p²t₂ + p⁴)
+  = (−1/p−1)(p³−t₁/p)(p−t₂/p).
+
+The last two factors are p³(1−pχ₁) and p(1−pχ₂).
+All three are units. This proves (5) over R without
+division by the exceptional factor 1−pχ₃.
+
+Finally run this elimination on the formal symbols. Fix
+a spanning tree of the eight circle cells so each other
+deviation is expressed in terms of A and the seven edge
+errors. The last comparison solves for A in terms of
+those errors and the two bullet errors by the unit just
+computed. The h symbols in these two errors cancel.
+Reconstructing each cell and summing the adjacent marks
+then gives (6) as a linear combination of the original
+errors by C'P=I^∘. All reconstructions use translations,
+linear combinations and unit denominators at p, so the
+formal coefficients have the away naturality needed for
+the earlier cone check. This does not establish a nonzero
+global mixed evaluation.
