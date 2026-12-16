@@ -74,3 +74,50 @@ These tests lower-bound r. To certify an upper bound
 on a requires control of *all* ideals modulo principal
 relations and A, including primes outside any tested
 sample.
+
+* Avoid constructing J at every good prime away from p
+:PROPERTIES:
+:ID: org:01a27f93-8094-76df-bd43-00a817078084
+:ADDED: [2026-12-16 Wed 08:58]
+:END:
+
+Fix a geometric labelling by the twisted vectors and
+write g for Frobenius in G. The entire block modulo p
+is the restriction to g-invariants of
+\[
+          S^*: (I_{\rm lines}')^*\longrightarrow I_{\rm lines}^*
+\]
+where I with subscript denotes the function module
+of lines.org. Indeed at an unramified prime an ideal
+basis vector corresponds to the sum of the geometric
+embeddings in its Frobenius orbit. These orbit sums
+remain a basis for invariants even if p divides the
+orbit length. Pullback and pushforward on geometric
+points give ideal extension and norm on orbit sums,
+since the number of preimages within an orbit is the
+relative residue degree.
+
+More explicitly the geometric vector for the coset
+hH maps to h acting on evaluation at the first vector
+in the dual of the line module. This factors through
+the scalar projection since the field action on primes
+is inverse right translation on embeddings, and the
+Borel acts on evaluation by inverse theta. It gives an
+isomorphism there by the 30 independent evaluations.
+Use the same description for H'. Above the identity
+coset H' the correspondence gives the sum over
+\(n(t)w^{-1}H\), since the map from J to the U' side
+on cosets sends hT to hwH'. This is precisely the
+transpose bracket formula at the first vector, with
+the sign accounted for by inverse w. Equivariance
+gives the whole matrix.
+
+When g has order prime to p, taking invariants is
+exact, so the only test is vanishing of the orbit
+sum functional on the six monomials of M. The block
+cokernel is \((M^*)^g\). In particular acyclic
+semisimple support costs nothing. For arbitrary g
+use the two 30-dimensional invariant spaces and solve
+the restricted map directly. This shortcut requires
+consistent labels within q for a mixed relation,
+with no common choices across different q.

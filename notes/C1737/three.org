@@ -121,7 +121,17 @@ the integral identity on elements. No evaluation in J
 is needed for this part.
 
 Here are details to separate this from any global
-surjectivity assertion. On local multiplicative groups
+surjectivity assertion. With completions at the unique
+primes understood, local Shapiro followed by Kummer gives
+\[
+ H^1(\mathbf Q_p,I')\simeq H^1(K_p,\theta')
+    \simeq e_\theta(U_p^\times/U_p^{\times p}),
+ \qquad
+ H^1(\mathbf Q_p,I)\simeq H^1(K_p,\theta)
+    \simeq e_{\theta'}(U'_p{}^\times/U'_p{}^{\times p}).
+\]
+Here \(D(d)\) denotes determinant and standalone D the
+three-dimensional quotient. On local multiplicative groups
 use the product of the norms over all completions of J
 above p. Both legs are unramified, so B preserves the
 depth-86 congruence and descends to D. On full local
