@@ -1,0 +1,104 @@
+#+title: sym5-fano-family · the exact lattice over the realizing field
+#+date: 2026-12-15
+
+* Result
+
+Compare papers/sym5-fano-family/sym5_fano_family.tex:79–89 and
+1254–1256 at cd00bc8a0. The proof of
+=TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent=
+constructs one field K of degree s⁶ before quantifying over α,β.
+In the original integral basis the combination becomes integral
+over K exactly when
+
+  ‖α p^a‖ ≤ 1   and   ‖β p^d‖ ≤ 1.
+
+Equivalently its coefficients in the divided basis belong to the
+valuation ring. The forward implication allows arbitrary rational
+coboundaries. The reverse implication supplies a continuous integral
+cocycle with equality before passing to cohomology.
+
+* Relation to the manuscript
+
+The manuscript applies the lower bound to the lattice generated
+by an additional direction. Here the same joint image rules out
+extra directions by direct evaluation.
+
+1. =Combination.rational= forms the combination of the two original
+   restricted representatives. =Combination.Integral= tests its
+   rational cohomology class. =value_mem= uses =fixed_fraction= to
+   kill the coboundary on the full linear kernel C.
+2. In =Combination.necessary= test the values (p^a x,0) and (0,p^d x)
+   separately for arbitrary x in T. Joint attainment puts both tests
+   in C and in the simultaneous zero stabilizer. Thus each scaled
+   coordinate preserves the lattice.
+3. =Multiplier.norm_le_one= works in every positive finite free rank.
+   A multiplier γ of norm greater than one would give a basis
+   vector as γ⁻¹ times a lattice element. Its coordinate 1 would
+   then have norm less than one.
+4. =Witness.sufficient= combines the continuous representatives
+   with the two scaled coefficients. =Witness.integral= forgets
+   continuity. =ExactLattice.criterion= proves both directions at
+   the stabilizer, and the final result takes the field and its
+   fixing subgroup from =Sharp.sharp_degree=.
+
+Global compatibility of the lattice inclusion with p-adic integer
+scalars and continuous addition on T are explicit here. An additive
+map alone already handled natural powers in C1709. Actual arithmetic
+specialization, comparison of the plane and classes, and the adapted
+basis and its index are external. Both selected passages remain
+fragments. This is not a formalization of the whole paper.
+
+* Review and replay
+
+Guarded runs beginning 20261216- were 034000-50695cbd (multiplier),
+034138-b1fbbcf9 (necessity), 034228-f9a553ef (continuous witnesses)
+and 034254-7167d4ec (exact criterion). The first aggregate was
+034315-b217193f. A section variable warning led to moving IsGalois
+from the criterion to the theorem constructing the field. The final
+leaf 034341-6b7d2def and aggregate 034357-5fc0a993 passed. All 51
+older type and axiom pairs persisted. The inventory has 62 declarations.
+Only the diagonal obstruction is axiom-free. The other 61 use exactly
+propext, Classical.choice and Quot.sound. No project axioms.
+
+Sol and Terra passed the four leaves at e3ef58c28 with the IsGalois
+change committed in bb8ea65d2. Terra integrated the second passage
+and controls at cd00bc8a0. Fable's fresh journal review recommended
+acceptance with one optional clarification, applied to the README
+at e4dd65b27. The transvection acts originally in dimension two.
+Its symmetric fifth action has the required fixed line. These reviews
+were by source inspection.
+
+From the paper directory after the guarded README command, select
+the fresh audit stdout as AXIOM_LOG.
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+Clean archive replay 20261216-034522-92c62372 used cd00bc8a0
+(companion and TeX only, no .lake) with --foreground 45,
+--quiet-wait 240 and queue await. Required pinned cache restoration,
+both builds, aggregate trace, both comparison modes, both reader views
+and all 21 test groups passed. The manuscript hash remains
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+Both Make targets passed against this log at e4dd65b27. Only the
+transvection clarification changed in the package after the archive.
+
+* Mystery ledger
+
+The ej + tt pass tested the possibility of cancellation and the
+quantifier order after acceptance.
+
+- Settled. Independent coordinate tests in the full kernel rule out
+  cancellation, including mixed coordinates and zero exponents. The
+  field is chosen before the rational pair. Neither the field nor
+  the index depends on the tested coefficients.
+- Settled. The norm argument uses just one primitive vector. No
+  application of the index theorem to arbitrary larger lattices is
+  needed. This explains the additional scalar compatibility input.
+- The index identity and adapted basis are the next gap, assigned to
+  [[file:../C1716/index.org][C1716]]. After that, transport the full joint image by evaluation
+  of a linear family of cocycles on the two bases. The arithmetic
+  construction of the family remains external. No further mystery
+  within the coordinate proof and no incidental discovery.

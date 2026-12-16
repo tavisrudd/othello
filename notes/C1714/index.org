@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1714
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Complete the last inference in thm:division-degree in the chosen elementary-divisor coordinates using C1713.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 20:39]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 20:54]
+  Note: One field realizes precisely the given lattice in adapted coordinates. Clean replay, 62 signatures and named reviews passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,10 +46,15 @@ Identify the exact integral lattice over the stabilizer field in sym5-fano-famil
 
 Own notes/C1714 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Identify the exact integral lattice over the stabilizer field in sym5-fano-family
+* DONE Identify the exact integral lattice over the stabilizer field in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27ce4-3a8e-74fe-b863-bf70221a524a
 :ADDED: [2026-12-15 Tue 20:27]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:54] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 At sym5_fano_family.tex:1254–1256 show exactly which rational
@@ -53,20 +62,22 @@ combinations of the two basis directions become integral over
 the field built in [[file:../C1713/index.org][C1713]]. Retain the elementary-divisor coordinates
 as input and spell out the difference from the paper's index proof.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+- [X] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
   Work in the pinned TavisRudd.Papers.Sym5FanoFamily companion.
-- [ ] Express integrality by equality of rational H¹ classes. Require
+- [X] Express integrality by equality of rational H¹ classes. Require
   the lattice inclusion to respect p-adic integer scalars explicitly.
   Use joint image on the full kernel to isolate each divided direction.
   Include the argument forcing the multiplier into the valuation ring.
-- [ ] Conversely combine the divided representatives continuously.
+- [X] Conversely combine the divided representatives continuously.
   Derive the exact criterion and field degree with no assumption that
   equality of lattices or an upper bound on further directions holds.
-- [ ] Guarded leaves, aggregate, clean replay. PaperFacing and
+- [X] Guarded leaves, aggregate, clean replay. PaperFacing and
   Verification.AxiomAudit, exact types and axiom lists. Apply
   notes/formal-annotation-conventions.md and test passage drift.
   Retain fragment status and document the arithmetic inputs.
-- [ ] Sol and Terra review the frozen proofs. Resolve and recheck.
+- [X] Sol and Terra review the frozen proofs. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681.
   Document validation, review dispositions, ej + tt and mystery
   ledger. c check and commit.
+
+[[file:2026-12-15-exact.org][Exact criterion for all integral directions]].
