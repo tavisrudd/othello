@@ -1,0 +1,93 @@
+#+title: sym5-fano-family · simultaneous residual translations
+#+date: 2026-12-15
+
+* What is proved
+
+At a7292e388 the proof of thm:division-degree in
+papers/sym5-fano-family/sym5_fano_family.tex defines C at lines
+1218–1220 and makes the residual argument at lines 1230–1235.
+All declaration names below have the prefix
+=TavisRudd.Papers.Sym5FanoFamily=. The two new modules are
+LinearAlgebra/Separation.lean and PaperFacing/Joint.lean.
+
+=Joint.full_image_of_independent= gives, for each x,y in the residual
+space, one n in ker q with s(n) = x and t(n) = y. Use q the quotient
+by the kernel of the action on the full Tate module, even though
+s and t have residual coefficients. The assumptions are an odd prime,
+trivial kernel action, the central image of an element acting by −1,
+irreducibility with scalar commutant, and independence of the two
+classes in ordinary first cohomology.
+
+1. Mathlib's linearIndependent_fin2 puts the second class first in
+   the argument. It gives [t] ≠ 0 and a[t] ≠ [s] for every a.
+   The one-class theorem from [[file:../C1698/index.org][C1698]] makes t onto on C.
+2. =Joint.paired_conjugation= realizes the group action on both
+   coordinates with the same conjugate in C. Consider the values of s
+   on elements in C where t vanishes. This additive subgroup is stable
+   and over the prime field is a subspace.
+3. If the subgroup is zero, s factors through t. In
+   =Separation.scalar_of_kernel_le= a section of the first projection
+   defines the map. Kernel containment makes it independent of the
+   chosen lift. It is additive, hence linear, and commutes with the
+   action. Therefore s = a t on C. The equivalence in
+   =Restriction.class_eq_iff_agree= contradicts independence.
+4. Otherwise irreducibility makes the subgroup everything.
+   =Separation.joint_surjective= chooses n with t(n) = y and adds
+   an element with t-value zero and s-value x − s(n). The output
+   restores the original order. The kernel need not be abelian.
+5. =Separation.diagonal_obstruction= checks that surjectivity of each
+   projection alone would have been insufficient.
+
+* Inputs and proof comparison
+
+The paper invokes semisimplicity and Schur's lemma for two copies of
+an absolutely simple module. Only one copy must be irreducible in
+the formal proof. =Separation.scalar_of_fixed_line= derives the scalar
+commutant from the full fixed space of one element being a line.
+Indeed any commuting map preserves that line, and its eigenspace for
+the resulting scalar is nonzero and stable. =Joint.full_image_of_fixed_line=
+then needs only irreducibility and the fixed-line data in place of
+the scalar commutant.
+
+In the paper a transvection has a single Jordan block of size six
+(lines 1076–1085). The geometric and specialized monodromy, existence
+of that element and the central lift, independence after specialization,
+basis change and continuous comparison remain arithmetic or comparison
+inputs. The argument establishes simultaneous residual image under
+these hypotheses. The closed image, integral lift and field-degree
+conclusion remain external. The two selected rows stay fragments.
+Only thm:division-degree changed. The manuscript is unchanged.
+
+* Review and verification
+
+Sol and Terra reviewed af7525bfe against the paper. Both accepted
+the projection order, kernel, scalar criterion and limitations.
+Terra checked and refreshed the division row at a7292e388. Fresh
+Fable's cold journal report at a7292e388 recommended acceptance
+as scoped, with no major comments. The suggested explanation of
+basis change and forgetting continuity was added at 4a21db1a1.
+These comparisons remain outside Lean. They are valid because
+reduction preserves invertibility and an ordinary degree-one
+coboundary for a continuous action is already continuous.
+
+The guarded queue ran each leaf before the aggregate. Runs
+20261216-021102-c1e0f98d and 20261216-021148-14bc8efd checked
+Separation and its fixed-line extension. Run 20261216-021228-cb9abbc2
+checked Joint. Run 20261216-021252-bc5e6b10 built PaperInterface
+and Verification.AxiomAudit, including the aggregate gate. All
+nine former types and axiom lists survived. Of sixteen reviewed
+declarations, the diagonal needs no axioms and the other fifteen
+use only propext, Classical.choice and Quot.sound. No project axiom.
+
+Use the lean/README.md guarded replay from the repository root. From
+the paper root, with AXIOM_LOG the absolute path to complete successful
+audit stdout, run
+
+#+begin_src sh
+make -C lean formal
+make -C lean formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+Both Make targets and seven test groups passed, including tests for
+changed hypotheses and assignment of a new terminal to the wrong row.
