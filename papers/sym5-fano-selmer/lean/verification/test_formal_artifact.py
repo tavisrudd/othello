@@ -122,6 +122,11 @@ class Correspondence(unittest.TestCase):
                 f"'{k}' does not depend on any axioms" for k, v in axioms.items()]
         rows.extend(f"@{k} : {v}" for k, v in types.items())
         self.assertEqual(self.run_check({log: "\n".join(rows)}, log), "")
+        for diagnostic in ["error: failed", "AxiomAudit.lean:5:0: error: failed"]:
+            self.assertIn("error diagnostic", self.run_check({log: "\n".join(rows + [diagnostic])}, log))
+        for query in ["#check @", "#print axioms "]:
+            line = next(l for l in audit.AXIOM_AUDIT.read_text().splitlines() if l.startswith(query))
+            self.reject(audit.AXIOM_AUDIT, line, "/-!\n" + line + "\n-/", "terminal mismatch")
         rows[-1] += " → False"
         self.assertIn("elaborated type mismatch", self.run_check({log: "\n".join(rows)}, log))
         self.reject(audit.AXIOM_AUDIT, "#check @", "-- #check @", "terminal mismatch")

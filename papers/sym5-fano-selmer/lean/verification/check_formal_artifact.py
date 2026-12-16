@@ -482,6 +482,8 @@ def expected_types() -> dict[str, str]:
 
 def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
     text = path.read_text(encoding="utf-8")
+    if re.search(r"(?im)^(?:.*?:\s*)?(?:error|fatal error|panic):", text):
+        fail("error diagnostic in audit output")
     result: dict[str, tuple[str, ...]] = {}
     pattern = re.compile(
         r"'([^']+)' (does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
@@ -531,15 +533,14 @@ def main(argv: list[str] | None = None) -> None:
     extras = set(sources) - set(interface_sources) - {AXIOM_AUDIT, SOURCE_ROOT / "PaperInterface.lean"}
     if extras:
         fail(f"unregistered Lean modules: {sorted(extras)}")
-    audited = set(
-        re.findall(r"(?m)^#print axioms\s+(\S+)\s*$", AXIOM_AUDIT.read_text(encoding="utf-8"))
-    )
-    audit_text = AXIOM_AUDIT.read_text(encoding="utf-8")
+    raw_audit = AXIOM_AUDIT.read_text(encoding="utf-8")
+    audit_text = re.sub(r"/-!.*?-/", "", raw_audit, flags=re.DOTALL)
+    audited = set(re.findall(r"(?m)^#print axioms\s+(\S+)\s*$", audit_text))
     if len(audited) != len(re.findall(r"(?m)^#print axioms\s+", audit_text)):
         fail("repeated axiom query")
-    if audit_text.splitlines()[0] != "import TavisRudd.Papers.Sym5FanoSelmer.PaperInterface":
+    if audit_text.splitlines()[:1] != ["import TavisRudd.Papers.Sym5FanoSelmer.PaperInterface"]:
         fail("axiom audit does not import the reviewer interface")
-    queries = re.sub(r"/-!.*?-/", "", audit_text, flags=re.DOTALL).splitlines()[1:]
+    queries = audit_text.splitlines()[1:]
     if any(line.strip() and not re.fullmatch(r"(?:#print axioms |#check @)[\w.]+", line) for line in queries):
         fail("unexpected command or terminal mismatch in axiom audit")
     typed = re.findall(r"(?m)^#check @([\w.]+)$", audit_text)
