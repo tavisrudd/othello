@@ -1,0 +1,117 @@
+#+title: C1733 | A two-sided test from two finite tables of scalars
+#+date: 2026-12-16
+
+* Inputs
+:PROPERTIES:
+:ID: org:01a27f56-9c9f-728e-8489-9817d2dbbd3b
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Use [[file:bound.org][the finite split list]] at \(b=1\), with first
+minuscule operators \(T_i\). Use the dimension N from
+[[file:count.org][the count]], the target values \(\alpha_i\) from the
+elliptic curve and the unramified O of [[file:separator.org][the partial test]].
+Write \(T^a\) for the word with multiplicities a and
+\(|a|\) for its total length. Request exactly the following
+two types of scalars on one dyadic character.
+
+1. \(\operatorname{Tr}_V(T^a)\bmod 29^{34}\), \(1\le |a|\le N\).
+2. \(\mathcal L(T^a)\bmod29\), \(0\le |a|\le2N-1\), using
+   the fourth power of the label difference with the
+   actual vertex bracket on both sides as in [[file:projector.org][the socle test]].
+   Here extend the formula for the functional to the full
+   space by inserting the character projector alone.
+
+Repeated factors may be replaced by distinct primes
+using the copies of bound.org at the precision of the
+table. Choose lifts of the original labelled Frobenius
+elements in the larger normal field, or compute a Frobenius
+there at the original prime. For the ordinary trace one
+can also always insert the fresh third factor divided
+by 20 at precision 34. Thus [[file:separator.org][the centralizer argument]]
+and [[file:mass.org][the mass formula]] keep all ordinary centralizer
+dimensions at most three. The relative table uses only
+the zero-stabilizer-rank part of [[file:divisors.org][the rational matrix sum]].
+No copying is needed if repeated factors are convenient.
+
+* Ordinary multiplicity n
+:PROPERTIES:
+:ID: org:01a27f56-9c9f-728e-8489-9816f69caa5d
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+With independent indeterminates \(X_i\), compute
+\[
+  D(Z)=\det(Z-\sum X_i T_i)\bmod29.
+\]
+To obtain D use the first N power traces of the pencil
+by multinomial expansion from table 1. Lift these traces
+arbitrarily to integral polynomials. The coefficients
+through degree N of
+\[
+  \exp\left(-\sum_{j=1}^N t^j
+     \operatorname{Tr}((\sum X_iT_i)^j)/j\right)
+\]
+computed exactly and then reduced give the reversed D.
+Indeed the error in the exponent has every coefficient
+in \(29O[X]\) since \(v_{29}(j)\le33\). Its exponential
+is 1 modulo 29 by \(v_{29}(l!)<l\) for positive l.
+This avoids cumulative precision loss from Newton divisions.
+
+Put \(u=\sum X_i\bar\alpha_i\). Take n equal to the
+multiplicity of \(Z-u\) in D over the rational function
+field. Simultaneous triangularization over an algebraic
+closure of the residue field gives one linear factor for
+each composition factor of V modulo 29. Distinct tuples
+are distinct linear forms. Thus n is exactly the rank
+of the target summand PV. There is no requirement that
+this summand be generated as an algebra by one element.
+
+* Visible multiplicity h
+:PROPERTIES:
+:ID: org:01a27f56-9c9f-728e-8489-9815deb715af
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Use words \(a,b\) of lengths at most \(N-1\). From table 2
+form the two kinds of matrices
+\[
+ H_{ab}=\mathcal L(T^{a+b}),\qquad
+ H_{i,ab}=\mathcal L(T^{a+b}T_i).
+\]
+Take any maximal nonsingular minor with row and column
+sets I,J and put
+\[
+ D_{\rm vis}(Z)=\det\left(Z-H_{I,J}^{-1}
+                                   \sum X_i H_{i,I,J}\right).
+\]
+For rank zero use polynomial 1. Let h be the multiplicity
+of \(Z-u\) in this polynomial. Then under the inputs of
+[[file:projector.org][the socle test]]
+\[
+  0\le h\le n,\qquad
+  h=n\quad\Longleftrightarrow\quad
+  F_2g\ne0\bmod29\quad\Longleftrightarrow\quad
+  v_\lambda(T_\eta)=2.
+\]
+
+Indeed the residue algebra \(S/29S\) has dimension at
+most N by simultaneous diagonalization in characteristic
+zero. Words of length at most \(N-1\) span it, since a
+single equality of consecutive word spans implies stability.
+H represents the associative form on this spanning family.
+Its radical is an ideal, and the selected rows and columns
+give two bases modulo the radical. Hence the pencil inside
+the determinant acts by multiplication on that quotient
+in the column basis. Its target dimension is the dimension
+of the local algebra modulo the local radical. The original
+local algebra has dimension n by rank-one freeness. Thus
+equality is exactly perfection there, equivalent to the
+square test by projector.org.
+
+This compares multiplicities even when there are many
+other residual systems or the visible quotient contains
+nilpotents. Using just the reduced support of either
+polynomial can lose the answer. No division by a
+congruence number and no computation of a spectral
+projector occurs. The tables have not been evaluated.
