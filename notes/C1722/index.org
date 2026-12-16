@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1722
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1712 gives an exact negative singleton test, a sufficient matrix rank bound and small candidate primes. The common functional has not been evaluated.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 21:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 22:36]
+  Note: Isolated the ordinary surface trace and special-level quotient. Occurrence and arithmetic detection remain open in C1731.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -41,10 +45,15 @@ changes. Report one actual detection, or the first concrete
 blocked calculation with its exact arithmetic or geometric inputs.
 Use the evidence bundle conventions for any computation.
 
-* TODO Test the signed arithmetic graph at one inert observation using explicit levels
+* DONE Test the signed arithmetic graph at one inert observation using explicit levels
 :PROPERTIES:
 :ID: org:01a27d17-8560-7677-9353-83a75679b5ac
 :ADDED: [2026-12-15 Tue 21:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 22:36] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Make the smallest viable comparison explicit. At the type prime
@@ -95,3 +104,5 @@ The index of K0(d) in K is itself divisible by 29. Averaging
 back to maximal level would not have this justification.
 Neither the compact index nor the character projector proves
 the newvector period or its residual primitivity.
+
+See [[file:2026-12-15-report.org][the dated report]] for evidence, limits and disposition.
