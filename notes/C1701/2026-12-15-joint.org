@@ -91,3 +91,37 @@ python3 -B lean/verification/review_claim.py thm:division-degree --types
 
 Both Make targets and seven test groups passed, including tests for
 changed hypotheses and assignment of a new terminal to the wrong row.
+
+* Clean replay
+
+Run 20261216-021415-de323d41 started from git archive a7292e388
+of the companion and TeX source without .lake. Used the README
+command with --quiet-wait 240 --foreground 45 followed by queue
+await. The pinned Mathlib cache, both targets, trace-only aggregate,
+source and captured-log checks, both reader views and seven test
+groups passed. No project warnings. Rechecked both Make targets
+against the clean log after the README clarification. No Lean,
+pin, verification or manuscript file changed relative to the archive.
+
+* Mystery ledger
+
+The ej + tt pass asked whether independence itself might remove the
+scalar commutant assumption. The diagonal example only excludes
+separate surjectivity. Here is a stronger hand check, outside Lean.
+
+Let E be the field with p² elements for odd p. Take G = E ⋊ E× with
+E additive, q the projection to E×, and M = E over the prime field,
+acted on by multiplication through q. Every nonzero vector has all
+nonzero vectors in its orbit, so M is irreducible. The scalar −1
+is available. Put t(x,u) = x and s(x,u) = αx for α outside the prime
+field. Both are cocycles by the semidirect product law. No nonzero
+prime-field combination vanishes on ker q, whereas every coboundary
+does. Their classes are therefore independent. The joint image is
+the proper graph (αx,x). Multiplication by α commutes with the action
+but is not a prime-field scalar. This settles why the extra input
+matters. The fixed-line argument supplies one sufficient replacement.
+
+No unresolved mystery within this residual argument. The next
+mathematical gate is [[file:../C1706/index.org][C1706]] for closedness and integral lifting.
+The example tested the planned hypothesis directly. No incidental
+discovery or manuscript change.

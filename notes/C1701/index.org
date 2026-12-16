@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1701
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1698 establishes detection on the full Tate kernel for one combination. Address the two-copy step of thm:division-degree before the integral lift.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 19:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 19:22]
+  Note: The ordered pair theorem, fixed-line alternative, 16 exact audits and clean replay passed. See 2026-12-15-joint.org. Integral lifting belongs to C1706.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,37 +46,44 @@ Deduce joint residual translations for the division argument in sym5-fano-family
 
 Own notes/C1701 and papers/sym5-fano-family/lean/. Keep the full Tate kernel. No manuscript, release or mirror changes.
 
-* TODO Deduce joint residual translations for the division argument in sym5-fano-family
+* DONE Deduce joint residual translations for the division argument in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27c88-4741-736c-a692-8f825adb99bf
 :ADDED: [2026-12-15 Tue 18:47]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 19:22] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 See sym5_fano_family.tex lines 1217–1237 and [[file:../C1698/index.org][C1698]].
 Prove that the joint residual cocycle takes every value in M × M
 on the kernel of the full Tate action. The integral lift remains separate.
 
-- [ ] Read AGENTS.md and lean/AGENTS.md and check the named expert
+- [X] Read AGENTS.md and lean/AGENTS.md and check the named expert
   route. Use the pinned TavisRudd.Papers.Sym5FanoFamily companion
   and its existing claim and review conventions.
-- [ ] Assume simplicity and scalar equivariant endomorphisms on M.
+- [X] Assume simplicity and scalar equivariant endomorphisms on M.
   For a stable subgroup over the prime field, consider its first
   projection and its intersection with the second axis. If the
   projection is onto and the intersection zero, the subgroup is a
   graph. The map is equivariant, hence scalar. This yields the
   paper's separating combination without a general decomposition
   theorem. State precisely how absolute simplicity enters.
-- [ ] Apply the criterion to the actual joint image on the same
+- [X] Apply the criterion to the actual joint image on the same
   kernel. A nonzero combination vanishing there contradicts residual
   independence by Restriction.exists_nonzero_on_kernel. Do not
   assume the product is simple. Test the diagonal as the obstruction
   to using two separate surjectivity statements.
-- [ ] Guarded leaf and aggregate builds, clean replay, all types and
+- [X] Guarded leaf and aggregate builds, clean replay, all types and
   exact axiom lists. Read notes/formal-annotation-conventions.md,
   update the scoped correspondence and its negative controls.
   Keep thm:division-degree a fragment until the remaining arithmetic
   steps are proved. Identify assumptions at the paper-facing theorem.
-- [ ] Sol and Terra review the frozen revision. Resolve and recheck.
+- [X] Sol and Terra review the frozen revision. Resolve and recheck.
   Cold reviews require fresh Astra or Fable and a complete journal
   brief as in C1681. Record evidence, ej + tt and mystery ledger.
   Run c check and commit.
+
+[[file:2026-12-15-joint.org][Joint residual translations and the scalar obstruction]].
