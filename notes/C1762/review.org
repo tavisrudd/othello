@@ -1,0 +1,59 @@
+#+title: channel-information-profiles · minor revision after Opus review
+#+date: 2026-12-16
+
+* Scope and disposition
+:PROPERTIES:
+:ID: org:01a28017-8938-7052-9dd8-f152b2178dd7
+:ADDED: [2026-12-16 Wed 11:22]
+:END:
+
+Carry forward the approved [[file:../C1759/brief.org][brief]] and [[file:../C1759/checks.org][editorial checklist]] from
+a285867b8, local v0.1.0 at 8322419. The original cold reads stand.
+The user supplied a directed Opus review and Sol and Terra checked
+sources. None of these three counts as a new cold read. Minor changes
+only, no new theorem or priority claim. C1761 remains private.
+
+* Source checks and decisions at c76f68307
+:PROPERTIES:
+:ID: org:01a28017-8938-7052-9dd8-f151daa2f87d
+:ADDED: [2026-12-16 Wed 11:22]
+:END:
+
+1. Accepted at lem:pair. [[https://manuals.plus/m/ba00e983b160950af9f117528fcb70720a2da6d3c9f56384b159d0ad2a0a5648.pdf#page=3][Csiszár and Körner]], DOI 10.1109/TIT.1978.1055892,
+   p. 341, Corollaries 2 and 3, partial web text, no verified cache blob.
+   Credit the positivity condition. The varying-prior total variation
+   argument remains in the paper, with Bloch and Laneman for the method.
+2. Accepted in the introduction and order test. Körner and Marton,
+   1977, pp. 411–423, via the preceding source [6] and Makur and
+   Polyanskiy [10]. Van Dijk, DOI 10.1109/18.556128, [[https://research.vu.nl/en/publications/on-a-special-class-of-broadcast-channels-with-confidential-messag/][abstract]] and
+   Makur and Polyanskiy Prop. 2 and [12] (arXiv:1609.06877, partial).
+   Neither historical paper read in full. Cite the statement actually
+   checked along with the original. Jensen argument supplied in the text.
+3. Accepted in the introduction. [[https://arxiv.org/pdf/1612.05552v2#page=7][Wiese et al.]], p. 7 (2), partial,
+   arXiv:1612.05552 SHA-256 c344cff61ab9e99bd7d36384013ad346ddd46d933d1b757f0684e33dabee4891.
+   Ambiguity for two messages means equal supports. Equal stochastic
+   laws are stronger.
+4. Restored the [[file:../C1745/audit.org][audit]] credit in sec:share. [[https://www.gokhanmergen.com/agentic-information-theory/problems/multi-receiver-wiretap-channel.html][Agentic Information Theory]]
+   and [[https://github.com/gokhanmergen/agentic-information-theory/blob/75c57d65418cb33e3afd7747dd1a2a4d792df3d8/attempts/multi-receiver-wiretap-channel/2026-12-06-gemini-4-neon-ceg-sharp-gap-and-positivity.md][6 December attempt]], Claims 1–2 and independent receiver blocks,
+   partial. Credit the reported weak secrecy result and shared encoding
+   idea. The construction here covers several unauthorized channels and
+   proves its own estimates. No reliance on the unrefereed claim.
+5. Accepted. Use I_i for intervals and the complement of overlap graph
+   G for disjointness throughout rank.tex, including the appendix.
+6. Accepted. Name the order polytope in the abstract. README, catalogue,
+   Zenodo and manuscript agree after whitespace normalization.
+7. Accepted. k=2 gives δ=1/4 within the open range of lem:layers.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a28017-8938-7052-9dd8-f15066a55e28
+:ADDED: [2026-12-16 Wed 11:22]
+:END:
+
+- [X] Reviewed opening, abstract, references and rendered 14-page contact
+  sheet. PDF annotation targets inspected. Extra page holds references.
+- [X] Pinned nix develop .#manuscript --command make check matches PDF
+  59c61b44b323c3698a9058bfd98c0c8463a8a8135a00f12a56217190edb6b277.
+  Both disclosures equal repair-prices and the baseline byte for byte.
+- [X] Ten unchanged public paths checked. Export plan and audit clean.
+  Portfolio check passed. No public release or deposit action.

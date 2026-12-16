@@ -45,3 +45,5 @@ locators, build, metadata, protected text and local forward sync.
 
 Check all seven points from the Opus review against the approved
 [[file:../C1759/brief.org][brief]] and [[file:../C1759/checks.org][review record]]. Keep C1761 out of the release.
+
+[[file:review.org][Disposition and evidence for the seven review points]].
