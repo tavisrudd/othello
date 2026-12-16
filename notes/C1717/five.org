@@ -1,0 +1,188 @@
+#+title: C1717 • The five-order density • 2026-12-15 • private proof
+
+* Result
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-6259114511ce
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Write M(n,5) for the maximum edge count on n vertices with vertex-edge
+incidence poset of dimension at most five. Then
+
+  t_36(n) ≤ M(n,5) ≤ t_36(n)+O(n^{19/10}),
+
+where t_r(n) counts edges in the balanced complete r-partite graph.
+In particular the limit of M(n,5)/n² is 35/72. More strongly every
+36-colorable graph has incidence dimension at most five. Some
+37-colorable graph does not, by the upper bound. This determines the
+largest uniform chromatic threshold. See [[file:audit.org][source scope]].
+
+The two ingredients are an obstruction to coloring the coordinates
+at a vertex, and a decision tree on the ten pairs of five axes.
+This record is self-contained apart from the standard graph edge
+bound, for which an argument is also included.
+
+* Orders and signs
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-625874ecc006
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+A graph has incidence dimension ≤5 if its vertices have five orders
+such that every two appear in both relative orders, and for each
+edge xy every third vertex z comes after both somewhere. Indeed
+restriction of a realizer gives these conditions. Conversely map
+vertices to rank vectors and edges to coordinatewise maxima of
+their ends. These vectors realize the incidence order by dominance,
+since each noncommon endpoint separates an edge from another one.
+Refine ties in each coordinate by a common linear extension.
+
+Let J(x,y) be the axes where x comes later than y. On a clique,
+the sets J(x,y) at x are pairwise intersecting, by applying the
+outsider condition to an edge between two neighbors. Call a system
+signed if at each vertex its five axes can be colored with two
+colors so that every incident J there sees both colors. Colorings
+may vary from vertex to vertex.
+
+** Signed cliques have at most 36 vertices
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-625755cc4e4f
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Each comparison splits the axes into a pair and its complementary
+triple. Encode each vertex by an even intersecting family of pairs
+that includes every pair it wins exactly and excludes every pair
+whose complementary triple it wins exactly. Here winning means
+coming later. Each comparison separates the codes at its endpoints.
+
+For a 1+4 coloring take the full star on the singleton. All winning
+sets contain that axis. For 2+3 let A denote the two-element class.
+Start with the pairs actually won. They intersect one another
+and each meets A. Neither A nor its complement is a winning set
+at that vertex. Add A if necessary to make the size even. The
+original pairs form a bipartite intersecting graph, hence a star
+of size at most three. The resulting code is empty, two incident
+edges, or four incident edges, since an intersecting family of
+four distinct pairs must be a star. There are respectively
+1, 5·binom(4,2)=30, and 5 possibilities.
+
+** How to pass from a graph to signed edges
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-6256d8df8af4
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+At x let d_x(J) count its incident edges with winning set exactly J.
+For any inclusion-minimal family G of nonempty subsets of the five
+axes admitting no common two-coloring splitting every member, put
+t=|G|. It is an inclusion antichain, since splitting a smaller set
+splits every superset. Thus t≤10. Indeed a uniform random ordering
+has a given J as initial segment with probability 1/binom(5,|J|),
+and the corresponding events are disjoint.
+
+For each G we have ∑_x ∏_{J∈G} d_x(J) ≤ n^t. The same ordered tuple
+of neighbors y_J cannot serve two centers x,z. Neither center belongs
+to the tuple. For each J the outsider x must come after both z and
+y_J on an axis in J. Interchanging x and z gives the reverse order
+on another axis in J. Their relative comparisons would split every
+J in G, a contradiction. The two centers need not be adjacent.
+
+For each G, at each x, mark for deletion the least frequent incident
+class indexed by G, breaking ties arbitrarily. Its total cost over
+all x is at most n^{1−1/t}(∑_x ∏_{J∈G} d_x(J))^{1/t} ≤ n^{2−1/t}.
+There are constantly many G. Removing every marked edge leaves
+a signed graph, as no minimal obstruction survives. This argument
+uses intersection of incident patterns only inside cliques.
+
+The remaining graph has clique number ≤36. For completeness, maximize
+the sum of products of endpoint weights over its edges for nonnegative
+weights summing to one. At a maximizer of smallest support the support
+is a clique, since two nonadjacent masses can be merged without loss
+by affinity. The value is at most (1−1/36)/2 by the sum of squares.
+Uniform weights yield the upper bound since t_36(n)=35n²/72+O(1).
+
+* Constructing all 36 vertices
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-62559cb7f890
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+The vertices will be the even intersecting families in the upper
+bound. Ask binary questions about membership of pairs, never asking
+the same pair twice along a path. We need each terminal path to
+identify its vertex and leave a pair A unasked which meets every
+YES pair. A may itself belong to that vertex.
+
+For axis i, order the leaves recursively at a test of pair B. Put
+the YES block later if i belongs to B, otherwise put the NO block
+later. For two leaves their first separating question determines
+the comparison. At a leaf the winning sets are among the YES pairs
+and the complements of NO pairs. These are pairwise intersecting:
+two YES pairs intersect, two triples intersect, and a YES pair is
+different from every NO pair. Thus the outsider condition holds.
+Both colors occur in each winning set for the split A versus its
+complement. A YES pair meets A and differs from A. A NO complement
+meets A since its question differs from A, and meets the other
+color by cardinality. The orders therefore give a signed clique.
+
+** Decision tree certificate
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-6254c00a6f76
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+At any stage the viable vertices are the unasked pairs meeting all
+YES pairs. Make two viable vertices adjacent if disjoint as pairs.
+A completion is an independent set of this graph with prescribed
+parity, initially even. A NO removes the tested vertex. A YES
+removes its closed neighborhood and toggles parity. Pairs removed
+by conflict are never tested. When an isolated vertex exists, leave
+it unasked, determine every other membership, and set its bit by
+parity. It remains viable on every path. Omit inconsistent branches.
+When only the empty completion is allowed, any viable vertex can
+serve as the unasked pair.
+
+Test 12, then on NO test 13, then on two NOs test 23. The residual
+cases are as follows. P_j and C_j denote a path and cycle on j
+vertices, and the plus sign denotes disjoint union.
+
+| initial replies | viable graph | parity | completions |
+| YES | C_6 | odd | 8 |
+| NO YES | P_5 | odd | 6 |
+| NO NO YES | 2P_2 | odd | 4 |
+| NO NO NO | C_6 plus isolated 45 | even | 18 |
+
+After the first YES the remaining pairs join one endpoint to one
+of three outside axes. Disjointness gives the six-cycle. For 13
+one prior rejection deletes a vertex of that cycle. For 23 the two
+rejections delete opposite vertices. If all answers are NO, the
+six cross pairs from {1,2,3} to {4,5} give the cycle. Its independent
+sets have counts 1,6,9,2 by size, with 45 fixing the parity.
+
+- On the odd six-cycle ask any vertex. NO gives an odd P_5, YES
+  an even P_3.
+- On the odd P_5 ask the second vertex. NO leaves an isolate and
+  P_3, YES an even P_2.
+- On the even P_3 ask its center. NO leaves two isolates, YES
+  has no consistent completion.
+- On odd 2P_2 ask any vertex. NO leaves an isolate and P_2, YES
+  an even P_2.
+- An even P_2 permits only the empty completion.
+
+This exhausts the cases with a viable unasked pair. The leaf counts
+sum to 36, independently of the enumeration by star size.
+
+** Lifting the construction
+:PROPERTIES:
+:ID: org:01a27cfb-2c62-7375-aa5b-62534f4e61c3
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Replace each leaf by a block of any positive number of vertices.
+Use its two colors for forward and reverse orders inside that block.
+For an edge across blocks an outsider in a third block is separated
+by the original orders. An outsider in one endpoint block is separated
+on one of the two winning colors there. Every pair of vertices is
+incomparable. This realizes all complete 36-partite graphs and their
+subgraphs, including smaller numbers of parts by restriction.
