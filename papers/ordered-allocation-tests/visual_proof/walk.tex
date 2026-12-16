@@ -1,0 +1,227 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/ordered-allocation-tests}{\mono{github.com/tavisrudd/ordered-allocation-tests}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/3}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\hypersetup{pdftitle={How can one more job leave more room?},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to When Adaptation Saves Lists in Two-Resource Allocation},pdflang={en}}
+\newcommand{\yes}[2]{\fill[blue] (#1,#2) circle(3pt);}
+\newcommand{\noo}[2]{\draw[red,line width=1.4pt] (#1,#2) ++(-2.6pt,-2.6pt)--++(5.2pt,5.2pt) (#1,#2) ++(-2.6pt,2.6pt)--++(5.2pt,-5.2pt);}
+\newcommand{\lattice}{
+\foreach \i in {0,...,6}{
+ \draw[secondary!28] (\i,0)--(\i,6) (0,\i)--(6,\i);
+ \node[below=3pt] at (\i,0) {$\i$};
+ \node[left=3pt] at (0,\i) {$\i$};}
+\node[blue,right=6pt] at (6,0) {$x$};
+\node[blue,above=6pt] at (0,6) {$y$};}
+\newcommand{\corner}{
+ \fill[red!9] (3.54,1.54) rectangle (6.42,6.42);
+ \fill[blue!10] (1.54,-.42) rectangle (3.46,1.46);
+ \fill[gold!12] (-.42,-.42) rectangle (1.46,6.42);}
+\newcommand{\turn}{
+ \draw[ink,thick,->,shorten >=5pt,shorten <=5pt] (4,1)--(5,1);
+ \draw[ink,thick,->,shorten >=5pt,shorten <=5pt] (5,1)--(5,0);
+ \draw[ink,thick,->,shorten >=5pt,shorten <=5pt] (5,0)--(6,0);
+ \yes{4}{1}\noo{5}{1}\yes{5}{0}\noo{6}{0}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / TWO-RESOURCE ALLOCATION}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How can one more job\\leave more room?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to adaptive search\par}
+\vspace{32pt}
+{\sizeat{13}{16}When Adaptation Saves Lists\\in Two-Resource Allocation\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.16cm,y=1.16cm,>=Stealth]
+\foreach \i in {0,...,5}{
+ \fill[blue!8] (-.45,\i-.45) rectangle (5.45-\i,\i+.45);}
+\lattice
+\draw[blue,line width=1pt] (-.45,5.5) \foreach \i in {0,...,5}{--++(1,0)--++(0,-1)};
+\foreach \i in {0,...,6}{\foreach \j in {0,...,6}{
+ \ifnum\numexpr\i+\j\relax<6 \yes{\i}{\j}\else\noo{\i}{\j}\fi}}
+\turn
+\draw[red] (5.12,1.09)--(6.42,1.65) node[right]{fails};
+\draw[blue] (5,-.57)--(5,-.92)--(6.42,-.92) node[right]{succeeds};
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad A task earns one point at the dots, where the other jobs use at most five units in total. Follow the arrows. How does the search move down when every old offer stays on the list?}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in three plates}
+
+\plate{1}{THE BOUNDARY}{Which loads leave enough for the task?}
+{Each resource has six units. A dot means the task can still finish after the jobs take $(x,y)$. A cross means it cannot.}
+\begin{panel}
+\sub{Start on a diagonal}{exact example}
+We see only the best total of job rewards plus one point if the task succeeds. Append two unit jobs using $(1,0)$, then four using $(1,1)$. Each pays one. Start with the free reading at the origin.
+\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+\path[use as bounding box] (0,0) rectangle (12,7.56);
+\begin{scope}[shift={(3.5,1.42)},x=.79cm,y=.79cm]
+
+\corner\lattice
+\draw[blue,thick] (0,0)--(2,0)--(3,1);
+\draw[red,thick,dashed] (3,1)--(6,4);
+\yes{0}{0}\yes{1}{0}\yes{2}{0}\yes{3}{1}
+\noo{4}{2}\noo{5}{3}\noo{6}{4}
+\node[rotate=90,gold,fill=white,inner sep=2pt] at (.5,3.6){separate list};
+\draw[red] (5,5)--(7.1,5) node[right]{all fail};
+\draw[blue] (2.65,.63)--(1.95,1.85)--(.3,1.85) node[left,fill=white]{all succeed};
+\end{scope}
+
+\end{tikzpicture}\par\vspace{7pt}\raggedright
+\captionline{All jobs fit. Skipping one costs as much as the task can earn. Subtract the job count at each step to read the task point.}
+\vspace{9pt}
+Success at $(3,1)$ settles every smaller load. Failure at $(4,2)$ settles every larger one. A separate list reads the two leftmost columns together (paper, Section 5). Two rectangles remain.
+\end{panel}\hfill
+\begin{panel}
+\sub{Turn at the first failure}{exact example}
+Look at the rectangle on the right. Start at $(4,1)$. Success lets us move right. Failure sends us down. Follow the arrows on the grid. Which cells can you fill in without another test?
+\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+\path[use as bounding box] (0,0) rectangle (12,7.56);
+\begin{scope}[shift={(3.5,1.42)},x=.79cm,y=.79cm]
+
+\corner\lattice
+\draw[gold,thick,dashed] (1.55,1.55) rectangle (3.45,6.4);
+\node[fill=white] at (2.5,4){upper};
+\draw[ink,thick] (3.55,-.21) rectangle (6.4,1.4);
+\yes{3}{1}\noo{4}{2}\turn
+\draw[red] (5.12,1.1)--(7,2.2) node[right]{$(5,1)$ fails};
+\draw[blue] (5,-.76)--(5,-1.2)--(7,-1.2) node[right]{$(5,0)$ works};
+\end{scope}
+
+\end{tikzpicture}\par\vspace{7pt}\raggedright
+\captionline{A success settles the column below it. A failure settles the row to its right. In the upper rectangle exchange the roles of the two axes.}
+\vspace{9pt}
+Here the hidden rule is $x+y\le5$. The four tests settle six cells. But the observer cannot ask for a cell directly. To get the next number we have to append another job.
+\end{panel}
+\takeaway{To step down we must use one less unit of the second resource. Which job should we add?}
+\newcommand{\stackbars}[4]{
+\begin{fig}
+\foreach \i in {0,...,6}{
+ \draw[secondary!24] (1.7+1.36*\i,1.25)--(1.7+1.36*\i,4.65);
+ \node at (1.7+1.36*\i,1){$\i$};}
+\foreach \i/\lab in {3.9/x,2.32/y}{\node[left] at (1.3,\i){$\lab$};}
+\fill[blue!13] (1.7,3.45) rectangle (1.7+1.36*#1,4.35);
+\draw[blue,thick] (1.7,3.45) rectangle (1.7+1.36*#1,4.35);
+\node[blue] at (1.7+.68*#1,3.9){$#2$};
+\draw[gold,thick,fill=gold!10] (1.7+1.36*#1,3.45) rectangle (3.06+1.36*#1,4.35);
+\node[gold] at (2.38+1.36*#1,3.9){$U$};
+\draw[red,thick,fill=red!8] (3.06+1.36*#1,3.45) rectangle (3.06+1.36*#1+1.36*#3,4.35);
+\node[red] at (3.06+1.36*#1+.68*#3,3.9){$#4$};
+\ifnum#1=1
+\node[anchor=west] at (1.7,2.32){No job uses the second resource.};
+\else
+\draw[blue,thick,fill=blue!13] (1.7,1.87) rectangle (3.06,2.77);
+\node[blue] at (2.38,2.32){$#2$};
+\fi
+\end{fig}}
+\plate{2}{THE TURN}{Use the smaller option we offered at the start}{A menu offers alternatives. Take one or skip the job. Each ordinary choice pays one. A high choice pays $1+\tfrac12$.}
+\begin{panel}
+\sub{Take the new high option}{exact example}
+Start a fresh list for the right rectangle. The first job $A$ offers $(1,0)$ or a high $(4,1)$. The next job $U$ offers only $(1,0)$. We have seen $(5,1)$ fail. Append $B$, offering $(1,0)$ or a high $(3,0)$.
+\stackbars{1}{A}{3}{B^+}
+\captionline{Read the bars in list order. A plus sign marks the high option. The new high replaces the old one in the selection.}
+\vspace{8pt}
+We get $(1,0)+(1,0)+(3,0)=(5,0)$. The task succeeds. Subtract three from the total, one per job. Call the remainder the residual. Here we get
+\[
+ 1+1+1\tfrac12+1-3=\mathbf{1}\tfrac12 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Try to fool the test}{local argument}
+What if the optimum keeps the old high option? Take the same three jobs and switch the bonus back to $A$. Both high options together would use seven horizontal units. Only six fit.
+\stackbars{4}{A^+}{1}{B}
+\captionline{The old high choice leaves the load at $(6,1)$. It lies to the right of the failed test at $(5,1)$, so the task fails again.}
+\vspace{8pt}
+With the old high choice the residual is just $\tfrac12$. Without any bonus it is at most one. Skipping a job loses at least one point and can earn at most $\tfrac12+1$ in bonus and task points.
+\par\vspace{7pt}
+In a longer walk the same test works when all bonuses together are at most one and each old high choice with all jobs taken lies beyond a known failure.
+\end{panel}
+\takeaway{A residual above one can only come from success at the new load.}
+
+\plate{3}{FRESH STARTS}{What is an answer worth?}
+{Count the lists we start. On each list we may append as many jobs as we like. The reward levels are $1,1+1/q,1+2/q,\ldots$ for an integer $q\ge1$.}
+\begin{panel}
+\sub{Fix every offer in advance}{local argument}
+On a square with capacity $s$ per resource, mark the nonzero loads with both coordinates at most $s/2$. Any two marked loads fit together. Try adding the two arrows for $s=6$.
+\begin{fig}
+\begin{scope}[shift={(1.1,.65)},x=.7cm,y=.7cm]
+\fill[blue!7] (-.4,-.4) rectangle (3.4,3.4);
+\lattice
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\ifnum\numexpr\i+\j\relax>0 \fill[blue] (\i,\j) rectangle ++(.12,.12);\fi}}
+\draw[blue,line width=1.3pt,->] (0,0)--(2,3);
+\draw[red,line width=1.3pt,->] (2,3)--(5,5);
+\draw[red,dashed,thick] (0,0)--(3,2);
+\end{scope}
+\node[anchor=west] at (6.9,4.1){$(2,3)+(3,2)$};
+\node[anchor=west] at (6.9,3.45){$=(5,5)\le(6,6)$};
+\node[anchor=west,blue] at (6.9,1.85){15 marked loads};
+\end{fig}
+\captionline{For each mark, Section 2 gives two possible tables differing only there. A fixed design has to distinguish every pair.}
+\vspace{7pt}
+At a distinguishing prefix the selection for that load must fall short of the best job total by less than one. A later such selection must keep every previously selected job. An omitted job would fit and add at least one. Thus the sets grow by inclusion.
+\par\vspace{6pt}
+Section 2 shows that each set can distinguish at most $q$ loads. Each marked load uses at most $s/2+s/2=s$ units. Each job uses at least one, so the chain has at most $s$ distinct nonempty sets. Covering at least $s^2/4$ marked loads thus takes at least $s/(4q)$ lists.
+\end{panel}\hfill
+\begin{panel}
+\sub{Let each answer choose the next job}{from the paper}
+With smaller capacity $s$, Theorem 1.1 gives the minimum numbers of lists for exact recovery in the worst case. The task earns one on success. More resources never hurt, and none means failure.
+\begin{fig}
+\node[anchor=west,blue] at (.4,4.7){Deterministic adaptive};
+\node[anchor=east] at (11.6,4.7){$\displaystyle \frac{s}{q(q+1)}+O(1)$};
+\node[anchor=west] at (.4,3.4){Fixed in advance};
+\node[anchor=east] at (11.6,3.4){$\displaystyle \Theta(1+s/q)$};
+\draw[quiet,line width=1pt] (.4,2.6)--(11.6,2.6);
+\foreach \i/\word in {0/strip,1/diagonal,2/right walk,3/upper walk}{
+ \draw[blue,thick] (.5+2.9*\i,1.65)--(2.8+2.9*\i,1.65);
+ \node[blue] at (1.65+2.9*\i,1.12){\word};}
+\end{fig}
+\captionline{On the square $s=n^2$ with $q=n\ge2$, one list covers the narrow strip. One finds the crossing. Each walk needs at most one more.}
+\vspace{7pt}
+As in Section 5, the strip ends where even the smallest $q+1$ distinct remaining horizontal loads sum to more than $s$. At most $q$ high options fit in a walk, each adding $1/q$. The bonus is at most one, just as the turn requires.
+\end{panel}
+\takeaway{On this family four adaptive lists suffice. Every fixed design needs at least $n/4$.}
+\end{document}
