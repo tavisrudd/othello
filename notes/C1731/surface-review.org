@@ -1,0 +1,137 @@
+#+title: C1731 | Referee report on the vertex trace of one special surface
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-6253cd60544a
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+I reviewed surface-boundary.org at 66751c9b9 against saturation.org
+at 537d85198 and the relevant passages of LTXZZ, arXiv:1912.11942v3,
+§§5.4–5.5, 5.8, 5.10 and Appendix A. The cached PDF has SHA-256
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+
+The note computes the two contributions to a surface trace by resolving
+the marked bullet pullback into curves. The essential new argument is
+the identification of this pullback, including its scheme structure.
+The one-line special morphisms in L supply the model maps. Their
+composition alone would leave the intersection multiplicity undetermined.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-6252626ebe07
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+The result gives a precise finite sum at genuine level for the model
+functional of saturation.org. I regard it as useful even when pinning
+forces the ordinary projected singular value to vanish. It gives no
+nonvanishing conclusion for a derivative or for the trace at 71.
+My review assumes the stated model identifications and the comparison
+in saturation.org. I checked compatibility with its functional, without
+re-auditing the global freeness or transfer inputs.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-6251eaba0e89
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+1. In L Definition 5.4.2 the conjugate Hodge image has rank two
+   in rank six. Thus the three added lines lose rank on reduction.
+   If their saturation has index of length d, the new determinant
+   valuation is 3−2d ≥ 0. Hence d = 1. Primitivity inside the self-dual
+   target makes the complementary discriminant a line as well.
+   The old kernel is obtained by intersection since that complement
+   injects modulo p. Projection of annihilators is valid even for
+   the degenerate form because the added block is nondegenerate on
+   the source. The restricted marking is forced by condition (e).
+
+2. Every isotropic plane H in the four-dimensional discriminant meets
+   the added three-space in exactly a line L by dimension and Witt
+   index. Its remaining graph identifies R with L-perp/L with opposite
+   form. In particular H misses R. This last fact preserves the old
+   image under δ. The radical lies in both old reduced images by
+   L (5.8) and the following Verschiebung calculation. Thus the full
+   inverse image of H modulo p lies in the image before enlarging.
+   This checks the p-kernel condition on composition, which would
+   otherwise be a potential obstruction. The reconstruction retains
+   the chosen H as the kernel on the intermediate object.
+
+3. The normal map has rank one since projection of the annihilators
+   modulo radical is surjective, and the moving quotient line is
+   unchanged. The two old and ambient normal ranks are one and two.
+   Hence the fibre product has tangent dimension one, also at the
+   link. The proper pointwise reconstruction from smooth curves and
+   the tangent argument exclude thickenings and inseparable degree.
+   The constant ambient plane is spanned by the added images of
+   rank 3−1. The old line is constant inside it. The quotient normal
+   line therefore carries just the moving line bundle. Appendix A
+   takes Frobenius in the first argument. The right orthogonal modulo
+   radical is the kernel of the basepoint-free pair of p-th powers,
+   giving degree −p. Excess uses this quotient, with no dualization.
+
+4. L Definition 3.1.11(3) permits the successive intersection levels.
+   The auxiliary point is fixed, so no auxiliary cardinality enters.
+   Both component restrictions have multiplicity one by the reduced
+   special fibre argument. At neat level each source flag counts
+   even if two images represent the same double coset. For a fixed
+   source bullet there are p+1 isotropic lines in the unimodular
+   plane. Each gives a link point by L Theorem 5.5.3(2). For a fixed
+   source circle, A = M intersect W uniquely recovers the first
+   modification, and M/A recovers the gluing in the reduced space.
+   The composite keeps the away marking of L Definition 5.5.1.
+   The reindexing thus counts each marked gluing p+1 times.
+
+5. Pairing saturation.org (1) with g gives the circle test P^t P g
+   and bullet test (p+1) P g. The linear plane contributes +1 by
+   the square of the tautological class. The bullet contributes
+   −p(p+1) before reindexing and −p afterwards. The possible sign
+   in the vertical relation has no role in this comparison.
+   Generic component weights agree across each link on the regular
+   model. The determinant equivariance argument identifies the
+   labels only up to a common shift, correctly reserved in the note.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-625029c54d04
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+The order from marked pullback to excess and then to flag counting
+makes it possible to distinguish geometric multiplicity from repeated
+labels. Keeping (2a) visible is especially helpful for checking the sign.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-624ff7e61ce1
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+None within the stated scope.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-624e0376a374
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+L Theorem 5.4.4(2) and (5) display different Lie subscripts involving
+A-dual and A. Cite the proof of (4–2), after the tangent diagram,
+alongside (5.8). There the quotient of conjugate de Rham homology by
+the Hodge subbundle of A-dual is mapped explicitly to H₁ᵃ/H₂.
+This bypasses a possible ambiguity about dualizing the moving line.
+In the converse it would also help to state H intersect R = 0
+immediately before identifying the map of normal bundles.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d69-6843-70f4-8860-624d8a580d9a
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+Accept the technical calculation with minor clarifications. Both
+relative coefficients and the marked multiplicity follow from the
+given argument. Any application using a signed sum still needs its
+own choice of origin for the component labels.
