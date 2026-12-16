@@ -1,0 +1,162 @@
+#+title: C1704 · The odd integral tests and the dual of the definite period matrix
+#+date: 2026-12-15
+
+* Fixed exact spherical character
+:PROPERTIES:
+:ID: org:01a27c9c-ee8d-74fa-b5e9-6fd1c8c49dba
+:ADDED: [2026-12-15 Tue 19:09]
+:END:
+
+Work under the geometric and packet inputs of [[file:../C1699/2026-12-15-report.org][C1699]] for
+=sym5-fano-selmer=. Keep the original definite level, coefficient
+DVR \(\mathcal O\) with uniformizer \(\varpi\) and fraction field K,
+and the same odd transfer and character \(\phi_1\) throughout.
+Use \(D=D_1\) with its perfect bilinear counting pairing.
+Let \(\mathcal H\) comprise all fixed good spherical double cosets,
+split *and* inert, including the future marked and moving places.
+Take the omissions large enough for the original spherical
+parameter comparison. Set
+\[
+ N=\sum_{U\in\mathcal H}(U-\phi_1(U))D,\quad
+ N^{\rm sat}=D\cap KN,\qquad
+ L_{\rm odd}=\bigcap_{U\in\mathcal H}\ker(U^*-\phi_1(U):D\to D).
+\]
+Then \(L_{\rm odd}=(D/N^{\rm sat})^\vee\), using star only on
+the test side. This is the entire integral test lattice with these
+exact adjoint equations. In particular one may saturate across
+multiplicities and across choices of omitted local types with the
+same good character. It need not be the span over \(\mathcal O\)
+of separately primitive eigenvectors. The formula does not claim
+that a finite list of sampled Hecke operators generates KN.
+
+Here is why the whole lattice works. Apply [[file:../../papers/sym5-fano-selmer/sections/06c-odd.tex][the odd proof]]
+to \(f\in L_{\rm odd}\). The fixed model lift is integral, linear
+and equivariant for the prime-to-moving-place operators. Hence
+the model class and \(J_w f\) lie in the required adjoint
+localizations. Over characteristic zero decompose the latter by
+the *full* finite Hecke image. Each nonzero projection is
+Frobenius fixed and has the required unramified finite character
+away from the exceptions, including at good inert places. Indeed
+at every such place the spherical operators act by this character
+on the projection, which has hyperspecial invariants.
+
+These are all the agreements with the definite test needed in
+the global argument. In the residue calculation take S to include
+all exceptional places. Outside S the standard factors coincide
+with those of the prescribed transfer in the conjugate convention.
+Inside S one uses the small graph chart separately for each finite
+representation. Conservation compares two occurrences *within one*
+full finite summand, so still compares the same finite type even
+at the omitted places. The annihilating polynomial uses good
+degree-one primes, and the scalar of order greater than six
+is in the fixed Galois six-block, independent of the omitted
+local types of the test. The seven-translates argument thus gives
+global invariance on each contributing summand. Summing and using
+freeness proves integral invariance. The corresponding functional
+\(\ell_f\) has the prescribed marked eigenvalues by adjunction.
+No choice of a single ramified eigenline enters this extension.
+
+* Saturation and the period matrix
+:PROPERTIES:
+:ID: org:01a27c9c-ee8d-74fa-b5e9-6fd0915b3eab
+:ADDED: [2026-12-15 Tue 19:09]
+:END:
+
+At each admissible moving w write \(B^\dagger\) for the adjoint
+odd cohomology summand, paired perfectly with B by duality and
+concentration. On this test lattice the incidence identity gives
+\[
+ J_w^*J_w f=c_w f,\qquad
+ c_w=(p+1)^2\phi_1(I_1^\circ)\phi_1(T_1^\circ)\in\mathcal O^\times.
+\]
+Here p is the moving rational prime. The two spherical operators
+are self-adjoint, and the unit tests are exactly the moving-root
+conditions. Consequently if \(J_w f\in\varpi^j B^\dagger\), then
+\(f\in\varpi^jD\) by the integral adjoint, whence
+\(f\in\varpi^jL_{\rm odd}\) by saturation. The converse follows
+by linearity. The same equivalence holds for \(\ell_f\) in
+\(\operatorname{Hom}(B,\mathcal O)\). Thus the image is saturated
+and even a rational exact test having integral functional already
+belongs to \(L_{\rm odd}\). This uses the ambient pairing and does
+not assume that the pairing restricted to an isotype is perfect.
+
+For each allowed even row g, include its quadratic sign exactly once.
+In D modulo \(\varpi^m\) push the values \(g(x)a_1(x)a_2(x)\)
+from the refined set onto the original odd set along the translated
+graph. Call the result z. Here \(a_i\) are the two label logarithms.
+Then \(\langle z,f\rangle=B_{12}(g,f)\). Equivalently use the
+diagonal quadratic weight when the C1699 lower moments have been
+killed, retaining the common cost H in that identity. Write Q for
+\(D/N^{\rm sat}\). The largest j at most m with
+\(\bar z\in\varpi^j(Q/\varpi^m Q)\) is precisely the minimum
+truncated valuation of this row over the exact odd tests. Indeed Q
+is free and \(L_{\rm odd}\) is its full dual. For an even basis
+take the minimum over rows, or the entry ideal of the resulting
+matrix. A surviving entry requires \(j+h_0<m\). A unit after cost
+requires both j and \(h_0\) zero. In particular the torsion in D/N
+must be removed for this test. A modular eigenvector detecting that
+torsion by itself proves nothing about exact tests.
+
+* Separate finite-depth criterion
+:PROPERTIES:
+:ID: org:01a27c9c-ee8d-74fa-b5e9-6fcf7317a234
+:ADDED: [2026-12-15 Tue 19:09]
+:END:
+
+There is a conditional enlargement which keeps the integral
+geometric arguments. Fix both marks and depth m. For every moving w
+needed by the detector argument let
+\[
+ D_w^{\rm glob}=\{f\in D^{\dagger}_w:\ J_w f\in(B^\dagger)^{G_F}\},
+\]
+where \(D^{\dagger}_w\) is the adjoint residual summand for the
+retained split algebra on D. This is a saturated lattice by freeness.
+It can vary with w. For a single common residue \(f_m\in D/\varpi^mD\)
+require the following for every such w.
+
+1. The residue lifts to \(D_w^{\rm glob}\). The integral lifts may
+   depend on w.
+2. On the residue impose \(U^* f_m=\phi_1(U) f_m\) at the two marks
+   for the spherical operators used by [[file:../C1699/norm.org][the norm identities]],
+   and \(T_1^\circ f_m=\phi_1(T_1^\circ) f_m\) at w.
+
+Indeed use the integral lift at w to contract each integral edge.
+Its model lift belongs to the adjoint localization by equivariance.
+The contraction is globally defined, and the rational crystalline
+test and the integral vertical calculation still apply. After
+reduction the marked scalar identities on the functional follow
+by adjunction, and the bullet evaluation moves \(T_1^\circ\) onto
+the test by counting adjunction. Thus the norm and the vertex
+value have exactly the prescribed scalars to depth m. The same
+residue measures the same definite row for every w. No relation
+between the different integral contractions is needed. These are
+sufficient conditions under the other C1699 hypotheses. Allowing
+a different residue for every w would require a new uniform
+nonvanishing argument.
+
+Merely testing Galois invariance of \(J_w f_m\) modulo \(\varpi^m\)
+does not establish the lift condition. The obstruction on the
+residual summand is the cokernel of reduction of the integral
+kernel of \(f\mapsto((\sigma-1)J_w f)_\sigma\) into the kernel
+after reduction. A finite set of rows generating the row module
+exists by Noetherianity. In Smith coordinates a nonzero diagonal
+entry of valuation b allows a residue in
+\(\varpi^{\max(0,m-b)}\mathcal O/\varpi^m\) where the lift condition
+requires zero. A purely finite contraction would in particular
+need its own justification of the torsion crystalline condition
+and the vertical relation on finite classes. This note uses no
+such shortcut.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c9c-ee8d-74fa-b5e9-6fce6bf91c9c
+:ADDED: [2026-12-15 Tue 19:09]
+:END:
+
+There is zero loss from the odd incidence and global functional
+on the exact lattice. The potential extra freedom from omitted
+types is accounted for by the saturated quotient Q. The outstanding
+definite test is the divisibility of the translated graph in Q,
+together with the independent even cost. The weaker congruence
+test requires actual integral lifts as specified above. Neither a
+nonzero entry nor a strict enlargement is inferred here.
