@@ -1,0 +1,78 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1755
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1747 December Lean prioritization after C1679. New short paper, independent of Selmer and of manuscript release.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27ff6-6533-709f-816d-6195c68261b0
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+#+title: C1755 — Formalize the four triangles and complement bound in four-order-edges
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ff6-6533-709f-816d-61948edb0bd7
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+Formalize the four triangles and complement bound in four-order-edges
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ff6-6533-709f-816d-6193d6e48d26
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+Own notes/C1755 and papers/four-order-edges/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
+
+* TODO Formalize the four triangles and complement bound in four-order-edges
+:PROPERTIES:
+:ID: org:01a27ff6-6533-709f-816d-61929b464fbf
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+From [[file:../C1747/index.org][C1747]] · =four-order-edges=.
+
+Read main.tex:109–188 and C1734. Start at lem:clique.
+
+- [ ] Prove a pairwise intersecting family of distinct two-subsets
+  of Fin 4 with empty total intersection consists of all three
+  edges of one triangle. Include the star counterexample when the
+  intersection condition is omitted.
+- [ ] Choose a clique maximizing coordinate maxima and retain the
+  attaining vertices. Derive balance and intersection hypotheses
+  for each common neighbor from the specified graph. Inject common
+  neighbors into the four triangles without assuming they are adjacent.
+- [ ] Count the remaining non-neighbors to obtain N ≤ 4Δ + 8.
+  Identify what remains for lem:balance, deletion induction, the
+  lower construction and Betti application. Do not gate publication.
+
+Verification checklist
+
+- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+  and matching dossiers before proof work. Follow papers/style-guide.md
+  for manuscript work and notes/formal-annotation-conventions.md
+  before touching any map or macro. Preserve the per-paper pin.
+- [ ] Under TavisRudd.Papers.FourOrderEdges use subject modules, PaperFacing,
+  import-only PaperInterface and Verification.AxiomAudit. Give public
+  statements docstrings with exact conventions, evidence and limits.
+  Prefer explicit hypotheses. For a missing classical theorem only,
+  isolate any interim import with pinpoint citation, dependent terminals,
+  exact axioms and removal plan. No unchecked data or project conclusions.
+- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+  elaborated types and every declaration's printed axiom list. Map
+  statements and proofs to the same semantic labels via the approved
+  macros and hashed claims. Keep assumptions, method and gaps visible.
+  Exercise drift tests, source and captured-log modes and reader views.
+  Separate certificate correctness from semantics and completeness.
+- [ ] Freeze for named directed review. Verify actual model and run ID
+  from execution records. Record findings, fixes and recheck. For cold
+  review use a fresh verified Astra or Fable with full journal brief
+  per AGENTS.md. Keep independent contexts distinct from model diversity.
+- [ ] Review owned closure, clean guarded replay, dated report with
+  ej + tt and mystery ledger, discovery check, c check and scoped commits.
