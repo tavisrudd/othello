@@ -15,7 +15,7 @@ header {border-bottom:1px solid var(--rule)}
 .bar,nav,footer,.actions {display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)}
 .bar,footer {justify-content:space-between;padding:21px 0}
 .bar {flex-wrap:wrap;padding:15px 0}
-@media(max-width:1000px) {
+@media(max-width:1120px) {
  .bar {gap:12px}
  nav {order:3;width:100%;flex-wrap:wrap;gap:10px 22px}
 }
@@ -108,3 +108,15 @@ main article.feature {display:flex;flex-direction:column-reverse;align-items:str
   #paper-preview img {width:144px}
   #paper-preview p {font-size:18px;line-height:1.2}
 }
+
+nav a {white-space:nowrap}
+.guide-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2em 1.25em}
+.guide-grid img {display:block;width:100%;aspect-ratio:1.414;object-fit:contain;background:white;margin-bottom:.7em}
+.guide-grid a {display:block;line-height:1.2}
+.guide-grid a:hover img {outline:1px solid var(--blue)}
+.guide-grid .related-paper {font:15px/1.45 var(--mono);margin-top:.6em;color:var(--muted)}
+.guide-topic {font-size:1.4em;margin:1.5em 0 .8em;padding-top:.8em;border-top:1px solid var(--rule)}
+.guide-jumps {max-width:75ch;line-height:1.8}
+#thematic,#per-paper {scroll-margin-top:1em}
+@media(max-width:1080px) {.guide-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px) {.guide-grid {grid-template-columns:1fr}}

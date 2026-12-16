@@ -26,7 +26,7 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
 
 banner = 'The Hidden Structure Behind Hard Problems'
 wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
-routes = ['Discover', 'Explore', 'Investigate', 'Ergodis']
+routes = ['Discover', 'Explore', 'Visual Guides', 'Investigate', 'Ergodis']
 (out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
 (out / 'site.js').write_text((here/'site.js').read_text())
 
@@ -68,8 +68,9 @@ def page(path, title, body):
     base = '../' * len(Path(path).parts) or './'
     nav = ''
     for label in routes:
-        active = 'aria-current="page"' if label.lower() == path else ''
-        nav += f'<a {active} href="{label.lower()}/">{label}</a>'
+        route = label.lower().replace(' ', '-')
+        active = 'aria-current="page"' if route == path else ''
+        nav += f'<a {active} href="{route}/">{label}</a>'
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><base href="{base}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -128,6 +129,7 @@ def diagram():
 
 subjects = catalogue.generate(root, out, page)
 assert not headlines, list(headlines)
+page('visual-guides', 'Visual Guides', library.index(papers))
 discover.generate(root, out, page, papers)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
 page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>
@@ -149,7 +151,7 @@ page('',banner,f'''<section class="hero"><div>
 <a href="investigate/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
 <section><h2>The Hidden Structure of Hard Problems</h2>
-<p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="docs/">Explore the portfolio map →</a></p>
+<p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="visual-guides/">All visual guides →</a> · <a href="docs/">Explore the portfolio map →</a></p>
 <div class="plates">{thumbs}</div></section>''')
 
 # Preserve atlas hash navigation and the original map geometry.
@@ -159,7 +161,7 @@ atlas = (root/'docs/index.html').read_text()
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../investigate/')
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
 atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
-                      f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>')
+                      f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>　<a href="../visual-guides/">Visual Guides</a>')
 atlas = atlas.replace('</head>', """<link rel="stylesheet" href="../assets/fonts.css">
 <style>
 body {font-size:21px;line-height:1.42;background:#f2eee3}

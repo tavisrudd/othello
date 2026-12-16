@@ -23,11 +23,16 @@ class Library:
         self.root, self.out = root, out
         self.by_paper = defaultdict(list)
         self.series = {}
+        self.sections = {}
         for line in (root/'GUIDES.md').read_text().splitlines():
+            if line.startswith('## '):
+                section = line[3:]
+                self.sections[section] = []
             if not line.startswith('- ['):
                 continue
             links = re.findall(r'\[([^\]]+)\]\(([^)]+\.pdf)\)', relative_urls(line))
             title, pdf = links[0]
+            self.sections[section].append((title, pdf, links[1][1] if len(links) > 1 else None))
             if pdf.startswith('guides/'):
                 self.series[pdf.split('/')[1]] = (title, pdf)
             if len(links) > 1:
@@ -50,7 +55,7 @@ class Library:
             target.symlink_to(source)
         return source
 
-    def gallery(self, title, url, label='Visual guide'):
+    def plates(self, title, url):
         pdf = self.asset(url)
         folder = {'fano-proof':'fano-pages','level-guide':'level-pages',
                   'integral-guide':'integral-pages'}.get(pdf.stem,'pages')
@@ -58,14 +63,17 @@ class Library:
         assert pages, pdf
         readme = self.root/'README.md' if url.startswith('guides/') else pdf.parents[1]/'README.md'
         text = readme.read_text() if readme.exists() else ''
-        links = []
         for i, page in enumerate(pages,1):
             src = f'{url.rsplit("/",1)[0]}/{folder}/{page.name}'
             self.asset(src)
             key = re.escape(src.split('/',2)[2] if src.startswith('../') else src)
             alt = re.search(r'!\[([^\]]+)\]\('+key+r'\)|<img src="'+key+r'"[^>]*alt="([^"]+)"', text)
             desc = next(filter(None,alt.groups())) if alt else f'{title}, page {i}'
-            links.append(f'<a href="{url}#page={i}"><img loading="lazy" src="{src}" alt="{escape(desc)}"></a>')
+            yield i, src, escape(desc)
+
+    def gallery(self, title, url, label='Visual guide'):
+        links = [f'<a href="{url}#page={i}"><img loading="lazy" src="{src}" alt="{desc}"></a>'
+                 for i, src, desc in self.plates(title, url)]
         return f"""<section class="guide"><p class="eyebrow">{label}</p>
 <h2><a href="{url}">{escape(title)} ↗</a></h2>
 <div class="plates">{''.join(links)}</div></section>"""
@@ -86,3 +94,36 @@ class Library:
         if path == 'subject/the-clebsch-and-conference-matrix-series':
             body = body.replace('</h1>', '</h1>'+self.gallery(*self.series['clebsch-series'],'Series guide')+'<h2>Papers</h2>')
         return body
+
+    def index(self, papers):
+        """Keep the public guide register's order and its manuscript associations."""
+        thematic, *subjects = self.sections
+        assert thematic == 'Across the papers'
+        n = len(self.sections[thematic])
+        total = sum(len(self.sections[s]) for s in subjects)
+
+        def grid(section):
+            cards = []
+            for title, pdf, manuscript in self.sections[section]:
+                _, src, desc = next(self.plates(title, pdf))
+                related = ''
+                if manuscript:
+                    related = f'<a class="related-paper" href="{papers[manuscript]}">Paper overview →</a>'
+                elif pdf == self.series['clebsch-series'][1]:
+                    related = '<a class="related-paper" href="subject/the-clebsch-and-conference-matrix-series/">Series overview →</a>'
+                else:
+                    assert section == thematic
+                cards.append(f'''<article><a href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
+<span>{escape(title)} ↗</span></a>{related}</article>''')
+            return '<div class="guide-grid">' + ''.join(cards) + '</div>'
+
+        jumps = ' · '.join(f'<a href="visual-guides/#field-{i}">{escape(subject)}</a>'
+                           for i, subject in enumerate(subjects, 1))
+        parts = [f'''<h1>Visual Guides</h1>
+<div class="actions"><a href="visual-guides/#thematic">Thematic ({n}) ↓</a>
+<a href="visual-guides/#per-paper">Per Paper ({total}) ↓</a></div>
+<h2 id="thematic">Thematic</h2>{grid(thematic)}
+<h2 id="per-paper">Per Paper</h2><p class="guide-jumps">{jumps}</p>''']
+        for i, subject in enumerate(subjects, 1):
+            parts.append(f'<h3 class="guide-topic" id="field-{i}">{escape(subject)}</h3>{grid(subject)}')
+        return ''.join(parts)
