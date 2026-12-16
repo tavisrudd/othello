@@ -1,0 +1,104 @@
+#+title: C1737 | Referee report on three.org
+#+date: 2026-12-16
+
+Cold read of three.org at 73a29593f with incidence.org, mirror.org,
+C1733/lines.org, C1733/ray.org and the local definition in C1733/budget.org.
+Run 01a27f92-12b4-7091-9b8e-be4531542420, turn
+01a27f92-12cc-7e32-bcc2-f30221db89db. The rollout turn_context
+records gpt-6.3-astra.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e446784d8dc2
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+The incidence kernel forces a gap in the local Kummer depths. This
+reduces the finite test to three coordinates and gives the exact formula
+dim S = 3 + a − r. The reverse correspondence lets one supply witnesses
+using the original field alone.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e445b1d8eed2
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+Replacing a large local test by three reductions has arithmetic value
+even when the ordinary class groups are unknown. The remaining ordinary
+cokernel is decisive. No numerical upper bound follows without actual
+control of that cokernel and enough independent reductions. This review
+takes the stated earlier elliptic image, bad-place and crystalline inputs
+as hypotheses. It does not certify those inputs or editorial priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e4443c6828f5
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+The six weights are closed under multiplication by 29 modulo 840.
+The repeats below 870 are 841 and 869. Frobenius on the residue field
+removes 29 and 841 by powering, leaving exactly the six stated breaks.
+Subtraction from 870 exchanges the two triples. Restriction to W loses
+no depth, and inertia permutes all line evaluations, so cancellation at
+a single line cannot hide a deeper last grade of the M-valued map.
+
+The ordinary quotient imposes strictness at p because the decomposition
+group fixes the sole prime and acts trivially on valuations. The fifth
+symmetric pairing has twist 5 − 4 = 1. Thus the dual Selmer condition
+is indeed the one counted by a. The local Euler contribution 6 and
+real correction −3 give the claimed difference. Independently,
+|C'|/|C| equals the order of the kernel divided by that of the
+cokernel, both killed by p. This checks the sign of the valuation.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e4433b4f6fdd
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+I find no blocking defect. The most sensitive step is the identification
+of B with the reverse bracket. For h = n(t)w^{-1}, the vector is
+−(t,1), and its bracket with the first vector is +1. If h = d b,
+the log of dx on the elliptic kernel carries one determinant factor.
+Removing it leaves exponent 25 on det d. Since det h = 1 this gives
+exponent 3 on det b, and 23 on a(b) is −5 modulo 28. This reproduces
+the arithmetic action of b on the projected input. Using all completions
+is essential for this computation. The local group has order prime
+to 29, so both the surjection to M and the inclusion in I split.
+The resulting image has dimension six before reduction and three
+afterwards by the local finite comparison. This proves the isomorphism
+on the two truncated spaces without any assertion about global units.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e442dddbb9e0
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+The ordering separates the depth calculation, duality and the witness
+criterion effectively. The last section would benefit from displaying
+the local Shapiro identifications before the transporter calculation.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e441f3b83d9d
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+Write H¹(Q_p,I') as the θ-component of local Kummer classes of U,
+and H¹(Q_p,I) as the θ'-component for U'. The reversal follows from
+θθ' = det. Use det in the transporter formula to avoid overloading D.
+State explicitly that the depth argument applies to arbitrary local
+M-classes since it uses only the local restriction and evaluations.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f92-f073-75ec-a9a3-e440475a5d4f
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+Accept as a conditional arithmetic reduction with minor clarifications.
+The local isomorphism materially simplifies the witness problem. A claim
+of numerical rank two would require additional global evidence.
