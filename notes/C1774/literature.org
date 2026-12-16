@@ -1,0 +1,189 @@
+#+title: C1774 · Support tests and common alternatives · 2026-12-16
+
+* Scope and decision
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9f0fe7fdb86
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+Zero sources read at full text. Nine external preprints read in part,
+plus three partial local comparisons. This is a directed follow-up to
+C1771. The strongest direct overlap is the binary sector game in S1.
+Reserve the distinction for passing from a game on a specified library
+to a comparison against arbitrary local outcome effects. Keep the
+all-budget AME evaluation separate. These are comparisons of specified
+passages, with no priority or absence verdict.
+
+* External comparisons
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9ef3387b019
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+Access throughout by shared litcache PDF text extraction. Each entry gives
+the preprint link, depth, cache key, version and SHA-256. Locations
+refer to that version only. Comparisons after the passage descriptions
+are inferences for this card.
+
+** S1 · Fixed settings and binary sector payoffs
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9ee8efaf1f0
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+- [[https://arxiv.org/abs/2612.09580v1][Han et al., Logical Bell-State Verification with Limited Syndrome Information]] · partial · arXiv:2612.09580 v1
+  06c6a9795410b2966fa00db96c9174229ddfd521f334617ae70b83fe34417b97
+  Proposition 2 and Eqs. (9)–(10) minimize the complete pass effect over
+  classical processing of a given measurement by accepting outcomes with
+  target overlap. Eqs. (12)–(13), (15)–(17) and the discussion of arbitrary
+  stabilizer codes after the sector criterion give precisely the maximin
+  over setting probabilities of binary sector rejection. The focus is
+  recovery-defined logical targets and retained records. Once a family
+  of support projectors is binary on common sectors, its spectral game
+  falls directly within the same calculation. Finite game duality gives
+  optimal sector weights immediately. C1774 must still justify why
+  accepting a sector gives equality of reduced states on the whole
+  allowed region. The binary game alone only certifies the same pass bit.
+- [[https://arxiv.org/abs/2007.09713v1][Dangniam, Han and Zhu, Optimal verification of stabilizer states]] · partial · arXiv:2007.09713 v1
+  f8745c6828109da705f52dac0189ffa907e2dcc107a3c7d61f9fe5034aac3ebe
+  Eq. (52) and preceding and following paragraphs, Eqs. (97)–(99).
+  A canonical projector dominates other complete rules in rejection
+  for a fixed Pauli setting. The protocol LP minimizes the maximum
+  nontrivial syndrome acceptance. This supplies the pure stabilizer
+  matrix formulation. Changing the indexing set to regions is a small
+  change to the LP, but arbitrary joint readout within each region
+  requires an argument beyond Pauli outcome processing.
+- [[https://arxiv.org/abs/2612.17315v1][Li et al., Optimal Verification of Graph States with Minimal Measurement Settings]] · partial · arXiv:2612.17315 v1
+  62e530b3ab97e5f22c8c5a7ec48902a59cf548d9d9be51bfbd460ea38180e7ba
+  Fixed-X/Z and canonical-test discussion at extraction lines 133–141,
+  end of induction immediately before Appendix B, lines 976–990.
+  Uniform refined axes give local-error saturation and separate the
+  residual syndromes by induction. A one-site error witnessing equality
+  has a concrete analogue here. Their setting constrains basis choices
+  on the qubits. The relevant resource for C1774 is how many sites one
+  outcome effect can touch.
+
+** S2 · Composite alternatives and code targets
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9ed0f4bd762
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+- [[https://arxiv.org/abs/1910.10954v2][Thinh, Dall’Arno and Scarani, Worst-case Quantum Hypothesis Testing with Separable Measurements]] · partial · arXiv:1910.10954 v2
+  fdf1672e12739d6f97fe4f57d6eb8fa04e97c79f93b7d63c05164b22a5c7e68b
+  Abstract and opening optimization through Eq. (1). A pure null,
+  fidelity-constrained alternative and allowed false positives already
+  enter a minimax problem over separable measurements. A bound on the
+  support of each effect cuts across separability. Entangled tests on
+  a few parties and product measurements touching all parties show
+  the difference. Comparing all outcome laws under one fixed pair
+  requires more than optimizing a binary error tradeoff.
+- [[https://arxiv.org/abs/2409.19699v2][Zheng et al., Efficient Verification of Stabilizer Code Subspaces with Local Measurements]] · partial · arXiv:2409.19699 v2
+  4abddaff855a9f11ec8807cb276df965a5af7caeda80e0c0275fe1e37a7fc5dd
+  Title and opening summary, Theorem 1 Eq. (4) and its immediate
+  consequence. The optimal bad-state pass probability for fixed
+  verification operator is determined by its compression to the
+  orthogonal complement. A maximizing state may depend on the operator.
+- [[https://arxiv.org/abs/2410.12551v1][Chen et al., Quantum subspace verification for error correction codes]] · partial · arXiv:2410.12551 v1
+  90f82c076ba17d0b15ae3bc38555535cb1ea7362ca9c951c8567672c2f77226e
+  Abstract lines 23–30, Theorem 1 through Eq. (5). Stabilizer and
+  code-subspace measurement protocols and confidence from a passing
+  frequency under a spectral separation condition. Sample complexity
+  for a chosen operator differs from a common adversary over all
+  single-copy outcome effects.
+
+** S3 · Marginal support, parent operators and QMDS
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9ec2964737b
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+- [[https://arxiv.org/abs/1902.09481v1][Karuvade et al., Uniquely determined pure quantum states need not be unique ground states of quasi-local Hamiltonians]] · partial · arXiv:1902.09481 v1
+  d1b9a42a12e7f370fb0eb4f4cc4f5d00e19c918d13033788779c262290d57356
+  Definition II.4 Eq. (2) and following paragraph identify the
+  intersection of extended marginal supports for given neighborhoods.
+  This already gives the geometric object whose being one dimensional
+  makes the finite positive-weight parent gap positive for a pure
+  target. Its dimension alone does not evaluate the gap.
+- [[https://arxiv.org/abs/2206.15292v3][Zhu, Li and Chen, Efficient Verification of Ground States of Frustration-Free Hamiltonians]] · partial · arXiv:2206.15292 v3
+  49fd133aee25d8dfe2d75948bf08ec8c42ffdf855c900a6f0c0a6717adf133ab
+  Theorem 1 opening and bounds through Eq. (32). The matching-cover
+  verifier inherits a gap bound from Hamiltonian and bond parameters.
+  In the AME problem the exact optimal parent gap itself is at issue.
+  Matching tests on disjoint bonds can collectively touch many parties.
+- [[https://arxiv.org/abs/1907.07733v2][Huber and Grassl, Quantum Codes of Maximal Distance and Highly Entangled Subspaces]] · partial · arXiv:1907.07733 v2
+  c4e5dfba9f8ccbb3f496c956c96cc83cc9bb2c117f23e0a05be639153d444e94
+  Theorem 2 statement and start of proof through the small-marginal
+  observation, Observation 6 and opening of §7. Pure-code reduction,
+  maximal uniform subspaces and descending QMDS families supply
+  structural input. Maximal mixing constrains the information available
+  below threshold. Above threshold the verification question also needs
+  a quantitative lower bound on rejection across the selected supports.
+  Do not infer a code-space gap from the AME rank-one calculation alone.
+
+* Local comparison and test of scope
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9eb54b4f78e
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+Local tree at 2868f904d, direct file access.
+
+- ame_lu · partial · sections/03a-marginal-verification.tex 25–40,
+  sections/C-marginal-verification.tex 72–84. The arbitrary-target
+  weighted inequality for the complementary library and the exact
+  uniform optimum at m+1 are already explicit.
+- C1769/report.org · partial · 20–38, 44–54, 79–97, 114–151.
+  Internal comparison already includes the support-budget formula,
+  one-site error mixture above threshold and simulation of both
+  experiments. A single mixture also covers the lower budgets because
+  any one-site unitary leaves every maximally mixed small reduction
+  unchanged.
+- C1771/report.org · partial · 20–39, 188–228, 256–269 for the earlier
+  method, searches and limitations. No inherited depth for external
+  works.
+
+For the stabilizer extension, use a fixed null equal to the normalized
+code projector and alternatives with at least δ weight outside the code.
+For an allowed support S, partial trace leaves exactly the stabilizers
+supported inside S in the expansion of each normalized syndrome
+projector. If the syndrome character is trivial there, the reduction
+equals the null reduction. Otherwise it lies in an orthogonal local
+sector. Thus a minimizing dual distribution with rejection at most v
+for each S gives, after mixing with the null at weights δ and 1−δ,
+P₁(y) ≥ (1−δv)P₀(y) separately for every effect y, even with different
+supports. This is the additional comparison to emphasize beyond S1.
+If the required null is a specified pure logical vector, the normalized
+code reduction need not equal its reduction. A proof for the mixed
+null does not automatically cover that interpretation. For a composite
+code null it suffices to select that one null in the converse.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a2804e-7101-76c5-9cbe-d9eaf4d8b0a7
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+Web search, short response, 14 separate queries. Counts include duplicates
+and are the 215 returned title/URL/citation blocks across those responses,
+not database totals. Screened the first 47 characters of each displayed
+title or lead. Followed selected snippets for direct overlap on stabilizer
+measurement optimization, syndrome ambiguity, composite testing, local
+support geometry, frustration-free verification or QMDS structure.
+Searched for preprint versions by title when available. This was a
+purposive screen with repeated hits and clipped leads, not a full
+abstract screen. Exact query strings follow after the counts.
+
+- 18 · "quantum state verification" "support" reduced density matrix projectors locality verification parent Hamiltonian optimal gap
+- 19 · "absolutely maximally entangled" "verification" spectral gap local marginal test quantum MDS code verification
+- 22 · "quantum state verification" minimax saddle point least favorable alternative states optimal verification operator adversary
+- 20 · "quantum state verification" locality number of parties measuring subset frustration free projectors parent Hamiltonians
+- 18 · "quantum MDS" Hamiltonian parent energy gap code verification local testability optimal soundness
+- 17 · "quasi-local" stabilization optimal verification maximally entangled states support reduced density operators spectral gap
+- 2 · site:arxiv.org "Efficient Verification of Ground States of Frustration-Free Hamiltonians" Zhu Li Chen
+- 4 · site:arxiv.org "Quantum Codes of Maximal Distance and Highly Entangled" QMDS
+- 10 · site:arxiv.org "verification" "locality" k-body quantum state verification k-local verification Hamiltonian gap marginal projectors AME
+- 10 · site:arxiv.org verification stabilizer codes optimal verification local measurements distance quantum subspace verification spectral gap
+- 18 · "quantum state verification" "game" adversary optimal quantum verification maximin alternative hypothesis local measurements
+- 18 · stabilizer state verification "linear program" minimax adversary local tests syndromes soundness support optimization
+- 18 · "verification" syndrome projectors optimal support local testability stabilizer codes adversarial quantum subspace verification "gap" game
+- 21 · "verification" "stabilizer" "optimal" weight constrained Pauli measurements k-local verification operator gap syndrome linear programming
+
+All nine selected preprints accessible. Published versions, remaining
+proofs, forward and backward citation graphs, MathSciNet, zbMATH Open
+and Google Scholar NOT COVERED. Separate searches for classical
+experiment comparison and minimax duality outside quantum verification
+were out of scope. No result about absence follows from this screen.
