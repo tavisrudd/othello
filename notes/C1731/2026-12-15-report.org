@@ -1,0 +1,127 @@
+#+title: C1731 | The surviving surface and the remaining global coefficient
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27d91-840a-762c-961d-9c083034b27d
+:ADDED: [2026-12-15 Tue 23:36]
+:END:
+
+The original surface is obstructed. At either split
+Hermitian place over 11 the local theta sign kills its
+period and the tower argument kills its localized
+arithmetic class. See [[file:eleven.org][the obstruction]]. The repaired
+pair of forms has a single projected row per character,
+under the imported classification, concentration, Galois
+and deformation results audited here. We have identified
+the remaining arithmetic map in two realizations. We have
+not computed a nonzero global image or proved the predicted
+upper bound for 176c2.
+
+* Shortest proof path
+:PROPERTIES:
+:ID: org:01a27d91-840a-762c-961d-9c07a4b19120
+:ADDED: [2026-12-15 Tue 23:36]
+:END:
+
+1. Start with [[file:recipe.org][the exact translated test]], including the
+   nonsplit pair of choices over 11 and the adapted
+   denominator-two flag. The target group and the
+   surface intersection compact differ. At 11 the
+   order of the two hyperbolic pairs matters.
+2. Read [[file:omission.org][omission]], [[file:rigidity.org][rigidity]], [[file:transfer.org][the unit column]], [[file:common-ring.org][the two
+   deformation rings]] and [[file:saturation.org][saturation]]. These replace
+   reliance on full level raising in the consecutive-root
+   situation. The comparison measures the actual singular
+   coordinate. The level-raising genericity obstruction to
+   a different proof is not waived. See [[file:ring-review.org][the review]].
+3. Apply [[file:surface-boundary.org][the surface restriction]] at 971 and
+   [[file:square.org][the square test]] at one pair over 349. For the rank
+   implication use [[file:benign-proof.org][the shorter proof]] and [[file:ray-pairing.org][ray variation]].
+   They use the generic cycle count and avoid geometric
+   specializations at moving split primes. The alternative
+   fresh-transvection proof in square.org needs no dual
+   deformation lift.
+4. Evaluate [[file:ternary.org][the single triple sum]] or prove [[file:valuation.org][the exact
+   cyclotomic order]]. This step is open. Alternatively the
+   original ordinary trace at 71 on the corrected form
+   reduces to [[file:observation.org][a relative degree-five extension]] tested
+   against a divisor modulo the Hodge line. A Frobenius
+   trace of the associated graded pieces loses the extension.
+
+Either successful test gives the positive residual Fano
+plane, hence rational rank two and trivial finite quotient
+at 29 under the standing inputs of =sym5-fano-selmer=.
+Neither evaluation follows from the existence of a
+primitive row or a nonzero local functional.
+
+* Stronger structural results and validation
+:PROPERTIES:
+:ID: org:01a27d91-840a-762c-961d-9c064bd9c7db
+:ADDED: [2026-12-15 Tue 23:36]
+:END:
+
+The two-transvection formula in [[file:mixed.org][the mixed test]] permits
+the [[file:shifted-edge.org][Frobenius correction]]. Over a fixed prime-field output
+coordinate [[file:array.org][the array]] has unbounded rectangular rank when
+the ordinary class survives. If that class is zero, its
+rank is twice the even dimension spanned by negative
+singletons. The [[file:converse.org][benign converse]] and [[file:benign-array.org][interpolation]]
+explain when quadratic tests must see these witnesses.
+These assertions are unnecessary for the short proof.
+
+Scoped single-file checks from the repository root passed.
+
+#+begin_src sh
+lean/scripts/guarded-lean "$PWD/notes/C1731/RayWitness.lean"
+lean/scripts/guarded-lean "$PWD/notes/C1731/BenignRay.lean"
+#+end_src
+
+They verify recovery of the alternating map and the
+two-direction vanishing argument respectively. No arithmetic
+existence, comparison or global period is formalized.
+The 349 arithmetic check is by hand. No computational
+search for period values was run.
+
+Cold reads of [[file:surface-review.org][the surface]], [[file:shift-review.org][the shifts]], [[file:local-review.org][the local
+calculation]], [[file:bridge-review.org][the changed forms]], [[file:square-review.org][the square]],
+[[file:converse-review.org][the converse]], [[file:benign-review.org][the shorter proof]] and [[file:ternary-review.org][the reindexing]]
+found no blocking issue at their stated conditional scope.
+Clarifications on signs, flags, labels, torus reciprocity
+and multiplicities are incorporated. The denominator-four
+example suggested in the bridge review is sufficient for
+the stabilizer check. The adapted flag at denominator two
+has the stronger explicit local integral.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d91-840a-762c-961d-9c0592725c91
+:ADDED: [2026-12-15 Tue 23:36]
+:END:
+
+The ej pass asked whether two moving edges and all the
+neighbor counts were necessary. Both disappeared from
+the residual criterion. The tt pass asked what an integral
+trace formula must actually measure. The answer is order
+two in the ramified uniformizer, or a fourth difference
+moment after making the exact projector primitive. The
+latter removes the arbitrary normalization of the vector.
+
+- Settled. The invisible original surface was forced by
+  the sign at 11. The repaired local models admit tests
+  at 2, 11, 349 and 971. The first two determinant moments
+  vanish by reciprocity and CM signs.
+- Settled. The missing diagonal does not permit an
+  isolated derivative when the ordinary class vanishes.
+  Reciprocity recovers an alternating operator.
+- Open. Does the actual global theta coefficient have
+  precisely the forced valuation or extra divisibility?
+  [[file:../C1733/index.org][C1733]] owns this question and the fallback ordinary
+  extension. Local units, variation conditional on a
+  surviving witness and complex nonvanishing do not
+  settle it. The triple count removes the marked source
+  and incidence enumeration but may itself be very large.
+
+The discovery-track review found no separate incidental
+item to promote. All these reductions directly concern
+the requested arithmetic map. No public changes.
