@@ -1,0 +1,63 @@
+#+title: sym3-griffiths-cofinite · 2026-12-16 editorial record
+
+Tavis Rudd, released research article. Baseline 74f488aeb.
+sym3_griffiths_cofinite.pdf SHA-256
+52259ebab518723141c99a86fa464ea1be02650d6f457f27d79b17584c6a56cd
+Local mirror baseline df5d1627298de31db442932b15f0d46c0df2b9ea.
+Prior scope from Dec 7 v0.1.1 and its release record. Tavis approved this reference correction
+in the current thread on December 16 after [[file:../C1791/cycles.org][the source comparison]].
+Add a precise comparison to Long. Preserve the full cofinite theorem and the independent example.
+
+Arithmetic geometers studying algebraic cycles. Retain the specialist pace and the existing bridge to
+the adjacent reader. Principal labels thm:cofinite, thm:t49.
+Specialization and an isogeny tower separate cycles. Keep the ineffective exceptional set in each bounded degree and the explicit example.
+Keep all title, abstract, statement, proof, evidence and mandatory
+text intact. The dated comparison belongs outside the proofs.
+This is a limited update to an existing release. No new charter,
+external review or submission. Preserve the scope of earlier reviews.
+Use the earlier comparison for precise source claims and limits.
+
+* Editorial checklist
+- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [ ] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [ ] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
