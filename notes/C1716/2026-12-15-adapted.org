@@ -62,10 +62,11 @@ This justification is external. No manuscript change was made.
 An archive of 54de23d97 was extracted with only the companion and
 the TeX manuscript. There was no .lake directory. Guarded build
 20261216-035807-200ec92d used the command from lean/README.md with
---cache-mode require --foreground 45 --quiet-wait 240. The local
-results above are independent of this outstanding gate. Resume the
-existing queue before considering any new build. From the repository
-root after reading lean/AGENTS.md, use the following in Bash.
+--cache-mode require --foreground 45 --quiet-wait 240. The archive
+passed cache restoration, both targets, final trace, both comparisons,
+all 22 test groups and both reader views. The manuscript hash matched.
+The following Bash commands reproduce the checks from the repository
+root after reading lean/AGENTS.md.
 
 #+begin_src bash
 set -eo pipefail
@@ -87,7 +88,9 @@ done
 
 * Mystery ledger
 
-Interim ej + tt following the local checks. Repeat after clean acceptance.
+The post-replay ej + tt pass also checked the boundary case s = 1.
+Both exponents must vanish since p is prime. The same calculation
+gives a trivial target and degree one without a separate hypothesis.
 
 - Settled. The diagonal factors count the actual quotient because
   the identical coefficients enter both the basis identity and the

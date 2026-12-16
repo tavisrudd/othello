@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1716
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1714 handles chosen elementary-divisor coordinates. Derive the adapted bases and s = p^(a+d) for an inclusion of full lattices.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 20:54]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 21:07]
+  Note: Smith basis and index verified, 66 declarations, 22 test groups and named reviews passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,10 +46,15 @@ Extract an adapted rank-two basis and its actual index for sym5-fano-family
 
 Own notes/C1716 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Extract an adapted rank-two basis and its actual index for sym5-fano-family
+* DONE Extract an adapted rank-two basis and its actual index for sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27cf1-d670-742d-945d-70eb7c746f5c
 :ADDED: [2026-12-15 Tue 20:42]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 21:07] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 Remove the basis and numerical index assumptions at
@@ -64,15 +73,13 @@ integral rank-two lattice. Supply the coordinate data for
 - [X] Use N.quotientEquivPiSpan with those same coefficients and
   PadicInt.ker_toZModPow. Prove Nat.card (M ⧸ N) = p^(a₀+a₁).
   Connect this to the numerical input of the degree theorem.
-- [ ] Guarded leaves, aggregate and clean replay. PaperFacing and
+- [X] Guarded leaves, aggregate and clean replay. PaperFacing and
   Verification.AxiomAudit with exact types and axiom lists. Follow
   notes/formal-annotation-conventions.md. Extend the passage start
   and test drift. State which arithmetic identifications remain.
-- [ ] Sol and Terra review the frozen proof. Resolve and recheck.
+- [X] Sol and Terra review the frozen proof. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   replay, review dispositions, ej + tt, mystery ledger. c check and commit.
 
-[[file:2026-12-15-adapted.org][Proof, reviews and replay commands]]. Local aggregate and 22 test
-groups passed. Clean run 20261216-035807-200ec92d at 54de23d97
-was submitted. Verify its final trace and captured stdout before
-closing. Keep [[file:../C1718/index.org][C1718]] dependent until then.
+
+[[file:2026-12-15-adapted.org][Adapted bases, index and clean replay]].
