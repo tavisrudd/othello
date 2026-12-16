@@ -1,0 +1,185 @@
+#+title: C1779 · Occupation numbers and adversarial verification · 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b4701db72fb
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+Zero sources read at full text. Seven external arXiv versions and one
+internal proof read in part, one chapter at abstract/metadata only.
+The pass coordinate of the homogeneous occupation calculation in A1
+is an exact specialization of the elementary symmetric mean in C1778.
+A2 explicitly gives the binary reduction, realizability of every
+exchangeable law, and its extension to some failures. Credit those
+steps as precedents. Compare the constrained global test and its
+converse separately from these sampling calculations. No priority or
+absence verdict.
+
+Internal reference · C1778/counts.org at c52e6b11a · partial · direct
+file access, lines 7–106, 108–125, 128–147. The promise concerns the
+distribution of the number of copies outside the target ray on the
+whole input. The count is latent. The test need not observe this number.
+Its false-alarm bound is a constraint on rejection of the perfect
+input. It has no obligation to return a certified residual copy.
+
+* A1 · Exact homogeneous overlap
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b46324f3fdc
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+The arXiv entries throughout use the shared litcache PDF extractions.
+Links identify the versions. Cache keys and PDF SHA-256 follow. Locations
+are equations or extraction lines. Comparisons to C1778 are inferences
+here, independent of any other version.
+
+- [[https://arxiv.org/abs/1909.01943v2][Zhu and Hayashi, General framework for verifying pure quantum states in the adversarial scenario]] · partial · arXiv:1909.01943 v2
+  30091b9a09e072744ab62ba6a8d19646fdd876d71e3462f2ce988e19aa1ddcc6
+  §V, Eqs. (26)–(27), lines 761–801, 815–822 and 880–892. For the
+  quantities considered, one can diagonalize the input in a product
+  eigenbasis of the test and average over permutations. Fixed spectral
+  occupation vectors generate a convex polygon of pass and joint
+  pass-and-good probabilities. §VI, Eq. (44), definitions and
+  conventions around Eqs. (47)–(48), lines 1158–1165, 1174–1199 and
+  1236–1246, specialize this to one eigenvalue λ off the good ray.
+- [[https://arxiv.org/abs/1909.01900v2][Zhu and Hayashi, Efficient Verification of Pure Quantum States in the Adversarial Scenario]] · partial · arXiv:1909.01900 v2
+  15b1268f7dd9bf4f6305a4ef1596e9aa2fbdb932dd9a83ea99667dc1a684d59b
+  Adversarial scenario, lines 160–178, and Eq. (19) with preceding
+  paragraph. They allow entangled inputs, exhibit a mixture of two
+  identical-product branches and test a random selection to certify
+  the remaining system. Hedging adds a trivial test. The all-good
+  versus all-bad mixture also appears naturally in the mean constraint
+  of C1778. Optimality under that constraint requires its own argument.
+
+To match notation, take r tested systems and one held out. For j bad
+among r+1 and λ the homogeneous pass probability on each bad system,
+the uniform permutation leaves out a bad system with probability
+j/(r+1). Their pass coordinate is therefore exactly
+\[
+ \eta_j=\frac{(r+1-j)\lambda^j+j\lambda^{j-1}}{r+1}
+ = \frac{e_j(\underbrace{\lambda,\ldots,\lambda}_{r},1)}
+         {\binom{r+1}{j}}.
+\]
+Drop the second summand at j=0 and use 0⁰=1. Their joint pass-and-good
+coordinate ζ_j keeps only the first summand. For a mixture one takes
+the ratio of averaged coordinates to obtain conditional fidelity.
+C1778 uses the first coordinate η alone as a miss probability.
+The displayed identity is on the level of scalar payoffs. The AME
+operator bound P+xQ can be an envelope for the actual pass operator,
+so this identification does not require an exactly homogeneous physical
+test at every budget.
+
+* A2 · Binary laws and robust acceptance
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b45a207974f
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+- [[https://arxiv.org/abs/2305.10742v2][Li, Zhu and Hayashi, Robust and efficient verification of graph states in blind measurement-based quantum computation]] · partial · arXiv:2305.10742 v2
+  75a70f4b31bae56be97b5d69154476490b248b435ab702cc22ba8b2100022b04
+  Derivation surrounding Eqs. (24)–(27), lines 2440–2514. They identify
+  binary good/bad variables, realize every permutation-invariant law
+  by a diagonal state, and describe a channel where good always passes
+  and bad passes with probability λ. K counts observed failures.
+  They maximize the conditional probability that the untested system
+  is bad given K≤k, subject to a lower bound on that event's probability.
+  In C1778 j counts latent bad systems, even those that pass. Confusing
+  K with j would change both the promise and the optimization.
+- [[https://arxiv.org/abs/2211.02399v1][Li, Zhu and Hayashi, Significance improvement by randomized test in random sampling without replacement]] · partial · arXiv:2211.02399 v1
+  fcb69eb34e8034357aed3deef6b720cf5dd692c76feb850f7ffe3ce90f84fa9b
+  Followed directly from the preceding source's discussion of Eq. (27)
+  and reference 34. Eqs. (98)–(100), Proposition 6.1, lines 1729–1767
+  and 1782–1809. Given total bad count z, acceptance probability h_z
+  mixes two binomial tails, with z and z−1 opportunities for failure
+  depending on which item remains. The joint probability g_z retains
+  the good-holdout branch. Their two-dimensional feasible region is
+  the convex hull of these count points. At zero allowed failures this
+  is the same scalar calculation as A1. Its two coordinates are two
+  events under one protocol. In C1778 the payoff coordinates refer
+  to two different allocation choices against the same law.
+- [[https://arxiv.org/abs/2506.10655v1][Zhang et al., Experimental Verification of Entangled States in the Adversarial Scenario]] · partial · arXiv:2506.10655 v1
+  e47a8077c16880728552804e27daefd65d616f8a09aad3733b997b2bbd46adaf
+  Eq. (4) with lines 255–271 and 286–293, Appendix B Eq. (B1) lines
+  783–800. A threshold on failures for a homogeneous test of N systems
+  leaves one conditional system. Their significance parameter bounds
+  acceptance in the optimization defining the certificate. It should
+  not be identified with the false-alarm probability of a perfect null.
+- [[https://link.springer.com/chapter/10.1007/978-3-032-11153-1_16][Li, Zhu and Hayashi, Robust Verification of Quantum States in the Adversarial Scenario]]
+  · abstract/metadata only · publisher HTML, published chapter first
+  online 1 April 2026, DOI 10.1007/978-3-032-11153-1_16. The abstract
+  describes a review of the framework and protocols. Subscription
+  preview only. No PDF bytes cached or theorem-level comparison.
+
+* A3 · Other recent uses of correlated sources
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b44f432b181
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+- [[https://arxiv.org/abs/2506.19809v3][Li and Zhu, Universal and Efficient Quantum State Verification via Schmidt Decomposition and Mutually Unbiased Bases]] · partial · arXiv:2506.19809 v3
+  456367af56e6494fff1c841594061c63885275b4406c789f7bbbe8d70feb3656
+  §6 opening through Eq. (32), lines 1006–1024. The authors apply
+  hedging with trivial-test probability ν/e and random permutations
+  to obtain a test-count bound. The resource there counts tests. A
+  hard bound on sites charged jointly across the input is different.
+- [[https://arxiv.org/abs/2606.31913v2][Navarro and Zambrano, Certifying quantum states without independence assumptions]] · partial · arXiv:2606.31913 v2
+  137b1dd92b4cd91c25f578cb7efde5aed5b573135aee3fb58f31605300595bac
+  Abstract lines 13–20 and Theorem 3, Eqs. (15)–(18) lines 390–424.
+  Round-dependent preparations enter a concentration result for a
+  bounded estimator relative to a trajectory average. C1778 permits
+  one arbitrary joint state with a prescribed count-law constraint.
+  It does not assert that this constraint controls adaptive preparation
+  after a verifier reveals choices.
+
+* Implications for the comparison
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b43083d6e81
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+The randomized permutation and reduction of the proposed verifier to
+an exchangeable binary experiment have particularly close antecedents
+in A1 and A2. The converse needs a separate step. Diagonalizing for the
+payoff of a chosen commuting test family does not simultaneously
+diagonalize every competing joint POVM. C1778 instead selects a law by
+minimax, places a common orthogonal error mixture on a uniform subset,
+and bounds each supported reduction below by a multiple of the perfect
+input reduction. This comparison applies even when different leaves
+charge different subsets. The simultaneous reduction to two feasible
+allocation patterns concerns the whole vector of misses over j. The
+polygon for a homogeneous test does not by itself imply that reduction.
+
+* Screening and limits
+:PROPERTIES:
+:ID: org:01a28067-9fb0-76f8-bffd-0b42e1a83ed6
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+Web search, short responses. Fifteen queries yielded 171 displayed
+title/URL/citation blocks including duplicates. Screened the first 47
+characters of each heading or lead, followed selected snippets on
+adversarial occupation, robustness, defensive testing and dependence,
+and promoted direct formula or model comparisons. Followed one
+reference to the statistical companion as documented in A2. Counts
+below refer to returned blocks per query. Clipped titles, repeated
+hits and a purposive screen limit coverage.
+
+- 10 · site:arxiv.org Zhu Hayashi pure state verification adversarial scenario occupation numbers eigenvalues permutation verification strategy
+- 10 · site:arxiv.org "adversarial scenario" verification quantum states robust verification 2026 sampling Zhu Hayashi number of tests failures
+- 8 · site:arxiv.org "adversarial" "quantum state verification" arbitrary correlated sources sample selection permutation 2025 2026 entangled
+- 18 · quantum state verification without independence adversarial number of bad copies "sampling" quantum state testing correlated copies hypergeometric
+- 6 · site:arxiv.org "adversarial" "quantum state verification" sampling 2026 finite population hypergeometric homogeneous verification imperfect test
+- 16 · "quantum sampling" quantum state verification correlated input error weight random subset measurement failure count hypergeometric theorem
+- 7 · site:arxiv.org "adversarial scenario" "homogeneous" verification Zhu Li graph state failures adversarial sampling verification robustness predictability
+- 17 · "quantum state verification" "adversarial" robust efficient verification graph states significance failure finite population sampling 2026 robust quantum state verification Zhu group random permutation
+- 10 · site:arxiv.org "adversarial" "verification" sample fidelity quantum state verification noisy randomized tests Li Zhu Hayashi Bernoulli future observations exchangeable
+- 10 · site:arxiv.org "quantum state verification" adversarial setting multiple leftover systems finite de Finetti quantum verification 2026 robustness adversarial hypothesis testing
+- 5 · site:arxiv.org "quantum state verification" "correlated" non-IID 2026 copy correlations averaging fidelity guarantees correlated states adversarial QSV
+- 10 · site:arxiv.org "adversarial" "Zhu" robust verification entanglement SQSV multiple copies test entangled states local measurements protocols failure upper bound
+- 18 · "Robust Verification of Quantum States in the Adversarial Scenario" arxiv DOI Li Zhu Hayashi 2026
+- 19 · "Robust and efficient verification of graph states" arxiv Zhu Li Hayashi adversarial with failures
+- 7 · site:arxiv.org Zhu Li Hayashi adversarial graph verification binary random variables sampling exchangeable Bernoulli prediction future randomly randomized tests
+
+The chapter in A2 is an open access gap due to subscription. All
+selected arXiv versions were accessible. An initial concurrent cache
+manifest write reported a temporary-file collision. Subsequent key
+lookups succeeded for all seven and their seven PDF SHA-256 hashes
+were independently recomputed and matched the manifest. Other versions,
+remaining proofs, systematic citation graphs, MathSciNet, zbMATH Open
+and Google Scholar NOT COVERED. Broader quantum sampling comparisons
+are outside this directed check.
