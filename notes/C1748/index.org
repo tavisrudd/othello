@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1748
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved coordinated in-place revisions, literature audit and combined cold review after C1690, C1705 and C1711. Keep rank upper at 29 private.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27ff2-011e-7643-8e5d-9e95d56c4436
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1748 — Coordinate sym5-fano-selmer and sym5-fano-family revisions for central vanishing and saturation
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ff2-011e-7643-8e5d-9e941a0c6718
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Coordinate sym5-fano-selmer and sym5-fano-family revisions for central vanishing and saturation
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ff2-011e-7643-8e5d-9e9325bc2b54
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Tavis approved the coordinated revision plan on 2026-12-16. Preserve both titles, audiences and protected text. Allowed paths are notes/C1748 and papers/sym5-fano-selmer, papers/sym5-fano-family. No unrelated Lean changes. Check priority, hypotheses, evidence and combined cold read before any local release staging. Tavis controls publication.
+
+* TODO Coordinate sym5-fano-selmer and sym5-fano-family revisions for central vanishing and saturation
+:PROPERTIES:
+:ID: org:01a27ff2-011e-7643-8e5d-9e9268c9f434
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Extend [[file:../C1690/brief.org][sym5-fano-selmer]] with C1711 transfer and C1690 two-prime saturation.
+Use the transfer once in [[file:../C1641/brief.org][sym5-fano-family]] for the C1705 full z-line count.
+Exclude the unproved upper bound and the C1737 searches.
+Check both revisions together, record any blockers explicitly.
