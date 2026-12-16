@@ -1,0 +1,105 @@
+#+title: C1722 | The conductor-six test with the even factor fixed
+#+date: 2026-12-15
+
+* Statement and imports
+:PROPERTIES:
+:ID: org:01a27d2c-7774-7567-82ca-3dee801402a2
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Use [[file:depth.org][the local pair and level conventions]]. Write K for the even maximal
+compact, U for the upper unitriangular subgroup in H. For the
+odd representation \(\pi\) let W be the newvector of value 1
+in the Whittaker model for a character of conductor O. Its
+unramified inducing character is \(\chi\), with the other
+block a depth zero supercuspidal of degree six. Use normalized
+induction. Put \(a_\mu=\mathrm{diag}(t^{\mu_i})\) in H, suppressing
+the final 1. For any diagonal H-invariant linear functional on
+the tensor product and even spherical vector v,
+\[
+ \mathcal P(v,\pi^K)\ne0
+ \quad\Longleftrightarrow\quad \mathcal P(v,W)\ne0.
+\]
+Here the left side means nonvanishing somewhere. This also
+holds with several type places by applying the test successively,
+holding all other arguments fixed. Thus the nonzero definite
+period of =sym5-fano-selmer= at its original auxiliary choices
+survives at the balanced depth three of [[file:depth.org][the level calculation]].
+
+Use the following two standard inputs. The line at conductor
+and the formula of [[https://arxiv.org/abs/1201.5506v5][Matringe, Corollary 3.2 and (1)]] give
+\[
+ W(a_\mu)=
+ \begin{cases}
+ r^b &\mu=(b,0,\ldots,0),\ b\ge0,\quad r=t^{-3}\chi(t),\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+The unramified part has rank one. Reeder's dimension theorem
+as stated in [[https://doi.org/10.1017/S1474748024000227][Humphries, Theorem 3.7]] gives
+\(\dim\pi^{K_{1,7}(m)}=\binom m6\) for \(m\ge6\).
+These are characteristic-zero assertions. For the local
+integral argument fix a 29-adic embedding of the algebraic
+coefficients, with \(t\ne29\) and \(\chi(t)\) a unit.
+
+* Oldforms with explicit coordinates
+:PROPERTIES:
+:ID: org:01a27d2c-7774-7567-82ca-3ded1456dacb
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+For a partition \(\lambda\) of length at most six, pad with
+zeroes and use the unnormalized sums
+\[
+ T^\pm_\lambda V=\sum_{gK\subset K a_{\pm\lambda}K}\pi(g)V,
+ \qquad V\in\pi^K .
+\]
+For \(\lambda_1\le m-6\), \(T^-_\lambda W\) is fixed by
+\(K_{1,7}(m)\). Indeed conjugating the upper column by
+\(g^{-1}\) keeps it integral and multiplying the bottom row of
+valuation at least m by g leaves valuation at least six. The
+last diagonal units congruent to 1 modulo \(t^m\) commute with
+g, and K permutes the summands. These subgroups generate by
+block elimination.
+
+Use evaluations at \(a_\mu\) for partitions in the same box.
+Write \(a_\mu g=u a_\nu k\) by Iwasawa decomposition.
+A contribution requires
+\(\nu=(|\mu|-|\lambda|,0,\ldots,0)\) with nonnegative first
+entry. For equal weights this gives \(g=a_{-\mu}u k\).
+The first i rows and columns of \(a_{-\mu}u\) give a minor of
+valuation \(-\sum_{j\le i}\mu_j\), bounded below by
+\(-\sum_{j\le i}\lambda_j\) by elementary divisors. Hence
+\(\lambda\) dominates \(\mu\). For equality of partitions
+replace the last column of that minor by column \(j>i\).
+The same bound forces \(u_{ij}\in O\). Thus the diagonal
+entry comes from one coset and is 1. All entries are integral
+by the formula above and the root-of-unity character values.
+Ordering by increasing weight and then decreasing dominance
+gives a lower triangular matrix with diagonal 1. There are
+\(\binom m6\) partitions by the rectangle count. Hence this is
+a basis and evaluation recovers its coordinates integrally.
+
+* Application
+:PROPERTIES:
+:ID: org:01a27d2c-7774-7567-82ca-3decbb63ddfc
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Any smooth K-fixed vector is fixed by some \(J_d\).
+Translate back by \(h_d\) to apply the preceding basis at
+\(m=2d\). The translation moves across the pairing as an
+inverse central character. Each negative sum moves across as
+the positive sum on v. Indeed both vectors are K-fixed,
+each term gives the same pairing on its double coset and
+inversion preserves its volume for \(\mathrm{vol}(K)=1\)
+by unimodularity. The even spherical line is an eigenline.
+This proves the assertion without any uniqueness hypothesis
+on the period. The integral content for an arbitrary lattice
+requires [[file:integral.org][a further argument]], since these evaluation coordinates
+initially belong to the Whittaker model.
+
+Source checks on cached text, with SHA-256 of the source PDFs
+as recorded in the cache manifest, use Matringe pp. 1–3 and
+Corollary 3.2, Humphries Theorem 3.7 and the nearby oldform
+discussion. The oldform basis here is used for its normalization.
