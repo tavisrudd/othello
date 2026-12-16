@@ -1,0 +1,198 @@
+#+title: C1690 · The two good-prime specializations at coefficient prime 29
+#+date: 2026-12-15
+
+* Focused lemma
+:PROPERTIES:
+:ID: org:01a27c4e-9c04-7258-b1a7-1e018393154c
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+Use [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][sym5-fano-selmer §2]] for the cycles and
+[[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][§3]] for the graph conventions.
+With \(T=\operatorname{Sym}^5 T_{29}(176c2)(-2)\), the two
+integral classes of A and B span a saturated rank-two summand
+of \(H^1_f(\mathbf Q,T)\), conditional here on the finite
+records of =star.py= in =check29.json=. This note checks the
+mathematical passage from those data. No independent replay is
+claimed. The numerical evidence belongs with the generator bundle.
+
+The argument of [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][§6a]] up through the local conditions applies
+unchanged to B. All denominators divide powers of 120.
+At 29 close either cycle on the smooth fifth power, reapply
+the rational relative projector and use the same crystalline
+edge theorem. Away from 29 rational local H¹ vanishes as there.
+At the good primes \(q=71,971\) specialize first and use
+Frobenius graphs only on the special fibre. Smooth proper
+base change and functoriality of the projected degree-five
+edge identify the specialized functional with a linear function
+of the global class modulo 29.
+
+* Incidence over the local ring
+:PROPERTIES:
+:ID: org:01a27c4e-9c04-7258-b1a7-1e00c551d0b3
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+Here \(s=\pm29,\pm26\) at 71 and \(s=\pm370,\pm202\) at 971
+in z,w order. In =star.py=, =check_smooth= tests that the
+homogeneous gradient vanishes only at the vertex and
+=quotient_chart(s,1)= requires that f be cubic with nonzero
+discriminant and constant term. Thus D is smooth, including
+the two points at infinity over the algebraic closure. The
+denominators \(s-1,t,m=t^2+3t+9\) and the chart scale are
+units, since \(m=9(s^2+3)/(s-1)^2\) and neither parameter
+is \(0,1,-3\) here. All root and target curves are nonsingular
+by their equations and discriminants.
+
+There is a geometric substitute for a separate incidence
+witness at each marking. On the relative Fano scheme take the
+open of lines disjoint from the base line. It meets the special
+fibre. Other lines meeting the base line belong to the residual
+conics in planes through it. The singular residual conics are
+parametrized by a proper plane curve by the displayed discriminant
+in §2, and none is the whole plane since \(L_y,L_w,tx\) are
+independent. Each such conic contributes at most two lines.
+This leaves a dense open on the smooth Fano surface.
+
+On this open the projection is a line. Its intersection with
+\(Q_0\) is finite flat of degree two, since a smooth conic
+contains no line. Write \((v,w,q',y,h)=(L_y,L_w,tx,y,w_{\rm old})\)
+for the five edge forms. On \(w=1\) put \(u=q'\), so
+\(v=u^2,\ r=h+uy\). On \(v=1\) write \(d=q'\), \(w=d^2\).
+Then \(u=1/d,\ d^3r=dh+y\). At \(d=0\) this last coordinate
+squares to the nonzero leading coefficient of f, and ρ sends
+the point to the origin. Thus the map to the root curve is
+regular on the entire degree-two intersection. Adding it to
+its quadratic conjugate descends to the base, also over a
+double root. Locally the quadratic algebra has form
+\(R[t']/((t')^2-a)\) with invariants R since two is a unit.
+The invariant sum has a single geometric image on each fibre,
+so this descent can be checked in an affine target neighbourhood,
+shrinking the base by finiteness. Generic agreement now identifies
+this sum with the Néron extension by separatedness.
+
+For clarity, =chord.hpp= implements exactly that sum.
+
+- If \(v,w\) are independent on the line, in \(w=1\) write
+  \(q'=av+b,\ y=cv+d,\ h=ev+f_0\). For \(a\ne0\), reduction
+  of \(h+q'y\) modulo \((av+b)^2-v\) gives slope coefficient
+  \(e+ad+c(a^{-1}-b)\) and constant \(f_0+bd-cb^2/a\).
+  The scaled graph of this affine function cuts out the two
+  points on the elliptic cubic, with multiplicity. Reflect
+  the third intersection to add them. If \(a=0\), the finite
+  point has \(v=b^2\) and the other point is the origin.
+- When \(v=\xi w\) with \(w,q'\) independent, \(u^2=\xi\).
+  The two ordinates over the same abscissa are either opposite,
+  with zero mean, or equal to their mean. Hence the branch
+  returning the origin or doubling the point is valid even
+  in the repeated case. If w vanishes identically and projection
+  still has rank two, both contributions are at infinity.
+- Rank below two means a missing edge. Every replacement path
+  in =edge_value= gives the same oriented sum, since the
+  triangle constants are rational 2-torsion and the root
+  groups have odd orders 87 and 957. The code aborts on failure
+  to find a path. Permuting columns by h applies \(h^{-1}\),
+  as required in the edge definition.
+
+* Detection and transport
+:PROPERTIES:
+:ID: org:01a27c4e-9c04-7258-b1a7-1dff0c9b6556
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+At both primes \(v_{29}(\#E(\mathbf F_q))=1\),
+\(q\bmod29=13,14\) respectively. The only fixed symmetric
+index is 2. Section 3 uses the polarization determinant
+\((6\gamma^5)^2,\ \gamma^2=4\), cup index two and exact
+averaging over \(A_5\), all valid at 29. W remains absolutely
+simple by double transitivity on six points and semisimplicity,
+so the arithmetic diagonal ambiguity still vanishes. The
+Lang class, base-point cancellation and graph calculation use
+\(q\ne1\bmod29\), with 10 invertible. The descent basis
+satisfies \(v_{g(i)}=v_i^q\), hence Galois descent identifies
+its prime-field lines with the entire fixed scheme of \(gF\),
+each reduced since the differential of F vanishes.
+
+In the five raw coordinates of §3 the recorded rows are
+\((0,-1,0,0,-1)\) and \((0,10,8,21,15)\). These are for
+the unit cup form. Multiply by eight, once for the actual cup
+scale four and once for the inverse-surface difference two.
+The resulting z,w root logs are \(8,0\) and \(28,6\) at the
+respective primes, with each pair of conjugate markings
+agreeing after projection. The exponent used for a generator of
+full order n is zero modulo \(n/29\) and equal to the required
+log modulo 29. The half-trace therefore acts by 15 on the
+sum, without another factor of two. Transport on z uses
+\(9\kappa_0\phi_z\) for normalized Vélu, and on w the map
+\(\kappa_0\kappa_w\) with \(c=-21/11\), without the nine.
+In particular the 7 in the numerator \(3\cdot7\) belongs
+to the rational parameter, independent of the coefficient prime.
+
+With the recorded generators \((0,17),(187,62)\) the rows are
+\((3,0),(6,4)\), with determinant 12 modulo 29. The first
+A value agrees with §6a since \(3(0,17)=(20,32)\). Even
+reversing the sign of the isogeny at the second prime cannot
+affect this minor. The global integral group embeds in rational
+cohomology by vanishing of residual invariants, as in §6a.
+It is finite free on imposing the finite conditions. The two
+independent reductions therefore give a saturated summand.
+
+* Local consequence
+:PROPERTIES:
+:ID: org:01a27c4e-9c04-7258-b1a7-1dfeaecbc92e
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+At either q let α be the Frobenius root congruent to one and β the
+other root, using the distinct reductions to lift the two
+eigenlines integrally. The sole residual fixed eigenline has
+eigenvalue \(\alpha^3\beta^2/q^2=\alpha\), with
+\(v_{29}(1-\alpha)=1\) by the curve order. Thus the entire
+integral unramified cohomology \(T/(\mathrm{Frob}_q-1)T\)
+has order 29. The two classes together surject onto the sum
+of these groups, and onto the unramified parts at every
+finite level by reduction.
+
+Put \(V=T[1/29]\), \(A'=V/T\), \(T_n=T/29^nT\),
+with \(T_n\hookrightarrow A'\) by division by \(29^n\).
+Take the inverse image of the rational finite condition for
+T, its image for \(A'\), and the inverse image of that
+discrete condition for \(T_n\). With these conventions relaxing
+both primes adds no classes on \(T_n\) for every n, nor on
+\(A'\).
+
+Indeed pair any relaxed class y against either integral Fano
+class x, using the perfect alternating polarization with
+values in \(\mathbf Z_{29}(1)\). At a place v outside the
+selected pair, the discrete image \(y_{A',v}\) has a lift
+\(z_v\in H^1_f(\mathbf Q_v,V)\). In the discrete case take
+that image to mean y itself. In the finite case the invariant
+of \(x_n\cup y_v\) maps under the injection
+\(\mathbf Z/29^n\hookrightarrow\mathbf Q_{29}/\mathbf Z_{29}\)
+given by division by \(29^n\) to the invariant of
+\(x_v\cup y_{A',v}\), by coefficient compatibility. The latter
+is the reduction of the rational invariant of \(x_{V,v}\cup z_v\).
+This is zero by Bloch–Kato orthogonality at 29 and by rational
+vanishing away from 29. In particular no residual invariant
+test or lift from mod-29 crystalline representations is needed
+above 29. At infinity the local terms vanish since 29 is odd.
+
+Global reciprocity therefore gives simultaneous annihilation
+of the two Fano rows at the selected primes. At either q the
+discrete condition is zero. The propagated finite condition is
+the unramified subgroup U, since the kernel of passage to
+discrete H¹ is unramified by the boundary from invariants,
+and Frobenius minus one is surjective on \(A'\).
+The group U has order 29 as above. It is isotropic since the
+finite field has cohomological dimension one. Local duality
+and Euler characteristic give order \(29^2\) for the full
+finite H¹, using the fixed subgroup of order 29 on \(T_n\).
+Thus U is its own annihilator. For discrete coefficients the
+integral tests span all local H¹ of T since this group is
+unramified by the weight argument of §3, so its annihilator
+is zero. The simultaneous surjection allows testing either
+place separately. This proves the relaxation claim. See
+[[file:upper.org][the residual lifting argument]] for the duality references.
+Imposing zero at both primes instead lowers the residual
+dimension by exactly two. The dimension of that strict group
+remains undetermined.
