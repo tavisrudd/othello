@@ -182,3 +182,93 @@ can vanish identically on the Gram fibre and still have a
 unit spherical projection, by taking the difference of the
 extensions. The right average alone cannot certify that
 specific global Fourier coefficient.
+
+* Eight compact averages for an arbitrary global Fourier coefficient
+:PROPERTIES:
+:ID: org:01a27f42-3a38-7547-8a19-7da5b1915721
+:ADDED: [2026-12-16 Wed 07:29]
+:END:
+
+Let \(\Lambda\) be any right Siegel Fourier functional of Gram
+identity, with all away arguments fixed. Let \(K_D=U(D)\) be
+the integral compact preserving that character. Define
+\[
+ W(B)=q^{6v(B)}\int_{K_D}
+           \Lambda(\rho(m(u a_B))v)\,du,\qquad \operatorname{vol}(K_D)=1
+\]
+for v fixed by K. The average is integral on integral inputs
+since \(K_D\) has pro-order prime to 29. The operator in (3)
+is already invariant on the left by this compact on spherical
+inputs. Thus one may insert the average in each summand. If
+the Gram of B is nonintegral then \(W(B)=0\), since translating
+on the right of \(m(u a_B)\) by integral Siegel unipotents
+fixes v and changes the Fourier character by the pairing
+with \(a_B^*a_B\). No averaging over the noncompact
+stabilizer is used.
+
+Write \(i=q^3+1,\ a=q^2(q^2-q+1)\). There are i isotropic and
+a anisotropic residue lines in D and as many perpendicular
+planes. For the six types of B between \(\pi D\) and D write
+\(W_0,W_{1s},W_{1n},W_{2s},W_{2n},W_3\) according to dimension
+of \(B/\pi D\), with s for singular and n for nonsingular.
+These are individual \(K_D\) orbits by finite Hermitian
+isometry and lifting. For the lifting one can correct any
+invertible integral lift with Gram error divisible by \(\pi\)
+by successive right multiplication by one minus half the
+error in orthonormal coordinates. For the residue transitivity
+use orthogonal bases for nonsingular subspaces, and complete an
+isotropic vector to a hyperbolic pair for singular lines or
+their perpendicular planes.
+
+Choose a hyperbolic basis e,f and an orthogonal unit vector b
+of D. Write \(W'_2,W'_3\) for the values on
+\[
+     \langle e/\pi,\pi f,\pi b\rangle,\qquad
+     \langle e/\pi,\pi f,b\rangle
+\]
+respectively. Define
+\[
+\begin{aligned}
+ A_0 &= W_0+q(iW_{1s}+aW_{1n})+
+             q^4(iW_{2s}+aW_{2n})+q^9W_3 ,\\
+ A_1 &= W_{1s}+qW_{2s}+
+             q^3(W_{2n}+qW'_2)+q^4(W_3+qW'_3).
+\end{aligned}
+\]
+Then the evaluation of (3) is exactly
+\[
+                (1-q)I W_3+q(A_0-iA_1).                      \tag{4}
+\]
+
+Indeed \(A_0\) follows immediately from \(B_D\). For \(A_1\)
+take the divided line e and set \(J=\langle e/\pi,f,b\rangle\).
+The residual space of J for the form multiplied by \(\pi\)
+is a hyperbolic plane with radical b. An integral B between
+\(\pi J\) and J must reduce to a totally isotropic subspace
+for this form, which is also sufficient. With zero projection
+to the plane this gives \(\pi J\) and \(\pi J+Ob\), yielding
+the first two terms. Otherwise the projection is an isotropic
+line. It is either f or one of the q lines \(e/\pi+zf\)
+with trace-zero z. For each line the subspace is a graph
+into b in \(q^2\) ways or contains b in one way. Over f the
+graphs give type \(2n\), since e pairs with \(f+tb\) by one,
+and adjoining b gives D. Over the other lines these yield
+the primed types. Indeed integral unitary transformations of
+D preserving J include additions \(e/\pi\mapsto e/\pi+zf\)
+for trace-zero lifts z. They also include
+\[
+ e/\pi\mapsto e/\pi+tb-\pi t\bar t f/2,\qquad
+ b\mapsto b-\pi\bar t f,\qquad f\mapsto f ,
+\]
+in the convention conjugate-linear on the first argument.
+These realize every required graph over the other lines.
+The weights of graphs and planes are q and \(q^4\) respectively
+by (1), proving (4).
+
+The primed lattices are isometric over the unitary group of
+the fraction space to types \(2n\) and 3. One may identify
+their values with the unprimed ones only with further
+invariance of the functional. A global Fourier coefficient
+at fixed away arguments has no such invariance by definition.
+The eight quantities are compact averages and computing them
+separately may still be expensive.
