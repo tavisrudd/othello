@@ -59,7 +59,7 @@ def generate(root, out, page, papers, paper_titles):
          'Why the last twelve matter',
          'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
          'The hexagon labels pairs only. The grid shows coordinates modulo 11, with the points at infinity in the strip.'),
-        (3, 'repair', 'A failed drive', 'Can you recover a block after both replicas fail?',
+        (3, 'repair', 'Recovery & composition', 'Can you recover a block after both replicas fail?',
          'A drive has failed. The missing block is 1011. Two other drives each hold a copy. Drive 3 holds a different block, and drive 4 holds parity, a bit-by-bit comparison of the two blocks.',
          'Take drives 1 and 2 offline. Can the cluster still serve a read? Now take drive 3 offline too. Bring the drives back one at a time and watch how many readers the cluster can serve at once.',
          'How XOR rebuilds the block',
@@ -101,6 +101,19 @@ def generate(root, out, page, papers, paper_titles):
 <div class="dest">{destinations(links)}</div></div>
 <figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>
 </section>''')
+        if key == 'repair':
+            html.append("""<section id="compose" class="switching">
+<div class="eyebrow">Composition · two stations</div>
+<h3>Can we skip a step by working together?</h3>
+<div id="composition"></div>
+<details><summary>What must each station tell the other?</summary>
+<p>A cost alone leaves out what a reading measures. Each station can say which
+combination it can supply, at what cost, and which sources it needs. Then we
+can match compatible readings before doing the work.</p>
+<p>This two-station illustration uses exact arithmetic and counts each distinct
+reading once per method, with the stations recovering independently in the first method. The paper develops the general rule for linear codes over finite
+fields. The scales and counters illustrate the same cancellation with ordinary
+numbers.</p></details></section>""")
         if key == 'clocks':
             html.append("""<section class="switching" id="switching">
 <div class="eyebrow">Metastability · recorded simulation</div>

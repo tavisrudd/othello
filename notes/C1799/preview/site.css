@@ -193,3 +193,28 @@ nav a {white-space:nowrap}
  .reference span,.transport button {font-size:13px}
  .transport button {padding:.55em .38em;min-height:40px}
 }
+.scenarios {display:flex;gap:0;margin:1em 0;flex-wrap:wrap}
+.scenarios button {padding:.65em .85em;border:1px solid var(--blue);font-size:clamp(14px,1.2vw,17px)}
+.scenarios button[aria-pressed=true] {color:var(--paper);background:var(--blue)}
+#composition label {display:flex;align-items:center;gap:.7em;margin:1em 0;cursor:pointer;color:var(--blue)}
+#composition input {flex:none;accent-color:var(--blue);width:21px;height:21px}
+.station-pair,.pair-cost {display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.station-pair,.pair-cost p {grid-column:1/-1}
+.station,.method {padding:1em;background:color-mix(in srgb,var(--inset-tint,var(--ink)) 4%,var(--paper))}
+.station > div:not(.eyebrow) {display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:.3em 0}
+.station b,.method code {font:clamp(16px,1.4vw,21px)/1.65 var(--mono)}
+.station .cancel {color:var(--muted);text-decoration:line-through}
+.station small {display:block;margin-top:.65em}
+.method {display:flex;flex-direction:column;align-items:start;border-top:2px solid var(--blue)}
+.method > div:first-child {font-size:1.25em;line-height:1.2;margin-bottom:.5em}
+.method strong {margin-top:auto;padding-top:.55em;color:var(--blue)}
+#composition {margin-bottom:1em}
+@media(max-width:680px) {
+ .station-pair,.pair-cost {gap:10px}
+ .station,.method {padding:10px}
+ .station > div:not(.eyebrow) {display:grid}
+ .station small,.station .eyebrow {font-size:13px}
+ .method > div:first-child {font-size:1em}
+ .method {grid-column:1/-1}
+ .scenarios button {padding:.6em .4em;font-size:13px}
+}
