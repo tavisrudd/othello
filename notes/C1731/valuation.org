@@ -1,0 +1,59 @@
+#+title: C1731 | The exact cyclotomic valuation
+#+date: 2026-12-15
+
+* Two forced factors
+:PROPERTIES:
+:ID: org:01a27d8f-d93f-76ef-8685-8f8b163dbe9a
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+In [[file:ternary.org][the triple formula]] replace \(a^2\) by \(\zeta^a\)
+for a primitive 29th root. Call the sum T. Use the exact
+definite g and its eigenvalue I. The coefficients before
+inserting the root can be taken in \(\mathcal O=\mathbf
+Z_{29}[\zeta_3]\). The away eigenvalues are rational by
+[[file:omission.org][the omission calculation]], and the specified line is
+defined by linear equations over \(\mathbf Q(\zeta_3)\)
+by [[file:saturation.org][multiplicity one]] and the dyadic character. Normalize
+g by a unit entry. The base DVR is unramified, hence
+\(\lambda=\zeta-1\) has \(v_\lambda(29)=28\) by Eisenstein.
+
+The zeroth and first moments vanish modulo 29 even without
+rank failure. Pair the ordinary class with A to kill the
+constant singular term. Its negative projection vanishes
+by the first fresh character argument of [[file:benign-proof.org][the short proof]],
+using only r. Thus the negative table has zero constant
+class, so its linear coefficient is positive and pairs
+with A as well. The other linear coefficient is negative
+and has zero localization at the fixed branch over w.
+Hence
+\[
+ T\in\lambda^2\mathcal O[\zeta],\qquad
+ 2T/\lambda^2\bmod\lambda=\text{square moment}
+\]
+by expansion with quadratic coefficient \(\binom a2\).
+A shift of origin multiplies T by a unit. Detection means
+valuation exactly two, equivalently 29-adic valuation two
+of the norm down to \(\mathcal O\) by total ramification.
+
+* Removing the arbitrary normalization
+:PROPERTIES:
+:ID: org:01a27d8f-d93f-76ef-8685-8f8a25f011a2
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+For the exact orthogonal projector E onto the line in the
+circle space, take f to be the row of inner triple sums
+with weights \(\zeta^a\). Invert both roots under the bar.
+Then
+\[
+ v_\lambda(f E \bar f^{\,t})-\min_{x,y}v_\lambda(E_{xy})
+                        =2v_\lambda(T).
+\]
+Indeed \(E_{xy}=g(x)\overline{g(y)}/\sum_z g(z)\overline{g(z)}\)
+with nonzero denominator by complex positivity. The bar
+preserves valuation. Cancel the denominator using a pair
+of unit entries. The formula persists under any nonzero
+rescaling of E. The target difference is four. Dropping
+the minimum would require separate congruence control.
+A complex nonvanishing result alone is insufficient.
