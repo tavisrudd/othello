@@ -1,0 +1,83 @@
+#+title: C1802 · Variable-prime quadratic transfer · 16 December 2026
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a28133-73c4-726d-9bdb-4a2a8b858867
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+The changed hypotheses pass the targeted checks. Recommend moving
+to [[file:../C1803/index.org][C1803]] for the integrated versions in sym5-fano-selmer
+and sym5-fano-family. No public files or tags changed in this audit.
+See [[file:transfer.org][the proof by adaptation]] and [[file:range.org][the unified numerical range]].
+The cited 29 theorem alone does not give the extension.
+
+For ℓ≥29 prime with some prime r≥7 dividing ℓ−1 and ℓ≠71,
+let E/Q be non-CM, good at ℓ with full mod-ℓ image. For imaginary
+quadratic M unramified at ℓ, nonvanishing of both rational central
+values for the symmetric fifth and its M-twist forces vanishing
+of the rational and lattice finite Selmer groups over M. This
+places no order bound on the group with V/T coefficients.
+
+All primes 1 modulo 13 pass. The [[file:../C1801/order-thirteen.org][CRT choice]] for a finite
+list of prescribed imaginary fields ensures good reduction across
+each slice after the indicated rescaling. Combined with cofinite
+specialization this gives cofinite base-change product vanishing,
+and with the sign proof positive lower proportion of rational order
+at least two by height on each slice. Neither uniform exceptional
+sets over all D nor identification of the vanishing member of
+every Fricke pair is justified.
+
+* Evidence and review
+:PROPERTIES:
+:ID: org:01a28133-73c4-726d-9bdb-4a29a22d740a
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+- [[file:period.org][Base change, descent and theta]], [[file:geometry.org][concentration, models and incidence]],
+  [[file:odd.org][odd projection and labels]], [[file:loss.org][adjoint loss and local pairing]].
+  Checked 22 distinct primary PDF hashes against the cached bytes.
+  Each source read at selected passages, none cover to cover. The
+  changed hypotheses and their interfaces are the subject of the
+  audit. Unchanged arguments in the released paper and the named
+  theorems remain imports. This is neither a novelty search nor an
+  independent verification of every argument in the base manuscript.
+  The source discrepancy p+3 versus p³+1 in the even incidence row
+  is handled by the existing direct calculation in 06c-incidence.
+- The common-tail input was checked against odd-symmetric-nonvanishing
+  Theorem 1.1. The proof references sym5-fano-selmer v0.10.0,
+  263d985c330cec2e0a3d1120db76141d30205bad. Transfer assembled in
+  7bdf6b7ee with geometry committed in 0238c014f. Revisions
+  5c75ee5f1 and 7e7606e6e incorporate the referee comments.
+- Cold journal report by Astra 01a28130-c87e-7f72-964b-88437106c96e,
+  verified gpt-6.3-astra by session metadata and turn context.
+  Inferred the intended arithmetic geometry readership, two seeds,
+  order-thirteen separation and fixed losses. Recommended minor
+  revision. The comparison at varying completely split primes was
+  missing the full selected kernel on both paths at every extra
+  compact pair. Rechecked 06b-packets lines 324–446 and restored
+  this argument. Specified the initial rational class, the last
+  monomial and arithmetic Frobenius. The follow-up accepted the
+  repairs and numerical unification. The referee took external
+  sources as imports. A cold read of each public revision remains.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28133-73c4-726d-9bdb-4a28df8e9988
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+- ej + tt. The two orders controlling the moving roots need not
+  be equal. Keeping them separate gives one theorem covering 29
+  and the progression. Under the large prime factor condition,
+  only 71 fails the order test. This is a sufficient range.
+  No failure of transfer at 71 is asserted.
+- Settled the apparent problem of degree divisible by ℓ. The
+  concentration degree test is local. The integral torus embedding
+  uses constants, the restriction argument uses zero invariants,
+  and division by the cover degree is confined to rational
+  crystalline descent. The finite local pairing is over Z_ℓ.
+- No unresolved change of hypotheses found in the stated range.
+  Fixed costs may vary with the field, curve and prime. Uniformity
+  and the orientation of vanishing are outside the proof. No new
+  incidental observation distinct from these audit targets arose.

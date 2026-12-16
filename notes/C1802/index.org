@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1802
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1801 order-thirteen audit, gate for the prescribed imaginary field theorem
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 16:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 16:32]
+  Note: Check variable transfer imports and unify the numerical range with the case at 29
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Check imported comparison hypotheses for quadratic transfer at variable primes
 
 Private notes/C1802. Resolve every changed hypothesis or give the first precise obstruction. No manuscript edits.
 
-* TODO Check imported comparison hypotheses for quadratic transfer at variable primes
+* DONE Check imported comparison hypotheses for quadratic transfer at variable primes
 :PROPERTIES:
 :ID: org:01a28128-f233-764d-adb1-22de7e6abdfb
 :ADDED: [2026-12-16 Wed 16:21]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 16:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Start from [[file:../C1801/order-thirteen.org][the proposed implication]] and sym5-fano-selmer v0.10.0
@@ -50,3 +59,5 @@ crystalline bounds, fixed adjoint loss and the two local cases at ℓ.
 Verify citations through the cache and record depth. Seek a cold
 referee read of the assembled proof. Return the precise supported
 range for [[file:../C1801/family.org][the fixed-field application]] and a release recommendation.
+
+[[file:2026-12-16-report.org][Proof boundaries, referee disposition and clean replay]].
