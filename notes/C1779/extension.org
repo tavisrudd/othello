@@ -27,7 +27,7 @@ the leaves, before unrestricted classical processing.
 Under the fixed pair, integrating the pointwise inequality gives the
 transcript laws μ₁=Vμ₀+(1−V)ν, with ν the normalized positive residual
 if V<1. Simulate by drawing from μ₀ on pass and ν on detection. At
-V=1 the two laws agree. Conversely the optimal verifier can thin its
+V=1 the two laws agree. Conversely the optimal zero-false-alarm verifier can thin its
 detections down to 1−V separately for each alternative. No fixed
 thinning rule independent of the alternative is asserted.
 
@@ -99,7 +99,7 @@ Use four copies of any four-site AME, B=9. Impose
 \]
 All alternatives are orthogonal to the global null, since a positive
 operator with zero target expectation annihilates the target. The
-largest miss against any randomized allocation occurs either at
+largest miss payoff for any uniformly permuted allocation mixture occurs either at
 two errors surely or at one and three errors with probabilities
 3/10 and 7/10. Indeed move all mass at four to three, preserving
 feasibility and weakly increasing miss. At fixed mass at two, maximize

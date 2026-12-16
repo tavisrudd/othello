@@ -1,0 +1,44 @@
+#+title: C1779 · Classical inspection comparison
+#+date: 2026-12-16
+
+Zero sources read at full text. One primary preprint read in part,
+one proceedings abstract snippet. Local input C1778/counts.org at
+c52e6b11a, partial, payoff and two-row argument.
+
+- [[https://arxiv.org/abs/2404.11545v2][Bahamondes and Dahan, Inspection Game with Location-Specific Detection Capabilities]]
+  · partial · shared litcache arXiv:2404.11545 v2
+  dadb7f8cc2f7b7b3d86b21a9b62003ea542ee018c8cca52f5e45be8155827e84,
+  PDF text lines 1–20 and 261–278. Their objective adds the probabilities
+  of missing each event. Each event may have multiple detectors. Here
+  the objective is the probability of missing every error in a pattern.
+  It multiplies the individual miss factors conditional on the pattern
+  for the independent tests. The matching bound for arbitrary joint
+  effects follows by tensor positivity on a constructed alternative.
+  Transferring an allocation result for expected counts would require
+  an additional argument. For example, two independent misses with
+  probabilities 1,0 or 1/2,1/2 have the same expected count and
+  different probabilities of missing both.
+- [[https://doi.org/10.1145/3736252.3742620][Inspection Game with Location-Specific Detection Capabilities]]
+  · abstract/metadata only · indexed ACM proceedings lead via web.
+  Used to locate the preprint. Cache DOI miss. No inference about
+  exact agreement of versions or the proceedings proofs.
+
+Web short responses, 2026-12-16. Screened the first six lines containing
+=(http= per response, or all if fewer, first 150 characters. Counts
+include duplicates. Expanded one lead to locate the primary source.
+Selected for simultaneous multiple events, imperfect detection and
+a game over detector placements. Exact queries follow.
+
+- 18 · "multiple objects" "search effort" optimal allocation finding at least one probability symmetric elementary search game discrete locations budget
+- 21 · inspection games multiple violations detection probability one violation resource allocation identical sites imperfect detection inspectees search game
+- 20 · optimal distribution search effort threshold linear detection function multiple targets locations discrete search at least one arxiv
+- 6 · site:arxiv.org inspection game location specific detection capabilities multiple undetected violations
+- 6 · site:arxiv.org multiple hidden objects search game find at least one object imperfect search probability inspection game detection all sites
+- 0 · "Inspection game with location-specific detection capabilities" arxiv site:optimization-online.org OR site:arxiv.org OR site:ideas.repec.org OR site:papers.ssrn.com
+- 13 · "Inspection Game with Location-Specific Detection Capabilities" "undetected" multiple attacks arxiv pdf objective
+- 1 · site:arxiv.org "Strategic Network Inspection" "Location-Specific" expected number of undetected
+
+Zero means no matching URL lines in the returned text. This narrow
+screen cannot resolve priority in search theory. No graph coverage,
+Scholar, MathSciNet or zbMATH. Preprint accessed, proceedings text
+not sought. No novelty or absence claim.

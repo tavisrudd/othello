@@ -52,3 +52,16 @@ continuous label. The other suggestions are to fix the parameter
 ranges, display the transcript kernel and make the b=0 transfer and
 coefficient ratio explicit. See [[file:extension.org][the response]] for all changes. The
 additional generalization and four-copy example there postdate this read.
+
+* Directed recheck
+:PROPERTIES:
+:ID: org:01a28067-652f-7158-9380-e6db6bc68aed
+:ADDED: [2026-12-16 Wed 12:49]
+:END:
+
+Astra rechecked extension.org at 420b6b383 and found the corrections,
+allocation game and stricter example sound, including 81/209 and 67/418.
+Clarified two suggested points. Thinning starts with the zero-alarm
+verifier. The reduction to two endpoint count laws for the payoff table
+uses uniform permutation of each allocation. The converse against any
+single pattern uses uniform placement of the adversary's errors.
