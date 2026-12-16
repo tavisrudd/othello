@@ -69,3 +69,58 @@ Neither a pass nor a finding. See the scope change in [[file:brief.org][the brie
 
 - Extend the 2026-12-16 attribution correction to every Sol and Terra credit.
 - Name the model behind the C1596 report and correct its decimal.
+
+* Gemini Neon cold reads, 2026-12-16
+:PROPERTIES:
+:ID: org:01a28110-dd7e-70e6-bef9-4ac9864c0d38
+:ADDED: [2026-12-16 Wed 15:54]
+:END:
+
+Each paper's latest public release went to a fresh =agy= process without earlier
+reviews or audit findings. =gemini-4-neon-xhigh= read =sym5-fano-selmer= and
+=gemini-4-neon-high= read the rest. Four runs were interrupted by a usage limit
+and continued in the same conversation. Full reports:
+=~/.cache/c1739-neon/<paper>/report.md=. The coordinator read the summaries, not
+the full reports. Transcript searches showed no read of the local repositories
+or of Codex or Claude files. The only such path seen was the rm wrapper's.
+
+| Paper                        | Recommendation | Error shown in a main result | Main caveat                                     |
+|------------------------------+----------------+------------------------------+-------------------------------------------------|
+| surviving-multiple-losses    | minor revision | no                           | state that at least one failure is allowed      |
+| limited-independence-leakage | minor revision | no                           | one example uses a sequence of codes            |
+| transversal-leakage-cost     | minor revision | no                           | notation                                        |
+| css-local-equivalence        | minor revision | no                           | wording and references                          |
+| transversal-survival         | minor revision | no                           | two conditions not prominent in the abstract    |
+| repair-prices                | minor revision | no                           | dense, needs a roadmap                          |
+| paired-division-fields       | minor revision | no                           | compressed steps in the second half             |
+| compositional-recovery       | minor revision | no                           | abstract omits a routine condition              |
+| frobenius-avoidance          | minor revision | no                           | a cited preprint's definition not inspected     |
+| odd-symmetric-nonvanishing   | minor revision | no                           | external theorems accepted on citation          |
+| sym5-fano-family             | major revision | no                           | rests on an unrefereed companion paper          |
+| sym5-fano-selmer             | major revision | no                           | second main theorem could not be fully verified |
+
+Complaints about a missing =producer-audit.md= (Selmer), and probably the missing
+companion file in =compositional-recovery=, come from files withheld from the
+packets. They are not release defects.
+
+Not yet read: =local-circuit-traversal=, =strand-deletion-images=,
+=transvection-paths=, =symplectic-graph-reconstruction=, =cycle-power-cusps=,
+=surviving-block-loss= and =edit-robust-summaries=. Quota ran out at 15:54. A user
+timer, =c1739-neon-resume=, retries at 19:32.
+
+** Calibration with planted errors
+:PROPERTIES:
+:ID: org:01a28110-dd7e-70e6-bef9-4ac8b1761b24
+:ADDED: [2026-12-16 Wed 15:54]
+:END:
+
+A separate Neon run planted six errors in a private copy of
+=limited-independence-leakage=. A blind reader with the standard prompt caught
+all six, raised no false major alarm and did not claim to have verified a
+corrupted step. Its transcript shows literature searches, and no visit to the
+public copy. A third run graded it. Files: =~/.cache/c1739-calib/=.
+
+Limits: three errors conflicted with an unedited README and guide. One model
+planted, read and graded. It was one self-contained paper with local errors. It
+supports the clean reads of self-contained papers and says little about
+=sym5-fano-selmer= or other arguments resting on imported theorems.
