@@ -1,0 +1,246 @@
+#+title: C1712 | A fixed plane cannot replace the two transvections
+#+date: 2026-12-15
+
+* Scope and conclusion
+:PROPERTIES:
+:ID: org:01a27d01-1c8d-7433-a8dd-a0372d416604
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Use the actual projected graphs, maps and fields of [[file:edge.org][the divided
+product]], [[file:geometry.org][the comparison on complements]] and [[file:propagation.org][propagation]].
+Write p = 29. Fix the positive moving place w and levels
+before the marks. At a single admissible split mark j suppose
+the elliptic matrix has determinant one and order three or five
+modulo p. Thus the quintic has a semisimple fixed plane. Assume
+the comparison of =geometry.org= applies there, i.e. exclude
+its finite set for the chosen levels. Retain the normalized
+auxiliary graph and local hypotheses of [[file:../C1705/duality.org][the pointwise test]].
+Then **every projected singleton derivative at j has zero
+singular value at w**. This includes the case where both
+known rational classes vanish locally at w. The argument
+uses an additional transvection chosen after j in that case.
+
+We use (G1) and (G2) with the sign of D reversed if writing
+\(P=(1-XY)D\) as in =edge.org=. All zero tests below are
+independent of this overall sign. In applying (G2) with one
+label only, drop the b-index and the second logarithmic sum.
+Indeed restriction of the first derivative uses weights a.
+The commutator in (*) of [[file:../C1705/marks.org][the marked test]] gives twice the
+tame value as minus the unweighted sum at h. This is exactly
+the same comparison of the first norm primitive with the
+unmarked graph. No dual Fano basis is used to identify the
+tame value itself.
+
+* What the comparison gives without cyclicity
+:PROPERTIES:
+:ID: org:01a27d01-1c8c-77b1-937a-aecaf2e90af2
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Let \({\cal L}=\operatorname{Hom}_{\mathbf F_p[G_F]}(W,M)\),
+\(W=A\otimes_R B,\ R=\mathcal O/p\), as in =edge.org=.
+At j take X,Y in the orientation of (G1) and \(\Phi=XY\).
+At the conjugate branch take the inverse partial Frobenii.
+On M in either orientation \(\Phi\) has order dividing
+\(r=3\) or 5. The following two facts suffice.
+
+1. If the unmarked class is zero for every map, the tame
+   values of the j-derivative at both branches are zero.
+2. If a transvection k splits mutually with j and all its
+   singleton derivative classes vanish for every map, the
+   tame values at both branches of j for the mixed derivative
+   on j and k are zero for every map.
+
+Here is a proof that allows a collision at one on the odd
+six-block at j. Use the quotient \(B'\) of =edge.org:104–122=
+on which the chosen h and all its conjugates act trivially.
+All maps factor through it and every g acts unipotently
+there. In fact for each g its action on \(B'\) comes from
+an invertible odd Hecke operator. Choose a power \(h^a\)
+such that \(\zeta^a\bar r(g)\) avoids one. This is possible
+since \(\zeta\) has order greater than six. Apply the
+annihilating polynomial from the finite Hecke image at
+\(h^ag\), obtained there by density. Its simple root at
+one lifts through the nilpotent maximal ideal and the other
+factor is invertible on \(B'\) by unipotence. Thus g acts
+there by this lifted root b, since h acts trivially.
+No assertion that b is a simple root of the *original*
+j-polynomial is needed. This reasoning treats the two
+branches separately.
+
+Consequently \(Y=b,\ X=b^{-1}\Phi\) after passing to this
+quotient. Substitution into the Laurent D gives
+\[
+                   \lambda D=\sum_i\Phi^i\mu_i
+\]
+with \(\mu_i\in{\cal L}\), since the polynomial coefficients
+and b act by Galois-equivariant operators. Moreover
+\(\lambda D(\Phi-1)=0\) since \(\lambda P=0\) on W by the
+reciprocal resultant and the nonzero finite quotient of M.
+Thus the image is fixed by \(\Phi\). With
+\(e_\Phi=r^{-1}\sum_{i=0}^{r-1}\Phi^i\) on M this gives
+\[
+                   \lambda D=e_\Phi\sum_i\mu_i .              \tag{P}
+\]
+Averaging is on the target alone. Each summand after this
+projection kills Frobenius coboundaries. Formula (G2) now
+gives both facts. For the mixed derivative the weighted
+sum on the right is the finite localization of the descended
+k-derivative after applying each \(\mu_i\). Indeed choose
+a Frobenius lift at j in the kernel of both labels and
+restrict the defining weighted sum to it. The ambiguities
+are coboundaries and the unweighted k-norm, killed after
+the indicated maps. This calculation needs neither a
+simple-spectrum assumption in characteristic zero nor
+the stronger claim that the divided element vanishes on
+the full map space.
+
+* A contradiction in both cases
+:PROPERTIES:
+:ID: org:01a27d01-1c8c-77b1-937a-aec95938bf1b
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Suppose some map \(\lambda\) gives a surviving j-derivative.
+Its positive projection \(z_j^{+,\lambda}\) still has nonzero
+singular value since the moving singular line is positive.
+Write \(S_f^\pm\) for the ordinary finite groups, Y for the
+known positive Fano plane and L for finite evaluation at w.
+
+The first point is that \(\dim S_f^-=2\). Indeed all slopes
+of the j-character retain the same singular value by (3) of
+=duality.org= since the unmarked correction has zero singular
+value by [[file:../C1705/unmarked.org][the ordinary calculation]]. For each slope the negative
+transverse group therefore vanishes by (4). In the alternating
+description of that group the strict kernel must be zero
+and the finite evaluation rank must be two. Rank one leaves
+an alternating matrix of size one, and rank zero admits a
+slope where the alternating matrix of size two vanishes.
+This proves the assertion. In particular the ordinary graph
+is zero for *every* map by the ordinary calculation. Fact 1
+now kills the tame values at j. Pairing with the elements of
+Y by global reciprocity leaves only w, forcing \(L|_Y=0\).
+
+Choose \(0\ne y\in S_f^-\). For every fresh admissible
+transvection k, all singleton derivatives at k vanish for
+all maps. In the positive sign a nonzero derivative would
+contradict the first-order commutator argument (4) against
+a nonzero member of \(S_k^-\). Such a member exists because
+the kernel of the single finite coordinate on \(S_f^-\) has
+dimension at least one and is transverse at k. Its localization
+at w is zero by sign. The argument needs independence, here
+automatic by opposite signs. In the negative sign use (1)
+of =propagation.org=. A nonzero derivative would force L
+injective on \(S_k^+\), impossible on the nonzero kernel
+of the k-coordinate in Y.
+
+Choose k splitting mutually with j, with the odd block
+avoiding one, and such that
+\[
+         A_k(y)\ne0,\qquad A_k(z_j^{+,\lambda})\ne0 .
+\]
+The two classes are nonzero and independent by sign. Both
+are unramified at the type prime t by the old local conditions.
+They can ramify at j or w. The affine prescription and
+determinant-one odd avoidance of =edge.org:44–83= apply to
+this fixed list. The extra splitting conditions from j are
+solvable and unramified at t. Enlarge the finite exclusions
+for the comparison at k if necessary. For the comparison at
+j, adding k as the retained graph variable does not require
+any further spreading there. Its norm at j is an equality
+on the generic fibre, and arbitrary retained cycles are
+closed up over the strict trait.
+
+Let \(T_k\) be the invertible operation on the map space
+for this fresh edge. Use \(\lambda'=T_k^{-1}\lambda\).
+The negative projection of the mixed derivative for
+\(\lambda'\) has nonzero tame coordinate at k by the
+transvection comparison with the positive singleton at j.
+This is the opposite-sign version of the two-mark formula
+in =edge.org=, obtained by changing the sign in the branch
+subtraction. Its tame coordinates at j vanish by Fact 2,
+since all k-singletons vanish. At w its entire localization
+vanishes by sign. Pair this negative mixed class with y.
+Only the conjugate pair at k remains, contributing twice
+the product of the two nonzero dual coordinates there.
+This contradicts global reciprocity. The auxiliary k and
+the change of map are used only in the contradiction.
+
+* Higher-depth check for the transvection edge
+:PROPERTIES:
+:ID: org:01a27d01-1c8c-77b1-937a-aec861e868f8
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Separately the cyclic edge works over \(L_n=\mathbf Z/p^n\)
+with the full-depth comparisons and ray labels of order
+\(p^n\), \(Q=1\bmod p^n\), the basic orbit, residual
+transvection and odd avoidance. Require \(\chi(1)=0\) in
+\(L_n\), where \(\chi\) is the characteristic polynomial
+of the chosen total Frobenius on \(T_n\). One may take an
+actual unipotent lift of length six. The argument also works
+when this lift hypothesis is weakened to the displayed
+determinant test. No higher precision of the actual graph
+is deduced from residual data.
+
+Use \(R=\mathcal O/p^n\) and all \(L_n\)-linear Galois maps
+to \(T_n\). The comparison on complements works with these
+coefficients: the alternating path powers of Q disappear,
+the identical inertia translates sum to \(p^n=0\), and the
+cyclic summation by parts is valid with weights in \(L_n\).
+For the odd quotient kill the action on the even module by
+a sufficiently large p-power of the fixed inertia element.
+The simple root b of the actual odd polynomial and the
+invertibility of its complement on the quotient lift by
+nilpotence just as at depth one. The total action on the
+target remains cyclic by Nakayama.
+
+For clarity, replace the simultaneous evaluation argument
+over a field by matrix units. In an identity
+\(\sum_{i=0}^5\Phi^i\lambda_i=0\) precompose by group-ring
+elements whose target action sends a single chosen coordinate
+to a cyclic vector and kills the other coordinates. They
+exist by residual absolute simplicity and Nakayama. Equivariance
+moves this rank-one matrix to the left of every \(\lambda_i\)
+and to the right of \(\Phi^i\). The powers of the cyclic
+vector are a basis, so that coordinate of every map is zero.
+Thus on the map space \(H_0(Z)=b^{-6}\chi(bZ)\).
+
+Deleting the distinguished pair as in =edge.org= leaves the
+unit from the remaining odd roots (their reciprocal resultant
+with the even roots is a unit by reduction), the original
+spherical unit, and the divided factor
+\[
+        \chi[1,\Phi]=\operatorname{adj}(1-\Phi).
+\]
+Here the divided difference is polynomial before evaluation.
+The equality follows from the characteristic polynomial
+identity for the adjugate over a polynomial ring. Smith
+reduction of \(1-\Phi\) has five units and a zero final
+entry over \(L_n\), so this adjugate induces an isomorphism
+of the free coinvariant and invariant lines. In the actual
+unipotent case it is \((\Phi-1)^5\). In either case
+\[
+   \operatorname{adj}(1-\Phi^{-1})
+        =-\Phi\,\operatorname{adj}(1-\Phi)
+\]
+since dimension is six and determinant one. The cocycle
+inversion factor \(-\Phi^{-1}\) cancels this sign. The same
+unit on maps occurs at the opposite branch because the
+positive spherical operators are unchanged and the reciprocal
+quintic polynomial is unchanged under inversion. Thus the
+signed transvection formula has the same orientation as at
+depth one.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d01-1c8c-77b1-937a-aec7e4d0be2c
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+The plane obstruction here comes from the actual edge plus
+the extra transvection, beyond what the alternating local
+test alone implies. The higher-depth argument preserves the
+cyclic coordinate and does not manufacture a nonzero value.
+A nonzero graph at a transvection remains a separate question.
