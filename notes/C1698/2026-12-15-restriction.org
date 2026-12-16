@@ -92,3 +92,38 @@ The two Make targets at c3c81fe38 passed. Missing log input failed
 as intended. Five test groups include changed statement, changed
 kernel in preceding proof context, an invalid complete label,
 declaration drift, an unapproved axiom and an error-bearing log.
+
+* Independent checkout
+
+Run 20261216-014615-49eeb16b started without .lake in a git archive
+of c07325958:papers/sym5-fano-family containing lean/ and the TeX
+source. Used the documented command with --cache-mode require,
+--quiet-wait 240 and --foreground 45, followed by the queue's await.
+Mathlib cache restoration, both targets, aggregate gate, all nine
+exact type and axiom comparisons, five test groups and both reader
+views passed. No project warnings. Rechecked the final Make targets
+against this log. Only README.md and Makefile changed in the package
+after the replay source was frozen.
+
+* Mystery ledger
+
+The ej + tt pass tested whether the prime field and oddness conditions
+were artifacts. The following are direct mathematical checks, separate
+from the nine Lean declarations.
+
+- For odd p take G = F_p ⋊ {±1} with the sign action and project q
+  onto the signs. On the one-dimensional F_{p²} representation by
+  signs the cocycle t(x,e) = x satisfies t(gh) = t(g) + e t(h).
+  Its restriction to the translations is nonzero, so it cannot be a
+  coboundary. The image is exactly F_p, a proper additive subgroup.
+  Thus irreducibility over the extension field cannot replace the
+  prime-field argument. Even the scalar −1 is present.
+- In characteristic two take q the identity on a cyclic group of
+  order two with trivial action on F₂. The nonzero homomorphism to
+  F₂ vanishes on ker q and is not a coboundary. Minus one acts as
+  one. The unit hypothesis really matters.
+- The class identity settles independence of the representative.
+  For two copies, surjective projections still allow a diagonal.
+  [[file:../C1701/index.org][C1701]] owns separation of the joint image. The integral lift and
+  geometry remain beyond that step. No unresolved mystery within the
+  selected implications and no incidental discovery.

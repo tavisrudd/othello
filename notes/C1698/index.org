@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1698
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1679 second reusable path after the C1681 conditional basis. Central scalars also occur in sym5-fano-rigidity, sym5-griffiths-exceptional and sym5-griffiths-certificates.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -15,6 +15,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 18:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 18:58]
+  Note: Nine exact declarations, clean guarded replay and two fragment rows. Named reviews and scope in 2026-12-15-restriction.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -38,42 +42,49 @@ Prove the cocycle restriction step for sym5-fano-family over a prime field
 
 Owned paths are notes/C1698 and papers/sym5-fano-family/lean/. No mirror, manuscript prose, new shared package or release. Coordinate any later TeX annotation with the owning paper card.
 
-* TODO Prove the cocycle restriction step for sym5-fano-family over a prime field
+* DONE Prove the cocycle restriction step for sym5-fano-family over a prime field
 :PROPERTIES:
 :ID: org:01a27c6d-2b4c-7270-9326-8a69366911fa
 :ADDED: [2026-12-15 Tue 18:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:58] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 See [[file:../C1679/2026-12-15-dependencies.org][the dependency review]] and sym5_fano_family.tex at c90a2b60f,
 lines 1183–1192 and 1226–1237. The second use has two copies and an
 integral lift. Keep those consequences separate.
 
-- [ ] Read AGENTS.md, lean/AGENTS.md, the relevant expert route and
+- [X] Read AGENTS.md, lean/AGENTS.md, the relevant expert route and
   notes/formal-annotation-conventions.md. Use the per-paper model
   =TavisRudd.Papers.Sym5FanoFamily= with pinned Mathlib, subject
   modules, PaperFacing, import-only PaperInterface, separate
   Verification.AxiomAudit and lean/verification/. Start with
   RepresentationTheory/Homological/GroupCohomology/LowDegree.lean,
   mem_cocycles₁_iff and H1π_eq_zero_iff. Confirm the pinned API.
-- [ ] Match the paper's kernel. For a quotient q and a module whose
+- [X] Match the paper's kernel. For a quotient q and a module whose
   action factors through q, take z mapping to a central element that
   acts by a scalar a with a−1 a unit. Only q(z) must be central.
   Prove that a cocycle vanishing on ker q is a coboundary, and
   deduce that a nonzero class restricts nontrivially. Specialize to
   −1 in odd characteristic. Test the sign against the differential.
-- [ ] Identify the image on the kernel as a stable additive subgroup.
+- [X] Identify the image on the kernel as a stable additive subgroup.
   Over the prime field prove it is the full module under simplicity.
   Do not collapse the kernel of elliptic monodromy into the kernel of
   a possibly nonfaithful action. Separate orbit geometry, continuity,
   content and irreducibility inputs from the algebra checked here.
-- [ ] Guarded queue only, leaf before aggregate, exact terminal types
+- [X] Guarded queue only, leaf before aggregate, exact terminal types
   and axiom lists, negative controls, clean replay. No new axiom for
   elementary algebra. Record any authorized classical import by
   precise statement, provenance, callers and replacement plan.
-- [ ] Use the cubic-stabilization-m1 claim map, digests, dependencies,
+- [X] Use the cubic-stabilization-m1 claim map, digests, dependencies,
   source and log modes. Compare assumptions, proof route and actual
   conclusions as in C1312. No complete label from a conditional lemma.
-- [ ] Freeze, have Sol and Terra check kernel, quantifiers and paper
+- [X] Freeze, have Sol and Terra check kernel, quantifiers and paper
   match, resolve and recheck. Cold reviews use fresh Astra or Fable
   with the full journal brief in C1681. Record evidence, ej + tt,
   mystery ledger and remaining gaps. Run c check and commit.
+
+[[file:2026-12-15-restriction.org][Restriction, translation image and cold review]].
