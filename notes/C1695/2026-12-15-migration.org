@@ -101,3 +101,27 @@ The historical query replay has run directory
 The authoritative clean replay already passed at c90a2b60f,
 including final traces, make check, formal-audit and verification
 of the computational manifest in the archived checkout.
+
+Run the comparison from the repository root after the guarded run
+succeeds. This checks the 123 common terminals only.
+
+#+begin_src bash
+set -e
+r=/cache/tavis/othello-lean-build/run-20261216-012425-3c524e38
+lean/scripts/lean-build-queue.py await "$r" --timeout 600 --error-lines 4
+cd papers/sym5-fano-selmer/lean
+python3 -B - "$r" <<'PY'
+import runpy,sys
+from pathlib import Path
+x=runpy.run_path("verification/check_formal_artifact.py")
+p,=(Path(sys.argv[1])/"logs/Sym5FanoSelmer.Verification.AxiomAudit.quiet").glob("*/*/stdout.log")
+u=x["observed_axioms"](p)
+v=x["observed_types"](p,"Sym5FanoSelmer")
+def norm(s):return s.replace('TavisRudd.Papers.','')
+a={norm(k):val for k,val in x["expected_axioms"]().items() if '.SelmerComparison.' not in k}
+t={norm(k):norm(val) for k,val in x["expected_types"]().items() if '.SelmerComparison.' not in k}
+print('types',len(v),'axiom lists',len(u),'type differences',len(t.items()-v.items()),'axiom differences',len(a.items()-u.items()))
+for k in sorted(k for k in t if t[k]!=v.get(k))[:2]:print(k,t[k][:180],v.get(k,"")[:180])
+assert t==v and a==u and len(a)==len(t)==123
+PY
+#+end_src
