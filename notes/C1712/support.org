@@ -1,0 +1,73 @@
+#+title: C1712 | Old support and the transverse correction
+#+date: 2026-12-15
+
+* Local flexibility
+:PROPERTIES:
+:ID: org:01a27d08-e0ed-719e-b322-b063b689d98b
+:ADDED: [2026-12-15 Tue 21:07]
+:END:
+
+Use [[file:pivot.org][the two-prime argument]], allowing extra fixed finite
+places E disjoint from p, w and all mark pairs. Take the
+conjugation-stable propagated finite conditions U at E and
+their perfect local duality, with \(U=U^\perp\).
+There is no need for the full local cohomology there to
+vanish. Work over the whole product at E with the sum of
+local pairings. Choose a c-stable submodule C containing the
+local values of z and of all the *actual derivatives* r,t
+in (E) of pivot.org needed for the proof, allowing the new
+primes and map normalizations to vary. One may always take
+the entire product. Take this bound before prescribing the
+primes. Define
+\[
+                         D=U\cap C^\perp .
+\]
+Use D on tests and \(D^\perp\) on the dual group R. Then
+\(D\subseteq D^\perp\). All tests in the pivot proof still
+pair to zero at E with the corresponding derivatives. The
+two relaxed images at the new prime are nested and the
+cardinality argument is unchanged. One can work in the
+positive and negative signs separately. A product of local
+bounds is enough, and duality for a joint submodule follows
+by the same finite direct sum in Poitou–Tate.
+
+The prescribed classes are unramified at the auxiliary type
+prime if it is outside E as before. Even if t is included,
+the inertia adjustment can use q-th powers there because
+the elliptic coefficient module is unramified at t, so every
+cocycle on inertia is an additive homomorphism killed by q.
+This also fixes any indicated Kummer splitting restrictions.
+The type order is prime to 29. There is no new requirement
+that the old ray labels split at E, provided the local
+containment used to define C is known after descent.
+
+Let B be the kernel of the old mark evaluations on the ordinary
+positive finite group. Write \(B^0\) for its subgroup satisfying
+D at E and \(29^b\) for the exponent of \(B/B^0\). Then
+\[
+                 29^d B^0=0,\qquad 29^{d+b}B=0 .
+\]
+For two old transvection lines and \(d+b<n\) the same exponent
+bound holds on the finite quotient in [[file:shortcut.org][the rank criterion]].
+This is the correction of [[file:../C1705/duality.org][the earlier proof]], now requiring
+only three levels of actual derivatives. No bound for all
+coefficients of a multivariable deformation is needed. The
+calculation does not assert that the new b is strictly smaller.
+
+* Formal coverage
+:PROPERTIES:
+:ID: org:01a27d08-e0ed-719e-b322-b0621e25f739
+:ADDED: [2026-12-15 Tue 21:07]
+:END:
+
+[[file:TransverseSwitch.lean][TransverseSwitch]] checks three steps. Given injective tame
+projections on both relaxed images and the cardinality product,
+=local_switch= constructs a unit transverse value assuming
+isotropy of the smaller image. This follows here from
+orthogonality and inclusion. =unit_test= uses nilpotence of
+nonunits in the finite local principal ring to detect the
+unit at w from a nonzero singular scalar. =recover= transfers
+annihilation from the kernel of the evaluation at w back to
+the original tests, by the tame projection. Local duality,
+prescription of primes and realization of the comparison are
+external to these algebraic lemmas.
