@@ -1,0 +1,129 @@
+#+title: C1712 | Cold referee report on the two-coordinate criterion
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b5ddd2fdb5
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+I read shortcut.org with edge.org and geometry.org at 15844314e.
+A negative singleton of order at least p^(n-d) bounds the exponent
+of the positive finite-condition group modulo its known plane by
+p^d. The proof varies one fresh prime with the class being tested.
+A positive unmarked witness or a mixed singular witness with the
+specified unit test reduces to this case.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b4855bacaa
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+The gain is that two fixed local rows suffice, even if they become
+dependent on the known plane. In particular the argument preserves
+the precision of one witness. The rank conclusion remains conditional
+on an actual projected class and the stated integral comparison inputs.
+A blind raising place is outside the third test. I assessed the
+deduction from these inputs, including the change of coefficients
+in the two companion notes, without auditing the underlying packet
+or constructing a witness.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b3a6e1b69d
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+1. The integral cycle equality precedes reduction. With Q congruent
+   to one modulo q, the opposite polynomial, twist and total
+   Frobenius conventions survive unchanged. The fixed projector
+   can be represented at this precision before choosing the fresh
+   prime. Localization with finite coefficients still has first
+   support degree twelve. The absolute difference of lifts thus
+   specializes as required, and the q equal summands vanish.
+   The lifted tame generator has q-th power in upstairs inertia,
+   where the projected cocycle is zero. This uses good reduction
+   of the fixed target and unramifiedness upstairs. No division by
+   the length of a ray orbit occurs.
+2. Raising the type inertia element to a sufficiently large p-power
+   kills its unipotent action on the finite even module while
+   retaining the prime-to-p scalar order. On the odd quotient
+   nilpotence lifts through the nilpotent maximal ideal. The simple
+   root therefore still separates. In the map identity, right
+   composition by g replaces each coefficient map by its left
+   translate by the target matrix of g. Their L-span supplies
+   every matrix. Projecting onto one coordinate times the cyclic
+   vector proves independence pointwise even for torsion maps.
+   The deleted product is a unit times the fifth difference, whose
+   extreme coefficient is a unit. Inversion still cancels the
+   cocycle sign before the tame label changes sign.
+3. On the elliptic kernel, restriction preserves order by the
+   central involution. Stability under all matrices gives exactly
+   the submodule of that exponent. The two signs split the joint
+   image because the compensating elliptic matrix exists over F
+   and 2 is invertible. Perfectness then preserves the prescriptions
+   under solvable restrictions. For a fixed transvection, the
+   initial coinvariant evaluation is killed by the class order,
+   since a coboundary vanishes there. Hence its entire coset of
+   attainable values is precisely the required subgroup. This also
+   covers a zero test class.
+4. Reciprocity leaves twice the product of the two full-order
+   evaluations. Thus the kernel of the fixed rows has exponent
+   at most p^d. A free plane splits over L. An extra summand
+   containing an element of order p^(d+1) supplies a third copy
+   at that precision. Smith reduction over Z/p^(d+1) leaves a
+   primitive kernel vector even if both nonzero pivots are
+   nonunits. This contradicts the kernel bound, including at
+   d = n-1. The two reductions to the singleton preserve order
+   because the operators are invertible and a sum of terms of
+   smaller order cannot cancel the unit-tested singular term.
+   The split divisible plane and the propagated torsion
+   identification then justify passage to infinite depth.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b2648bf022
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+The singleton-first structure isolates the only use of the unit
+test at w. The short comparison section is readable alongside
+the linked notes. Keeping the last paragraph on the scope of the
+longer method prevents a misleading inference about blind places.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b18c49971f
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+None. I find no hidden precision hypothesis under the stated
+conditions. In particular, full transvections at the new primes,
+a free finite line at the old mark, and comparison for the full
+family of allowed maps are material assumptions.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69b078a975dd
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+- For readers using the old free-quotient criterion, recall that
+  the residual single block makes the coinvariants cyclic by
+  Nakayama, so a free rank-one quotient makes the whole line free.
+- The listed radicals avoid t. If one also imposes splitting via
+  a radical supported at t, use q-th powers of tame inertia in
+  the avoidance step. This preserves the orbit because its order
+  divides t^6-1, prime to p. That variant is optional.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d02-3cc6-74da-bf04-69af5be6100d
+:ADDED: [2026-12-15 Tue 21:00]
+:END:
+
+Accept as a conditional lemma in the private argument. The integral
+proof accounts for every possible loss of precision in the
+deduction. The remaining substantive question is existence of a
+witness, which this criterion explicitly leaves open.
