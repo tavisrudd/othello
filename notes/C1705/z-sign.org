@@ -1,0 +1,140 @@
+#+title: C1705 · The two symmetric fifth signs near the Fricke fixed point
+#+date: 2026-12-15
+
+* Sign law
+:PROPERTIES:
+:ID: org:01a27cc3-46c3-7799-b140-13e6ca495224
+:ADDED: [2026-12-15 Tue 19:51]
+:END:
+
+Use the model E_z of =sym5-fano-family= and write W(z) for
+the global root number of its symmetric fifth. Put S={2,3,5,11}.
+For a positive integer n write n₀ for its positive part outside
+S, obtained by dividing out all S-prime powers. Take coprime
+positive a,b with
+
+  5 < z=a/b < 729/5,     z'=729/z.
+
+There is a fixed modulus m supported on S such that for
+(a,b) ≡ (27,1) modulo m and a₀,b₀ squarefree,
+
+  W(z) = W(z') = W(27) (−1)^(ω(a₀)+ω(b₀)).
+
+Here ω counts distinct prime factors. In particular the product
+of the two signs is +1. Equivalently each sign is
+
+  W(27) μ(a₀) μ(b₀).
+
+No squarefreeness condition on the three other linear forms is
+needed. The argument does not evaluate W(27). The fixed point
+is used only for local comparison, irrespective of membership
+in the open for the cycles or of complex multiplication.
+
+* Outside S
+:PROPERTIES:
+:ID: org:01a27cc3-46c3-7799-b140-13e5a48d88ac
+:ADDED: [2026-12-15 Tue 19:51]
+:END:
+
+In the short Weierstrass equation replace x,y by X/b²,Y/b³.
+The integral invariants are
+
+  c₄ = 6⁴(a−5b)²(a+27b)(a+243b),
+  −c₆ = 216²(a−5b)³(a+27b)(a²−486ab−19683b²),
+  Δ = 2¹² 3¹² a³ b (a+27b)² (a−5b)⁶.
+
+These follow from c₄=−48A, c₆=−864B for the short model
+and the discriminant of =lem:four-inertia=. The determinants
+of any two of a,b,a−5b,a+27b,729b−5a have prime divisors only
+in S. Thus at any p outside S at most one of them vanishes
+modulo p. The local rules used below are those in the proof
+of =prop:root-number= of =sym5-fano-family=, including its
+Rohrlich and Martin–Watkins inputs. The split test here is
+on the z-line, before the double cover.
+
+- At p dividing a or b the invariant c₄ is a unit. For p|a
+  the square class of −c₆ is that of
+  (−5)³·27·(−19683)b⁶, hence 5. For p|b it is that of a⁶,
+  hence 1. The multiplicative signs are −(5/p) and −1
+  respectively, independent of the valuation.
+- At p dividing a−5b the untwisted model has good reduction.
+  An even valuation gives an unramified twist and sign +1.
+  Odd valuation gives tame inertia of order two, with sign
+  (−1/p) on the symmetric fifth. This is (−1/p) raised to
+  the valuation in both cases.
+- At p dividing a+27b with valuation k the j-invariant is
+  integral and the discriminant valuation is 2k. The tame
+  order 12/gcd(12,2k) is 2 or 6 for odd k and 1 or 3 for
+  even k. The symmetric fifth sign is (−1/p)^k by the
+  same tame calculation as for P in =prop:root-number=.
+- At all remaining primes outside S the curve has good
+  reduction.
+
+Write R(n) for the product of (5/p) over distinct p dividing
+n, with R(1)=1. Set L=a−5b, H=a+27b and J=729b−5a,
+all positive in our interval. In Jacobi notation the outside
+parts of the two signs are
+
+  W_out(z)  = (−1)^(ω(a₀)+ω(b₀)) R(a₀) (−1/(L₀H₀)),
+  W_out(z') = (−1)^(ω(a₀)+ω(b₀)) R(b₀) (−1/(J₀H₀)).
+
+For the latter use the pair (729b,a), primitive outside S,
+with 729b+27a=27H. Dividing out a common factor supported
+on S makes no difference here. At the cusps R(n) equals
+the Jacobi symbol (5/n) for squarefree n. For general n
+this replacement need not hold.
+
+* Congruences and local constancy
+:PROPERTIES:
+:ID: org:01a27cc3-46c3-7799-b140-13e4f52f9598
+:ADDED: [2026-12-15 Tue 19:51]
+:END:
+
+At (27,1) the five values a,b,L,H,J are 27,1,22,54,594,
+each supported on S. Modulo m₀=2³·3⁴·5·11² these five
+S-parts are fixed, since at each prime the modulus exceeds
+all five valuations. Moreover L₀,H₀,J₀ are 1 modulo 4,
+and a₀,b₀ are 1 modulo 5. Thus the two negative-unit
+Jacobi symbols are +1. The two cusp Jacobi symbols are +1
+by quadratic reciprocity when a₀,b₀ are squarefree.
+
+At each p in S the sign is locally constant at 27. Here is
+a direct justification that also covers wild primes. The
+j-invariant at 27 is 54·10³=54000, so E₂₇ has potentially
+good reduction. Choose a finite Galois extension of Q_p
+over which it has good reduction and a fixed Weierstrass
+coordinate change to a good integral equation. Applying the
+same change to all sufficiently close z gives integral
+coefficients with identical reduction and unit discriminant
+by continuity. The descent maps between the conjugate good
+equations are compositions of the fixed coordinate change
+and its conjugates, independent of z. They are integral
+isomorphisms, as is seen already at 27 from uniqueness
+of the smooth good model with origin. Indeed an isomorphism
+on the good models identifies the integral functions with
+poles bounded by twice and three times the origin, with
+bases 1,x and 1,x,y. Thus the coordinate substitutions and
+their inverses have integral coefficients. The reductions
+with descent action are identical. By good-reduction
+specialization on torsion of order prime to p, this identifies
+the full local representations on an auxiliary Tate module,
+including Frobenius and inertia, and hence their symmetric
+fifth signs. The same neighbourhood works for z' after
+shrinking, since 729/z is continuous and fixes 27. Increase
+the S-adic exponents of m₀ accordingly. The archimedean
+sign is +1 by the family calculation. There are no primes
+outside S of bad reduction at 27, so the fixed product of
+local signs is W(27).
+
+* Precision of the conclusion
+:PROPERTIES:
+:ID: org:01a27cc3-46c3-7799-b140-13e3f43ccea3
+:ADDED: [2026-12-15 Tue 19:51]
+:END:
+
+The proof gives the displayed Möbius sign law when just the
+two cusp parts are squarefree. Without those two assumptions
+the exact outside signs keep R(a₀),R(b₀), which need not
+be +1 even on this congruence class. In particular equality
+of the two signs is asserted only with the cusp squarefree
+conditions or with both radical characters equal.
