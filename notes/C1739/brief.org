@@ -157,3 +157,19 @@ is neither a pass nor a finding.
 - The other sym5 papers and cards C1555, C1705, C1711, C1712, C1722, C1731,
   C1733 and C1737, apart from Lean and review records.
 - The quantum-code, repair and combinatorics papers, with C1444 and C1447.
+
+* Cold reads by Gemini Neon, 2026-12-16
+
+Tavis: =agy neon= reviews the unaudited papers, with Claude Opus 5.5 coordinating.
+This replaces the Opus and Fable reader plan above.
+
+- =gemini-4-neon-xhigh= for =sym5-fano-selmer=, =gemini-4-neon-high= for the rest.
+  One fresh process per paper, three at a time after a pilot.
+- Packets, prompt, runner, manifest and status: =~/.cache/c1739-neon/=. Each packet
+  is the latest public release tag. =PROVENANCE.md=, a producer audit and a
+  reviewer guide were withheld. The prompt asks for a journal-style report and
+  mentions neither suspected misconduct nor any weak step.
+- Isolation is by working directory and instruction. It is not enforced by a
+  sandbox, so check each run's log for outside reads before relying on it.
+- Not queued: =sym5-fano-rigidity=, =sym5-fano-heights=,
+  =sym5-griffiths-exceptional= and the unreleased cards.
