@@ -42,8 +42,8 @@ The Gaussian midpoint and pair bounds and the endpoint of
 the tolerance range pass. No major concerns. Minor comments
 on presentation asked us to define the gain and tips and
 spell out the two disjoint pair events. Applied to the two
-reviewed files. Sol supplied the Boolean transfer and five-axis
-construction. Terra supplied the fixed-scale and approximation
+reviewed files. Astra (sol1707) supplied the Boolean transfer and five-axis
+construction. Astra (terra1707) supplied the fixed-scale and approximation
 arguments. The additional precision minor and smooth CDF
 consequence in transfer.org have internal checks only.
 
@@ -82,3 +82,13 @@ consequence in transfer.org have internal checks only.
 - No incidental observation outside the requested cross-field
   audit. The next private investigation is step 3 of the
   [[file:../complete-ports/sequence.org][complete-ports order]].
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -132,7 +132,7 @@ quartics over Q. Both traces are nonzero.
 
 ** Bad places and separation
 
-Recheck the elementary inputs of [[file:../C1014/sol-retrospective.org][Sol's C1014 comparison]].
+Recheck the elementary inputs of [[file:../C1014/sol-retrospective.org][Astra (sol)'s C1014 comparison]].
 B(0)=B(−4)=1, disc(B)=−2¹⁰·29 by the cubic formula and B(h)=64·127.
 Thus disc(R)=−2¹⁴·29 and R(h)=4·3³·43·127. At 29 the discriminant
 valuation one gives one double root and no higher collision, since
@@ -340,7 +340,7 @@ All geometric and group arguments are separate.
 Internal readings at 29fe9af43, partial unless specified. The Dickson
 section of notes/work-summary-results-snapshot.md through the finite-field
 census, C1013 verdict, C1014 August state, Chevalley–Weil §5.2, Hasse
-census §2 models and Sol's C1014 retrospective (full text) supply the
+census §2 models and Astra (sol)'s C1014 retrospective (full text) supply the
 starting questions. Compare notes/recent-advances-in-math.org §§1.1,
 1.4, 2.9.1, 4.1, notes/openai-math-2026-12-12-portfolio-comparison.org
 period and abelian sections, papers/summary/ABSTRACTS.md (abstract/metadata
@@ -368,3 +368,12 @@ External sources, partial readings only unless marked otherwise.
   SHA-256 8c873b401b704751da9df4a5edc7367231c7da4816bf3593f349388534adb1e2.
   The companion Mumford–Tate claim is secondary only via the portfolio
   comparison's Abelian varieties section.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a27b08-1303-7d30-9372-791692cccb5f=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

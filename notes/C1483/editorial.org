@@ -228,7 +228,7 @@ Unchecked entries are outstanding or only partly complete.
 :ADDED: [2026-12-13 Sun 00:01]
 :END:
 
-Terra applied the [[file:edit-brief.org][coordinated brief]] after the separate calibration
+Astra (terra) applied the [[file:edit-brief.org][coordinated brief]] after the separate calibration
 passes. The [[file:fable-review.org][Astra literary referee]] recovered the intended reader and argument, with a
 request for orientation at the three-ray lemma. The [[file:astra-review.org][Astra mathematical referee]] found no
 correctness blocker. Compare =cf14c9b8d= with =09c2bdcd7=, PDF SHA-256
@@ -266,3 +266,12 @@ the closing question about a sharper bound for three or more
 occupations. That needs a joint cancellation argument beyond the
 two-occupation proof. Numerical stability remains outside the exact
 inverse claim. No new mystery arose in revision.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (cf14c9b8d, 6e183f8f3, aae31a12b, 09c2bdcd7 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

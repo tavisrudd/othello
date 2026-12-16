@@ -167,7 +167,7 @@ possible failures against the argument in the frozen source.
 
 All findings below concern the frozen revision above. The mathematical
 recommendation stands. These independent items are for the managing
-editor and manuscript owner Sol. Final dispositions and revised PDF
+editor and manuscript owner Astra (sol). Final dispositions and revised PDF
 verification belong to the editor's ledger.
 
 - AR1, preference, =lem:separation= lines 268–273. State the division
@@ -184,3 +184,12 @@ verification belong to the editor's ledger.
   [[file:../C1449/2026-12-12-width-audit.md][C1449 width audit lines 15–19]] supports this reading and the
   equal-step comparison. I used the local audit for calibration and
   did not make a fresh primary-source or novelty determination.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (c67a40c4c, 4c24de185, cbc73e485, 5a7b4171c and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

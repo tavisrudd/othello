@@ -178,13 +178,13 @@ justifies the first comparison for all starts in block zero. This
 checks the recorded replay with its original inputs. I did not
 implement a third reconstruction.
 
-** Separate follow-up on Sol's proposed extension
+** Separate follow-up on Astra (sol)'s proposed extension
 :PROPERTIES:
 :ID: org:01a26e75-3f7e-7524-8385-ac8179d5f2b7
 :ADDED: [2026-12-13 Sun 01:11]
 :END:
 
-After the cold verdict Sol supplied a quantitative strengthening.
+After the cold verdict Astra (sol) supplied a quantitative strengthening.
 It checks out. Under the conditional chain let g_i(r) be first
 release mass at r from queue state i, and p_t the release mass at t.
 For each 0≤s<t, summing Pr(X_s=i) g_i(t−s) over queue states gives
@@ -198,3 +198,12 @@ by log(1+u)≤u at u=1/(q−1). Since q≤2t/m this is at least
 m/(2et). For q=1 deterministic exit works. This supplies the order
 of the optimum and a uniform gap under a smaller cap. It supersedes
 the need for F2 if adopted. No exact intermediate optimum follows.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (00dd4db8c, e41ac593a, feed84e7b, 731ec3d82 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

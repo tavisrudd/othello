@@ -105,7 +105,7 @@ the moving prime is chosen.
 :ADDED: [2026-12-14 Mon 23:06]
 :END:
 
-Here is Sol's direct calculation. Omit the finitely many
+Here is Astra (sol)'s direct calculation. Omit the finitely many
 places of ramification of the fixed data, the forms and
 the two outputs. The unramified groups are quasi-split.
 Use the Schrödinger formulas of [[https://arxiv.org/pdf/2402.12159v2][Li §2.1]] with \(m=6,7\),
@@ -220,3 +220,12 @@ the rank filtration here and the compact-type calculation
 at 13 in place of the two optional Gan–Ichino arguments.
 The unstamped report SHA-256 is
 =af929d86311306b7801aa0abb0934f7fa28ce7e358cab5726c3784e443c62332=.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

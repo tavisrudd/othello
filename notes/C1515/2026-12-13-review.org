@@ -112,12 +112,12 @@ modulo four, the moving square, seven matching restrictions,
 switching and global reversal. Recommendation · Accept with one
 minor revision. No major issue.
 
-1. [[file:visual_proof/basis.tex][Plate 11]] · Sol a71649827. The reader supplied the missing
+1. [[file:visual_proof/basis.tex][Plate 11]] · Astra (sol_schedule) a71649827. The reader supplied the missing
    exchange row by column parity and recovered the omitted edge
    13 from the base sum. The other four incident edges follow
    from degrees. The labels distinguish known, acquired and
    inferred edges even without color.
-2. [[file:visual_proof/checks.tex][Plate 12]] · Terra 07db19a9e. The reader recovered the
+2. [[file:visual_proof/checks.tex][Plate 12]] · Astra (terra_threshold) 07db19a9e. The reader recovered the
    fresh detection probability of at least 3/16 and the 29/32
    factor. The argument on the page gives the upper order.
    The reader requested explicit support for the matching lower
@@ -158,3 +158,13 @@ wherever reused and let the viewer remove the pair labels to see
 the unique damaged row. This is a comparison of guarantees. The
 minimum number of readings for nine faults remains unresolved.
 No new incidental observation for the lane log.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_schedule=, run =01a270e8-5fe9-7981-820c-089c4a787f29=. It inherited its parent's conversation. It committed files for this card (d7244af69, 503363cc8, a71649827, 2603672c0).
+- =/root/terra_threshold=, run =01a270e8-6cf8-73d2-a69a-7d011b7c1f0d=. It inherited its parent's conversation. It committed files for this card (c167fb412, 07db19a9e).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

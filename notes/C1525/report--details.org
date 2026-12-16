@@ -30,13 +30,23 @@ costs need one block action for relative interval width below
   padding. The integration coefficient remains k+2.
 - Fresh Astra accepted [[file:sharp.org][the two-term estimate]] at 3e3d1404e.
   Directed recheck confirmed the Fisher separation in e1c73795a
-  and [[file:trace.org][Terra's trace comparisons]] at 4d1a3b32b assuming the cited
+  and [[file:trace.org][Astra (terra)'s trace comparisons]] at 4d1a3b32b assuming the cited
   results. Added the matching order-k loss by the central shift.
   Credit prior spectral and Krylov results. Partial primary
   readings leave priority of the extremal results open.
-- Separate fresh Astra reads accepted [[file:direct.org][Sol's direct algorithms]]
+- Separate fresh Astra reads accepted [[file:direct.org][Astra (sol)'s direct algorithms]]
   at 06ecf1cc2 and [[file:audit.org][the sparse bounds]] at 578b52fe4. Setup for the
   optional inverse includes diagonal recovery. Addressed minor
   comments in e1c73795a. Precision, conditioning of intermediates
   and actual demand for multiple right sides remain gates for
   Opus. No public scope, release or implementation decision.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (06ecf1cc2).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (4d1a3b32b).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

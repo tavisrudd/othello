@@ -113,7 +113,7 @@ argument to this \(F\).
 The degree check was directed and separate from the earlier cold
 review. Original SHA-256 before stamps
 =37267292627b7fbd700b3c46e2d9fadcbfee516ed012a443c171c65d5255be1d=.
-See [[file:terra.org][Terra's field comparison and induction obstruction]],
+See [[file:terra.org][Astra (terra)'s field comparison and induction obstruction]],
 original SHA-256
 =a9805496e7646215b5da2743043649c97b1435f369e5bb54b3c9c778b04cde64=.
 The new tower requires additional theorem applications. The
@@ -157,3 +157,12 @@ fixed biquadratic field.
   whereas all the new tame characters are even. Nonvanishing
   for one *odd quadratic* companion per fibre would finish
   this route. The argument has not supplied it.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -148,7 +148,7 @@ URL anew. No public URL is assigned. The PDF has private footers.
 [[file:fable-guide.org][Astra's unaided read and calibration]] at 4c4218948 accepted the
 private companion. The reader recovered the seven-link reversal,
 both accuracy regimes, the arithmetic obstructions and the crossing.
-Terra adopted all three clarifications. Plate 03 specifies rational
+Astra (terra) adopted all three clarifications. Plate 03 specifies rational
 accuracy. Plate 04 takes the unweighted sum, uses both middle ranks
 for odd n and halves by symmetry. Plate 05 identifies the arrows
 as differences of counts. Their origins need not be balanced sites.
@@ -160,3 +160,12 @@ Retested all forward and return links in both initial accordion
 states at 1120 and 390 px in Firefox. No mathematical change.
 Revised PDF SHA-256
 =d98537e670dfb1de7736d43bf44d6489bb1a43aef299ca6e2ee713a65d851d59=.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (c854aa6f0, a3166461e, 35a36512f).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -1,6 +1,6 @@
 # C1445 · All odd quotients and the exact nilpotent boundary at seven
 
-12 December 2026. Private continuation of 2026-12-12-seven-surface-and-two.md (S, at 9d1d5e9c0) and skewness-distribution §13. Original reflection matrices throughout, $G=\Gamma^+$ denotes the determinant-one group. All proofs by hand. Sol suggested the overlapping tests, Terra the dyadic and mixed arguments. The second odd-modulus test in §4 below aims beyond the abelian question.
+12 December 2026. Private continuation of 2026-12-12-seven-surface-and-two.md (S, at 9d1d5e9c0) and skewness-distribution §13. Original reflection matrices throughout, $G=\Gamma^+$ denotes the determinant-one group. All proofs by hand. Astra (sol) suggested the overlapping tests, Astra (terra) the dyadic and mixed arguments. The second odd-modulus test in §4 below aims beyond the abelian question.
 
 ## 1. Statement
 
@@ -53,3 +53,13 @@ The subgroup of $L$ supported on the dyadic side is normal and now maps onto $A_
 ## Mystery ledger · ej + tt
 
 Settled by overlapping tests. The three-primary gap extends to all odd order, and even nilpotent congruence quotients reduce to the four spinor classes. The primary cold review and the separate §§3–4 check passed. The proof now records the elimination at 61, the supported copy at five and normality on the dyadic side. The full adelic image remains open. No assertion about arbitrary finite solvable groups of even order follows from the nilpotent bound.
+
+## Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI `gpt-6.3-astra`.
+The launch prompts used the names.
+
+- Sol, run `01a26916-4993-78b2-9200-cf1312ec87a7`. It started without the parent's conversation.
+- Terra, run `01a26916-49a9-7be1-a3c8-49734b2f77ee`. It started without the parent's conversation.
+
+See [the attribution audit](../2026-12-16-sol-terra-attribution-audit.org).

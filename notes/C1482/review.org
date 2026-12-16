@@ -169,7 +169,7 @@ A checked preparation item concerns the authorized private draft only.
 The [[file:astra-review.org][mathematical report]] and [[file:fable-review.org][literary report]] on =c67a40c4c=
 both identified the intended question, mechanism and reader before
 calibration. The [[file:edit-brief.org][edit brief]] limits this pass to local explanations.
-Sol applied the six comments in =5a7b4171c= on 12 December. That commit
+Astra (sol) applied the six comments in =5a7b4171c= on 12 December. That commit
 preserves the first PDF in Git. For independent comparison use
 =git show REV:papers/phasor-recurrences/main.pdf= at the two revisions.
 The revised eight-page PDF has SHA-256
@@ -233,3 +233,12 @@ images with =papers/scripts/visual_accordion.py= via =convert= and
 verified idempotence. Firefox 157 loaded all 15 images at 1120 and
 390 px. Each thumbnail and return link passed with the fold initially
 open and initially closed. No public placement or footer URL yet.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (c67a40c4c, 4c24de185, cbc73e485, 5a7b4171c and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

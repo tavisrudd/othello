@@ -9,7 +9,7 @@ Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_fixed=.
 :ADDED: [2026-12-13 Sun 00:53]
 :END:
 
-Sent to the card lead and Terra before seeing the card, charter or example.
+Sent to the card lead and Astra (terra) before seeing the card, charter or example.
 I read [[file:proof.org][proof.org]] and checked the transfer against [[file:../C1489/proof.org][C1489, T]] at beeaa3e53.
 The following is my original report.
 
@@ -62,7 +62,7 @@ own reviews. A.1 on E and O stands independently. The brief's plan
 to separate the imported consequences is appropriate. I did not audit
 priority, external exemplars or public availability.
 
-* Findings for Terra
+* Findings for Astra (terra)
 :PROPERTIES:
 :ID: org:01a26e64-83d6-7633-9d18-d0dcbf35febc
 :ADDED: [2026-12-13 Sun 00:53]
@@ -87,10 +87,19 @@ clarifications. None requires a change to the maps or the hypotheses.
   In the worked pair, increasing b preserves the two ranks while
   shrinking the distance between the two lists.
 
-Terra accepted F1–F4 in e99c4d7d3. I checked all four replacement
+Astra (terra) accepted F1–F4 in e99c4d7d3. I checked all four replacement
 passages against beeaa3e53. The explicit list bound, pair encoding
 and polynomial tag length now agree. The two source instances of
 equal size in the revised E can use m=1 with targets zero and one
 on the list (2). As the offsets grow the two ranks stay one and zero.
 All four items are resolved. No further changes required for the
 private proof.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (061f74078, beeaa3e53, f27d6d822, 8c20f5249 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

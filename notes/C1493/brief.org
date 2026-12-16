@@ -124,7 +124,7 @@ comparisons have their own access and depth record in [[file:memory.org][memory.
 [[file:fable-review.org][Astra's independent technical report at 3e01e1bda]] accepted the
 private result. The proof was frozen at =e41ac593a= and the parcel
 case at =731ec3d82=. The quantitative extension received a separate
-directed check. Sol accepted all three minor issues at =e0dd74bb7=.
+directed check. Astra (sol) accepted all three minor issues at =e0dd74bb7=.
 
 - F1. LP implementation could miss the scale constraint. Explicitly
   require c≥1 in [[file:proof.org::#bounds][the normalized system]]. Nonincreasing prefix mass
@@ -218,3 +218,12 @@ are pending author approval and assembly. The technical report and
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (00dd4db8c, e41ac593a, feed84e7b, 731ec3d82 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

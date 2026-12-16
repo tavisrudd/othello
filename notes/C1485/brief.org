@@ -57,7 +57,7 @@ license and byline for any approved paper.
 :ADDED: [2026-12-13 Sun 00:20]
 :END:
 
-[[file:sources.org][Sol's reading ledger]] gives actual locators and checksums. Zero
+[[file:sources.org][Astra (sol)'s reading ledger]] gives actual locators and checksums. Zero
 full texts read for this comparison. Five partial and one secondary.
 Use the split in Tarlow et al. §5.3 before discussing fast arithmetic.
 Follow the separation of setup and repeated draws in SIMPLE,
@@ -175,3 +175,12 @@ The private accordion uses =visual_accordion.py= via =convert=.
 Idempotence and the six pairs of links passed in Firefox 157 with
 details initially open and closed at widths 1120 and 390. Recheck
 against any approved manuscript, with a verified public destination.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (ab5b2450d).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

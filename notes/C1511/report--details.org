@@ -10,7 +10,7 @@ These entries preserve the working record. Use the card for current scope.
 :ADDED: [2026-12-13 Sun 15:00]
 :END:
 
-1. [[file:direct.org][Raw precision]] · Sol at 994a40545. Fresh Astra verified the
+1. [[file:direct.org][Raw precision]] · Astra (sol) at 994a40545. Fresh Astra verified the
    gap, uncertainty budget and sample bounds by hand. Specified
    isotropic independent broadening and the fifth-moment check
    at df9e7e5bb. Keep the different sample criteria explicit.
@@ -34,7 +34,7 @@ These entries preserve the working record. Use the card for current scope.
    under the linked hypotheses. Clarified scaling and risk constant
    at df9e7e5bb. The rate concerns iid powers, with constants
    depending on the bounded parameter box.
-5. [[file:anchors.org][Terra's comparison]] at 57e5fbf67 · Credit prior generic
+5. [[file:anchors.org][Astra (terra)'s comparison]] at 57e5fbf67 · Credit prior generic
    pointwise and simultaneous sampling results. Distinguish
    settings shared by all inputs, the deterministic adaptive
    lower bound and statistical risk. Five partial primary checks
@@ -90,3 +90,13 @@ Open with two fits agreeing through five readings. Distinguish the two example t
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare direct moments and noisy transform access at the same threshold. Count acquisition and numerical precision.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (994a40545).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (57e5fbf67).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

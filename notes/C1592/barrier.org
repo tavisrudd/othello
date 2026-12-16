@@ -6,7 +6,7 @@
 :ID: org:01a2765a-b74c-762e-b183-b48ac03946d5
 :ADDED: [2026-12-14 Mon 13:59]
 :END:
-Private proof candidate by Terra, extending the supplied §3. Use the
+Private proof candidate by Astra (terra_words), extending the supplied §3. Use the
 stabilizer conventions and elementary estimates of [[file:proof.org][the base proof]].
 No literature or priority assessment. The only geometric assumption
 is a barrier, defined for the entire stabilizer code.
@@ -306,3 +306,12 @@ and left translation by an exact gate preserve the compressed norm.
   present constants degenerate for sublinear barriers. Whether
   the same leakage conclusion holds for broader families requires
   further argument. This extension needs independent review.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_words=, run =01a27657-df7f-76d2-bb39-28c7430109c5=. It inherited its parent's conversation. It committed files for this card (7c4191bd9).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

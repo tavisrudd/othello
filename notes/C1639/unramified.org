@@ -148,7 +148,7 @@ group through that cutoff. No transfer on the compositum of
 all the fields is needed.
 
 If one retains only the original inert-real coefficient
-pattern, [[file:sol.org][Sol's three-class calculation]] instead gives a sharp
+pattern, [[file:sol.org][Astra (sol)'s three-class calculation]] instead gives a sharp
 third in that smaller population, with the stronger estimate
 under its extra witness assumptions. It also proves that
 ordinary lower density has no uniform positive bound from
@@ -160,3 +160,12 @@ forced by the first interval starting above one. The only
 exception to the interval rule is the trivial character.
 Original SHA-256 before stamps
 =44b7f5c32e0b47bd34da8202fd26d6e2f38c030c6cbfc2c0b1cde728da021f68=.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

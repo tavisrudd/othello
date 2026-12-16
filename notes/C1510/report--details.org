@@ -97,7 +97,7 @@ the split on 13 December. Treat all finite projection arguments as prior.
 [[file:2026-12-13-envelope-sources.org][Envelope attribution, two draws and observed blocks]] · Directly
 credit Appendix C.1 for the finite binary LP. Use the final
 Johnson–Gavalakis–Kontoyiannis comparison for the empirical rate.
-Astra checked Terra's two-draw optimum, empirical Taylor proof,
+Astra checked Astra (terra)'s two-draw optimum, empirical Taylor proof,
 resampling lower example and transfer. The fixed-error result
 carries to n/N→∞ when privacy protects the entire input block.
 [[file:2026-12-13-three.org][Three draws · exact switch and Opus controls]] · The active event
@@ -112,7 +112,7 @@ proof is essential. No numerical gap at a specified ratio is
 known here. Prioritize comparison with user-level private sampling
 and simulation of experiments before any claim of originality.
 
-[[file:2026-12-13-constant-sources.org][Fixed-shape comparison]] · Sol's vertex argument and exact
+[[file:2026-12-13-constant-sources.org][Fixed-shape comparison]] · Astra (sol)'s vertex argument and exact
 Jeffreys domination rechecked. The limiting common distribution
 alone does not suffice at rare inputs. Preserve the reserve at
 the boundary and credit Xie and Barron for the coding penalty.
@@ -200,3 +200,13 @@ Tavis approved two distinct papers on 13 December. Work in this order.
    [[file:private-multisampling.pdf][Assembled PDF]] · [[file:2026-12-13-multi-review.org][referee dispositions]] · [[file:multi-sources.org][attribution map]] · [[file:multi-guide.org][plate plan]].
    [[file:private-multisampling/visual_proof/simulation.pdf][Seven-plate guide]] · [[file:2026-12-13-multi-review.org::*Guide validation and release handoff][guide validation and both release handoffs]].
    Keep [[file:2026-12-13-high-accuracy.org][the separately checked high-accuracy result]] private.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (7b2188c45, 1e7c8c3b1, 148d4319d, c641456fd and others).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (304947802, 0a78880b8).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

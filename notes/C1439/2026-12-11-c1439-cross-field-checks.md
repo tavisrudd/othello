@@ -1,6 +1,6 @@
 # C1439 · Checking the seven proposed connections
 
-11 December 2026 · Research record with Neon's questions and Sol's binary-code argument. Proofs by hand. No new computation or priority verdict. The targeted connections belong to this report. No other lane is changed.
+11 December 2026 · Research record with Neon's questions and Astra (sol)'s binary-code argument. Proofs by hand. No new computation or priority verdict. The targeted connections belong to this report. No other lane is changed.
 
 1. **Optics.** `2026-12-11-c1439-conference-unitary.md` proves rigidity even without flatness, the sharp suppression cutoff and a direct variance formula for the six oscillator amplitudes. The tangent statement is for the all-odd characteristic.
 2. **Statistics.** `2026-12-11-c1439-skewness-period.md` reduces the central ordinate to a Gamma value times a positive algebraic number. The cycle, odd-prime and interval arguments culminating in `2026-12-11-c1439-skewness-bound.md` determine that number as $1/\sqrt{640}$. The analytic class missing from a Picard-rank argument is supplied by an integral tube on a blowup. The density has a cusp at zero.
@@ -31,7 +31,7 @@ Let $V=\mathbf F_2^5$ and $C\subset\mathbf F_2^{10}$ be the row code. Identify $
 \]
 Since $D-I$ is symmetric, swapping the halves takes $C$ to $C^\perp$. This is isoduality. The code is not self-orthogonal since the binary Gram matrix is $D$. The Griesmer bound excludes distance five in length ten and dimension five. For an even formally self-dual binary linear code of these parameters the all-ones vector lies in the dual and therefore in the code by weight counts. Complementation and the minimum distance force the displayed enumerator.
 
-Here is Sol's uniqueness argument. The generator columns lie in the affine four-space cut out by evaluating the all-ones word at one. There are no repeated columns, since
+Here is Astra (sol)'s uniqueness argument. The generator columns lie in the affine four-space cut out by evaluating the all-ones word at one. There are no repeated columns, since
 $\sum_{c\in C}\binom{\mathrm{wt}(c)}2=360=8\binom{10}2$,
 and a repeated pair contributes 16 in place of eight. The six omitted points meet every affine hyperplane in two or four points, by the enumerator. They span the affine space and their vector sum is zero. Thus the only affine dependence among them uses all six, and any five form an affine frame. This proves uniqueness up to permutation and gives the full code permutation group $S_6$ on those six omitted points.
 
@@ -65,3 +65,12 @@ The contact-label permutation action in `2026-12-11-c1439-double-cusp.md` has no
 ## Mystery ledger
 
 The ej + tt pass recovers the unique binary cubic, its ten marked ordinary nodes, the intrinsic meaning of the triangle class and the phase quotient. The other open questions are tracking the actual finite theta sum on the individual faces, a specified ball-form comparison, and independent categorical or dynamical constructions. None of those assertions is used in C1439.
+
+## Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI `gpt-6.3-astra`.
+The launch prompt used the name.
+
+- Sol, run `01a26815-fe39-7572-b269-eabbc4f66b04`. It started without the parent's conversation.
+
+See [the attribution audit](../2026-12-16-sol-terra-attribution-audit.org).

@@ -48,7 +48,7 @@ idele convention and the fixed cycle value \(P(x,\theta)\) in
 :ADDED: [2026-12-15 Tue 07:49]
 :END:
 
-Use [[file:sol-local.org][Sol's lattice count]] in block size \(n\) instead of
+Use [[file:sol-local.org][Astra (sol)'s lattice count]] in block size \(n\) instead of
 three. Let \(v\) be the spherical vector, and let \(\Lambda\)
 be **any** \(\mathrm{GL}_n\times\mathrm{GL}_n\)-invariant
 functional with \(\Lambda(v)=1\). One can take the global
@@ -115,14 +115,14 @@ the linked calculation.
 :ADDED: [2026-12-15 Tue 07:49]
 :END:
 
-Use [[file:shalika.org][Terra's fixed period and integral cycles]] through the
+Use [[file:shalika.org][Astra (terra)'s fixed period and integral cycles]] through the
 finite period lattice. In the proof here replace the sections
 on Cartan values, rationality and finite Fourier sums by the
 preceding identity. The original alternative is retained for
 comparison. Original report hashes before Org stamps
 
-- Terra =30ab9cbda42458d9f4a648f152029ce91b3fa0e5e1a2b7936a186fda05b917f1=
-- Sol =ca0e2a4105ce7831714aa7d8505ca9cc322173deb5c33198465286fbc84dbda2=
+- Astra (terra) =30ab9cbda42458d9f4a648f152029ce91b3fa0e5e1a2b7936a186fda05b917f1=
+- Astra (sol) =ca0e2a4105ce7831714aa7d8505ca9cc322173deb5c33198465286fbc84dbda2=
 
 More explicitly use the following analytic inputs as in
 [[https://arxiv.org/pdf/1802.10064][Dimitrov–Januszewski–Raghuram]] (cached 30-page version,
@@ -131,7 +131,7 @@ The locators here refer to that version. This is an application
 of selected statements, with the underlying theorems imported.
 
 1. For the untwisted Shalika model use 4.1 and the exterior
-   square decomposition in Terra's note. For every quadratic
+   square decomposition in Astra (terra)'s note. For every quadratic
    twist the unitary determinant is trivial and the exterior
    square is unchanged. Take the degree-eleven class in (57)–(58)
    for trivial coefficients, with matching positive real sign.
@@ -189,7 +189,7 @@ is used.
 
 Write the fixed class as a finite complex combination of
 integral classes and apply the single \(\overline{\mathbf Q}\)-linear
-functional of Terra's proof sending \(P(1,1)\) to one.
+functional of Astra (terra)'s proof sending \(P(1,1)\) to one.
 At almost every \(b\) the images of those finitely many
 coefficients are integral. Component weights of \(\theta\)
 reduce to one at every place over \(b\), since they have
@@ -230,3 +230,13 @@ nonzero base-changed central value for every initial member
 by Artin factorization. Here include each prime to be split individually in \(U\) and among
 the finite exclusions. This construction does not use a
 second critical point or an ordinary refinement.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -6,7 +6,7 @@
 :ADDED: [2026-12-13 Sun 09:01]
 :END:
 
-Terra's proposed refactor for [[file:../C1497/controls.org][the 4,097-query fixture]] uses the
+Astra (terra)'s proposed refactor for [[file:../C1497/controls.org][the 4,097-query fixture]] uses the
 [[file:../C1497/proof.org][positive Stieltjes representation]] F(g)=∫dμ(x)/(x+g) on x≥0.
 Assume nonzero positive measure and finite replies. For three masses
 (1,2,4), the original argument is s=49−g. All gaps are positive.
@@ -110,3 +110,12 @@ The same polynomial bound applies to positive trace and quadratic
 resolvents in [[file:../C1521/bayes.org::*3 · A scalar service for a Gaussian noise parameter][C1521]]. A different tolerance needs its own budget.
 A continuum integral of a polynomial uses integrated coefficients,
 not the finite query table. Log evidence still needs an anchor.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

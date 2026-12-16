@@ -69,7 +69,7 @@ is artificial. See Ergodis C1648. No timing inference from cell count.
 :ADDED: [2026-12-12 Sat 23:31]
 :END:
 
-Follow [[file:non-rf-uses.org][Sol's matched batches]]. Reveal equal token count, mean and variance
+Follow [[file:non-rf-uses.org][Astra (sol)'s matched batches]]. Reveal equal token count, mean and variance
 before unlocking the third moment. Require the 14,400 difference from
 the unscaled calculation. The task is offline sizing of a randomized
 sketch. Direct counts win if the frequency table itself is all one needs.
@@ -192,3 +192,12 @@ comes from the paper. Match colours with shapes, provide keyboard and
 touch controls, a reset and a shareable case. Test grayscale, both site
 themes and small screens. A fresh reader must be able to explain the
 critical inference from the guide alone.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

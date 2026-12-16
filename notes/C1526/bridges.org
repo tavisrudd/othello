@@ -6,7 +6,7 @@
 :ADDED: [2026-12-13 Sun 08:49]
 :END:
 
-Sol’s construction combines [[file:../C1504/clean.org][balanced-trace-decoding]] with the
+Astra (sol)’s construction combines [[file:../C1504/clean.org][balanced-trace-decoding]] with the
 single known loss criterion in [[file:../C1503/path.org][surviving-block-loss]]. Adopt the clean
 proof’s notation. For d≥5 congruent to 1 mod 4 keep the D=2d²−3d
 basis readings. Add the d−2 singles f_{dk} for k≥3, the omitted
@@ -50,7 +50,7 @@ alone does not protect an arbitrary bundle outage.
 :ADDED: [2026-12-13 Sun 08:49]
 :END:
 
-Sol’s second chain starts at [[file:../C1502/lift.org::*The normalized linear system][projective-block-recovery]]. Let U be
+Astra (sol)’s second chain starts at [[file:../C1502/lift.org::*The normalized linear system][projective-block-recovery]]. Let U be
 the point count, r the vector dimension. Stack the rows of the
 normalized map δ for every line in a purchasable bundle, over the
 residue field. The requisite rank is (U−r−1)(r−1), by the fixed
@@ -79,7 +79,7 @@ the parameter cost in C1514 before attempting an optimization.
 :ADDED: [2026-12-13 Sun 08:49]
 :END:
 
-Terra’s test combines [[file:../C1501/opus.org][radial-moment-inversion]] with the observations
+Astra (terra)’s test combines [[file:../C1501/opus.org][radial-moment-inversion]] with the observations
 in [[file:../C1500/rule.org][stieltjes-precision]]. Take the two channel vectors Y in that exact
 example. Their powers H=‖Y‖² have equal moments through five,
 mean 8 and distinct sixth moments. Observe only
@@ -117,3 +117,13 @@ from uniform relative transform error, even with five exact moments.
 The threshold now scales with δ. No matching upper bound follows.
 If the monitor can measure moments directly, show the original
 sixth reading alongside this barrier to extrapolating it.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation.
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

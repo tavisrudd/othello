@@ -97,7 +97,7 @@ sizes alone, not working sets or bandwidth measurements.
 :ADDED: [2026-12-13 Sun 09:03]
 :END:
 
-Sol's alternate schedule avoids materializing W. Compute Wᵀv by
+Astra (sol)'s alternate schedule avoids materializing W. Compute Wᵀv by
 weighted power sums, multiply G by the log derivative through degree
 M and form dot R from the changed coefficients of R in C1485.
 At fixed points evaluate only dot R and use
@@ -164,3 +164,12 @@ and exposed the small middle matrix in the Fisher product. The first
 proof passed a directed independent check. The fastest regime for
 either is unknown. The next gate is a timed implementation with the
 controls above under [[file:~/src/ergodis-private/notes/C1684/index.org][C1684]] and C1675 in the owning repository.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

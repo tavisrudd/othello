@@ -123,9 +123,18 @@ The different extension of the adjoint to the real field
 would change the theorem. Here the symmetric inverse matrix
 and scalar sign match exactly. The obstruction example
 explains why characteristic-zero finiteness cannot replace
-tangent control. Sol found both the alternative and the
+tangent control. Astra (sol) found both the alternative and the
 example. I checked Allen v2, pp. 2–3, the conventions and
 Theorem 2.1.2, SHA-256
 =3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879=.
 This is an application of the stated theorem. The patching
 proof and its references were not independently audited.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

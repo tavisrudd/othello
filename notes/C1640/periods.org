@@ -7,7 +7,7 @@
 :ADDED: [2026-12-15 Tue 08:59]
 :END:
 
-[[file:test1640.org][Sol's local calculation]] gives a genuine calibration on
+[[file:test1640.org][Astra (sol)'s local calculation]] gives a genuine calibration on
 176c2 after a base twist by \(+11\). In that case the odd
 test at 3 is the known −33 value. Use its existing enclosure
 in [[file:../C1554/replay.org][C1554]]. The base sign is negative, so the zero
@@ -125,3 +125,12 @@ they have some nonzero odd Fourier values. This projection
 takes place *before* evaluation. The evaluated complex
 span need not carry a well-defined action of label
 translations.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

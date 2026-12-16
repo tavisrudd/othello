@@ -9,7 +9,7 @@ Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_width=.
 :ADDED: [2026-12-13 Sun 00:34]
 :END:
 
-Verbatim message sent to the lead and Sol before opening the charter,
+Verbatim message sent to the lead and Astra (sol) before opening the charter,
 other mathematical records or the revised draft.
 
 #+begin_quote
@@ -111,3 +111,12 @@ constant relative gap, or computation in the cited examples is needed.
 Accept the revised private mathematical record. No open blocking
 objection. This assessment carries no priority, timing, implementation,
 or public release conclusion.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (c2050deb4, 36cd4e11c, 42ee448c1, 7a093b41a and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

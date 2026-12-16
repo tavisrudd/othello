@@ -1,7 +1,7 @@
 #+title: C1523 · Fisher comparison and adjacent results · 13 December 2026
 
 Zero full texts read for this comparison. Partial primary reads below
-and in [[file:sampling.org][Sol’s source record]]. This is a positive match. No global priority
+and in [[file:sampling.org][Astra (sol)’s source record]]. This is a positive match. No global priority
 verdict. All changes are private. No release or manuscript claim.
 
 * Decision
@@ -89,3 +89,12 @@ much. The trace forces an excess budget independent of dimension.
 Whether these deductions duplicate earlier iterations belongs to
 C1524 and C1525. Certified arithmetic and actual timings remain open.
 All observations answered the planned questions. No incidental lead.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (a8b9c1349).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

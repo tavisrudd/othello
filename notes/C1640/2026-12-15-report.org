@@ -23,16 +23,16 @@
    root-family transports to 176c2, even with arbitrary
    isogenies. The proof uses the existing 3-adic image
    proposition, local reduction and a conjugate of one
-   inertia generator per marked edge. Sol proposed the
+   inertia generator per marked edge. Astra (sol) proposed the
    fixed-apartment argument and Astra checked the local
    comparison. It covers the marked cycle span only.
-3. [[file:test1640.org][Sol's calibration]] succeeds with base 176c2 twisted
+3. [[file:test1640.org][Astra (sol)'s calibration]] succeeds with base 176c2 twisted
    by \(+11\), using the existing −33 companion. We obtain
    an exact local period module, also for the
    [[file:periods.org][higher-conductor odd labels]]. The comparison does
    not prove primitivity in ambient integral cohomology.
    On the original base the −3 test remains unresolved.
-4. [[file:analytic1640.org][Terra's multiplicity argument]] explains why even
+4. [[file:analytic1640.org][Astra (terra)'s multiplicity argument]] explains why even
    exact orders throughout a fixed odd-degree tame tower
    over one imaginary quadratic cannot distinguish the
    two quadratic-part orders. The strict subadditivity
@@ -174,3 +174,13 @@ in the wrong eigenspace.
 
 These are private research records, with no priority
 claim or manuscript changes.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

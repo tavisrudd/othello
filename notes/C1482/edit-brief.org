@@ -12,8 +12,17 @@ bold tens, Figure 1, distance estimate and closing cancellation.
    Replace the ambiguous physical solution with the Bessel product.
    Name scalar indices m+1 through m+r+1 at the end of §2. Keep the
    eventual shift and factorial conversion.
-3. Sol owns these local clarifications. Check each against the adjoining
+3. Astra (sol) owns these local clarifications. Check each against the adjoining
    displays, exact hypotheses and references. No other restructuring.
    Aim under 5% net new prose. Freeze the revised PDF, rebuild cleanly,
    check affected pages and disclosures and record disposition on C1482.
    Preserve both snapshots for blind comparison. Tavis owns release.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (c67a40c4c, 4c24de185, cbc73e485, 5a7b4171c and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

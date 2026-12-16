@@ -53,6 +53,6 @@ Private notes under notes/C1649 plus card state. Check the finite-level proof, a
 Stop at a checked proof with imports and any outstanding assumptions identified.
 
 - [[file:proof.org][Finite-level proof and prime supply]]
-- [[file:period.org][Terra on the analytic input]]
-- [[file:transition.org][Sol on the exact tame transition]]
+- [[file:period.org][Astra (terra) on the analytic input]]
+- [[file:transition.org][Astra (sol) on the exact tame transition]] · [[file:../2026-12-16-sol-terra-attribution-audit.org][run record]]
 - [[file:2026-12-15-report.org][Disposition, prescribed Frobenius and mystery ledger]]

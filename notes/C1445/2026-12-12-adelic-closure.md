@@ -36,7 +36,7 @@ The first space has orthonormal basis $b,b-a,f+b-a$. Here $b,e$ act by first and
 
 ## 3. Full kernels at three and five
 
-The following arguments use suggestions of Sol and Terra. For weights $w_i$ equal to the scale exponents give a matrix entry $p^s E_{ij}$ degree $2s+w_i-w_j$. Minimum degree respects multiplication in the filtered sense. Adjoint preserves degree in diagonal bases. Write $K_n$ for isometries whose difference from identity has degree at least $n$, for $n\ge1$. Thus $K_1$ is the graded kernel. The successive layers are those of skew-adjoint matrices of like degrees, by the Cayley bijection $X\mapsto(1+X/2)(1-X/2)^{-1}$. This works even for degree one by topological nilpotence. Commutators induce the matrix bracket.
+The following arguments use suggestions of two Astra runs (sol and terra). For weights $w_i$ equal to the scale exponents give a matrix entry $p^s E_{ij}$ degree $2s+w_i-w_j$. Minimum degree respects multiplication in the filtered sense. Adjoint preserves degree in diagonal bases. Write $K_n$ for isometries whose difference from identity has degree at least $n$, for $n\ge1$. Thus $K_1$ is the graded kernel. The successive layers are those of skew-adjoint matrices of like degrees, by the Cayley bijection $X\mapsto(1+X/2)(1-X/2)^{-1}$. This works even for degree one by topological nilpotence. Commutators induce the matrix bracket.
 
 At three in the diagonal basis of §2 write
 \[
@@ -176,3 +176,13 @@ The fresh cold read of §§1–6 recommended minor revisions, checking the suppo
 - Settled. Seven has a nonunimodular lattice, but no extra level-seven condition is needed **inside the global integral group**. Once three and five have been tested they detect the real spinor sign and the possible rational factor seven together. The exact level 30 distinguishes this from a direct product model.
 - Settled. The same hyperbolic substitution gives actual integral representatives of all index obstructions, eliminating the need for an approximation theorem.
 - Open. At eight the quotient is symplectic and the seven-observation ternary mechanism does not apply directly. No eight-observation index or arithmeticity claim here.
+
+## Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI `gpt-6.3-astra`.
+The launch prompts used the names.
+
+- Sol, run `01a26925-a06a-7f61-b49a-de9fddfb7461`. It started without the parent's conversation.
+- Terra, run `01a26925-a07b-76f0-ace0-a58ac756d3a9`. It started without the parent's conversation.
+
+See [the attribution audit](../2026-12-16-sol-terra-attribution-audit.org).

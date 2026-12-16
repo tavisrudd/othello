@@ -264,7 +264,7 @@ The [[file:astra-review.org][mathematical referee]] at =2afcea2d6= and [[file:fa
 with the brief. Both identified the density and absolute scale,
 the arithmetic geometry audience and the probability transition.
 Both recommended minor revision. The coordinating editor accepted
-the following changes within the charter. Terra applied them at
+the following changes within the charter. Astra (terra) applied them at
 =2e89caec7= without changing any theorem or mathematical argument.
 
 - Mathematical M1, minor. State normalized K3 period in the abstract and
@@ -362,7 +362,7 @@ outstanding. No distribution, mirror, DOI or release authorized.
 The coordinating editor retained the revised opening, explicit twist,
 Galois quantifier and corrected count at =2e89caec7=. Where preferences
 differed on §§4–5, both readers wanted the integral index and common
-vector length to stay visible. Terra combined these cues at =8fabf6c17=.
+vector length to stay visible. Astra (terra) combined these cues at =8fabf6c17=.
 Section 4 keeps the nineteenth-to-twentieth class motivation, identifies
 the hypergeometric torus and explains why no index remains. Section 5
 points to the common length before the two specializations. The text
@@ -392,3 +392,12 @@ accordion conversion is idempotent. Rechecked all 17 image instances
 and all thumbnail and return jumps with the fold open and closed in
 Firefox at 1120 and 390 px. The separate independent validation record
 belongs to the coordinator. The private release gates remain in force.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (8a39b9a29, cdf2c67cb, 6de443245, ff5fc59e5 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

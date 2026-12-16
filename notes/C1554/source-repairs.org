@@ -59,7 +59,7 @@ arithmetic lift still acts as prescribed on the unramified
 elliptic, cyclotomic and quadratic data. Use that same lift
 in the joint image before taking its prime-to-ℓ part.
 
-The bound P>ℓ is convenient. As Terra observed, this particular
+The bound P>ℓ is convenient. As Astra (terra1554) observed, this particular
 construction only needs P>2r, P≠ℓ and P not dividing ℓ−1.
 The first condition is sharp for r distinct inverse pairs on
 one cyclic group of order P. The last condition is forced for
@@ -213,3 +213,12 @@ fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
 16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea.
 Tong Liu pp. 633–634 and Newton–Thorne v2 2925–2937,
 see [[file:adjoint-check.org][the tangent source record]].
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

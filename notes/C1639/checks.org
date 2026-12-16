@@ -23,7 +23,7 @@ throughout, with crystallinity only in the good case.
 :ADDED: [2026-12-15 Tue 08:08]
 :END:
 
-Keep [[file:sol-two.org][Sol's dyadic test]] as a sufficient test and obstruction.
+Keep [[file:sol-two.org][Astra (sol)'s dyadic test]] as a sufficient test and obstruction.
 In the inverse-transpose map the determinant ratio of w away
 from q contributes \(M^{-1}\) to the label. At q the two
 blocks of m contribute \(-q^6\), whose unit is minus one.
@@ -40,3 +40,12 @@ cannot supply the missing imaginary twist from the base
 period alone. In the abstract example with t and its reflection
 one may order the two fixed masses with the square first,
 so their signed difference is \(2b\).
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

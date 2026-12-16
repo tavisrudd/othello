@@ -143,7 +143,7 @@ by \((1-u)^k\ge2^{-k}\), absorbed by decreasing c since
 :ADDED: [2026-12-14 Mon 13:49]
 :END:
 
-Apply the flag construction of [[file:threshold.org][Terra's threshold argument]].
+Apply the flag construction of [[file:threshold.org][Astra (terra_qubit)'s threshold argument]].
 Write N for the full number of physical sign sites, including any
 padding. Let \(p_0,p_1\) be the constructed sign law and the uniform
 independent law on N bits. Use N+1 copies of a pure two-dimensional
@@ -205,3 +205,12 @@ The optimal base constant remains open. Encoded flags remove the
 need for a minimum-distance support in the classical construction.
 The direct cosets still show fixed-order sharpness without flag
 qubits. Neither construction determines the sharp path exponent.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_qubit=, run =01a2764e-87da-7620-a3cd-ab7b17da70da=. It started without the parent's conversation. It committed files for this card (3f63a240e, ccf197f3d).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -48,10 +48,10 @@
   signal is perturbed, the chosen triple, fixed gain and the
   logit estimate at 49bf0b4fc. Stochastic forcing and the
   deterministic sparse tracking bound have different hypotheses.
-- [[file:sampled.org][Sol's maximum-gap proof]] · Fresh Astra accepted fad8d3493
+- [[file:sampled.org][Astra (sol)'s maximum-gap proof]] · Fresh Astra accepted fad8d3493
   and verified the finite bound. Equal targets, bounded delay,
   positive swap odds and accurate counts matter. The directed
-  check of [[file:control-sources.org][Terra's comparison]] at 440ca0755 confirmed the
+  check of [[file:control-sources.org][Astra (terra)'s comparison]] at 440ca0755 confirmed the
   sharp 1/21 coupling and delay threshold. At 49bf0b4fc fixed
   the uniform interior condition, TV qualification and quota
   convention. No priority verdict from these partial readings.
@@ -67,3 +67,13 @@ and time-dependent control, and the count law against extreme
 discrepancy results under conditional sampling. The strongest
 candidate for a dynamics paper is the clock and the bias it
 induces. Keep the quota proof independent until those checks.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (fad8d3493).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (440ca0755).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

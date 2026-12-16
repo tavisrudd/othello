@@ -168,6 +168,16 @@ equivariant images preserve this vanishing. All the
 orbits used here are finite, so there is no infinite
 semisimplicity assumption.
 
-This proof incorporates Sol's fixed-apartment argument,
-Terra's distinction between rational and twisted classes,
+This proof incorporates Astra (sol)'s fixed-apartment argument,
+Astra (terra)'s distinction between rational and twisted classes,
 and Astra's directed check of the transport ratio.
+
+* Work attribution correction · 2026-12-16
+
+The work credits to Sol and Terra belong to OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

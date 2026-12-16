@@ -52,5 +52,5 @@ Private comparison only under notes/C1648 and lane card metadata. Pin primary te
 
 - [[file:2026-12-15-report.org][Assessment, extraction, relative density and open gate]]
 - [[file:sources.org][Primary passages]] and [[file:search.org][query record]]
-- [[file:method.org][Terra on period and local comparisons]]
-- [[file:higher.org][Sol on higher-rank theorems and coverage gaps]]
+- [[file:method.org][Astra (terra) on period and local comparisons]]
+- [[file:higher.org][Astra (sol) on higher-rank theorems and coverage gaps]] · [[file:../2026-12-16-sol-terra-attribution-audit.org][run record]]

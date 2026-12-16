@@ -152,7 +152,7 @@ PDF SHA-256 =6f74bfc94582c42fb09464173f8bc3707c281fe6e9d46337029c89966c53aede=.
 
 [[file:astra-guide.org][Astra at 20cb28df8]] independently retold the guide at 47325c22e,
 then calibrated against the proof, certificate and controls. Minor
-revision. No mathematical blocker. Terra adopted all four suggestions.
+revision. No mathematical blocker. Astra (terra) adopted all four suggestions.
 
 - Plate 4 now opens with B. Template symmetries preserve whole bands
   and transport paths between pairs in the same relation. Thus the
@@ -176,3 +176,12 @@ PDF word extraction moved from 2456 to 2477 words, below 1% growth.
 Firefox loaded all images and passed every jump and return at 1120
 and 390 px with the accordion open and closed. No further companion
 issue remains. This is separate from any future manuscript review.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (1b4c43700, f494c08f8, a3ad57fce, 032753402 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

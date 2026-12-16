@@ -81,7 +81,7 @@ $r$ suffice at fixed $q,b,k$. Enumerating all the $G_i$ and
 keeping the vulnerable history would cost up to $q^{Nbh}$.
 The next step avoids that factor.
 
-* Sol's compression by one polynomial evaluation
+* Astra (sol_schedule)'s compression by one polynomial evaluation
 :PROPERTIES:
 :ID: org:01a271ef-4e56-710e-b47e-58960fbc8652
 :ADDED: [2026-12-13 Sun 17:23]
@@ -195,3 +195,12 @@ input purchase indices as states.
   and is linear in $k$ in the displayed exponent. It is not
   a field-independent operation bound. Compare like with like
   before making any speed claim.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol_schedule=, run =01a270e8-5fe9-7981-820c-089c4a787f29=. It inherited its parent's conversation. It committed files for this card (1df7308be).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

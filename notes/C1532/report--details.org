@@ -56,7 +56,7 @@ current heading and this map govern. Private proposal only.
   39e5f35bf confirmed the sharp budget, including irregular
   schedules. The follow-up at e0fd0670c verified the rational
   plateaus and the almost-everywhere conclusion.
-- Fresh Astra on Sol's shift.org e49200cdd and a separate read
+- Fresh Astra on Astra (sol)'s shift.org e49200cdd and a separate read
   of recourse.org 4d3ab2497 and uncertain.org 20132d0e9 confirmed
   the arithmetic and required explicit timing. Condition on all
   information available before paying. Require the outcome before
@@ -72,3 +72,12 @@ The mystery ledgers separate analytic results from the still
 unknown prices of proof, contention and physical inference.
 [[file:../C1533/2026-12-13-budget.org][C1533]] gives the one-window replay test and compares prior
 work. Opus retains implementation choices. No Ergodis changes.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Sol belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It committed files for this card (e49200cdd, ea1fa65ae, ce6adf862, 4d3ab2497).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

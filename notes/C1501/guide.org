@@ -134,7 +134,7 @@ abstract, introduction and evidence before considering public use.
 the private guide at d196af1fc with minor clarifications. The
 reader verified the fixed cubic elimination and degree-four
 contradiction. The quantitative estimates and the extension through
-seven paths remain imports. Terra applied all four suggestions.
+seven paths remain imports. Astra (terra) applied all four suggestions.
 
 - Plate 2 uses R for the fixed cubic. Plate 4 introduces Q anew,
   with roots chosen between opposite signs of the count difference.
@@ -160,3 +160,12 @@ growth. Verified idempotent accordion conversion, relative targets,
 both opening views, all 17 images and every jump and return from both
 initial fold states in Firefox at 1120 and 390 px. No companion
 issue remains open. Public use and manuscript review remain separate.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (4c5313544, d196af1fc, f5a63ccf4).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

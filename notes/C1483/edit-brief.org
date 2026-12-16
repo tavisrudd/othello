@@ -16,7 +16,16 @@ the final recovered coefficient. No change of theorem or split.
 3. Motivate the triangular map by multiplication by z on strictly
    negative powers. Preserve the constant exception. Defer the optional
    contractions heading unless it improves the rendered break.
-4. Terra owns the local revisions once calibration is complete.
+4. Astra (terra) owns the local revisions once calibration is complete.
    Compare the nearby formulas, hypotheses and units, aim under 5%
    net new prose, rebuild and inspect affected pages and disclosures.
    Freeze both versions for blind comparison. Tavis owns release.
+
+* Work attribution correction · 2026-12-16
+
+The work credit to Terra belongs to OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It committed files for this card (cf14c9b8d, 6e183f8f3, aae31a12b, 09c2bdcd7 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].
