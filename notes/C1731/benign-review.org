@@ -1,0 +1,113 @@
+#+title: C1731 | Astra's cold referee report on benign rays
+#+date: 2026-12-15
+
+Reviewed benign-proof.org at 68b69a21d and ray-pairing.org at 56085ed51.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-9411939a4c02
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+The notes derive the residual rank bound from a nonzero second moment at
+349. The key contribution is the use of an entire matrix of cross-sign
+pairings at each moving pair. Two independent vectors invisible at w
+then suffice to eliminate every first coefficient in a suitably restricted
+family of rays.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-9410bf7e7ca2
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+This removes a geometric specialization requirement at varying split
+places for this implication. The proof still assumes the projected
+arithmetic tables, their local conditions, their normalized forgetful
+maps and comparison at w. It supplies neither the comparison nor a
+nonzero period. I assessed the conditional implication and its dependencies,
+including the cochain argument, without auditing the geometric inputs.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-940fd8f9bf1c
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+With the usual inhomogeneous differential, the two terms in (1) have
+opposite coboundaries. Locally subtracting d(t cup b_j) gives precisely
+the indicated correction since db_j=y. The two signs at conjugate places
+cancel, and the common nonzero factor includes 2, a unit. On the elliptic
+kernel the alternating commutator of the cup changes just one chosen entry
+when the two evaluations have disjoint supports in the two lists. The
+commutators fix the extra splitting fields because their arguments fix
+the cyclotomic field and the extensions over it are abelian. This last
+condition matters beyond solvability.
+
+For the dual numbers the inertia difference depends only on the two
+reductions and gives the full kernel of reduction. The coefficient
+pairing has the extra sign needed for (1). The opposite lift uses the
+vanishing negative finite group only after the nonzero ordinary class
+has forced that vanishing. The chosen independent y has zero localization
+at w because L_w detects the finite line there. Its lift also vanishes
+there by parity. This suffices even if the first lift survives at w.
+
+In (*) the first variation works with j fixed and eliminates u_j when
+its r column vanishes. In the second variation the choice of j depends
+only on the already fixed u_i. The first conclusion therefore applies
+without prescribing the unknown u_j. The requirement of mutual splitting
+survives both choices. In the last step the coefficient removed at the
+fresh ray belongs to the surface retaining the displacement at 349.
+Only the fresh norm is needed to recover the other coefficient. Pairing
+the remaining descended classes with A detects the singular coordinate
+by finite isotropy and local duality.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-940e848ab2d9
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+No blocking objection under the stated assumptions. The references to
+square.org and converse.org should be read for the test and coefficient
+conventions respectively. Their prior arguments using geometric edges
+are unnecessary. The mixed coefficient identity follows directly by
+expanding the cocycle equation with zero constant, and the contradiction
+uses only (1) and the generic norm. This establishes the claimed
+independence at moving primes.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-940dfcb7e4d5
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+The separation of reciprocity from the application makes the quantifiers
+in the two variations easy to check. The transition from varying rays to
+one fixed mark deserves to remain explicit, particularly the distinction
+between forgetting a label and changing level.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-940c851a35df
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+- Write t as minus the coefficient for the positive exponential twist of
+  converse.org. Its conjugation sign depends on the projection of the
+  table, so the word “negative” by itself can mislead.
+- For the fixed mark, mention that 29 splits in k and is inert over k
+  in F, so inversion forces splitting in the unramified anti-ray extension.
+- Cite “Why 349” in square.org for the ideal-generator and unit argument
+  used with the Kummer conditions.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d8c-cd24-72e3-a62c-940b83f93247
+:ADDED: [2026-12-15 Tue 23:31]
+:END:
+
+Accept as a conditional research lemma with minor expository clarifications.
+The matrix variation and the asymmetric use of the two forgetful maps
+justify the reduction in geometric hypotheses. An unconditional rank
+claim would require separate evidence for the retained inputs and test.
