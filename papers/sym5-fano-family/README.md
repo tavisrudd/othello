@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-family/sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex) · [Verification and replay](verification/README.md)
 
-**For each fixed prime $`\ell\ge7`$, two Fano surface cycles give independent Bloch–Kato Selmer classes over $`\mathbb Q`$ for the symmetric fifth power of $`E_u`$ at all but finitely many rational parameters $`u`$.** The family comes from the pencil of $`A_5`$-invariant cubic threefolds over a double cover of $`X_0(3)`$. After a common normalization the classes span a saturated lattice. An enlargement of index $`s`$ becomes integral over a number field of degree $`s^6`$, and every field realizing that enlargement has degree divisible by $`s^6`$. The exceptional set is ineffective and may depend on the prime.
+**For each fixed prime $`\ell\ge7`$, two Fano surface cycles give independent Bloch–Kato Selmer classes over $`\mathbb Q`$ for the symmetric fifth power of $`E_u`$ at all but finitely many rational parameters $`u`$.** The family comes from the pencil of $`A_5`$-invariant cubic threefolds over a double cover of $`X_0(3)`$. After a common normalization the classes span a saturated lattice. An enlargement of index $`s`$ becomes integral over a number field of degree $`s^6`$, and every field realizing that enlargement has degree divisible by $`s^6`$. The exceptional set is ineffective and may depend on the prime. On $`X_0(3)`$ itself we prove that a positive lower proportion of rational parameters by height have symmetric fifth root number +1 and central vanishing order at least two.
 
 **Journal plans.** For journal submission, I intend to consolidate the preprints on the Fano cycles over the function field and their specializations. See also [generation over the function field](https://github.com/tavisrudd/sym5-fano-rigidity).
 
@@ -35,6 +35,8 @@ The map $`u\mapsto 27/u`$ sends $`z`$ to $`729/z`$. A three-isogeny $`\psi_u\col
 ## The full modular curve
 
 Over $`X_0(3)`$ itself, with $`\delta(z)=(5z-729)/(z-5)`$, the direct cycle $`A_z`$ lives on $`E_z^5`$ and the reciprocal cycle $`B_z`$ on the fifth power of the quadratic twist of $`E_z`$ by $`\delta(z)`$. For all but $`O(H^{3/2}\log H)`$ rational $`z`$ of height at most $`H`$, both Abel–Jacobi classes are nonzero in their Selmer groups, so the Selmer rank of $`\mathrm{Sym}^5E_z`$ over $`\mathbb Q(\sqrt{\delta(z)})`$ is at least two. Rank two over $`\mathbb Q`$ is proved only on the parameter line, where $`\delta`$ is a square. A three-isogeny identifies $`B_z`$ with $`A_{729/z}`$. At seven the curves $`E_z`$ can have good, additive potentially good, or potentially multiplicative reduction; a general local lemma, proved separately in the potentially good and potentially multiplicative cases, ($`H^1_g=H^1_f`$ for $`\mathrm{Sym}^5V_7(E)(-2)`$ over $`\mathbb Q_7`$) puts the classes in the Selmer group.
+
+For $`\gg H^2`$ rational $`z`$ of height at most $`H`$ the symmetric fifth power has sign +1, a zero of order at least two at 3 and a nonzero rational Selmer class at 29. We count pairs $`z,729/z`$ with $`\delta(z)<0`$ and both signs positive. [Quadratic transfer at 29](https://doi.org/10.5281/zenodo.24802771) forces the product of the two central values to vanish. Either member can supply the zero. The count gives no such conclusion on the rational $`u`$-line.
 
 ## A fibre outside the progression
 

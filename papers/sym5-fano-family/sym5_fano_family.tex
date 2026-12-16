@@ -33,7 +33,11 @@ one fibre detects the classes. We use Betti comparison to pass to
 other primes and four multiplicative fibres to bound the genera of
 the covers that detect loss of independence. The same cycles are
 independent modulo algebraic equivalence for all but finitely many
-rational \(u\).
+rational \(u\). On \(X_0(3)\) itself we prove that a positive lower
+proportion of rational parameters by height have symmetric fifth
+root number \(+1\) and central vanishing order at least two. The
+Fricke involution pairs the two central values in a quadratic
+base change.
 \end{abstract}
 
 \section{Two classes across the family}
@@ -167,6 +171,33 @@ classes still satisfy the finite local condition there because
 (Lemma~\ref{lem:local-seven}); for abelian varieties this also follows
 from statements of Nekov\'a\v{r} \cite[Theorem~3.1(ii) and \S3.2]{NekovarBanff}.
 
+On the full modular curve a single Selmer class has an analytic
+consequence. For a free rational parameter \(z\), let \(E_z\)
+denote the displayed model with \(d=z-5\), and use the same convention
+for \(V_{z,\ell}\). Write \(U'\) for the image of \(U\) in the
+\(z\)-line and use the same height as for \(u\).
+
+\begin{theorem}\label{thm:central-proportion}
+For all sufficiently large \(H\), there are \(\gg H^2\) rational
+\(z\in U'\) of height at most \(H\) for which \(\Sym^5E_z\) has
+root number \(+1\) and
+\[
+ \operatorname{ord}_{s=3} L(\Sym^5 E_z,s)\ge2,\qquad
+ \dim_{\Q_{29}}H^1_f(\Q,V_{z,29})\ge1 .
+\]
+\end{theorem}
+
+Martin and Watkins report 569 apparent zeros of order two among
+46,105 non-CM isogeny classes tested for the fifth power
+\cite[Table~6]{MartinWatkins}. Here we count parameters of one family
+by height. The proof in Section~\ref{sec:central} counts both orientations of
+each Fricke pair. When \(\delta(z)<0\), quadratic transfer at 29
+forces the product of the two central values to vanish under the
+local and image hypotheses there. We arrange that both signs are
+positive, so either choice of vanishing factor suffices. The count
+takes place entirely outside the image of the rational \(u\)-line,
+where \(\delta(z)=u^2\).
+
 The Selmer independence also controls the cycles modulo algebraic
 equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
 homologous to zero modulo algebraic equivalence, with rational
@@ -272,7 +303,8 @@ comparing its localizations at two primes above \(23\).
 \paragraph{Dependencies.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
 imported. Theorem, lemma and equation numbers of \cite{Rudd} refer to
-its December 2026 version, cited with its DOI.
+version 0.9.0 of December 2026. We cite the quadratic transfer
+theorem by name from version 0.10.0.
 
 \begin{table}[!ht]
 \centering
@@ -287,14 +319,16 @@ Integral specialization and sharp degrees
 \ref{lem:local-seven}); persistence on congruence disks
 (Lemma~\ref{lem:persistence}); the density argument
 (Section~\ref{sec:density}); Fricke transport and descent to \(X_0(3)\);
-passage to algebraic equivalence (Section~\ref{sec:griffiths}).\\
+passage to algebraic equivalence (Section~\ref{sec:griffiths});
+paired signs and central zeros (Section~\ref{sec:central}).\\
 Imported from \cite{Rudd} &
 The marked cubics, edge maps and projector (\S2, Lemma~2.2,
 Definition~2.3, Proposition~2.4); the graph functional (Theorem~3.2,
 restated as Theorem~\ref{thm:graph}); at \(u=7\), the smooth marked
 reductions at 23 and 97 (Lemma~3.7), the seed graph rows at 23 and 97
 (Proposition~3.9), and \(\det(1-F_5\mid M)\) (check following
-Lemma~4.3). The last three are computer-assisted there.\\
+Lemma~4.3). The last three are computer-assisted there.
+Section~\ref{sec:central} uses the quadratic transfer theorem at 29.\\
 Imported classical results &
 Nizio{\l}'s and Nekov\'a\v{r}--Nizio{\l}'s theorems on \(p\)-adic
 regulators, Faltings's finiteness theorem, the Bloch--Kato dimension formula, the Cohen--Serre bound
@@ -307,7 +341,7 @@ these fibres; the rational-function identities of
 Remark~\ref{rem:fricke} and Section~\ref{sec:zline}; the residue
 comparisons of Lemma~\ref{lem:no-cm}.\\
 Numerical only &
-The global signs, the local signs at \(2\), \(3\), \(11\), and the
+On the rational \(u\)-line, the global signs, the local signs at \(2\), \(3\), \(11\), and the
 \(L\)-values at \(u=9/5\) (Section~\ref{sec:root-numbers}). No
 theorem depends on them.\\
 \bottomrule
@@ -1739,8 +1773,8 @@ checks in the accompanying files.
 
 The archimedean sign is \(+1\), by the computation from Hodge types in
 \cite[proof of Lemma~6.1]{Rudd}. The local signs at \(2\), \(3\) and
-\(11\) are not determined here, so the global sign is not proved for any
-parameter.
+\(11\) are not determined here, so this calculation leaves the global sign
+open on the rational \(u\)-line.
 
 \paragraph{Observation.}
 For each \(u=\pm a/b\) with \(\max(a,b)\le4000\), PARI/GP computes the
@@ -1814,6 +1848,156 @@ agreeing to twelve digits. The data agree with a zero of order exactly
 three. Neither the vanishing of \(L'(3)\) nor the order is proved, and
 whether the two cycles span the Selmer group on most fibres remains
 open.
+
+\section{Central zeros on the full modular curve}\label{sec:central}
+
+Return to the curve \(E_z\) of Section~\ref{sec:zline}. Write \(W(z)\)
+for the product of the local signs of its symmetric fifth power and
+\(L_z(s)=L(\Sym^5E_z,s)\). For a non-CM fibre the functional equation
+of Section~\ref{sec:root-numbers} shows that a central zero with
+\(W(z)=+1\) has order at least two. We first obtain a Selmer class at
+the coefficient prime needed for quadratic transfer. We then arrange
+that both members of a Fricke pair have positive sign.
+
+\begin{proof}[Proof of Theorem~\ref{thm:central-proportion}]
+\emph{Specialization at 29.}
+On \(U'\) put \(\mathcal T=\Sym^5T_{29}(E)(-2)\) and
+\(\mathcal M=\mathcal T/29\). The direct cycle gives an integral
+family class \(a\in H^1_{\et}(U',\mathcal T)\) as in
+Lemma~\ref{lem:content}. Its pullback to the double cover \(U\)
+equals \(m b\), where \(b\) has nonzero geometric reduction modulo 29.
+Since the cover is finite \'etale of degree two,
+\(a_0=\frac12\operatorname{cor}(b)\) satisfies \(m a_0=a\).
+It pulls back to \(b\), since the integral group on \(U\) is
+torsion-free by the absence of residual invariants
+(Lemma~\ref{lem:four-inertia}). Hence \(a_0\) has nonzero reduction
+even if \(29\mid m\).
+
+Take the finite image of \(\pi_1(U')\) given by the action on
+\(E[29]\) together with a cocycle for \(a_0\bmod29\). The action on
+\(\mathcal M\) uses the determinant for the twist. The linear image
+on \(E[29]\) is \(\mathrm{GL}_2(\F_{29})\) by
+Lemma~\ref{lem:four-inertia} and the cyclotomic determinant.
+As in Theorem~\ref{thm:zline}, all but \(O(H^{3/2}\log H)\)
+parameters of height at most \(H\) retain the whole finite image
+\cite[Theorem~1.2]{Zywina}. Inflation then preserves the nonzero
+residual class. Since \(-I\) acts by \(-1\) on \(\mathcal M\),
+the specialized integral cohomology has no torsion either. Thus
+\(\AJ_{29}(A_z)\), the specialization of \(m a_0\), is nonzero
+over \(\Q_{29}\). It satisfies the finite conditions by
+Lemma~\ref{lem:away} away from 29 and the good reduction argument
+of Lemma~\ref{lem:local} at 29 on the fibres used below.
+Full image excludes complex multiplication, since over a field
+of degree at most two all CM endomorphisms would be defined and
+the image would be abelian.
+
+\emph{Equal signs.}
+Take coprime squarefree positive integers \(x,y\), both congruent to
+one modulo a fixed integer \(h\) to be specified. Put
+\[
+ z=27x/y,\qquad z'=27y/x,\qquad 5<z<729/5 .
+\]
+The interval is invariant under \(z\mapsto z'\), and
+\(\delta(z)<0\). We show that
+\begin{equation}\label{eq:paired-signs}
+ W(z)=W(z')=W(27)\mu(x)\mu(y),
+\end{equation}
+where \(\mu\) is the M\"obius function.
+
+Let \(S=\{2,3,5,11\}\). Take \(h\) divisible by
+\(2^3\cdot3^4\cdot5\cdot11^2\cdot29\), allowing higher powers of primes
+in \(S\). For \(a=27x, b=y\), write \(C=a-5b\), \(D=a+27b\).
+Clearing denominators with weights two and three gives
+\begin{align*}
+ c_4&=6^4 C^2D(a+243b),\\
+ -c_6&=216^2 C^3D(a^2-486ab-19683b^2),\\
+ \Delta&=2^{12}3^{12}a^3 b C^6 D^2 .
+\end{align*}
+Outside \(S\) the four factors \(a,b,C,D\) are pairwise coprime,
+since their pairwise determinants are units there. We use the
+local sign rules in the proof of Proposition~\ref{prop:root-number}.
+At a prime \(p\mid a\) or \(p\mid b\) outside \(S\), reduction is
+multiplicative and \(-c_6\) has square class \(5\) or \(1\) modulo
+\(p\), respectively. The signs are \(-(5/p)\) and \(-1\).
+At \(p\mid C\) we have a twist of good reduction, with inertia
+order two for odd valuation and one otherwise. The sign is
+\((-1/p)^{v_p(C)}\). At \(p\mid D\), the integral \(j\)-invariant
+and discriminant valuation \(2v_p(D)\) give tame order
+\(12/\gcd(12,2v_p(D))\). The sign is \((-1/p)^{v_p(D)}\).
+All other primes outside \(S\) give good reduction.
+
+The parts of \(C,D\) supported on \(S\) are \(22,54\), their values
+at \(x=y=1\), and \(C/22,D/54\) are positive and congruent to one
+modulo four. Thus their Jacobi factors are both one. Since \(x\)
+is squarefree, the product of \((5/p)\) over its prime divisors
+is \((5/x)=1\) by reciprocity. This leaves \(\mu(x)\mu(y)\)
+outside \(S\), unchanged on exchanging \(x,y\).
+
+At each \(p\in S\) the sign is constant near 27. Indeed
+\(j(27)=54000\), so over a finite Galois extension of \(\Q_p\)
+a fixed coordinate change gives good reduction there. For all
+sufficiently close parameters the same change gives integral
+equations with the same smooth reduction. The descent substitutions
+between conjugate equations are independent of the parameter.
+They and their inverses are integral already at 27, since an
+isomorphism of elliptic curves with good reduction extends over the
+valuation ring and preserves the spaces of functions with poles
+bounded by twice and three times the origin. Thus reduction identifies
+the descent actions as well. Specializing prime-to-\(p\) torsion
+identifies the local Tate representations at an auxiliary prime,
+including Frobenius, and hence the signs. Enlarge \(h\) accordingly.
+The real sign is fixed and 27 has good reduction outside \(S\).
+This proves \eqref{eq:paired-signs}.
+
+\emph{A positive proportion.}
+We need no evaluation of \(W(27)\). Choose distinct primes
+\(p_1,p_2,p_3\) congruent to one modulo \(h\) with
+\(r=p_1p_2<p_3<2r\). This is possible by the prime number theorem
+in fixed arithmetic progressions, taking \(p_2\) sufficiently large.
+Choose squarefree coprime integers
+\[
+ X\le t\le 2X,\qquad rX\le y\le 2rX,\qquad
+ t\equiv y\equiv1\pmod{h r p_3}.
+\]
+There are \(\gg X^2\) such pairs. Indeed, away from the modulus the
+allowed fraction modulo \(p^2\) is \(1-3/p^2+2/p^3\), excluding
+a square divisor of either entry or a common prime divisor.
+The product converges to a positive number. After sieving through
+\(Y\), the remaining exclusions cost \(O_r(X^2/Y)\) by summing
+the bounds for multiples of \(p^2\) and pairs of multiples of \(p\)
+over \(p>Y\). Apply the Chinese remainder theorem first for fixed
+\(Y\), then let \(Y\) grow.
+
+For each pair use \(x=rt\) or \(x=p_3t\). Both choices meet the
+coprimality and squarefreeness conditions and give
+\(1/2\le x/y\le4\). Exactly one gives two positive signs by
+\eqref{eq:paired-signs}. Both heights are at most \(108rX\).
+The fraction \(x/y\) determines the chosen multiplier by divisibility
+and hence determines \((t,y)\). Each unordered Fricke pair occurs
+at most twice. Take \(X=H/(108r)\). Discard pairs with either
+parameter outside \(U'\) or exceptional for specialization. This
+costs \(o(H^2)\) pairs.
+
+\filbreak
+\emph{The central product.}
+Both parameters reduce to 27 modulo 29, so both curves have good
+reduction there and \(\delta(z)\equiv-27\equiv2\pmod{29}\) is a
+nonsquare. Thus \(K=\Q(\sqrt{\delta(z)})\) is imaginary quadratic
+and inert at 29. Restriction of the nonzero rational class to
+\(K\) stays nonzero by corestriction and preserves the finite
+conditions. The quadratic transfer theorem at 29
+\cite[Quadratic~transfer]{Rudd} says that for a non-CM rational
+elliptic curve with good reduction and full residual image at 29,
+a nonzero central value after base change to any imaginary quadratic
+field unramified at 29 forces the Bloch--Kato Selmer group over that
+field with coefficients in \(\Sym^5 V_{29}(E)(-2)\) to vanish. Hence
+\[
+ 0=L_z(3)L(\Sym^5 E_z\otimes\chi_{\delta(z)},3)=L_z(3)L_{z'}(3),
+\]
+by oddness of the power and Proposition~\ref{prop:zline-fricke}.
+At least one member of each pair therefore has order at least two.
+Each carries a nonzero rational Selmer class at 29.
+\end{proof}
 
 \appendix
 \section{Graph-row certificates}\label{app:rows}
