@@ -1,0 +1,96 @@
+#+title: C1725 • Independent reviews and corrected scope • 2026-12-15 • private
+
+* Partition and Gaussian rank
+:PROPERTIES:
+:ID: org:01a27d34-39e4-72c3-82f1-166992082a7e
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+Fresh Astra partition reader, cold internal referee report on
+[[file:../C1724/bayes.org][C1724 bayes.org]], no external comparison. Minor revision.
+The referee found the direct partition, minimality, perturbation
+limit and Gaussian rank closure correct. Strongest material was
+rank and the exact tied example. At the all-1.5 inner grid entry
+the putative six products give 18/16 instead of 17/16. The
+eight-tip sweep needs ≥9 positive boxes under the stated order.
+No major issue. The reader asked for a precise owner rule, empty
+front convention, finite moments and a contiguous tie argument.
+A subsequent directed check confirmed both formulas of [[file:gap.org][the block
+extension]], including the grid rank and the separate tails.
+
+Disposition. Use the definitions and proof in gap.org. In the
+minimization notation let M(N,d) count the maximum edges of a
+simple N-vertex graph with incidence dimension ≤d. With n=113
+five-objective baseline points the bound is
+113²+3·113+1−2·37−2=13033. An empty filtered front takes one
+box. Use finite first absolute marginal moments in the independent
+single-candidate formula or integrate the clipped differences
+before taking expectations. The owner convention follows.
+
+* Lifting the earlier partition
+:PROPERTIES:
+:ID: org:01a27d34-39e4-72c3-82f1-16687a2a67e5
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+The [[file:sources.org][source ledger]] identifies the formula in Kaplan et al.,
+Lemma 2.1 of the conference version, and Lacour et al., (2).
+For minimizing input A in general position, a maximal empty
+negative orthant has upper corner u with supporting site s_i
+on facet i, using the formal site (+∞ in axis i, −∞ elsewhere)
+for an unbounded facet. For finite u_1 the dominated sweep box is
+
+  [u_1,∞) × ∏_{i=2}^d [max_{j<i} (s_j)_i, u_i).
+
+Interior points dominate s_1. No dominated site has smaller
+first coordinate, since it would be strictly below u. This proves
+the owner rule. Under symbolic perturbation a positive limiting
+box has the same owner off the coordinate planes. On such points
+the set of dominated sites stabilizes. Thus the least-first rule
+uses precisely the prescribed symbolic tie order. The cited
+example only lower-bounds sweeps respecting that order.
+
+For the generic *complement*, take any finite floor L strictly
+below all sites of P. Lift each p to (a_p,p), with distinct
+negative a_p, and add the site (0,L). Apply the same dominated
+partition in d+1 axes. On the slice of first coordinate 1 above
+L, the new site owns exactly the points dominating no p, off
+boundaries. Its boxes are exactly those with u_1=0. Their
+remaining thresholds are maximal empty corners for P because
+all original sites precede 0 and L is below every finite
+threshold of interest. Conversely each such corner extends by
+0 to a maximal lifted orthant supported first by the new site.
+The other lower endpoints are the maxima of L and the earlier
+support coordinates. Clip at the reference and let L recede.
+This gives exactly C1724's partition formula. The lift is a
+mathematical reduction, not a recommendation to construct the
+whole higher-dimensional decomposition. Minimum count additionally
+uses the elementary incompatible-neighborhood argument of C1724.
+
+* Correlated oracle and batching
+:PROPERTIES:
+:ID: org:01a27d34-39e4-72c3-82f1-1667b1c6dce0
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+Fresh Astra oracle reader, cold internal referee report on
+[[file:../C1724/batches.org][C1724 batches.org]], no external comparison. Minor revision.
+The reader rated the adaptive lower bound strongest. The dual
+tests preserve the indicated marginals even under adaptivity
+and can retain strong log concavity. The signs, face subtraction
+and totals 4K+2n−3 and 6K+6n−5 checked out. Batch conditioning,
+derivatives, sampling, adaptive ranking and posterior distortion
+also passed. No major issue. Separate the search history and
+side applications from the theorem.
+
+Disposition. Keep P a nonempty Pareto antichain strictly below
+R. Use K for local bounds, B for actual positive boxes and
+1≤m≤L for m selected from L candidates. For size bias assume
+positive finite total expected improvement and for the variance
+identity assume finite second moment. The adversary uses the
+Gaussian transcript only against algorithms required to be exact
+on the broader class of joint distributions. This is not a GP
+complexity lower bound. Keep the oracle out of the main argument.
+
+These are condensed reports and dispositions, not approvals of
+a manuscript. The notes leave the historical C1724 files intact.
