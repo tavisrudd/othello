@@ -21,10 +21,10 @@ be the modified place over 971, and put
 Use two fresh, mutually splitting, oriented transvection
 marks i,j at the fixed level. Here "fresh" includes the
 split cycle relation, common projector and all spreading
-See [[file:shifted-edge.org][the shifted calculation]] to drop mutual splitting when both
-marks satisfy the geometric hypotheses there.
 conditions of the direct proof. Use the full source level
 and lattice change of [[file:../C1722/direct-norm.org][the norm identity]] at each mark.
+See [[file:shifted-edge.org][the shifted calculation]] to drop mutual splitting when both
+marks satisfy the geometric hypotheses there.
 Let g be a primitive exact adjoint definite function from
 saturation.org. For each definite source circle s put
 \[
