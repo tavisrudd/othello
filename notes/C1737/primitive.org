@@ -103,10 +103,9 @@ over the prime field to prove independence of the
 fifteen corresponding unit projections modulo 29th
 powers. The group algebra splits at 29 and these are
 exactly the ranks needed for the index to be prime
-to 29. There is no 29-torsion in the units since
-the local residue field has size 29 and U does not
+to 29. There is no 29-torsion in the units since U does not
 contain the cyclotomic field (determinant on H is
-onto). The latter global observation alone suffices.
+onto).
 
 For instance use reduction at primes with residue
 size m congruent to one modulo 29, raising to
@@ -131,16 +130,41 @@ by counting integral ideals up to their Minkowski
 bounds. Even \(2^m B_d^2\) suffices for degree m
 and bound \(B_d\), by bounding the ideal series at
 two by \(\zeta(2)^m\). For the remaining denominator
-let n=840. Any nonzero unit log vector has length
-at least \(\delta=5^{-n^2}/8\). Indeed for length
-below \(1/4\), all conjugates have modulus less
-than two. Choose one of modulus different from one
-and form the algebraic integer
-\(\beta=\sigma(u)\overline{\sigma(u)}-1\).
-Its degree is at most \(n^2\), its conjugates have
-modulus at most five and its absolute norm is at
-least one. The mean value bound on the exponential
-gives \(|\beta|\le8\|\log u\|\). This proves the claim.
+let n=840. Every nonzero unit log vector has length at least
+\[
+       \delta=\frac{\log 2}{2(8n+1)\sqrt n}.
+\]
+To see this let the unit have distinct conjugates
+\(a_i\), with minimal polynomial f of degree m.
+Use Bertrand to take a prime \(4m<l<8m\).
+The \(a_i^l\) are distinct. Indeed for one root a,
+over the field of
+the lth power the product of the k conjugates of a
+is \(a^k\) times an lth root of unity. Taking lth
+powers gives \((a^l)^k\). Since \(1\le k\le m<l\),
+Bezout gives an lth root of \(a^l\) in that base
+field. It must equal a, since otherwise the field
+of a contains a primitive lth root, impossible by
+degree. Thus k=1. The two sets of roots are disjoint
+because a nonzero log vector has a conjugate above
+modulus one and taking lth powers increases the
+maximum modulus.
+
+The product of all cross differences is divisible
+by \(l^m\), since each \(f(a_i^l)\) vanishes modulo
+l by Frobenius. Its absolute value is at least
+\(l^m\) by integrality of the resultant divided by
+that power. Both within-set Vandermonde determinants
+have absolute value at least one by integrality of
+the nonzero discriminants. Hadamard on the combined
+Vandermonde therefore gives
+\[
+ l^m\le(2m)^m
+     \left(\prod_i\max(1,|a_i|)\right)^{(l+1)(2m-1)} .
+\]
+Taking logs and using Cauchy-Schwarz on the original
+weighted log vector proves the bound.
+
 As \(28 e_*L\subset L\), packing a cube of side
 \(\delta/(28\sqrt{180})\) inside the injective ball
 of the projected lattice gives a volume lower bound
