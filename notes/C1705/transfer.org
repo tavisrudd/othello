@@ -1,0 +1,110 @@
+#+title: C1705 | What the Hodge and theta constructions can supply
+#+date: 2026-12-15
+
+* A boundary for elliptic-integral-hodge
+:PROPERTIES:
+:ID: org:01a27cd0-05d9-73a8-bcd1-0016e8b240e3
+:ADDED: [2026-12-15 Tue 20:05]
+:END:
+
+The balancing lemma of =elliptic-integral-hodge=,
+=sections/03-balancing.tex=, changes the subvariety to obtain
+a primitive projected even class on a prescribed rational line.
+The one-division remark is relevant to the joint length calculation
+in [[file:tensor.org][the product note]]. It does not permit division of a prescribed
+Abel–Jacobi extension by its apparent content.
+
+Here is a stronger exclusion specific to the target. For the
+non-CM elliptic curve over a number field consider homologically
+trivial codimension-three combinations on \(E^5\) of translates
+of abelian surfaces in the product. Their rational Abel–Jacobi
+image in the fifth symmetric power is zero. Work first over a
+finite extension defining every surface and translating point.
+Replace each translate by its difference from the origin-based
+surface, plus that surface. The remaining combination through
+the origin is fixed by simultaneous inversion and still
+homologically trivial. Inversion acts by −1 in degree five,
+so functoriality kills this part.
+
+For a surface Y the family \(P\mapsto P+Y\) is a correspondence
+from \(E^5\) to \(E^5\), given by \(y-x\in Y\). The difference
+at P and zero is its action on \([P]-[0]\). Its projected
+Abel–Jacobi class therefore comes via the coefficient map
+\[
+ H^9(E^5)(5)\longrightarrow
+            \operatorname{Sym}^5 H^1(E)(3).
+\]
+The source is a sum of five standard copies up to determinant
+twists by duality and Künneth. The target is simple of highest
+weight five for the derived elliptic group. The map vanishes
+by Zariski density of the elliptic image, unchanged by the
+finite extension. Descend by rational corestriction. In the
+full-image situation at 29 integral first cohomology with this
+target has no torsion by absence of residual invariants. The
+integral projection exists since \(5!\) is a unit. Thus no
+residual witness obtained by reducing this integral class survives
+either. No statement about arbitrary homologically trivial cycles
+or a division in Chow groups is being made.
+
+A second restriction is multiplicity one. In the fifth tensor
+power the top weight space has dimension one and the symmetric
+summand is split integrally at 29. Equivariant endomorphisms
+act by integral scalars on it. A change of correspondence
+inside that isolated summand cannot restore a lost factor of 29.
+Multiple independent copies before projection remain relevant
+to the simultaneous functional test of [[file:ledger.org][the ledger audit]].
+
+* cubic-theta-notes
+:PROPERTIES:
+:ID: org:01a27cd0-05d9-73a8-bcd1-0015874b6cb5
+:ADDED: [2026-12-15 Tue 20:05]
+:END:
+
+The proposed dihedral calculation in =cubic-theta-notes/classes.tex=
+has a particularly useful denominator check. The two matrix
+coordinates are separated by \(\zeta^{-1}-\zeta\). For the
+order-three and order-five actions this is a unit at 29. In the
+order-29 ray action it reduces to zero. The proposed Prym
+argument for a minimal curve class does not divide a ray norm.
+Likewise the two unweighted Gram cokernels in
+=cubic-theta-notes/binary.tex= have exponent dividing six.
+They cannot account for 29-content. These observations concern
+the proposed constructions only.
+
+What survives at 29 is the involution. In the augmentation
+algebra use \(U=(\sigma-\sigma^{-1})/2\). This is a coordinate
+since its leading coefficient in \(\sigma-1\) is one. Inversion
+negates U exactly. Thus one keeps the signs of the successive
+terms even when the full cyclic splitting fails. The operational
+application is the two opposite first-order twists in
+[[file:independent.org][the independent-variable proof]], with the top coefficient
+of the pairing recording the sign change. The theta-divisor
+jets alone give no such Galois lifts.
+
+* Other leads requested
+:PROPERTIES:
+:ID: org:01a27cd0-05d8-774b-9a53-429af345a76c
+:ADDED: [2026-12-15 Tue 20:05]
+:END:
+
+This is a transfer check of =notes/recent-advances-in-math.org=,
+without importing or certifying the announcements.
+
+- The low-corank BSD and Goldfeld entries in §2.6 concern the
+  elliptic representation. Neither gives a nonzero imaginary
+  quadratic value of its six-dimensional symmetric fifth.
+  The reciprocal imaginary pair avoids this demand in
+  [[file:z-density.org][the z-line argument]].
+- The regulator assertions in §2.9.1 do not control divisibility
+  of a projected integral logarithm at 29. The finite test in
+  [[file:bridges.org][the descent note]] also requires a strict kernel calculation.
+  The analytic number field claims in §1.4 might reduce a
+  class-group search bound, without settling either test.
+- Effective unlikely-intersection bounds would need a specified
+  geometric exceptional locus for the moving graph. The genus
+  argument on the fixed modular curve needs no such assertion.
+- [[https://arxiv.org/abs/2611.08316][Garai, Jha and Shekhar]] concern relative parity with compatible
+  residual and Panchishkin data. We have no such comparison to
+  an absolute parity anchor on the fibres in question. The
+  integral bound (18) in [[file:duality.org][the pointwise proof]] avoids parity
+  and the optional pairing argument in [[file:finite-check.org][the review]].
