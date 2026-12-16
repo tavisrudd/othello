@@ -288,7 +288,8 @@ same state with the same abstract incidence pattern.
 Let N₀,N₁ be nonempty compact convex sets of null and alternative
 density operators, with H a nonempty finite family of regions. Suppose
 the achievable optimal worst-case detection probability at zero false
-alarm is p. Consider protocols between two classes (inclusive). They
+alarm is p. Consider a class closed under external randomization between the following
+two bounds (inclusive). The protocols
 must include classical mixtures of binary tests each acting on one
 allowed region. They may use arbitrary supported leaf effects and
 then classical processing. Let D(α) be supremal worst-case detection
@@ -298,8 +299,7 @@ at worst-case false-alarm cap α. Then the following are equivalent.
 - The equality holds for one α strictly between zero and one.
 - A single pair ρ in N₀, σ in N₁ satisfies σ_S≥(1−p)ρ_S for all S in H.
 
-For the implication from one point assume the protocol class is closed
-under external randomization. The pair gives the upper bound leaf by
+The pair gives the upper bound leaf by
 leaf. Flipping some accepts of the zero-alarm test attains the line
 (or approach it with a sequence). Conversely, if there is no pair, the
 compact convex set of tuples (σ_S−(1−p)ρ_S)_S misses the closed product
@@ -379,3 +379,65 @@ The proposed companion can itself avoid research-preprint proof inputs.
   or an external game reduction is needed. Give related-work credit
   regardless of proof independence. Keep the earlier paper citation
   historical and include the short derivation of its special case.
+
+* Review, positioning and bounded extraction
+:PROPERTIES:
+:ID: org:01a28051-2ecf-74c4-aef2-5cac0d0f54d0
+:ADDED: [2026-12-16 Wed 12:25]
+:END:
+
+Terra checked the two-half theorem, setting curve and code argument at
+3740c18b6, pooled cases and six sites at 95e6d964b, and separation,
+the two-qubit example and independence at 87ccbdf90. Directed checks,
+no cold read. Put closure under randomization in the hypothesis.
+
+Do not lead with a binary game reduction. See literature.org S1 for
+versions, hashes and partial reads. I also checked the cached Han et al.
+v1 extraction lines 421–440, 1223–1257 and reference 18, partial.
+Eq. (17) gives the sector game. The discussion of recovery and noisy
+records concerns a different constraint. The cited stabilizer optimization
+in S1 already supplies the LP structure. A supplementary web query
+="Logical Bell-State Verification with Limited Syndrome Information" "2612.09580" citations verification bounds=
+checked only the first result's lead (INSPIRE record 3239178, metadata
+only). No forward coverage inferred. The two surviving questions tested
+here are (i) whether the dual weights dominate every measurement on
+each allowed region, settled by the normalized-sector calculation, and
+(ii) whether such domination is necessary for an affine ROC, settled
+by separation. No change to a ledger. A dedicated audit of restricted
+hypothesis testing, positive cones and pooled resources is still needed
+before priority language. No separate extraction card.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28051-2ecf-74c4-aef2-5cab56ecc8c6
+:ADDED: [2026-12-16 Wed 12:25]
+:END:
+
+- Why just two halves? Pairwise low-weight orthogonality makes the
+  two spectral tails disjoint. Three chords show why geometry can enter
+  with general supports. Site balance alone has the sharp threshold in
+  comparison.org.
+- Does allocating one extra site help? At b=1 the answer depends on δ.
+  For a≥2 put h=(m+1)/n and u=(n−1)/n. Subtracting the first miss
+  product from the second gives
+  \((1-\delta)^{a-2}\delta[-1/n+(h^2+2hu-1)\delta-uh^2\delta^2]\).
+  The bracket is strictly concave, negative at zero and positive at one,
+  so there is exactly one interior crossover. At δ=1 both give zero if
+  a>2. This settles the leftover boundary.
+- Does a single worst pair imply a straight ROC? The two-qubit example
+  settles this negatively. The missing ingredient is domination at the
+  *zero-alarm* factor. For specified logical nulls, the code proof still
+  works whenever their reductions equal those of the normalized code
+  projector throughout H, for example if P A P is proportional to P
+  for every allowed local operator A. In general the alternative class
+  in that argument remains outside-code weight, not logical infidelity.
+- Exact setting counts when r does not divide m are open here. Bounds
+  alone leave a possible gap between the constraint count and cyclic
+  construction. No assertion of universality for that count. This and
+  the restricted-testing audit are possible successor questions. All
+  observations arose directly in the assigned checks.
+
+Recommendation. A self-contained verification companion, subject to a
+separate scope decision. Lead with the common-pair criterion and AME
+budget law. Use the stabilizer game to explain applicability beyond AME.
+Keep ame_lu unchanged. Do not open a drafting task on this evidence alone.
