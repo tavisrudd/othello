@@ -1,0 +1,124 @@
+#+title: C1705 | The extra ramification on the full modular curve
+#+date: 2026-12-15
+
+* Cofinite on the z-line
+:PROPERTIES:
+:ID: org:01a27cc0-1c8e-7279-9674-4376fbd5649f
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Use \(U'\), \(\delta=(5z-729)/(z-5)\), \(A_z,B_z\) and m of
+=sym5-fano-family=. Fix any prime \(\ell\ge7\). Outside a finite
+set of rational z in \(U'\), both
+\[
+   m^{-1}\mathrm{AJ}_\ell(A_z),\qquad
+   m^{-1}\mathrm{AJ}_\ell(B_z)
+\]
+are primitive integral classes in their respective rational finite
+Selmer spaces, the second with twist \(\chi_\delta\). If \(\delta\)
+is nonsquare they give two independent classes over
+\(K=\mathbf Q(\sqrt\delta)\), spanning a saturated rank-two lattice.
+If \(\delta\) is square, the same conclusion holds over the rationals
+outside a further finite set by the original u-line theorem. Thus the
+rank and saturation conclusion over K has a finite exceptional set.
+The nonsquare condition itself still has infinitely many exceptions.
+
+* Descent of division
+:PROPERTIES:
+:ID: org:01a27cc0-1c8e-7279-9674-4375abd67bef
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+The direct integral class lives over \(U'\) by the relative cycles
+and projected Leray proof of =lem:content= (all denominators use
+only 2,3,5). Its restriction to U is the first family class. Divide
+there by m, corestrict, then divide by two. This gives a division
+over \(U'\) since the map is finite étale of degree two. Its
+restriction is the original divided class by torsion-freeness:
+the full geometric special linear image implies vanishing of
+residual invariants. Thus its geometric reduction is nonzero.
+The same argument works in the Betti or continuous étale description.
+Work below over an algebraically closed field of characteristic zero
+for geometric inertia. We write \(M=\mathrm{Sym}^5 E[\ell](-2)\).
+
+* The direct torsor
+:PROPERTIES:
+:ID: org:01a27cc0-1c8e-7279-9674-4374bd2e35fe
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+The linear geometric image is \(\mathrm{SL}_2(\mathbf F_\ell)\)
+by the argument of =lem:four-inertia=. By absolute simplicity and
+the central minus sign killing first group cohomology, the divided
+class takes the full set of translations on the linear kernel.
+Its affine torsor of degree \(d=\ell^6\) is geometrically connected.
+
+At \(z=0,\infty\) each inertia generator has transvection linear
+part. Its affine action fixes at most \(\ell\) points, since the
+linear fixed space on M is a line. Its order divides \(\ell\) by
+the single block of size six and
+\(1+g+\cdots+g^{\ell-1}=(g-1)^{\ell-1}=0\).
+At 5 a good elliptic family is twisted by the local parameter
+\(z-5\), so the action is minus identity on M. Its affine lift
+has one fixed point and all other cycles have length two.
+The smooth completion has
+\[
+  2g-2\ \ge\ -2d+2(1-1/\ell)(d-\ell)+(d-1)/2
+           =(1/2-2/\ell)d-2\ell+3/2>0 .
+\]
+Faltings now excludes a rational lift outside finitely many z,
+so the reduction of the divided specialization is nonzero.
+
+* Removing the torsion loophole even at seven
+:PROPERTIES:
+:ID: org:01a27cc0-1c8e-7279-9674-4373d8f59376
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Consider each geometric orbit of nonzero vectors in M. It gives
+a connected cover over a fixed number field, for instance after
+splitting the constant quotient of the finite monodromy. There are
+finitely many orbits. For a transvection the fixed vectors in any
+one orbit of size e occupy at most \(e/(\ell+1)\) points: its
+fixed line is a pure fifth power line and the \(\ell+1\) conjugate
+lines have disjoint nonzero parts of the same orbit size.
+At 5 all orbits of inertia have length two. At \(-27\) inertia
+has a power acting as minus identity. Indeed put \(z+27=t^6\)
+and substitute \(x=t^2X,\ y=t^3Y\) in the displayed family.
+The original coefficients have valuation at least one in \(z+27\)
+and the discriminant has valuation two. The new model is integral
+of unit discriminant. On the special fibre the deck transformation
+\(t\mapsto-t\) fixes X and negates Y. Thus the inertia contribution
+at \(-27\) is also at least \(e/2\). This gives
+\[
+  2g-2\ \ge\ e\left(-2+2(\ell-1)/(\ell+1)+1\right)>0 .
+\]
+Hence finitely many rational z have a residual invariant. In
+particular integral specialization has no torsion outside this
+finite set. A nonzero reduction of the divided class therefore
+means primitivity in the rational line. Finiteness at \(\ell\)
+follows from the abelian-variety input of =lem:local-seven=,
+which works at all these primes. The other finite conditions are
+those of the same cycle argument.
+
+* The reciprocal class and saturation
+:PROPERTIES:
+:ID: org:01a27cc0-1c8e-7279-9674-4372a78d968b
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Apply the direct statement also at \(729/z\). The degree-three
+isogeny of =prop:zline-fricke= identifies the integral lattices and
+classes at every \(\ell\ge7\). In the nonsquare case, restriction
+and corestriction and the two integral sign idempotents identify
+the integral plus and minus summands over K with the respective
+groups downstairs. The two primitive lines thus give a saturated
+plane. In the square case pull back along U and use
+=thm:cofinite=, projecting its finite exceptional set to \(U'\).
+This last step is necessary: separate primitivity would not prove
+joint saturation in a common eigenspace.
+
+This argument changes the qualitative nonvanishing conclusion
+of =thm:zline=, preserving its quantitative use for nonsquareness.
+It gives no effective list of exceptions and no explicit bound
+on m.
