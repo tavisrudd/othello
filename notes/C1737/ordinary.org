@@ -1,0 +1,124 @@
+#+title: C1737 | Ordinary class group descent and the degree-840 threshold
+#+date: 2026-12-16
+
+* Degree threshold inside the elliptic splitting field
+:PROPERTIES:
+:ID: org:01a27f88-9392-724b-89f9-99c02132b8d3
+:ADDED: [2026-12-16 Wed 08:46]
+:END:
+
+Use (p=29), (G=mathrm{GL}_2(mathbf F_p)), the Borel (B) of the
+chosen line and its unipotent radical (N). Write (a,b) for the two
+diagonal entries, (D=ab), (L=mathbf Q(E[p])) and (Z) for the scalar
+subgroup. The character of [[file:../C1733/lines.org][the induction]] is
+(	heta=a^{-2}b^3), so it is faithful on (Z). Its Borel kernel is
+[
+ H=Ntimes{operatorname{diag}(d^{-5},d^6):dinmathbf F_{29}^	imes},
+ qquad U=L^H,qquad |H|=812.
+]
+In particular (Hsimeqmathrm{Gal}(L/U)) has surjective determinant.
+If (Jge H) and (J
+otsubset B), it contains two full unipotent
+root groups with different fixed lines, namely (N) and a conjugate
+by an element of (J) moving the line. In a basis of those lines these
+are the elementary upper and lower transvections, which generate
+(mathrm{SL}_2(mathbf F_{29})). Surjectivity of the determinant gives
+(J=G). Consequently every proper subfield of (U) other than
+(mathbf Q) lies between (K=L^B) and (U). Its ideal classes extend to
+classes fixed by a nontrivial subgroup of (Delta=operatorname{Gal}(U/K))
+and contribute zero to the (	heta)-component.
+
+In fact for any (Jle G), if (Jcap Z=1), then (|J|le812).
+When (29mid |J|), a subgroup of order 29 is a full unipotent root
+group. If normalized by (J), then (J) is in its Borel and embeds
+into the projective Borel of order 812. Otherwise two such root groups
+force (mathrm{SL}_2subseteq J), contradicting (-1
+otin J).
+When (29
+mid |J|), view (J) as a projective subgroup. A geometric
+point stabilizer is cyclic, since the kernel of the affine multiplier
+map is a group of translations of characteristic 29. Its order is at
+most 30, since any projective semisimple element over (mathbf F_{29})
+has eigenvalue ratio of order dividing 28 or 30. Each nonidentity
+element fixes exactly two geometric points. Counting pairs of fixed
+points and nonidentity elements gives
+[
+   sum_i(1-1/m_i)=2-2/|J|,
+]
+where the (m_i>1) are stabilizer orders of the exceptional orbits.
+For nontrivial (J) there are two or three such orbits. Two force
+both orders to be (|J|). For three the ordered triples with reciprocal
+sum greater than one are ((2,2,m),(2,3,3),(2,3,4),(2,3,5)).
+These give orders (2m,12,24,60), respectively. Thus (|J|le60)
+in this case.
+
+Every degree less than 840 subfield of (L) therefore has defining
+subgroup intersecting (Z) nontrivially. Since (Z) is central that
+intersection acts trivially on the whole coset permutation module.
+In characteristic zero or 29 the faithful scalar component is absent
+from every such permutation module. In particular a Brauer relation
+among subfields of (L) cannot express the coset character of (U)
+using smaller degrees alone. The same subgroup argument shows that
+extension of ideals from any smaller field to (L) lands in the kernel
+of the faithful scalar projection.
+
+* Restriction and reflection
+:PROPERTIES:
+:ID: org:01a27f88-9392-724b-89f9-99bf3cea077b
+:ADDED: [2026-12-16 Wed 08:46]
+:END:
+
+An ordinary unramified exponent-29 character of (U) restricts
+injectively to (L). Indeed a character in the kernel factors through
+(H), and the displayed diagonal group acts on (N) with ratio
+(d^{-11}), so ([H,H]=N) and (H^{m ab}) has order 28. This
+restriction is equivariant for (Z) and preserves unramifiedness.
+The injection is on characters, via the class-group norm in the
+opposite direction. Ideal extension has a different direction and
+its composite with norm is multiplication by (812), a multiple of 29.
+
+For Kummer reflection over a field containing (mu_{29}) the reflected
+character is (D/	heta=a^3b^{-2}). This swaps the two Borel diagonal
+characters and has the same faithful scalar restriction. Its kernel
+also fixes a field of degree 840. Thus reflection does not replace this
+block with one visible in smaller fields of (L).
+The ordinary characteristic-zero principal series for these two Borel
+characters are isomorphic, by the double-coset inner product (the
+nontrivial Weyl double coset matches the swapped diagonal characters).
+That comparison concerns the ordinary induced representations and
+gives no class-group rank estimate in characteristic 29.
+
+* Discriminant and the remaining gate
+:PROPERTIES:
+:ID: org:01a27f88-9392-724b-89f9-99be2029df9e
+:ADDED: [2026-12-16 Wed 08:46]
+:END:
+
+The tame total ramification in [[file:../C1733/ray.org][the local
+calculation]] gives (29^{839}mid|operatorname{disc}(U)|). Complex
+conjugation has elliptic eigenvalues (1,-1), which remain (1,-1)
+as an unordered pair in the vector twist. There are 28 fixed nonzero
+vectors, so the signature is ((28,406)). The Minkowski bound for
+ideal norms is therefore at least
+[
+  (4/pi)^{406}rac{840!}{840^{840}}29^{839/2}.
+]
+This lower estimate on the enumeration threshold is already far
+beyond a bounded enumeration. It gives no estimate on how many
+projected classes survive the local and prime relations.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27f88-9392-724b-89f9-99bdad28e6ac
+:ADDED: [2026-12-16 Wed 08:46]
+:END:
+
+The degree threshold explains why ordinary computations in smaller
+elliptic subfields fail to see the target faithful scalar block.
+Reflection preserves that obstruction through (D/	heta).
+The unresolved quantity is the dimension of the ordinary
+(	heta)-class quotient after the imposed primes, or a direct upper
+certificate for its interaction with the three ray directions.
+No class number or class-group rank has been computed here. The
+argument leaves open a certificate using arithmetic of a field of
+degree at least 840, or a method using fields outside (L).
