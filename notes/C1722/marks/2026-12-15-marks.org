@@ -1,0 +1,135 @@
+#+title: C1722 | Positive raising and a transvection conductor
+#+date: 2026-12-15
+
+* Arithmetic choices
+:PROPERTIES:
+:ID: org:01a27d32-7f1f-73b8-a096-7aeee8defe63
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Take k = Q(√5), F = k(√−33) and E given by
+y² = x³ − x² − 77x + 289. Exclude 2, 3, 5, 11, 29, 139 and
+1181. The first candidates are as follows, in increasing rational
+prime order within each test.
+
+| Role                                      | prime    | trace | #E mod 841 |
+|-------------------------------------------+----------+-------+------------|
+| Positive raising at w                     |      359 |    36 |        324 |
+| Transvection j                            |     7309 |   −85 |        667 |
+| Transvection j with ray splitting over 29 | 67287889 |  5483 |        725 |
+
+The 7309 choice applies only when splitting over 29 is dispensable.
+Both j split completely even in F(√3). They are alternative single
+marks. The search does not test mutual splitting between them.
+
+At 359 the rational prime splits in k and is inert over k in F.
+With a = 3 of order 28 the elliptic roots are a³ = 27 and a² = 9
+modulo 29. The twisted fifth roots are a^i for 0 ≤ i ≤ 5.
+Squaring over F leaves exactly one fixed extreme, with positive
+sign over k. The two elliptic roots lift to 114 and 763 mod 841.
+The value 763⁵/359² is 59 mod 841, with square 117 = 1+4·29.
+Thus the two extreme determinants at 1 and 359² over F each have
+valuation one, by the reciprocal pairing and distinct reductions.
+This verifies the residual pattern and valuations without requiring
+any particular auxiliary lift of the entire elliptic matrix.
+
+Each j is 1 mod 29 and has trace 2 mod 29. Identity on E[29]
+would give 841 dividing the point count, excluded in both cases.
+For instance #E at 7309 is 7395 = 29·255. Thus each matrix is
+a genuine transvection. On the twisted fifth this gives one
+length-six block by finite differences and invertibility of 5!.
+The two values of j−1 mod 841 are 580 and 319 respectively.
+
+* Ray characters and the exact test at 29
+:PROPERTIES:
+:ID: org:01a27d32-7f1f-73b8-a096-7aed4764c886
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Use one oriented conjugate pair above j. The 29-part of the
+class group of F vanishes by the quadratic subfield calculation
+in [[file:../../C1705/duality.org][the simultaneous choice argument]]. The unit ratios under
+complex conjugation c are roots of unity of order prime to 29.
+The residue ratio thus gives the order-29 anti quotient in
+[[file:../../C1690/two-place.org][the principal idele construction]], killing the ideles of k. In
+both examples the 29-part of j−1 is exactly 29. Conjugation
+acts by inversion. At a place of k inert in F the unramified
+Frobenius upstairs is fixed by conjugation and hence trivial
+in this quotient. This applies at w and at the observation
+above 1181. No extra compatibility test at either is necessary.
+
+All four places over 29 have degree one. To test splitting there
+use the two quadratic elements
+
+  α = 4 + 5√−33,    β = 26 + √−165.
+
+Each has norm 29² and is not divisible by 29, hence generates a
+square of one prime in its quadratic field. In F the divisor
+of α is twice the sum of two primes v₁,v₂ above 29. The
+divisor of β is twice the sum of one of these and the conjugate
+of the other, up to overall conjugation. Indeed the signs of
+√−33 and √−165 vary independently. In the anti quotient the
+two sums therefore test both the sum and difference of the
+classes of v₁,v₂, and 2 is invertible. By the principal idele
+relation the four places split if and only if both α/αᶜ and
+β/βᶜ are 29th powers at the chosen conductor prime.
+
+Put m = (j−1)/29. This criterion says exactly that α^m, β^m
+have zero radical coefficient modulo j in their respective
+split quadratic algebras. Reversing the orientations has no
+effect. At 7309 the coefficient pairs are (2525,1701) and
+(1662,4321), so splitting fails. At 67287889 both are
+(1088279,0). In particular the stronger condition requiring
+the generators themselves to become 29th powers needlessly
+excludes this latter candidate.
+
+* Certificate and boundary
+:PROPERTIES:
+:ID: org:01a27d32-7f1f-73b8-a096-7aec20bdaf84
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+From the othello root run
+
+  bash notes/C1722/marks/replay.sh --check
+
+This checks the pinned sibling revisions, verifies SHA256SUMS,
+rebuilds offline and compares [[file:marks.csv][the output]] byte for byte. Use
+--generate to refresh the lock, output and checksums. The
+verification used Rust and Cargo 1.100.0, cached dependencies,
+~/src/ergodis at 80d88df0acfc1c7cdf00d32c707ef18b4d72895a and
+~/src/ergodis-private at 7bbc1b16d00bc5d9284235797adc0fbd04427041,
+with CARGO_TARGET_DIR=/tmp/persistent/tavis/c1711/obs.qW0ELs/target.
+Upstream deprecation warnings are expected. SHA256SUMS covers
+marks.rs (4828 bytes), replay.sh (1299), marks.lock (17651) and
+marks.csv (174).
+
+The native Ergodis consumer scans primes below 360 for w and
+integers 59,117,… up to 67287889 inclusive for j. This progression
+contains all possible odd primes 1 mod 29. It uses the prime sieve,
+deterministic primality, Jacobi symbols and elliptic trace routines.
+For w stop at the first positive trace pattern with a of order 28.
+For j keep the first trace hit separately with and without the two
+power tests. Any ambiguous first hit with 841 dividing #E aborts
+the calculation. No such hit occurred. The exact search trusts
+the native routines and the elementary quadratic powering in the
+consumer. No randomness or Evolve search is involved.
+
+The w_lift row gives the lifted roots and the extreme before and
+after squaring. The w row gives prime, trace, a and residual roots.
+The relaxed row gives prime, trace, #E and j−1 mod 841, and the
+symbol of 3. The relaxed_power row records both coefficient pairs.
+The j row gives prime, trace, both scalar powers and #E mod 841.
+The j_roots row gives square roots of 5, −33 and their product,
+the symbol of 3 and j−1 mod 841. At that prime the check uses
+the separate residue embeddings with all sign choices and direct
+scalar powers. The two mark primes also pass trial division.
+Point counts are checked by direct enumeration on the original
+model at 359 and 7309 and by a direct character sum on the
+short model at 67287889.
+
+No assertion is made about the odd residual spectrum, global
+admissibility of the levels or maps, graph nonvanishing, extra
+excluded primes, or visibility of the known Selmer plane at w.
+The argument allowing a nonsplit ray at 29 is separate from
+this arithmetic search.
