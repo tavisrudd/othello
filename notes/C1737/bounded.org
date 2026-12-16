@@ -1,0 +1,174 @@
+#+title: C1737 | A finite presentation without a class-group or regulator oracle
+#+date: 2026-12-16
+
+* Two kinds of relations
+:PROPERTIES:
+:ID: org:01a27fa2-a4aa-74d9-ac12-0e94fb47af91
+:ADDED: [2026-12-16 Wed 09:14]
+:END:
+
+Use the Minkowski bound B of [[file:generators.org][the prime table]], n=840,
+and S all primes of U of norm at most B, including P
+above p. Use S' in U' with the same bound. Indeed both
+discriminants and signatures agree by the calculation
+in [[file:ordinary.org][ordinary.org]]. At infinity the determinant twist
+can exchange the two signs, at 2 and 11 it is
+unramified, and at p both twists give total tame
+ramification.
+
+Write e for the scalar projector and D for the original
+three local coordinates of [[file:three.org][three.org]]. Start with
+\[
+     e\mathbf F_p[S\setminus\{P\}]\oplus D .
+\]
+The first component maps to ideal classes, the second
+to principal ray classes via local lifts. For x in
+the field define \(\rho_e(x)\) by taking its projected
+local component before reducing into D. This works
+even for nonzero P-valuation. Indeed the valuation
+quotient is trivial as a representation, so e kills it.
+Computationally one can use an integral lift of the
+projector coefficients modulo p with sum exactly zero
+and take the product of the scalar conjugates to those
+powers. Changes by p times a sum-zero vector produce
+pth powers of local units.
+
+Use the multiplicative height without taking nth roots,
+\[
+ H(x)=N(\mathrm{den}(x))\prod_{\sigma:U\to\mathbf C}
+                           \max(1,|\sigma x|),
+\]
+with denominator ideal in lowest terms. Impose both
+families of rows below.
+
+1. For every S-unit x of height at most
+   \(2^{n+1} B^2\), take
+   \((e\,\mathrm{div}_{\ne P}x,-\rho_e(x))\).
+2. For each prime Q in S' away from p, form the
+   unprojected integral ideal \(\mathfrak a=A Q\)
+   by the incidence correspondence. Choose one
+   \(y\in\mathfrak a^{-1}\) nonzero with
+   \(\mathfrak b=(y)\mathfrak a\) of norm at most B
+   by the lattice bound below. Use
+   \((e\,\mathfrak b_{\ne P},-\rho_e(y))\)
+   in additive ideal notation.
+
+The quotient is exactly \(R/A R'\) of [[file:incidence.org][incidence.org]].
+Omit D and the local entries to obtain \(C/A C'\).
+To test the strict detector quotient append the ideal
+columns viewed as relations at 71 and 971. All primes
+there have norm at most B when needed, since Frobenius
+has order dividing 28 there. With either convention
+one can keep only a spanning set of each family.
+
+* Why these rows suffice
+:PROPERTIES:
+:ID: org:01a27fa2-a4aa-74d9-ac12-0e9337abc6b8
+:ADDED: [2026-12-16 Wed 09:14]
+:END:
+
+Before reduction modulo p, ideals supported on S
+away from P together with local residues generate
+the ray group. For the precise projected version,
+first allow P in ordinary ideals, which generate
+the class group by Minkowski. Apply the exact
+p-adic scalar projector, which kills P. The ray
+sequence adds the projected local residue group.
+A relation must have ordinary divisor principal,
+so its ideal part comes from projected S-units by
+flatness and exact projection. After subtracting that
+graph relation its local part comes from projected
+global units by the ray sequence, already among
+S-units. This presents the projected ray group.
+Reduction modulo p is right exact. The height lemma
+below gives every graph row by multiplication.
+
+The reflected projected ray group is likewise generated
+by primes of S' and local residues. The latter map to
+zero modulo p under A since B in the notation of
+three.org induces a surjection of the two local
+quotients and AB=p. The second rows therefore give
+all required image relations, with the displayed
+minus sign because \(\mathfrak a=\mathfrak b/(y)\).
+The integral incidence identity shows that the final
+quotient is killed by p. This step matters even when
+the target prime blocks are known. The individual
+prime factors of \(A Q\) can exceed the Minkowski
+bound. Dropping them would change a relation.
+
+* Height lemma
+:PROPERTIES:
+:ID: org:01a27fa2-a4aa-74d9-ac12-0e92e28f9ccc
+:ADDED: [2026-12-16 Wed 09:14]
+:END:
+
+For any fractional ideal I and real vector t on the
+n embeddings, equal on conjugate pairs and of sum
+zero, there exists nonzero \(x\in I^{-1}\) with
+\[
+      \sum_\sigma |\sigma x|e^{-t_\sigma}
+        \le n(B/N I)^{1/n}.
+\]
+Indeed the weighted one-norm ball of radius R has
+volume \(2^{r_1}(\pi/2)^{r_2}R^n/n!\) by polar
+integration. Apply Minkowski to the lattice of
+covolume \(2^{-r_2}\sqrt{|\Delta|}/N I\), taking
+a closed limit. Thus \((x) I\) is integral of norm
+at most B by arithmetic-geometric means.
+
+Let z be any S-unit. Walk from \(I_0=1\) to
+\(I_m=(z)\) multiplying or dividing by one prime
+of S at a time, initially using t=0. Then hold
+the ideal fixed and walk from zero to
+\[
+       t_\sigma=-\log|\sigma z|+n^{-1}\log|N z|
+\]
+in finitely many steps of sup norm at most
+\((\log 2)/n\). Use the preceding lattice choices
+at all intermediate nodes. The endpoints admit
+\(x_0=1,\ x_{\rm end}=z^{-1}\). Set
+\(\mathfrak b_i=(x_i) I_i\), \(m_i=N I_i\).
+Every edge \(u=x_i/x_{i+1}\) is an S-unit since both
+small ideals and the ideal step are S-supported.
+Their product is z.
+
+For adjacent nodes i,j, the denominator ideal of u
+has norm at most
+\(N\mathfrak b_j\max(1,m_i/m_j)\) by the single
+prime step. The archimedean product in H is
+\[
+ \frac{m_j}{N\mathfrak b_j}
+      \prod_\sigma\max(|\sigma x_i|,|\sigma x_j|).
+\]
+Weight the maxima by \(e^{-t_{i,\sigma}}\), leaving
+their product unchanged. Their sum is bounded by
+\(2^{1+1/n}n(B/\min(m_i,m_j))^{1/n}\) by the two
+lattice bounds. Taking the arithmetic mean gives
+\[
+ H(u)\le 2^{n+1}B\max(m_i/m_j,m_j/m_i)
+       \le 2^{n+1}B^2 .
+\]
+This proves generation even for arbitrarily large units.
+
+* Stopping rule and limitation
+:PROPERTIES:
+:ID: org:01a27fa2-a4aa-74d9-ac12-0e918f4e4ee6
+:ADDED: [2026-12-16 Wed 09:14]
+:END:
+
+For a literal finite enumeration round the height bound
+up. Denominator ideals have norm at most this bound
+and embeddings are bounded by it. Equivalently clear
+denominators by an integer at most that bound and
+enumerate integral lattice points in the squared box.
+One may over-enumerate and keep all S-units found.
+For each second row the single lattice search terminates
+by the same convex body argument. The input field is
+specified in [[file:frames.org][frames.org]]. The procedure needs certified
+integer rings, arithmetic and local labelling, with no
+assumption of a complete list of fundamental units.
+
+The presentation is far too large for literal replay.
+A subset of valid rows can already prove an upper bound
+if the generator coverage is retained. A small subset
+of the generators alone cannot.
