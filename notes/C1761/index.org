@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1761
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested extra results after the channel-information-profiles v0.1.0 export. Private proof only.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 11:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 11:14]
+  Note: Prescribed ties characterized by two one-letter tests. Every realizable two-channel profile allows arbitrary positive input information. Private proof in report.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -36,11 +40,19 @@ Decide prescribed positive ties in finite channel profiles
 Private C1761 files and CLI lifecycle only. Prove both directions for all
 interior tie values and check compatibility with one bit of input information.
 
-* TODO Decide prescribed positive ties in finite channel profiles
+* DONE Decide prescribed positive ties in finite channel profiles
 :PROPERTIES:
 :ID: org:01a2800c-4d74-7633-b82a-906ef69c713c
 :ADDED: [2026-12-16 Wed 11:10]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Extend [[file:../C1745/ties.org][C1745]] for channel-information-profiles. Check tensor equality,
 attainment, and the two-observation consequence. Leave the release intact.
+
+[[file:report.org][Proof, directed checks and mystery ledger]]. The two tests may require
+different segments. The approved release remains unchanged.

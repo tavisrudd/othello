@@ -1,0 +1,230 @@
+#+title: Prescribed ties for two finite channels
+#+date: 2026-12-16
+
+* The diagonal is all or nothing in its interior
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab7e452da23
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Use the setting of channel-information-profiles. Assume A≤B in less-noisy
+order on a common finite input alphabet. The channels act independently
+on every site of two arbitrarily distributed words Y,Z and across the
+cut. Write J=I(Y;Z)>0 in bits and x_W=I(W(Y);W(Z))/J.
+
+Call [p,q] admissible if F(r)=H(rB)−H(rA) is affine there. Test two
+existential conditions. They may use different segments.
+
+- P. On some admissible segment pA≠qA.
+- L. On some admissible segment two input letters i,j have overlapping
+  B output supports and p_i q_j ≠ p_j q_i.
+
+Then the following are equivalent.
+
+1. A finite cut has 0<x_A=x_B<1.
+2. Both P and L hold.
+3. For every real 0<s<1 and every T>0 a finite cut has x_A=x_B=s and J=T.
+
+In particular the paper's normalization J=1 is available. The tests
+refer only to one use. Their witnesses need not give the requested
+ratio at one use. For rational channels use [[file:../C1745/ties.org][C1745]] to test affinity
+by clearing denominators in F'' on the open segment. The extra minor
+test is polynomial. Real quantifier elimination decides both predicates.
+Input probabilities in a realization may be arbitrary reals.
+
+* Why a loss must already be visible at one site
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab6c2496def
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+P follows by the positive tie proposition of channel-information-profiles.
+For L let a fair sign S select p or q for X. Its posterior mean at i is
+(p_i−q_i)/(p_i+q_i) on the support. The minor in L says exactly that
+two different posterior means can feed the same B output. Equivalently
+I(S;X)>I(S;B(X)), by conditional independence in data processing.
+
+Assume L fails. We claim that for every auxiliary V at one site
+\[
+ I(V;A(X))=I(V;B(X))\quad\Longrightarrow\quad I(V;B(X))=I(V;X).
+\]
+Indeed F is concave by the order, and equality is Jensen equality for
+the conditional laws of X given V. Group any two positive-weight laws
+first. Equality forces affinity along their segment. If information
+were lost at B, two inputs feeding a common output would have different
+posterior distributions of V. Their two columns in the joint table of
+V,X would be nonproportional. A nonzero two-row minor gives exactly L
+after dividing the two rows by their masses.
+
+Also B has full row rank. Otherwise normalize the positive and negative
+parts of a nonzero left null vector (its sum is zero). The two distinct
+laws give identical B outputs and hence identical A outputs by order.
+The sign selecting them contradicts the one-site implication.
+
+** Tensor step
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab50d48969a
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Suppose equality holds for V and an input word X at n sites. Write
+D=B(X). For each i the hybrid with only site i switched to A lies
+between equal totals by less-noisy tensorization. Condition on D_{−i}.
+Each comparison has the same sign, so the one-site implication gives
+I(V;X_i|D)=0 by the channel Markov property.
+
+This last family of independences alone would leave a possible joint
+dependence. Fix a positive-mass input x. On the product support of
+outputs d reachable from x, the posterior R(d)=P(V=·|D=d) is unchanged
+by changing d_i alone. Indeed it equals P(V=·|X_i=x_i,D_{−i}=d_{−i})
+by that independence and the independent channel noise. Moving along
+the box one coordinate at a time gives a constant R_x. For each v,
+\[
+ [P(X=x,V=v)-P(X=x)R_x(v)]_x B^{\otimes n}=0.
+\]
+Zero-mass rows contribute zero. Each positive output column gives zero
+because every contributing x has R_x=R(d). Full row rank of the tensor
+power now gives P(V=·|X=x)=R_x. Thus I(V;D)=I(V;X).
+
+At a cut tie all four A,B choices on the two sides agree by sandwiching.
+Apply the tensor step on Y with V=A(Z) and again with V=B(Z). We obtain
+equal informations for raw Y against A(Z) and B(Z), still at the tied
+total. Applying it on Z with V=Y gives J. This excludes an interior tie.
+
+* Constructing both ends at controlled information
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab4700ab1a6
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+On any site let a latent sign select the two laws of its admissible
+segment. With an arbitrary joint sign law, draw the letters independently
+given the signs. All such cuts tie. When switching one site, condition
+on the remaining observations on its side. With or without conditioning
+further on the opposite observations its input law stays on the segment.
+Affinity makes the conditional information difference zero.
+
+** High ratios from P
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab3878ea9aa
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Take fair signs U,V, one per side, mixing their independent law with
+their equal-sign law at weight t in [0,1]. Use n copies of the respective
+sign on each side with the P segment. Each A side can estimate its sign
+with error e_n tending to zero by thresholding the empirical frequency
+of an event distinguishing pA and qA. Uniformly in t,
+\[
+ I(U;V)-2h_2(e_n)\le I(A(Y);A(Z))\le J\le I(U;V).
+\]
+Here e_n is the common error with the same decoder on both sides.
+The first bound follows by adjoining both signs and bounding the two
+conditional entropies. J increases continuously and strictly from zero
+to a value tending to one at t=1. Indeed the raw joint law moves linearly
+away from its fixed product marginals, and relative entropy is strictly
+convex along this nonconstant line.
+
+** Low ratios from L
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab2e0cd004e
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Use the L segment. For W equal to the identity or B put
+\(g_W=E[S|W(X)]\) under the fair one-site experiment and
+\(\rho_W=E[g_W^2]\). Conditional variance gives
+\(0\le\rho_B<\rho_{\rm id}\le1\) by the overlap with unequal posteriors.
+
+On 2n signs split equally across the cut use the density
+\(1+a\prod_i S_i\) against uniform signs, with \(0\le a\le1/2\).
+Each half has product marginals. After W the density against the product
+of the two sides is \(1+u\) with \(u=a\prod_i g_W(w_i)\), by conditional
+expectation under the untilted product law. Under that law E[u]=0 and
+\(E[u^2]=a^2\rho_W^{2n}\). Since
+\(u^2/3\le(1+u)\ln(1+u)-u\le u^2\) on this range by the second derivative,
+\[
+ 0\le x_B=x_A\le3(\rho_B/\rho_{\rm id})^{2n}\qquad(a>0).
+\]
+The raw information increases continuously and strictly from zero to a
+positive value by the same convexity argument. This includes the case
+pB=qB, where the observed information vanishes identically.
+
+** Exact interpolation
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab1fd654429
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Choose an integer m>T. Fix the high block length so its maximum raw
+information exceeds T/m and 2m h_2(e_n)<(1−s)T. Independently choose
+the low length so its ratio bound is below s, then choose k large enough
+that k times its maximum raw information exceeds T.
+
+For b in [0,1] concatenate independently m high blocks each tuned to
+raw information bT/m and k low blocks each tuned to (1−b)T/k. The inverse
+parameters are continuous by strict monotonicity. Information adds for
+each channel and the raw cut. Thus J=T throughout, the observations tie,
+and the observed total moves continuously from below sT to above sT.
+This proves the claim without dividing by a vanishing block information.
+
+* Consequences and limits
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7ab07beb9f68
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+For two channels the endpoint theorem of channel-information-profiles
+handles every point of the order polytope except an interior tie of
+distinct comparable classes. The test above fills that gap. In particular
+every attainable point for two channels has a realization with J=1.
+This is a finite-length characterization. The endpoint predicate D in
+the paper can involve arbitrary lengths, so the diagonal decision alone
+does not give an algorithm for every boundary point.
+
+For a family with least and greatest elements the same test on its
+extremes decides a common prescribed interior value by sandwiching.
+Other coordinates are unconstrained. No priority claim is made.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7aafe1d24f5f
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+- Is one bit special? Settled even off the diagonal for two observations.
+  In the endpoint theorem use m≥T independent secrets per upper set U,
+  each of entropy T w_U(x)/m. Their total raw information is T. Exact
+  endpoint constraints persist. For N upper sets take uniform absolute
+  error below T ε/(mN) per secret. After division by T the profile error
+  is below ε. The same fixed point argument on the face applies. Thus
+  every attainable two-channel profile works for every T>0.
+- Can P and L always use one segment? No. On four letters let B report
+  0,1,2,2 deterministically. A postprocesses 0,1 faithfully and 2 as
+  a fresh fair bit. The first two letters witness P and the last two
+  witness L. Whenever a segment uses either last letter, equality for
+  the selecting sign under B followed by A forces its posterior given
+  every used B symbol to agree with that at 2, by overlap. This rules
+  out P on that segment. Indeed even a one-letter cut with interior tie
+  is impossible. With V the opposite B observation, a positive tie
+  forces equality with positive information at this site. The same
+  overlap argument for V excludes 2 on each side, leaving perfect
+  recovery. Two letters per side suffice at T=1 by concatenating a
+  visible shared bit of entropy s with an invisible one of entropy 1−s.
+- Can the decision be extended to all two-channel boundary points?
+  The remaining issue in this reduction is D for channels (possibly ordered)
+  at opposite endpoints. No bound on its witness length follows here.
+  Simultaneous ties without common extremes are also outside the proof.
+
+* Review and disposition
+:PROPERTIES:
+:ID: org:01a28010-0217-7631-b23c-7aae00277b5b
+:ADDED: [2026-12-16 Wed 11:14]
+:END:
+
+Sol checked the tensor step, interpolation and rescaling of the endpoint
+theorem. Terra checked the parity construction and interpolation with
+separate segments. These were directed checks. The result is private,
+with no change to the tagged paper. A revision would need author approval,
+literature comparison and manuscript review. All findings above arose
+from the prescribed-value question. No incidental lead to promote.
