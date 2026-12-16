@@ -231,3 +231,28 @@ larger subsets near equal weights. This achieves both the
 optimal leading determinant for the mean block and the
 singleton/pair isolation needed in inverse.org. It does not
 optimize information for joint covariance and mean estimation.
+
+* Relative determinant control even close to collisions
+:PROPERTIES:
+:ID: org:01a27d40-5337-7609-a27f-4641e104692a
+:ADDED: [2026-12-15 Tue 22:08]
+:END:
+
+In fact the smooth determinant as a function of w factors locally
+as ∏_{i<j}(w_i−w_j)² times a smooth symmetric function. On each
+tie hyperplane both the determinant and its normal derivative
+vanish, by the invisible within-group contrasts and reflection
+symmetry. Taylor expansion in the normal coordinate divides out
+the squared difference smoothly. On each subsequent hyperplane
+the quotient still vanishes with its normal derivative away
+from the already divided ties, and hence on the whole hyperplane
+by continuity. The final quotient is symmetric by continuity
+from distinct designs. Its value at equality is C_{n,v} from
+the preceding calculation, and its linear variation on centered
+perturbations is zero by symmetry. Thus uniformly
+
+  det I = ε^{n(n−1)} ∏_{i<j}(d_i−d_j)² [C_{n,v}+O(ε²)].
+
+Taking the design offsets (1−ε²)d_*+ε²e instead gives pair
+splitting of order ε³ in the weights and retains a fraction
+1−O(ε²) of the true maximum determinant as ε decreases to zero.

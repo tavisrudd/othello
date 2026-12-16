@@ -1,0 +1,164 @@
+#+title: C1726 • Gaussian contrasts and skewness, literature audit • 2026-12-15 • private
+
+Zero external works read end to end. Selected primary passages,
+abstracts and targeted citation screening. The screen separates
+the population quantity observed in each comparison. It is not
+priority clearance. The internal comparison with the five papers
+and its read depths is in [[file:../C1724/skewness.org][C1724]]. The mathematical claims here are
+private and there is no manuscript novelty statement.
+
+* Closest comparisons
+:PROPERTIES:
+:ID: org:01a27d40-5371-73cd-aab2-622eb8d3bd75
+:ADDED: [2026-12-15 Tue 22:08]
+:END:
+
+- [[https://doi.org/10.15559/25-VMSTA279][Figueras, Persson and Viitasaari]]. Partial, published 2025 PDF,
+  abstract, §1 identifiability discussion on p. 408 and Theorem
+  2.6 with remark. They observe points on the two-sphere and
+  analyze isotropic variance. The introductory intuition about
+  losing radial information should not be used to infer that
+  covariance shape is unidentifiable for every Gaussian. Angular
+  densities at selected directions already suffice by the explicit
+  integral inversion. Their isotropic results do not require
+  that broader inference.
+  Cache 10.15559/25-VMSTA279
+  8c4a8a1cbb6c8568fa71a9494f06bddd43c2074fac2a4f855782156ca869281b
+- [[https://arxiv.org/abs/2506.17461v1][Herrera-Esposito and Burge]]. Partial, preprint arXiv:2506.17461v1,
+  abstract, §2.1 density opening, §3.2 moment matching and
+  §3.2.3 normalization. Directional moments, approximate fitting,
+  and a constraint on mean length. Their observation retains
+  the direction. The present problem uses only its cubic value.
+  The scale ambiguity and radial integral are background.
+  828febc7514c669879d36a964eb1e2152176b992b1fc13ccae6b52a4b525a9a8
+- [[https://doi.org/10.1016/j.stamet.2012.07.005][Wang and Gelfand]]. Abstract/metadata only, published PubMed
+  record per C1724. Bayesian directional modeling. PMC access
+  for the identifiability passage returned a browser challenge.
+- [[https://doi.org/10.1214/15-BA989][The General Projected Normal Distribution of Arbitrary Dimension]].
+  Abstract/metadata only via OpenAlex citing record. The observation
+  is the vector divided by its norm. The journal PDF request
+  returned HTML. Full parameterization comparison remains open.
+- [[https://doi.org/10.1080/00949655.2021.1929984][On maximum likelihood estimation of the general projected normal distribution]].
+  Abstract/metadata only via OpenAlex. Circular projected data
+  with general covariance, likelihood algorithms.
+- [[https://arxiv.org/abs/1304.6564v2][Rimoldini]]. Abstract/metadata only from preprint arXiv:1304.6564v2.
+  Bias correction for independent data, a different estimand.
+  8892797b96131bcd20ab1f5f4601c334c1b9c533f725a591d122ef8870d81365
+- [[https://arxiv.org/abs/math/0111135v2][Sontag]]. Partial, preprint arXiv:math/0111135v2, introduction,
+  response equivalence and Theorem 2 including (8). Generic
+  2D+1 scalar evaluations for separating an analytic response
+  are prior. Our task is to verify separation and tangent
+  observability for skewness and the reporting channel. The
+  one-dimensional zero argument gives the count directly.
+  6a7fb7b3f4a44afda8f7bb27356bfe74af9f55bde0dc20de4995be7a1cb71145
+- [[https://www.academia.edu/90488507/On_a_question_of_S%C3%A1rk%C3%B6zy_on_gaps_of_product_sequences][On a question of Sárközy on gaps of product sequences]].
+  Partial via web text excerpt at Lemma 3, version unspecified.
+  The prime-based Sidon formula is credited there to Erdős and
+  Turán (secondary only). Direct author PDF retrieval failed TLS
+  verification. The short arithmetic verification is in inverse.org.
+- [[https://people.tamu.edu/~guermond/M661_FALL_2025/chap06.pdf][One-dimensional finite elements and tensorization]]. Partial,
+  chapter 6 course notes, paragraph on Fekete points and generalized
+  Vandermonde determinants. Gauss–Lobatto optimality on the interval
+  is classical, attributed there to Fejér (secondary only).
+  Cache Guermond:2025-ch06
+  5c9b47bfa6fe8649aba131c49b4a66b1e005aebd346f6d9658415cea42be8e36
+
+* Citation screen
+:PROPERTIES:
+:ID: org:01a27d40-5371-73cd-aab2-622ddfa3e436
+:ADDED: [2026-12-15 Tue 22:08]
+:END:
+
+Snapshot in /tmp/persistent/tavis/C1726. Seed titles checked
+against each response. Counts read from OpenAlex cited_by_count,
+Crossref is-referenced-by-count and Semantic Scholar citationCount.
+HTTP errors, missing fields and non-JSON responses are failures.
+The first Crossref call for the isotropic paper returned 429.
+Its CSL transform succeeded with the correct title and count.
+
+| DOI | OpenAlex | Crossref | Semantic Scholar | enumerated OA | enumerated SS |
+| 10.15559/25-VMSTA279 | 3 | 1 | 2 | 3 | 2 |
+| 10.1016/j.stamet.2012.07.005 | 125 | 82 | 112 | 119 | 112 |
+
+All returned titles screened. OpenAlex supplied respectively 2
+and 92 abstracts, reconstructed by token position. The second
+OpenAlex list had meta.count=119, six below the work count. The
+gap is unresolved. For the first seed inspect every title. For
+the second use the following case-insensitive regex on title,
+space and available abstract (title only for Semantic Scholar).
+
+: identifia|skewness|angular gaussian|parameter recovery|projected normal distribution|sample skew|projected gaussian
+
+Retained 24 and 10 rows respectively before deduplication.
+Prioritize exact parameter recovery, arbitrary covariance and
+the distinction between a direction and a scalar projection.
+These filters cannot exclude other results embedded in papers.
+
+Verbatim GET URLs
+
+: https://api.openalex.org/works/https://doi.org/10.15559/25-VMSTA279
+: https://api.crossref.org/works/10.15559/25-VMSTA279
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.15559/25-VMSTA279?fields=title,citationCount,citations.title,citations.externalIds
+: https://api.openalex.org/works/https://doi.org/10.1016/j.stamet.2012.07.005
+: https://api.crossref.org/works/10.1016/j.stamet.2012.07.005
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.stamet.2012.07.005?fields=title,citationCount,citations.title,citations.externalIds
+: https://api.crossref.org/works/10.15559/25-VMSTA279/transform/application/vnd.citationstyles.csl+json
+: https://api.openalex.org/works?filter=cites:W4411388027&per_page=200&select=id,title,doi,abstract_inverted_index
+: https://api.openalex.org/works?filter=cites:W2046204054&per_page=200&select=id,title,doi,abstract_inverted_index
+
+* Web screen
+:PROPERTIES:
+:ID: org:01a27d40-5371-73cd-aab2-622c0d817deb
+:ADDED: [2026-12-15 Tue 22:08]
+:END:
+
+Long web responses. Brackets give heading lines containing
+“(https://” in each response, 496 total. After stripping link
+fragments and a terminal parenthesis and taking the last title
+per URL there were 374 keys. A case-insensitive heading filter
+retained 69, serving as a retrieval aid alongside direct lookups.
+
+: projected normal|angular gaussian|sample skewness|projected data|[0-9]r\s?\+\s?1 experiments|weighted skewness|Vandermonde|Fekete
+
+1. [28] "projected normal" identifiability general dimension mean covariance angular distribution projected Gaussian proof
+2. [18] "projected normal distribution" "identifiable" moments mean covariance parameters arxiv inverse
+3. [25] "sample skewness" correlated normal distribution weighted observations exact density covariance matrix singularities
+4. [22] "weighted skewness" distribution critical values Gaussian identifiability covariance inverse skewness sphere
+5. [28] recover Gaussian covariance from distribution of a single polynomial statistic identifiability quadratic forms direction skewness
+6. [19] Sontag 2r+1 experiments universal identification analytic differential equations embedding finite moments analytic family finitely many probes pdf
+7. [18] "projected normal" "identifiability" angular Gaussian estimation noncentral scale covariance Tyler distribution Wang Gelfand
+8. [25] projected normal directional statistics inverse moment matching Herrera Esposito Burge arxiv approximate mean covariance
+9. [30] weighted skewness distribution of sample skewness exact Geary singular points normal distribution sample moments density mathematical statistics
+10. [17] "projected normal" "identifiability" arbitrary dimension Bayesian inference hypersphere Hernandez Stumpfhauser density pdf
+11. [20] "angular Gaussian" identifiability mean covariance antipodal ratio noncentral distribution sphere directional projected normal proof
+12. [25] "sample skewness" exact distribution singularity Geary critical values gaussian weighted skewness Rudd
+13. [24] "skewness" distribution of skewness statistic "correlated" Gaussian sample exact distribution standardized third moment dependent normal variables
+14. [18] Sidon Erdos Turan "2pi" construction i squared modulo p pdf
+15. [19] "projected normal distribution" "identifiability" Bayesian arbitrary dimension projected normal identifiable scaled mean projected data PDF inverse 2026
+16. [25] "sample skewness" Geary distribution skewness normal samples singularities hypersphere Mulholland distribution exact law density
+17. [19] "projected normal" noncentral "identification" moments directional statistics scale constraint Gaussian recovery direction covariance
+18. [18] "On maximum likelihood estimation of the general projected normal distribution" identifiability projection scale proof
+19. [25] Legendre derivative roots Fekete points interval maximize Vandermonde determinant Gauss Lobatto polynomial D optimal design
+20. [28] Fisher information eigenvalues coalescing nodes Vandermonde singular values moment mixtures collision Fisher asymptotics
+21. [17] "skewness" "projected normal" Fisher information covariance projection weighted singularities infer Gaussian mean
+22. [28] Sidon sets Erdos Turan construction 2pk residue square Sidon prime arxiv O Bryant 2pi
+
+Additional direct lookup for the formula in Lemma 3
+
+: "2pi" "Sidon" Erdős Turán "mod" Sidon sequence construction 2pi plus i squared arxiv
+
+* Limits
+:PROPERTIES:
+:ID: org:01a27d40-5371-73cd-aab2-622bf30db1ca
+:ADDED: [2026-12-15 Tue 22:08]
+:END:
+
+MathSciNet NOT COVERED (institutional), Google Scholar NOT COVERED,
+zbMATH not queried. No exhaustive forward claim for the internal
+series or the much broader singular estimation literature. The
+closest structural comparison still needed for the Fisher result
+is coalescing parameters under permutation symmetry and Gaussian
+smoothing. The original generic scalar identification, its noisy
+extension and the near-symmetric Fisher spectrum require separate
+priority checks before a paper claim. No previously published
+claim is changed.
