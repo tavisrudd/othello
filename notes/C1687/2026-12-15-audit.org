@@ -147,3 +147,17 @@ upper bound are fragments. None identifies the abstract comparison
 with actual arithmetic objects. These are concrete mathematical gaps.
 The specialization justification above remains open on the paper
 side. No new incidental observation or priority claim.
+
+* Clean Lean replay
+
+The initial fresh run 20261216-010112-b52c2598 built its two targets
+at 204b7aee0 but the queue refused its final quiet window. It is not
+the acceptance run. Starting without .lake from c90a2b60f, used the
+README build command with --quiet-wait 360 and --foreground 45 and
+the queue's await operation. Run 20261216-011504-3e91ad08 restored
+the pinned Mathlib cache, built PaperInterface and Verification.AxiomAudit
+and passed the trace-only aggregate check. All 125 exact types and lists
+matched. The source tree at 4a58ecfe0 with the newer paper metadata
+also passed against that fresh stdout. As checked by git diff, all
+Lean code, pins, elaborated types and expected axiom lists are identical
+at those two commits. No evidence from a refused gate was needed.
