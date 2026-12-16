@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1799
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a full GitHub Pages site using the visual-proof identity and ~/Downloads/ergodis-design-packet.zip. Extend the existing C1402 companion site.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
 :ID: org:01a280ee-12fd-7612-85bd-f536ef7df6e3
 :ADDED: [2026-12-16 Wed 15:16]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 15:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
 :END:
 #+title: C1799 — Build the full math-papers-summary GitHub Pages site in the White Atlas and Ergodis visual identity
 #+date: 2026-12-16
