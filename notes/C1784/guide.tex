@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Infinitely many block lengths. Three sums.},pdfauthor={Tavis Rudd},pdflang={en},
+\hypersetup{pdftitle={When does splitting a block lower its entropy score?},pdfauthor={Tavis Rudd},pdflang={en},
  pdfsubject={Finite information tests in response to the multi-user channel capacity announcement}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -31,14 +31,19 @@
  \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
  \par\vspace{6pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
-\newcommand{\repo}{\href{https://github.com/tavisrudd/math-papers-summary}{\mono{github.com/tavisrudd/math-papers-summary}}}
+\newcommand{\repourl}[1]{\href{https://github.com/tavisrudd/#1}{\mono{github.com/tavisrudd/#1}}}
+\newcommand{\citeplate}[3]{\def\credit{{\color{secondary}\sizeat{9}{11}Our preprint\quad #1\quad\paperlink{#2}{#3}\par}}}
+\newcommand{\project}[2]{\quad\anadim{#1}{\mono{Papailiopoulos / #2}}}
+\newcommand{\links}[1]{\def\repo{#1}}
+\newcommand{\profile}[1]{\citeplate{#1}{channel-information-profiles}{Which Information Profiles Can Finite Channels Realize?}\links{\repourl{channel-information-profiles}}}
+\links{\repourl{channel-information-profiles}\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
  \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+ \vspace{8pt}\credit\vspace{5pt}\repo\hfill\mono{\pageno/4}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -61,19 +66,18 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \newcommand{\anadim}[2]{\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/#1}{\textcolor{blue}{#2}}}
 \newcommand{\channels}[1]{\paperlink{channel-information-profiles/blob/main/main.pdf}{#1}}
-\mono{VISUAL GUIDE / INFORMATION THEORY}\par
-\vspace{11pt}{\sizeat{16}{19}\color{blue}A response to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s announcement on multi-user capacity}\par}
+{\sizeat{19}{22}\color{blue}A response to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s announcement on multi-user capacity}\par}
+\vspace{6pt}{\sizeat{13}{16}\itshape Our channel preprint extends his project’s test for coordinate projections to noisy receivers.\par}
 \vspace{12pt}\hr\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Infinitely many\\block lengths.\\Three sums.\par}
+{\sizeat{36}{40}When does splitting\\a block lower its\\entropy score?\par}
 \vspace{17pt}
-{\sizeat{15}{19}Can three sums certify that a one-letter optimum stays optimal at every block length?\par}
+{\sizeat{15}{19}Three sums can certify that repeating the best one-letter input is optimal at every length.\par}
 \vspace{20pt}
-{\sizeat{13}{16}For a weighted sum of output entropies, the \channels{information profiles} of two ordered noisy receivers give a sharp test for splitting a block.\par}
-\vspace{11pt}\mono{Tavis Rudd / December 2026}
+{\sizeat{13}{16}We show when making two blocks independent can lower a weighted sum of output entropies. Our \channels{preprint} does not compute channel capacity.\par}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
-\sub{Can cutting a block ever lower its score?}{exact example}
+\sub{Add the weights in each row}{exact example}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \x/\v/\w in {2.3/{\rm input}/{+1},5.1/B/{+1},7.9/A/{-2}}{
@@ -84,19 +88,21 @@
 \ifnum\i>\n\ring{\x}{\y}{secondary}\else\pip{\x}{\y}{blue}\fi}
 \draw[blue,line width=1pt] (1.43,\y-.44) rectangle ({3.17+2.8*\n},\y+.44);
 \node at (10.65,\y){\Large$=\v$};}
-\node[red] at (6.2,.68){The smallest sum is zero.};
+\node[red] at (6.2,.68){All three sums are nonnegative.};
 \end{tikzpicture}
 \end{center}
 \captionline{Add the weights over the filled dots. For two strictly ordered noisy observations $A<B$ between constant and identity, these are all the sums to check. A nonnegative minimum guarantees that independent repetition is optimal.}
 \end{minipage}
 \vfill\hr\vspace{10pt}
-\repo\hfill\mono{A visual guide in four plates}
+\mono{Tavis Rudd / December 2026}\par\vspace{5pt}\repo\hfill\mono{Four plates}
 
-\plate{1}{THE ANNOUNCEMENT}{Two questions about long messages}
-{Capacity asks how many bits per use can be sent reliably as the allowed block length grows. The word ``every'' matters twice.}
+\profile{Section 1, motivation and earlier work}
+\let\localurl\repo\links{\localurl\project{multi-user-channels/paper/paper.tex}{multi-user capacity}}
+\plate{1}{THE ANNOUNCEMENT}{Channel capacity and the effect of splitting a block}
+{Capacity asks how many bits per use can be sent reliably as the allowed block length grows. Our question is how a change in the input distribution affects an entropy score.}
 \begin{panel}
-\sub{A guarantee over growing alphabets}{from the paper}
-\anadim{multi-user-channels/paper/paper.tex}{The announced manuscript} reports that no single algorithm can estimate certain capacities on every finite rational table, for any fixed positive error tolerance in bits per use.
+\sub{What the project reports about capacity}{from the paper}
+\anadim{multi-user-channels/paper/paper.tex}{Papailiopoulos’s project} reports that no single algorithm can estimate certain capacities on every finite rational table, for any fixed positive error tolerance in bits per use.
 \begin{fig}
 \foreach \d/\n in {0/2,3/3,7/5}{
 \begin{scope}[shift={(\d+.36,1.15)},scale=.77]
@@ -110,7 +116,7 @@
 \vspace{7pt}
 Reported examples include the private-message sum capacity of the two-receiver broadcast channel and the single-message relay capacity. A restricted family may still admit a reliable algorithm.
 \nextpanel
-\sub{A guarantee over all word lengths}{local argument}
+\sub{What our preprint tests}{local argument}
 Fix memoryless channels on one finite input alphabet. Score an input law by $F_n=\sum_C a_C H(C(X^n))$, including the input itself via the identity channel. Our question is whether making two parts of an input word independent can ever lower this score.
 \begin{fig}
 \foreach \i in {0,...,7}{
@@ -124,14 +130,16 @@ Fix memoryless channels on one finite input alphabet. Score an input law by $F_n
 \end{fig}
 \captionline{Split here, or anywhere. The distribution within either block is unchanged. The dependence between blocks is removed.}
 \vspace{7pt}
-The same project gives a \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{finite test for coordinate projections}. We ask what happens if receivers see noisy readings instead.
+The project also gives a \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{finite test for coordinate projections}. We ask what happens if receivers see noisy readings instead.
 \end{panel}
-\takeaway{The announcement concerns capacity. The test below decides when every split preserves or raises an entropy score.}
+\takeaway{Our test decides whether splitting can ever lower the score. It does not compute capacity.}
 
-\plate{2}{THE DIRECT CONNECTION}{What does the cut remove?}
+\profile{Section 2.4, the projection case}
+\let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
+\plate{2}{THE PROJECTION TEST}{Making two blocks independent raises entropy by their mutual information}
 {Write $J=I(Y;Z)>0$ for the shared information. An observation $A$ applied independently at every position keeps a fraction $x_A$.}
 \begin{panel}
-\sub{Subtract the two entropy bills}{visual proof}
+\sub{How much does the entropy increase?}{visual proof}
 Denote the two observed blocks by $U=A(Y)$ and $V=A(Z)$. Then $x_A=I(U;V)/J$. Their separate entropies stay fixed.
 \begin{fig}
 \foreach \y/\a in {4.12/before,2.4/after}{\node[left] at (2,\y){\a};}
@@ -151,7 +159,7 @@ The gain is $H(U)+H(V)-H(U,V)=Jx_A$. Weight and add these gains. Since the cut p
   \frac{F_n(\text{after})-F_n(\text{before})}{J}=\sum_C a_Cx_C .
 \]
 \nextpanel
-\sub{The original projection test}{from the paper}
+\sub{The test for coordinate projections}{from the paper}
 For a full product of coordinate alphabets, reading more coordinates cannot decrease the shared information. A threshold therefore selects an upward closed set.
 \begin{fig}
 \foreach \x/\y in {3/1.25,9/1.25}{\draw[solidline,->] (\x,\y+.53)--(6+.29*\x-1.74,3.84);}
@@ -167,10 +175,11 @@ The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-lett
 \end{panel}
 \takeaway{For projections, a negative sum gives a losing cut. Can noisy receivers still realize these patterns?}
 
-\plate{3}{OUR EXTENSION}{Replace inclusion by the less noisy order}
+\profile{Theorem 1.1, closure of the profiles}
+\plate{3}{OUR PREPRINT / NOISY RECEIVERS}{Which receiver keeps more information?}
 {Write $A\le B$ if $B$ gives at least as much information about every hidden variable encoded in a letter. This order persists across independent uses, so $0\le x_A\le x_B\le1$.}
 \begin{panel}
-\sub{The three sums on the cover}{local argument}
+\sub{Why three sums suffice}{local argument}
 Give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entropy weight $-2$. Read the gain per bit at each corner.
 \begin{fig}
 \tri
@@ -181,9 +190,9 @@ Give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entrop
 \node[right] at (6.1,2.12){$1+x_B-2x_A$};
 \draw[secondary,->] (2.44,.92)--(2.92,.5);
 \end{fig}
-\captionline{In order of scores $1,2,0$, every point is a mixture of the three vertices with weights $1-x_B$, $x_B-x_A$, $x_A$. So its score is at least zero.}
+\captionline{The three weights $1-x_B$, $x_B-x_A$ and $x_A$ are nonnegative and sum to one. They express the gain per shared bit as a weighted average of $1$, $2$ and $0$.}
 \vspace{7pt}
-\channels{Which Information Profiles Can Finite Channels Realize?} proves that every point of the triangle can be approached for a strict pair between constant and identity. Here zero requires $x_A=x_B=1$. A tie below one still gives positive gain.
+In our \channels{channel preprint} we prove that every point of the triangle can be approached for a strict pair between constant and identity. Here zero requires $x_A=x_B=1$. If the receivers tie below one, the gain is still positive.
 \nextpanel
 \sub{How close can we get to zero?}{exact example}
 Take binary erasure channels. $A$ erases half the time and $B$ a quarter. Extra erasures turn $B$ into $A$. Repeat the same fair bit in both blocks, $m$ times in each. Then $J=1$.
@@ -203,10 +212,11 @@ Thus $x_A=(1-2^{-m})^2$ and $x_B=(1-4^{-m})^2$. Both approach one. At any finite
 \end{panel}
 \takeaway{Every dependent cut in this erasure example gains strictly. Yet no positive lower bound per shared bit works.}
 
-\plate{4}{THE ALGORITHM}{From one minimum cut to all block lengths}
+\profile{Corollary 2.2, splitting a block}
+\plate{4}{OUR PREPRINT / THE ALGORITHM}{How to test every block length with one minimum cut}
 {Fix any finite list of channels on a common alphabet of at least two letters. Include the identity and a constant with weight zero if absent.}
 \begin{panel}
-\sub{Select an upper set}{from the paper}
+\sub{Find the smallest allowed sum}{from the paper}
 Group channels equivalent in the less noisy order and add their weights. Select the identity, exclude the constant and follow every upward arrow. Minimize the sum of the selected weights.
 \begin{fig}
 \foreach \y/\lab/\c in {4.65/input/1,2.95/B/1,1.25/A/-2}{
@@ -226,7 +236,7 @@ Group channels equivalent in the less noisy order and add their weights. Select 
 For rational tables, real quantifier elimination decides the order. Given that order and rational weights, one network minimum cut suffices. Connect negative terms to the source as shown and positive ones to the sink, using absolute weights. Force implications and memberships with $M>\sum_C|a_C|$.
 \nextpanel
 \sub{Split off one letter at a time}{local argument}
-The \href{https://github.com/tavisrudd/channel-information-profiles/blob/main/main.tex\#L266-L316}{\textcolor{blue}{cut corollary}} identifies the minimum sum with the infimum of gain per shared bit. Thresholding a profile gives upper sets, and every allowed upper-set indicator can be approached. This makes the bound sharp.
+Our \href{https://github.com/tavisrudd/channel-information-profiles/blob/main/main.tex\#L266-L316}{\textcolor{blue}{cut corollary}} identifies the minimum sum with the infimum of gain per shared bit. Thresholding a profile gives upper sets, and every allowed upper-set indicator can be approached. This makes the bound sharp.
 \begin{fig}
 \foreach \i in {0,1,2}{
 \pgfmathsetmacro{\yy}{4.6-1.7*\i}
