@@ -1,0 +1,192 @@
+#+title: C1722 | A single finite fibre tests the entire ordinary image
+#+date: 2026-12-15
+
+* A different auxiliary CM field
+:PROPERTIES:
+:ID: org:01a27d43-c023-7177-81bf-8942d9559851
+:ADDED: [2026-12-15 Tue 22:12]
+:END:
+
+For [[file:direct.org][the direct special-cycle method]] there is no companion
+period to arrange. Retain \(k=\mathbf Q(\sqrt5)\) and
+\(E=176{\rm c}2\). In this note only take \(F=k(i)\).
+Use \(p=29\), \(\kappa=\mathbf F_p\),
+\(M=\operatorname{Sym}^5E[p](-2)\). The rank target over
+the rationals is unchanged. The conclusion about negative
+classes below concerns the new quadratic extension F/k.
+
+Use the form and surface of [[file:direct-level.org][the explicit level note]] with
+\(d=3-14\sqrt5\), of norm \(9-980=-971\). The modified
+place is \(w=(d)\). Use the standard lattice and the same
+neat principal condition at 11. Take the observation v
+above 71. Both rational primes split in k and are 3 modulo
+4, hence inert over k. The signature, reflex, component
+and good observation arguments there use the CM type from
+\(\mathbf Q(i)\), with i replacing the old imaginary generator.
+One can interchange the roles of 71 and 971, using
+\(d=3-4\sqrt5\) of norm \(-71\).
+
+At residual depth write \(S^\pm\) for the ordinary finite
+Selmer groups of M over F in the two CM signs, with the
+propagated finite conditions. Write A,B for the rational
+Fano classes restricted to F, reserving \(\mathcal A\)
+for the localized even geometric group. The two finite
+coordinates \(L_{71},L_{971}\) on their plane are
+\[
+               \begin{pmatrix}3&0\\6&4\end{pmatrix}           \tag{1}
+\]
+up to independent nonzero row scalings by
+[[file:../C1690/2026-12-15-detector.org][the certified Fano calculation]]. Indeed at both primes the
+elliptic roots are 1,P, so on M the exponents of P are
+\(-2,-1,0,1,2,3\). Their orders for P itself are 14 and
+28 respectively as in [[file:../C1712/observation.org][the arithmetic check]].
+Squaring leaves exactly the same simple fixed coordinate,
+and restriction multiplies that coordinate by 2. The
+finite local line is positive, and by local duality the
+singular line is positive too. Thus the **whole** local
+group at w is positive. No other ratio condition on these
+roots is needed. Both are interior tests.
+
+* Exact statement for ordinary cycles
+:PROPERTIES:
+:ID: org:01a27d43-c023-7177-81bf-894177fb5a2d
+:ADDED: [2026-12-15 Tue 22:12]
+:END:
+
+Use the even concentration, good cohomology and cycle
+hypotheses in [[file:direct.org][the one-variety criterion]] at residual depth.
+Allow any unmarked surface there, including fixed away
+translates for which the same hypotheses hold. Write b
+for its arithmetic class pushed through any additive global
+Galois map \(\mu:\mathcal A/p\mathcal A\to M\). Then
+\[
+ \begin{array}{rll}
+ w\mid971 :& b\in\kappa(2A-3B),&
+                 b\ne0\quad\Longleftrightarrow\quad L_{71}(b)\ne0,\\
+ w\mid71 :& b\in\kappa B,&
+                 b\ne0\quad\Longleftrightarrow\quad L_{971}(b)\ne0 .
+ \end{array}                                                   \tag{2}
+\]
+The implication uses fresh marks only in the proof. No
+ray cover is needed **in the observation**. Any nonzero
+value implies \(S^+=\kappa A+\kappa B,\ S^-=0\).
+Consequently the rational rank is two and the 29-primary
+finite quotient is zero. The other three quadratic
+constituents over the rationals have zero 29-primary
+finite-condition groups as well.
+
+* Checks for changing the field
+:PROPERTIES:
+:ID: org:01a27d43-c023-7177-81bf-89402eb84f41
+:ADDED: [2026-12-15 Tue 22:12]
+:END:
+
+The field is biquadratic unramified at 29 and split there
+since \(29=1\bmod4\) and 5 is a square modulo 29. The
+elliptic image is full by the same determinant disjointness
+and perfect special linear group argument. To check the
+absence of 29-torsion in the class group, take invariants
+under each involution. Norm and extension on this part
+compose to twice the identity on invariants. The three
+quadratic class groups have order prime to 29 by Minkowski
+(the bounds for \(5,-4,-20\) are below 2, 2, 3, with the
+prime above 2 in the last case ramified). The four sign
+idempotents exhaust the group. CM unit ratios are roots of
+unity, of order prime to 29 by the degree. Hence the ray
+construction and solvable splitting prescriptions work as
+before. The numerical 7309 still splits since it is 1 modulo
+4, but is unnecessary here.
+
+At 2 the completion is again the unramified quadratic
+extension with i adjoined, as in [[file:../C1677/exponent.org][the local check]]. At 11 the
+Tate parameter has valuation three and the unipotent
+invariant line sees \((11^3)^2=9\bmod29\). At 3 and 5
+the good elliptic calculations in [[file:../C1705/duality.org][the local comparison]]
+exclude both signs of the unit eigenvalue before passage
+to residue degree at most two. Thus these places are
+acyclic by self-duality and local Euler characteristic.
+The level has no further exceptions besides 29 and w.
+The other place over the modified rational prime is good
+by the local model comparison with hyperspecial level there.
+The only global cohomology inputs needed for the cycles are
+the rank-six ones. Concentration uses the split auxiliary
+elliptic diagonal with six distinct weights, unchanged by
+the full-image argument. The CM-line PEL construction
+in =sym5-fano-selmer= uses the imaginary quadratic subfield
+of this F. Purity and the crystalline argument transfer as
+in [[file:direct-level.org][the direct level construction]].
+
+* Short proof using just the two edges
+:PROPERTIES:
+:ID: org:01a27d43-c023-7177-81bf-893f63df66a7
+:ADDED: [2026-12-15 Tue 22:12]
+:END:
+
+The singular value of b at w vanishes by reciprocity
+against a member of the Fano plane with nonzero w-row.
+There is no other term by finite orthogonality. Thus b
+is finite everywhere. In the following argument the same
+fresh transvection can test two specified nonzero classes
+of opposite signs simultaneously. Their independence
+follows by signs. The affine prescription of
+[[file:../C1712/shortcut.org][the two-coordinate proof]] applies by the field checks above.
+
+First \(b^-=0\). Otherwise choose a nonzero Fano class y
+in the kernel at w. Take a fresh mark j testing both y
+and \(b^-\) nontrivially. The positive singleton has tame
+coordinate a unit times \(A_j(b^-)\) by the opposite sign
+of the same first edge in [[file:direct.org][the direct calculation]]. Pair it
+with y. The two marked terms add, and the term at w is
+zero. This contradicts reciprocity. Similarly if \(b^+\ne0\),
+any nonzero negative finite class y can be tested with it.
+Use the negative singleton and note that y is automatically
+zero at w. This proves \(S^-=0\) in the nonzero case.
+
+Suppose now \(b=b^+\ne0\). For **every** admissible fresh
+j with \(A_j(b)\ne0\), the negative singleton is nonzero by
+its tame value. The next edge and reciprocity in direct.org
+give injectivity of \((L_w,A_j)\) on \(S^+\). Such j exist,
+so the known plane is all of \(S^+\). Moreover \(L_w(b)=0\).
+Otherwise prescribe \(A_j\) *equal* to \(L_w\) on this plane.
+The full joint translation image for A and B permits exactly
+this, by independence and the central minus one argument.
+The first edge would give a nonzero singleton, while the
+two rows are dependent. This contradiction proves the
+claim. Equation (1) now gives (2), including the converses.
+The passage from the residual groups to the divisible
+and finite assertions is the direct.org argument, using
+the split sign idempotents of the biquadratic group.
+
+* One six-dimensional quotient at a time
+:PROPERTIES:
+:ID: org:01a27d43-c023-7177-81bf-893ee4a42944
+:ADDED: [2026-12-15 Tue 22:12]
+:END:
+
+Put \(I=\operatorname{Ann}_{\kappa[G_F]}M\),
+\(V=(\mathcal A/p\mathcal A)/I(\mathcal A/p\mathcal A)\).
+As in [[file:../C1712/observation.org][the simultaneous quotient]], \(V=M\otimes_\kappa J\)
+for a multiplicity space J, since the group algebra image
+is the full matrix algebra. Push the ordinary class into V.
+For the first configuration this gives exactly
+\[
+           (2A-3B)\otimes c,\qquad c\in J.
+\]
+Indeed this holds after every linear functional on J by
+(2). In the normalization of (1) its finite value at 71
+is \(6c\). For the reverse configuration the image is
+\(B\otimes c'\) and its finite value at 971 is \(4c'\).
+Thus one actual projected special-fibre value determines
+the entire global image for that cycle and that level,
+including the conclusion of total vanishing if it is zero.
+It does not identify the two different levels with each other.
+
+The arithmetic test on the smaller residue field is the
+ordinary codimension-three cycle on Y over \(\mathbf F_{71^2}\)
+with w over 971. Project its absolute degree-six class to
+the indicated even localization and the simultaneous
+quotient. Use the actual global quotient or certify a row
+as in [[file:direct.org][the one-variety proof]]. Neither 71 nor 971 alone gives
+the extreme-root identification of all the rows. This
+argument fixes the *direction* of the image, leaving its
+coefficient c to be determined.
