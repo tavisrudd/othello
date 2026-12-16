@@ -6,6 +6,7 @@
     "Sym5FanoSelmer.DetectorRows",
     "Sym5FanoSelmer.IntegralPair",
     "Sym5FanoSelmer.UnitKernel",
+    "Sym5FanoSelmer.UnitIndex",
     "Sym5FanoSelmer.RationalSeparation",
     "Sym5FanoSelmer.SevenAdic",
     "Sym5FanoSelmer.SelmerBasis",
@@ -26,14 +27,15 @@
         "Sym5FanoSelmer.SevenAdic.basis_of_reduction",
         "Sym5FanoSelmer.SelmerBasis.reduced",
         "Sym5FanoSelmer.SelmerBasis.rational_dimension",
-        "Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data"
+        "Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data",
+        "Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs"
       ],
       "objects": "Two elements of a finite free seven-adic module S and their images in its residue tensor. The intended module is the integral Selmer lattice for 176c2.",
-      "hypotheses": "Two linear evaluations give the transported rows at 23 and 97. The residue tensor embeds in the common kernel of two forms restricting to the given unit rows. The quotient by the four unit directions has dimension bounded by the seven-adic valuation of the numerator. The index identity, divisibility, prime-to-seven condition, denominator bound and two real enclosures are supplied.",
+      "hypotheses": "Two evaluations give the rows at 23 and 97. The residue tensor embeds in the kernel of the forms extending the unit rows. The dimension defect is bounded by the seven-adic valuation of the numerator. Supply the ratio identity, denominator bound and two enclosures. The first criterion assumes the positive denominator divides an index prime to seven. The second derives positivity and coprimality for the quotient by a subgroup with lifts of both projected tables and their translates, under the reduction and evaluation hypotheses of lem:index-prime.",
       "conclusion": "The specified ordered elements form a basis of S over ℤ₇. Its scalar extension to ℚ₇ has dimension two.",
       "cautions": "Lean does not construct the Selmer lattice or the Abel–Jacobi classes, show membership or freeness, identify the scalar extension with rational Selmer cohomology, or verify the arithmetic inputs.",
       "statement_digest": "c21a2122cc99aa17c0676415ee8f11612c46e745807475183331d4d0e7202ffe",
-      "terminal_digest": "e85c57d56f0dfb49763cb6c093bb96bd344f7af7f6599e3b587dc2a2ecd94d7f"
+      "terminal_digest": "45b8126607ef3812eb0cec7847258278aa5d563502862945238f80b9c02afeb0"
     },
     {
       "manuscript_label": "thm:analytic-order",
@@ -363,14 +365,17 @@
         "Sym5FanoSelmer.UnitKernel.rows",
         "Sym5FanoSelmer.UnitKernel.rows_surjective",
         "Sym5FanoSelmer.UnitKernel.mem_ker_rows_iff",
-        "Sym5FanoSelmer.UnitKernel.finrank_ker_rows"
+        "Sym5FanoSelmer.UnitKernel.finrank_ker_rows",
+        "Sym5FanoSelmer.UnitIndex.directLogs",
+        "Sym5FanoSelmer.UnitIndex.direct_det",
+        "Sym5FanoSelmer.UnitIndex.span_of_logs"
       ],
       "objects": "The four relative units u₁,…,u₄, loc₇ and the moment at 65731 in the specified torsion basis.",
       "hypotheses": "Use θ(σ) = 5 and the given marked places and local coordinates. The representatives used to evaluate the forms are the negatives of the projected classes.",
       "conclusion": "The units have norm one to both intermediate fields and their projections form a basis of 𝒦ᵤ. The two nonzero rows (0,2,4,4) and (4,4,1,4) are independent with kernel basis (1,0,6,1), (0,1,3,0). The first moment coordinate vanishes.",
-      "cautions": "Lean verifies joint surjectivity and the exact kernel of the two rows on four coordinates. Both rows are evaluated on negative projected units. Common negation preserves the kernel. The norm conditions, arithmetic unit basis, local evaluations and first moment coordinate are external.",
+      "cautions": "Lean verifies the first log determinant, spanning from linear evaluations in dimension four, joint surjectivity and the exact kernel of the two local rows on four coordinates. Both rows use negative projected units. Common negation preserves the kernel. Norm conditions, dimensions, arithmetic evaluations and the first moment coordinate remain external.",
       "statement_digest": "cbd2c7a55d9a917dc4a5bca0c8775d3cd3dbe3b46ad2032350256d263441c078",
-      "terminal_digest": "902fb3e8419697d0b2d5dbd680d7d77370ddd4fa8639612d328401ed6e3c2da3"
+      "terminal_digest": "504c590e696c87bbc519f99d40c3d88b5d38b38629f49e695c3f55f2cff429fb"
     },
     {
       "manuscript_label": "cor:two-plus-delta",
@@ -388,13 +393,21 @@
     },
     {
       "manuscript_label": "lem:index-prime",
-      "coverage": "absent",
-      "declarations": [],
+      "coverage": "fragment",
+      "declarations": [
+        "Sym5FanoSelmer.UnitIndex.inverseLogs",
+        "Sym5FanoSelmer.UnitIndex.inverse_det",
+        "Sym5FanoSelmer.UnitIndex.projections",
+        "Sym5FanoSelmer.UnitIndex.full_image",
+        "Sym5FanoSelmer.UnitIndex.finite_coprime",
+        "Sym5FanoSelmer.UnitIndex.index_of_logs"
+      ],
       "objects": "The relative units 𝒞 of M and subgroup 𝒢 generated by uⱼ and σuⱼ.",
-      "hypotheses": "Use the norm-one units in both faithful character components, with σ fixed by θ(σ) = 5.",
+      "hypotheses": "The paper uses the relative units modulo signs, with θ(σ) = 5 and θ⁻¹(σ) = 3. Lean assumes a finitely generated abelian group, a reduction with kernel contained in seven times the group, two four-dimensional spaces, linear evaluations giving both tables and subgroup lifts of the paired classes and translates.",
       "conclusion": "The index [𝒞:𝒢] is finite and prime to seven.",
-      "cautions": "Both θ and θ⁻¹ are required. For the inverse projection the change of weights gives determinant four modulo seven.",
-      "statement_digest": "4a6d473d6bdc130a6525e0f843a62ab3394d8f963d678153ff2c6492af7e9843"
+      "cautions": "The literal determinants 3 and 4, projector 2 + 4σ, full residual image and finite prime-to-seven index follow in Lean. Both tables use negative projections. The arithmetic groups, reduction, dimensions, actions, lifts and logarithm evaluations remain external.",
+      "statement_digest": "4a6d473d6bdc130a6525e0f843a62ab3394d8f963d678153ff2c6492af7e9843",
+      "terminal_digest": "e65b60fe873ce4abe2d3b33f6fb4f4fd2269fdd020c0ef723fe4436294af48ab"
     },
     {
       "manuscript_label": "lem:integrality",

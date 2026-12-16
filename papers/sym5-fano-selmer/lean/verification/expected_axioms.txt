@@ -54,6 +54,7 @@ Sym5FanoSelmer.ResidualPair.rescale_minor_iff: propext, Classical.choice, Quot.s
 Sym5FanoSelmer.ResidualPair.simultaneous_vanishing: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ResidualPair.three_minors: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SelmerBasis.defect_eq_zero: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SelmerBasis.independent_of_transport: propext, Classical.choice, Quot.sound
@@ -65,6 +66,15 @@ Sym5FanoSelmer.SevenAdic.Reduction: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SevenAdic.basis_of_reduction: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SevenAdic.finrank_reduction: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.SevenAdic.residueScalars: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.directLogs: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.direct_det: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.finite_coprime: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.full_image: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.index_of_logs: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.inverseLogs: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.inverse_det: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.projections: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.UnitIndex.span_of_logs: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.UnitKernel.Coordinates: none
 Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.UnitKernel.finrank_ker_rows: propext, Classical.choice, Quot.sound

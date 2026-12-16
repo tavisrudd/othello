@@ -3,7 +3,7 @@
 The Lean companion checks algebra used in *Fano Surfaces of Cubic Threefolds
 and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic
 Curve*. Start with the proof of
-`Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data` in
+`Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs` in
 `Sym5FanoSelmer/SelmerBasis.lean`. It uses one residue tensor for both
 bounds. Two linear forms distinguish an ordered pair, while an injection
 into the kernel of two other forms bounds the dimension by two. The same
@@ -38,10 +38,9 @@ The companion makes no assertion about the analytic order.
 4. `Sym5FanoSelmer.RationalSeparation` propagates the supplied real
    enclosures of the squared absolute Hecke value and its reference
    quantity. With the ratio identity and positive denominator at most
-   22,776,299, the integers coincide. In `Sym5FanoSelmer.SelmerBasis`
-   the denominator divides an index prime to seven. The class-group
-   comparison in `lem:integrality` enters through the bound of δ by the numerator valuation.
-   The class-number identity, enclosures and index data are inputs.
+   22,776,299, the integers coincide. The class-group comparison in
+   `lem:integrality` bounds δ by the seven-adic valuation of the numerator.
+   The class-number identity, enclosures and index bound remain inputs.
 5. `Sym5FanoSelmer.IntegralPair` lifts the two specified elements over
    a local ring. `Sym5FanoSelmer.SevenAdic` transports the scalar action
    through the residue field isomorphism. The separate theorem
@@ -56,15 +55,29 @@ The companion makes no assertion about the analytic order.
    witness isomorphisms over the rationals. The degree-three isogeny
    in the preceding paragraph of the paper remains outside the proof.
 
+7. `Sym5FanoSelmer.UnitIndex.index_of_logs` derives a finite index
+   prime to seven from two tables with determinants 3 and 4. The four
+   columns correspond to the places above 65731 marked by P₁+iP₂ for
+   i from 0 to 3. The two sets of weights give negative projections
+   because 6 equals −1 modulo seven. The generator acts by 5 and 3.
+   Twice the identity plus four times this action separates the first
+   component. The second follows by subtraction. The argument applies
+   directly to the larger subgroup in the denominator because it
+   contains the same lifts. The shorter criterion
+   `Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data`
+   instead accepts a positive denominator dividing an index prime to
+   seven. The proof does not identify the first projection space in
+   the index calculation with the unit directions in the Selmer bound.
+
 ## Verification
 
-Of 57 claims, 47 are absent, 9 are fragments, 0 are conditional deductions
-and 1 is complete. Of 73 reviewer terminals, 7 are auxiliary results.
+Of 57 claims, 46 are absent, 10 are fragments, 0 are conditional deductions
+and 1 is complete. Of 83 reviewer terminals, 7 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `Sym5FanoSelmer.PaperInterface`. The audit module
-is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 73 declarations, three
-use no axioms, 30 use propext and Quot.sound, and 40 also use
+is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 83 declarations, three
+use no axioms, 30 use propext and Quot.sound, and 50 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 

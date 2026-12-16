@@ -161,7 +161,7 @@ def statement_digest(body: str) -> str:
 
 
 PUBLIC_DECLARATION = re.compile(
-    r"^(?:noncomputable +)?(theorem|lemma|def|abbrev) +(\w+)(?=\s|:)"
+    r"^(?:noncomputable +)?(theorem|lemma|def|abbrev) +(\w+)(?=\s|:|$)"
 )
 
 

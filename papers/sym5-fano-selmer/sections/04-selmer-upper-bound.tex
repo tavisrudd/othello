@@ -465,7 +465,7 @@ carries no local Selmer condition; it is the place at which the global
 condition \(\mathrm m_*=0\) is measured.
 
 \begin{proposition}[Four units and two equations; computer-assisted]
-\label{prop:unit-kernel}\coverage{fragment}\lean{UnitKernel.Coordinates,UnitKernel.rows,UnitKernel.rows_surjective,UnitKernel.mem_ker_rows_iff,UnitKernel.finrank_ker_rows}\uses{prop:kummer-space,cor:kummer}\evidence{arith-fields,arith-units}
+\label{prop:unit-kernel}\coverage{fragment}\lean{UnitKernel.Coordinates,UnitKernel.rows,UnitKernel.rows_surjective,UnitKernel.mem_ker_rows_iff,UnitKernel.finrank_ker_rows,UnitIndex.directLogs,UnitIndex.direct_det,UnitIndex.span_of_logs}\uses{prop:kummer-space,cor:kummer}\evidence{arith-fields,arith-units}
 There are four units \(u_1,\dots,u_4\) of \(M\), with norm one to
 \(M_2\) and to \(M_3\), whose projections
 \([u_1]_\theta,\dots,[u_4]_\theta\) form a basis of
@@ -604,7 +604,7 @@ unity as eigenvalue.  Indeed \(\sigma^2-\sigma+1\) annihilates
 \]
 with the units of Proposition~\ref{prop:unit-kernel}.
 
-\begin{lemma}\label{lem:index-prime}\coverage{absent}\uses{prop:unit-kernel}\evidence{arith-units}
+\begin{lemma}\label{lem:index-prime}\coverage{fragment}\lean{UnitIndex.inverseLogs,UnitIndex.inverse_det,UnitIndex.projections,UnitIndex.full_image,UnitIndex.finite_coprime,UnitIndex.index_of_logs}\uses{prop:unit-kernel}\evidence{arith-units}
 The index \([\mathcal C:\mathcal G]\) is finite and prime to seven.
 \end{lemma}
 

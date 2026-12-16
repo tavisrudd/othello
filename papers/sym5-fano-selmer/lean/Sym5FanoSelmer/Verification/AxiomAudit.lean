@@ -87,3 +87,13 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms Sym5FanoSelmer.ReciprocalModels.quotient_to_target
 #print axioms Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient
 #print axioms Sym5FanoSelmer.ReciprocalModels.elliptic_models
+#print axioms Sym5FanoSelmer.UnitIndex.directLogs
+#print axioms Sym5FanoSelmer.UnitIndex.inverseLogs
+#print axioms Sym5FanoSelmer.UnitIndex.direct_det
+#print axioms Sym5FanoSelmer.UnitIndex.inverse_det
+#print axioms Sym5FanoSelmer.UnitIndex.span_of_logs
+#print axioms Sym5FanoSelmer.UnitIndex.projections
+#print axioms Sym5FanoSelmer.UnitIndex.full_image
+#print axioms Sym5FanoSelmer.UnitIndex.finite_coprime
+#print axioms Sym5FanoSelmer.UnitIndex.index_of_logs
+#print axioms Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs
