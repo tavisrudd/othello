@@ -1,0 +1,225 @@
+#+title: Period inputs for the order-thirteen substitution
+#+date: 2026-12-16
+
+Full-text count 0. Thirteen external sources checked at partial depth.
+The changed degree, splitting of the coefficient prime and auxiliary
+scalar pass the checks below. This is an applicability check of the
+period portion of [[file:../C1801/order-thirteen.org][the proposed implication]]. It retains the proofs
+in sym5-fano-selmer §§06b, 06e and 06f for the unchanged local indices,
+global separation, analytic continuation of the pairing and local
+conventions. These source statements alone do not assert the desired
+globalization with prescribed components. No conclusion here on the
+other comparison inputs or on the existence of a simultaneous tail.
+
+* Base change and the first descent
+:PROPERTIES:
+:ID: org:01a2812f-611a-763d-8304-83f87b50e611
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Assume the two seeds have produced the required nonzero twists at the
+chosen cyclic real degree-ℓ layer k, splitting ℓ and the specified bad
+places. Write F=kM. Use the given good reduction and full mod-ℓ image.
+The elliptic residual image over F is still full. The commutator survives
+abelian restriction and the determinant stays onto by unramifiedness
+of F at ℓ. This gives disjointness with the residual division field.
+Newton–Thorne A gives the cuspidal symmetric fifth. The first cyclic
+step has no self-twist by its defining character since ℓ does not divide
+six. For the second use an inert prime over a rational prime split in
+k with trivial elliptic residual Frobenius, avoiding bad primes. The
+unnormalized symmetric fifth trace is 6 modulo ℓ, hence nonzero, and
+the twist negates it. Both steps thus use Arthur–Clozel III 4.2(a),
+5.1. Neither theorem requires the coefficient characteristic prime to
+the extension degree. Use the unramified and archimedean parameters
+as in 06f. The result is a regular algebraic conjugate self-dual cusp,
+so LTXZZ 2.3.3(1) gives temperedness. The partial central value stays
+nonzero by abelian factorization off the support, deleting only regular
+nonzero factors as in 06e.
+
+Use the splitting character of 06f rather than the two-unit version
+of 06e. A nonrational root generates M even at a ramified prime, so
+the diagonal roots meet rational unit tuples only in the signs. The
+odd quadratic character makes the prescriptions compatible there.
+Extension on units through a finite quotient and then over ideal
+classes works for each M. Norm pullback has exponent one at every
+chosen complex place and is unramified above ℓ. On the base ideles
+its restriction is the quadratic character of F/k. Hence it is the
+unramified quadratic character at inert ℓ and has mutually inverse
+unramified components at split ℓ. Choose ideal representatives off ℓ
+and include their support in the fixed exceptional set before choosing t.
+
+Labesse 5.1 uses real degree at least two, not even degree. Retain
+the prescribed principal match in the proof with 4.12, the proper
+matches of 4.9(i), and spherical variation at every place over ℓ
+and the separate generic prime P by 4.2. The separation in 06b
+isolates the cuspidal list against proper sums and strings. Enlarging
+the finite designated set changes neither this argument nor the
+local real test. The individual pseudocoefficient trace on standard
+modules is the one in Dalal §2.1.2. The first real index gives a
+degree at most nine per place, not immediately the desired discrete
+series everywhere.
+
+For the ordinary cohomology lower bound choose P split completely
+in F with elliptic residual diagonal entries b and its inverse for
+a generator b of the prime field units, by disjointness. Then P is
+one modulo ℓ. The six exponents ±1, ±3, ±5 are distinct modulo ℓ−1.
+Thus all ratios on coroots avoid 1 and both powers P and its inverse.
+Repetition across the ℓ blocks is harmless as no coroot joins two
+blocks. Use the common similitude datum with M-line, type A, with
+hyperspecial level at P. In Hamann–Lee 1.8 and Table (1) the field
+degrees for these split blocks of sizes six and one are *one*.
+No condition requires ℓ prime to the number of blocks. The adjoint
+group is Q-simple by transitive permutation of the geometric factors.
+Dimension 9ℓ exceeds one, so Remark 1.16 supplies 1.15. Theorem 5.2
+gives the ordinary lower bound 9ℓ. The torus constants inject using
+evaluation, and the same coefficient sequence and cuspidal pairing
+as in 06b force degree nine at every real place. The inert even block
+at the coefficient place is never used as the genericity test.
+
+* Two theta steps and the counting period
+:PROPERTIES:
+:ID: org:01a2812f-611a-763d-8304-83f7729afb10
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+For the equal-rank lift the rank parameters stay fixed. Li §2.4
+gives the spherical quotient at zero with denominator
+\(\prod_{i=1}^6 L^S(i,\eta^{6-i})\). At i=1 the character is
+quadratic nontrivial over k, so the quotient of the two zeta residues
+is nonzero, and the other factors converge absolutely. Keep the
+unnormalized local formula. The moderate-growth continuation in
+Bernstein–Lapid allows the fixed cusp pairing. The real nonzero
+Gaussian integrals now occur ℓ times, still a finite product.
+At each place over ℓ the trace additive character has unit conductor
+and the unramified lattice section is retained.
+
+Gan–Qiu–Takeda 5.1 (split, m=n), 5.2(ii) (nonsplit) give the required
+local section spanning at exceptional finite places. At zero use 6.1
+for regularity, 6.3(ii) and the functional equation to drop incoherent
+images. The surviving six-space is definite, hence anisotropic.
+Theorem 7.1 and the equal-rank identity in Yamana 5.8(i) give a
+nonzero multiple of the convergent integral. Keep one definite
+projection a with reverse lift pairing nontrivially with the chosen
+cusp. No cuspidality of the reverse lift enters.
+
+Choose t split completely in F away from this enlarged support, as
+large as required in the packet argument, with residual elliptic
+Frobenius scalar of order 13. Its determinant t modulo ℓ also has
+order 13. Thus ℓ is prime to t⁶−1. This is the only use of this
+order here. At all ℓ places of k over t the translate pairing with
+fixed outside data maps onto the irreducible external tensor because
+it is nonzero. Each unramified tempered principal series gives the
+flag module at first congruence level. Combine with the line row
+module as in 06b to lift the external tensor of finite cusp types
+by compact averaging over the complex numbers. The generator defining
+each finite cusp has order t⁶−1, independent of the order-13 choice.
+Mieda 5.1, 5.3 identify the resulting local representation and Weil
+induction after extending the central character. Its rectifier is
+unramified, and all six primitive inertia characters remain distinct
+after reduction since the orbit has length six and ℓ does not divide
+the order. The splitting character is also unramified there.
+
+For line multiplication retain all places over t and ℓ and all real
+places. The ideal representatives replace the fixed-field class
+number calculation of 06b. Principalize the idele in the determinant
+correction away from the fixed support, use the hyperbolic Levi and
+special unitary strong approximation, then additive approximation
+away from one place over two. Shrinking there still isolates one
+nonzero rational term by Schwartz decay on a finite-rank lattice.
+The image retains the entire chosen irreducible type by equivariance.
+One finite cusp factor kills every proper constant term. Each real
+vacuum adds one to the first determinant exponent (Ichino 7.10).
+Because all translates used a single a, projection of the resulting
+nonzero cusp form R onto one cusp copy w gives the pairing
+\(\langle R,w\rangle=\|w\|^2\ne0\) by the same kernel identity.
+Thus one definite projection retains nonzero period. The compact
+averages are before lattice choices. The final finite Hecke step
+selects algebraic vectors with nonzero counting period, with no
+claim that its valuation is zero or uniform in the fields.
+
+The second real test gives condition (*) for Labesse 5.3. Its local
+conclusion includes split places even for ramified components there.
+One supercuspidal at t excludes every proper sum and nontrivial string.
+LTXZZ again gives temperedness on the single transferred cusp.
+
+* Coefficient places and limits
+:PROPERTIES:
+:ID: org:01a2812f-611a-763d-8304-83f6b964b81e
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+At split ℓ use dual lattices. The equal-rank matrix support dualizes
+by Moss–Trias §1.3 with the two modulus shifts cancelling as in 06b.
+For rank seven Ichino 8.4 permits repeated unitary characters. It
+twists the six by the inverse splitting character and adds the trivial
+line. Only this split local lemma and the real compact calculation
+are needed from Ichino.
+
+At inert ℓ use the unimodular lattices and the separate 06b Jacquet
+argument. Li §2.1 gives the action and moment-zero locus. The
+normalized Siegel exponent is (m−3)/2, so on rank h<3 the kernel
+exponent (m−3−h)/2 is strictly positive for both m=6,7 and cannot
+match the unitary Jacquet characters. Rank three gives the dual
+Levi list twisted by the splitting character, with the complementary
+unitary factor trivial. Reciprocal pairs and the self-inverse inert
+character give the same prescribed supports. The explicit sentence
+in 06b about splitting at 29 in its original field does not carry
+over. Neither case covers ramified M at ℓ.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2812f-611a-763d-8304-83f540636c6e
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+The apparent degree obstruction in concentration is resolved by
+distinguishing local degree at P from the number of factors.
+Thirteen is neither the degree of the local tame extension nor the
+number of translates. The scalar change affects the prime-to-ℓ
+test only in this portion. No additional moving-prime obstruction
+was found. This audit imports the unchanged 06b arguments rather
+than independently reproving them. The later integral comparison,
+weight exclusion, concentration on the raised datum and control of
+fixed losses require their own checks.
+
+* Reading record
+:PROPERTIES:
+:ID: org:01a2812f-611a-763d-8304-83f482100ef6
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Internal sources, partial, working-tree versions. C1801 order-thirteen
+steps 1–3, C1711 period and split on descent, local support and theta
+steps, sym5-fano-selmer sections 06b-period (generic prime, spherical
+quotient, finite type through support), 06e-companions (field and
+character changes), 06f-transfer (through labelled weights).
+
+External entries below all use the shared cache PDF text extracts,
+with SHA-256 recomputed on the underlying PDF. The statements and
+specified proof passages were consulted, without a full proof audit.
+- Newton–Thorne, partial, =arXiv:2009.07180=, v2 Theorem A and Corollary B.
+  =0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf=
+- Arthur–Clozel, partial, =web:arthur-clozel-base-change=, 248-page Clay scan III 4.2(a) and 5.1.
+  =3033d863634f5a1e8c26e48ba5b5ec9d8f95fb411b2a6d21c1580db80bc01737=
+- LTXZZ, partial, =arXiv:2108.06998=, v1 Proposition 2.3.3(1) and opening of (2).
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- Labesse, partial, =Labesse-CBCM-2011=, CBCM author PDF 4.2, 4.9, 4.12, 5.1 statement and final proof step, 5.2, (*) and 5.3.
+  =5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865=
+- Dalal, partial, =arXiv:2106.09313=, v3 §2.1.2 standard trace.
+  =cf61af47ec882790017b234a4c50ece0e5adc1b8f808066a2d7f88a7b402f27c=
+- Hamann–Lee, partial, =arXiv:2309.08705=, v6 Table (1) split row, 1.8–9, 1.15–16, Theorem 5.2 and proof opening.
+  =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=
+- Bernstein–Lapid, partial, =arXiv:1911.02342=, v3 §8.6 functional equation and end-of-section corollary.
+  =ce6f72bbc5f63c37aa7d2b025ba0449e227e2d107026f8bd6f11264a20940837=
+- Li, partial, =arXiv:2402.12159=, v2 §2.1 oscillator formulas and §2.4 doubling setup and spherical quotient.
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+- Gan–Qiu–Takeda, partial, =arXiv:1207.4709=, v3 5.1 table, 5.2(ii), 6.1, 6.3(ii), 7.1 and §11.3 opening.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- Yamana, partial, =10.1112/S0010437X11005379=, Compositio 147 (2011) Proposition 5.8(i).
+  =59d5496453f28ebb6b4239bea445bd92b11cf02ec71c7b7afe624b0f49e017d4=
+- Ichino, partial, =arXiv:2008.06174=, v2 Lemma 7.10 compact weights and §8.1.3 Lemma 8.4.
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=
+- Moss–Trias, partial, =arXiv:2312.12031=, v1 §1.3 parameter map and diagram opening.
+  =1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e=
+- Mieda, partial, =Mieda-explicit-LLC=, 55-page author PDF Definition 5.1 and Theorem 5.3 induction statement.
+  =7a51b8251227ca18036d3f5617a4143102188402fbb98dd872ed471863e01bbf=
