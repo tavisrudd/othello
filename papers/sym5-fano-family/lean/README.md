@@ -42,6 +42,15 @@ ordinary group cohomology. Constructing the continuous representations
 and classes, lifting the joint image to the integral lattice and
 proving the field-degree conclusions remain separate.
 
+Two steps explain the independence input in this application. An
+invertible change of integral lattice basis stays invertible after
+reduction, so it preserves residual independence. Forgetting continuity
+also preserves independence in degree one. If a combination of
+continuous cocycles is an ordinary coboundary, its witness is a vector
+v and the map g ↦ g·v − v is continuous for a continuous action.
+Thus the same witness already gives a continuous coboundary.
+These comparisons are outside the Lean proof.
+
 ## Proof and conventions
 
 Write t(gh) = ρ(g)t(h) + t(g). If t vanishes on ker q, it agrees on
