@@ -177,6 +177,7 @@
 - [2026-12-15 Tue 17:29] [[file:../C1691/index.org][C1691]] — Proved finite prime-to-seven index from the two log matrices and derived the denominator conditions directly. See 2026-12-15-index.org.
 - [2026-12-15 Tue 17:36] [[file:../C1693/index.org][C1693]] — Reviewed full proof of lem:directed-fp for arbitrary real thresholds with exact boundary handling. See 2026-12-15-search.org.
 - [2026-12-15 Tue 20:12] [[file:../C1705/index.org][C1705]] — Common quotient and single-value criterion in notes/C1705/2026-12-15-report.org. Actual graph survival open.
+- [2026-12-15 Tue 20:47] [[file:../C1711/index.org][C1711]] — Record the reviewed comparison and its family consequences
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

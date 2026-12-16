@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1711
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1705 produced a positive-proportion lower order theorem over the full modular curve and fixed imaginary conics. The fixed-curve corollary is insufficient.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 20:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 20:47]
+  Note: Record the reviewed comparison and its family consequences
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Audit the fibrewise integral comparison for symmetric fifth central zeros at 29
 
 Private notes/C1711 only. Start from [[file:../C1705/z-density.org][the box argument]], [[file:../C1705/z-referee.org][the referee scope]] and [[file:../C1705/central.org][the one-companion reduction]]. No manuscript or export changes.
 
-* TODO Audit the fibrewise integral comparison for symmetric fifth central zeros at 29
+* DONE Audit the fibrewise integral comparison for symmetric fifth central zeros at 29
 :PROPERTIES:
 :ID: org:01a27cd4-265d-704b-b303-071906b28712
 :ADDED: [2026-12-15 Tue 20:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:47] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 At 29 with M imaginary and inert, take a late real cyclic k of degree 29.
@@ -49,3 +58,5 @@ first unmet hypothesis. Distinguish any new assumption from a reused
 published theorem. Preserve the separation between the unconditional
 geometry and the analytic implication. Evaluate existing-paper placement
 only after validation, with consolidation preferred.
+
+See [[file:2026-12-15-report.org][the dated report]] for evidence, limits and disposition.
