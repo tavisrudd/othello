@@ -1,0 +1,119 @@
+#+title: C1731 | Two direct marks need no mutual splitting
+#+date: 2026-12-15
+
+* The shifted norm
+:PROPERTIES:
+:ID: org:01a27d6f-acd9-7358-a3e3-3bc7d5ebba30
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+Keep the residue setting of [[file:../C1722/direct.org][the direct proof]], two distinct
+transvection primes split completely in F, independent
+order-29 labels and the geometric spreading conditions at
+both primes. The two marks need not split in each other's
+label fields. Write \(N_i=\sum_a\sigma_i^{-a}\),
+\(D_i=\sum_a a\sigma_i^{-a}\) on cycles, so
+\((\sigma_i^a-1)D_i=aN_i\). Take the ordinary cycle Z
+and determinant-zero marked cycles \(Z_i,Z_j,Z_{ij}\).
+
+Let \(S_i=\sigma_j^{c_i}\) be the permutation of j-labels
+by geometric Frobenius \(X_i\) on the selected branch.
+Inverse geometric Frobenius on the conjugate gives the
+same permutation. Scaling an active axis by \(\pi^{-1}\)
+gives this very shift by the determinant Hodge coordinate
+\(\bar z/z\) with cocharacter \(h(z,1)\) for geometric
+reciprocity. Check the sign with the negative line datum,
+positive at the other real place. In =sym5-fano-selmer=,
+=06b-packets.tex:242–268,318–438= at rank one the connected
+height-one factor has just the full Frobenius kernel.
+The two paths on auxiliary torus constants give \(f^*=U_1\).
+On the zero-dimensional unitary set these act on point
+classes by geometric Frobenius and inverse uniformizer
+translation respectively, the latter by pullback.
+The determinant has exactly this target datum.
+
+For the positive polynomial \(H_i(T)\) put
+\(P_i(T)=-T^{-3}H_i(T)\), \(P_i=P_i(1), P'_i=P'_i(1)\).
+Then \(N_i Z_{ij}=P_i(S_i)Z_j\). Indeed weight each
+m=b+d term of [[file:../C1722/direct-norm.org][the Gaussian calculation]] by
+\(S_i^{6-b-d}\). The reparametrization gives \(S_i^d\)
+so cancellation holds with the common factor
+\(S_i^{6-b}\). The survivor has b=3 and sign minus.
+Thus
+\[
+ N_i D_j Z_{ij}=P_i D_j Z_j+c_i P'_i P_j Z,\qquad
+ N_i N_j Z_{ij}=P_iP_j Z .                                  \tag{1}
+\]
+The square of the augmentation kills \(D_j\), so just
+the first derivative occurs. The projection \(\mu\)
+extended by zero satisfies \(\mu P_i=\mu P'_i=0\)
+on absolute degree five by the sixth-power identity.
+
+* Explicit descent
+:PROPERTIES:
+:ID: org:01a27d6f-acd9-7358-a3e3-3bc6b2c1c635
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+In [[file:../C1712/geometry.org][the complement sequence]] use degrees 5 and 6.
+After applying a common away projector representative e
+on cycles let K lift eZ, \(J_i\) lift \(eD_i Z_i\),
+\(J_j\) lift \(eD_j Z_j\), L lift \(eD_iD_j Z_{ij}\).
+They exist by concentration. Put
+\[
+    B_i=P_i J_j+c_iP'_iP_jK,\qquad
+    B_j=P_j J_i+c_jP'_jP_iK,\qquad B=P_iP_jK .
+\]
+For g of label exponents a,b the expressions
+\[
+  E_i(g)=(g-1)J_i-aP_iK,\quad E_j(g)=(g-1)J_j-bP_jK,
+  \quad E(g)=(g-1)L-aB_i-bB_j-abB
+\]
+are absolute by (1) and become cocycles after projection.
+Indeed \((g-1)K\) is absolute and
+\[
+   (g-1)B_i-bB=P_i E_j(g)+c_i P'_iP_j(g-1)K
+\]
+is absolute and killed. The cross terms of ab cancel
+the two B contributions in the cocycle identity.
+Restriction to the label kernel gives the arithmetic
+edges by the connecting map, hence the unique descent
+since there are no coefficient invariants.
+
+* Cancellation at the tame edge
+:PROPERTIES:
+:ID: org:01a27d6f-acd9-7358-a3e3-3bc5b1fd10b7
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+Take a tame generator at i with a=1,b=0. In the special
+open limit of C1712 the specialization of \((g-1)L\)
+vanishes by inertia. The remaining term is \(-B_i\).
+Write \(X=X_i\) and
+\[
+       D(X)=(H_i(X)-H_i(1))/(X-1)
+\]
+with polynomial division before evaluation. The actual
+split correspondence identity gives \(P_i=(X-1)D(X)\)
+on that limit. Use the local Frobenius lift in \(E_j\),
+so its j-exponent is \(c_i\). Then
+\[
+ B_i=D(X)E_j(X)+c_i(D(X)+P'_i)P_jK .
+\]
+But \(P'_i=3H_i(1)-H'_i(1)\) and \(D(1)=H'_i(1)\),
+so the second term equals
+\[
+   c_i P_j\left((D(X)-D(1))/(X-1)-3D(X)\right)(X-1)K .
+\]
+This term is killed by \(\mu\) because \((X-1)K\)
+is absolute and all the displayed operators commute.
+Thus the tame coordinate up to the original common sign
+is \((x-1)^5\mu E_j(X)\), x acting on the target.
+The same argument with inverse geometric Frobenius and
+opposite tame label gives the conjugate sign as before.
+Interchange i and j for the other edge.
+
+At w both exponents vanish so the specialization is
+still the uncorrected weighted double sum. Changes of
+origin die by (1) and the two annihilators. Consequently
+[[file:mixed.org][the definite test]] applies without mutual splitting.
