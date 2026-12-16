@@ -1,0 +1,101 @@
+#+title: C1722 | A split type prime for the quadratic real base
+#+date: 2026-12-15
+
+* Arithmetic result
+:PROPERTIES:
+:ID: org:01a27d29-0dfd-7591-9349-798f16ef913f
+:ADDED: [2026-12-15 Tue 21:42]
+:END:
+
+For \(E:y^2=x^3-x^2-77x+289\) the least prime t greater than
+1000 splitting in \(L=\mathbf Q(\sqrt5,\sqrt{-33},\sqrt3)\)
+with arithmetic Frobenius scalar of order seven on E[29] is
+
+  t = 12,862,609,   a_t = −766,   Frob_t = 23 I mod 29.
+
+Here \(F'=\mathbf Q(\sqrt5,\sqrt{-33})\) is the field of
+[[file:../../C1690/quadratic-base.org][the quadratic base]], and splitting in L makes the quadratic
+twist by 3 locally trivial. The determinant 7 mod 29 has order
+seven too, so 29 does not divide t⁶−1. This supplies the arithmetic
+type condition and separates t from 359 and 1181. It does not
+test disjointness from unspecified future level supports, choose
+a test vector, prove a nonzero period or evaluate a graph.
+
+* Exact search and scalar test
+:PROPERTIES:
+:ID: org:01a27d29-0dfd-7591-9349-798eafcbd7ff
+:ADDED: [2026-12-15 Tue 21:42]
+:END:
+
+The native Ergodis consumer =sieve.rs= enumerates primes
+1000 < t ≤ 12862609 and requires the three symbols for 5, −33,
+3 to be +1 and t mod 29 to have order seven. There is then one
+possible scalar of order seven, a = t⁴ mod 29. Require
+a_t ≡ 2a mod 29 and 841 dividing a_t²−4t. Indeed a matrix
+lifting a scalar is aI+29B, so its discriminant is 841 times
+that of B. The trace comes from the Ergodis short-model
+baby-step giant-step routine. The 22 survivors are in =sieve.csv=
+as t, a_t, a, in increasing order.
+
+Use the standard Weierstrass division polynomials ψ_n, writing
+f_n = ψ_n for odd n and f_n = ψ_n/(2y) for even n. The inputs
+b₂,b₄,b₆,b₈ are −4,−154,1156,−7085. The program =scalar.py=
+checks that h = ψ₂₉ has degree 420, leading coefficient 29
+and simple roots. These roots are the abscissas of the nonzero
+29-torsion modulo sign. The repeated characteristic root already
+forces Frobenius to be either scalar or a single Jordan block.
+Its seventh power has only eigenvalue one and in the latter
+case retains a nonzero nilpotent part. Thus the degree of
+
+  gcd(h, x^(t⁷) − x)
+
+is 420 or 14 respectively. A point and its negative share an
+abscissa, but −1 is excluded by the eigenvalue. For a second
+check set b = min(a,29−a) and use
+
+  x([b]P) = x(P) − ψ_(b−1) ψ_(b+1) / ψ_b².
+
+After cancelling y² via the curve equation, the program checks
+invertibility of the denominator mod h and counts matches with
+x^t by a second gcd. This must give the same degree, since the
+alternative eigenvalue −a is excluded. Both tests give 14 on the
+first 21 rows and 420 on the last row in [[file:scalar.csv][the certificate]].
+The search stops at that row. No randomness is used.
+
+The two checks share h and FLINT arithmetic. The native sieve,
+trace routine, symbols, division polynomial recurrence and FLINT
+are trusted for the minimality statement. At the witness the
+Rust consumer independently checks the trace by summing the
+Jacobi symbol of the original cubic over the entire prime field.
+The second program also verifies primality by trial division,
+splitting by Euler's criterion and the scalar congruences.
+Native Ergodis supplies the prime and trace screen. Neither
+the curve trace nor an Evolve rule on these congruences determines
+the Jordan block. The remaining exact polynomial operations use
+the existing LGPL FLINT library through python-flint, with no new
+arithmetic kernel or explicit degree-seven field construction.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27d29-0dfd-7591-9349-798d1176496c
+:ADDED: [2026-12-15 Tue 21:42]
+:END:
+
+From the othello root run
+
+  bash notes/C1722/type-prime/replay.sh --check
+
+The script checks the pinned sibling revisions, verifies SHA256SUMS
+and regenerates both CSV files in scratch storage for byte comparison.
+It needs cached offline Cargo and uv dependencies. The verified run
+used Rust and Cargo 1.100.0, Python 3.14.3, python-flint 0.9.0 with
+FLINT 3.6.0 and CARGO_TARGET_DIR=/tmp/persistent/tavis/c1711/obs.qW0ELs/target.
+The required sibling revisions are ~/src/ergodis at
+80d88df0acfc1c7cdf00d32c707ef18b4d72895a and ~/src/ergodis-private
+at 7bbc1b16d00bc5d9284235797adc0fbd04427041. Upstream deprecation
+warnings are expected.
+
+SHA256SUMS covers replay.sh (1535 bytes), type.lock (17650),
+sieve.rs (1381), sieve.csv (354), scalar.py (1903) and scalar.csv
+(523). Use --generate in place of --check to rebuild these
+outputs, the lockfile and the checksum manifest.
