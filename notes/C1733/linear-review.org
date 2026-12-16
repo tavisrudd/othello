@@ -1,0 +1,106 @@
+#+title: C1733 | Astra cold referee report on the joint local periods
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc06725e4cb6
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+I reviewed linear-two.org (fa9b0a2b8) and linear-eleven.org
+(306ad3ce4). The first changes the dyadic flag so that the
+two determinant characters admit a common test vector. The
+second evaluates the Steinberg period on the product of two
+rank-one groups and treats all right translates.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc05e01b89e2
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+Both results supply explicit units at 29 on specified local
+lattices. The change of flag removes a stabilizer obstruction
+invisible to a single-factor test. At 11 the diagonal walls
+couple the two sums, so the joint calculation adds information
+beyond the rank-one period. Neither result selects a global
+functional or establishes a global valuation.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc040af0e97e
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+At two, the paired column exponents are −4, 0, 4. Combined
+with the quotient measure exponents 2, 0, −2 they give the
+required inverse modulus. Reduction modulo eight has kernel
+of size q^18 in the map to the residue group. The second column
+has q^3 choices after the first is fixed, and the third has
+q^6 q^2(q−1). The plane costs another factor 1/(q²+q+1).
+On the last pair the powers 3/2 and 5/2 together with the
+density give |t|^(1/2) q^m. Under equal uniformizer values,
+the last average is the mass of 1+4O times (1−1/q), hence
+q^(−2). This reproduces the displayed unit.
+
+At 11 the sign of each diagonal fractional part depends only
+on the first reflection since x₁>x₂. The two diagonal counts
+therefore give twice the maximum in the text. Summing first
+over a square gives (1−t)² t^(2r), and taking shells gives
+(1−t)²/(1+t²). The rank-one volumes and torus indices agree
+with the indicated lattice chains. For translates, the bounded
+integer distance difference stabilizes on each terminal
+quadrant by monotonicity, and the same gallery extends both
+minimal paths. In particular unequal panel parameters cause
+no extra ratio. The two tail exponents 3 and 4, including on
+boundary rays in their respective directions, are compatible
+with order 14 of 121 modulo 29.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc03c5d0eaf6
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+The separation of vector, functional and evaluation makes the
+dyadic normalization easy to audit. The ordinary convergence
+argument before arithmetic treatment of the translated sums
+is particularly useful at 11.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc02cca35a0d
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+No major revision is necessary under the stated scalar
+Frobenius hypothesis.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc01cd3b2ee4
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+Correct the claim that only reciprocity and the wild character
+are needed in linear-two.org. For unit t with m=−1 the two
+diagonal valuations are −1 and 1, so the unramified factor
+is ν₅(2)/ν₆(2). Reciprocity alone allows this to be ν₅(2)².
+Use the stated equality of uniformizer values here and in
+the functional section. A short reminder that rational
+Frobenius exchanges the two distinct tame eigenlines of the
+elliptic parameter would explain why its square is scalar.
+One may also specify that the triangular extraction on the
+last pair leaves compact determinant one, placing the wild
+unit character entirely in the diagonal factors.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27f48-10ef-7074-a261-bc00a53682b0
+:ADDED: [2026-12-16 Wed 07:35]
+:END:
+
+Accept the two local calculations after the minor dyadic
+clarification. The stronger hypothesis already stated gives
+the exact factor needed, and no change to the numerical
+normalizations or the local scope is required.
