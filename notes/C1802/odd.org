@@ -1,0 +1,208 @@
+#+title: Odd projection and labelled weights in quadratic transfer
+#+date: 2026-12-16
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-298ade687399
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+Directed check of the changes to 06c-odd and the weights in 06f-transfer
+of sym5-fano-selmer v0.10.0 against [[file:../C1801/order-thirteen.org][the proposed progression]].
+I find no extra restriction here on ℓ or on splitting of M at ℓ.
+Fix one such prime and one k of degree ℓ, F=kM. The proof needs
+the period with primitive inertial types, the split polynomial and
+concentration for both localizations, and the integral models at the
+specified levels. Those inputs are separate checks. We use one moving
+rational p split in k and inert in M, q=p², with p≡a⁵ modulo ℓ for
+a primitive generator. In particular p²−1 is a unit. This check
+concerns variation from the released proof, without a new proof of
+the local doubling integrals, the model construction or comparison.
+
+* Integral fixed class
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-29897bf52951
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+LTXZZ Definitions 3.1.11(2) and 5.2.6 allow all away-from-p neat
+level correspondences. There is one length-one lattice quotient and
+ℓ−1 self-dual lattices over p. The torus in Definitions 3.5.4–5 acts
+on the auxiliary indices through the stated quotient with trivial
+stabilizer and a single orbit on a geometric fibre. Translation
+identifies invariant families with the full fibre over one index.
+Definition 3.5.8 sums a representative of each component orbit,
+so one takes all components at that index. This remains exact if
+ℓ divides the torus order. No averaging or degree factor occurs.
+
+Constructions 5.3.6 and 5.4.6 fix the two sets of definite labels
+under residue-field Galois on returning to the index. At the moving
+place the residue field upstairs is still F_{p²}. The tensor frame
+of 06c-odd uses the local rank-seven lattice tensored with a line.
+Changing the line basis rescales the equation. All other factors
+are unchanged by this modification. Thus the same Hermitian
+hypersurface calculation gives arithmetic root −p in H⁵(3).
+Lemma 5.6.2(2) gives integral freeness. Since −p−1 is a unit,
+Cayley–Hamilton inverts Φ−1 even on stable subquotients. Hence the
+unique fixed lift commutes with the away-from-p action, including
+every place above ℓ, using the functoriality of Construction 5.8.3.
+
+In Lemma 5.9.2(3) set r=3. Composing its vanishing relation with
+the transpose incidence operator gives the asserted Gysin
+annihilation. Proposition 5.8.6 and Lemma B.4.4 give the two-row
+product in 06c-odd. The variable q of Proposition B.4.3 here equals
+p, the residue size downstairs. Its two products have exponent
+r²+r=12. A zero factor would force a noncentral odd root to equal
+−p, −1/p or 1 in the prime field. Hence J*J is a unit on the test
+line. The cited identities use p-coprime coefficients and the
+argument has p+1 invertible. The integral class exists before the
+characteristic-zero projections. No projection denominator must
+be bounded to descend invariance into the free localized group.
+
+* One six-space for each occurrence
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-29885acce2a1
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+Use a full finite isotype in H⁶(3) with nonzero projection. Agreement
+with the definite test is used off p. Comparing two occurrences
+inside the isotype gives equality also over p. Projectors commute
+with Galois by rationality of the finite correspondences over F.
+The compact real factors make the source anisotropic. Weak
+approximation permits the imaginary scalar with all prescribed
+real signs. In the residue argument take one local test at each
+real place. For any fixed k there are finitely many. On each compact
+factor the determinant term is one and the peak at the diagonal
+selects a neighborhood of the identity. One exponent large enough
+for all of them suffices. The single U(6,1) radial estimate is
+unchanged.
+
+Brumley Theorem 5 applies over F to ranks six and one at height
+zero. The unitary cusp and the trivial character have unequal
+ranks and trivial central action on diagonal positive reals by
+the angular infinity type. Take the conductor bound separately
+over each field. The nonvanishing at one persists on removing
+finitely many local factors by temperedness. The singleton zeta
+factor keeps its simple pole. For Jiang–Wu use the quadratic
+extension F/k and the split double of rank seven, trivial character,
+j=3 and s=7/2−3=1/2. Proposition 2.7 bounds pole order and
+Proposition 4.2 gives square integrability of the residue for
+K-finite data. Its dimension parameter is six, independent of ℓ.
+Proposition 3.4(1),(3),(5) gives irreducible unitary oscillator
+images for dimension six in the socle at −1/2 at nonsplit finite
+and real places. The norm there is squared complex modulus.
+Bernstein–Krötz Theorem 10.6 gives uniqueness of smooth Fréchet
+globalization at each real factor. Freezing all other smooth
+vectors still allows the Fourier support argument. A single
+inert test forces rank six. Taking the rational Gram quotient
+therefore still yields one global six-space per occurrence.
+
+Sun–Zhu (39) and Definition 4.5 read the split-double factor
+|det|³ as trivial Kudla character. Distinct finite local forms
+of equal dimension give a nonzero difference by Witt cancellation.
+Corollary 4.8 and Lemma 3.14(ii) identify the nontrivial kernel
+element on restriction to the nonzero first source. Proposition
+1.6 and Theorem 1.10 require first occurrences adding to
+2·7+2=16 in characteristic-zero nonarchimedean unitary duality.
+The common representation occurs by dimension six in both towers.
+This contradiction includes ramified and dyadic nonsplit places.
+At split places there is one form.
+
+* Compact signatures and the distinguished label
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-29870584adf8
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+At every one of the ℓ−1 definite real places the vacuum exponent
+r−3 for signature (r,6−r) leaves seven equal entries 3−r for the
+trivial U(7)-type. If positive these exceed the bound of r positive
+entries, if negative the bound of 6−r negative entries. Thus r=3
+individually. For the distinguished U(6) the primitive type after
+the same shift has entries 4−r and 2−r, with positive-type count
+A=i or 6−i before shifting. Degree four vanishes by concentration,
+so contraction kills the harmonic form. The bounds leave r=2
+with A≤2, r=3 with A=3, or r=4 with A≥4. Only the middle case
+has odd negative index. Determinant ratios are norms at all finite
+places and positive at *each* compact place. Reciprocity fixes the
+remaining sign across occurrences. Consequently the distinguished
+label sees exclusively zero weights or exclusively nonzero weights
+after twist three. This uses no parity assumption on the number
+of compact places.
+
+* Realization and removal of extensions
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-29862a947e56
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+LTXZZ deformation Proposition 2.3.3 gives temperedness and
+compatibility for the regular algebraic conjugate self-dual cusp
+Ξ at every coefficient prime. For exact labels use Allen §2.1.1
+and Theorem 2.1.2(2),(3). The latter allows every CM field and
+every coefficient prime. The splitting, finite unramifiedness
+and even-rank degree congruence in Allen §2.2 are local to that
+later section. Importing them here would wrongly exclude the
+present odd degree since 6ℓ≡2 mod 4.
+
+With geometric Frobenius and cyclotomic weight −1, the trivial
+polarization on Ξ has sign (+1) as required in rank six.
+The dual highest weight translates doubled arguments a into
+(5−a)/2. The selected list is −1,0,1,3,4,5 and the conjugate
+list is 0,1,2,4,5,6. The rank-one twist μ⁻¹|·|^(−1/2) has
+polarizing character η_{F/k}|·|⁻¹ of real sign −1, with norm
+pullback |·|⁻¹. Its type z⁻¹ adds one on the selected list and
+zero on the conjugate. Twist three yields ±1,±2,±3 on both
+lists, unchanged by duality. For an inert completion the two
+embeddings are labels on the same local field. For a split pair
+they occur separately. The good-place exponents −5/2,−1/2,+3
+sum to zero. Density identifies the semisimple system R. At t
+distinct inertia characters kill the commuting nilpotent.
+
+The tame scalar on R has order t−1>6, obtained by raising the
+primitive inertia generator to (t⁶−1)/(t−1). The order 13 at t
+belongs to the residual elliptic Frobenius. The seven tests
+hʲg, 0≤j≤6, still suffice. On the joint semisimplification
+the kernel on R is normal unipotent by the split polynomial,
+hence trivial. The scalar-one part is trivial since any other
+eigenvalue would demand seven distinct six-block roots. The
+remaining part has only weights of R by the characteristic
+polynomial divisibility argument. A nonzero Φ-fixed projection
+forces the first part to occur since R(Φ) avoids one. The
+signature alternative then excludes the second part. In the
+original representation h acts trivially by simplicity of the
+root one. For each g some translate avoids one on the six-block,
+so the same simplicity kills extensions as well.
+
+* Source depth
+:PROPERTIES:
+:ID: org:01a2812f-23aa-717e-a524-29853d981f0e
+:ADDED: [2026-12-16 Wed 16:27]
+:END:
+
+Directed statement and convention checks from shared cache text
+extractions. SHA-256 of each PDF matched its manifest entry.
+No full-source read or independent proof of imported results.
+The earlier [[file:../C1711/odd.org][odd note]] supplied source locators.
+
+- arXiv:1912.11942, Definitions 3.1.11(2), 3.5.4–5, 3.5.8, 5.2.6,
+  Constructions 5.3.6, 5.4.6, opening of 5.8.3, Lemmas 5.6.2,
+  5.9.2(3), B.4.4, Propositions 5.8.6 and B.4.3.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+- arXiv:1411.7661, Frobenius, rec and HT conventions, §2.1.1,
+  Theorem 2.1.2 and opening restrictions of §2.2.
+  =3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879=
+- arXiv:2108.06998, Proposition 2.3.3.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- arXiv:math/0306052, p. 2 convention and Theorem 5.
+  =187b6c75119b91a46ca88d8dd3c608ae1fb44059bce47abbefe272295976ebb0=
+- arXiv:1409.0767, §2.1 opening, Propositions 2.7, 3.4, 4.2,
+  Remark 3.5.
+  =37e4ccc0ce8731ee21a3fd8c189c500a48b96d0c06beb87e895b3b1cf5a3b74d=
+- arXiv:1204.2969, field convention, Proposition 1.6, Theorem
+  1.10, Lemma 3.14, (39), Definition 4.5, Lemma 4.6 and
+  Corollary 4.8.
+  =dbd11f450840ecf3b33cec57b22b9bc37ff80d11da000c55743429a43c402676=
+- arXiv:0812.1684, opening of §6 and Theorem 10.6.
+  =f5f2e79d87532c9ac46389d7eb1606e0301eac0ba7c7972ab628e278e091ca3e=
