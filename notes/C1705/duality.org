@@ -1,0 +1,507 @@
+#+title: C1705 · Transverse Selmer groups and changes of conductor
+#+date: 2026-12-15
+
+* Setting and range of the test
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb6a8b025ce
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Use the data of [[file:../C1690/quadratic-base.org][the quadratic base]] for =sym5-fano-selmer=.
+Write \(k=\mathbf Q(\sqrt5)\), \(F=k(\sqrt{-33})\), \(c\) for CM
+conjugation, \(p=29\), \(\kappa=\mathbf F_p\),
+\(M=T/p=\operatorname{Sym}^5 E[p](-2)\) for 176c2. Use the alternating
+perfect pairing into \(\mu_p\). Work at depth one with the product
+pushouts and integral local conditions of [[file:resultant.org][the resultant proof]].
+The assertions about projected graphs assume its comparison hypotheses.
+A nonzero coordinate in \(\mathcal O/p\), even of positive uniformizer
+valuation, stays nonzero after some additive projection to \(\kappa\).
+Use one such projection throughout a calculation.
+
+Take r anti-invariant degree-p ray labels \(\chi_i\), with one chosen
+conjugate pair over each distinct completely split \(Q_i=1\bmod p\).
+All labels split at p. Use one of the following two configurations.
+
+- \(r=2\), with a single unipotent block of length six on M at
+  each mark, hence one finite coordinate apiece.
+- \(r=1\), with elliptic Frobenius of order three or five and
+  determinant one, hence a semisimple fixed plane on M. The
+  exponents \(\pm1,\pm3,\pm5\) give exactly two fixed dimensions.
+
+Some arguments first use mutually splitting labels, meaning that
+the *other* character vanishes at the entire local group of each
+marked place. We will enforce this by adding auxiliary conductors.
+There may then also be split pairs on which one of the characters
+ramifies and M has no fixed vector. Use Z for the compositum of the
+ray fields, with \(\Gamma=\prod_i\langle\sigma_i\rangle\) and c acting
+by inversion. In the mutually splitting calculation allow decomposition
+at an added acyclic pair to involve several labels.
+
+At ordinary good places use the unramified local subspace. At p use
+the reduction U of integral finite cohomology. It is its own
+annihilator by the rank and torsion argument of [[file:../C1690/upper.org][the coefficient
+calculation]]. The torsion crystalline condition on the graph pairs
+to zero with U by [[file:resultant.org][the product argument]], hence lies in U.
+At fixed exceptions away from p residual cohomology is zero here.
+For clarity, at 2 the completed F contains i and the unramified
+quadratic extension with ramification index two, as in
+[[file:../C1677/exponent.org][the old check]]. At 11 the residue degree is one and over F
+the Tate inertia parameter is multiplied by two. At 3 the new
+residue degree is two, and none of \(-1,8/3,-31/9\) is
+\(\pm4\bmod29\). At 5 neither sign of 6 occurs among
+\(-3,18/5,57/25\bmod29\). This covers residue degrees one and two.
+At the added old support use the order-seven scalar from
+[[file:../C1704/cost.org][the corrected choice]]. Acyclicity persists in a p-extension
+by the fixed vector lemma for p-groups and local duality.
+
+* The two transverse spaces
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb5b2ee144b
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+At a marked place choose tame \(\tau\) mapping to its ray generator
+and a Frobenius \(\phi\) mapping to one in the ray group. For M
+the cocycle coordinates are
+\[
+ H^1(F_v,M)=U_v\oplus V_v,\qquad
+ U_v=M/(\phi-1)M,\quad V_v=M^{\phi=1}.
+\]
+These are respectively the value on \(\phi\) modulo coboundaries
+and the value on \(\tau\). The transverse condition is zero first
+coordinate. Equivalently it is the kernel of restriction to the
+totally ramified local degree-p ray field. Indeed inertia then
+evaluates on \(\tau^p\), and a Frobenius as chosen still generates
+the unramified quotient. Both summands are maximal isotropic for
+the symmetric local Tate form. For the transverse summand its
+cocycles are the same tame character times invariant vectors.
+The square of this character vanishes by graded commutativity.
+Unramified isotropy follows from cohomological dimension one,
+and duality gives the dimension assertion.
+
+Let \(S_{\rm tr}^\pm\) be the two c-parts of residual Selmer over F
+using transverse conditions at all active pairs and the previous
+conditions elsewhere. Write \(S_f^\pm\) for the version using finite
+conditions there. The plus part of the latter comes from k, the
+minus part from the quadratic twist over k, by index-two restriction.
+The same statement holds for transverse conditions using one place
+of k per conjugate pair. Local Tate invariants are preserved under
+transport between the conjugate places. In either sign the local
+pairing is twice that on one copy. In particular signs pair with
+themselves.
+
+In sign \(\eta\) write \(b_\eta\) for the dimension of the strict
+kernel of the finite marked evaluations and \(r_\eta\) for their
+rank. Then
+\[
+ \dim S_{\rm tr}^\eta=b_\eta+\operatorname{nullity} C_\eta
+\]
+for an alternating matrix \(C_\eta\) of size \(2-r_\eta\).
+Indeed the marked image of classes relaxed there is its own
+annihilator by Poitou--Tate and self-duality elsewhere. Here and
+below we use the localization and strict-kernel dualities in
+[[https://www.numdam.org/item/AST_2006__310__R1_0.pdf#page=123][Nekovář, Selmer complexes, §§5.1.4 and 5.1.6]], as in the
+coefficient calculation. Write U,V for the two-dimensional finite
+and transverse sums in this sign, A for the intersection of the
+relaxed image with U. Projection onto V gives \(A^\perp\).
+The residual map \(A^\perp\to U/A\) is alternating by isotropy,
+which gives the formula. Thus rank one always leaves an extra
+direction. At rank zero there is just one scalar to check by
+lifting a prescribed singular vector to a relaxed class.
+
+* The exact global obstruction when the norms vanish
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb4b97d4fda
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Assume mutual splitting for the active places. Let
+\[
+ R=\kappa[\Gamma],\quad X_i=\sigma_i-1,\quad
+ N_i=X_i^{p-1},\quad D=(\prod_i X_i)R.
+\]
+Assume the scalar class b over Z is unramified away from the places
+over w and p, satisfies the finite condition at p and \(N_i b=0\)
+for every i. The graph has these properties in the mutually split
+case by the primary norm calculation below. At w use the positive
+raising sign. This place splits in Z, and its unramified and
+singular coordinate spaces for M have dimension one apiece.
+
+By Shapiro identify b with a class for \(M\otimes R\) over F.
+One can invert the regular basis according to the transport
+convention. Vanishing of the norms identifies b uniquely with a
+class for \(M\otimes D\). Indeed D is their joint kernel and no
+subquotient of \(M\otimes R\) has global invariants, by restriction
+to Z and the full residual image there. Apply the cohomology
+sequence also to the image of the tuple of norms inside the direct
+sum of regular modules. The residual image stays full since the
+image over F is full and has no p-group quotient.
+
+On \(M\otimes D\) impose the full local condition at each active
+pair. In fact every local class becomes unramified over Z, as
+evaluation at \(\tau^p\) is \(N_i b(\tau)=0\). The other inertia
+factors contribute nothing since M is unramified and the action
+factors through tame p-inertia. Elsewhere away from p and w use
+the unramified condition or zero at acyclic places. At an
+unramified good place restriction to inertia detects the same
+condition after the injection into the regular module. At p take
+\(U\otimes D\), valid since p splits. At w allow the full space.
+The singular vector of b at w lies in D. Its coefficient on
+\(\prod X_i\) is the mixed moment, or the first moment when \(r=1\),
+up to the choice of generators. It is nonzero exactly when this
+vector generates D over R.
+
+The dual of D over \(\kappa\) is
+\(D^*=R/(N_1,\ldots,N_r)\), using the counting pairing on R.
+The annihilator follows by transposing each multiplication by
+\(X_i\), whose transpose is a unit times \(X_i\). Multiplication by
+\(\theta=\prod_i(\sigma_i-\sigma_i^{-1})\) identifies \(D^*\)
+with D as a \(\Gamma\)-module. It changes the c-action by
+\((-1)^r\). In particular the induced perfect form on D has
+transpose sign \((-1)^r\), since multiplication by \(\theta\)
+has that transpose sign. With one mark this is an alternating
+identification and it reverses the c-sign.
+
+Let \(\mathcal Z\) be Selmer for \(M\otimes D^*\), strict at the
+active pairs, unramified at w and with the dual conditions elsewhere.
+Its defining conditions are independent of w. Then
+\[
+ \text{some such global b has nonzero moment}
+ \quad\Longleftrightarrow\quad
+ \operatorname{loc}_w\mathcal Z=0 .                              \tag{1}
+\]
+Indeed the allowed singular image at w is precisely the orthogonal
+complement of this localization by Poitou--Tate. The image is an
+R-submodule, so contains a generator precisely when it is all D.
+This equivalence concerns global cohomology classes. Realization
+by a projected graph is a further condition.
+
+* How much of the obstruction moves with Frobenius
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb3c7c84e94
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Write \(\widetilde{\mathcal Z}\subset H^1(Z,M)\) for the image
+under multiplication by \(\theta\) and Shapiro. This is injective
+by the same invariants argument. The exact frequency of the right
+side of (1) within any fixed nonempty positive linear family of
+[[file:../C1704/density.org][C1704]] is
+\[
+                  p^{-\dim\widetilde{\mathcal Z}^{+}}.           \tag{2}
+\]
+Indeed at w the coefficient embedding is split as a vector-space
+map with trivial local action on the group-ring factor. Testing
+one place over w on the entire image suffices by \(\Gamma\)-stability.
+Above a k-Frobenius choose the lift s whose image in
+\(\Gamma\rtimes\langle c\rangle\) is c. All lifts outside \(\Gamma\)
+in that finite group are conjugate by \(\Gamma\) since p is odd.
+Conjugating does not change a prescribed union of linear conjugacy
+classes. The square evaluation on the unramified row sees the
+plus classes for this c, and vanishes on the minus classes by
+the sign computation of [[file:../C1677/dual.org][the dual test]] applied over
+\(Z/Z^{\langle c\rangle}\).
+
+For uniformity restrict the simultaneous affine calculation to
+\(G_Z\). Its elliptic image at every finite precision is full.
+Indeed the abelianization of each full elliptic image over F
+factors through determinant by perfectness of the special linear
+group. The abelian ray extension splits at p, whereas the
+cyclotomic p-part is totally ramified there. On the elliptic
+kernel, matrix units give the full evaluation on
+\(\widetilde{\mathcal Z}\), since central minus one kills the
+inflation kernel. Intersecting also with the two conjugate odd
+kernels does not reduce the image. The argument in C1704 applies
+with the \(6p\)-th power of a Frobenius at t, now in \(G_Z\).
+On the odd images its conjugation has p-power order by the
+six-cycle calculation and on M the scalar has order seven.
+Fixing the image in the ray group and the prescribed linear
+images therefore leaves uniform evaluations on the plus part
+by the factor-two square formula and Chebotarev. This proves (2).
+
+Here is a reduction of the test for frequency one to the base.
+The socle \(\widetilde{\mathcal Z}^{\Gamma}\) identifies, with
+its displayed c-action, with \(S_{\rm tr}\). Indeed in \(D^*\)
+the invariant line is the product of the powers \(X_i^{p-2}\).
+Its c-sign is \((-1)^r\), undone by \(\theta\). Taking invariants
+in cohomology gives the classes for this line by the same joint
+kernel argument as above. At each active place its inclusion
+kills exactly the transverse subspace. It kills tame values
+because the line is in \(X_i D^*\) and a primitive for the
+coboundary can be chosen Frobenius fixed for every invariant
+M-value. It preserves the unramified coordinate since \(\phi\)
+acts trivially on \(D^*\). Elsewhere the stated local conditions
+pull back unchanged.
+
+If \(S_{\rm tr}^{+}=0\), every \(y\in S_{\rm tr}^{-}\) admits r
+first-order lifts into the plus part of
+\(\widetilde{\mathcal Z}\), one per direction. To check this
+use \(U_i=(\sigma_i-\sigma_i^{-1})/2\) instead of \(X_i\).
+With \(d=\prod U_i^{p-2}\), take the two-dimensional submodule
+of \(D^*\) spanned by d and the monomial \(d/U_i\). In the
+embedding twisted by \(\theta\), the former has positive sign,
+the latter negative. The submodule is a unipotent extension
+with off-diagonal character \(\chi_i\). Lift y in the quotient
+to a positive class in this extension.
+
+Locally the lift can be taken transverse at the active pairs.
+Put zero on \(\phi\) and lift the invariant tame value along
+the indicated monomial. The tame relation holds since \(Q=1\bmod p\)
+and the norm of a length-two unipotent block is zero. Its image
+in the full \(D^*\) is a coboundary at that place, since both
+monomials are divisible by the local augmentation generator
+and the M-value is fixed by \(\phi\). At good unramified places
+unramified lifts exist by right exactness of coinvariants.
+At p the coefficient extension splits. These choices can be
+projected to the positive sign. The global obstruction in
+degree two is locally zero and pairs with the strict positive
+kernel by Poitou--Tate, a subgroup of \(S_{\rm tr}^{+}=0\).
+After lifting globally, differences from the local lifts come
+from the bottom M. Their local corrections modulo the prescribed
+bottom conditions are globally attainable, since the opposite
+Selmer obstruction is again \(S_{\rm tr}^{+}=0\). This uses a
+finite set containing p, all conductors and exceptions, with
+unramified cohomology outside it. Applying \(U_i\) to the lift
+recovers y in the socle and every other \(U_j\) kills it.
+Thus the lifts for a basis in all directions are independent.
+
+It follows that frequency one in (2) is equivalent to
+\(S_{\rm tr}^{+}=S_{\rm tr}^{-}=0\). In one direction the
+socle and lifts give this assertion. In the other direction
+a nonzero module for a finite p-group has nonzero invariants.
+This criterion uses the self-dual base conditions away from
+the marks. It explains how minus classes, invisible on the
+base at the positive moving places, can obstruct graph survival.
+
+* Auxiliary conductors and slopes
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb2c3f4a1be
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Fix w temporarily. We can add a new anti-invariant label \(\eta\)
+ramified at a fresh split pair over \(Q'=1\bmod p\), split at p,
+with prescribed \(\eta(\phi_i)\) at the chosen original places.
+It can be split at any further finite set disjoint from the active
+pairs. At \(Q'\) require determinant one and elliptic order seven
+modulo p. The six exponents give all nontrivial seventh roots.
+Require also that the odd six-block avoid these six values.
+
+Here are details about simultaneous choice. The class number h
+of F is prime to 29. By the order-four character projectors on
+the 29-part and restriction and norm it suffices to check the
+quadratic subfields. The real one has Minkowski bound below two.
+For discriminant \(-132\) the bound is below eight and even
+\(\sum_{j\le7}\tau(j)<29\). For \(-660\) it is below seventeen.
+Among primes through 16 the primes 2,3,5,11 ramify, 7 is inert,
+and only 13 can split. Thus the number of ideals of norm at most
+16 is at most 17. For each chosen place v take a generator of
+\(v^h\) and divide it by its conjugate. These ratios are
+independent modulo p-th powers over \(F(\mu_p)\) by valuations
+at the chosen places, with no interference from other conjugate
+pairs. Bases at p also have ramification index prime to p.
+Adjoin their p-th roots, prescribing the Kummer symbols for
+the active primes and zero for the required splitting. The
+anti-invariant residue log at the new pair then gives the
+desired unramified values by the principal idele relation,
+up to the fixed nonzero factor h and the Artin convention.
+Unit ratios are roots of unity of order prime to p. One can
+work over the normal closure by extending the prescribed
+element and choosing a prime representing it.
+
+This solvable prescription leaves the full special linear
+elliptic image available. To avoid the six forbidden roots on
+the odd side multiply the chosen Frobenius representative by
+a power of the primitive inertia at t. The radical list can
+include t for old splitting. Taking p-th powers of the tame
+generator fixes the radical prescription, since the local Kummer
+extension has exponent p and the cyclotomic base is unramified.
+This still gives the full primitive orbit since p does not divide
+\(t^6-1\).
+For each nonzero forbidden root a the polynomial
+\(\det(a-\operatorname{diag}(z^{t^j})_{j=0}^5 g)\)
+has nonzero constant term and degree at most
+\((t^6-1)/(t-1)\). The six polynomials cannot cover the
+\(t^6-1\) choices. Chebotarev gives arbitrarily many such
+places outside the exceptions for this fixed w. In particular
+M and its dual have zero local cohomology there. The basic
+operator \(P_{Q'}(1)\) is a unit on the retained product by
+[[file:resultant.org][the reciprocal resultant]] and residual localization. Here the
+auxiliary place stays in the original good localization. All
+labelled cycles first push to the original levels, so the
+same projection applies. This use of the unit only needs
+the localizations for the one chosen w.
+
+For two marks replace \(\chi_i\) by \(\chi_i+\eta_i\), using
+distinct fresh conductors and imposing
+\[
+ \eta_i(\phi_i)=0,\qquad \eta_i(\phi_j)=-\chi_i(\phi_j)
+                       \quad(j\ne i).
+\]
+The new active pairs split mutually. Their transverse conditions
+are independent of the possible Frobenius choices even without
+the first equality. Changing the lift adds an invariant vector
+in the finite quotient, zero since the single Jordan block has
+length greater than one.
+
+For one mark use \(\chi+\eta\) with arbitrary \(\eta(\phi)\).
+This varies the transverse summand by the corresponding scalar
+shear from \(M^{\phi=1}\) to \(M/(\phi-1)M\). Here this map is
+an isomorphism. With the local duality normalization it is a
+nondegenerate alternating form, since the alternating coefficient
+pairing restricts perfectly to the fixed plane and the unramified
+and tame scalar characters pair perfectly. The same holds in
+either sign after summing the conjugate pair. In particular if
+\(S_f^-=0\), its transverse obstruction is nonzero for exactly
+one slope, where the alternating matrix of size two is zero.
+More generally a slope with \(S_{\rm tr}^-\ne0\) exists unless
+\(b_-=0,\ r_-=2\). The same statement holds for the plus sign.
+
+* Why the actual graph transports
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb1250fcbe7
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Write \(P_i(Z)\) for the operator giving the primary norm, with
+a factor \(Z^{s(a)}\) in the expansion of [[file:../C1699/norm.org][C1699]]. Choose
+signs of the shift evaluations \(d_{ji}\) so that, in the
+group-ring sum with weights \([\gamma]\), forgetting i acts by
+\[
+                   P_i\left(\prod_{j\ {\rm retained}}
+                                 [\sigma_j]^{d_{ji}}\right).
+\]
+Thus \(d_{ji}\) is evaluation of label j at conductor i up to
+the fixed transport sign. The same sign is used for every j
+at i. This formula follows by summing the partial norm on
+every remaining label and reindexing each translated summand.
+It works for any number of distinct conductors. When several
+are forgotten, first project every discarded variable to one.
+Their shifts then disappear and the resulting operators multiply.
+All identities hold on global classes after restriction to the
+full compositum, injective on base classes by vanishing invariants.
+After a quotient of the labels, the class at the identity is the
+corestriction from the full compositum to the new field,
+as seen by summing the kernel translates. At good places the
+unramified condition is preserved under corestriction, by the
+inertia restriction formula. At p the extensions split.
+
+Write \(\lambda\) for the fixed product pushout including the
+additive projection, b for its original classes, and \(b_0\)
+for the unmarked edge before pushout. We use \(b_0^\mu\) for
+its image under \(\mu\). Precompose \(\lambda\) on every expanded
+graph by the inverses of the added basic operators \(P_A(1)\).
+These commute with all other operators. By the resultant argument
+\(\mu P_i(1)=0\) for every active i and every Galois map \(\mu\)
+to M, including maps precomposed by any of these operators.
+At the new labels every single norm is zero for the combined
+graph. Indeed forget both conductors of the corresponding label.
+The active conductor has trivial surviving shift by mutual
+splitting, so its operator kills the pushout.
+
+Let z be the original descended first or mixed derivative,
+with positive label weights as above. Write \(P'_i=P_i'(1)\).
+The corresponding derivative after adding conductors is
+\[
+ \begin{array}{ll}
+ r=1:& z'=z+d_{A1} b_0^{\lambda P'_1},\\[2mm]
+ r=2:& z'=z-ab\, b_0^{\lambda P'_1 P'_2},\qquad
+           a=d_{21},\quad b=d_{12}.
+ \end{array}                                                     \tag{3}
+\]
+In the first line A is the auxiliary label. Forgetting it first
+gives z by normalization since the original augmentation is zero.
+The term carrying its log instead forgets the original label
+and differentiates its norm, giving the displayed correction.
+
+For the second line write A,B for the two auxiliary labels.
+Expand \((\chi_1+\eta_1)(\chi_2+\eta_2)\) in the weight.
+The original term gives z since all lower coefficients on
+the active pair vanish. Indeed each one-variable projection
+is a norm with zero constant acting on a singleton of zero
+augmentation. In the term on A and 2, forgetting 1 and B
+gives \(P_1\) with derivative only in direction 2, of factor a.
+The surviving A derivative of the remaining pair, after
+forgetting 2, contributes \(d_{A2}=-b\) times \(P'_2\)
+on the zero-label sum at A. Derivatives landing on \(P_B\)
+instead meet the zero augmentation from 2. Thus the coefficient
+is \(-ab\). The term on 1 and B gives \(-ab\) by exchanging
+the indices. The term on A and B differentiates both forgotten
+active operators, contributing \(ab\). The undifferentiated
+auxiliary operators cancel the normalization in every term.
+This proves (3), including independence of z' from the fresh
+conductors at a fixed slope.
+
+If w detects a finite class over k, every ordinary correction
+has singular coordinate zero by reciprocity. Indeed the
+unmarked pushout is unramified even at the original marks.
+The other places pair to zero by the local checks above.
+Thus any nonzero original singular moment at such w survives
+in (3). The same holds without the detection hypothesis if
+the displayed derivative correction vanishes. For the exact
+scalar norm equations the fixed plane contributes a double
+root and the unipotent block a sixth power, hence the derivative
+vanishes. In that assertion one needs the exact equations on
+the classes or on their singular coordinates, not only the
+unshifted operator identity.
+
+* Varying the curve and the old local cost
+:PROPERTIES:
+:ID: org:01a27cb1-3647-708d-a49c-eeb0205e9f9b
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+For the finite argument let \(S(k)=H^1_f(k,V/T)\) with image
+conditions and \(B_n\) the kernel on \(S(k)[p^n]\) of the
+two marked finite coordinates. For the one-plane version use
+both finite coordinates at that mark. Assume the same local
+hypotheses away from a fixed set E of old exceptions outside p.
+The only possible new inertia of the descended class at marked
+rational primes lies at the selected k-places. Indeed the integral
+product is unramified at all those places before descent by
+purity at the original levels. Inertia at the sibling places
+is unchanged. Hence one tests over k without doubling the
+number of coordinates. For the present data this also tests the
+5-twist since \(S(k)=S(\mathbf Q)\oplus S(\mathbf Q,\chi_5)\)
+by index two and compatibility of image conditions.
+
+Use \(A=V/T\) and suppose rational degree-one local cohomology
+at E vanishes as in [[file:../C1690/finite-moment.org][the finite argument]]. Then the local image
+of \(B_n\) lies in \(H^0(k_u,A)/p^n\) via the connecting map.
+Only the plus projection of the graph at the places of F over
+u pairs with this image, or the analogous signed projection when
+testing a twist. This follows by averaging over c and compatibility
+of the local invariants with corestriction. Write C for any fixed
+joint space of allowed projected graph localizations at E after
+corestriction and additive scalar projection. Define
+\[
+ B_n^0=\{y\in B_n:\ \sum_{u\in E}\operatorname{inv}_u
+                (y_u\cup h_u)=0\ \text{for every }h\in C\}.
+\]
+This is exactly the subspace with no old contribution given C.
+It may be larger than the strict old kernel if the local spaces
+are restricted or coupled. With arbitrary independent local
+conditions it is the strict kernel by perfect duality. The least
+uniform old exponent b for this information is the p-exponent
+of \(B_n/B_n^0\), at most the largest p-exponent of
+\(H^0(k_u,A)/p^n\). Thus local acyclicity is sufficient only.
+Allowing a positive old cost changes the required precision.
+
+Under the affine and linear independence assumptions of C1704
+the density bound there becomes \(1/|p^{D_0}B_n^0|\) with
+\(D_0=\lfloor d/e\rfloor\). This is the same argument applied to
+the fixed subgroup, since the old sum vanishes identically on it.
+For example density greater than \(1/p\) kills \(B_n\) by
+\(p^{D_0+b}\). A rank conclusion needs \(D_0+b<n\). The same
+signed calculation over a different curve requires its own
+image and local checks. A large sufficient b by itself does not
+prove cancellation.
+
+In the residual deformation test with other old local conditions,
+take ray splitting at E and impose old graph subspaces
+\(H_u\otimes D\), stable under conjugation as a family. The
+dual uses \(H_u^\perp\otimes D^*\). Formula (1) and the socle
+calculation then use \(H_u^\perp\) in the base obstruction.
+The first-order lifting argument needs the *opposite* positive
+Selmer kernel, using \(H_u\). Equating these tests without
+self-duality would be unjustified.
