@@ -1,0 +1,179 @@
+#+title: C1774 · Which parts of a quantum state must a verifier see?
+#+date: 2026-12-16
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a2804d-6736-733d-98db-7896c79a6acb
+:ADDED: [2026-12-16 Wed 12:21]
+:END:
+
+Private proof report. Zero external papers read at full text for this derivation.
+See [[file:literature.org][the separate source audit]] for its own depth and scope. No priority verdict.
+Local comparison, partial, ame_lu TeX at 63d3e194c, sections
+03a-marginal-verification (support model, character proof) and
+C-marginal-verification (weights, setting count and arbitrary AME proof).
+Private inputs, partial, [[file:../C1769/report.org][C1769]] and [[file:../C1771/report.org][C1771]], AME and binary comparison sections.
+
+The scalar all-budget formula alone follows quickly from the existing
+paper by [[file:comparison.org][conditional thinning]]. The stronger questions are which collections
+of supports work, and what a verifier gains from arbitrary outcomes and
+false alarms. These give two linked results. The first needs no stabilizer
+structure for achievability. The second needs no AME assumption.
+
+* The two halves give a finite formula
+:PROPERTIES:
+:ID: org:01a2804d-6736-733d-98db-789574b905fd
+:ADDED: [2026-12-16 Wed 12:21]
+:END:
+
+Let ψ be any pure AME on n=2m sites of dimension q, m,q≥2. Write B,C
+for two halves. Each setting tests the entire opposite half together
+with R in its own half, R nonempty. It accepts the support of the
+target reduction, extended by identity. Write w(R) for unconditional
+weights on these settings, adding repeated settings. For R a full half
+either label just tests ψ. Define
+\[
+ h(U)=\sum_{R\subseteq U} w(R),\qquad
+ b=\max_{|U|=m-1} h(U)
+\]
+where U ranges over the entire n-site set. On ψ⊥ the average pass
+operator has norm at most b. For a stabilizer AME it equals b for
+every choice of weights and sizes. Hence the gap is then exactly 1−b.
+This includes the weighted result of ame_lu when every R is a singleton.
+
+Proof. On either half the products of an orthonormal matrix basis with
+identity distinguished, applied to ψ, give an orthonormal vector basis
+by maximal mixing. A setting on side B passes precisely the span of
+basis words with footprint F disjoint from R. Inclusion follows by
+acting on the unobserved sites. Both ranks are q^{2(m−|R|)} by Schmidt
+decomposition. On ψ⊥ the B contribution X is therefore diagonal with
+values x_F=h(B∖F) on nonempty footprints. Similarly the C contribution
+Y has values y_G=h(C∖G). No simultaneous basis is needed.
+
+If |F|+|G|≤m, the two spaces are orthogonal by maximal mixing and zero
+trace. Otherwise the union of the two complements has size at most m−1,
+so x_F+y_G≤b. Thus the spectral subspaces X>s and Y>b−s are orthogonal.
+Integrate the inequality between their projection sum and I from 0 to b.
+Both operators have spectrum in [0,b], giving X+Y≤bI, also clear at b=0.
+
+For a stabilizer target over q=p^e take U attaining b and D=U complement.
+The stabilizers on D have size q² since the reduction has rank q^{m−1}
+and is the normalized projector of that subgroup. Every nonidentity
+element has full footprint D by maximal mixing on m sites. Split one
+such element into B and C factors. Each factor acts nontrivially and
+has trace zero. Applying the B factor to ψ gives the same orthogonal
+word, up to phase, as applying the inverse C factor. In the local Pauli
+bases it passes precisely the settings R contained in U. This proves
+equality, including zero weights.
+
+* A sparse nested list for all budgets
+:PROPERTIES:
+:ID: org:01a2804d-6736-733d-98db-789469239343
+:ADDED: [2026-12-16 Wed 12:21]
+:END:
+
+For k=m+r, 1≤r<m, put t=m−r. On each half take a circular ordering.
+Start a length-r interval at each site, with uniform weight 1/n over the
+two circles. The same list of starting positions works as r increases.
+For a proper subset of i sites on a circle the number of included
+intervals is at most max(0,i−r+1), by breaking into runs. Across both
+halves with i+j=m−1 the total is at most m−r=t. The formula gives gap
+at least k/n. A traceless one-site unitary gives an orthogonal word
+passing whenever its site is missed. Averaging over sites caps any
+perfectly complete randomized test of support at most k at k/n.
+At k=n use one global test. At k≤m full rank makes every perfectly
+complete local rejection effect vanish.
+
+More generally group adjacent sites into blocks of size d dividing
+both m and r. Use the same rule on M=m/d blocks per half, with interval
+length r/d. There are L=n/d settings. A set of m−1 sites contains at
+most M−1 full blocks. The preceding count bounds the number of passing
+settings in the formula by a=t/d. Each site is omitted exactly a times.
+Thus d=gcd(m,r) always gives an optimal list of size n/d.
+
+Delete any f<L settings and sample survivors uniformly. The new pass
+norm is at most min(1,a/(L−f)), by positivity before renormalization.
+For the worst deletion this is sharp for every AME. First remove settings
+containing a fixed site, then any others. A one-site error there passes
+all a omitted-site settings still retained, or all survivors if fewer.
+Thus the worst gap is max(0,1−a/(L−f)). A deletion of settings leaves
+the physical sites available.
+
+* When r divides m the entire setting tradeoff follows
+:PROPERTIES:
+:ID: org:01a2804d-6736-733d-98db-7893097b43e1
+:ADDED: [2026-12-16 Wed 12:21]
+:END:
+
+For a stabilizer AME, r|m, 1≤r≤m, set a=m/r−1 and L=n/r. The best
+perfectly complete gap using at most s≥1 supports of size ≤k is
+\[
+ \min\{k/n,\ \max(0,1-a/s)\}.
+\]
+For r<m use d=r above. Each interval is a single block. Any a blocks
+fit into m−1 sites, and no a+1 do. Hence the pass norm is the sum of
+the a heaviest weights, including zeros. Any s≤L settings uniformly
+weighted attain the second branch. For s≥L use the whole list.
+For r=m a single global test suffices.
+
+Conversely on a support of size ≤m+r the local stabilizer subgroup has
+at most 2er independent prime-field constraints by the marginal rank
+formula (none at size ≤m). Any a settings contribute fewer than 2em
+constraints. There is a nontrivial global character trivial on them.
+It passes all their marginal projectors, hence any perfectly complete
+effects there, since those effects must be identity on the reduction's
+range. Take the heaviest min(a,s) settings. This also gives the upper
+bound with a=floor((m−1)/r) for other r, without asserting attainment.
+
+* A support game for any stabilizer code
+:PROPERTIES:
+:ID: org:01a2804d-6736-733d-98db-78925ed669dd
+:ADDED: [2026-12-16 Wed 12:21]
+:END:
+
+Let P be a stabilizer code projector of positive codimension on a finite
+prime-power system, with nonempty allowed family H of subsets. The null
+is any density matrix supported on P. Alternatives satisfy Tr(Pσ)≤1−δ,
+0≤δ≤1. For each nontrivial syndrome χ of the stabilizer and S in H put
+D(S,χ)=1 if χ is nontrivial on the subgroup supported in S, else 0.
+Let v be the value of this finite zero-sum matrix game with rows maximizing.
+The following claims allow arbitrary finite POVMs for which each outcome
+effect is supported on some allowed S, even different S for different
+outcomes. Classical postprocessing of such transcripts is free.
+
+1. Sample S from an optimal row law, then reject on any nontrivial local
+   syndrome. The rejection operator is diagonal in global syndrome
+   sectors and is at least v(I−P). Thus its binary observation dominates
+   Z(δv) for every pair, where Z(p) always accepts the null and detects
+   the alternative with probability p. Thin detections for each fixed pair.
+2. Take the null ρ₀=P/Tr(P). Use an optimal column law to mix normalized
+   nontrivial syndrome projectors into τ. Put σ₀=(1−δ)ρ₀+δτ. This same
+   pair works against every transcript in the class. Indeed a normalized
+   syndrome projector has the same S reduction as ρ₀ whenever D=0.
+   In the character sum for the normalized projector, partial trace kills
+   every term outside the local subgroup and the remaining coefficients
+   are identical. The other reductions are positive. Therefore
+   \[
+       (\sigma_0)_S \ \ge\ (1-\delta v)(\rho_0)_S
+       \qquad(S\in H).
+   \]
+   Every transcript law Q₁ dominates (1−δv)Q₀ entrywise. After acceptance
+   by Z use Q₀, and after detection use the normalized residual. At δv=0
+   the two laws agree. This proves the converse for all outcomes together.
+
+Consequently the minimax detection probability at false-alarm cap α
+uniform over the null is α+(1−α)δv. Randomly declare detection with
+probability α on acceptance. With N independent copies under either
+hypothesis the value becomes 1−(1−α)(1−δv)^N. Use OR for the lower
+bound. Tensor the displayed positive inequalities for the upper bound,
+one allowed subset per copy per leaf, even for joint leaf effects.
+Nothing here asserts a bound on coherent queries lacking that support
+condition. A pure specified codeword in a larger code changes the null.
+
+One consequence is that even the setting tradeoff above holds for the
+entire ROC after replacing v by the displayed optimal gap. Choose a
+family of at most s permitted supports first, then allow any transcript
+using it. Optimize the game value over those families. The least
+favorable pair can depend on the chosen family. For the unrestricted
+size-k family on any AME, the C1769 one-site mixture already works
+uniformly for k>m. For k≤m the normalized complement is indistinguishable.
