@@ -1,0 +1,77 @@
+#+title: C1745 · Positive equality under less-noisy comparison
+#+date: 2026-12-16
+
+* A one-letter obstruction with converse
+:PROPERTIES:
+:ID: org:01a27fea-defd-71fa-b1cd-0f4c809ff318
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+Use the finite alphabet setting of [[file:../C1743/report.org][C1743]]. For A≤B the following are equivalent.
+
+1. Some finite cut has x_A=x_B>0.
+2. Some V-X gives I(V;A)=I(V;B)>0 at one use.
+3. There are two input laws p,q with pA≠qA for which the function
+   F(r)=H(rB)−H(rA) is affine along [p,q].
+4. Such a positive tie occurs with just one input letter on each side,
+   conditionally iid given a fair bit.
+
+The question is existence. This does not prescribe the tied value or
+other coordinates of the profile.
+
+From 1 to 2. Let V be the A observation of the right block. Sandwich
+I(V;A(left))≤I(V;B(left))≤I(B(right);B(left)). Both endpoints agree.
+Choose a minimal subset S of left coordinates whose A observations
+retain the whole positive information with V. Replacing just one of
+those outputs by B cannot improve it, by tensorization and the upper
+bound using all B outputs on the left. Remove that position instead
+and information strictly drops by minimality. By the chain rule the
+conditional information in that position given the other A outputs
+is therefore positive on average, and unchanged by replacing A with B.
+The difference has fixed sign for each conditioning value. At a value
+with positive information this gives 2 under the conditional input law.
+Minimality matters when the original block contains repeated evidence.
+
+From 2 to 3. F is concave by the definition of ≤. Equality of the two
+informations gives Jensen equality for the mixture of conditional input
+laws. Take any two positive-weight components with distinct A outputs,
+which exist by positivity. Grouping them first in Jensen forces equality
+for that interior mixing weight. A concave function meeting its chord
+at an interior point is affine on the segment.
+
+From 3 to 4. Given a fair bit, use respectively p or q independently
+on each side. For either observation V of the other side, the conditional
+input laws remain on the segment. Affinity gives equality when switching
+one output at a time. The two A outputs are dependent: for an output
+event with different probabilities the two indicators have covariance
+one quarter of the squared difference. This proves positivity and 4
+implies 1 directly.
+
+* Effective check and scope
+:PROPERTIES:
+:ID: org:01a27fea-defd-71fa-b1cd-0f4b79013400
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+For rational channels substitute r=(1−t)p+tq, z=q−p into
+\[
+ \sum_j (zB)_j^2/(rB)_j=\sum_j (zA)_j^2/(rA)_j .
+\]
+Require the identity for 0<t<1 with terms identically zero omitted.
+Each denominator either vanishes on the whole open segment or is
+strictly positive throughout. This is exactly F''=0 up to a factor.
+Split on supports, clear denominators and equate polynomial coefficients.
+Together with pA≠qA this is an existential real feasibility problem.
+A strict inequality on all informative single-letter experiments thus
+precludes a positive tie even at arbitrary finite block lengths.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27fea-defd-71fa-b1cd-0f4a72aa59fd
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+The same segment criterion works for a chain of observations tied at
+positive information by testing its two extremes. For any finite family
+with a least and a greatest member this follows by sandwiching, even
+with incomparable middle members. Separate pair witnesses need not
+supply the same segment. Simultaneous equalities lacking common extremes
+and prescribed tied values remain outside this argument. Check earlier
+strict tensorization and equality results before asserting priority.
