@@ -1,0 +1,180 @@
+#+title: A projected graph test without a uniform denominator
+#+date: 2026-12-15
+
+* Optimize only what enters reciprocity
+:PROPERTIES:
+:ID: org:01a27ca0-390c-7377-92f3-dbcb95516f9a
+:ADDED: [2026-12-15 Tue 19:13]
+:END:
+
+Use the fields and vanishing of the exceptional cost in
+[[file:../C1690/quadratic-base.org][the corrected data]]. Fix an admissible pair at depth n
+throughout. Write \(p=29,\ m=en,\ R=\mathcal O/\varpi^m\).
+Vary the positive-sign raising place w at exact depth m.
+All assertions use the packet, model and local hypotheses
+of [[file:../C1699/2026-12-15-report.org][the comparison]]. Use the exact integral odd tests N.
+The receiver below is the detected coefficient module
+of [[file:../C1677/law.org][the simultaneous law]], at this w,
+\[
+  P_w=U/(J,\varpi^m)U .
+\]
+Use zero if the detected block is empty. On the detected
+block all functionals \(P_w\to R\) give global coefficient
+maps. In particular they intertwine both marked Hecke
+actions by [[file:../C1699/split.org][cyclicity at the preassigned primes]].
+This assertion does not require a prescribed value on an
+extending class.
+
+For \(f\in N\) take the inertia restrictions of the odd
+contractions of the graph translates at w. On the fixed
+residue-one part project to \(P_w\), in its chosen tame
+coordinate. Form the mixed sum with weights
+\(\log_1\gamma_1\log_2\gamma_2\). Call the resulting vector
+\(v_w(f)\). Equivalently first take the global packet
+quotient with coefficients \(T_R\otimes_R P_w\), then the
+mixed restriction. The detected factor is a summand before
+this operation by the integral trace-lattice argument.
+All operations here can be read after each functional to
+R, which avoids any claim about commuting cohomology with
+nonflat base change.
+
+Define \(a_w\) to be the least nonnegative integer for which
+\(\varpi^{a_w}v_w(N)=0\). Thus \(0\le a_w\le m\). The
+optimal scalar singular values, allowing f and the
+coefficient functional to vary at this w, fill exactly
+\[
+                    (\varpi^{m-a_w})\subset R .
+\]
+Indeed take an image element of maximal order, send it to
+\(\varpi^{m-a_w}\) on its cyclic submodule and extend by
+self-injectivity over R. The other inclusion is immediate.
+In a presentation of \(P_w\) this is an order computation,
+not divisibility in a free cover. A nonzero vector divisible
+by \(\varpi\) can still suffice.
+
+For each such choice apply the *same* map to all labels
+and both singleton graphs. The scalar norm identities
+hold by [[file:../C1699/norm.org][the common-level calculation]]. Thus the double
+derivative descends exactly as in [[file:../C1690/two-place.org][the criterion]], even
+though its component values may have no prescribed
+definite formula. The mixed restriction is its singular
+coordinate. Changing log origins contributes zero by the
+norm relations. Local purity and the integral crystalline
+argument are unchanged, since the output is an actual
+global coefficient map on the same original cohomology.
+The parameters f and the coefficient map may vary with w.
+No comparison of the descended classes for different w is
+used. In particular, if the definite content has valuation
+c, the guaranteed law yields
+\(a_w\ge\max(0,m-h_0-c)\), while the optimal test uses
+\(a_w\) itself.
+
+* Independence of the residual odd image
+:PROPERTIES:
+:ID: org:01a27ca0-390b-738f-8bfb-83fe57d7a880
+:ADDED: [2026-12-15 Tue 19:13]
+:END:
+
+There is a useful strengthening of [[file:../C1677/dual.org][simultaneous evaluation]].
+Let K be the elliptic kernel modulo \(p^{n+1}\) in \(G_F\),
+where F now denotes the corrected CM field, and let r
+be the residual auxiliary six-block. The group r(K) has
+no nontrivial p-group quotient.
+
+Indeed it contains the tame generator
+\(D=\operatorname{diag}(\xi^{t^i})_{0\le i<6}\)
+of order \(t^6-1\) from [[file:../C1677/affine.org][the affine argument]], since
+the elliptic action is unramified there. For any invertible
+matrix g over the algebraic closure of the residue field,
+the polynomial
+\[
+       \det(Z-\operatorname{diag}(z_i)g)
+\]
+is separable in Z over the rational function field in
+the six variables. It is monic and has degree at most one
+in each variable. By Gauss's lemma a repeated factor
+would have to be independent of every variable. Setting
+all variables to zero forces such a nonconstant factor
+to be divisible by Z, impossible by the nonzero constant
+term in Z. No irreducible factor is inseparable since
+the degree is less than p. Thus its discriminant is a
+nonzero polynomial, of total degree 30 by scalar dilation.
+The [[file:../C1677/square.org][finite torus interpolation]] therefore gives j for which
+\(D^jg\) has simple spectrum. For \(g\in r(K)\) this
+element has order prime to p, as does D. Thus every g is
+a product of two elements killed by any p-group quotient.
+
+Consequently every continuous additive p-primary evaluation
+map on K has the same image on \(K'=K\cap\ker r\).
+Indeed the quotient of the two images factors through r(K).
+The subgroup \(K'\) is normal in \(G_k\) by conjugate
+duality of r and normality of K. This proof only uses
+the residual odd representation. It does not permit
+arbitrary higher odd congruence prescriptions.
+
+* A density bound with exact dependence on the kernel
+:PROPERTIES:
+:ID: org:01a27ca0-390b-738f-8bfb-83fd039195a5
+:ADDED: [2026-12-15 Tue 19:13]
+:END:
+
+Let \(S=H^1_f(\mathbf Q,V/T)\) with the image conditions of
+[[file:../C1690/finite-moment.org][the finite argument]]. Let B be the kernel of the pair of
+marked evaluations on \(S[p^n]\). Fix any nonempty union
+of conjugacy classes of \(G_k/K'\) satisfying the good
+positive-sign raising prescription from [[file:../C1677/dual.org][the dual test]],
+including the odd avoidances. This is a finite condition
+and such a class exists by the square argument. Use relative
+prime density among the corresponding k-primes, omitting
+finitely many exceptions and degree greater than one.
+There is a single place w of F over each such inert k-prime.
+For \(0\le d<m\), set \(D_0=\lfloor d/e\rfloor\). Then
+\[
+ \overline{\operatorname{dens}}\{w:a_w\ge m-d\}
+                  \ \le\ \frac1{|p^{D_0}B|}.                 \tag{1}
+\]
+The upper density is relative to this prescribed family.
+In particular it need not be assumed that graph survival
+itself is a Chebotarev condition.
+
+To prove this, the restriction of B to F is injective by
+degree four. Evaluation on K surjects onto
+\(\operatorname{Hom}(B,T/p^n)\) by the matrix-unit argument
+of the dual test. Explicitly the central elliptic minus
+identity kills the inflation kernel, and the image is six
+copies of a submodule of the finite dual with zero
+annihilator, hence the whole dual. The preceding independence
+argument gives the same surjection on \(K'\). Fixing a
+representative s for a prescribed coset, replace it by hs
+with \(h\in K'\). The coefficient of the last monomial
+in the localization at \((hs)^2\) changes by twice the
+last evaluation on h, since the positive elliptic action
+of s on that line is one modulo \(p^n\). Thus for a
+uniform lift the resulting functional
+\(\lambda_w:B\to\mathbf Z/p^n\) is uniform. It suffices
+to retain the finite joint affine image of generators of B.
+The event that the functional kills a given subgroup is
+conjugacy invariant, since transport changes the basis by
+a unit. Chebotarev therefore gives frequency
+\(1/|p^{D_0}B|\) for annihilating \(p^{D_0}B\), by finite
+duality. The statement holds on each allowed coset, so
+combining conjugacy classes does not change it.
+
+For \(a_w\ge m-d\) choose a graph realizing the least
+singular valuation at w. Pair it against any \(y\in B\).
+All contributions away from w vanish by the local checks of
+the finite argument. At w the pairing is a unit times the
+singular scalar times \(\lambda_w(y)\). Its vanishing forces
+\(e\,v_p(\lambda_w(y))\ge a_w\). Since
+\(\lceil(m-d)/e\rceil=n-D_0\), the functional must kill
+\(p^{D_0}B\). This proves (1).
+
+If the relative upper density exceeds \(1/29\), then
+\(p^{D_0}B=0\). The two-generator argument gives corank two
+and kills \(S/S_{\rm div}\) by \(p^{D_0}\). For rank alone
+one can take \(d=m-1\), requiring just a nonzero projected
+mixed vector on more than this fraction. For the unit
+conclusion take d zero. A single surviving w, without
+additional control, gives no such inference. Neither a
+positive density nor a single nonzero projected vector
+has been established by this argument.
