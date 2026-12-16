@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1775
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-16, continue the C1770 and C1102 connection identified at 29394634d
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 12:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 12:33]
+  Note: Clifford orbits and cuts reduce to linear equivalence and direct sums for p≥5. F7 has no product cut. Placement C1777, priority screen bounded.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -38,10 +42,15 @@ higher-degree equality. [[file:../C1434/index.org][C1434]] point counts are sepa
 
 Private work under notes/C1775/ only. No paper, mirror or release edits.
 
-* TODO Classify Clifford product cuts of cubic phase states and settle the six-qudit case
+* DONE Classify Clifford product cuts of cubic phase states and settle the six-qudit case
 :PROPERTIES:
 :ID: org:01a28053-35cd-77b8-b5e5-db439d651ed0
 :ADDED: [2026-12-16 Wed 12:27]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 12:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Prove both implications for every prime p≥5 and every cut size.

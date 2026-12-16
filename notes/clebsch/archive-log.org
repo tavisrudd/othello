@@ -24,6 +24,7 @@
 - [2026-12-16 Wed 11:40] [[file:../C1431/index.org][C1431]] — c58a187c3 proves index-two sign condition, degree one on t, rational count rigidity.
 - [2026-12-16 Wed 11:42] [[file:../C1373/index.org][C1373]] — Proved physical obstruction and checked both non-MDS examples. Prakash's proof subsumes the logical budget. C1770 owns the equality argument.
 - [2026-12-16 Wed 11:50] [[file:../C1770/index.org][C1770]] — 0ed886c75 proves cubic equality forces GRS, classifies weights and identifies the logical algebra. Priority screen bounded.
+- [2026-12-16 Wed 12:33] [[file:../C1775/index.org][C1775]] — Clifford orbits and cuts reduce to linear equivalence and direct sums for p≥5. F7 has no product cut. Placement C1777, priority screen bounded.
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch
