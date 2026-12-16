@@ -43,6 +43,8 @@ for full in (False, True):
                 assert pages+"channel-information-profiles/main.pdf#page=4" in urls
             if full and i == 4:
                 assert pages+"channel-information-profiles/visual_proof/guide.pdf" in urls
+            if full and i == 14:
+                assert pages+"channel-information-profiles/main.pdf#page=8" in urls
             if full and i == 11:
                 assert pages+"ame-verification/main.pdf#page=2" in urls
             foot = {item["uri"] for item in page.get_links() if item["from"].y0 > 510}

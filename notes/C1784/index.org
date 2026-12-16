@@ -98,6 +98,16 @@
   Note: Second cold read and visual inspection recommend minor revisions. See review-two.org. PDF unchanged.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state WAITING → NEXT [2026-12-16 Wed 14:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state NEXT → STARTED [2026-12-16 Wed 14:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → WAITING [2026-12-16 Wed 14:20]
+  Note: Second-review fixes incorporated. Updated portfolio PDF in Downloads for Tavis. All 26 targets live.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1784 — Refresh information-at-the-cut for the public channel reply
 #+date: 2026-12-16

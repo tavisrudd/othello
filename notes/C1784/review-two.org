@@ -81,3 +81,18 @@ and 01a280b5-f5bb-7123-aad3-274620485264. Model and run IDs verified
 from session_meta and turn_context. Same model, separate sessions.
 The findings above combine those reports and my direct checks.
 No guide edits made in this pass.
+
+* Revision after approval
+Made the entropy and capacity distinction prominent on the cover.
+Removed the shaded diagonals. Specified full and empty projections.
+Plate 4 labels gains separately, explains the row and column roles
+and accounts for the normalization. Separated the ten sign patterns
+on plate 9. Moved both graph labels on plate 11. Plate 14 explains
+the two tests and links to page 8 of channel-information-profiles.
+
+Rebuilt the PDF and page images twice. Checked the seven affected
+pages in colour and grayscale, inspected the cover at 390 px, and
+enlarged the two graph details. All 26 external targets returned
+HTTP 200. The internal routes and the new tie-test link passed.
+The same three navigation-only pages received label audit notices.
+The Downloads copy matches the private portfolio. No public edits.

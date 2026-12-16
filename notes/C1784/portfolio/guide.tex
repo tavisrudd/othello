@@ -85,9 +85,9 @@
 \begin{minipage}{.466\linewidth}
 {\sizeat{33}{37}We extend the test for\\coordinate projections\\to noisy receivers\par}
 \vspace{17pt}
-{\sizeat{15}{19}Can making two blocks independent lower a weighted sum of output entropies?\par}
+{\sizeat{17}{20}\color{blue}Our result concerns an entropy inequality.\\It does not address capacity uncomputability.\par}
 \vspace{11pt}
-{\sizeat{13}{16}Our \channels{preprint} builds on a separate positive result in the same repository, the \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set test for single-letter optimality}. We do not extend the announced uncomputability results for channel capacity.\par}
+{\sizeat{13}{16}Can making two blocks independent lower a weighted sum of output entropies? Our \channels{preprint} builds on the project’s \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set test for single-letter optimality}.\par}
 \vspace{12pt}{\sizeat{12}{16}
 \hyperlink{plate1}{\textcolor{blue}{I\quad The direct connection}}\par
 \hyperlink{plate5}{\textcolor{blue}{II\quad Related preprints (optional)}}\par
@@ -142,7 +142,7 @@ node[midway,above=3pt,font=\sizeat{14}{16}]{always};
 \foreach \d/\n in {0/2,3/3,7/5}{
 \begin{scope}[shift={(\d+.36,1.15)},scale=.77]
 \foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{
-\ifnum\i=\j\fill[blue!22] (\i-1,\j-1) rectangle ++(1,1);\fi
+
 \draw[blue] (\i-1,\j-1) rectangle ++(1,1);}}
 \node[below] at (.5*\n,-.2){$\n\times\n$};
 \end{scope}}
@@ -203,7 +203,7 @@ For a full product of coordinate alphabets, reading more coordinates cannot decr
 \end{fig}
 \captionline{The dots pick one upper set. Selecting coordinate 1 forces the pair. Add their weights, $a_{\{1\}}+a_{\{1,2\}}$. Repeat for each upper set.}
 \vspace{7pt}
-The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set cut theorem} tests these sums in polynomial time for rational weights. With at least two symbols in each coordinate, one shared secret realizes each nonempty upper set exactly.
+The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set theorem} tests the sums in polynomial time for rational weights. With at least two symbols per coordinate, one shared secret realizes every upper set containing the full projection and excluding the empty one.
 \end{panel}
 \takeaway{A negative upper-set sum gives a counterexample. If every sum passes, independent repetition is optimal.}
 
@@ -212,19 +212,20 @@ The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-lett
 {Take finite memoryless channels on a common alphabet of at least two letters. Include the identity $\mathbf 1$ and constant $\mathbf 0$. Write $A\le B$ if $B$ reveals at least as much about every hidden variable encoded in one letter. This order persists across independent uses, so $x_A\le x_B$.}
 \begin{panel}
 \sub{Why three sums suffice}{local argument}
-For $\mathbf 0<A<B<\mathbf 1$, give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entropy weight $-2$. Read the gain per bit at each corner.
+For $\mathbf 0<A<B<\mathbf 1$, give the input, $B$ and $A$ entropies weights $1,1,-2$. The gain per shared bit is $g=1+x_B-2x_A$. Read its value at each corner.
 \begin{fig}
 \tri
 \foreach \x/\y/\v in {3/.4/1,3/4.9/2,7.5/4.9/0}{\pip{\x}{\y}{blue}}
-\node[left] at (2.62,1){$1$};
-\node[above right] at (3.15,4.93){$1+1=2$};
-\node[right] at (7.68,4.9){$1+1-2=0$};
-\node[right] at (6.1,2.12){$1+x_B-2x_A$};
-\draw[secondary,->] (2.44,.92)--(2.92,.5);
+\node[blue] at (1.34,1.28){$g=1$};
+\draw[blue,->] (2.03,1.17)--(2.83,.63);
+\node[blue] at (1.34,4.02){$g=2$};
+\draw[blue,->] (2.03,4.13)--(2.83,4.67);
+\node[blue] at (9.18,4.9){$g=0$};
+\draw[blue,->] (8.48,4.9)--(7.7,4.9);
 \end{fig}
 \captionline{The three weights $1-x_B$, $x_B-x_A$ and $x_A$ are nonnegative and sum to one. They express the gain per shared bit as a weighted average of $1$, $2$ and $0$.}
 \vspace{7pt}
-Our \channels{profile theorem} puts every corner within reach to arbitrary precision. For any weights, a negative corner therefore gives an actual losing split. See the \href{https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf}{\textcolor{blue}{channel guide}}.
+Our \channels{profile theorem} shows that every corner can be approached arbitrarily closely. For any weights, a negative corner score guarantees a losing split. \href{https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf}{\textcolor{blue}{See the proof.}}
 \nextpanel
 \sub{How to approach a corner}{from the paper}
 Choose an upper set containing the identity and excluding the constant. For each receiver inside it, split the same bit $S$ into fresh random shares whose XOR is $S$. Give each outside receiver its own column. The pairwise coding lemma lets the row receiver read that share while hiding it from the column receiver, with arbitrarily small errors.
@@ -239,9 +240,9 @@ Choose an upper set containing the identity and excluding the constant. For each
 \draw[red,dashed,thick] (4.43,1.35) rectangle (6.97,4.52);
 \node at (6.2,.65){$E$ misses one share in each row};
 \end{fig}
-\captionline{\argumentlabel{illustration} Two rows and two columns of the construction. The masks $u,v$ are independent fair bits. Even knowing the other column would leave $E$ missing a fresh mask in each row.}
+\captionline{\argumentlabel{illustration} One row per intended receiver, one column per excluded receiver. Here $u,v$ are independent fair bits. Each row reveals $S$ by XOR. Neither column alone reveals it.}
 \vspace{5pt}
-Encode the same fair bit twice with independent randomness to make the two blocks. Inside receivers recover it with vanishing error. Outside receivers learn vanishing information. This approaches the chosen pattern simultaneously.
+Encode the same fair bit twice, independently given the bit. The blocks therefore share at most one bit. Both decode it with vanishing error, so $J$ tends to one. The intended receivers retain nearly all of it, the excluded receivers almost none.
 \end{panel}
 \takeaway{The inequality follows from the order. The construction proves sharpness. \hyperlink{plate13}{\textcolor{blue}{Go to the algorithm on plate 13.}}}
 
@@ -378,9 +379,10 @@ Center six independent standard normals and divide by their length. Three equal 
 \begin{fig}
 \foreach \j/\i/\k in {0/2/3,1/2/4,2/2/5,3/2/6,4/3/4,5/3/5,6/3/6,7/4/5,8/4/6,9/5/6}{
 \begin{scope}[shift={({1.45+2.26*mod(\j,5)},{3.91-2.42*floor(\j/5)})}]
+\draw[secondary!33,line width=.45pt] (90:.65)--(30:.65)--(-30:.65)--(-90:.65)--(-150:.65)--(150:.65)--cycle;
 \foreach \z in {1,...,6}{
-\pgfmathsetmacro{\x}{.78*cos(150-60*\z)}
-\pgfmathsetmacro{\y}{.78*sin(150-60*\z)}
+\pgfmathsetmacro{\x}{.65*cos(150-60*\z)}
+\pgfmathsetmacro{\y}{.65*sin(150-60*\z)}
 \ifnum\z=1\pip{\x}{\y}{blue}\else\ifnum\z=\i\pip{\x}{\y}{blue}\else\ifnum\z=\k\pip{\x}{\y}{blue}\else\ring{\x}{\y}{secondary}\fi\fi\fi}
 \end{scope}}
 \end{fig}
@@ -468,14 +470,14 @@ Choose the first allocation with probability $p$. Each line gives the worst-case
 \draw[axis] (1,.65)--(10.95,.65) node[right]{$p$};
 \draw[axis] (1,.65)--(1,5.1);
 \draw[solidline] (1,2.05)--(10,4.13333) node[right]{$1/6$};
-\draw[other] (1,4.159375)--(10,.8) node[right]{$3/20$};
+\draw[other] (1,4.159375)--(10,.8) node[right,yshift=6pt]{$3/20$};
 \draw[red,dotted,thick] (4.48804,.65)--(4.48804,2.85742);
 \pip{4.48804}{2.85742}{red}
 \node[below] at (1,.65){$0$};\node[below] at (10,.65){$1$};
 \node[below] at (4.48804,.65){$81/209$};
 \node[blue] at (8,4.65){two failures};
 \node at (8,2.25){one or three};
-\node[above] at (2.25,4.4){miss probability};
+\node[above] at (2.62,4.4){miss probability};
 \end{fig}
 \captionline{The higher line gives the larger miss probability. It drops until the lines meet and then rises. The vertical scale starts above zero.}
 \vspace{7pt}
@@ -560,14 +562,14 @@ With no flips the second output lies in the first receiver's decoding set. The t
 \sub{Which tests need long words?}{from the paper}
 \channels{The two-middle-layer construction} gives a matching order of growth. Put $\delta=2^{-k}$ for $k\ge2$. The shortest witness needs order $2^k$ letters in the worst case for this family of $O(k)$-bit tables.
 \begin{fig}
-\foreach \y/\q/\a in {4.55/{Can a split hurt?}/{upper-set sums},2.83/{Can $0<x_A=x_B<1$?}/{Theorem 4.3},1.11/{Can one hide a bit?}/{length matters}}{
+\foreach \y/\q/\a in {4.55/{Can a split hurt?}/{upper-set sums},2.83/{Can $0<x_A=x_B<1$?}/{\href{https://tavisrudd.github.io/channel-information-profiles/main.pdf\#page=8}{two one-letter tests}},1.11/{Can one hide a bit?}/{length matters}}{
 \node[anchor=west] at (.25,\y){\q};
 \draw[solidline,->] (5.18,\y)--(6.53,\y);
 \node[anchor=west,blue] at (6.8,\y){\a};}
 \end{fig}
-\captionline{For the first two questions, take the ordered pair on plate 4. The privacy example uses an incomparable pair. Only the first reads $x$ perfectly. Only the second responds to $t$ at fixed $x$.}
+\captionline{For the ordered pair on plate 4, the tie tests ask whether $A$ can distinguish two input laws and whether $B$ can lose information about the choice. In each test $A$ must simulate $B$ on both laws. The pairs may differ.}
 \vspace{7pt}
-For a deterministic first receiver and rational tables the paper gives a finite deletion test for perfect privacy. Arbitrary noisy receivers still leave a length question in the characterization.
+The privacy pair is incomparable. Only the first reads $x$ perfectly. Only the second responds to $t$ at fixed $x$. With a deterministic first receiver and rational tables, the paper gives a finite deletion test for privacy.
 \end{panel}
 \takeaway{Three sums suffice for the ordered pair on plate 4. Here the number of uses can grow exponentially in the table’s bit length.}
 \end{document}
