@@ -1,0 +1,153 @@
+#+title: C1738 | Hostile review disposition for the 176c2 argument
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27f83-ce34-71ca-b985-a54874d58877
+:ADDED: [2026-12-16 Wed 08:41]
+:END:
+
+Both [[file:one.org][review one]] and [[file:two.org][review two]] recommend major
+revision of a presentation of the reductions and reject
+an unconditional claim of rank equality on this evidence.
+See [[file:record.org][run verification]] for isolation and attribution and
+[[file:replay.org][the primary replay]] for the shared numerical input.
+
+I recommend proceeding only with the direct arithmetic
+certificate in [[file:../C1737/index.org][C1737]]. Nothing in either read requires
+the period comparison to make that computation meaningful.
+Neither read certifies all the geometric imports.
+
+* Decisive missing evidence
+:PROPERTIES:
+:ID: org:01a27f83-ce34-71ca-b985-a54784febee6
+:ADDED: [2026-12-16 Wed 08:41]
+:END:
+
+- The two observations prove independence and saturation.
+  The matrix has rows (3,0) and (6,4), determinant 12
+  modulo 29. Review one and the parent independently ran
+  the same producer and got identical bytes. Review one
+  also repeated the pencil check. No new independent
+  enumeration of the geometry was performed.
+- There is no upper certificate. The exact quotient of
+  [[file:../C1733/ray.org][ray.org]] uses an entire Frobenius family. Killing
+  a finite sample gives a surjection onto that quotient.
+  Zero suffices, and nonzero does not refute the target.
+  The three local directions in [[file:../C1733/budget.org][budget.org]] put no
+  upper bound on the missing ordinary ideal classes.
+  Without the detectors require a certified ordinary
+  bound b and at least b+1 independent projected local
+  relations by that method. With the detectors killed,
+  require ordinary quotient zero and three directions.
+  An equivalent direct proof of vanishing would also do.
+- No actual order-two value or matching pair of
+  multiplicities has been evaluated either. A local
+  test vector, a complex nonzero period or a nonzero
+  minor on an unrelated residual block cannot replace
+  the arithmetic input. A zero joint sum could be
+  cancellation.
+
+* Major concerns confined to the period route
+:PROPERTIES:
+:ID: org:01a27f83-ce34-71ca-b985-a5466094ab27
+:ADDED: [2026-12-16 Wed 08:41]
+:END:
+
+1. Keep the normal-map comparison conditional.
+   [[file:../C1731/surface-boundary.org][surface-boundary.org]] lines 143–164 and 186–239
+   need a diagram on the actual marked family. I checked
+   the proof of LTXZZ 1912.11942v3 Theorem 5.4.4(1–2),
+   pp. 65–66. It gives the tangent restriction for each
+   rank via the annihilator of the isogeny kernel. It
+   does not state the comparison for the composite with
+   the new gluing isogeny. Show that forgetting the
+   three constant factors projects the new annihilator
+   onto the old one modulo the polarizing radical and
+   identifies the deforming dual Lie quotient. Verify
+   that this induces the claimed differential on
+   dual-number deformations, and check the inverse
+   reconstruction including away markings. This is
+   missing justification, not a demonstrated failure
+   of the proposed excess factor.
+2. Consolidate the corrected assumptions at both 11
+   places. The literal forms in definite.org and
+   local-lines.org of C1731 differ from the corrected
+   forms in alternate.org and inner-eleven.org.
+   Separate nonzero localization on each side from
+   freeness. D4 ranges over every permitted sublevel
+   with enlarged omissions. The readers found no
+   contradiction in the fresh auxiliary prime argument.
+   The integral incidence formula and equal lengths must
+   be justified before scalar comparison. Retain the
+   torsion crystalline to propagated finite step, with
+   the coefficient and different hypotheses explicit.
+3. In C1731/benign-proof.org lines 28–31 the reference
+   to ray-pairing.org matters. Read the extra splitting
+   prescriptions as only the compatible old-ray and
+   Kummer conditions there. A demand to split the
+   division field would contradict the order-seven
+   Frobenius prescription. The stated uses appear to
+   require just the narrower version. When forgetting
+   the label at the fixed mark keep its displacement.
+
+* Direct argument and qualifications
+:PROPERTIES:
+:ID: org:01a27f83-ce34-71ca-b985-a545e6a514f2
+:ADDED: [2026-12-16 Wed 08:41]
+:END:
+
+Both readers checked the induction, irreducible quotient,
+power-of-Frobenius converse, tame point field at 29,
+unit grades and passage from the strict kernel to the
+rational rank and discrete finite quotient. Keep the
+following details explicit.
+
+- The crystalline bound comes from Fontaine §3.8 and
+  the numbering comparison in Hattori's introduction,
+  as located in review one. Fontaine's different bound
+  alone would be the wrong citation. The Serre break
+  bound gives 150 over the tame field. The depth-29
+  grade is a power and only 1,57,85 remain. The
+  dimension argument in ray.org is needed for equality.
+- Degree seven is the minimum eligible residue degree.
+  My earlier wording about optimality should not be
+  read as guaranteeing a nonzero projected prime class.
+  If the unwanted quotient classes are absent, all
+  acyclic probes can vanish.
+- The objection in review two to the analytic-order
+  wording relies on a stale lane summary. The separate
+  computer-assisted statement is explicitly in
+  sym5-fano-selmer, sections/01 introduction, theorem
+  labelled thm:analytic-order. Its proof in
+  sections/06-analytic-order.tex from line 335 uses a
+  central zero and three twist bounds in addition to
+  the second derivative. The two-prime detector does
+  not prove it. I did not re-audit that analytic proof.
+  Neither the complex order nor the seven-adic basis
+  proves the rank upper bound at 29.
+
+* Review limits and stopping point
+:PROPERTIES:
+:ID: org:01a27f83-ce34-71ca-b985-a544883e07fc
+:ADDED: [2026-12-16 Wed 08:41]
+:END:
+
+The strongest defensible statement here is a saturated
+rank-two lower bound under the recorded geometric inputs
+and a reviewed direct criterion for equality. The two
+reads did not jointly reproduce every external packet,
+theta, integral model, orbital, cohomological or
+enumeration argument. No change to the frozen proof,
+paper or public copy was made. No new computation on
+C1737 was started.
+
+The closeout challenge was whether either direction had
+silently interchanged a finite sample with the full
+sieve or used the desired rank in the first-moment
+vanishing. Neither error was found. The first-moment
+argument needs only the known kernel vector. The second
+independent vector is used under the rank-failure
+hypothesis. The open arithmetic question remains exactly
+the global character quotient in C1737. No unrelated
+discovery was made.
