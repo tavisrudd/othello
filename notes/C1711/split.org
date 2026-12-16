@@ -1,0 +1,77 @@
+#+title: C1711 · Split coefficient places at 29
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27cee-6359-726f-bd35-2bc5da95e116
+:ADDED: [2026-12-15 Tue 20:38]
+:END:
+
+Keep the hypotheses of [[file:geometry.org][the comparison]] for =sym5-fano-selmer=,
+changing M to any imaginary quadratic field split at 29.
+The same argument works at this fixed coefficient prime.
+There are 29 places of k over 29 and 58 places of F=kM,
+all with completion \(\mathbf Q_{29}\). Impose every local
+condition at every place in its definition. For a class
+over k restriction to either F-factor is the identity
+after identifying the fields. In particular the local
+de Rham descent in [[file:denominator.org][the adjoint proof]] uses this identification,
+while the global index remains two.
+
+* Changes to the local checks
+:PROPERTIES:
+:ID: org:01a27cee-6359-726f-bd35-2bc4aa875b97
+:ADDED: [2026-12-15 Tue 20:38]
+:END:
+
+- In [[file:period.org][the definite construction]] keep 29 out of the auxiliary
+  bad and level support B. Representatives for ideal classes
+  can avoid all 58 places simultaneously by approximation.
+  Include 29 in the Galois ramification allowance and omit
+  it from the testing Hecke primes as before. The unramified
+  splitting character at each split pair has inverse components
+  since its restriction to the diagonal is trivial. Its first
+  component need not be quadratic. Keep the unramified section
+  and dual paired lattices. Use =06b-period.tex:805–826= at
+  every coefficient pair. In the odd lift the split formula
+  [[https://arxiv.org/abs/2008.06174v2][Ichino §8.1.3, Lemma 8.4]] applies to the six unramified
+  unitary characters, allowing repetitions. The output twists
+  by \(\mu^{-1}\) and adds the trivial line. The equal-rank
+  support uses the same split matrix calculation as elsewhere.
+  The inert finite test in [[file:odd.org][the odd proof]] may use any fresh
+  inert place away from the support, available by Chebotarev.
+- With the M-line the integral group already splits over
+  \(\mathbf Z_{29}\) as one common multiplier, 29 matrix
+  blocks and the line block. Use dual lattices on each split
+  pair and trace multipliers which are units at every branch.
+  The smooth projective model, crystalline comparison and
+  rational regulator argument of =geometry.org= apply at
+  each completion. Keep the finite pairing over \(\mathbf Z_{29}\)
+  in LTXZZ Lemmas 2.2.6–7. The local different there is trivial.
+  No averaging over coefficient places occurs.
+- The genericity prime P in Hamann–Lee is still a separate
+  completely split prime. The raising prime p still splits
+  in k and is inert in M. The two auxiliary uses of inertness
+  impose no restriction on 29. Indeed F is Galois, hence is
+  its own reflexive closure by [[https://arxiv.org/abs/1912.11942v3][LTXZZ Definitions 3.3.2, 3.3.4,
+  Remark 3.3.3 and Notation 3.3.6(4)]]. The CM type induced
+  from M alone has reflex field M, but the designated
+  completion includes F. On the raised datum the unique
+  noncompact place and the choice of embedding on the line
+  force reflex field F. A smaller reflex field for a factor
+  of the product only calls for base change to F. The
+  assertion does not extend by this argument to non-Galois
+  fields with larger reflexive closure.
+
+* Source check and scope
+:PROPERTIES:
+:ID: org:01a27cee-6359-726f-bd35-2bc3ad1bbdfd
+:ADDED: [2026-12-15 Tue 20:38]
+:END:
+
+The model, concentration and comparison sources and hashes
+are pinned in =geometry.org=. The split formula uses Ichino
+v2, SHA-256 =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=.
+The split case requires no new loss beyond the fibre-dependent
+costs in the other notes. Ramification of M at 29 remains
+outside this check.
