@@ -1,0 +1,176 @@
+#+title: C1733 | A dyadic vector for the two-group period
+#+date: 2026-12-16
+
+* Why change the flag
+:PROPERTIES:
+:ID: org:01a27f46-8e2b-71fe-9a67-0c3dfda0bb85
+:ADDED: [2026-12-16 Wed 07:34]
+:END:
+
+Use \(H=\mathrm{GL}(A), C=\mathrm{GL}(B)\) on the two
+three-spaces over the dyadic field of [[file:dyadic.org][the transform]].
+An H-period as in C1731 can see all 105 formal flag
+classes. A period transforming on both groups through
+unramified determinant characters kills all of them.
+Indeed on each stabilizer the simultaneous integral
+diagonal induces the nontrivial torus character of
+[[file:../C1722/dyadic.org][the minimum displacement calculation]].
+
+For a two-group period instead take
+\[
+  g_i=(e_i+b_i)/4,\quad \Lambda=\langle g_i,e_i\rangle_O,\quad
+  T_1=\langle g_1,g_2\rangle,\quad
+  T_2=\langle g_1,g_2,g_3,e_3\rangle
+\]
+on reduction modulo two. This is a different flag from
+the minimum displacement choice even after changing the
+denominator. The extra e line is now complementary to
+the first plane in the common three-space.
+
+The intersection with H of the translated parahoric is
+the subgroup of \(H(4)=1+4M_3(O)\) with the following additional
+condition on \(h=1+4X\):
+\[
+           \bar X e_1=\bar X e_2=0,\qquad
+                      \bar X e_3\in\langle e_3\rangle .
+\]
+Indeed h sends \(g_i\) to \(g_i+X e_i\). The character is
+trivial on this intersection. The simultaneous integral
+diagonal preserves the lattice and the flag stabilizer
+preserves both the plane and complementary line modulo
+two. The first and last quotient determinants are equal,
+and the wild determinant sees a square. Thus that
+stabilizer also has trivial character.
+
+* Functional
+:PROPERTIES:
+:ID: org:01a27f46-8e2b-71fe-9a67-0c3c0ef15541
+:ADDED: [2026-12-16 Wed 07:34]
+:END:
+
+Order the inducing characters of [[file:../C1731/dyadic-period.org][the compact picture]]
+in reciprocal pairs with successive block positions
+\[
+                       1,3,1,3,2,2.
+\]
+The parameter is self-dual, and the first and third tame
+characters are inverse. All six normalized uniformizer
+values are equal up to the same common choice of twist
+since Frobenius squared is scalar on the elliptic parameter.
+Only reciprocity of the pairs and the common wild character
+are needed. Take the translated parahoric character vector
+v normalized to one at \(X_0=(g_1,e_1,g_2,e_2,g_3,e_3)\).
+The relative flag positions agree with the displayed order.
+All compact-picture factors in changing frames are 29-units.
+
+Let \(\alpha\) be any unitary unramified character of order
+dividing 29. For N the upper unitriangular of H put
+\[
+ F_f(c)=\int_{H/N} f((h,c)X_0)\,
+                    \alpha(\det h/\det c)\,dh,\qquad
+       \mathcal P(f)=\int_{C(O)} F_f(c)\,dc .
+\]
+Use probability on the compact and volume one for
+\(H(O)N/N\). Use the action on functions by inverse
+translation. Then \(\mathcal P\) transforms on H and C
+by \(\alpha\) and \(\alpha^{-1}\) respectively.
+
+Indeed for upper triangular b in C simultaneous action
+by b on the frame multiplies f by \(\delta_B(b)^{-2}\),
+where \(\delta_B\) is the triangular modulus on three
+coordinates. The inducing characters cancel in pairs.
+The change \(h\mapsto h b^{-1}\) in the integral contributes
+\(\delta_B(b)\), using the Iwasawa density
+\(\prod_i |t_i|^{4-2i}\) for \(h=k\,\mathrm{diag}(t_i)\)
+modulo N. Thus \(F_f(cb)=\delta_B(b)^{-1} F_f(c)\);
+integration over the compact gives the invariant flag
+integral. Translating the determinant weights gives the
+two asserted characters. The convergence proof of
+dyadic-period.org is unchanged by replacing the fixed
+denominator two by four. At a sufficiently remote end
+of each valuation sum compact evaluation is independent
+of the unit part and the remaining character is nontrivial
+on units. The tails integrate to zero uniformly for
+compact c. Hence the functional takes integral values
+on the compact-picture lattice at 29.
+
+* Evaluation
+:PROPERTIES:
+:ID: org:01a27f46-8e2a-7109-9060-e3263d6bd58f
+:ADDED: [2026-12-16 Wed 07:34]
+:END:
+
+For integral c, pull the simultaneous change of basis
+\((c,c)\) into v by substituting \(h=c h'\). Thus the
+integral uses the plane and line moved by \(\bar c^{-1}\)
+and \(X_0\) unchanged. Write \(P_0=\langle e_1,e_2\rangle\).
+At a nonzero value the first vector must reduce into
+the moved first plane. In the lattice coordinates it is
+\(g_1+(h'e_1-e_1)/4\). If one had to rescale by a nonunit
+to make it primitive, its reduction would be pure A.
+It follows that \(h'e_1=e_1\bmod8\) and the plane contains
+the first coordinate. Left multiplication by \(H(8)\)
+fixes this column exactly and preserves the test. Modulo
+the first pair the third vector must increase the intersection
+with the first plane. The same argument yields
+\(h'e_2-e_2\in Le_1+8O^3\) over the dyadic field L, and
+forces the moved plane to equal \(P_0\). Use right N and
+left \(H(8)\) fixing the first column to fix the second.
+The two even steps give positions 3 because the line
+is complementary to \(P_0\).
+
+Every c with this plane gives the same integral. Indeed
+modulo two the stabilizer of \(P_0\) factors as the
+stabilizer of both plane and line times upper unitriangular
+matrices. The former acts trivially on v by the character
+check. The simultaneous upper unitriangular acts trivially
+on the integral at \(c=1\) by the triangular transformation
+law and H-invariance on N. The measure of these c is
+\(1/(q^2+q+1)\), \(q=4\).
+
+In Iwasawa coordinates for the H integral, the first two
+diagonal valuations must be zero by the two primitive
+column conditions. Absorb their units and the last unit
+into the compact matrix k. Its first column must equal
+\(e_1\bmod 8\), and its second \(e_2\) plus an arbitrary
+multiple of the first modulo eight. There are \(q^3\)
+choices of this multiple and \(q^8(q-1)\) choices for
+the third column modulo eight, with last coordinate a unit.
+The probability is therefore
+\[
+             \frac{q^{11}(q-1)}{q^{18}|\mathrm{GL}_3(\mathbf F_q)|}.
+\]
+After fixing the first pair of columns by the operations
+above and clearing the third by N, the remaining scalar t
+has its specified valuation and uniform unit part. To see
+uniformity one may fix the first two columns before the
+third is chosen. The operations on the left then depend
+only on those columns, and the remaining quotient coordinate
+of the third is uniform among the units.
+
+The last two columns, modulo the preceding four, use the
+matrix
+\[
+           \begin{pmatrix}1&0\\(t-1)/4&t\end{pmatrix}
+\]
+in the block of position 2. Put \(m=\min(0,v_2(t-1)-2)\).
+The first diagonal valuation in triangular reduction is m
+and the other \(v_2(t)-m\). Both inducing characters on
+units are the same wild quadratic. Including the density
+\(|t|^{-2}\), the absolute-value factor is
+\(|t|^{1/2}q^m\). The unramified factors depend only on
+these two valuations and equal one for \(v_2(t)=0\) by
+reciprocity. For \(v_2(t)\ne0\) the wild unit average
+vanishes. For units t the contribution off \(1+2O\) is
+zero, on \(1+4O\) the character is trivial, and the sum
+on \(1+2O\) with constant weight is zero. Thus the integral
+is \((1-q^{-1})/[q(q-1)]=q^{-2}\). Altogether
+\[
+        \mathcal P(v)=
+       \frac{q-1}{(q^2+q+1)q^9|\mathrm{GL}_3(\mathbf F_q)|}
+                     \in\mathcal O_{29}^{\times}.
+\]
+This is a local statement for the compact-picture lattice.
+It does not identify the global period, the global lattice
+or the global valuation. The flag change is for the
+two-group variant only.
