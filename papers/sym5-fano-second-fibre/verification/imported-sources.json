@@ -58,5 +58,17 @@
         "matched": "Multiplicative at 29 for both curves, arithmetic argument s corresponds to s−5/2."
       }
     ]
+  },
+  "Niziol": {
+    "citation": "Niziol",
+    "pinpoint": "Theorem 3.2, i = 3, as used in the proof of Theorem 6.4 of the rank-two comparison",
+    "used": "Crystalline finite condition on the generic Abel–Jacobi class.",
+    "conventions": [
+      {
+        "aspect": "integral model",
+        "requirement": "Good reduction and a rationally projected cycle with trivial geometric class.",
+        "matched": "At 89 the elliptic model is smooth and proper. The relative degree-five projector kills geometric degree six."
+      }
+    ]
   }
 }

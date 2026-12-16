@@ -25,7 +25,7 @@ We prove that the symmetric fifth power \(L\)-function of
 The proof is computer-assisted. A Fano cycle gives a nonzero
 \(89\)-adic Selmer class, and reciprocity forces the central zero
 once a single quadratic twist is separated from zero. We use
-finite graph counts and enclosures of truncated \(L\)-series sums.
+finite graph measurements and enclosures of truncated \(L\)-series sums.
 With the real height enclosures and the computed finite height
 coefficients, the leading coefficient divided by the primitive
 period and the absolute height determinant of two Fano cycles
@@ -36,10 +36,11 @@ The exact quotient and the Selmer upper bound remain open.
 
 \section{Two tests at the centre}
 
-A small interval containing zero leaves two quite different
-possibilities for a symmetric fifth power. The central value may
+For the curve below the second derivative at the centre is
+positive and the completed function is even. Yet an interval
+containing zero leaves two possibilities. The central value may
 be small and nonzero, or the quadratic Taylor coefficient may
-be the leading term. On the curve below we decide between them
+be the leading term. We decide between them
 by reducing a cycle at \(257\). The precision of the numerical
 calculation then determines how closely we can compare the
 leading term with a height determinant.
@@ -63,8 +64,9 @@ Taylor coefficient. Write \(L_{-8}\) for the corresponding function
 of the quadratic twist by \(-2\), of character discriminant \(-8\).
 
 \begin{theorem}[Central order, computer-assisted]\label{thm:order}
-\coverage{absent}\imports{family,Rudd,continuation,NewtonThorne}\evidence{comparison,graph,companion}
-Use the fixed-line counts of Section~\ref{sec:graph}, the truncated
+\coverage{absent}\imports{family,Rudd,continuation,NewtonThorne,Niziol}\evidence{comparison,graph,companion}
+Use the fixed-line counts and measured logarithms \(65,53\)
+for both markings in Section~\ref{sec:graph}, the truncated
 central sum for \(L_{-8}\) of Section~\ref{sec:companion}, and the
 truncated sums \(D_M,L_M\) of Appendix~\ref{app:budget} at
 \(M=14600000000\), with their stated enclosures. Then
@@ -132,8 +134,9 @@ Table~\ref{tab:dependencies} separates the inputs.
 Theorem~\ref{thm:order} uses the height data only in its last
 assertion. Theorem~\ref{thm:comparison} uses the full direct tail
 bound, and Corollary~\ref{cor:refined} adds a separate scalar sum.
-The portable checks recompute the rational steps from retained
-outputs. They do not repeat the Green integrations, finite-place
+The finite series sums were computed with a native evaluator
+that is not publicly available. The portable checks recompute
+the rational steps from retained outputs. They do not repeat the Green integrations, finite-place
 geometry, full series summations or trace proofs.
 Appendix~\ref{app:budget} gives the error budget.
 The finite coefficients~\eqref{eq:finite}
@@ -154,7 +157,7 @@ Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 4.1
 Finite coefficients~\eqref{eq:finite} & Computed on this fibre; recorded in the pinned supplement of~\cite{heights}; proved in no manuscript & Sec.~\ref{sec:height}, App.~\ref{app:budget}\tabularnewline
 Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
 \(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
-Graph at \(257\) & Fixed lines, computed & Sec.~\ref{sec:graph}\tabularnewline
+Graph at \(257\) & Counts and logarithms, computed & Sec.~\ref{sec:graph}\tabularnewline
 Transfer at \(89\) & Proved using~\cite{Rudd,continuation} & Sec.~\ref{sec:transfer}\tabularnewline
 Local factors and signs & Proved & Sec.~\ref{sec:local}\tabularnewline
 Twist by \(-2\) & Retained sum, proved tail & Sec.~\ref{sec:companion}\tabularnewline
@@ -514,11 +517,11 @@ be two.
 \emph{Local factors.} The table below lists the factors \(c_v\). The
 factor at \(29\) is derived below. The factors at \(2\), \(3\) and
 \(\infty\) are inputs: the table records the computations behind them,
-which follow the method of~\cite[Proposition 6.8]{heights} but are not
-proved here for this curve. They are powers of \(2\) and \(3\), so
-Corollary~\ref{cor:shape} and the bounded search do not depend on them;
-the exponents in~\eqref{eq:arithmetic} and the reading \(q_*=c_{29}/8\)
-do.
+which follow the method of~\cite[Proposition 6.8]{heights}.
+We assume these three local values. Their precise exponents enter
+\eqref{eq:arithmetic}. For the square classes and search it suffices
+that they are supported at two and three. The identity
+\(q_*=c_{29}/8\) uses only the factor at \(29\).
 \begin{center}\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
 \toprule
@@ -544,9 +547,22 @@ integral negative eigendirections of complex conjugation.\\
 \bottomrule
 \end{tabular}
 \end{center}
-Both global torsion products equal two: odd-primary torsion is killed
-by inertia at two, higher dyadic torsion by the element above, and the
-global mod-two image \(S_3\) has fixed dimension one on both lattices.
+Both global torsion products equal two. At two the wild
+quadratic character of Section~\ref{sec:local} acts by negation
+on the odd symmetric power at every odd coefficient prime,
+killing odd-primary invariants. For the dyadic lattices work
+instead at three. On \(T_2(E)\) the reference inertia image
+has order three and the twisting character is ramified.
+Cubing an inertia element on which the character is negative
+therefore gives \(-I\). This kills invariant torsion beyond
+two-torsion on both lattices. Modulo two, inertia of order
+three and an inverting Frobenius generate
+\(\mathrm{GL}_2(\mathbf F_2)=S_3\). Over \(\mathbf F_4\) take
+inertia eigenvectors \(x,y\) of inverse primitive cubic weights.
+Only \(x^4y,xy^4\) are fixed in degree five. Frobenius exchanges
+their lines, with square one. The same argument applies to the
+dual basis, since the cyclotomic twists disappear modulo two.
+Thus the fixed dimension is one on each lattice modulo two.
 Thus \(\prod_vc_v/4=2^{8+k_2}3^{4+k_3}5/29^3\), and
 \eqref{eq:arithmetic} follows.
 
@@ -615,7 +631,7 @@ the Galois module \(T_7/7T_7\) has no global invariants, so
 \(H^1(\Q,T_7)\) is torsion-free, and the two integral classes
 \(\operatorname{AJ}_7(A),\operatorname{AJ}_7(B)\) lie in
 \(S_7=H^1_f(\Q,T_7)\) with independent reductions in
-\(H^1(\Q,T_7/7T_7)\), as the graph rows below show. If \(7\) divided \(I_7\), then since \(S_7\) has rank
+\(H^1(\Q,T_7/7T_7)\), by the graph rows of Section~\ref{sec:height}. If \(7\) divided \(I_7\), then since \(S_7\) has rank
 two there would be \(y\in S_7\) and \((a,b)\not\equiv(0,0)\pmod7\) with
 \(7y=a\operatorname{AJ}_7(A)+b\operatorname{AJ}_7(B)\). Reducing modulo
 seven gives a nontrivial relation between the two reductions, a
@@ -673,11 +689,10 @@ the density of shape-allowed fractions in the coarse enclosure, about
 scalar-assisted intervals for \(L''(3)\) differ from
 \(q_*\cdot2\Omega R\) by relative amounts \(7.7\times10^{-15}\) and
 \(7.6\times10^{-15}\), far inside the certified relative radii
-\(1.1\times10^{-6}\) and \(5.9\times10^{-9}\). At the same density about
+\(1.13\times10^{-6}\) and \(5.9\times10^{-9}\). At the same density about
 \(5\times10^{-4}\) shape-allowed fractions would be expected in the
-scalar-assisted interval. The certified radii are
-therefore far from sharp; the midpoint agreement is evidence, not
-proof.
+scalar-assisted interval. These midpoint deviations are much smaller than the certified
+radii. They give no upper bound on the true error.
 
 \paragraph{The two smallest candidates.}
 Substituting \(q=q_*\) and \(q=q_2\) in~\eqref{eq:factor} gives the

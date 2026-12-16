@@ -23,7 +23,8 @@
       "family",
       "Rudd",
       "continuation",
-      "NewtonThorne"
+      "NewtonThorne",
+      "Niziol"
     ],
     "evidence": [
       "comparison",
@@ -31,9 +32,9 @@
       "companion"
     ],
     "objects": "The fifth symmetric power of the curve at u = 3/2, in arithmetic normalization with centre three.",
-    "hypotheses": "Fixed-line measurements at 257, truncated twist sum at 990000000, and direct finite derivative and scalar sums at 14600000000. H1 additionally for the quotient.",
+    "hypotheses": "Fixed-line counts and measured logarithms 65,53 for each marking at 257, truncated twist sum at 990000000, and direct finite derivative and scalar sums at 14600000000. H1 additionally for the quotient.",
     "conclusion": "Central order two and 19.92975911145 < L″(3) < 19.92975914633. With H1, relative error below 9e-10 against 405/29^3.",
     "cautions": "One Selmer direction at 89. The proof requires the changed-prime argument. Finite sums are computational inputs. No claim of an upper bound of two or exact rational equality.",
-    "statement_sha256": "3fe11790f26d9012ea834d69c2386439fb62d643c599749a31d5d118e73b4944"
+    "statement_sha256": "c206148517aefd40830eedca495c85a3b057ab8ee775d8844f75ada359a89576"
   }
 }
