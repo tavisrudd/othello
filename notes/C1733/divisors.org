@@ -183,5 +183,9 @@ the residue field one may choose independent order-29
 scalars on three eigenlines, so only diagonal U survive.
 The local distribution of logs is the convolution of
 three one-variable distributions, shifted by the outer
-scalar. This argument need not preserve the individual
-determinant logs for a different weight.
+scalar. This also works for separate log weights. Indeed
+with \(Y=p_Hf\) the first determinant is
+\(\det z_1=\det Y/(\det C\det(1-U))\) up to principal
+units by the formula for S. Both this determinant and the
+ratio survive conjugation. Use the joint distribution on
+two logs, convolving the three pairs of contributions.

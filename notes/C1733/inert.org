@@ -176,7 +176,7 @@ corresponding left Satake calculation. Hence \(C\equiv7\),
 Either right vector therefore recovers v up to a unit by
 K projection on any stable integral lattice with primitive
 spherical generator of the fixed line. This is conditional
-on the indicated right Hecke system. The scalar discrepancy
+on evaluating the specified right spherical Hecke system. The scalar discrepancy
 also gives a check on the limit of this argument. A vector
 can vanish identically on the Gram fibre and still have a
 unit spherical projection, by taking the difference of the

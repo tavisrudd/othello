@@ -12,7 +12,7 @@ one dyadic character, and any finite collection of good
 spherical operators outside the bad places. Include their
 adjoints. Write V for the full finite free O-space on this
 character, g for the exact primitive adjoint column, and
-\(v=\overline{F_2}^{\,t}\), using the integral vertex
+\(v=\overline{F_2}^{\,t}\), taking the orthogonal dyadic character projection of the adjoint row with the integral vertex
 bracket and square label weights as in projector.org.
 Use the counting Hermitian form, perfect also after
 restriction to this character via the self-adjoint
@@ -54,7 +54,7 @@ of that class. Thus one may tabulate the five moments of
 this common shift. It is well defined since rational
 determinants have zero log and the intersection compact
 has trivial log. The class count alone generally does
-not suffice here. All fibres still have rank at most three.
+not suffice here. All fibres still have rank at most three. In fact [[file:divisors.org][stabilizer cancellation]] eliminates every positive-rank fibre modulo 29.
 
 * A finite implementation of P
 :PROPERTIES:

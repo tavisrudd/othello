@@ -11,7 +11,7 @@
 entries modulo 29. For the *ordinary* traces a different
 simplification is available. The centralizer class sets
 in [[file:separator.org][the tracer argument]] enter only by their size. Their
-stabilizers are trivial at the given neat level. Hence
+stabilizers are trivial at the given level since a nontrivial finite subgroup of the pro-11 level would require an eleventh root of unity of degree ten over the unramified local field in dimension six. Hence
 one can use the mass formula even on the diagonal of the
 trace array, without computing any such class representatives.
 The larger centralizers cost local integrals and zeta values.
@@ -43,7 +43,7 @@ the square root of the absolute Gram determinant. This
 correction has product one. At finite places normalize
 additive integer volume to one.
 
-Let \(K_v\) be the chosen compact and
+Let \(K_v\) be the chosen compact open at each finite place v and
 \[
  \nu_v=\prod_{j=1}^m(1-\epsilon^j(v)q_v^{-j}),\qquad
               r_v=\operatorname{vol}(K_v)/\nu_v ,

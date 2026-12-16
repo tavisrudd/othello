@@ -9,7 +9,7 @@
 
 Use [[file:../C1731/local-w.org][the inert local model]]. Write \(q=971\), E for the
 unramified quadratic local field with integers O, K for the
-hyperspecial stabilizer of the two unimodular three-spaces
+hyperspecial stabilizer of the direct sum of the two unimodular lattices
 in \(G=U(W\oplus U)\), and \(D=U(W)\times U(U)\).
 Write v for the spherical generator and b for the vertex
 bracket
