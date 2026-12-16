@@ -1,0 +1,20 @@
+#+title: 2026-12-16 | Finite-list lookup, icosahedral-cubic-pencil
+From papers/icosahedral-cubic-pencil/verification/modular run
+#+begin_src sh
+sha256sum -c SHA256SUMS
+uv run --no-project --with sympy==1.14.0 python -I reconstruct.py --h 1 3 27 --limit 17 --count 4965 | cmp - reconstruct.json
+#+end_src
+No randomization. Script 3948 bytes, certificate 371 bytes, hashes in the
+adjacent SHA256SUMS along with the independently implemented pointcount.py
+and pointcount.json. The native Ergodis finite-domain CLI and Evolve
+shortcut layer lack a cubic Frobenius and Jacobian-ideal rank operation.
+The proof requires no computation. The demonstration reuses the paper's
+SymPy environment and a small exact row-reduction check. Trust Python,
+SymPy polynomial arithmetic, prime enumeration and the model translation.
+For primes 7 through 17 restricted to 2 mod 3, 11 fails and 17 succeeds.
+All three (residue,trace,count) entries agree with the separate exhaustive
+projective count in pointcount.json at 17. The output recovers z=729
+within this list only. Verified rejection through 11, of h=0 and of an
+absent count, plus rank rejection at h=0 and acceptance at h=1 mod 17.
+The manuscript, its PDF and README remain under review pending field
+qualifications. This bundle is independent of that editorial pass.
