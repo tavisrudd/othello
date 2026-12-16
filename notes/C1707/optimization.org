@@ -1,0 +1,153 @@
+#+title: C1707 • Optimization challenge • 2026-12-15 • private
+
+Zero sources read at full text in this pass. Four partial reads from PDFs.
+KLV already supplies the exploration count. A short specialization gives
+both upper bounds, once we add the charge for identifying a load.
+A sorted sweep used in hypervolume computation anticipates the geometry
+of the time lift. I would treat the witness exponent as a consequence.
+This is advice for the owner of the ledger, with no priority verdict.
+
+* Reduction and extra consequences
+:PROPERTIES:
+:ID: org:01a27cad-037b-74f8-a70e-cca7e069b30f
+:ADDED: [2026-12-15 Tue 19:27]
+:END:
+
+These are my deductions, in the notation of C1702. Ignore skip in the
+positive front. The m minimal generators at their respective scores
+are exactly the nondominated vectors (p,−s). They recover the table
+and conversely. A zone (b,t) seeks a positive generator of load ≤b and
+reward ≥t. Order the zones by inclusion. Start at (B,1). At each
+step choose any maximal zone containing no known generator and still
+requiring examination. In KLV's strict notation use (b+1,1−t), with
+one added to each budget coordinate. There is no need to know the
+highest score. The all-empty end above the best score is allowed.
+
+One budget query decides feasibility by F(b)≥t. On success take the
+winning load p or shrink b coordinatewise while retaining s=F(b).
+Both produce a nondominated point, which is all the update needs.
+The strict-subload rule ensures this for a witnessed tie. On failure
+the zone stays empty forever. Mark it checked. Keep such zones in the
+geometric set when recomputing maxima and exclude them from selection.
+A checked maximum remains maximal as possible zones shrink. This is
+the KLV Algorithm 1 count argument specialized to this interface.
+
+There are m successes and precisely |U| final empty maxima, counted as
+logical checks before caching. Each final maximum equals (b,F(b)+1)
+where every strictly larger budget scores strictly more. The origin
+costs nothing. Write c for the number after dropping it if present.
+Witness cost ≤ m+c. By KLV §5.1 this suffices for the worst-case order.
+
+For scalar answers even arbitrary zone order gives disjoint rectangles
+[p,b] on success. Each has constant true score by monotonicity.
+An intersection with a later [p',b'] forces s=s' and p≤b'. The known
+generator p therefore meets the later threshold, impossible. Hence
+C1702's exponential search and concavity charge gives at most
+c+O_d(m log(1+N/m)) actual queries, with zero extra term for m=0.
+No need to serialize ties or to select a highest-scoring budget.
+
+For a lower transfer take a tight stable set as in KLV §5.1, of size
+at most K−2. Rank-compress each load coordinate starting at one and
+reverse-rank the last coordinate into even positive scores. Preserve
+ties. Maximal empty strict thresholds have each component at a data
+value or the outside sentinel, so this preserves their count. Each
+nonzero b counted by c admits insertion (b,F(b)+1). It changes even
+the witness transcript only at b, since higher budgets improve by
+at least two and lower or incomparable budgets cannot see b. The
+cap allows it. This forces c queries and imports the tight order,
+up to dropping one origin and taking the usual worst-case family.
+C1702's explicit product is independent of the cited tight examples.
+
+Instance consequence for any canonical one-option-per-generator input
+with m+2≤K and distinct score levels spaced at least two including zero,
+allowing equal scores. Deleting any one generator changes the table
+at its own load. A correct deterministic witness algorithm must see
+each at least once. Thus max(m,c) ≤ cost ≤ m+c for the best algorithm
+on this instance among algorithms valid on the entire promise class.
+If generator scores are pairwise distinct, C1702's peel attains c.
+Every current maximum b has all strictly larger budgets removed by
+strictly better generators, so each paid probe is forced. The argument
+uses spacing on the base only. Competitors can insert odd rewards.
+
+* Source ledger
+:PROPERTIES:
+:ID: org:01a27cad-037b-74f8-a70e-cca6d3c3e29b
+:ADDED: [2026-12-15 Tue 19:27]
+:END:
+
+All four are partial. Access via shared litcache PDF text extractions.
+Each key identifies the exact bytes by SHA-256 below.
+
+- KLV, Klamroth, Lacour and Vanderpooten, On the representation of the
+  search region in multi-objective optimization. Partial. Preprint
+  arXiv:1502.06111v3, key arXiv:1502.06111,
+  c1a69091658ac384f1e1cf7191b4af5327d6e7111f05f96e78f10c8ea29788e6.
+  Title, §2.5 program, Algorithm 1 and call count, §5.1 tight bound
+  paragraph. The latter reports tight examples from prior work.
+  The reduction above uses their statement, without independent
+  verification of the underlying cited construction here.
+- Dächert, Fleuren and Klamroth, A simple, efficient and versatile
+  objective space algorithm for multiobjective integer programming.
+  Partial. Published version, EconStor copy, key 10.1007/s00186-023-00841-0,
+  751ab8d969cfabba83448555e21b95b873b06adbddc5777daca6c5bf0dad1e47.
+  Cover, Theorem 2 statement and first proof paragraph, reduction
+  immediately after proof, Theorem 3 search excerpts. Min-component
+  selection saves a child zone on success under the theorem's conditions.
+  The KLV count suffices here without that saving.
+- Lacour, Klamroth and Fonseca, A Box Decomposition Algorithm to Compute
+  the Hypervolume Indicator. Partial. Preprint arXiv:1510.01963v2
+  via https://arxiv.org/pdf/1510.01963 , key arXiv:1510.01963,
+  a974e22668cea0a8d838f079b2729ef9a0e8d3ffd343c252b91e5aa96bb6b33c.
+  Title, abstract and introduction extracts, §2.2 opening, §2.2.2
+  Algorithm 2 with adjacent explanation, Proposition 2.2 and proof
+  through the symbolic ordering. Algorithm 2 step 2 fixes the last
+  coordinate of each superseded bound to that of the incoming point,
+  preserving its projection. This is the freezing operation in C1702
+  when sorted by insertion time. The paper takes points as input.
+  It explicitly attributes the sorted approach to earlier work.
+- Foschini, Tsouros, Dilkina and Guns, Anytime Lexicographic Enumeration
+  of the Pareto Front in Multi-Objective Combinatorial Optimisation.
+  Partial. Published 2026 PDF via
+  https://lirias.kuleuven.be/retrieve/32e7585b-3a51-49e2-8c30-1e88a61aef65
+  key 10.1002/mcda.70029,
+  1708dc02a7bf74214b57803c0ae1bed101ab9879ac0b2d1d1c9be76919b1e6ae.
+  Title, abstract, opening introduction, Theorem 1 statement and
+  proof opening, first line of Theorem 2, experimental paragraph
+  on Tamby Lex solver calls. The inspected material concerns anytime
+  lexicographic enumeration and empirical performance. It does not
+  establish an optimal budget query count.
+
+* Search record and gaps
+:PROPERTIES:
+:ID: org:01a27cad-037b-74f8-a70e-cca5d896708b
+:ADDED: [2026-12-15 Tue 19:27]
+:END:
+
+Web search via web.run, one query per request, medium response.
+For each query I screened the first ten returned title or heading
+and URL rows, retaining duplicates. Totals count lines containing
+the literal string “(https://”. I selected exact Pareto enumeration,
+scalarization counts and sorted local-bound updates, favoring direct
+algorithm statements over implementation references and earlier
+C1702 duplicates. The lists below reproduce the queries verbatim.
+
+- 28 returned • optimal number of calls lower bounds multiobjective discrete optimization epsilon constraint local upper bounds Pareto enumeration algorithm
+- 26 returned • online hypervolume search discrete multiobjective programming number of scalarizations lower bound nondominated oracle
+- 18 returned • "lower bound" "number of scalarizations" nondominated points enumeration algorithm discrete optimal
+- 14 returned • "online" hypervolume "search region" local upper bounds algorithm 2025 multiobjective Pareto
+- 22 returned • "oracle complexity" enumeration pareto optimal Yao epsilon constraints multiobjective optimization exact
+- 18 returned • "local upper bounds" "online" hypervolume algorithm Lacour complexity
+- 20 returned • "number of subproblems" "nondominated" tight bound multiobjective enumeration solved optimal 2026 epsilon constraint
+- 18 returned • "hypervolume" "local upper bounds" online incremental Lacour arxiv 2017
+- 19 returned • "A box decomposition algorithm" Lacour hypervolume nondominated arxiv
+- 14 returned • "search region" "online" local upper bounds hypervolume 2026 incremental update arxiv 2025 efficient
+- 18 returned • "number of scalarizations" "lower bound" multicriteria local upper bounds 2025 2026 optimality Tamby
+- 18 returned • "Anytime Lexicographic Enumeration" pdf solver calls complexity
+
+The search window leaves all deeper ranks open. All four targeted
+PDFs accessible, including the final one on retry. No graph screen
+or citation negative. No separate database checks here. MathSciNet
+NOT COVERED, institutional authentication. Google Scholar and zbMATH
+Open outside this web slice. Published counterparts of the two
+preprints were outside this pass. Other sources cited in those
+articles remain unverified here. No change to any novelty surface.

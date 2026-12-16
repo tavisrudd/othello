@@ -1,0 +1,144 @@
+#+title: C1707 • Why monotone identification cuts into the value bound • 2026-12-15 • private
+
+Zero sources read at full text. One primary report read in part and
+one journal record at metadata depth. Bioch already has the oracle,
+the two boundaries and the algorithmic step. With memoization and
+binary search this almost immediately gives the required upper bound
+for d≥3 after the geometry in [[file:../C1702/transfer.org][C1702]]. In d=2 the full density
+range requires an extra packing argument. No minimax lower bound is
+being inferred from the identification result.
+
+* What the predecessor actually contains
+:PROPERTIES:
+:ID: org:01a27ca8-558d-7220-ab98-51b0ef26a354
+:ADDED: [2026-12-15 Tue 19:22]
+:END:
+
+- Partial. Jan C. Bioch, [[https://repub.eur.nl/pub/757/eur-few-cs-98-06.pdf][Dualisation, Decision Lists and Identification
+  of Monotone Discrete Functions]], Erasmus Rotterdam report, March
+  1998, cache hdl:1765/757, SHA-256
+  c6d3bf33e865bd2533bffda13d38e8c40dc80cfc1f5e0d6dbeec10bd57253594.
+  Read title/date, §2 positivity and class/extremal-vector definitions
+  through the two unions, §5 IDENTIFICATION pp.15–16, §5.1 (42)–(44),
+  Theorems 5–6 and the MAXIMAL/MINIMAL discussion p.17, IdMIN steps
+  and its time analysis p.18, IDENTIFY and complexity discussion
+  pp.19–20. Access via repository PDF and pdftotext.
+- Abstract/metadata only. [[https://doi.org/10.1023/A:1018993014297][Dualization, decision lists and identification
+  of monotone discrete functions]], journal record dated February 1998,
+  pp.69–91, Crossref title/DOI/date/pagination/links and OpenAlex
+  locations. Springer PDF links in both DOI cases returned subscription
+  HTML. No PDF cached for this version. The theorem numbers and
+  comparison below apply only to the March report. Version equivalence
+  remains unchecked.
+
+Each query returns the class of a point of a finite product of chains.
+Bioch's min T consists of the minima of each nonzero class. His max T
+consists of maxima in each class except the highest possible one. Thus
+they coincide with the positive strict generators and the dual boundary
+of the score table. A top probe gives a valid finite range even when
+the score bound is unknown. Treat all probes as unit cost here.
+
+Theorem 6 gives the exact dichotomy used by IdMIN. For a lower
+approximation g formed from generators already known, take u maximal
+in its g-class. Agreement certifies a final class maximum. Disagreement
+yields a new minimum of the class f(u) below u. The report's IdMIN
+input specifies stability, used in its running-time analysis. The
+following query argument rederives the step without that restriction.
+This also sidesteps indexing in its initialization and the unit-step
+loop in MAXIMAL. The O(n) query sentence by MINIMAL on p.18 cannot
+be used uniformly for long chains on the basis of that loop.
+
+* Our reduction, including dense grids
+:PROPERTIES:
+:ID: org:01a27ca8-558d-7220-ab98-51afd56867e8
+:ADDED: [2026-12-15 Tue 19:22]
+:END:
+
+Start g at zero, and form the pointwise maximum of all learned
+generator cones and zero thereafter. Check maxima of g-classes in
+any order, skipping known equalities and values at the range ceiling.
+If all agree then f=g, since every point lies below a maximum of
+its g-class. At equality any strict increase of u in the product
+order raises g, hence raises f. With caching, these checks thus cost
+at most q distinct queries, where q=|max T(f)|. The known origin
+can be omitted. Use the first top probe itself to start the procedure,
+or stop at once on a zero reply.
+
+At a discrepancy f(u)>g(u) minimize coordinates of u successively
+while preserving f(u), obtaining v. Monotonicity prevents an earlier
+coordinate from becoming reducible again. A winning load supplies v
+immediately by the strict-subload preference. Insert v with value
+f(u). A previously inserted v would force agreement, so at most
+m=|min T(f)|≤K−1 such steps occur. This gives m+q witness queries.
+Binary descent costs O_d(q + m log N) scalar queries. For d≥3 the
+extra K log K over the entropy term is absorbed by K^floor((d+1)/2).
+
+Here q itself is the number of maximal empty points after adjoining
+one reversed score coordinate. For M=f(top)>0 represent each positive
+generator p by (p,M−f(p)) on the grid with last chain [0,M−1].
+An empty point over b satisfies t<M−f(b), hence a maximal one has
+t=M−1−f(b) and b maximal in its f-class. This is a bijection.
+Apply the inherited orthant bound of [[file:../C1702/transfer.org][C1702]] to these m points.
+There is no need to order scores or charge a history of intermediate
+frontiers. Arbitrarily expensive computations on g are free here.
+
+For the dense case replace binary descent by probing distances 1,2,4,...
+backwards in each coordinate, clipped at zero, then bisect the bracket.
+The charge is O_d(1+log |[v,u]|) since side lengths are the respective
+successful displacements plus one. Each box is constant for f. If a
+later box [v',u'] meets [v,u], the two values coincide and v≤u'.
+Then g(u')≥f(v)=f(u'), contradicting the later discrepancy. Hence
+the sum of box sizes is at most N. Concavity gives total cost
+O_d(q + m log(1+N/m)) for m>0. This strengthens the order flexibility
+of the C1702 argument. The packing and the search charge are our
+deductions. The result is an easy adaptation of the old loop, with
+no claim that Bioch gave this bound or the transition.
+
+Under one spare generator and integer score gaps at least two,
+every non-origin point counted by q must itself be queried. Add a
+generator there scoring one higher. Every strictly larger budget
+already scores more and every other budget is unaffected. Each
+positive generator must also win at some query by deleting it in the
+canonical menu. For a fixed tie order this yields a witness certificate
+lower bound max(m,q−1), up to overlap. These instance tests do not
+produce the scalar entropy lower bound. They also need slack for the
+insertion argument.
+
+* Search record and gaps
+:PROPERTIES:
+:ID: org:01a27ca8-558d-7220-ab98-51aeb8963285
+:ADDED: [2026-12-15 Tue 19:22]
+:END:
+
+Web search, 2026-12-15, medium response, first six returned blocks
+or fewer per query. Screened 64 occurrences with duplicates by title
+and visible URL, using snippets selectively to resolve likely matches.
+Promote direct multivalued discrete identification with extremal
+vectors, then look for logarithmic or exponential query charges in the
+same model. Boolean-only, sample-based, generic dualization and
+input-explicit generation were outside this pass. Index, number
+screened and verbatim query follow.
+
+: 0 6 learning "monotone" "membership queries" multivalued monotone function learning border points
+: 1 6 identifying monotone discrete functions "minimal" "maximal" points membership queries Hansel monotone chain algorithm
+: 2 6 learning "monotone functions" "boundary" membership queries integer grid monotone dnf real valued
+: 3 6 "Dualization, decision lists and identification" oracle doi PDF
+: 4 6 "monotone discrete functions" "oracle" dualization search queries logarithmic monotone identification minimal vectors
+: 5 5 "monotone" "membership queries" "product of chains" learning monotone border frequency binary search
+: 6 6 "identification of monotone discrete functions" Bioch DOI journal discrete applied mathematics
+: 7 1 "IdMIN" "Bioch" monotone identification query complexity minimal vectors algorithm
+: 8 6 "identification" "positive discrete functions" Bioch queries search minimization monotone discrete functions dualization
+: 9 6 "membership queries" "exponential search" monotone functions product chains boundary monotonic search Pareto
+: 10 6 "dualization" "monotone" "binary search" maximal minimal queries "integer" Pareto chains algorithm boxes generating
+: 11 4 "identification of monotone discrete functions" "maximal vectors" query complexity positive discrete functions IdMIN algorithm
+
+Crossref top three title and DOI pairs, promote exact title.
+: https://api.crossref.org/works?query.title=Dualization%2C%20decision%20lists%20and%20identification%20of%20monotone%20discrete%20functions&rows=3&select=title,DOI
+Single-record access checks
+: https://api.crossref.org/works/10.1023/a:1018993014297
+: https://api.openalex.org/works/https://doi.org/10.1023/A:1018993014297
+
+No exact minimax comparison surfaced in this screen. The journal
+access gap licenses no inference. No citation-graph verdict. MathSciNet
+(institutional), Scholar (automated access) and zbMATH were NOT COVERED
+by this slice. No public claim or ledger changed.
