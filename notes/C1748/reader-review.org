@@ -1,0 +1,180 @@
+#+title: C1748 paired literary referee report, 16 December 2026
+
+* Cold assessment
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d7c96efaa58
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+Independent session 01a27ff9-aa51-79c2-9519-c05b6af283da, model
+=gpt-6.3-astra= verified in the local rollout (session_meta.id and
+turn_context.model). Working tree at 17b76ee3d9c959f5d782eb5ada8cc10eb0001d9d.
+The following pipeline gave 7d26ff3b9f6bc71b19a71632e3987543e8d95e37b12ec142f4d8605882a31a54
+before and after reading.
+#+begin_src bash
+sha256sum papers/sym5-fano-{selmer/{*.tex,sections/*.tex},family/*.tex} | sha256sum
+#+end_src
+
+I read the titles, abstracts and opening arguments, followed the theorem
+sequence and sampled the PDFs via layout text. In sym5-fano-selmer I
+read the basis proof, saturation argument, opening and closing steps of
+transfer and selected final questions. In sym5-fano-family I followed
+the dependencies, inertia and content arguments, descent, worked fibre
+and full concluding central-zero proof. This is a literary assessment
+of the paired revisions. I did not check every proof, page layout,
+external source or computation. No previous reviews or briefs informed
+this phase.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d7bb3c8a02c
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+I read sym5-fano-selmer as an answer to a question about a sign-positive
+symmetric fifth power. Why must its order be two? The derivative leaves
+zero or two. A single cycle surviving reduction at 29 obstructs a
+nonzero central value over a larger field by reciprocity. Three
+nonvanishing companions then isolate the rational factor. The same
+geometry gives an integral basis at seven by a separate descent.
+
+I read sym5-fano-family as asking how far the two classes persist.
+Dividing by common Betti content before specialization gives saturated
+classes for each fixed prime outside a finite exceptional set. Full
+translation image accounts for the degree s^6. Moving to the modular
+curve changes the question. Now one rational class and quadratic
+transfer force a zero somewhere in a pair, and equal positive signs
+suffice to count at least one double-or-higher zero per pair.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d7a457b95fa
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+The natural reader knows Selmer groups, cycle classes and Galois
+representations. An arithmetic geometer can follow the reciprocity
+obstruction before mastering the unitary comparison. The memorable
+gain for that reader is how little must be detected locally. At 71
+even vanishing rational local cohomology permits an integral test.
+The family argument likewise gains by asking less of each pair.
+It gives a positive lower proportion by rational parameter height.
+It neither singles out a predetermined orientation nor counts
+isogeny classes. The fixed-prime exceptions on the double cover
+have a different quantifier.
+
+** Correctness of presentation
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d79e0a41418
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+I found no apparent contradiction in the three statements as used.
+In thm:saturated-29 the rows (3,0) and (6,4) exhibit a unit minor.
+Finite generation and torsion-freeness give extension to a basis.
+An upper bound at 29 stays open. In thm:quadratic-transfer the curve
+can vary, its residual image must be full and reduction good at 29.
+The imaginary quadratic field may be split or inert at 29.
+In thm:central-proportion specialization supplies full image, excludes
+CM and gives a nonzero finite class. The congruence at 27 supplies
+good reduction and inertness, the real interval supplies negativity.
+Restriction preserves the class. The contrapositive and Fricke identity
+give a zero product. Removing exceptional pairs on both sides before
+choosing a vanishing member preserves the stated Selmer lower bound.
+This application needs no assertion of saturation for the seed at 29.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d78fcf2b8ae
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+Protect the two-prime explanation and the single inequality with three
+fixed costs in sym5-fano-selmer. They separate the reason for changing
+primes from the difficulty of changing places. Preserve the question
+about restriction in degree 29. It makes the residual scalar argument
+necessary to the reader. In sym5-fano-family keep the two prices for
+division and the multiplier choice r versus p_3. The latter explains
+why the unknown sign at 27 can be left unevaluated.
+
+Scores use 7 for good specialist writing and 9 for exceptional writing.
+The columns follow the paper order above and concern inspected passages.
+| Dimension | sym5-fano-selmer | sym5-fano-family | Evidence |
+|-----------+------------------+------------------+----------|
+| Structure | 8 | 7 | Proof map enables skips. The second opening has several theorems before the analytic payoff. |
+| Spine | 9 | 8 | One local pairing. One zero per pair. |
+| Clarity | 8 | 8 | The two changes of domain below require a pause. |
+| Elegance | 9 | 9 | Fixed costs and sign switching each compress a long argument. |
+| Precision | 8 | 8 | Summand versus basis and the height quantifier survive the compression. |
+| Surprise | 9 | 9 | Torsion detection and independence from the reference sign. |
+| Rhythm | 8 | 7 | The short descent close works. The tour of local conditions delays the free parameter. |
+| Economy | 8 | 8 | The table and dependency paragraph serve distinct purposes. |
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d779f2b6c8f
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+None requiring a new argument or reorganization. The main editorial
+risk is carrying the fixed curve or the rational double cover one
+paragraph too far.
+
+** Minor comments in priority order
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d7680afc1fa
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+1. sym5-fano-selmer, sections/01-introduction.tex, paragraph after
+   the factorization. The transfer summary still sounds like a claim
+   about 176c2, whose central value has just vanished. Mark the change
+   to a variable curve in place of “In the other direction”. Keep the
+   hypotheses in the theorem. A full second statement would slow the opening.
+2. sym5-fano-family, just before thm:central-proportion. Calling U′
+   the image of U immediately before counting rational points can
+   suggest an image of rational points. Say open image and write U′(Q)
+   in the count. Preserve the subsequent exclusion of rational lifts.
+   This needs no extra account of the covering.
+3. Optional, sym5-fano-selmer, end of sections/06f-transfer.tex.
+   “Both eigenspaces” would identify the two signs unambiguously.
+   A reader coming from sym5-fano-family may first think of root numbers.
+   No change in substance.
+
+** Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d754f710061
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+Keep the fixed curve, positive sign and rank question together, then
+give the two prime-specific arguments and signal the switch of curve
+for transfer. Keep the double cover, two cycles and sharp division cost
+first in sym5-fano-family. Introduce the free parameter when a single
+class first becomes useful and let the paired signs explain the count.
+I recommend acceptance after minor clarification. The mathematical
+ideas are already legible in the intended order. Additional background
+or a second proof outline would dilute them.
+
+* Calibration after recording the cold report
+:PROPERTIES:
+:ID: org:01a27ffb-db91-72d9-b7e3-3d74dba82078
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+I then consulted only selmer-brief.org, family-brief.org and
+transfer-brief.org under C1748. The inferred specialist audiences and
+allocation of results agree. Both titles still fit the primary theorems.
+The adjacent automorphic reader gets the right explanation at the point
+of need. The usual corestriction shortcut fails in degree 58, and the
+scalar gives injectivity at finite level. The separate unit prescription
+and split local case are visible. For a cycles reader the displayed
+product and the last two sentences do the work of translating a class
+into an unoriented count. The briefs reference earlier provisional
+exemplars. I did not inspect linked dossiers or verify those comparisons.
+
+Correctness requires preserving both positive signs, both height bounds,
+the distinction between V and T and the specialized nonzero class after
+common division. No claim on V/T follows here. The seed graph rows at
+seven and the new computer-assisted saturation at 29 are visibly distinct.
+Only the rational-coefficient implication of transfer is needed in the
+central product. Audience-essential orientation motivates comments 1
+and 2. Comment 3 is adjacent-reader help. Repeating the full transfer
+proof or defending the absence of a preferred vanishing factor again
+would be redundant.
+
+The C1748 reviser can verify 1 by reading the two sentences after the
+factorization in isolation, 2 by comparing the theorem's domain to
+the negative-delta interval, and 3 by matching the heading to the
+twist argument. No further literary revision recommended.
