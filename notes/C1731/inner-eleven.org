@@ -249,8 +249,17 @@ automorphic lattice with this cyclic lattice.
 
 Putting the H hyperbolic pair first instead gives factors
 \(-q^{-6},-1\) by interchanging the short and long words
-while retaining the H parameters. Thus that particular
-averaged matrix coefficient is zero. The order of the
-flag matters even after the sign obstruction is removed.
+while retaining the H parameters. In fact every H-invariant
+functional kills that first-position vector. In that
+placement b is the single affine reflection \(s_0\) of G,
+with the same parameter \(q^3\) in both groups. The
+\(q^3\) distinct right cosets modulo \(I_H\) in its
+H double coset remain distinct modulo I because
+\(H\cap I=I_H\), hence exhaust the ambient panel neighbors.
+Choose the representatives in H. Their sum acting on v
+is \(-v\) by the Steinberg relation. Applying any H-period
+l gives \((q^3+1)l(v)=0\), also forcing zero modulo 29.
+The order of the flag matters even after the sign
+obstruction is removed.
 This settles the local unit test, leaving global period
 cancellation and the actual arithmetic projection open.
