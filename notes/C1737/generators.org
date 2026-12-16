@@ -20,7 +20,10 @@ The following table lists a minimal basis of each
 nonzero local block by residue degree in U, before
 any global relations. A power in the last column
 denotes the number of basis vectors of that degree.
-All unlisted blocks are zero.
+All unlisted blocks are zero. The [[file:bounded.org][bounded presentation]]
+starts from the entire projected small prime space
+and incorporates incidence via relations. The table
+describes the local quotient after incidence.
 
 | d       | condition                     | degrees |
 |---------+-------------------------------+---------|

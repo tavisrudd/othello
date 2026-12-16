@@ -57,3 +57,28 @@ give the stated power six. As a check the exponents
 180 and six count complex places and conjugate
 pairs respectively. No analytic evaluation or
 small-conductor approximation is implied.
+
+* Archimedean lattice check
+:PROPERTIES:
+:ID: org:01a27fa6-ef5c-73e9-8ee6-4802dce93d54
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+With the regulator conventions of primitive.org,
+\[
+       \frac{g_{28}g_2}{g_{14}g_4}=2^{-102}7^{-15}.
+\]
+Indeed let \(c_i\) be the squared column lengths of
+the embedding map \(T_d\). The columns are disjoint,
+so the determinant lemma gives
+\(g_d^2=(\prod c_i)\sum c_i^{-1}\).
+Each \(c_i=28/d\) except for real places becoming
+complex, where it doubles. There are d exceptions
+for d=2,14 and zero for d=4,28 by the two real
+places calculation. In order 28,2,14,4 the squares are
+\[
+ 434,\qquad 14^{31}\cdot4\cdot31,\qquad
+ 2^{237}\cdot217,\qquad 7^{61}\cdot62 .
+\]
+This leaves only the volume V of the chosen orbit
+lattice as a variable real determinant in X.

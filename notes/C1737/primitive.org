@@ -15,7 +15,8 @@ class number formula, i.e. from the residue of the
 Dedekind zeta function multiplied by the square root
 of the absolute discriminant and the number of roots
 of unity, divided by \(2^{r_1}(2\pi)^{r_2}\) for that
-field. No numerical residue enclosure is claimed here.
+field. See [[file:factors.org][the six-factor formula]] for the analytic input.
+No numerical residue enclosure is claimed here.
 
 Let \(\Delta=\operatorname{Gal}(U/K)\) and \(e_d\)
 average the subgroup fixing \(U_d\). Set
@@ -79,7 +80,7 @@ To see this, split L by the four mutually orthogonal
 projections \(e_2,e_4-e_2,e_{14}-e_2,e_*\).
 For each d the lattice \(L_d\) lies in the direct
 sum of the projections of L belonging to \(e_d\).
-The index \(b_d\) divides \(28^{s_d-1}\) since 28
+Call that sum \(P_d\). The index \(b_d=[P_d:L_d]\) divides \(28^{s_d-1}\) since 28
 times each such projection is an integral combination
 of norms into subfields of \(U_d\). Orthogonality
 uses the permutation action on the archimedean places.
@@ -146,7 +147,9 @@ Bezout gives an lth root of \(a^l\) in that base
 field. It must equal a, since otherwise the field
 of a contains a primitive lth root, impossible by
 degree. Thus k=1. The two sets of roots are disjoint
-because a nonzero log vector has a conjugate above
+because the two degree-m polynomials are irreducible,
+so a common root would give the same set, whereas a
+nonzero log vector has a conjugate above
 modulus one and taking lth powers increases the
 maximum modulus.
 
@@ -182,6 +185,9 @@ denominator and error bound is insufficient.
 :ADDED: [2026-12-16 Wed 09:17]
 :END:
 
+Take m here to be a nonnegative integer independent
+of the earlier degree and residue size. Full rank in
+all saturation tests implies full rational rank as well.
 With saturation verified, \(v_{29}(X)\le m\) and
 m+1 independent local witnesses of [[file:relations.org][relations.org]]
 suffice. The same fifteen units may supply the

@@ -161,7 +161,8 @@ For a literal finite enumeration round the height bound
 up. Denominator ideals have norm at most this bound
 and embeddings are bounded by it. Equivalently clear
 denominators by an integer at most that bound and
-enumerate integral lattice points in the squared box.
+enumerate integral lattice points with each embedding
+bounded by the square of the rounded height cutoff.
 One may over-enumerate and keep all S-units found.
 For each second row the single lattice search terminates
 by the same convex body argument. The input field is
