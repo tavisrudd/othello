@@ -1,0 +1,67 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1716
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1714 handles chosen elementary-divisor coordinates. Derive the adapted bases and s = p^(a+d) for an inclusion of full lattices.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27cf1-d671-7223-a9d9-e99ef4033b5b
+:ADDED: [2026-12-15 Tue 20:42]
+:DEPENDS_ON: C1714
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1714 [2026-12-15 Tue 20:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1716 — Extract an adapted rank-two basis and its actual index for sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cf1-d671-7223-a9d9-e99d8a26033f
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Extract an adapted rank-two basis and its actual index for sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cf1-d671-7223-a9d9-e99c20996d5a
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Own notes/C1716 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Extract an adapted rank-two basis and its actual index for sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27cf1-d670-742d-945d-70eb7c746f5c
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Remove the basis and numerical index assumptions at
+sym5_fano_family.tex:1224–1226 for finite-index extensions of an
+integral rank-two lattice. Supply the coordinate data for
+[[file:../C1714/index.org][C1714]]. Keep arithmetic basis transport separate.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md and check the named expert
+  route. Work in TavisRudd.Papers.Sym5FanoFamily.
+- [ ] Start with a torsion-free p-adic integer module M, a submodule
+  N with a Fin 2 basis and finite M/N. Derive finiteness, freeness and
+  equal rank using multiplication by the quotient order into N.
+- [ ] Use Submodule.smithNormalFormBotBasis and the matching top
+  basis. Absorb PadicInt.unitCoeff into the top basis. Produce
+  yᵢ = p^aᵢ zᵢ in M, including zero exponents.
+- [ ] Use N.quotientEquivPiSpan with those same coefficients and
+  PadicInt.ker_toZModPow. Prove Nat.card (M ⧸ N) = p^(a₀+a₁).
+  Connect this to the numerical input of the degree theorem.
+- [ ] Guarded leaves, aggregate and clean replay. PaperFacing and
+  Verification.AxiomAudit with exact types and axiom lists. Follow
+  notes/formal-annotation-conventions.md. Extend the passage start
+  and test drift. State which arithmetic identifications remain.
+- [ ] Sol and Terra review the frozen proof. Resolve and recheck.
+  Fresh Astra or Fable for cold journal reports per C1681. Record
+  replay, review dispositions, ej + tt, mystery ledger. c check and commit.
