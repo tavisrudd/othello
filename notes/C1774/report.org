@@ -278,3 +278,104 @@ pairs give parallel chords y=1,4,2 in the affine (x,y) chart, concurrent
 at infinity. Replace the first two pairs by (1,2) and (−1,−2). Their
 lines y=±3x−2 meet off y=2. The gap changes from zero to 1/3 on the
 same state with the same abstract incidence pattern.
+
+* When must a common pair exist?
+:PROPERTIES:
+:ID: org:01a28050-742a-75a4-95ea-4e3c78754246
+:ADDED: [2026-12-16 Wed 12:24]
+:END:
+
+Let N₀,N₁ be nonempty compact convex sets of null and alternative
+density operators, with H a nonempty finite family of regions. Suppose
+the achievable optimal worst-case detection probability at zero false
+alarm is p. Consider protocols between two classes (inclusive). They
+must include classical mixtures of binary tests each acting on one
+allowed region. They may use arbitrary supported leaf effects and
+then classical processing. Let D(α) be supremal worst-case detection
+at worst-case false-alarm cap α. Then the following are equivalent.
+
+- D(α)=1−(1−p)(1−α) for every α.
+- The equality holds for one α strictly between zero and one.
+- A single pair ρ in N₀, σ in N₁ satisfies σ_S≥(1−p)ρ_S for all S in H.
+
+For the implication from one point assume the protocol class is closed
+under external randomization. The pair gives the upper bound leaf by
+leaf. Flipping some accepts of the zero-alarm test attains the line
+(or approach it with a sequence). Conversely, if there is no pair, the
+compact convex set of tuples (σ_S−(1−p)ρ_S)_S misses the closed product
+of positive cones. Strict separation gives positive A_S such that
+\[
+ \max_{\sigma\in N_1}\sum_S \operatorname{Tr}(A_S\sigma_S)
+ <
+ (1-p)\min_{\rho\in N_0}\sum_S \operatorname{Tr}(A_S\rho_S).
+\]
+Indeed the separating functional must be bounded below on that cone,
+hence nonnegative there with infimum zero. Randomly select a region
+uniformly and accept according to a sufficiently small common multiple
+of A_S. The minimum null acceptance is strictly positive and can be
+made less than one. Maximum alternative acceptance is strictly below
+(1−p) times minimum null acceptance, beating the line at an interior
+point. Mixing with either endpoint beats it at every interior point.
+The argument needs convex hypothesis sets, and the one-point shortcut
+uses randomization within a fixed allowed family. For iid product sets
+use the explicit tensor proof above, not convexity of the iid set.
+
+A concrete failure outside AME illustrates the test. Let the null be
+\(\sqrt z|00\rangle+\sqrt{1-z}|11\rangle\), 1/2<z<1, allow one site
+per leaf, and take all alternatives orthogonal to the null. Then p=0
+by full local rank, but
+\[
+ D(\alpha)=\min\{\alpha/[2(1-z)],\ 1-(1-\alpha)/(2z)\}.
+\]
+Indeed, choose a random site and reject on 1. On the orthogonal
+complement the compressed average number of ones per site has eigenvalues
+1/2,1/2,z. Thus the point (1−z,1/2) is attainable, as are the two
+segments by mixing with constant decisions. The equal mixture of 01 and
+10 has both marginals I/2, bounded below by the null marginal divided
+by 2z and above by that marginal divided by 2(1−z). Apply the two bounds
+to accepts and rejects respectively. This is also a case where one
+adversarial pair controls the full curve but the curve has a bend.
+The criterion concerns the specific local domination factor 1−p.
+
+* Independence from preprints
+:PROPERTIES:
+:ID: org:01a28050-742a-75a4-95ea-4e3b41fc8eee
+:ADDED: [2026-12-16 Wed 12:24]
+:END:
+
+Tavis requested a route preserving the dependency boundary of ame_lu.
+Keep the manuscript, bibliography, ledger and mirrors of ame_lu untouched.
+The proposed companion can itself avoid research-preprint proof inputs.
+
+- For the AME arguments take maximal mixing as the definition. The
+  identity factors and the q²−1 traceless local basis elements can
+  be constructed by shift and phase on a cyclic q-level system, using
+  a geometric sum to check trace orthogonality. Maximal mixing gives
+  the isometry on each half. The complement-rank calculation uses
+  Schmidt decomposition. The cyclic construction above proves the
+  all-budget result directly, without thinning or any earlier gap theorem.
+- For additive stabilizers take a commuting Pauli subgroup L with no
+  nonidentity scalars, phases chosen for trivial target character.
+  The projector for character χ is
+  \(|L|^{-1}\sum_{g\in L}\overline{\chi(g)}g\).
+  Multiplication and character orthogonality show these are disjoint
+  projections summing to identity. Only the identity has nonzero trace,
+  so ranks are q^n/|L|. Partial trace after normalization leaves
+  \(q^{-|S|}\sum_{g\in L(S)}\overline{\chi(g)}g_S\).
+  Thus the reduced rank is q^{|S|}/|L(S)| and agreement on L(S)
+  gives identical marginals. A proper subgroup has a nontrivial
+  annihilator by extending a basis over the prime field. These identities
+  suffice for all code and stabilizer steps, including the setting bound.
+- Even the finite game dual needs no external proof input. For value v
+  defined by the best row mixture, the convex hull of the columns must
+  intersect the box with all coordinates ≤v. Otherwise separation from
+  that downward closed box gives a nonnegative functional, normalizable
+  to a row mixture beating v. Strict separation used here and above
+  follows by taking a nearest pair of points of a compact convex set
+  and a disjoint closed convex set. Differentiate squared distance along
+  feasible segments at the pair. This supplies both inequalities.
+- The measurement comparison is an explicit two-row stochastic kernel.
+  No appeal to a general comparison theorem, a channel capacity claim,
+  or an external game reduction is needed. Give related-work credit
+  regardless of proof independence. Keep the earlier paper citation
+  historical and include the short derivation of its special case.
