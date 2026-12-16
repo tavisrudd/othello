@@ -146,3 +146,4 @@ nav a {white-space:nowrap}
 #chord-pairs svg {width:min(46%,220px);font:17px var(--mono)}
 #chord-pairs span {font:16px var(--mono);color:var(--muted)}
 .exhibit figure > #chord-pairs {margin:0 0 1em}
+.discovery .paper-source {display:block;font-size:1.15em;line-height:1.25;margin-bottom:.4em}

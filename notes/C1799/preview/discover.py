@@ -35,7 +35,7 @@ def relative_urls(text):
             .replace('../ergodis/', 'https://tavisrudd.github.io/ergodis/'))
 
 
-def generate(root, out, page, papers):
+def generate(root, out, page, papers, paper_titles):
     readme = (root / 'README.md').read_text()
     section = readme.split('\n## Discover\n')[1].split('\n## Explore\n')[0]
     _, *guides = section.strip().split('### ')
@@ -73,7 +73,9 @@ def generate(root, out, page, papers):
     def destinations(links):
         pdf = re.search(r'\[Paper\]\(([^)]+)\)', links)[1]
         overview = papers[relative_urls(pdf)]
-        return markdown(f'[Paper overview]({overview}) · ' + links.replace('[Paper]', '[PDF]'))
+        title = escape(paper_titles[overview])
+        source = f'<a class="paper-source" href="{overview}">{title}</a>'
+        return source + markdown(links.replace('[Paper]', '[PDF]'))
 
     for n, (index,key,short,title,lead,task,why,answer,note) in enumerate(experiments, 1):
         field, links, _, _ = items[index]

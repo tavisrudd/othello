@@ -46,6 +46,7 @@ for key, entry in atlas_data['papers'].items():
     headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
 
 previews = {}
+paper_titles = {}
 papers = {}
 library = Library(root, out)
 
@@ -56,6 +57,7 @@ def page(path, title, body):
             papers[discover.relative_urls(pdf)] = path + '/'
     body = library.enrich(path, body)
     if path.startswith('paper/'):
+        paper_titles[path + '/'] = title
         field, headline = headlines.pop(title)
         image = re.search(r'<section class="guide">.*?<img [^>]*src="([^"]+)"', body, re.S)
         attrs = f'data-field="{escape(field)}" data-headline="{escape(headline)}"'
@@ -128,14 +130,14 @@ def diagram():
 <details><summary>Why ten splits?</summary>
 <p>At zero shift, every split balances three +1s against three −1s. Reversing every sign gives the same partition. The twenty sign patterns pair up to give the ten singular points of the Segre cubic.</p>
 <p>At each starting point, skewness has zero slope in every direction. Together these points explain the corner at zero in the skewness density for six independent normal readings.</p>
-<a href="{papers['../skewness-k3/main.pdf']}">Read the paper and visual guide →</a></details>
+<a href="{papers['../skewness-k3/main.pdf']}">{escape(paper_titles[papers['../skewness-k3/main.pdf']])}</a></details>
 </figcaption></figure>'''
 
 
 subjects = catalogue.generate(root, out, page)
 assert not headlines, list(headlines)
 page('visual-guides', 'Visual Guides', library.index(papers))
-discover.generate(root, out, page, papers)
+discover.generate(root, out, page, papers, paper_titles)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
 page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>
 <p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>
