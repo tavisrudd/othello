@@ -1,0 +1,151 @@
+#+title: C1749 · A sharp generic obstruction from Hermitian orthogonality
+#+date: 2026-12-16
+
+* Signed relaxation
+:PROPERTIES:
+:ID: org:01a27ff5-7b44-71dd-a243-8c76167108ee
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Let G be the simple overlap graph of A on n letters. Its complement
+H joins distinct letters whose A rows have disjoint supports.
+Write b_i for the rows of B and r for their real linear rank.
+For a word take the ordered tensor of its rows. Two word sets are
+separated if every cross pair has some coordinate forming an H edge.
+
+Relax D by allowing each of the two input laws to have signed real
+weights of sum one. This requires a nonzero intersection of the
+linear spans of the two separated families of row tensors, since the
+common vector has mass one. Nonzero intersection alone need not
+provide positive mixtures.
+
+Theorem. Suppose the row configuration is generic in the following
+sense. In some linear coordinates on the row span with first coordinate
+equal to mass, write b_i=(1,t_i). All n(r−1) entries of the t_i are
+jointly algebraically independent over the rationals. Then the signed
+relaxation at some finite length is equivalent to the existence of a
+biclique X,Y in H with |X|+|Y|>r (nonempty disjoint shores, all
+cross edges required). In that case length one suffices for signed
+weights. In its absence even the linear spans of any separated sets
+intersect trivially, at every length. In particular D fails.
+
+This hypothesis holds almost everywhere in unconstrained affine
+row coordinates, including the interior of an r-output simplex.
+Indeed the exceptional set is contained in a countable union of
+proper polynomial zero sets. It says nothing automatic about rational
+channels when r>1. The obstruction direction also works with generic
+projective coordinates, without preserving the mass functional.
+
+If a biclique exists, trim its shores to total size r+1. Within
+each shore take differences from one base point in that shore.
+Together the r−1 differences in t-coordinates form a basis. Their
+determinant is a nonzero polynomial since one can assign both bases
+the origin and the other points the standard basis vectors.
+Consequently the difference of base points lies in their span,
+giving equal affine combinations across the shores. This proves the
+signed assertion including r=1 with the empty family of differences.
+
+* Transfer of ranks
+:PROPERTIES:
+:ID: org:01a27ff5-7b44-71dd-a243-8c75277ef53c
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Represent the b_i by any projective representatives v_i in coordinates
+on their r-dimensional span. An invertible common coordinate change and
+nonzero individual rescalings preserve the dimension of every word
+span because they act by a common tensor power and individual nonzero
+scalars. They need not preserve positive or normalized relations.
+
+Suppose the field generated over the rationals by these coordinates
+embeds into the complex numbers so that the images, after a possible
+common invertible complex change of basis, are Hermitian orthogonal
+across each H edge. Then D and even nonzero span intersection are
+impossible. Indeed the ranks for either separated set and their union
+are preserved by the embedding, as witnessed by minors. No embedding
+of the mixture weights is required. In the new configuration the two
+tensor spans are orthogonal in the positive definite product metric.
+Their ranks add, so they did already before transfer.
+
+For generic coordinates (1,t_i) it suffices to produce a Hermitian
+representation whose nr complex coordinates are jointly algebraically
+independent over the rationals. Divide each vector by its first entry.
+The remaining ratios are jointly independent, since clearing denominators
+in a putative relation gives a polynomial that is nonzero by specializing
+first entries to one. Substitution of these ratios for the t_i therefore
+defines the required embedding.
+
+* Existence of the complex configuration
+:PROPERTIES:
+:ID: org:01a27ff5-7b44-71dd-a243-8c7415d72c6f
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Suppose H has no biclique of total size exceeding r. For r=n the
+original rows are independent and so are all words. Otherwise G is
+(n−r)-vertex-connected. Removing fewer than n−r vertices and splitting
+the remainder into two nonempty unions of components would give the
+forbidden biclique, and conversely.
+
+Use Lovász, Saks and Schrijver, [[https://www.sciencedirect.com/science/article/pii/S0024379500000914][A correction: orthogonal representations
+and connectivity of graphs]], Linear Algebra Appl. 313 (2000), 101–105,
+Theorem 1 (i) ⇒ (iii), p. 102. Partial read of definitions and theorem
+statement on pp. 101–102. The corrected theorem supplies real unit
+vectors u_i in dimension r, orthogonal across H edges, with the
+neighbors in H of each vertex represented by an independent family.
+
+Here is why Hermitian representations near u allow algebraically
+independent complex entries despite the orthogonality constraints.
+In real variables a_i,b'_i put z_i=a_i+ib'_i and impose real and
+imaginary parts of the Hermitian inner product for each edge once.
+Complexify the real polynomial equations by allowing a_i,b'_i to
+be complex and changing variables to x_i=a_i+ib'_i, y_i=a_i−ib'_i.
+Taking the sum and difference with i times the imaginary part
+gives precisely the equations
+\[
+ y_i^{\mathsf T} x_j=0 \qquad (ij\text{ an oriented edge of }H),
+\]
+including both orientations. At x=y=u the derivative in the y
+variables alone is onto by neighbor independence at each i.
+Thus the original real Jacobian has full row rank. A real analytic
+implicit-function chart through u extends holomorphically to a
+chart of the complexified solution set, by the same invertible
+Jacobian minor and local uniqueness. Its complex projection onto
+the x variables contains a neighborhood of u, since one can solve
+for the required y entries alone.
+
+A complex polynomial in z vanishing on an open patch of a connected
+real chart vanishes on the whole chart by real analyticity. Its
+composition with the extended chart then vanishes near u by power
+series uniqueness on real arguments. The x projection forces the
+polynomial to vanish identically. Thus each nonzero rational
+polynomial cuts out a closed set with empty interior in the real
+chart. Baire's theorem gives a point avoiding all of them at once.
+This finishes the transfer and the theorem.
+
+* Matching checks and arithmetic limits
+:PROPERTIES:
+:ID: org:01a27ff5-7b44-71dd-a243-8c73008908ab
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+For r=2 a forbidden biclique exists exactly when H has a vertex of
+degree at least two. For a matching plus isolated vertices the
+negative direction has an elementary proof. For each edge use slopes
+z and −1/conj(z) for vectors (1,slope), and use a separate slope for
+each isolated vertex. Choose all independent parameters' real and
+imaginary parts jointly algebraically independent over the rationals.
+Independence persists over the Gaussian rationals. Passing from the
+real and imaginary parts to z and its conjugate is an invertible
+linear change there, and negative reciprocation is birational.
+The resulting slopes are independent and each pair is orthogonal.
+
+The transfer can also apply with algebraic dependencies. For exactly
+two edges on four distinct projective points, put the first pair at
+(1,0),(0,1) and the second at (1,1),(1,t) by projective changes.
+If t is transcendental, send it to a negative transcendental. If
+algebraic with a negative real conjugate, send it there. Calling the
+image s, the positive definite form diag(−s,1) gives orthogonality.
+No conclusion follows from this test for positive rational t. The
+signed theorem likewise leaves positivity open whenever a large
+biclique exists. Neither limitation is a converse for D.

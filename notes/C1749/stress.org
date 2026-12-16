@@ -1,0 +1,164 @@
+#+title: C1749 · Small nullities and the overlap graph
+#+date: 2026-12-16
+
+* Deletions and the one-use test
+:PROPERTIES:
+:ID: org:01a27ff5-634a-722e-a8e9-a57ae897026e
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Use [[file:../C1745/boundary.org][C1745]] notation. Let G join distinct letters overlapping at A.
+For an m-row B of rank r choose columns of an m by (m−r) matrix L
+forming a basis of ker Bᵀ. Write g_i for its rows (Gale vectors).
+
+Any nonzero nonnegative function supported on a clique of G and in
+col B authorizes deletion of its positive support. The shortening
+proof in C1745 needs only that every two letters with positive
+weight overlap. Such functions are exactly the nonnegative relations
+among the g_i on a clique. In particular a zero g_i can be deleted.
+
+At nullity zero D is impossible. At nullity one let c span ker Bᵀ.
+If no edge joins opposite signs, the normalized two parts of c
+witness D in one use. Otherwise positive weights on the endpoints
+of such an edge cancel the two scalar Gale vectors. After deleting
+the endpoints the remaining rows are independent since no nonzero
+multiple of c is supported on them. This decides D at all lengths.
+In particular, at nullity two with no one-use witness and no zero
+Gale vector, a shortest witness must use every letter in the union of its
+two projections at each position. Indeed omission at one position
+restricts its alphabet to nullity at most one. If independent,
+contract the equality with a coordinate selector for a used letter
+to shorten. In the nullity-one case there is no one-use witness
+on that alphabet, so contract with a positive function supported
+on an opposite-sign edge of the restricted alphabet. This shortens
+as well. The conclusion applies to *minimum-length* witnesses,
+since padding can defeat it at greater length.
+
+At nullity two after all clique deletions, normalize each g_i to a
+direction on the circle. Adjacent directions cannot be antipodal.
+A witness in one use exists iff some antipodal pair avoids the open
+minor arcs between all adjacent directions (coincident directions
+give empty arcs). Indeed a line through the origin cuts opposite
+signs on precisely the edges whose arcs contain a crossing point
+strictly inside. The corresponding linear functional on the g_i
+gives a nonzero relation whose entries sum to zero.
+
+* Orthogonality for generic tables of nullity two
+:PROPERTIES:
+:ID: org:01a27ff5-634a-722e-a8e9-a579820f8288
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Suppose G remains connected after deleting any one vertex, is connected
+and has m≥3 vertices. For generic rank m−2 tables B there is no D
+at any length. Here generic means outside a countable union of proper
+algebraic exceptions on the rank stratum. This does not decide an
+arbitrary specified rational table.
+
+It suffices to give a nonempty open family of real rank r=m−2
+representations U (m by r) whose rows admit a positive definite
+inner product making nonadjacent distinct vertices orthogonal.
+Indeed for any two cross-disjoint word sets S,T (every cross pair
+has a nonadjacent distinct coordinate), the two row spans of
+U^{⊗n} on S,T intersect trivially by tensor orthogonality. In that
+open family one can attain the generic ranks of S,T and their union
+simultaneously, since each maximum is witnessed by a nonzero minor.
+Thus generic ranks add. This works separately at every length for
+every pair of sets. The column spaces determine all these ranks.
+To pass to stochastic tables, normalize any generic positive U by
+row sums, preserving ranks on every word subset by row scaling.
+Extra output columns can be obtained by a full-row-rank stochastic
+matrix on the right. Thus the exceptions are proper also with
+stochastic constraints. A common probability output would be a
+nonzero vector in both spans.
+
+We construct an open family of rank-two L with a real symmetric
+positive semidefinite matrix M of rank m−2 supported on the diagonal
+and edges, satisfying ML=0. Its Gram factor has column space ker Lᵀ
+and supplies the required inner product for every basis of that space.
+Openness for U follows by choosing a basis L of ker Uᵀ continuously
+near any one such U, solving on a fixed nonsingular minor.
+
+Start with a simple cycle of length k. Choose unit Gale vectors in
+cycle order at angles θ_1<...<θ_k<θ_1+π. Continue by θ_{k+1}=θ_1+π,
+so the continued vector is −g_1. Write d_i=θ_{i+1}−θ_i. Use diagonal
+entries cot d_{i−1}+cot d_i cyclically and consecutive off-diagonals
+−csc d_i, with the closing off-diagonal +csc d_k. Trigonometric
+addition gives ML=0, taking −g_k as the neighbor before g_1.
+The principal block on vertices 2 through j+1, for 1≤j≤k−2, has
+determinant
+\[
+ \frac{\sin(d_1+\cdots+d_{j+1})}
+      {\prod_{i=1}^{j+1}\sin d_i}.
+\]
+Indeed the tridiagonal recurrence multiplies the preceding determinant
+by cot d_j+cot d_{j+1} and subtracts csc² d_j times the one before
+that, with empty determinant one. The sine addition formula gives
+the displayed quotient. All these minors are positive. Thus M has
+a positive definite block of size k−2 and nullity at least two,
+as required.
+
+If vertices remain outside the current subgraph, a connected
+component of the remainder has at least two distinct neighbors in
+the old graph, else deletion of its sole neighbor disconnects G.
+Join two such old vertices by a path with interior in the component.
+Choose the new unit directions successively on the minor arc
+between the endpoint directions, avoiding coincident or antipodal
+pairs with all existing directions. Preserve pairwise nonparallelism
+throughout. Close the path by any simple old path back to its start.
+
+For this oriented cycle define a symmetric matrix H with off-diagonal
+entry −1/det(g_i,g_j) on each oriented edge i→j (copy the same
+value into the reverse entry), and zero elsewhere off the diagonal.
+At each vertex the off-diagonal weighted neighbor sum is parallel
+to g_i because taking determinant with g_i gives +1−1=0.
+Choose the diagonal to make HL=0. Orient the cycle so that the new
+path traverses its arc in increasing angle. On the new vertices the
+principal block of H is positive definite by the same determinant
+formula since their path has total angular span below π.
+
+Extend M by zeros and add εH with ε>0 small. Eliminating the new
+positive definite block εH_new gives on old vertices M plus ε
+times a fixed symmetric correction. The Schur complement kills
+both old Gale columns by block elimination. It remains positive
+definite on their orthogonal complement by continuity, so the new
+matrix has exactly the required rank and sign. Induction finishes.
+The strict angular conditions persist in a neighborhood and changes
+in lengths of the Gale vectors are absorbed by inverse diagonal
+congruence. This proves the claimed openness.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27ff5-6349-7321-80ac-43a96c23269d
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+The open family need not contain the table being tested. In one
+special case field conjugation settles an individual table outside
+that family. Let G be the pentagon cycle (A uniform on the two
+incident edges). Index vertices by j modulo five. Take a stochastic
+B whose column space has basis 1, cos(2πhj/5), sin(2πhj/5)
+for h=1 or 2. For instance take rows
+(1/3+s cos, 1/3+s sin, 1/3−s(cos+sin)) with s=1/10.
+Both cases have no D. For h=1 use Gram vectors
+(1,t cos,t sin) with t²=−1/cos(4π/5), orthogonal on nonedges.
+For h=2 use the complex basis 1,ζ^{hj},ζ^{−hj} where ζ is a
+primitive fifth root. The field automorphism ζ↦ζ² takes the
+h=1 basis to the h=2 basis. Every tensor row-subset rank is
+unchanged because all minors are conjugated. Rank additivity for
+cross-disjoint sets therefore transfers. Complexification does
+not change real matrix ranks.
+
+This transfer matters. For h=2 the Gale directions are the ordinary
+winding-one pentagon by Fourier orthogonality. A symmetric stress
+annihilating them on this cycle has all consecutive off-diagonals
+equal to b by taking determinants at successive vertices. All
+diagonals are −2b cos(2π/5). For b>0 the diagonal is negative,
+for b<0 the constant vector has negative quadratic form, and b=0
+gives zero. So no nonzero positive semidefinite stress exists
+directly. Neither case has a nonzero signed B functional supported
+on a clique since every three rows are independent.
+
+Open here are exceptional tables without such a transfer, and
+the general case when a vertex separates the graph. Generic rank
+additivity cannot alone certify all algebraic specializations.
