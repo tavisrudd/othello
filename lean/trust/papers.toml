@@ -687,6 +687,12 @@ main = "repair_prices.tex"
 lane = "complete-ports"
 
 [[paper]]
+id = "channel_information_profiles"
+dir = "papers/channel-information-profiles"
+main = "main.tex"
+lane = "complete-ports"
+
+[[paper]]
 id = "edit_robust_summaries"
 dir = "papers/edit-robust-summaries"
 main = "main.tex"

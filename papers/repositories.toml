@@ -1255,6 +1255,14 @@ paper_ids = ["repair_prices"]
 disposition = "active"
 
 [[repository]]
+name = "channel-information-profiles"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/channel-information-profiles"
+paper_ids = ["channel_information_profiles"]
+disposition = "active"
+
+[[repository]]
 name = "edit-robust-summaries"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
