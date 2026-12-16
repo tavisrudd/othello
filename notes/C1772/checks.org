@@ -24,3 +24,6 @@ all PNGs. Firefox checked image loading, anchors, order and PDF targets
 at desktop and phone reading widths. Both disclosures compared with
 repair-prices. Twenty public paths including guide source, PDF and
 eight PNGs, zero audit findings. Guide and paper Pages URLs pending.
+
+Verified standalone 4794be9, tag v0.3.0. Export verification, PDF
+comparison and clean pinned make check passed. Summary 9e486ec.
