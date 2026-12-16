@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1706
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1701 gives simultaneous residual attainment on the exact full Tate kernel. Supply the closure and Nakayama argument of thm:division-degree.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 19:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 19:55]
+  Note: The conditional integral image passed clean replay and named reviews. See 2026-12-15-integral.org. Degree divisibility follows on C1709.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,38 +46,45 @@ Lift simultaneous residual translations to the full integral image in sym5-fano-
 
 Own notes/C1706 and papers/sym5-fano-family/lean/. No change to manuscript, mirrors or releases.
 
-* TODO Lift simultaneous residual translations to the full integral image in sym5-fano-family
+* DONE Lift simultaneous residual translations to the full integral image in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27ca1-5c82-7587-b65e-97bcc0a6244e
 :ADDED: [2026-12-15 Tue 19:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 19:55] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 At sym5_fano_family.tex lines 1217–1237 prove the integral lift for
 the same full Tate kernel as [[file:../C1701/index.org][C1701]]. The field-degree and prescribed
 lattice conclusions come later.
 
-- [ ] Read AGENTS.md, lean/AGENTS.md, expert routing and the formal
+- [X] Read AGENTS.md, lean/AGENTS.md, expert routing and the formal
   annotation conventions. Use the pinned per-paper package
   TavisRudd.Papers.Sym5FanoFamily with its PaperFacing modules.
-- [ ] Prove that a closed additive subgroup of a topological module
+- [X] Prove that a closed additive subgroup of a topological module
   over the p-adic integers is stable under their scalars. Try
   PadicInt.denseRange_intCast and DenseRange.induction_on, using the
   closed preimage under scalar multiplication by a fixed vector.
-- [ ] Use the actual image of a continuous additive homomorphism
+- [X] Use the actual image of a continuous additive homomorphism
   from a compact source into a Hausdorff target to get closedness.
   Include the assumptions that make the chosen kernel compact.
-- [ ] Deduce fullness from simultaneous attainment modulo p on
+- [X] Deduce fullness from simultaneous attainment modulo p on
   a finite module. Check Submodule.le_of_le_smul_of_le_jacobson_bot
   in Mathlib/RingTheory/Nakayama.lean. Link the supplied reduction
   to its actual kernel pT. Prove both coordinates lift at once.
-- [ ] Compose with Joint.full_image_of_independent on that same
+- [X] Compose with Joint.full_image_of_independent on that same
   kernel. State the comparison with reduced cocycles explicitly.
   Keep residual independence, the transvection input and topology
   visible. Do not assume the integral image is already a submodule.
-- [ ] Guarded leaf and aggregate builds, per-terminal types and
+- [X] Guarded leaf and aggregate builds, per-terminal types and
   axioms, negative controls, updated claim comparison and clean replay.
   Preserve the fragment label for thm:division-degree.
-- [ ] Sol and Terra check the frozen mathematical comparison. Resolve
+- [X] Sol and Terra check the frozen mathematical comparison. Resolve
   and recheck findings. Cold reads use fresh Astra or Fable with
   the C1681 journal brief. Record replay, ej + tt, mystery ledger and
   named dispositions. Run c check and commit.
+
+[[file:2026-12-15-integral.org][Lift the joint pair and verify the closed-image argument]].

@@ -83,3 +83,40 @@ and log selection. From the paper root use
 make -C lean formal
 make -C lean formal-audit AXIOM_LOG="$AXIOM_LOG"
 #+end_src
+
+* Clean replay and final disposition
+
+Run 20261216-024411-ab340a1a used git archive of 5fa5d67fd for the
+companion and TeX source without .lake, the README command with
+--quiet-wait 240 --foreground 45 and queue await. Pinned Mathlib
+cache restoration, both builds, the final trace gate, both comparison
+modes, both reader views and all nine test groups passed. The source
+hash reported by the reader was
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+At 439ed629a the only subsequent package edits were two docstring
+lines clarifying finite generation as suggested by Astra. Guarded
+run 20261216-025316-a37962f9 rebuilt both affected leaves and both
+reviewer targets. It passed the trace gate. Both Make targets passed
+against that new log and the 21 exact inventories still matched.
+
+* Mystery ledger
+
+The ej + tt pass asked whether surjectivity modulo p alone could
+suffice. These are mathematical checks of the general lifting lemma,
+separate from the audited declarations.
+
+- Without closedness, the ordinary integers inside the p-adic
+  integers cover every class modulo p, yet miss 1/(1+p). Density
+  alone does not make this image a p-adic submodule.
+- Without finite generation, the zero subgroup of the p-adic field
+  is closed and covers every coset modulo p because p is invertible
+  there. Its image is still zero. This explains why Nakayama needs
+  the hypothesis on the ambient module.
+- Global equivariance of e is unnecessary. The proof uses the
+  equivalence on values of the restricted cocycles only. Supplying
+  these identifications for the arithmetic objects remains external.
+
+No remaining mystery within this implication or incidental discovery.
+[[file:../C1709/index.org][C1709]] owns the next inference. The field subgroup need not be
+normal. The kernel of the full Tate action is the normal subgroup
+that makes the coset argument work.
