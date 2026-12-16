@@ -126,3 +126,39 @@ times the full second length plus the first-high contribution
 times the second-low length. The arithmetic remains linear.
 This separation concerns expanded representations versus shared
 or nested arithmetic. It is no lower bound on general algorithms.
+
+* Perturbation and an absolute approximation certificate
+:PROPERTIES:
+:ID: org:01a27d35-4bbc-75ac-a211-f9519a1cee60
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+The lower bound on the number of disjoint boxes persists on
+an open neighborhood of this front. On the fixed three-level
+grid, changing the sites by at most ε in maximum norm changes
+each improvement by at most the volume of the symmetric difference
+of the old and new dominated unions. For 0<ε<1 this is bounded by
+
+  n d ε (2+ε)^{d−1}.
+
+Indeed change one coordinate of each origin-anchored baseline
+box at a time and sum the slab volumes. The same bound holds
+uniformly for any candidate batch and hence for every posterior
+with finite expected gain. For fixed b,r the finite-grid tensor
+is outside the closed set of nonnegative rank below the proved
+value. Continuity keeps it outside for all sufficiently small
+perturbations. Thus deterministic rank, Gaussian family rank and
+box count retain at least d+(2^r−1)^b. The signed matrix minor
+also persists for the inner bound. Take ε below 1/2 to retain
+incomparability.
+
+In particular, for generic arbitrarily small perturbations even
+the number of distinct local bounds jumps to at least this value
+by generic equality. The gap between tips and boxes is specific
+to ties. The exponential size of an explicit partition persists.
+At the same time evaluating the original factored formula for a single candidate
+with independent objectives gives
+an absolute-error approximation on the perturbed input, with
+the explicit bound above. This is uniform in the predictive
+parameters and controls no relative error at small gains.
+No quantitative radius for rank persistence is claimed.
