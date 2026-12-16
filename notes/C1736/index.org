@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1736
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1730 supplies a transvection chain. Use it for the four affine inertia actions at sym5_fano_family.tex:1194–1200 including p=7.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27f5b-b291-72a7-8378-cadd03f9bf95
+:ADDED: [2026-12-16 Wed 07:57]
+:DEPENDS_ON: C1730
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1730 [2026-12-16 Wed 07:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1736 — Prove affine inertia order and fixed point bounds for sym5-fano-family
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27f5b-b291-72a7-8378-cadcb23d7f6f
+:ADDED: [2026-12-16 Wed 07:57]
+:END:
+
+Prove affine inertia order and fixed point bounds for sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27f5b-b291-72a7-8378-cadb2020ca30
+:ADDED: [2026-12-16 Wed 07:57]
+:END:
+
+Own notes/C1736 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Prove affine inertia order and fixed point bounds for sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27f5b-b291-72a7-8378-cada2d6123c5
+:ADDED: [2026-12-16 Wed 07:57]
+:END:
+
+Build on [[file:../C1730/index.org][C1730]]. Compare sym5_fano_family.tex:1194–1200,
+the inertia calculation in the proof of thm:cofinite.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md. Check named expert routing.
+  Stay in the per-paper package under TavisRudd.Papers.Sym5FanoFamily.
+- [ ] Recover N⁶ = 0 and a fixed line from the quintic chain,
+  N = L − 1. State the basis comparison or conjugation for each
+  inertia element. Do not infer all four from one transvection.
+- [ ] For any b homogenize x ↦ Lx + b on V × 𝔽ₚ. Subtracting
+  identity gives (x,t) ↦ (Nx + t b,0) with seventh power zero.
+  Prove the affine action has exact order p for p ≥ 7, including
+  p = 7. Its fixed set is empty or a translate of the line.
+- [ ] Deduce the bound of p fixed points on p⁶ points. If economical
+  obtain the permutation index and numerical positivity for the four
+  actions. Leave the geometric comparison, Riemann–Hurwitz and
+  rational-point finiteness explicit. No new project axioms needed.
+- [ ] Guarded leaves, PaperFacing, PaperInterface, Verification.AxiomAudit,
+  exact types and axioms, hash-gated comparison and drift tests per
+  notes/formal-annotation-conventions.md, aggregate and clean replay.
+- [ ] Sol and Terra review frozen proofs. Resolve and recheck.
+  Fresh Astra or Fable cold journal report per C1681. Record
+  evidence, dispositions, ej + tt and mystery ledger. c check and commit.
