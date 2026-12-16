@@ -29,3 +29,7 @@ import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.Plane
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.PlaneClasses
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.FieldRestriction
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Overlattice
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.MinusPower
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.TateImage
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.FifthAction
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.TateLift

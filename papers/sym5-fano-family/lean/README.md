@@ -111,10 +111,25 @@ module, even when the coefficients of the cocycle have been reduced.
 The kernel of the residual action of the absolute Galois group can
 strictly contain the full Tate-module kernel. Detecting a class only
 on that larger kernel would not suffice.
-Lean proves the joint residual assertion and its lift to the full
-integral image. The application requires the arithmetic representation,
-the scalar lift, irreducibility, an element with a one-dimensional
-fixed space and residual independence for the chosen basis. The
+The entry point `TateLift.of_residual` in `PaperFacing/TateLift.lean`
+starts with a continuous rank-two Tate action whose reduction contains
+−I. For p > 2, `MinusPower.powers` proves that raising a lift to pⁿ
+gives −I modulo pⁿ⁺¹. The closed sets of elements satisfying these
+congruences are nested and nonempty. Compactness and separation give
+one element acting by −I integrally (`TateImage.lift`). Its image
+commutes with the whole Tate image.
+
+The integral and residual comparison maps take five vectors to
+a product. Their images must span. The required action law
+`FifthAction.Compatible` multiplies the action on each product by
+the square of the determinant to clear the inverse-square twist.
+On −I the determinant is one and the five signs multiply to −1.
+On the full kernel both coefficient actions are trivial. Lean
+derives these statements and applies `Overlattice.of_independent`.
+The actual comparisons, residual image input, irreducibility, a
+one-dimensional fixed space and independence of the two residual
+classes remain arithmetic inputs, alongside the lattice and
+cocycle data in the theorem. The
 cohomology groups in Lean use ordinary group cohomology. The integral
 theorem requires continuity of the representatives explicitly.
 For the lower bound, `Degree.degree_of_independent` in
@@ -303,8 +318,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the 108 declarations. The diagonal example uses no axioms.
-The other 107 use only `propext`,
+each of the 120 declarations. The diagonal example uses no axioms.
+The other 119 use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 

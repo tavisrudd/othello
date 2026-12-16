@@ -115,6 +115,18 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.from_adapted
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_joint
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.MinusPower.Tate
+#print axioms TavisRudd.Papers.Sym5FanoFamily.MinusPower.reduce
+#print axioms TavisRudd.Papers.Sym5FanoFamily.MinusPower.initial
+#print axioms TavisRudd.Papers.Sym5FanoFamily.MinusPower.step
+#print axioms TavisRudd.Papers.Sym5FanoFamily.MinusPower.powers
+#print axioms TavisRudd.Papers.Sym5FanoFamily.TateImage.separate
+#print axioms TavisRudd.Papers.Sym5FanoFamily.TateImage.lift
+#print axioms TavisRudd.Papers.Sym5FanoFamily.TateImage.central
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FifthAction.Compatible
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus
+#print axioms TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual
 
 set_option pp.deepTerms true
 
@@ -226,3 +238,15 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.from_adapted
 #check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_joint
 #check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.MinusPower.Tate
+#check @TavisRudd.Papers.Sym5FanoFamily.MinusPower.reduce
+#check @TavisRudd.Papers.Sym5FanoFamily.MinusPower.initial
+#check @TavisRudd.Papers.Sym5FanoFamily.MinusPower.step
+#check @TavisRudd.Papers.Sym5FanoFamily.MinusPower.powers
+#check @TavisRudd.Papers.Sym5FanoFamily.TateImage.separate
+#check @TavisRudd.Papers.Sym5FanoFamily.TateImage.lift
+#check @TavisRudd.Papers.Sym5FanoFamily.TateImage.central
+#check @TavisRudd.Papers.Sym5FanoFamily.FifthAction.Compatible
+#check @TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial
+#check @TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus
+#check @TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual

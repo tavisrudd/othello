@@ -37,6 +37,9 @@ TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.pair_iff: propext, Classical.ch
 TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_class: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_pair: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FifthAction.Compatible: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.exists_map: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.includeCocycle: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.mem_range: propext, Classical.choice, Quot.sound
@@ -55,6 +58,11 @@ TavisRudd.Papers.Sym5FanoFamily.KernelTest.independent: propext, Classical.choic
 TavisRudd.Papers.Sym5FanoFamily.KernelTest.necessary: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.MinusPower.Tate: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.MinusPower.initial: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.MinusPower.powers: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.MinusPower.reduce: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.MinusPower.step: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Multiplier.norm_le_one: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Overlattice.Conclusion: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Overlattice.from_adapted: propext, Classical.choice, Quot.sound
@@ -93,6 +101,10 @@ TavisRudd.Papers.Sym5FanoFamily.Stabilizer.index: propext, Classical.choice, Quo
 TavisRudd.Papers.Sym5FanoFamily.Stabilizer.pair: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Stabilizer.single: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Stabilizer.zero_iff: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.TateImage.central: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.TateImage.lift: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.TateImage.separate: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.full_image: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom: propext, Classical.choice, Quot.sound
