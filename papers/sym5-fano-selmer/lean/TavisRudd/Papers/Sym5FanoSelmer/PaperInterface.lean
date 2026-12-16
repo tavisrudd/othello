@@ -27,3 +27,9 @@ import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.RationalFactor
 import TavisRudd.Papers.Sym5FanoSelmer.Analysis.CentralOrder
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.LocalConditions
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.AnalyticOrder
+import TavisRudd.Papers.Sym5FanoSelmer.Cohomology.Restriction
+import TavisRudd.Papers.Sym5FanoSelmer.Cohomology.OddTorsion
+import TavisRudd.Papers.Sym5FanoSelmer.Cohomology.TrivialRestriction
+import TavisRudd.Papers.Sym5FanoSelmer.Topology.PrimitiveCorrection
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.QuadraticSigns
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PrimitiveRestriction

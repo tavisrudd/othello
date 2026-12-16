@@ -1,7 +1,7 @@
 import TavisRudd.Papers.Sym5FanoSelmer.PaperInterface
 
 /-!
-# Axiom dependencies of the arithmetic, linear algebra and analytic declarations
+# Axiom dependencies of the arithmetic, linear algebra, analytic and cohomological declarations
 
 Each query lists the transitive axioms of the named declaration. Numerical
 input values are definitions. The audit of a proof about these values does
@@ -163,6 +163,16 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.laws
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Restriction.fixed
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Restriction.correct
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Restriction.injective
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.zero
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.injective
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.index_kills
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.TrivialRestriction.kernel
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimitiveCorrection.exists_primitive
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.QuadraticSigns.vanish_of_two_restrictions
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives
 
 /-!
 # Elaborated types
@@ -320,3 +330,13 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.laws
 #check @TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble
 #check @TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two
+#check @TavisRudd.Papers.Sym5FanoSelmer.Restriction.fixed
+#check @TavisRudd.Papers.Sym5FanoSelmer.Restriction.correct
+#check @TavisRudd.Papers.Sym5FanoSelmer.Restriction.injective
+#check @TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.zero
+#check @TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.injective
+#check @TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.index_kills
+#check @TavisRudd.Papers.Sym5FanoSelmer.TrivialRestriction.kernel
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrimitiveCorrection.exists_primitive
+#check @TavisRudd.Papers.Sym5FanoSelmer.QuadraticSigns.vanish_of_two_restrictions
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives

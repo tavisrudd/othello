@@ -17,10 +17,13 @@ open groupCohomology CategoryTheory
 of order 29 to its identity subgroup fails to detect all classes.
 Here the fixed module is the whole coefficient module. -/
 theorem kernel :
-    let A := Rep.trivial (ZMod 29) (Multiplicative (ZMod 29)) (ZMod 29)
-    let H : Subgroup (Multiplicative (ZMod 29)) := ⊥
-    ∃ x : H1 A, x ≠ 0 ∧ groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype A)) 1 x = 0 := by
-  intro A H
+    ∃ x : H1 (Rep.trivial (ZMod 29) (Multiplicative (ZMod 29)) (ZMod 29)),
+      x ≠ 0 ∧ groupCohomology.map (⊥ : Subgroup (Multiplicative (ZMod 29))).subtype
+        (𝟙 (Rep.res (⊥ : Subgroup (Multiplicative (ZMod 29))).subtype
+          (Rep.trivial (ZMod 29) (Multiplicative (ZMod 29)) (ZMod 29)))) 1 x = 0 := by
+  let A := Rep.trivial (ZMod 29) (Multiplicative (ZMod 29)) (ZMod 29)
+  let H : Subgroup (Multiplicative (ZMod 29)) := ⊥
+  change ∃ x : H1 A, x ≠ 0 ∧ groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype A)) 1 x = 0
   let t : cocycles₁ A := ⟨fun g => g.toAdd, by
     rw [mem_cocycles₁_iff]
     intro g h

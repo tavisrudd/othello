@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 149 reviewer terminals, 31 are auxiliary results.
+and 2 are complete. Of 159 reviewer terminals, 41 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -102,6 +102,55 @@ Divisibility by π^a suffices to construct the functional. For example,
 vπ(P) ≤ a and m > a + h₀ ensure a nonzero value. Uniformity in the place
 and exponent, geometric realization, Galois equivariance and crystalline
 descent remain separate. The full proposition retains its absent status.
+
+## Restriction and the two signs
+
+Read `PrimitiveRestriction.survives` under
+`TavisRudd.Papers.Sym5FanoSelmer` alongside
+`sections/06f-transfer.tex`, lines 67–76. Start with a continuous
+integral cocycle which is not principal. Scaling a rational class
+into the lattice is an earlier arithmetic step. The integral maps
+ρ(g) are additive and continuous, with continuous orbit maps. Of the
+group action laws, only multiplicativity is needed. There is no separate
+identity law for ρ(1).
+
+1. `PrimitiveCorrection.exists_primitive` considers all correcting
+   vectors at each depth. These sets are closed and nested in a compact
+   Hausdorff lattice. If every depth were possible, a single vector
+   would work at all depths. Separation would make the cocycle
+   principal. At maximal depth, division is continuous because the
+   injective multiplication map is a homeomorphism onto its image.
+2. Reduce the divided cocycle through the supplied continuous equivariant
+   quotient with kernel 29T. A correcting vector downstairs would lift
+   to a correction one level deeper, contradicting maximality.
+3. `Restriction.correct` subtracts the coboundary of a vector correcting
+   the restriction to H. For the resulting cocycle t, evaluating t(hg)
+   in two ways gives h·t(g) = t(g) by normality. A subgroup element
+   acting by negation on a module killed by a power of 29 therefore
+   forces t = 0. `OddTorsion.injective` applies this argument at every
+   such level. The conclusion uses Mathlib’s abstract H¹. The reduced
+   representative is continuous, and a nonzero abstract class rules
+   out a continuous coboundary as well.
+
+Multiplication by the index 58 kills classes annihilated by 29.
+`TrivialRestriction.kernel` exhibits the failure of injectivity for
+the trivial subgroup of the cyclic group of order 29 with trivial
+coefficients in the field of order 29. Compare
+`TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing`
+in `sym5-fano-family`. There an element central modulo the kernel acts by a scalar
+whose difference from one is a unit. This element
+supplies a correction for a cocycle zero on the kernel. The intended
+kernel acts trivially, though that lemma needs only vanishing of the
+cocycle there. Here H has zero fixed module.
+The packages remain independent.
+
+For lines 227–238, `QuadraticSigns.vanish_of_two_restrictions` uses
+the projectors (1 ± σ)/2. It suffices that each eigenspace is covered
+by the image of the corresponding vanishing group. The conclusion for
+a lattice requires an injective map. The Galois image, twisting and
+period comparisons, preservation of local conditions, vanishing on
+both sides and the V/T argument for injectivity remain external.
+These results are auxiliary to `thm:quadratic-transfer`.
 
 ## The one-place argument
 

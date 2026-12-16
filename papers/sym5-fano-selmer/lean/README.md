@@ -46,6 +46,20 @@ and analytic comparisons as inputs. It neither constructs the actual
 L-function nor uses a rank formula. See the [proof comparison](verification/README.md#the-one-place-argument)
 for the exact scope.
 
+## Preserving a primitive class
+
+See `TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives`
+in `TavisRudd/Papers/Sym5FanoSelmer/PaperFacing/PrimitiveRestriction.lean`.
+Compactness gives a maximal division depth after a single coboundary
+correction. A normal subgroup acting without fixed vectors detects
+the nonzero reduction even when 29 divides the index. The proof starts
+with a nonprincipal integral cocycle and assumes a subgroup element
+acting by negation on the residual representation.
+
+See `verification/README.md` for the quotient hypotheses, the separate
+two-sign argument, and the arithmetic steps still needed for
+`thm:quadratic-transfer`.
+
 ## Reading the assumptions
 
 1. `TavisRudd.Papers.Sym5FanoSelmer.DetectorRows` evaluates both markings of each source at
@@ -139,12 +153,12 @@ in the same tree. The public namespace is
 ## Verification
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 149 reviewer terminals, 31 are auxiliary results.
+and 2 are complete. Of 159 reviewer terminals, 41 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `TavisRudd.Papers.Sym5FanoSelmer.PaperInterface`. The audit module
-is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 149 declarations, four
-use no axioms, one uses only propext, 33 use propext and Quot.sound, and 111 also use
+is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 159 declarations, four
+use no axioms, three use only propext, 34 use propext and Quot.sound, and 118 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 
