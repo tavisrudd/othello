@@ -10,7 +10,11 @@
 Use the corrected definite group G of [[file:../C1731/recipe.org][C1731]], the same exact
 adjoint function g, and an order-29 determinant character
 \(\eta\) of the norm-one torus, trivial at infinity and
-ramified only at good split pairs. At each ramified pair
+ramified only at good split pairs away from 29, with conductor
+exponent one. The local additive character there has conductor
+the integer ring. In split.org replace 349 by the residue size
+q in counts and by a local uniformizer in lattice formulas.
+The proof works over every such residue field. At each ramified pair
 take the graph displacement of [[file:split.org][the split formula]], with
 nontrivial label. Allow products of characters, so long as
 each displayed prime in the support has nontrivial character.
@@ -145,7 +149,7 @@ the input is impossible: its opposite normalized Jacquet
 constituents have unitary central characters on each block
 by the geometric lemma for unitary principal series.
 The split inputs here are exactly such series, including
-2 by the dyadic description, and unitary twisting preserves
+2 by [[file:../C1731/definite.org][the local parameters]] and [[file:../C1731/dyadic-period.org][the compact picture]], and unitary twisting preserves
 this property. At rank zero use the center. Consequently
 the open-orbit contraction surjects onto the full
 coinvariants. This uses smooth duality to test the latter
@@ -159,6 +163,9 @@ scalar. At an unramified good split prime the basic lattice
 vector gives the spherical line as well by compact invariance.
 At 2 the contraction (2) of dyadic.org gives exactly the
 same output vectors for all rows up to a common scalar.
+The contribution to the row scalar in the period from this
+local twist is \(\eta_2(2^6)\), since A has determinant valuation
+3 and the unfolding divides by the factor at valuation −3.
 In particular there is no assumption that a conductor at
 349 must split at 2. At every nonsplit place the determinant
 torus is compact, so the unramified character is trivial.

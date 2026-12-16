@@ -67,7 +67,7 @@ Then
  \int\phi(X,Y)\psi(\mathrm{tr}(YV))\,dY
    = q^{-9}\psi(3/4)\,F(m).                 \tag{1}
 \]
-In particular every nonzero matrix argument \([X,V]\) has
+In particular every matrix argument on the transform support \([X,V]\) has
 determinant valuation exactly −3.
 
 Here is the calculation. Periodicity in \(2M_{3,6}(O)\)
