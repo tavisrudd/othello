@@ -6,7 +6,7 @@ Tavis Rudd — December 2026.
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Related papers](#related-papers)
+[**Open the paper (PDF) →**](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf) · [Proof map (pp. 3–4)](https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf#page=3) · [Visual guide (PDF)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf) · [Related papers](#related-papers)
 
 Let `E` be the elliptic curve `y^2 = x^3 - x^2 - 77x + 289` over the
 rationals (conductor 176, Cremona label 176c2). We prove that the central order
@@ -22,9 +22,10 @@ computer-assisted and assumes no Riemann hypothesis.
 
 On the cover each point is a possible relation between two cycles
 modulo seven. Follow the three tests through the proof of an integral
-basis. The last plates describe the earlier conditional argument
-for a double zero. For the direct proof and its fixed precision
-bound, see the manuscript.
+basis on plates 1–4. Plates 5–7 follow a class detected at 71 and
+a graph on unitary varieties to a single nonzero term in a sum
+that must vanish. Plate 8 explains why the resulting zero lies in
+the rational factor and has order exactly two.
 
 [![Cover. On the grid of coefficient pairs modulo seven, the three sets missed at 23, 97 and 653 meet only at the origin.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf)
 
@@ -61,19 +62,19 @@ bound, see the manuscript.
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. At 71 the extra tensor vanishes modulo 29. Restriction preserves the nonzero class, forcing a central zero under hypothesis (P).](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=6)
+[![Plate 5. At 71 a Fano class survives modulo 29. A hypothetical nonzero central value supplies a nonzero period.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. Under (D), pulling the odd test back to the even graph leaves one component. The Frobenius sizes permit only the inertia step from one to p squared.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=7)
+[![Plate 6. The graph meets one component in the test. The two rows of Frobenius exponents overlap only at five, isolating the inertia coordinate.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=7)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. Under (D), cancelling the extra precision leaves a positive exponent in one local pairing. All other terms vanish, contrary to reciprocity.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=8)
+[![Plate 7. The precision exceeds the three fixed costs. Only the term at the moving place survives, contradicting global reciprocity.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=8)
 
 <a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 8. Three strictly positive twist intervals isolate the rational zero under (P) or (D). Symmetry and the derivative give order two.](visual_proof/pages/page-9.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=9)
+[![Plate 8. Three positive twist intervals force the rational factor to vanish. Symmetry and the second derivative give order two.](visual_proof/pages/page-9.png)](https://tavisrudd.github.io/sym5-fano-selmer/visual_proof/selmer_visual_proof.pdf#page=9)
 
 </details>
 
