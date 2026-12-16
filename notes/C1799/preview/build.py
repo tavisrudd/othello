@@ -143,7 +143,7 @@ for i,plate in enumerate(plates,1):
     match = re.search(f'src="{src}"[^>]*alt="([^"]+)"',source)
     alt = match[1] if match else f'Research programme, plate {i}'
     thumbs += f'<a href="guides/research-programme/guide.pdf#page={i}"><img src="{src}" loading="lazy" alt="{alt}"></a>'
-page('',banner,f'''<section class="hero"><div><div class="eyebrow">Mathematics &amp; computation</div>
+page('',banner,f'''<section class="hero"><div>
 <h1>The Hidden Structure <em>Behind Hard Problems</em></h1>
 {markdown(lead)}<div class="actions"><a href="discover/">Six places to start →</a>
 <a href="investigate/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
