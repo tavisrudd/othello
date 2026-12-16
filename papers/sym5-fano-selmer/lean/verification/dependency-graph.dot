@@ -101,7 +101,6 @@ digraph manuscript {
   "analytic-traces" [shape=note, fillcolor="#eeeeee"];
   "analytic-twists" [shape=note, fillcolor="#eeeeee"];
   "arith-bk-dimension" [shape=note, fillcolor="#eeeeee"];
-  "arith-calibration" [shape=note, fillcolor="#eeeeee"];
   "arith-character" [shape=note, fillcolor="#eeeeee"];
   "arith-cup-index" [shape=note, fillcolor="#eeeeee"];
   "arith-cycle-finite" [shape=note, fillcolor="#eeeeee"];
@@ -116,7 +115,6 @@ digraph manuscript {
   "arith-hecke-growth" [shape=note, fillcolor="#eeeeee"];
   "arith-homology" [shape=note, fillcolor="#eeeeee"];
   "arith-incidence" [shape=note, fillcolor="#eeeeee"];
-  "arith-intersection" [shape=note, fillcolor="#eeeeee"];
   "arith-jannsen-class" [shape=note, fillcolor="#eeeeee"];
   "arith-jannsen-hs" [shape=note, fillcolor="#eeeeee"];
   "arith-marked" [shape=note, fillcolor="#eeeeee"];
@@ -191,7 +189,6 @@ digraph manuscript {
   "analytic-twists" -> "cor:companion-rank" [style=dotted];
   "analytic-twists" -> "thm:analytic-order" [style=dotted];
   "arith-bk-dimension" -> "prop:local-conditions" [style=dotted];
-  "arith-calibration" -> "lem:calibration" [style=dotted];
   "arith-character" -> "lem:prime-tail" [style=dotted];
   "arith-character" -> "prop:class-number" [style=dotted];
   "arith-character" -> "prop:hecke-value" [style=dotted];
@@ -199,8 +196,8 @@ digraph manuscript {
   "arith-cycle-finite" -> "cor:cycles-in-selmer" [style=dotted];
   "arith-dainobu" -> "prop:local-conditions" [style=dotted];
   "arith-detector" -> "lem:detector" [style=dotted];
+  "arith-fano-class" -> "lem:calibration" [style=dotted];
   "arith-fano-class" -> "lem:fano-cohomology" [style=dotted];
-  "arith-fano-relative" -> "lem:calibration" [style=dotted];
   "arith-fano-relative" -> "thm:graph-functional" [style=dotted];
   "arith-fano-scheme" -> "def:edge-maps" [style=dotted];
   "arith-fano-scheme" -> "prop:edge-maps" [style=dotted];
@@ -215,14 +212,12 @@ digraph manuscript {
   "arith-incidence" -> "lem:detector" [style=dotted];
   "arith-incidence" -> "lem:smoothness" [style=dotted];
   "arith-incidence" -> "prop:independence" [style=dotted];
-  "arith-intersection" -> "lem:calibration" [style=dotted];
   "arith-jannsen-class" -> "prop:sym5-projector" [style=dotted];
   "arith-jannsen-hs" -> "prop:sym5-projector" [style=dotted];
   "arith-marked" -> "lem:detector" [style=dotted];
   "arith-marked" -> "lem:smoothness" [style=dotted];
   "arith-marked" -> "prop:independence" [style=dotted];
   "arith-models" -> "lem:models" [style=dotted];
-  "arith-neron" -> "lem:calibration" [style=dotted];
   "arith-neron" -> "thm:fano-class-29" [style=dotted];
   "arith-neron" -> "thm:graph-functional" [style=dotted];
   "arith-overgroup" -> "lem:overgroup" [style=dotted];

@@ -62,9 +62,32 @@ On \(V_4=H^4(X_{0,\bullet},\mathcal O(2))\) use
  \end{aligned}
 \]
 where \(\Theta_{\mathcal L}\) cups with \(c_1(\mathcal L)\).
-We compute the three rows \((\lambda L_1,\lambda L_2,t_{\rm row})\)
-on \(j\) and show that the image of \(j\) already attains
-their joint image over the fraction field.
+Here is the linear algebra that reduces the proof to two
+calculations. Write \(I\) for the eigenvalue of \(I^\circ\)
+on the test. We shall prove that the row on circle inputs
+vanishes and that for units \(I,D\) the three rows on the
+two test columns satisfy
+\[
+ \begin{pmatrix}\lambda L_1\\ \lambda L_2\\t_{\rm row}\end{pmatrix}
+       j(f,f')=
+ \begin{pmatrix}
+     u^3&-uI\\
+     -uI&I(D+I)/u\\
+     0&IG
+ \end{pmatrix}
+ \binom{\lambda(f)}{\lambda(f')}.
+\]
+The second calculation, with marked flags, bounds the joint
+rank of the three rows on \emph{all} of \(V_4\) by two over
+the fraction field. The upper minor has determinant \(u^2ID\),
+a unit. Thus the two columns span the joint image over that
+field. Multiplying the top two rows by \((I,u^2)\) gives
+\((0,uID)\), so the forced relation is
+\[
+ t_{\rm row}(v)=G\,\frac{I\lambda(L_1v)+u^2\lambda(L_2v)}{uD}.
+\]
+This proves the required divisibility once the two calculations
+are in hand. The unit denominator is essential for this last step.
 
 \paragraph{Two intersection products.}
 For the separate insertions \(Z,\mathcal N\) the incidence
@@ -304,17 +327,8 @@ restriction, the bullet term uses cup product with \(Z\),
 and \(\mathcal L\) restricts with class \(-u\xi\) on \(Z\).
 The lower row of the \(Z\)-matrix above gives \(s\) on
 the columns. Combining these identities with the two
-matrices and the intertwining yields
-\[
- \begin{pmatrix}\lambda L_1\\ \lambda L_2\\t_{\rm row}\end{pmatrix}
-       j(f,f')=
- \begin{pmatrix}
-     u^3&-uI\\
-     -uI&I(2R_{\rm row}+uT_{\rm row})\\
-     0&IG
- \end{pmatrix}
- \binom{\lambda(f)}{\lambda(f')}.
-\]
+matrices and the intertwining gives the promised matrix,
+since \(D+I=u(2R_{\rm row}+uT_{\rm row})\).
 Here the same-color correspondences are symmetric, so only
 the character of the one test \(g_0\) is evaluated.
 
@@ -524,18 +538,9 @@ since \(\chi\) is unitary. Both entries vanish at each
 step, and then the projected spherical \(g\) vanishes
 at the identity and hence everywhere.
 
-\paragraph{The integral denominator.}
 The three scalar outputs use only the projections of
 \(d,a,g\). Their joint image therefore has dimension at
-most two. The upper minor of the displayed matrix on \(j\)
-has determinant \(u^2 I D\), a unit, so the two columns
-span the image over the fraction field. Multiplying the
-upper square by \((I,u^2)\) on the left gives \((0,uID)\).
-Hence on all of \(V_4\)
-\[
-             t_{\rm row}(v)=G\,\frac{I\lambda(L_1v)+u^2\lambda(L_2v)}{uD}.
-\]
-The equality was proved over a field. Both sides are integral
-and kill torsion, and the denominator is a unit. Together
-with the vanishing on circle inputs this proves the lemma.
+most two. This proves the rank bound required at the start
+of the proof. The resulting row identity holds integrally
+since both sides have values in \(\mathcal O\).
 \uses{lem:spherical-globalization-29}\end{proof}

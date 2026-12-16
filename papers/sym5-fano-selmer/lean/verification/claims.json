@@ -193,8 +193,8 @@
       "objects": "The intersection of the pullbacks of the origin under f₄₅ and f₂₃ on S_s.",
       "hypotheses": "Characteristic zero, smooth cubic and nonsingular D and R_z.",
       "conclusion": "The intersection degree is 16. In particular f₄₅ is nonconstant.",
-      "cautions": "The certificate evaluates two lines at s = 3. The degree calculation and constancy over the connected open parameter space are separate geometric arguments.",
-      "statement_digest": "b3566e20c78b8daa4a36579192ab0c6c3ca2456605bd8cf19d0b8c59623333fa"
+      "cautions": "The common image modulo two is used only to compare the two integral pairings. The optional edge values at s = 3 play no role in the proof.",
+      "statement_digest": "41b49c93e3eda09c21027f25f082e82fec880bf39b6342bbe27c53591f795a3a"
     },
     {
       "manuscript_label": "lem:fano-cohomology",

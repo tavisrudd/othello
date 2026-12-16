@@ -59,7 +59,7 @@ Statement labels are those of the LaTeX source of the article.
 | Program                                  | Statement                                    | Kind                                  | Replay time  |
 |------------------------------------------|----------------------------------------------|---------------------------------------|--------------|
 | `reciprocal_pair.py`                     | `lem:models`                                 | verifier of identities; exact         | 5 s          |
-| `frobenius-intersection.py`              | evaluation in `lem:calibration`              | producer; exact                       | 6 s          |
+| `frobenius-intersection.py`              | optional edge comparison at s = 3              | producer; exact                       | 6 s          |
 | `source_orbits.py`, `detector_rows.py`   | `lem:detector`                               | producer; exact over F_7              | 3 s          |
 | `twist_target.py`, `twist_fixed_lines.py` | fixed lines at 23                           | producer; exact, Lefschetz count      | 47 s         |
 | `rational_pair_97.py`                    | `lem:smoothness`; entries at 23 and 97       | producer; exact, Lefschetz count      | 169 s        |

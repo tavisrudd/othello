@@ -9,14 +9,6 @@
         "bash -e -o pipefail -c 'cd verification; sage -python reciprocal_pair.py | cmp - reciprocal_pair.json'"
       ]
     },
-    "arith-calibration": {
-      "role": "Exact evaluation of two lines at s = 3 used to compare the second quotient map with the edge to labels 2 and 3.",
-      "checksum_manifest": "verification/SHA256SUMS",
-      "commands": [
-        "(cd verification && sha256sum -c SHA256SUMS)",
-        "bash -e -o pipefail -c 'cd verification; sage -python frobenius-intersection.py | cmp - frobenius-intersection.json'"
-      ]
-    },
     "arith-detector": {
       "role": "Conjugacy and orbit calculations, ranks of the detector systems over F₇, two coefficient rows and the residue-two relation.",
       "checksum_manifest": "verification/SHA256SUMS",

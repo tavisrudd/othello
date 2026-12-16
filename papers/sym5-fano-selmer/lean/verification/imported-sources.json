@@ -62,7 +62,7 @@
         {
           "aspect": "family",
           "requirement": "Use the relative scheme of lines over a base where the cubic threefold family is smooth.",
-          "matched": "The specialization works over the local ring at a smooth reduction. Calibration restricts to the open locus of smooth X_s with nonsingular auxiliary curves."
+          "matched": "The specialization works over the local ring at a smooth reduction."
         }
       ]
     },
@@ -75,23 +75,6 @@
           "aspect": "base and source",
           "requirement": "Use an abelian scheme over a discrete valuation ring and a smooth source over that ring.",
           "matched": "Good reduction gives the abelian scheme. Smoothness of the relative Fano scheme supplies the extension property. At 71 the two marked cubics are checked separately."
-        }
-      ]
-    },
-    "arith-intersection": {
-      "citation": "Stacks",
-      "pinpoint": "Tags 0BEU, 0BEY, 0BEM, 0BEP and 0B9T",
-      "used": "Interpret the intersection degree by the mixed coefficient of the Euler polynomial and prove its local constancy.",
-      "conventions": [
-        {
-          "aspect": "intersection",
-          "requirement": "Compute the product of two divisor classes on a proper surface using their associated line bundles.",
-          "matched": "The two pullbacks of the origin define line bundles on the relative Fano scheme. On the fibres the total degree bound two isolates the mixed coefficient by a double difference."
-        },
-        {
-          "aspect": "flatness",
-          "requirement": "The Euler characteristics used in the family must come from flat coherent sheaves in a proper family.",
-          "matched": "The structure sheaf, inverse line bundles and their tensor product are flat over the connected open parameter locus by smoothness of the projective family."
         }
       ]
     },
