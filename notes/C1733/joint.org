@@ -1,0 +1,100 @@
+#+title: C1733 | A sufficient two-group test with the actual source measure
+#+date: 2026-12-16
+
+* The sum
+:PROPERTIES:
+:ID: org:01a27f58-5786-7658-a02f-c6ea03b7be7f
+:ADDED: [2026-12-16 Wed 07:53]
+:END:
+
+Write C for the unitary group of the complementary
+three-space and H for the source group. Keep the single
+mark of [[file:../C1731/square.org][the square test]] with its order-29
+character \(\eta=\zeta^\ell\) on the norm-one ideles.
+At two use the denominator-four position of
+[[file:linear-two.org][the complementary flag]], at the mark the usual
+graph and everywhere else [[file:../C1731/recipe.org][the corrected levels]].
+Let \(g_z\) be the exact primitive function translated
+to these positions with the actual vertex bracket applied
+at w. Use the same normalization on every translate.
+
+On the compact adelic quotients (real groups of volume
+one) take
+\[
+    P_\eta=\int_{[C]}\int_{[H]}g_z(ch)
+              \eta(\det h/\det c)\,dh\,dc .
+\]
+On H give volume one to the actual intersection compact
+of the source. On C use the intersection with the two
+pro-unipotent Iwahoris at 11, principal level eight in
+the original frame at two, and the full lattice compacts
+elsewhere, *including at 349*. Give this product volume
+one. The full compact at w preserves the bracket by
+the path construction. Level eight at two preserves
+the translated lattice, acts trivially on its reduction
+and has determinant trivial for the wild character.
+
+At the mark \(k\in C(O)\) acts on the graph via the same
+change of basis on H and C simultaneously. In the outer
+integrand replace c by ck and substitute \(h=h'k\), using
+the common frames. The vector is unchanged by \((k,k)\)
+and the two character factors cancel. Thus the inner
+integral including its outer weight descends to this
+full compact. Taking principal level at the mark on both
+groups with counting volumes would introduce the factor
+\(|\mathrm{GL}_3(\mathbf F_{349})|\), of valuation three,
+and would ruin this test.
+
+All compact stabilizers in the two rational quotients
+are trivial by the 11-level. Choose representatives c
+of the resulting C classes equal to one at all places
+above B of [[file:bound.org][the finite test]]. Indeed weak approximation
+holds by the Cayley chart of the unitary Lie algebra,
+which is open dense at each place. Approximate the inverse
+of the prescribed local tuple by a rational point up to
+the open compacts, then correct exactly on the right.
+Consequently
+\[
+             P_\eta=\sum_{[c]}\eta(\det c)^{-1}T_\eta(c)
+\]
+with coefficient one for each class before the character.
+Here \(T_\eta(c)\) is the actual one-group sum, with
+the fixed extra displacement c. Since c commutes with H
+the source intersection is unchanged. Transport the
+displacement to the raised side at its good support,
+leaving w fixed. This is precisely the fixed-displacement
+case of [[file:../C1731/benign-proof.org][the benign argument]]. In using fresh rays
+one avoids this additional finite support.
+
+* Implication and limits
+:PROPERTIES:
+:ID: org:01a27f58-5786-7658-a02f-c6e915b3adc4
+:ADDED: [2026-12-16 Wed 07:53]
+:END:
+
+Every inner term lies in \(\lambda^2\) by
+[[file:../C1731/valuation.org][the two forced moments]], with the same
+\(\lambda=\zeta-1\). Thus
+\[
+    2P_\eta/\lambda^2\bmod\lambda=\sum_{[c]} F_2(c)g .
+\]
+In particular exact order two implies a successful
+single-group test at some fixed displacement, hence the
+rank conclusion of the square test under its inputs.
+It need not hold for the identity displacement. A zero
+on the right can be cancellation between classes.
+
+This is the linear period with character or inverse
+according to action convention. At two the original 105
+positions all die after this extra integration. Use
+[[file:linear-two.org][the new flag]] instead. At both 11 the determinant
+twist is trivial since the norm-one torus is compact,
+and the indices changing the Iwahori normalization of
+[[file:linear-eleven.org][the Steinberg calculation]] are units. At the
+mark use [[file:linear-split.org][the paired flag calculation]]. At w
+[[file:linear-inert.org][the two independent evaluations]] prevent inferring
+a forced unit ratio from the spherical parameter alone.
+None of these assertions supplies a global product
+formula or its period normalization. Even an evaluation
+on a spherical vector at w would require another argument
+for the actual bracket.
