@@ -1,0 +1,160 @@
+#+title: C1724 • Batch selection and two different EHVI cost models • 2026-12-15 • private
+
+* December 8–15 search in othello
+:PROPERTIES:
+:ID: org:01a27d2a-9689-7473-8bff-533d6d4a27fa
+:ADDED: [2026-12-15 Tue 21:44]
+:END:
+
+Searched names of commits mentioning Bayes and Bayesian and the
+present contents of changed card Org, Markdown, TeX, lane Org and
+paper TeX and README files for Bayes or Bayesian. The two scoped
+lists covered 1761 and 938 paths before filtering existing files.
+The local asg project listing ended December 8. Its date-bounded
+user and agent search returned no hits. Later conversation coverage
+is incomplete. No other repository was searched.
+
+- [[file:../C1521/bayes.org][C1521]] is the direct lead. It separates fixed-size sets with a
+  differentiable objective, repeated hidden-state likelihoods
+  via [[file:../C1493/proof.org][C1493]], and Gaussian scalar noise queries via [[file:../C1497/proof.org][C1497]].
+  [[file:../C1523/priority.org][C1523]] explicitly supersedes the original Fisher comparison.
+  Use its cited factor two. [[file:../C1526/fit.org][C1526]] turns target inclusion rates into
+  a rounded, samplable set law using [[file:../C1485/2026-12-13-proof.org][C1485]]. This is the strongest
+  computational connection to Bayesian optimization.
+- [[file:../C1534/agency.org][C1534]] separates posterior fitting from prospective utility.
+  Expected improvement below is a utility, with no automatic
+  information-gain interpretation. [[file:../C1536/terminal.org][C1536]] and [[file:../C1540/comparison.org][C1540]] address
+  value of information and reports. [[file:../C1543/learning.org][C1543]] and [[file:../C1547/controls.org][C1547]] concern cache
+  predictions. These require different loss functions.
+- [[file:../C1480/ergodis-inventory.org][C1480]] flags likelihood and filtering work. [[file:../C1510/2026-12-13-radius.org][C1510]] has Bayes
+  mixtures in universal coding. Neither supplies the box count.
+
+* Exact average over all eligible batches
+:PROPERTIES:
+:ID: org:01a27d2a-9689-7473-8bff-533c03912629
+:ADDED: [2026-12-15 Tue 21:44]
+:END:
+
+Let B be a random m-subset of L candidates, independently of a
+joint posterior draw Y conditional on the fitted model. Weight B
+proportionally to ∏_{j in B} w_j, w_j>0. Write e_m for the elementary
+symmetric polynomial and A for the improvement region of [[file:bayes.org][the box proof]].
+For fixed Y let D(z)={j:Y_j≤z}. Exactly
+
+  E_B[HVI(B,Y)] = ∫_A [1−e_m(w outside D(z))/e_m(w)] dz.
+
+Indeed uncovered batches avoid the indicated candidates. With
+posterior independence across candidates one can instead integrate
+
+  1−e_m((w_j(1−F_j(z)))_j)/e_m(w),
+
+where F_j is the joint lower CDF of candidate j. No independence
+among its objectives is needed. With correlated candidates take
+joint posterior samples and apply the first formula conditionally.
+Averaging over batches removes the conditional sampling variance
+by the variance decomposition. The expected value for a randomized
+policy is distinct from optimizing a particular deterministic batch.
+
+For a fixed draw clip A below at the coordinate minima of Y, as
+no gain occurs outside. Cut its K boxes at the candidate coordinates.
+On each cell the integrand is constant. At most K(L+1)^d cells
+suffice, with no enumeration of binom(L,m) batches. A direct
+coefficient recurrence costs O(Lm) per cell and differentiation
+by reverse accumulation has the same order. For an unblocked
+set of eligible indices E the log-weight derivative of the void
+probability ρ is ρ(π_j^E−π_j), using inclusion probabilities in
+the restricted and unrestricted laws, zero when |E|<m. Negate
+for coverage. This is precisely the coefficient and derivative
+interface of C1485. No speed claim for this coarse grid.
+
+A useful exact sampler follows. Given Y and positive total gain,
+pick a cell proportional to its volume times coverage probability,
+then draw a product-weight batch conditional on hitting D there.
+The resulting law weights each original batch by its HVI.
+The conditional draw uses suffix coefficients with one Boolean
+flag recording whether a hit is still required. Summing out the
+cell proves the claim. To average over posterior draws the draws
+themselves must also be tilted by conditional expected gain.
+
+* A different cost model for a correlated posterior
+:PROPERTIES:
+:ID: org:01a27d2a-9689-7473-8bff-533bc87b35ce
+:ADDED: [2026-12-15 Tue 21:44]
+:END:
+
+Take q fixed candidates and an oracle returning one number
+
+  L(S,t)=E ∏_i (t_i−max_{j in S} Y_{ji})_+
+
+for any nonempty candidate subset S and finite vector t≤R.
+Assume finite ramp moments. Define c_t by expanding the deterministic
+single-point gain into anchored products at t. For n≥1,
+
+  HVI(y)=∑_{B⊆P}(−1)^|B| ∏_i [(R_i−y_i)_+−(max_{p in B}p_i−y_i)_+],
+
+using minus infinity for the empty maximum. Collect equal knots
+and drop zeros. The formula integrates the complement of the
+baseline dominated union. Inclusion-exclusion on candidate
+upper orthants gives qEHVI as
+
+  ∑_{S≠∅}(−1)^{|S|+1} ∑_t c_t L(S,t).
+
+The exact deterministic adaptive query cost over arbitrary joint
+laws is therefore (2^q−1) times the number of nonzero c_t. Here
+is the lower bound, even given every marginal omitting at least
+one whole objective block. Start with a standard product Gaussian
+and record all calls. Suppose a required (S,t) was omitted.
+In one objective block the constant and finitely many distinct
+functions (a−max_{j in B} y_j)_+ are linearly independent. To
+isolate a subset B set outside coordinates above all knots, and
+induct by size to remove proper subsets. On the diagonal of B
+the remaining univariate ramps have distinct slope jumps. The
+constant is isolated first by taking all coordinates large.
+
+Thus in each block there is a smooth compactly supported test
+function integrating to zero and dual to the desired (S,t_i)
+among all distinct factors in the expansion and transcript. This
+follows by finite-dimensional duality since smooth tests separate
+continuous functions. Add or subtract a sufficiently small multiple
+of the tensor product of these tests to the starting density.
+Both densities are positive and integrate to one. All indicated
+marginals persist. Every transcript answer agrees and the desired
+expectation changes, a contradiction. The perturbation can even
+preserve strong log concavity by continuity of the log Hessian on
+its compact support. These alternatives are not jointly Gaussian.
+This lower bound does not constrain algorithms with a given GP
+covariance, direct simulation access or arbitrary integration calls.
+
+* Counting the nonzero knots
+:PROPERTIES:
+:ID: org:01a27d2a-9689-7473-8bff-533afc639a1d
+:ADDED: [2026-12-15 Tue 21:44]
+:END:
+
+For generic P adjoin the d pure walls of [[file:../C1715/parity.org][C1715]] below whose
+reference levels all sites lie, using a finite bottom less than
+every site entry for the other wall coordinates. A term selects
+a set I of finite site maxima, and walls on the remaining axes.
+At a given knot the owners of the I maxima are forced, by absence
+of ties. Any further site strictly below the knot may be included
+or omitted, so all such terms cancel. Otherwise the owners and
+walls form a unique Scarf face with at least one site, and every
+such face contributes once, sign (−1)^{d+|face|}. The all-reference
+term cancels since n≥1. Hence the count is the number of nonempty
+faces of the completed complex less 2^d−2 pure-only faces.
+
+Write K for the number of facets, N=n+d, E the edge count.
+Using the closed sphere face identities of C1715 and [[file:../C1717/consequences.org][C1717]],
+the exact number of knots before the candidate subset factor is
+
+- d=4. Face counts N,E,2(E−N),E−N−1 give 4K+2n−3.
+- d=5. Counts N,E,4E−10N+20,5E−15N+30,2E−6N+11
+  give 6K+6n−5.
+
+Here the identities are for each such triangulation by the same
+sphere calculation, before maximizing. Check n=1 gives 15 and
+31 respectively. Ties can only decrease the worst case, since
+generic perturbation followed by knot coalescence yields the same
+inclusion-exclusion expansion. Thus replace K by H_d(n) for the
+worst case. These are anchored expectation calls, a different
+primitive from the disjoint integration boxes of [[file:bayes.org][the first result]].
