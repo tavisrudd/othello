@@ -1,0 +1,191 @@
+#+title: C1778 · Pooled budgets for AME verification · 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-281b1d1637eb
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+Zero sources read at full text. Ten external preprints or electronic
+versions and one internal report read in part. P1 gives a direct
+precedent for the budget model. P2 supplies close operational
+comparisons. P3 separates finite minimax feedback, asymptotic error
+rates and expected costs. P4 explains why concentration at fixed active
+count is elementary. Treat the pooled comparison as an application
+of the simultaneous one-copy marginal inequality. Its content includes
+the sharp AME allocation law under a hard support cap, even for joint
+outcome effects. This is a comparison of passages with no priority
+or absence verdict.
+
+Internal reference · C1774/report.org at 3c43d9856 · partial · direct
+file access, lines 181–246. The resource counted is the support of an
+effect pulled back to the original input. A protocol can read very few
+output registers after acting on many more inputs. This alone would
+not meet the cap. The conclusion uses a finite number N of independent
+inputs. It remains valid for nonidentical product alternatives when
+each factor has infidelity at least δ. The upper bound on passing
+multiplies and the original identical witness belongs to that class.
+An average-infidelity constraint would need another argument.
+
+* Passage register
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-281a985cd596
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+Shared litcache PDF text extractions throughout. Each entry gives an
+arXiv link, depth, key, version and SHA-256. Locations use these versions
+and extraction lines. The scope comparisons are this audit's inferences.
+
+** P1 · Coordinate charges across repeated samples
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-2819a5295dc2
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+- [[https://arxiv.org/abs/1311.5366v2][Castro, Lugosi and Savalle, Detection of Correlations with Adaptive Sensing]] · partial · arXiv:1311.5366 v2
+  112001aec7e01e6f6ff5ff0e38680b9e63cf0ad8a1ab9af1d8024f26afa0e487
+  Lines 153–171, 181–186, Eq. (1), Theorem 1 and opening proof
+  lines 602–629. At each round choose a subset of coordinates of a fresh
+  sample using history and randomization. The total of their cardinalities
+  is capped. The theorem bounds minimax risk for Gaussian correlation
+  detection by controlling divergence in terms of coordinate overlap.
+  This is the closest budget formulation in the checked passages.
+  The AME model also admits genuinely joint measurements on several
+  copies and a different allowed support per effect. Its converse uses
+  a single product alternative and pointwise domination of the null
+  law, giving a finite error tradeoff.
+
+** P2 · Measurements involving several copies or several tests
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-2818012731a2
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+- [[https://arxiv.org/abs/2312.11066v4][Chen et al., Quantum memory assisted entangled state verification with local measurements]] · partial · arXiv:2312.11066 v4
+  5300780f04fba1d3deb67db8ea611083dd5ad901a379555618c9fa63b3be85a6
+  Lines 115–125, Eq. (4) and Theorem 1 through Eq. (7). Each laboratory
+  stores k systems and can measure them together. The bad input may be
+  a product of different factors meeting individual infidelity bounds.
+  The two-copy result in Eq. (7) gives a small-infidelity expansion
+  under its stated conditions. Here spatial locality separates the
+  laboratories. Counting sites on which an arbitrary joint effect
+  depends is a different resource.
+- [[https://arxiv.org/abs/2201.01782v2][Miguel-Ramiro, Riera-Sàbat and Dür, Collective Operations Can Exponentially Enhance Quantum State Verification]] · partial · arXiv:2201.01782 v2
+  19abf262c9d9092aba232bfa0d78cfa516fd27974d0586f7faf4a7790bdfe880
+  Abstract lines 10–14 and protocol accompanying Fig. 1, lines 129–142.
+  The counter gate transfers information from every ensemble member
+  to an auxiliary pair. The saving concerns pairs measured and destroyed.
+  It cannot be read directly as a bound on input support.
+- [[https://arxiv.org/abs/2609.07233v1][Power and Limits of Collective Local Measurements in Multicopy State Discrimination]] · partial · arXiv:2609.07233 v1
+  bf26c9d292e393e64bb45539e1d56bf79548f53e715b935a0441d3b62ade4fbf
+  Abstract lines 40–53 and Proposition 1, Eqs. (8)–(9). Bounds on
+  discrimination of complete orthonormal bases distinguish individual
+  from collective local processing under separability. The AME result
+  compares a pure null against a composite alternative with arbitrary
+  processing inside the support. It would be misleading to state that
+  collective processing never helps with local measurements in general.
+- [[https://arxiv.org/abs/2005.01106v3][Liu et al., Universally Optimal Verification of Entangled States with Nondemolition Measurements]] · partial · arXiv:2005.01106 v3
+  2d60c65279270920d1ef875c8540e6dfccf315d25752ce88227077aa0a8de76b
+  Lines 150–175, Theorem 1 Eqs. (6)–(7). The theorem reports unit gap
+  using a sequential product of nondemolition tests. This is the
+  authors' statement only, with no proof assessment. The sequence
+  can reuse the same state and its input dependence can involve the
+  union of the separate supports. A bound on each step alone does
+  not control a leaf of the whole protocol.
+
+** P3 · Feedback and testing costs
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-2817dfd8be62
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+- [[https://arxiv.org/abs/2611.28252v1][Tao, The minimax value of outcome feedback in budget-constrained adaptive sampling]] · partial · arXiv:2611.28252 v1
+  143dfbba5387b9cdc7f505fe0ffe33e62f15486707a298ec98c405c395bc48b2
+  Abstract lines 10–28 and Theorem 4.1 through Eq. (7). With charged
+  failed contacts, a hard pathwise budget and a cost-preserving symmetry
+  assumption, the minimax risk for estimating a Bernoulli mean is the
+  same with response feedback as with full feedback. Static allocation
+  can fare worse. This illustrates the need to specify exactly which
+  feedback has zero value. The AME comparison attains its bound by
+  static allocation for each fixed δ.
+- [[https://arxiv.org/abs/1205.0858v6][Nitinawarat, Atia and Veeravalli, Controlled Sensing for Multihypothesis Testing]] · partial · arXiv:1205.0858 v6
+  db9ea358b70407ca394cde31d8c96a4a31dbd822050a104cae3f940a5e9a2b08
+  Proposition 1 Eqs. (6)–(7), lines 474–503. For binary testing the
+  open-loop and causal fixed-sample error exponents agree, with a
+  maximization over controls. Equality of exponents does not imply
+  equality of finite-budget operating curves.
+- [[https://arxiv.org/abs/1310.1844v2][Nitinawarat and Veeravalli, Controlled Sensing for Sequential Multihypothesis Testing with Controlled Markovian Observations and Non-Uniform Control Cost]] · partial · arXiv:1310.1844 v2
+  ba0dfdaf42a5bfd8c1cb7979018d6a864f331d6f2b1a3454ad85576744288beb
+  Theorem 5.1 opening, Eq. (5.2), lines 780–792. The asymptotic lower
+  bound concerns expected accumulated control cost as maximal error
+  vanishes. Expected cost permits paths excluded by a hard cap.
+- [[https://arxiv.org/abs/2104.14706v2][Li, Tan and Tomamichel, Optimal Adaptive Strategies for Sequential Quantum Hypothesis Testing]] · partial · arXiv:2104.14706 v2
+  61482c6a4f5c1d641f3e1eb6f2691ec85970c9d21ccbb04934229803e1cb749c
+  Theorem 4 and opening of Theorem 5, lines 447–461. The adaptive
+  exponents for full-support hypotheses involve measured relative
+  entropies under stopping constraints. A pure AME null fails the
+  stated full-support hypothesis.
+
+** P4 · Allocation check
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-2816c426be2e
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+- [[https://arxiv.org/abs/0801.4221v1][Arnold, Majorization: Here, There and Everywhere]] · partial · arXiv:0801.4221 v1
+  3b54ce31f3c2f9f756df79fd6217764d5c34b3bd09130187665d882cc1141af4
+  Electronic article copy, lines 81–113 defining equal-total
+  majorization and Schur convexity. This supplies terminology.
+  The following prefix argument for unequal totals is internal.
+
+Set n=2m, d=m+1, B=an+b with 0≤b<n, and zero all sizes below d.
+With at most a active sizes, a full copies dominate coordinatewise
+after sorting. Otherwise r=a+1 active slots are feasible. The largest
+ℓ≤r slots of any schedule with at least r active slots sum to at most
+min(ℓn,B−(r−ℓ)d). Filling r slots initially at d then assigning spare
+units from the front up to n realizes all these bounds simultaneously.
+Every later prefix is bounded by B. Thus only two schedules need checking.
+
+Indeed for 0≤δ<1 the function f(x)=−log(1−δx/n) on the integer interval
+from 0 to n is increasing and convex. It is a nonnegative linear
+combination of x and (x−j)₊ by successive first differences. The
+sum of (x−j)₊ across a sorted list equals the largest prefix sum minus
+j times its length, maximized over prefix lengths including zero.
+Hence the stated prefix dominance maximizes the sum of f on zeroed
+sizes, minimizing the miss product. Continuity of products covers δ=1.
+The threshold enters by separating the schedules into two classes.
+The comparison between classes may change with δ.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a2805b-2ae5-7472-b626-2815de942b37
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+Web search, 18 short-response queries, 226 returned title/URL/citation
+blocks including repeats. Screened the first 47 characters of each
+displayed title or lead, then selected snippets for multicopy quantum
+testing, adaptive sensing with hard costs, feedback value, sequential
+tests and majorization. Promoted direct model or theorem comparisons
+to passage checks. The search was purposive and clipped leads can hide
+relevant work. Counts below are per response. Zero means an empty
+response for that query only.
+
+- 12 · "quantum state verification" "measurement budget" cost optimal resource allocation copies measurements local tests
+- 18 · verification quantum states copies local collective measurements multiple copies spectral gap optimal cost tests locality support budget
+- 10 · site:arxiv.org quantum state verification collective measurements across multiple copies efficiency optimality local measurements
+- 13 · "quantum hypothesis testing" "cost constraint" multiple copies measurement budget adaptive strategies state discrimination
+- 21 · classical controlled sensing fixed sample size hard budget cost constrained hypothesis testing optimal allocation adaptive observations
+- 22 · search theory minimization miss probability optimal search effort allocation independent targets cumulative probability detection integer effort threshold
+- 16 · resource allocation maximize probability success independent components fixed budget convex returns threshold reliability series allocation cost optimization
+- 19 · quantum state verification AME pooled site budget partial copies k-local measurements joint state certification local access restrictions
+- 8 · site:arxiv.org "controlled sensing" non-uniform control cost binary fixed sample size Chernoff testing
+- 6 · site:arxiv.org "optimal allocation" "convex" identical resources increasing returns extreme points integer fixed threshold knapsack minimization concave costs
+- 10 · site:arxiv.org "convex" resource allocation identical sigmoid functions optimal equal allocation threshold payoff optimization tasks
+- 7 · site:arxiv.org "hypothesis testing" "budget" adaptive experiment selection cost finite fixed budget binary detection informative sensors
+- 10 · site:arxiv.org optimal verification quantum state "joint" multiple copies local collective "verification" quantum memory k-copy 2026
+- 10 · site:arxiv.org "quantum hypothesis testing" cost-constrained measurements cumulative budget restricted measurements adaptive quantum channels
+- 7 · site:arxiv.org "majorization" "convex" transfer lemma Robin Hood transformations Karamata inequality finite vectors
+- 0 · site:arxiv.org "resource allocation" "convex" "increasing returns" identical tasks maximization increasing marginal returns threshold knapsack budget
+- 19 · "detection" "adaptive sensing" coordinate budget i.i.d. vectors partial observations optimal budget correlation testing coordinates quantum certification
+- 18 · "quantum state verification" optimal "cost" resource minimization local measurements costs protocol distinct budgets settings cost performance
+
+All selected texts were accessible. No independent check of other
+versions, citation graphs or full proofs. MathSciNet, zbMATH Open and
+Google Scholar NOT COVERED. In particular, the resource-allocation
+screen substantiates the majorization comparison only. Earlier exact
+solutions for this particular thresholded objective remain unchecked.
