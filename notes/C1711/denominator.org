@@ -1,0 +1,227 @@
+#+title: C1711 | A bound from primitive tangent directions
+#+date: 2026-12-15
+
+* Scope of the field change
+:PROPERTIES:
+:ID: org:01a27cec-d39a-7577-9514-660112c1170d
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+Use [[file:base.org][the elliptic image and the prescribed place]], and assume the
+concentration, integral edge and split polynomial of [[file:geometry.org][the geometric
+comparison]]. Work over F, with real subfield k. Enlarge the fixed
+conjugation-stable set \(\Sigma\) to contain every place of bad
+reduction, all ramification, the prime 29, the auxiliary type prime,
+the level supports and the representatives used in the period
+construction. The split places omitted only for the polynomial at
+an individual level are *not* added to this ramification set.
+
+Here is the change to =sym5-fano-selmer=, =06c-deformation.tex= and
+=06c-coordinate.tex=. We need existence of a fixed exponent. This
+admits a proof without a control assertion for the inverse images
+of the torsion crystalline local conditions or a bound on the order
+of a direct limit.
+
+* Which part of the local system is needed
+:PROPERTIES:
+:ID: org:01a27cec-d39a-7577-9514-660025f56c96
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+Use the extreme-roots and six-translates lemmas of that argument.
+For clarity the following are the inputs to reuse their proofs.
+
+- The even middle cohomology A after twisting by three is free
+  and the split spherical spectrum acts semisimply in characteristic
+  zero. Each rational eigenspace satisfies at good split primes
+  the degree-six polynomial with residual roots those of \(T_1\).
+  Since F is Galois over the rationals, absolute degree-one primes
+  outside the omissions are available in every open conjugacy set
+  of \(G_F\). The compactness passage to a polynomial for every
+  element is unchanged.
+- The residual elliptic image is \(\mathrm{GL}_2(\mathbf F_{29})\)
+  over F. The component argument only uses the section
+  \(C_{29}\rtimes C_7\) of its projective special linear subgroup
+  and the six-weight bound. On the connected part the same
+  diagonal exponents \(\pm5,\pm3,\pm1\) and the two elementary
+  groups recover the simple residual quintic. No splitting degree
+  of the number field occurs. A scalar preserving six consecutive
+  powers in a cyclic group of order 14 or 28 is one. Thus the same
+  component test removes projective multiplicities on the detected
+  isotype. Any complementary isotype misses the q-line.
+- With the retained split traces and their dual labels the
+  conjugate trace relation is \(t(g^c)=\varepsilon(g)t(g^{-1})\).
+  Only labels above F and their conjugates over k occur. In
+  particular the descent is not by averaging over k. The trace
+  matrix on the six unipotent translates is \(((1+ij)^5)\)
+  modulo the maximal ideal for \(0\le i,j\le5\), of determinant
+  \((5!)^6\), still a unit. This produces \(V^+\) over the joint
+  trace algebra \(S^+\), V over S and the summand \(V\otimes_S U\)
+  of A. The no-detected-isotype case gives zero Frobenius-fixed
+  inertia and contradicts the boundary estimate for large m.
+- The residue eigenvalues at the moving Frobenius are \(y^i\)
+  for \(0\le i\le5\), with y of order 14 and \(q=y^5\) on
+  reduction. Only the last-over-first ratio is q. Nakayama in
+  the tame relation leaves \(xE_{50}\). The moving Frobenius
+  is the square of an element over k outside \(G_F\), so its
+  conjugate has the same characteristic polynomial. Hence
+  \(b_i b_{5-i}=q\) and \(Zx=0\) for \(Z=b_5-q\).
+
+These steps invoke only the cited linear algebra and representation
+arguments of the fixed-curve proof with the inputs just checked.
+They do not presume an integral projector onto an individual
+characteristic-zero automorphic representation.
+
+* A fixed obstruction to long primitive lifts
+:PROPERTIES:
+:ID: org:01a27cec-d39a-7577-9514-65ff09261af7
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+Put \(p=29\), \(W_0=\mathrm{Sym}^5 H^1(E_{\overline{\mathbf Q}},
+\mathbf Z_p)\), \(B_0=\mathrm{End}(W_0)\).
+Write \(\rho\) for the untwisted representation on \(W_0\).
+With alternating polarization J, \(P=\rho(c)J^{-1}\) is symmetric:
+c is an involution of multiplier −1. The adjoint action of c on
+\(B_0\) is \(X\mapsto-PX^{\mathrm t}P^{-1}\), including its scalar
+direction. Take the c-invariant classes
+\[
+    D_j\subset H^1(G_{F,\Sigma},B_0/p^j)
+\]
+whose local extensions of \(\mathbf Z_p\) at p have all reductions
+torsion crystalline in \([-5,5]\), as in [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3,
+Definitions 2.2.4–5]]. They are finite by Hermite–Minkowski on the
+affine actions. Reduction gives maps \(D_{j+1}\to D_j\) by pushout:
+at each finite precision the new extension is a quotient of the old
+one. Use the underlying \(\mathbf Z_p\)-modules throughout.
+
+There exists J₀ ≥ 1 such that every member of \(D_{J_0}\)
+reduces to zero in \(D_1\). Otherwise finite branching gives a
+compatible system with nonzero first term. Its inverse limit is
+an integral class, since finite invariants satisfy Mittag–Leffler.
+Every invariant modulo \(p^j\) is a scalar: the group matrices
+span the full endomorphism ring by residual absolute irreducibility
+and Nakayama. These scalars lift, hence the integral class survives
+rationalization. At p every finite reduction of its extension is
+torsion crystalline (reduce the extension at the corresponding
+level). Apply LTXZZ Lemma 2.2.6 to the free endomorphism lattice,
+with width \(10\le27\) and unramified local base. The rational
+class is crystalline there. It descends to k and is de Rham
+there, using index two both globally and on the local de Rham
+coefficient groups.
+
+This contradicts [[https://arxiv.org/abs/1411.7661v2][Allen, Theorem A(1)]]. Here L in that theorem
+can be F itself, the polarizing character on k is the totally odd
+\(\varepsilon^{-5}\), and P gives exactly the action preceding the
+theorem. The automorphic representation is the regular algebraic
+conjugate self-dual cuspidal transfer of [[file:base.org][the base change]], with
+normalization \(|\det|^{-5/2}\) for its Galois representation.
+The field omits the p-th roots of unity by unramifiedness.
+Absolute irreducibility over \(F(\mu_p)\) and \(29>2(6+1)\)
+give adequacy by the bound following Theorem A. The geometric
+kernel there tests only at p. In particular the unramifiedness
+of the CM extension at *all* finite places and the splitting
+condition at p in Allen §2.2 for a separate auxiliary setup are
+not assumptions of Theorem A.
+
+* Uniform bound by reduction at two depths
+:PROPERTIES:
+:ID: org:01a27cec-d39a-7577-9514-65fef96817ab
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+Let \(\mathcal O\) be the fixed coefficient DVR, uniformizer
+\(\varpi\), \(e=v_\varpi(p)\). Use the joint image
+\[
+ D_*=\operatorname{im}(S^+\to S/xS\times\mathcal O),
+ \quad I=\ker(D_*\to\mathcal O),\qquad L_*=I/I^2 .
+\]
+Killing x makes the representation unramified at w. All siblings
+at the same rational prime have good reduction. The representation
+over \(D_*\) after untwisting by three therefore factors through
+the *fixed* \(G_{F,\Sigma}\) for every n and w.
+
+For each j the dual-number maps obtained by
+\(b\mapsto\theta(b)+\epsilon\lambda(b-\theta(b))\) give
+\[
+  \mathrm{Hom}_{\mathcal O}(L_*,\mathcal O/p^j)
+                   \hookrightarrow D_j\otimes_{\mathbf Z_p}\mathcal O .
+\]
+Here is why this inclusion is compatible with reduction.
+The trace derivative recovers the values of \(\lambda\) on the
+generating trace differences. A coboundary has zero derivative.
+The conjugate-dual system with the prescribed multiplier has
+identical traces, so the same six-translate basis conjugates
+the two lifts. Its specialization centralizes the target and
+is scalar, hence the cocycle class is c-invariant. At p the
+untwisted integral joint lattice sits in crystalline systems of
+weights \([0,5]\). A finite specialization is a quotient of
+a finite sum of reductions of this lattice. In the resulting
+self-extension pull the quotient back along the coefficient
+unit, project the submodule to each \(\mathbf Z_p\)-coordinate,
+tensor by the free dual of \(W_0\) and pull back along identity.
+This gives the component cocycles in \([-5,5]\). For an extension
+of \(\mathbf Z_p\), each finite reduction after these pullbacks
+is a subquotient after adjoining a trivial finite cyclic summand
+of sufficient length. All constructions use finite subquotients
+of lattice pairs. Equivalently one can make these coefficient
+choices in a fixed integral basis of \(\mathcal O\). Reduction
+of the specialized matrices and cocycles gives the same map at
+the smaller depth.
+
+Now \(\dim_{\mathcal O/\varpi} L_*/\varpi L_*\) is bounded by
+\(r=\dim_{\mathbf F_p}D_1\). Indeed the Hom into \(\mathcal O/p\)
+has socle of that generator dimension and injects into r copies
+of \(\mathcal O/p\). No cyclic factor of \(L_*\) can be free or
+have length at least \(eJ_0\): projection to \(\mathcal O/p^{J_0}\)
+would remain nonzero modulo p, contradicting the preceding
+vanishing. Consequently
+\[
+           \operatorname{length}_{\mathcal O} L_*
+                       \le h_0=r(eJ_0-1).
+\]
+This may give a larger constant than the manuscript. Only two
+finite depths and their reduction map were used after compactness.
+
+Lift elementary generators to I. They generate by Nakayama.
+The relations \(\varpi^{a_i}y_i=\sum H_{ij}y_j\), with entries
+of H in I, give the required annihilator of image
+\(\varpi^{h_0}\) by [[file:FixedAnnihilator.lean][the determinant lemma]]. Lift it to a
+retained operator as in the original proof. Its component s in S
+satisfies \(sJ_{\rm Hecke}\subset xS\) by the definition of \(D_*\).
+
+* The local sum
+:PROPERTIES:
+:ID: org:01a27cec-d39a-7577-9514-65fd58c9d68d
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+In \(C_w=U/xU\), \(C_w[Z]\cap ZC_w=0\): if \(Z^2v=xu\)
+then \(Z^3v=0\), hence \(Zv=0\) by rational semisimplicity
+and integral torsion-freeness on U. Thus the boundary inequality
+of [[file:geometry.org][the incidence calculation]] survives in
+\(U/(J_{\rm Hecke},\varpi^{en})U\) with loss \(h_0\), exactly
+as in =06c-coordinate.tex:1–48=. Use the cyclic span and the
+ideal extension test there to realize the singular value by
+a global coefficient map. No length estimate is needed on
+the complementary summand.
+
+Choose b killing the integral localizations away from p on
+the fixed exceptional set. Rational degree-one local cohomology
+there vanishes by purity after potential good reduction, or the
+Tate line of Frobenius root the cube of the residue cardinality,
+followed by duality and Euler characteristic. No fixed bound
+uniform over fibres is needed. If \(a'\) is the valuation of the
+nonzero definite period, take \(en>a'+h_0+eb\).
+The invariant at w paired with the class multiplied by \(p^b\)
+has exactly this latter valuation \(a'+h_0+eb\). Choose an
+additive character of the finite coefficient ring detecting it
+and use that character at all places. At every place over p
+both extensions satisfy the finite condition over \(\mathbf Z_p\)
+after pushout as above and by the rational graph argument.
+Apply LTXZZ Lemma 2.2.7 with \([-3,2]\), width \(5\le27/2\),
+over \(\mathbf Z_p\). Its inverse different contributes zero
+over this ring. Applying the lemma directly over a ramified
+coefficient ring would not give that conclusion. At other good
+places use unramified isotropy. The nonzero sum contradicts
+global reciprocity.
