@@ -55,10 +55,10 @@ def generate(root, out, page, papers):
          'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
         (2, 'absence', 'Twelve missing points', 'What can you see in the gaps?',
          'Start with six points. Join every pair with a line. Can you recognise the original configuration from the points those fifteen lines miss?',
-         'Reset the diagram and add one line at a time. Each line covers twelve points. The blue rings show the latest line, and the open rust circles show what remains.',
+         'Move the slider. Each chord of the hexagon picks two points in the plane. Blue rings mark all twelve points on their line. Rust circles show what the lines miss.',
          'Why the last twelve matter',
          'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
-         'The grid shows coordinates modulo 11. The strip adds the points at infinity. Lines in this chart can look scattered.'),
+         'The hexagon labels pairs only. The grid shows coordinates modulo 11, with the points at infinity in the strip.'),
         (3, 'repair', 'A backup repair', 'Why keep a more expensive repair?',
          'You need one missing bit, u. Two helpers each store a copy. A third stores another bit, v. The fourth stores the sum u + v, where adding a bit to itself gives zero.',
          'Switch off both copies of u. Can you still recover it? Now try serving three requests at once, using each helper only once.',
@@ -77,9 +77,10 @@ def generate(root, out, page, papers):
 
     for n, (index,key,short,title,lead,task,why,answer,note) in enumerate(experiments, 1):
         field, links, _, _ = items[index]
+        inset = '<div id="chord-pairs"></div>' if key == 'absence' else ''
         html.append(f'''<section class="exhibit" id="{key}">
 <div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
-<h2>{title}</h2><p>{lead}</p><p>{task}</p>
+<h2>{title}</h2><p>{lead}</p><p>{task}</p>{inset}
 <details><summary>{why}</summary><p>{answer}</p></details>
 <div class="dest">{destinations(links)}</div></div>
 <figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>

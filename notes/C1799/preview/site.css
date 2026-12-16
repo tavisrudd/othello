@@ -142,3 +142,7 @@ nav a {white-space:nowrap}
  .exhibit,.discovery .starts {grid-template-columns:1fr;gap:1em}
  .exhibit figure {max-width:620px}
 }
+#chord-pairs {display:flex;gap:5%;align-items:center;margin-top:1em;color:var(--blue)}
+#chord-pairs svg {width:min(46%,220px);font:17px var(--mono)}
+#chord-pairs span {font:16px var(--mono);color:var(--muted)}
+.exhibit figure > #chord-pairs {margin:0 0 1em}

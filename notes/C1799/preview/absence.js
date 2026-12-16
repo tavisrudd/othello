@@ -5,10 +5,42 @@
 
   const vertices = [[1,10,0], [1,9,1], [1,4,7], [1,8,5], [0,1,4], [1,1,7]];
   const chords = [];
+  const letters = 'ABCDEF';
+  const inset = document.querySelector('#chord-pairs');
+  // Keep both drawings next to the slider when the columns stack.
+  const stacked = matchMedia('(max-width: 960px)');
+  const home = inset.parentElement;
+  function arrange() {
+    if (stacked.matches) host.before(inset);
+    else home.querySelector('details').before(inset);
+  }
+  stacked.addEventListener('change', arrange);
+  arrange();
+  const corners = vertices.map((_,i) => {
+    const angle = Math.PI*i/3 - Math.PI/2;
+    return [105+78*Math.cos(angle),105+78*Math.sin(angle)];
+  });
+  function pairName([i,j]) { return letters[i]+letters[j]; }
+  function drawHex(n) {
+    const current = chords[n-1]?.ends;
+    const lines = chords.slice(0,n).map(({ends:[i,j]},k) => {
+      const [x,y] = corners[i], [u,v] = corners[j];
+      return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}"
+        stroke="var(--blue)" stroke-width="${k===n-1?3.5:1.6}" opacity="${k===n-1?1:0.4}"/>`;
+    });
+    const nodes = corners.map(([x,y],i) => `<g transform="translate(${x} ${y})">
+      <circle r="14" fill="${current?.includes(i)?'var(--blue)':'var(--ink)'}"/>
+      <text y="6" text-anchor="middle" fill="var(--paper)">${letters[i]}</text></g>`);
+    inset.innerHTML = `<svg viewBox="0 0 210 210" role="img" aria-label="Six labelled vertices, ${n} chords drawn">
+      <circle cx="105" cy="105" r="78" stroke="var(--rule)" fill="none"/>
+      ${lines.join('')}${nodes.join('')}</svg>
+      <div>${current ? 'Chord '+pairName(current) : 'Six vertices'}<br>
+      <span>${current ? '12 points on the line' : '15 possible pairs'}</span></div>`;
+  }
   vertices.forEach(([a,b,c], i) => {
     vertices.forEach(([d,e,f], j) => {
-      if (j > i) chords.push(([x,y,z]) =>
-        ((b*f-c*e)*x + (c*d-a*f)*y + (a*e-b*d)*z) % 11 === 0);
+      if (j > i) chords.push({ends:[i,j], contains: ([x,y,z]) =>
+        ((b*f-c*e)*x + (c*d-a*f)*y + (a*e-b*d)*z) % 11 === 0});
     });
   });
 
@@ -20,8 +52,8 @@
   }
   points.push([0,0,1]);
   const marks = points.map(p => ({
-    p, vertex: vertices.some(v => v.every((n,i) => n === p[i])),
-    lines: chords.map(test => test(p)),
+    p, vertex: vertices.findIndex(v => v.every((n,i) => n === p[i])),
+    lines: chords.map(line => line.contains(p)),
   }));
 
   host.innerHTML = `
@@ -49,6 +81,7 @@
   }
 
   function draw(n) {
+    drawHex(n);
     slider.value = n;
     jump.textContent = n === 15 ? 'Reset' : 'All 15';
     prev.disabled = n === 0;
@@ -62,8 +95,10 @@
       const hits = lines.slice(0,n).filter(Boolean).length;
       if (!hits) missed++;
       const circle = (r,style) => `<circle cx="${cx}" cy="${cy}" r="${r}" ${style}/>`;
-      if (vertex) {
-        picture += `<path d="M${cx} ${cy-9}l9 9-9 9-9-9Z" fill="var(--ink)"/>`;
+      if (vertex >= 0) {
+        const fill = lines[n-1] ? 'var(--blue)' : 'var(--ink)';
+        picture += `<circle cx="${cx}" cy="${cy}" r="10.5" fill="${fill}"/>
+          <text x="${cx}" y="${cy+5}" font-size="15" text-anchor="middle" fill="var(--paper)">${letters[vertex]}</text>`;
       } else if (!hits) {
         picture += circle(7,'fill="none" stroke="var(--rust)" stroke-width="2"');
       } else {
@@ -75,8 +110,8 @@
     const detail = n === 15
       ? 'The 12 open circles satisfy XZ = Y² modulo 11. Eleven lie in the square and one sits at the foot of the strip.'
       : n === 0
-        ? 'The six diamonds are the starting points. Add a chord to see its twelve points.'
-        : 'The blue rings mark the latest chord. Each new chord can pass through points already covered.';
+        ? 'The six labelled points are the starting points. Add a chord to see its twelve points.'
+        : `The blue rings mark line ${pairName(chords[n-1].ends)}. Each new chord can pass through points already covered.`;
     status.innerHTML = `<div style="font:16px/1.6 var(--mono)">${n} / 15 chords · <span style="color:var(--rust)">${missed} missed</span></div>${detail}`;
   }
   slider.oninput = () => draw(slider.valueAsNumber);
