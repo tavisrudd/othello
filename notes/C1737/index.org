@@ -55,3 +55,7 @@ primitive units and test their depth-86 projection.
 [[file:2026-12-16-report.org][Primitive unit follow-up and review dispositions]].
 [[file:trace_test.org][Single-candidate obstruction]] · [[file:cycles.org][unit cycles]] · [[file:divide.org][saturation]].
 Next seek mixed relations with nonzero local label.
+
+[[file:mixed.org][Mixed trace exclusion]] · [[file:mixed-review.org][referee report]] · [[file:formal.org][formal cancellation limit]].
+Next target short ideal paths with matching primitive
+endpoint divisors and a nonzero local label.

@@ -179,3 +179,48 @@ the weaker incidence condition is needed, retain the
 unprojected divisors and apply relations.org instead.
 The trace test says nothing about that weaker condition.
 No unrelated observation arose.
+
+* Mixed trace relations
+:PROPERTIES:
+:ID: org:01a27fd2-0b42-77c6-bbe0-a4eab5acf731
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+The [[file:mixed.org][exact norm and derivative certificate]] closes the
+mixed-product question for all 84 tested trace elements
+and their scalar translates. Each index has a private
+degree-one place with valuation prime to 29. The
+projected incidence rank is 84, before taking principal
+relations. There is no nonzero local witness in the
+kernel, even allowing arbitrary integral exponents.
+This says nothing about the rank of the ordinary class
+quotient or the full Selmer group. The [[file:mixed-review.org][independent
+review]] accepted this exclusion with a clarification
+on valuations, now applied. It checked the two modular
+interpolations but did not repeat the full reconstruction.
+
+** Mystery ledger update
+:PROPERTIES:
+:ID: org:01a27fd2-0b42-77c6-bbe0-a4e9d11da358
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+The ej question was whether the private seventh-power
+test could be upgraded to test incidence. The norm
+derivative and the 29th-power test do this without
+factoring the norms. The surprise that 78 norms share
+support yet give no cancellation is accounted for by
+a private obstruction at every index.
+
+The tt challenge was to build overlap automatically
+from seven line evaluations. [[file:formal.org][Formal norm relations]]
+also kill the desired local image for a common input.
+This follow-up argument falls outside the cold review.
+A surviving route needs arithmetic control of actual
+divisors. Prioritize the [[file:cycles.org][short ideal path test]] with
+matching primitive endpoint divisors over further
+unstructured scalings. For any proposed path certify
+the endpoints and compare the three Euler coefficients
+before investing in a full unit system. The problem
+of finding such a path with nonzero label is open.
+No unrelated discovery arose.

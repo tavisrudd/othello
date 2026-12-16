@@ -22,8 +22,9 @@ shared part, all 84 remaining parts are coprime to
 their respective derivatives. Their bit lengths
 range from 13560 to 228401 and none is a 29th power.
 The separate seventh-power test on those private
-parts also rejects all 84. The derivative argument
-alone suffices for the stronger conclusion.
+parts also rejects all 84. The derivative criterion together with the 29th-power
+test suffices for the stronger conclusion. A simple
+root by itself need not have valuation prime to 29.
 
 * A factorization-free obstruction
 :PROPERTIES:
@@ -183,8 +184,13 @@ Thus sharing a few rational prime factors is a weak
 selection criterion. A candidate family should force
 cancellation within scalar orbits or produce enough
 distinct evaluations at every surviving prime.
+
+Byte counts for the replay files
+
+#+begin_example
  3155 notes/C1737/trace_test.py
  1758 notes/C1737/trace_test.json
  4196 notes/C1737/mixed.py
  1022 notes/C1737/mixed_check.py
 27229 notes/C1737/mixed.json
+#+end_example
