@@ -101,6 +101,24 @@ def generate(root, out, page, papers, paper_titles):
 <div class="dest">{destinations(links)}</div></div>
 <figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>
 </section>''')
+        if key == 'clocks':
+            html.append("""<section class="switching" id="switching">
+<div class="eyebrow">Metastability · recorded simulation</div>
+<h3>Long waits, sudden switches</h3>
+<p>Watch the clocks linger near one pattern, then settle near another.
+Each horizontal band is one of the six valleys. The hands show its ideal pattern. Blue marks show a close match.
+Grey marks show the nearest valley when none is close.</p>
+<div id="replay"></div>
+<details><summary>How to read the recording</summary>
+<p>The little clocks show the ideal pattern for the nearest valley.
+Three hands point down in one row or column. The simulation records the nearest
+pattern and its overlap with the ten clocks, after allowing for a common rotation.
+A perfect match scores 1. Blue marks have overlap above 0.95.</p>
+<p>Each step advances 0.02 in rescaled time <i>u</i> = ε<sup>3/2</sup><i>t</i>.
+“Next switch” jumps to the first close match with a different valley, ignoring
+grey samples. This is one illustrative run at ε = 0.0025, replica 0.
+<a href="../conference-noise-metastability/main.pdf">See the switching figure in the paper ↗</a></p>
+</details></section>""")
     html.append('<h2>Three more questions</h2><div class="starts">')
     for index in (0,4,5):
         field, links, question, answer = items[index]

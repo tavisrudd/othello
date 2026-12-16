@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from itertools import combinations
 from math import cos, sin, pi
+import hashlib
 import json
 import re
 import sys
@@ -75,6 +76,15 @@ def page(path, title, body):
         nav += f'<a {active} href="{route}/">{label}</a>'
     scripts = ''
     if path == 'discover':
+        # Replay the same recorded samples as the paper's switching figure (a).
+        evidence = root.parent/'conference-noise-metastability/verification/evidence/simulation'
+        trace = 'data/trace/eps-0.0025-replica0.tsv'
+        data = (evidence/trace).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if f'{digest}  {trace}' not in (evidence/'SHA256SUMS').read_text().splitlines():
+            raise ValueError('Switching trace failed its manifest check')
+        samples = [list(map(float, line.split())) for line in data.splitlines()]
+        body += '<script id="trajectory" type="application/json">' + json.dumps(samples) + '</script>'
         for name in ['clocks', 'absence', 'repair']:
             (out/f'{name}.js').write_text((here/f'{name}.js').read_text())
             scripts += f'<script defer src="{name}.js"></script>'
