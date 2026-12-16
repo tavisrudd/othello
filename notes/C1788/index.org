@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1788
+:LANE:     priority
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested priority-lane follow-up on item 2 of the C1782/C1783 audit, 2026-12-16. Separate earlier cubic statements from the later MDS deduction.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a280a1-01d8-74ee-beeb-ffaaba95850f
+:ADDED: [2026-12-16 Wed 13:52]
+:END:
+#+title: C1788 — Check citation follow-up with Prakash and He for clebsch-cubic-phase and mds_css_transversal_groups
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a280a1-01d8-74ee-beeb-ffa97070da82
+:ADDED: [2026-12-16 Wed 13:52]
+:END:
+
+On 2026-12-16 the [[file:../C1783/2026-12-16-audit.org][C1783 audit]] (6af262807) found no identifiable
+citation in seven pinned extracts. This leaves awareness and dependence
+unknown. Two distinct questions for Tavis follow.
+
+1. [[file:../C1782/clebsch-precedence.org][C1782 release comparison]] (6aba79351). In clebsch-cubic-phase
+   v0.1.0 (2026-09-08, doi:10.5281/zenodo.22666173), Theorem 1.1
+   covers the prime cubic zero-correction case of Prakash arXiv:2612.00424v1
+   Proposition 2.2(i–ii). Preserve his broader scope and Saha attribution.
+   Propositions 1.2–1.3 give examples we now recognize as attaining
+   Theorem 3.4 at d_Z=2. The non-MDS translation family illustrates
+   the threshold in He, doi:10.5281/zenodo.24798578, Theorem 2.
+2. [[file:../C1783/mds-precedence.org][C1783 conductor comparison]] (6aba79351). In mds_css_transversal_groups
+   v0.5.0 (2026-09-07, doi:10.5281/zenodo.22647559), Proposition 3.1
+   yields weight uniqueness for a fixed equality pair once He proves
+   the MDS hypotheses. Treat as an optional corollary to share.
+   He retains priority for rigidity. [[file:../C1786/index.org][C1786]] owns the separate slack question.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a280a1-01d8-74ee-beeb-ffa89f271a21
+:ADDED: [2026-12-16 Wed 13:52]
+:END:
+
+Keep evidence and any drafts in notes/C1788/. No manuscript edits.
+Tavis owns all contact. Record decisions and outcomes without copying
+private correspondence.
+
+* TODO Check citation follow-up with Prakash and He for clebsch-cubic-phase and mds_css_transversal_groups
+:PROPERTIES:
+:ID: org:01a280a1-01d8-74ee-beeb-ffa78e96e6d6
+:ADDED: [2026-12-16 Wed 13:52]
+:END:
+
+Recheck latest versions, bibliographies and dates against the pinned
+passages, including He's doubling result (doi:10.5281/zenodo.25143543,
+Theorem 2). Follow notes/literature-audit-conventions.md. Distinguish
+direct overlap from a useful example or a subsequent deduction.
+Return a dated contact or no-contact recommendation per author with
+precise locators. Prepare a short collegial draft for Tavis where
+warranted. Stop there pending his decision.
