@@ -1,0 +1,8 @@
+m 5
+conductor 113379904000000
+root_number 1
+gamma -2,-1,-1,0,0,1
+bad 2 1
+bad 5 1
+bad 11 1
+provenance 176c2 twisted by -55, local calculation in quadratic-base.org

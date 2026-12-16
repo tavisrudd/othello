@@ -1,0 +1,10 @@
+m=5 twice_s=6 cutoff=200000000 terms=200000000 small_primes=1663 large_primes=11077274 omega_max=8
+arm 0 twice_s=6 scale=9.391435011269723e-8 sum=[7.2218503003e-5 +/- 7.35e-16] rounding<=5.338e-16 tail<=1.144e-10
+arm 1 twice_s=6 scale=1.0565364387678437e-7 sum=[4.8460266588e-5 +/- 5.80e-16] rounding<=5.041e-16 tail<=1.824e-11
+arm 2 twice_s=6 scale=8.347942232239752e-8 sum=[9.5976739418e-5 +/- 8.92e-16] rounding<=5.651e-16 tail<=6.629e-10
+t0=1 truncated=[0.55544070691 +/- 6.41e-12] value=[0.55544 +/- 1.59e-6]
+t0=1 truncated_lower=5.55440706903598702e-1 truncated_upper=5.55440706911809690e-1 value_radius<=8.801e-7
+t0=1.125 truncated=[0.55544070691 +/- 6.41e-12] value=[0.55544 +/- 3.33e-6]
+t0=1.125 truncated_lower=5.55440706903593151e-1 truncated_upper=5.55440706911816462e-1 value_radius<=2.619e-6
+large_trace_sha256=e13f7d7535973b3db259cc3f8cc53acd81e1ff11f8e080de88ba870e243bf670
+certificate=m55.bin bytes=640 sha256=40464c6f3c5a2bfed76589242b39d0a609a52a84fff768c27020dc3121067823

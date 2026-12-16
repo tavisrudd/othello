@@ -1,0 +1,275 @@
+#+title: C1690 · A quadratic real base and the two determinant classes
+#+date: 2026-12-15
+
+* Aim and status
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-823da10eb236
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+For =sym5-fano-selmer=, take
+\[
+ k=\mathbf Q(\sqrt5),\quad M=\mathbf Q(\sqrt{-33}),\quad
+ F'=kM,\quad L=F'(\sqrt3).
+\]
+We want the definite automorphic data of [[file:untwist.org][the untwisting argument]]
+with untwisting character trivial at the fixed bad places. Over
+the earlier odd-degree bases, 2 required a separate packet argument.
+Here one can arrange triviality on the full groups at every
+place of the old bad support. There is a global price. An
+unramified quadratic character can see the class of a determinant.
+We handle this in the choice of the point of nonzero evaluation.
+
+This is private research using the proof of the manuscript at
+5f2046bf4. The new bounds below are on two additional twisted
+values. They are separate from the approved paper. This argument
+does not prove the mixed moment nonzero, the labelled geometric
+comparison or the rational upper bound at 29.
+
+* Analytic input
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-823c2e36fc40
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+The four rational factors for the companion curve \(E'=E^{(3)}\)
+over \(F'\) are indexed by \(3,-11,15,-55\), by multiplying by
+the four characters of \(F'\). The first two are nonzero by
+Section 6.10 of the paper. The last two have positive central
+values by the enclosures below, in the arithmetic normalization
+at \(s=3\). Thus the nonvanishing input for the definite data is
+available. The 15 and −55 values are the twists by 5 of the
+3 and −11 cases. Since 5 is good before twisting, each conductor
+is multiplied by \(5^6\) and the new Euler polynomial at 5 is one.
+At 11 the character of 5 is trivial. At 2 the twist by 5 is
+unramified and the degree-two polynomial for 3 is even. At 3
+the 15 factor is one by ramification. See [[file:quadratic/local.out][the local record]]
+for the full minimal models, bad factors and signs checked by
+PARI, including the signs used in the functional equation.
+Continuation and the functional equations use the same theorem
+as the three original twists.
+
+* All old bad places can be neutral
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-823b127d6d5c
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+Put \(\epsilon=\chi_3\circ N_{F'/\mathbf Q}\) and
+\(\nu(x/\bar x)=\epsilon(x)\) as in the linked proof.
+Then \(\epsilon\) cuts out \(L/F'\). At 2, k supplies the
+unramified quadratic extension and M supplies i since 33 is
+a 2-adic square. Thus \(\sqrt{-3}\) and i both occur and
+\(\sqrt3\) is present. At 3 use \(-11\in\mathbf Q_3^{\times2}\).
+At 11 use \(5^2\equiv3\pmod {11}\). At 5 the unramified quadratic
+extension from M contains \(\sqrt3\), as both 3 and −33 are
+nonsquares modulo 5. At infinity all places of \(F'\) are complex.
+Consequently \(\epsilon\) and hence \(\nu\) are locally trivial
+at this support. Everywhere else \(L/F'\) is unramified. At an
+inert good place of \(F'/k\) the residue degree over the rationals
+is even and \(\epsilon\) is trivial. At a split good place the
+determinant character is unramified, hence trivial on the compact.
+In particular at 29 both 5 and −33 are squares and the character
+is unramified. All old vectors retain their levels after twisting.
+
+The extension is globally nontrivial by the square classes.
+View \(\epsilon\) on the ideal class group. Choose prime ideal
+representatives for its kernel outside all omissions, each above
+a rational prime split completely in \(F'\). They can even be
+chosen with rational elliptic Frobenius \(-1\) on \(E[29]\).
+Indeed the Hilbert class field of \(F'\) is Galois and solvable
+over \(\mathbf Q\), unramified at 29. Its intersection with
+the elliptic residual field is trivial since every solvable
+quotient factors through the cyclotomic determinant by perfectness
+of the special linear group. Apply Chebotarev to the prescribed
+class over \(F'\) and the central matrix, choosing the prime above
+the rational prime accordingly. The representatives split in L,
+so the added support is neutral for \(\nu\) too.
+Choose the special prime t split in L as before. The full
+elliptic image there follows by the same disjointness argument.
+
+* Why a nonzero value can be chosen in the principal half
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-823a1d2a9a2e
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+One cannot now invert representatives of the entire class group
+in the principal correction of Section 6.6 while keeping this
+neutrality. Here is a replacement. Use the companion construction
+of Section 6.12 with the above k and M. The degree of k is two,
+as in the main proof. The real signatures and the multiplicities
+of the two selected pairs are unchanged. The character for M
+is the one constructed in Section 6.12. The elliptic image is
+full over L by abelian restriction and unramifiedness at 29.
+The two cyclic base changes have no self-twist by the same
+Frobenius argument. Use the new ramified primes and just the
+kernel representatives in B. The class correction occurs after
+the nonzero pairing with the original source representation
+and the two split types at t have been obtained.
+
+Write \(\sigma\) for that source and \(a\) for the fixed definite
+rank-six vector of the manuscript. The tensor
+\(\sum_i r_i\otimes y_i\) of Section 6.6 has nonzero image under
+projection by cusp pairing to \(\sigma_{T_t}\) on the first factor.
+Here one must choose a preimage of a *nonzero* tensor of the
+desired type, as in the compact averaging argument there.
+Contract the second factor by a linear functional so the resulting
+r still has nonzero pairing with a vector u of \(\sigma\).
+It is an integral of the rank-six theta kernel against the same a,
+since only the Schwartz data varied.
+
+If this vector-valued function vanished wherever
+\(\nu(\det g)=1\), we would have \(r=-\nu(\det)r\).
+Thus r would pair nontrivially also with \(\nu(\det)u\).
+At a good split place the equal-rank split matrix calculation of
+Section 6.6 then forces the same definite representation to have
+both the original cuspidal support and its twist by \(\nu\).
+To see this directly freeze the other local factors of the two
+nonzero cusp pairings. The first-variable local maps have targets
+\(\sigma_v\) and \(\sigma_v\otimes\nu_v(\det)\), respectively,
+with the same second-variable target from a. The equal-rank
+matrix correspondence in the paper preserves the support up
+to the fixed dual convention for either source.
+
+Choose the rational prime split in \(F'\), nonsplit in L above
+\(F'\), with elliptic matrix the identity modulo 29. Disjointness
+again gives these conditions away from all exceptions. At this
+place the unramified quadratic twist negates all six roots and
+their sum is nonzero. Indeed before the common normalization
+the symmetric fifth trace of the companion is \(-6\) modulo 29,
+since the companion elliptic matrix is minus the identity. The
+two supports cannot agree. This contradiction supplies the
+required point \(g_*\) with positive character.
+
+For its determinant write \(x/\bar x\) by local Hilbert 90.
+The ideal of x belongs to the kernel of \(\epsilon\). Hence
+multiplying by a principal idele makes x a unit outside the
+chosen B, in particular at 29. The determinant correction through the Levi and
+strong approximation now apply verbatim. The subsequent odd
+construction, including the primitive type, needs no further
+class representatives. This repairs the principal correction
+without changing the fixed vector in the norm identity.
+
+* Consequences and limits
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-823975849102
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+The original nonzero period supplies local distinction at each
+bad place by freezing the other variables. Untwisting leaves
+the full local representation there unchanged. This removes
+the specific local question at 2 in [[file:untwist.org][the earlier reduction]].
+It gives no global nonvanishing after untwisting. In fact, with
+the ordinary graph comparison the ordinary untwisted period
+must vanish by the primitive rational class. Classifying the
+original period summands by the sign of the even determinant
+therefore gives two equal subsums, each half the nonzero
+original period. Division by two costs nothing at 29.
+For the labelled problem the mixed term is the difference
+of the two corresponding weighted sums. Equality of their
+masses says nothing about that difference.
+
+The rational exceptional cost b of [[file:finite-moment.org][the finite bound]] can be zero
+at this support. At 2, 3, 11 this follows already by restriction
+of invariants to the local fields of [[file:../C1677/exponent.org][the four-prime check]].
+At t and the extra representatives use the nontrivial scalar on
+the residual target. At 5 the values of the integral cubic on
+\(0,1,2,3,4\) reduce to \(4,2,4,1,4\), giving trace −3.
+The three reciprocal pair sums are
+\(-3,18/5,57/25\), all distinct from \(6\) modulo 29.
+This last check concerns the rational Selmer classes, which
+suffice in the reciprocity test. It imposes no restriction on
+additional bad support a future construction may introduce.
+
+* Further consequence for two individual twists
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-8238d8ca0b17
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+Before untwisting the definite vector, the ordinary argument of
+Sections 6.9 and 6.12 applied to the companion itself gives rational
+Selmer rank zero at 29 for the twists by 15 and −55 as well.
+Indeed over \(F'\) use the ordinary nonzero period of \(E'\),
+and the positive sign for a class over k or the negative sign
+as required over \(F'/k\). Equivalently for these two particular
+summands, take a rational class and descend its restriction as
+in Section 6.12. The twist by 15 differs from 3 by the character
+of k. The twist by −55 differs from 3 by that character times
+the character of M. Restriction to \(F'\) keeps a nonzero class
+nonzero by degree four. All local conditions are preserved,
+and the contradiction uses the original period, before applying
+\(\nu\). This uses the analytic and geometric inputs of the paper.
+It does not require any labelled ray extensions. This consequence
+is private and has not had a separate full referee review.
+
+* Numerical enclosures and replay
+:PROPERTIES:
+:ID: org:01a27c79-99b1-7034-98a2-8237c95b15d7
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+The uncompleted values at three satisfy
+\[
+ 0.09749<L_{15}(3)<0.09751,\qquad
+ 0.55543<L_{-55}(3)<0.55545.
+\]
+Inputs, compact outputs and the SHA-256 manifest are under
+[[file:quadratic/SHA256SUMS][quadratic]]. From the othello root run
+
+#+begin_src sh
+bash notes/C1690/quadratic/verify.sh
+#+end_src
+
+Use the Ergodis kernel at ergodis-private
+95be994a234fdc0992538c90dc12a48a08297cf7 with sibling ergodis
+e1d218352eefe190d701155501e55fa79b0f7b60, Rust 1.100.0,
+FLINT 3.6 and Nix PARI 2.17.3. The script expects the corresponding
+local checkouts, Nix libraries and cached Cargo dependencies.
+The two smoothings are 1 and 9/8. The arithmetic inputs that the
+native evaluator imports rather than derives are the minimal
+models, gamma shifts, root numbers, bad factors and conductors.
+They come from [[file:quadratic/local.gp][the local calculation]]. The coefficient sweep, tail,
+rounding and Mellin kernels use native Ergodis. Evolve is not
+needed for these fixed sums. The two smoothings give overlapping
+enclosures. They share the local data and analytic engine.
+
+For −55 the cutoff is 200 million. The native check reproduced
+the 640-byte dense certificate, checked 64 mesh samples and proved
+all 11,078,934 good prime traces in the range. For 15 the cutoff
+is 100 million. The stock bad-factor check accepts only constant
+and linear polynomials. [[file:quadratic/twist15.rs][The card consumer]] handles exactly
+\(1+32X^2\) at two and degree five. Its two reciprocal roots
+are \(\pm i\sqrt{32}\), both of absolute value \(2^{5/2}\),
+and the degree is two, less than six. These are precisely the
+hypotheses of the divisor bound. All other bad factors use the
+stock check. The full unmodified polynomial is passed to the
+native inverse series and evaluation, including the contributions
+of powers of two. The wrapper uses the unmodified evaluator
+source at the pinned revision. [[file:quadratic/15.replay][The independent point-order test]]
+proved all 5,761,451 good prime traces in the range. It checks
+prime traces. A second locked build and evaluation at 15 reproduced
+the value file byte for byte. The two value files retain both
+smoothings, fixed inputs and trace fingerprints. Wall times are
+discarded. The code, local arithmetic and kernel remain trusted.
+No independent implementation of the full analytic sum was run.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c79-99b0-7023-887e-0d783aaafb58
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+The obstruction at 2 is removed by the real quadratic extension.
+The global determinant issue it creates is genuine, since L is a
+nontrivial unramified extension. The two-source pairing argument
+settles the choice of coset. Sol checked that argument separately.
+Keep 29 outside B in the correction since the character there
+is unramified and nontrivial. The first moment at one cyclic
+marked place cannot give a shallow rank bound against the two
+known classes. The question left by the balance of the two
+determinant classes is whether their mixed weighted sums differ
+enough to survive the denominator. The labelled comparisons
+and that inequality remain the precise gates of [[file:finite-moment.org][the finite test]].
