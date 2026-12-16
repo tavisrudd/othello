@@ -1,0 +1,125 @@
+#+title: C1737 | Referee report on the reflected ray test
+#+date: 2026-12-16
+
+Fresh read of ordinary.org, dual.org, frames.org and mirror.org at
+2cb6e7b58740917cfae89a269a8fe4b660f2ca07, with C1733 lines.org,
+ray.org and budget.org as inputs. The rollout session_meta gives
+01a27f8b-fcf8-7e13-90ea-4309c142f4ef and turn_context records
+gpt-6.3-astra. No earlier report or drafting discussion was supplied.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b900dff56116
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+The notes isolate the obstruction to bounding the induced character
+space by elementary descent. They exhibit three local generators and
+replace a conductor test over U by a localization matrix on virtual
+units over a second field of degree 840. The strongest result is the
+pair of exact ranks in mirror.org. They quantify what an arithmetic
+certificate must still establish.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8ffe66fd4db
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+The degree threshold excludes obtaining the faithful scalar part
+from smaller permutation characters inside L. This leaves other
+arithmetic methods open. The reflected formulation is useful because
+it separates visible unit columns from the missing upper bound on
+ideal classes. I take the residual image and C1733 Selmer comparison
+as inputs. I did no novelty search or class group calculation.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8fea1cca4ed
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+The kernel parametrization has determinant d and ratio \(d^{-11}\).
+Two distinct root groups force the special linear group, and the
+prime-to-29 fixed-pair count exhausts the exceptional orbit cases.
+The injective restriction of characters uses the abelianization of
+H and avoids reliance on an invertible norm composite.
+
+The local twist calculation in sym5-fano-selmer,
+sections/06-analytic-order.tex, lines 82–102, supports free inertia
+of order six with wild scalar of break one. Orbit codimensions
+\(840-140\) and \(840-420\) add to 1120. At 11 there are 56 orbits
+and at 29 just one tame orbit, giving 784 and 839. Conjugation has
+one fixed eigenline in the twist, giving the stated signature.
+
+For the traces the relative leading coefficient is \(d^{3+5m}\),
+with exponents 448, 168 and 28. All are multiples of 28, so the
+leading sum is a unit. Valuation one forces full degree and the
+local integral basis. Norm transitivity for the support test works
+because adjoining the root of unity to the point field has degree
+28 by the unrestricted second diagonal entry. Neither construction
+shows global admissibility of any local column.
+
+The sign in reflection is correct. The coefficient module is
+\(\mu_{29}\otimes(\theta')^{-1}\), so invariants select the
+positive \(\theta'\) part of the multiplicative group. This agrees
+with the ordinary class convention after dualizing as in C1733.
+Of the two real places exactly one contributes to this character.
+The 14 complex places supply the other 14 unit dimensions.
+
+There are 32 possible depths before removing 29 and 841.
+The endpoint 870 has residue 2 modulo 28. It cannot create a
+missing character even in the comparison field. For surviving i,
+adjoining the root gives uniformizer ratio difference of valuation
+\(870-i\), since the root of unity difference has valuation 870
+in the extension and the denominator has valuation i. Thus the
+last three depths 785, 813 and 869 give conductors 86, 58 and 2.
+The unramified quadratic norm preserves the filtration. Subtracting
+the two localization ranks gives \(c-b=r_{871}-r_{785}\) as required.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8fd304aadfc
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+The distinction between representatives and relations in frames.org
+is particularly helpful. For a combined account, lead with the two
+rank identities and explain the threshold after introducing the
+two fields. Keep the qualification on the preimage of a bounded
+ordinary subspace next to the sieved rank test.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8fc3cb381e3
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+No mathematical blocker for the stated reductions. The proposed
+rank-two application remains open. In particular 15 global unit
+directions before localization give neither a lower bound on their
+localized rank nor an upper bound on unseen ordinary classes.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8fb67fe2334
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+Add the residual inertia check at 11 in ordinary.org. The displayed
+model gives \(c_4=16\cdot232\) and
+\(\Delta_E=-2^8\cdot11^3\). Thus reduction is multiplicative and
+the Tate parameter has valuation 3, prime to 29. This ensures a
+nontrivial transvection survives reduction. Nonzero characteristic
+zero monodromy by itself would not ensure this.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f8d-0cc2-7758-a334-b8faa01565cc
+:ADDED: [2026-12-16 Wed 08:51]
+:END:
+
+Accept as a private reduction with the minor clarification above.
+The arguments justify a concrete test and explain its cost.
+An editorial claim of a completed upper certificate would require
+new arithmetic evidence.
