@@ -1,5 +1,7 @@
 # Which Information Profiles Can Finite Channels Realize?
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25303120-blue.svg)](https://doi.org/10.5281/zenodo.25303120) · Originally published 2026-12-16 ([10.5281/zenodo.25303121](https://doi.org/10.5281/zenodo.25303121))
+
 Tavis Rudd · December 2026
 
 [Read the paper (PDF)](https://tavisrudd.github.io/channel-information-profiles/main.pdf) · [Source](main.tex)
