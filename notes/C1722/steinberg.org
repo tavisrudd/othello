@@ -1,0 +1,211 @@
+#+title: C1722 | One Steinberg block and all six weights
+#+date: 2026-12-15
+
+* Scope and conclusion
+:PROPERTIES:
+:ID: org:01a27d56-3780-7221-92bd-8107d93d347f
+:ADDED: [2026-12-15 Tue 22:32]
+:END:
+
+Take [[file:split-two.org][the direct setup]] with w over 971 and use specifically
+the full stabilizer of the displayed lattice at w. Keep
+the integral concentration, freeness, spherical localization
+and split polynomial hypotheses of [[file:direct.org][the direct criterion]].
+Astra suggested testing the compact anisotropic factor at w.
+Here is a stronger consequence of that suggestion.
+
+Use the characteristic-zero base change inputs specified below.
+Then at the good fibre at 71,
+\[
+  E_1(\mathcal T_*)=D_{\rm true},\qquad
+  \dim E_1(\mathcal T_*)=\dim E_7(\mathcal T_*)=
+  \dim E_{20}(\mathcal T_*)=m .
+\]
+Moreover the reduction of every global map at precision two
+is zero. Thus the lift obstruction excludes no residual
+directions here. In particular it is enough to show that one
+ordinary arithmetic value survives in the simultaneous quotient
+by Frobenius minus one and the retained trace differences.
+See [[file:extreme-rows.org][the row conventions]]. A partial list still
+only gives a sufficient test with the dimension correction.
+
+All three spaces could be zero. No occurrence, existence of
+a new automorphic lift, saturation of a cycle or nonvanishing
+is assumed as a conclusion. This argument trades the more
+agnostic row bound for explicit transfer inputs. It applies
+to the even factor at this special level. It makes no such
+claim at arbitrary deeper levels at w or on the odd factor.
+
+* What is imported
+:PROPERTIES:
+:ID: org:01a27d56-3780-7221-92bd-81067e52611b
+:ADDED: [2026-12-15 Tue 22:32]
+:END:
+
+References in this section are to [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu,
+arXiv:1912.11942v3]]. The proof needs the following package.
+
+1. Decompose the rational cohomology by the commuting split
+   spherical operators over an algebraic closure. Each nonzero
+   simultaneous eigenspace W has the system of a standard
+   automorphic pair by Betti comparison and the discrete
+   decomposition on the compact quotient. Choose one such
+   pair. Use Proposition 3.2.8, Remark 3.2.9 and the argument
+   of Lemma 6.1.10. At the completely split places the
+   characteristic polynomials of the attached representation
+   agree residually with the elliptic target after twisting.
+   This set already suffices for density by taking normal
+   closures. The residual representation is absolutely
+   irreducible, so a decomposable base change is excluded.
+   Use the conclusion on relevance in that lemma's proof.
+   This invokes the standard-pair transfer and its infinity
+   normalization, not the level-raising hypotheses of §6.
+2. Use Proposition C.3.1(2) for local compatibility of
+   this relevant base change, including the generic-packet
+   input cited there. The special maximal subgroup is exactly
+   that in Lemma C.2.4. Indeed the five unit entries and
+   one uniformizer entry give dual quotient of length one
+   over the unramified quadratic extension. In rank six the
+   lemma gives the Langlands quotient with four unramified
+   characters and the untwisted Steinberg representation
+   of rank two. By Proposition 3.2.4 the transfer is tempered,
+   so the characters are unitary and local–global compatibility
+   gives precisely one rank-one monodromy block. In particular
+   inertia contains a nonidentity transvection.
+3. Let R be the associated six-dimensional representation
+   twisted by 3, with the conjugate choice matching the split
+   label. The convention is determined by geometric roots
+   \(P^{-1/2}\beta_i\) at the labelled split places, since
+   \(i(i-1)/2+i(6-i)/2-3i=-i/2\).
+   Reversing the label inverts the unitary parameters. At w
+   put \(Q=971^2\). The Steinberg roots before this scaling
+   are \(Q^{1/2},Q^{-1/2}\), so after it the geometric pair
+   is \(1,Q^{-1}\), the arithmetic pair \(1,Q\).
+   Conjugation at the inert place does not alter the pair.
+   By continuity and the split polynomial on W,
+   \[
+           \det(X-R(g))\big|_{X=W(g)}=0
+                  \quad(g\in G_F).
+   \]
+   Here the determinant is formed first as a scalar polynomial.
+
+In particular R is supplied by transfer independently of W.
+No identification of its cohomological multiplicity via
+Hypothesis 3.2.10 is used. Treat the indicated transfer
+package as an explicit dependency for further source audit,
+especially the standard-pair passage and generic classification.
+
+* Reconstruction from one transvection
+:PROPERTIES:
+:ID: org:01a27d56-3780-7221-92bd-8105e6846a87
+:ADDED: [2026-12-15 Tue 22:32]
+:END:
+
+Work in characteristic zero. Take the Zariski closure G on
+\(R\oplus W\). Every element satisfies the displayed polynomial
+on the sum by Cayley–Hamilton and closedness. Use just the
+connected-image argument in =sym5-fano-selmer=,
+=sections/06c-deformation.tex:38–89=. Its hypotheses hold
+for this sum. The degree bound is six and the residual
+polynomial is that of the elliptic twisted fifth for every g.
+Thus the preimage of the identity component maps onto a
+group containing the elliptic \(\mathrm{SL}_2(\mathbf F_{29})\).
+In particular R stays irreducible there by reduction of a
+stable lattice. A commutator lift of the determinant-one
+generator diagonal has six distinct roots, none equal to one,
+by the six exponents \(\pm1,\pm3,\pm5\). Its semisimple
+part in the derived group gives six distinct torus weights,
+none trivial on the derived torus.
+
+The connected image on R is reductive by irreducibility.
+In its Lie algebra the logarithm of the transvection has
+rank one, by taking the Zariski closure of its integer powers.
+It is in the derived algebra since it is traceless and the
+centre acts by scalars. This effective derived algebra is
+simple. Indeed the irreducible module for a product is a
+tensor product. A nonzero component of the logarithm on
+a simple factor acts nonscalarly. Choose a vector on that
+factor and a linear form killing the vector but not its
+image. Inserting the vector and then contracting the output
+by the form gives a nonzero scalar times the identity on the
+remaining tensor factors. Their product dimension is at most one.
+
+Some root operator has rank one. Decompose the logarithm
+under the torus. It has a nonzero root component since a
+toral operator is semisimple. Conjugate by a cocharacter
+with a unique strictly positive maximum on the support,
+rescale and take the limit to isolate that component.
+Rank cannot increase. On restriction to the corresponding
+root \(\mathfrak{sl}_2\) there is therefore just one doublet
+and the other summands are trivial. Precisely two weights
+pair nontrivially with the coroot, and the reflection
+interchanges them. Every Weyl orbit must meet this pair
+since the orbit of the coroot spans by simplicity and
+there are no derived-zero weights. Thus the six weights
+form a single orbit.
+
+On a maximal torus of the connected reductive quotient of G
+all weights of W lie among these six by the polynomial
+identity. Every simple connected constituent therefore has
+exactly the same highest weight as R. On the semisimplification
+the multiplicity action is an honest representation of the
+component group by taking \(\operatorname{Hom}_{G^\circ}(R,-)\).
+In each component choose a representative with residual
+elliptic diagonal of ratio order 14 or 28 by multiplying by
+the available special linear group. For instance take the
+ratio to be the square of a primitive element for square
+determinant, the primitive element otherwise. The resulting
+six eigenvalues reduce to six consecutive powers times a
+common scalar, with nonzero sum. Each multiplicity eigenvalue
+must permute the six characteristic-zero roots by scaling.
+Their nonzero sum forces that scalar to be one. So all simple
+constituents are copies of R globally.
+
+Finally the unipotent radical acts trivially. In a basis
+adapted to a composition series with diagonal blocks R, take
+a Lie element N of the radical. For every g with six distinct
+roots the trace on W of \(g\exp(tN)\) is constant, which
+alone would not suffice. Instead use the polynomial identity.
+Its roots are constant along this curve since N acts trivially
+on R. Thus the curve stays in the semisimple conjugacy class
+of g on W, with its multiplicities fixed. Its tangent \(gN\)
+is a commutator with g, or equivalently has zero diagonal
+blocks in the eigenspace decomposition. Take the first
+possibly nonzero block superdiagonal of N. Diagonalizing g
+by an upper block unitriangular change to repeated R(g)
+preserves this superdiagonal (split the filtration for the
+semisimple operator). Hence every such entry B of N satisfies
+\(\operatorname{tr}(R(g)B)=0\). The simple-root locus is
+dense in each component by the representatives above. The
+span of the R(g) is the full matrix algebra by irreducibility.
+Thus B is zero. Repetition kills N. This proves complete
+reducibility and \(W\simeq R^{\oplus a}\).
+
+* Integral consequence
+:PROPERTIES:
+:ID: org:01a27d56-3780-7221-92bd-810401fccb3c
+:ADDED: [2026-12-15 Tue 22:32]
+:END:
+
+Every W is detected. Apply the six-translate lattice argument
+of =06c-deformation.tex= with the auxiliary selector of
+[[file:extreme-rows.org][the extreme calculation]]. There is no complement.
+The full trace quotient modulo 29 is a sum of copies of M,
+so the fixed rows at 71 are all genuine. No division by
+rational idempotent denominators occurs.
+
+Let x be an arithmetic Frobenius lift at w. Project to its
+residual 1-primary part by a common integral polynomial on
+the lattice and on the elliptic target. The six residual
+roots at w are simple. On that part x is identically one
+on every R, hence on the whole projected integral lattice
+by torsion freeness. On the target its root is the square
+of the elliptic unit root reducing to one, since the interior
+exponents give \(\alpha^3\beta^2/971^2=\alpha\). The valuation
+of \(\alpha^2-1\) is one by \(\#E(\mathbf F_{971})=957\)
+and the other root being distinct from one. Any equivariant
+map modulo 841 thus has zero reduction on this line.
+The reduction has stable image and M is simple, so it is
+zero everywhere. This conclusion uses only the Frobenius
+identity. No integral comparison of monodromy lattices is
+needed.
