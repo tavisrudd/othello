@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1759
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests publication of the C1743 C1745 C1749 results before a separate cross-paper guide.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ffc-d975-73eb-9f2e-1971a1450a7a
+:ADDED: [2026-12-16 Wed 10:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:53]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1759 — Prepare the finite channel information profile manuscript and release
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ffc-d975-73eb-9f2e-1970e28b85f2
+:ADDED: [2026-12-16 Wed 10:53]
+:END:
+
+Prepare the finite channel information profile manuscript and release
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ffc-d975-73eb-9f2e-196f7aa99556
+:ADDED: [2026-12-16 Wed 10:53]
+:END:
+
+Private notes/C1759/, papers/channel-information-profiles/ and its approved local export. Charter, checked proofs, cold review and release checks.
+
+* TODO Prepare the finite channel information profile manuscript and release
+:PROPERTIES:
+:ID: org:01a27ffc-d973-72b7-becd-1c8f6b5c314e
+:ADDED: [2026-12-16 Wed 10:53]
+:END:
+
+[[file:brief.org][Approved brief]] · [[file:checks.org][checklist and review disposition]] · [[file:../C1760/index.org][separate guide after publication]].

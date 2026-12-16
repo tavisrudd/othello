@@ -1,0 +1,76 @@
+#+title: Which Information Profiles Can Finite Channels Realize?
+#+date: 2026-12-16
+
+* Author decision
+:PROPERTIES:
+:ID: org:01a27ffe-9281-720e-9a83-744f707c1693
+:ADDED: [2026-12-16 Wed 10:55]
+:END:
+Tavis approved option 1 in chat on 16 December 2026 after asking
+whether this could be an upgrade. One new paper, channel-information-profiles,
+for information theorists. No baseline PDF. Tavis Rudd. Research inputs
+at 30fe02671. C1760 is a separate visual guide after publication.
+The normalization and the question about arbitrary finite channels stand
+independently of repair-prices, which concerns fixed linear columns.
+
+* Identity and placement
+:PROPERTIES:
+:ID: org:01a27ffe-9281-720e-9a83-744e9d725448
+:ADDED: [2026-12-16 Wed 10:55]
+:END:
+How much of the mutual information between two blocks can several
+fixed noisy observations retain simultaneously? State thm:profiles in
+the opening. The closure is the order polytope, and every relative
+interior point is attained at finite length. Make exact boundary
+attainment the question the reader carries forward. A four-letter
+channel can force exponentially long words in its description length.
+
+Compare one coordinate at a time. Separate a pair by sending a bit.
+Share it across an upper set. Tune independent bit entropies continuously
+and use a fixed point. Preserve endpoints exactly and reduce the
+hardest pair to identical laws with disjoint supports. The coloring
+argument converts a many-color decision into a controllable binary
+experiment. Show the binary construction first. Put rank two after
+the decision procedure and generic signed separation in the appendix.
+Omit the second small-nullity stress proof. No general decision claim
+for arbitrary noise or simultaneous strict interior ties. No claims on
+capacity computation, decoding performance or earlier priority.
+
+* Reader and calibration
+:PROPERTIES:
+:ID: org:01a27ffe-9281-720e-9a83-744d4188b5bc
+:ADDED: [2026-12-16 Wed 10:55]
+:END:
+IEEE Transactions on Information Theory readership. Assume finite
+channels, entropy and typicality. Normalize by input mutual information,
+compare equivalent channels only once. Explain to combinatorialists
+how a confusion edge differs from a disjointness edge. Give the
+orientation of the preorder at its definition.
+Three preprint calibrations via the [[file:../C1745/audit.org][partial source checks]], plus these
+additional passages in the same cached versions on 16 December.
+- Makur and Polyanskiy, Comparison of Channels, 2018 version,
+  [[https://arxiv.org/abs/1609.06877][Proposition 2 and the tensorization paragraph]], extraction 275–285.
+  State the direction of comparison before passing to concavity.
+- Zou, Liang, Lai and Shamai, An Information Theoretic Approach to
+  Secret Sharing, 2014, [[https://arxiv.org/abs/1404.6474][Theorem 1]], 279–294. Separate the virtual
+  decoding and privacy obligations before writing any rate formula.
+- Rassouli and Gündüz, On Perfect Privacy, 2021 version,
+  [[https://arxiv.org/abs/1712.08500][Definition 1 and Proposition 1]], 193–222. Move from independence
+  to a vector in one kernel outside another. Explicitly credit the
+  test and distinguish positive information from perfect recovery.
+
+* Evidence and review
+:PROPERTIES:
+:ID: org:01a27ffe-9280-7334-804a-c537b79dcfe4
+:ADDED: [2026-12-16 Wed 10:55]
+:END:
+Direct analytic arguments in [[file:../C1743/report.org][C1743]], [[file:../C1745/boundary.org][C1745]], [[file:../C1745/ties.org][ties]],
+[[file:../C1749/report.org][rank two]] and [[file:../C1749/generic.org][signed appendix]]. C1745 audit covers related work.
+Pre-draft technical checks found no blocking gap. The first check,
+gpt-6.3-astra thread 01a27ffd-1ec5-7833-ac3c-a35c3d863f95 turn
+01a27ffd-1ffd-7f92-bc17-95b0b0fcad9d verified by worker from turn_context,
+requests an explicit error range and the minimal-subset tie argument.
+Second check (run/model unverified) confirms the LSS hypothesis and
+requests an explicit common perturbation. Neither counts as cold review.
+Protect standard attestation, license, citation and byline. Freeze
+the assembled manuscript for fresh independent review.
