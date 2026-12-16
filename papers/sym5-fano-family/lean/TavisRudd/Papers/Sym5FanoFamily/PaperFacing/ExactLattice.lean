@@ -15,7 +15,7 @@ namespace TavisRudd.Papers.Sym5FanoFamily.ExactLattice
 open groupCohomology Denominators Realization Combination Witness
 open scoped Pointwise
 
-variable {p : ℕ} [Fact p.Prime] {Ω : Type} [Field Ω] [Algebra ℚ Ω] [IsGalois ℚ Ω]
+variable {p : ℕ} [Fact p.Prime] {Ω : Type} [Field Ω] [Algebra ℚ Ω]
   {T : Rep ℤ_[p] (Ω ≃ₐ[ℚ] Ω)} [Module.Finite ℤ_[p] T] [Module.Free ℤ_[p] T]
   [TopologicalSpace T] [ContinuousSMul ℤ_[p] T] [ContinuousAdd T]
   {V : Rep ℚ_[p] (Ω ≃ₐ[ℚ] Ω)}
@@ -41,7 +41,7 @@ theorem criterion (hr : Module.finrank ℤ_[p] T = 6)
   rw [hH]
   exact necessary (n := 5) hr C hC hinj hlin hspan hall
 
-variable {Q : Type*} [Group Q] [TopologicalSpace Q] [T1Space Q]
+variable [IsGalois ℚ Ω] {Q : Type*} [Group Q] [TopologicalSpace Q] [T1Space Q]
   [T2Space T] {A : Rep (ZMod p) (Ω ≃ₐ[ℚ] Ω)}
 
 /-- The field of degree s⁶ realizes precisely the given elementary-divisor

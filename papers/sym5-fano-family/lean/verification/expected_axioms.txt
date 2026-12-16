@@ -1,4 +1,9 @@
 # Fully qualified terminal: exact kernel-reported axiom list
+TavisRudd.Papers.Sym5FanoFamily.Combination.InLattice: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Combination.Integral: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Combination.necessary: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Combination.rational: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Combination.value_mem: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.closed: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.exists_divided: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.integral: propext, Classical.choice, Quot.sound
@@ -14,6 +19,8 @@ TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd: propext, Classical.choice, 
 TavisRudd.Papers.Sym5FanoFamily.Division.index_dvd: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Division.pair_surjective: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Division.translationPair: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_mod: propext, Classical.choice, Quot.sound
@@ -23,6 +30,7 @@ TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent: propext, Classi
 TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Multiplier.norm_le_one: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_pair: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_power: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Realization.Divided: propext, Classical.choice, Quot.sound
@@ -50,3 +58,6 @@ TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom: propext, Classical.choic
 TavisRudd.Papers.Sym5FanoFamily.Translations.kernelImage: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.mem_kernelImage: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.stable: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Witness.Pointwise: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Witness.integral: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient: propext, Classical.choice, Quot.sound

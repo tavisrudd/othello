@@ -75,8 +75,8 @@ The index in that product divides the degree. See
 intermediate field K of degree s⁶. Both divided restrictions have
 continuous integral representatives there. Its degree divides that
 of every finite intermediate field of Ω over which both classes are
-integral. Identifying all the
-integral directions in the rational plane is a further step.
+integral. The precise integrality criterion below uses the same
+stabilizer.
 
 For a cocycle b the difference b(y) − b(x) equals ρ(x)b(x⁻¹y).
 Thus b has the same residue at x and y precisely when x⁻¹y fixes
@@ -90,6 +90,32 @@ as a closed subspace. This gives both closedness of the stabilizer
 and continuity of the divided cocycle. Infinite Galois theory now
 recovers the stabilizer as the fixing subgroup of its fixed field.
 The positive index yields finite dimensionality.
+
+## Which combinations become integral?
+
+Use `ExactLattice.exact_of_independent` in
+`PaperFacing/ExactLattice.lean`. Write α, β in the **original**
+integral basis, before dividing the two directions. The integral
+classes over the constructed field are exactly those with
+
+    ‖α p^a‖ ≤ 1     and     ‖β p^d‖ ≤ 1.
+
+The manuscript rules out an extra direction by comparing indices.
+The Lean proof checks these coordinates directly. For any x in T,
+joint attainment on the full kernel gives an element with values
+(p^a x, 0) and another with values (0, p^d x). Both fix the field.
+Every rational coboundary vanishes on them. Integrality therefore
+forces each scaled coefficient to preserve the lattice. A multiplier
+of norm greater than one would make a basis vector a multiple of an
+element of the maximal ideal.
+
+Conversely the two scaled coefficients are p-adic integers. Combine
+the continuous divided cocycles using these coefficients. This gives
+pointwise equality with the rational combination before passing to
+cohomology. This argument requires continuity of addition on T and
+compatibility of the lattice inclusion with all p-adic integer scalars.
+The comparison with the arithmetic plane and the extraction of an
+adapted basis remain inputs.
 
 ## Independence and the basis
 
@@ -173,8 +199,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the fifty-one declarations. The diagonal example uses no axioms.
-The other fifty use only `propext`,
+each of the sixty-two declarations. The diagonal example uses no axioms.
+The other sixty-one use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 

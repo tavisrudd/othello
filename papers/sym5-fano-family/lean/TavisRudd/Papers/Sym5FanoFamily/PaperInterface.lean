@@ -14,3 +14,7 @@ import TavisRudd.Papers.Sym5FanoFamily.GroupTheory.Stabilizer
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.ContinuousDivision
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Realization
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Sharp
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.Multiplier
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Combination
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Witness
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.ExactLattice

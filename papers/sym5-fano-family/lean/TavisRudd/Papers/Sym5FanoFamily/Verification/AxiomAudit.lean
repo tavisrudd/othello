@@ -58,6 +58,17 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Realization.Divided
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Multiplier.norm_le_one
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Combination.rational
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Combination.Integral
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Combination.value_mem
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Combination.InLattice
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Combination.necessary
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Witness.Pointwise
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Witness.integral
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent
 
 set_option pp.deepTerms true
 
@@ -112,3 +123,14 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Realization.Divided
 #check @TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field
 #check @TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree
+#check @TavisRudd.Papers.Sym5FanoFamily.Multiplier.norm_le_one
+#check @TavisRudd.Papers.Sym5FanoFamily.Combination.rational
+#check @TavisRudd.Papers.Sym5FanoFamily.Combination.Integral
+#check @TavisRudd.Papers.Sym5FanoFamily.Combination.value_mem
+#check @TavisRudd.Papers.Sym5FanoFamily.Combination.InLattice
+#check @TavisRudd.Papers.Sym5FanoFamily.Combination.necessary
+#check @TavisRudd.Papers.Sym5FanoFamily.Witness.Pointwise
+#check @TavisRudd.Papers.Sym5FanoFamily.Witness.integral
+#check @TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient
+#check @TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion
+#check @TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent
