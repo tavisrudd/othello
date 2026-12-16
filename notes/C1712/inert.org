@@ -1,0 +1,145 @@
+#+title: C1712 | An inert observation isolates the negative singleton
+#+date: 2026-12-15
+
+* A single arithmetic trace test
+:PROPERTIES:
+:ID: org:01a27d11-ff25-7460-9bb3-c739b423eb02
+:ADDED: [2026-12-15 Tue 21:17]
+:END:
+
+Keep the residual actual graph of [[file:edge.org][the comparison]] at a fixed
+positive raising place w. Use one admissible transvection j.
+Choose a rational observation prime P split in k, inert from k
+to F, away from the levels, conductors and bad reductions.
+Require on \(E[29]\) at one place of k over P the matrix
+\[
+             -\operatorname{diag}(a^3,a^2)
+\]
+up to conjugacy, with a generating \(\mathbf F_{29}^\times\).
+The residue field at the observation v of F is \(\mathbf F_{P^2}\).
+The first concrete elliptic candidate in [[file:extreme/2026-12-15-extreme.org][the small search]]
+is 1181 with trace 30 and roots 14,16 modulo 29. There is
+no certification of the raised varieties or odd block at 1181.
+
+Write x for arithmetic Frobenius over k. The eigenvalues on
+the quintic twisted by minus two are \(-a^h,\ 0\le h\le5\).
+Over F they square. Only the first square is one. Thus the
+finite line at v has negative sign. In fact the action of
+conjugation on this line is that of x since the unramified
+generator \(x^2\) is unchanged under conjugation by x. The
+positive projection of any finite class at v is invisible.
+
+The ray field of j splits automatically at v. Its group over
+k is generalized dihedral by the anti character and the lift of
+complex conjugation of order two. Every element above conjugation
+has square one. Consequently all j-labelled cycles can be
+observed over the single field \(\mathbf F_{P^2}\).
+Use inverse translates as in [[file:geometry.org][G2]]. If \(C_b\) is the
+translate by \(\sigma_j^{-b}\), use the special fibre of
+\[
+                     \Gamma_j=\sum_b b\, e C_b,                 \tag{I}
+\]
+where e is the common away projector killing geometric degree
+twelve and retaining W in degree eleven. Take cycle closures
+over one chosen trait, with multiplicities, as in
+[[file:observation.org][the arithmetic observation]]. The j-derivative restricted
+to the ray field is the weighted sum of the upstairs classes.
+Since v splits there, its finite value is exactly the projected
+edge of (I). Origin changes add an unweighted norm, killed
+on the true maps.
+
+For the one-fibre rank test of [[file:rank-test.org][the matrix criterion]]
+use the Frobenius \(x^2\) everywhere on the product. The six
+roots are the moving extreme pattern, up to taking a power
+prime to the order, so the even identification applies.
+For the optional exact odd identification require also that
+the odd block at \(x^2\) avoid one. A rank exceeding the sum
+of the two defects yields an actual nonzero **negative**
+singleton. Thus the exact rank and finite quotient conclusions
+of [[file:shortcut.org][the two-coordinate theorem]] follow. Alternatively test
+on the full simultaneous M-quotient over \(\mathbf F_{29}\)
+of [[file:observation.org][the ordinary calculation]], now applied to (I). This
+last version detects every allowed additive projection.
+The smaller tensor test over the residue field is sufficient.
+
+On good extended source models one can implement the pairing
+without computing each label's edge separately. The determinant
+log with the sign of (I) is a locally constant degree-zero class
+on the full marked source. Cap its fundamental cycle with this
+log and use the projection formula to pull back the dual test
+along the graph, including the adjoint of e. For tensor rows use
+arithmetic lifts of degrees five and six with twists two and
+three. Their exterior product gives a lift of the desired
+degree-eleven row. The resulting trace over the five-dimensional
+source lands in \(H^1(\mathbf F_{P^2},K)\) for residue field K
+of the coefficients. Choices of arithmetic lifts give the same
+answer since the projected geometric graph class is zero and
+the residue field has cohomological dimension one. If a good
+extension of the spans is unavailable, use (I) itself and
+arithmetic trace on the target. The entries on upper test spaces
+can depend on the choice of origin, so fix one throughout.
+Writing the sum as 14 differences is valid. Dropping half the
+terms would require equivariance of the actual levels and
+test maps under conjugation. See [[file:../C1703/global.org][the central character issue]].
+
+* Why this is a genuine search for the missing value
+:PROPERTIES:
+:ID: org:01a27d11-ff25-7460-9bb3-c7384dabeaf1
+:ADDED: [2026-12-15 Tue 21:17]
+:END:
+
+If a negative singleton for some map is nonzero, an observation
+with the displayed matrix, detecting it and avoiding one on the
+odd block, exists. This is [[file:../C1677/dual.org][the signed square prescription]]
+for the negative twist over k. The finite class may ramify at j.
+Exclude that prime from the observations. The class is
+unramified at the type prime and its translation survives on
+the elliptic kernel. On taking the square the two minus signs
+from the representation and twist give a factor two on the
+fixed coordinate. The spectral-square adjustment over the
+joint affine kernel preserves this value. At a prescribed
+numerical P the odd avoidance and the actual trace still have
+to be checked.
+
+At a visible w there is a useful converse with the observation
+held fixed while j varies. Work over the full additive map
+table and assume the hypotheses of [[file:propagation.org][the propagation theorem]].
+Suppose its common functional \(\beta\ne0\). Let \(A_v\)
+denote evaluation on the negative finite line at v. In the
+notation there, some projected value of (I) is nonzero iff
+\[
+                    d_j A_v(n_j)\ne0 .                         \tag{II}
+\]
+Indeed the normalized singleton is
+\(-\beta d_j n_j\), and the admissible changes of map are
+invertible. Take the two possible ordinary negative ranks in turn.
+
+- In rank zero, relax the negative finite group only at v.
+  The relaxed image is a self-annihilating line for the symmetric
+  hyperbolic plane of finite and singular coordinates. Its finite
+  intersection is zero. Hence there is a unique class h with
+  singular value one there, unramified elsewhere outside the
+  old finite conditions. Pair it against the negative class
+  \(n_j\) with tame value one at the split pair j. Reciprocity
+  gives \(A_v(n_j)=-2A_j(h)\) in dual units. Thus any such fixed
+  observation works for suitable j. Choose the Fano row at j
+  nonparallel to the nonzero w-row and require \(A_j(h)\ne0\)
+  by opposite-sign affine prescription. The ramification of h
+  at v only excludes v from the fresh list.
+- In rank two take the negative ordinary basis \(f_1,f_2\).
+  Then \(A_v(n_j)=\det(B_v,B_j)\), with the convention of
+  propagation.org. Thus the criterion for some j is exactly
+  \(B_v\ne0\). If the row vanishes, this fixed observation
+  misses every singleton. A suitable new observation exists
+  by the signed prescription applied to a nonzero negative
+  basis vector. No automatic assertion about this row at 1181
+  is made.
+
+In either case where detection is possible the two nonzero
+conditions on j have relative frequency \((1-1/29)^2\)
+among admissible oriented places with the specified linear and
+solvable restrictions, by the joint prescription and odd image
+separation of propagation.org. These are conditional frequencies.
+The formula cannot prove \(\beta\ne0\). In either branch an
+actual nonzero observation itself suffices without knowing the
+negative rank beforehand.
