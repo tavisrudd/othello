@@ -50,8 +50,8 @@ See [[file:brief.org][the approved scope]] and [[file:checklist.org][review disp
 The card's TeX files are integration drafts only. The authority
 is papers/sym5-fano-selmer. No release or export.
 
-The next mathematical test is a second independent residual
-class at 29. Neither native Ergodis nor Evolve implements
+See the [[file:fable-short.org][cold review of the shorter proofs]] and the
+[[file:2026-12-15-detector.org][second independent residual direction at 29]]. Neither native Ergodis nor Evolve implements
 the twisted cubic line scheme and the elliptic correspondence
 over its extension fields. Use card-local exact arithmetic
 with the paper's Sage reference and independent graph identities.

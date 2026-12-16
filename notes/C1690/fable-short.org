@@ -1,0 +1,74 @@
+#+title: C1690 · sym5-fano-selmer · Cold review of the simplified proofs
+#+date: 2026-12-15
+
+* Referee report and disposition
+:PROPERTIES:
+:ID: org:01a27c75-5df4-7783-8e4c-9004b2d82dbc
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+Fresh Fable reader, isolated manuscript de5ed158f assembled on
+c90a2b60f, before reading author replies. This records the report
+in condensed form. The earlier [[file:fable.org][full review]] remains separate.
+
+** Summary, audience and significance
+:PROPERTIES:
+:ID: org:01a27c75-5df4-7783-8e4c-9003cdd64561
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+For arithmetic geometers the question is why the symmetric fifth
+of 176c2 has a double zero and whether cycles account for it. The
+two Fano surfaces supply an integral basis at seven. One cycle
+also supplies the class used in the reciprocity proof at 29.
+The result is substantial for a single curve. The manuscript
+distinguishes the equality at seven from the open upper bound at 29.
+
+** Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27c75-5df4-7783-8e4c-9002c8a442be
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+- The extreme-root argument needs a quantifier beyond one element
+  per component. Include every determinant occurring in that
+  component and state why a stable lattice on an eigenline gives
+  the same residual restriction. Resolved in 5f2046bf4. Prescribe
+  both the component and determinant before lifting the correction
+  in the special linear group. State independence by Brauer–Nesbitt
+  and apply the determinant test to the resulting global system.
+- For the vertex scalar, the two line sums and the unit minor work.
+  Specify passage to complex coefficients, the conjugate counting
+  vector and descent of rank. Resolved in 5f2046bf4 by embedding
+  the coefficient field and descending vanishing of minors. No
+  integral lattice is carried through the embedding.
+
+** Other comments and exposition
+:PROPERTIES:
+:ID: org:01a27c75-5df4-7783-8e4c-9001a0c5604e
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+- The common image modulo two and both divisibilities in calibration
+  are valid. The double projector kills the degree-three ambiguity.
+  Make homogeneity of the exterior basis explicit. Done.
+- The complementary-subgroup proof of integrality covers the bad
+  primes of the cyclic group and gives the correct divisibility.
+- The extension example motivates the global fixed-vector proof.
+  The seven translates and simple-root step work subject to the
+  oscillator, conservation and local inputs.
+- Retain the two-graph distinction, fixed costs, quantitative opening
+  and early matrix. Add the page of Proposition 6.9 as a second
+  destination of the fifth row. Done, with live page references.
+
+** Recommendation and scope
+:PROPERTIES:
+:ID: org:01a27c75-5df4-7783-8e4c-90008f1a1c2e
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+Minor revision for these arguments. The reader checked the principal
+statements, selected rendered pages, six revised proofs and nearby
+dependencies. No independent verification of external literature,
+all local doubling and geometric formulas, computational certificates,
+formal artifacts or the rest of the manuscript line by line.

@@ -14,3 +14,21 @@ and isolate the rational zero by the three companions.
 Use [[file:../C1677/assembly.org][the proof]] and [[file:../C1677/tower.org][the application]]. Remove displaced
 packet assumptions. Keep discrete growth results private.
 No leading coefficient assertion, priority or release.
+
+* Reader revision
+:PROPERTIES:
+:ID: org:01a27c75-5dd7-77e3-b9c3-11766f93e436
+:ADDED: [2026-12-15 Tue 18:26]
+:END:
+
+Tavis requested a stronger introduction and proof map, useful
+figures for a complex proof, an update of the guide, appendix
+triage and simplification. Keep the existing audience, paper,
+title and eight plates. Make the coefficient switch explicit.
+Give readers one route through each bound and let them defer
+the comparison while checking reciprocity. Put the verification
+instructions and controls after Questions. Preserve the numerical
+separation bound for direct comparison with the certificates.
+Use the two covers to explain the degree geometrically if the
+parity proof survives review. Keep the second 29-adic direction
+and the work on the missing upper bound private.

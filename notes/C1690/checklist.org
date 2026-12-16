@@ -61,7 +61,7 @@
   including the eight negative tests, with byte-identical PDF.
   The earlier isolated check held the concurrent Lean package
   at 72a0c209a during registration of its new modules.
-  The final PDF has 97 pages and SHA-256
+  The pre-map PDF has 97 pages and SHA-256
   214768f169fbb98ddf3622e031438096587957c17678910735f5de4c126f0769.
   Checked the route on pages 2, 43, 60, 67 and 84 and the
   rendered comparison on page 60. The analytic result has no
@@ -70,6 +70,32 @@
   The increase replaces unproved hypotheses with the period,
   cohomology, incidence and fixed-loss proofs and adds the
   approved consequence. No change of title or protected text.
-- [ ] Export, public guide update, mirror and release checks
-  remain outside this working revision. Repeat the export
-  checks on the actual candidate. Publication belongs to Tavis.
+- [X] The reader revision in the brief supersedes the earlier
+  deferral of the guide. Astra checked the first-reading route.
+  Distinguish the uncompleted derivative and point to the actual
+  rational separation corollary. Sol and Terra compared alternate
+  proofs. A fresh Astra reader checked the lattice argument and
+  reduced it to adjacent-edge pairings. See the [[file:fable-short.org][second cold report]]
+  and disposition. No change in theorem scope.
+- [X] 5f2046bf4 passes make check in an isolated snapshot with
+  source-only annotation audit, ten tests, spacing and TeX warnings.
+  The statement of lem:calibration is unchanged except its heading.
+  Reviewed the claim row with no Lean terminals, updated the digest,
+  removed the obsolete computational dependency and family argument,
+  and regenerated the graph. The optional example is in Appendix A.
+  The computational programs and outputs are unchanged. The README
+  change gives manifest 887ca6c6283bfc34092cecbf895440f386a7ce389c53112a3933909799113bd8.
+  The manifest verifies. The manuscript has 99 pages, 50063 source
+  words and SHA-256
+  17aa91185cf1a639fb7ef57a20017564b6bb6a2c43ad3294011c6a91e3b84be9.
+  Pages 3 and 4 have 25 and 3 functioning internal links. The
+  fifth row goes to pages 61 and 83. Appendix A begins on page 90.
+- [X] fa21b1b3b updates the guide, navigation, alternative text and
+  images. make visual-update visual reproduced the PDF and all
+  nine images. Checked cover and eight plates in colour and
+  grayscale, A4 landscape size, metadata and repository links
+  (HTTP 200), accordion order, destinations, returns and the
+  visual_accordion.py check. PDF SHA-256
+  6ab48b58994fc82333e05b78267a16dcde7677c7ce2f05886c18fb70473243ac.
+- [ ] Export, mirror and release checks remain outside this revision.
+  Repeat on the actual release candidate. Publication belongs to Tavis.
