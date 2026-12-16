@@ -80,12 +80,15 @@ Write \(O=\mathbf Z_j\), \(x\) for the first three coordinates
 and y for the W coordinates. Take \(z=1\) away from that
 factor and there take
 \[
-        z=\begin{pmatrix} I&0\\ I&jI\end{pmatrix},
-        \qquad zO^6=\{(x,y)\in O^3\oplus O^3:x\equiv y\bmod j\}.
+        z=j^{-1}\begin{pmatrix} I&0\\ I&jI\end{pmatrix},
+        \qquad zO^6=j^{-1}\{(x,y)\in O^3\oplus O^3:x\equiv y\bmod j\}.
 \]
+This is the superlattice of [[file:direct-norm.org][the minuscule pullback]],
+with the active A in the last block and B in the first.
 Any basis of this lattice gives the same map modulo K.
 The stabilizer in \(H_j=\mathrm{GL}_3(\mathbf Q_j)\)
-is exactly \(1+jM_3(O)\). Projection onto y first forces
+is exactly \(1+jM_3(O)\). Multiply the lattice by j to
+test its stabilizer. Projection onto y first forces
 an integral automorphism, then the congruence on all
 pairs \((x,x)\) forces identity on reduction. Thus the
 determinant log is well-defined for this actual source
