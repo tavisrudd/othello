@@ -1,0 +1,109 @@
+#+title: C1737 | Referee report on the six analytic factors
+#+date: 2026-12-16
+
+Fresh read of factors.org at 4f762eeae, with primitive.org and
+ordinary.org. Astra, model gpt-6.3-astra, verified from turn_context
+in the Codex rollout for run 01a27fa9-75cc-7d81-96f2-a1303a36261f.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-23684044ec4e
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+The note converts the primitive class number times regulator ratio
+into six absolute squares over the line field. It also evaluates the
+Euclidean metric correction needed when comparing subfield regulators
+inside the top field. Both constants survive independent calculation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-2367f3ba0503
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+The useful simplification is that the same faithful character selection
+controls the finite conductors, the archimedean degrees and the unit
+rank. This supplies an exact input to the conditional test in primitive.org.
+It leaves open the numerical enclosures, construction and saturation of
+units, and the local witnesses needed for the upper bound. I assess the
+normalization, with the elliptic image and local inputs as given.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-2366ba0c158f
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+For a character of order t the signed multiplicity is
+1 + [t divides 2] - [t divides 14] - [t divides 4]. On divisors
+of 28 this picks precisely the units modulo 28 as exponents. The
+listed six represent all pairs under negation. The trivial character
+cancels, so taking the limit at one introduces no base residue.
+The determinant argument excludes every nontrivial cyclotomic
+subextension of U. In particular the roots of unity cancel.
+
+At the two eigenlines of complex conjugation the values of
+a^(-2)b^3 are opposite signs. In order 28,2,14,4 the signatures
+are (28,406), (4,28), (28,196), (4,58). This gives signed counts
+0 and 180 and fifteen copies per faithful character in the log
+space (fourteen complex base places and one split real place).
+
+At two the twist by the quadratic character of conductor four
+in sym5-fano-selmer, sections/06-analytic-order.tex, gives scalar
+minus identity on the positive groups up to break one. Each
+induction therefore has Swan conductor 30. At eleven the moving
+orbit has trivial stabilizer and the fixed stabilizer is unipotent,
+so both contribute one invariant. At 29 the cyclic inertia of
+order 840 in C1733/ray.org acts through a nonsplit torus. Its
+line stabilizer is exactly the scalar group, on which every
+selected character is faithful. Thus the exponents are 60,28,30
+per character, and taking the square root multiplies each by six.
+
+For a separate check write r=28/d and k for the number of
+real places becoming complex. The Gram determinant is
+r^(s_d-1) 2^k (s_d-k/2). Substitution of (s_d,k) equal to
+(434,0), (32,2), (224,14), (62,0) gives the displayed squares.
+Their signed product is 2^(-204) 7^(-30). In primitive.org the
+index of the orbit lattice multiplies its ambient covolume to
+give V, so it indeed divides X as a denominator factor. The
+metric correction occurs in the stated direction.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-23656929e394
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+The separation of the Artin calculation from the lattice comparison
+is effective. The choice of generators has no effect on the paired
+product, since changing generator permutes the pairs.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-2364a0716618
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+None for the stated identity. No conclusion about the size of the
+class quotient can be drawn yet.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-23635dec593d
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+Consider displaying the two eigenline values and the formula in r
+and k above. They expose the two places where a sign or factor of
+two could most easily be lost. Clarify that the fixed-line
+stabilizer acts trivially on its one-dimensional inducing fiber.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27faa-547e-73bb-8fe2-2362c277cc7a
+:ADDED: [2026-12-16 Wed 09:23]
+:END:
+
+Accept as a technical lemma. The remaining work concerns evaluation
+and arithmetic witnesses, and does not affect either identity.
