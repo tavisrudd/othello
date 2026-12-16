@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1725
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis go after C1724. Audit EHVI partitions and lower bounds.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27d30-82c0-76be-82f8-b7f98548d4c8
+:ADDED: [2026-12-15 Tue 21:51]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 21:51]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1725 — Bayesian optimization priority audit and independent proof review
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d30-82c0-76be-82f8-b7f85bf88052
+:ADDED: [2026-12-15 Tue 21:51]
+:END:
+
+Bayesian optimization priority audit and independent proof review
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d30-82c0-76be-82f8-b7f757eaa526
+:ADDED: [2026-12-15 Tue 21:51]
+:END:
+
+Private notes/C1725 and lifecycle paths. Record evidence on EHVI partition priority and independent dispositions. No paper edits.
+
+* STARTED Bayesian optimization priority audit and independent proof review
+:PROPERTIES:
+:ID: org:01a27d30-82c0-76be-82f8-b7f68347c894
+:ADDED: [2026-12-15 Tue 21:51]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-15 Tue 21:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+
+Check the partition, tied examples, Gaussian rank and anchored model in [[file:../C1724/report.org][C1724]].
