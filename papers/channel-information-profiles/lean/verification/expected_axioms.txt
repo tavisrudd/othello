@@ -1,0 +1,6 @@
+TavisRudd.Papers.ChannelInformationProfiles.Layers.length_rate: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.ChannelInformationProfiles.Layers.word: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.ChannelInformationProfiles.Layers.zero_one: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.copy_tails: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.law: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.middle: propext, Classical.choice, Quot.sound

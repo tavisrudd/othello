@@ -1,0 +1,34 @@
+{
+  "schema": "channel-information-profiles-lean-claims-v1",
+  "reviewer_module": "TavisRudd.Papers.ChannelInformationProfiles.PaperInterface",
+  "reviewer_modules": [
+    "TavisRudd.Papers.ChannelInformationProfiles.Combinatorics.Layers",
+    "TavisRudd.Papers.ChannelInformationProfiles.PaperFacing.MiddleLayers"
+  ],
+  "terminal_namespace": "TavisRudd.Papers.ChannelInformationProfiles",
+  "axiom_audit_module": "TavisRudd.Papers.ChannelInformationProfiles.Verification.AxiomAudit",
+  "claims": [
+    {
+      "manuscript_label": "lem:layers",
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRudd.Papers.ChannelInformationProfiles.Layers.length_rate",
+        "TavisRudd.Papers.ChannelInformationProfiles.Layers.zero_one",
+        "TavisRudd.Papers.ChannelInformationProfiles.Layers.word",
+        "TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.law",
+        "TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.middle",
+        "TavisRudd.Papers.ChannelInformationProfiles.MiddleLayers.copy_tails"
+      ],
+      "uses": [],
+      "objects": "A finite word space with natural-valued weight. The two experiments give A marginals a,b on opposite sides of the cut and B marginals f,g with one-sided noise.",
+      "hypotheses": "For 0 < δ < 1/2 choose ℓ+2 = ⌈1/δ⌉ and d = 1/(ℓ+2). Supply the four initial word laws, their support restrictions, uniformity within weight layers and the binomial formulas for the two middle masses of each noisy law.",
+      "conclusion": "The length is 2⌈1/δ⌉−3 and d ≤ δ. The two noisy laws agree on both middle layers word by word. Adding the opposite tails at both receivers gives equal normalized B laws and disjoint A supports.",
+      "proof_route": "The zero-flip and one-flip probabilities coincide. On each middle layer, equal sums of constant masses give equal individual probabilities. Add the lower tail of g to the first experiment and the upper tail of f to the second. Sum the pointwise equality to obtain the common normalizer. The cut separates the two A supports.",
+      "cautions": "The initial laws, permutation symmetry and noise-free copying by the channel require a realization on actual inputs. The proofs operate on the marginals. They do not prove the logarithmic lower bound, the full shortest-length claim or the entropy characterization.",
+      "statement_digest": "8a10cfae55dc77aa79b8660dfacc924b9b36d5fc421b5c8c5a6b7fb959813d78",
+      "passage_digest": "b8613018759252e8ae3186202b808889e6c6f5d27ee804dd8bbe50ea5cf689f9",
+      "context_digest": "1b5cb0041b5b94c062d2f41668d899ea8f89d3954f5bc45961e7276ed1c0316d",
+      "terminal_digest": "f5f468670d3916219d0c82b7ee27a21292fa3b256503e1b7e60c02c20b5e5c81"
+    }
+  ]
+}
