@@ -95,3 +95,9 @@ Compare the resulting dictionaries with the 204b7aee0 files removing
 only the literal author prefix from keys and values. The purpose is to
 detect changed inferred parameters and proof dependencies under the
 rename. This is a comparison with the same mathematical source.
+
+The historical query replay has run directory
+=/cache/tavis/othello-lean-build/run-20261216-012425-3c524e38=.
+The authoritative clean replay already passed at c90a2b60f,
+including final traces, make check, formal-audit and verification
+of the computational manifest in the archived checkout.
