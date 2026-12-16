@@ -1,0 +1,156 @@
+#+title: C1722 | Referee report on the ordinary line and extreme rows
+#+date: 2026-12-15
+
+Cold read by Astra of pinning.org and extreme-rows.org at e7405833d.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bc3c57f2178
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+Reciprocity with one and two fresh marks forces every ordinary
+pushout into the contraction of the known plane by a possibly
+short local row. At either numerical place every residual
+detection must therefore use a map that fails to lift modulo 841.
+The second note proposes to measure this obstruction by two
+simple Frobenius roots on the same fibre as the fixed row.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bc214239956
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+The useful advance is a way to rule out all ordinary detections
+using only additive equations before evaluating a surface. The
+rank test in the other direction still needs actual arithmetic
+values. Both results depend on the indicated comparison and
+local hypotheses. I reviewed the deductions from those inputs,
+including the selector change in the six-translate argument.
+I did not independently verify the geometric inputs or compute
+the localized module.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bc19ede7881
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+The interpolation argument works with relations. Restriction
+to the elliptic kernel makes evaluation canonical on classes.
+The simultaneous image is additive, hence linear over the
+prime-power ring. Matrix units extract its six identical
+coordinate modules. If one were proper, perfect duality would
+give a nonzero class restricting to zero, contrary to inflation
+and the central involution. The adjustment to the initial row
+lifts through the free rank-one coinvariants by choosing a
+section. This avoids lifting maps with arbitrary nonsplit
+codomain. The affine inverse image of the special linear group
+is perfect because the quotient is perfect and commutators
+with a lift of minus one cover every translation. This justifies
+the solvable splitting restrictions in the referenced argument.
+
+In the double test the first functional factors through the
+quotient by the primitive class, so the old fresh term vanishes
+even if the two positive classes satisfy relations. At the
+second mark opposite signs allow independent tests. The
+primitive class contributes a unit there. In the single test
+against a negative class of order p^e the product vanishes
+exactly when e is at most d. The two extended coordinates
+split off the plane. Applying the primitive-line constraint
+to u+h annihilates h by r, giving both the asserted ideal
+containment and the quotient bound, including the zero-row case.
+
+The elliptic point orders give valuation one since the other
+root is away from one. The twisted fifth contains the first
+root itself and squaring preserves that valuation. Thus the
+finite row has image in the socle at every depth. Reducing
+a depth-two pushout kills it on the same integral class.
+The conclusion concerns the image of reduction of actual
+equivariant maps. It gives no sufficient condition for detection.
+
+Subject to the selector correction below, the joint algebra
+calculation works over the stated base. On the projected
+coordinate a Galois map respects every compressed scalar,
+hence the retained traces by the invertible six-translate
+matrix. Its inverse uses a unit determinant whose inverse
+belongs to the generated finite local algebra. Translating
+then gives the same action on all coordinates. Specializing
+by the trace differences and p^n leaves the target tensored
+with the specialized multiplicity module. Its maps to the
+target are the dual of that module by the full matrix action.
+The simple extreme eigenrow gives the same dual, and the
+complement contributes nothing by residual invertibility.
+At depth two rows reducing to zero are exactly p times
+residual rows via the socle embedding, since all equations
+reduce compatibly. Hence the length subtraction in (2)
+counts precisely the dimension of the quotient by liftable
+maps, even for nonfree modules.
+
+* Major comment
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bc0b08a5b73
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+In “Why both roots work”, the stated c is 16 modulo 29,
+equal to 2^4 and of order seven. Its square q also has order
+seven. No element of order 28 squares to q. In particular the
+weight shifts in the cited proof cannot be justified by
+treating c as a primitive generator.
+
+Use a separate primitive generator a = 2 for the auxiliary
+element diag(a^6,a^4). Indeed 2^14 = -1 and 2^4 differs
+from one modulo 29. The cited proof now applies unchanged.
+On the residual semisimplification of the complement let
+t = diag(a,a^(-1)). The polynomial permits only exponents
+±1, ±3, ±5 at t. The missing auxiliary roots 1 and a^10
+exclude ±5 since the selector is a^5 t. The elliptic image
+of x is conjugate to c t^4. Thus its possible eigenvalues
+are obtained by multiplying fourth powers by c. The six
+exponents remain distinct modulo seven, and the excluded
+pair gives c^(-4) and c^6 as required. Only residual
+semisimplification enters this comparison.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bbf099c7635
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+The separation between the short local row and the fresh
+free lines makes the proof accessible. Present the auxiliary
+selector and its transfer to x in separate paragraphs.
+This keeps the order required in spectral reconstruction
+distinct from the order needed on the observation fibre.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bbecdfd2423
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+- Define q = p^n locally in pinning.org, since the second
+  note uses q for the residue cardinality.
+- State the opposite-sign singleton formula explicitly.
+  It follows from the same sign reversal in direct.org.
+- In the lift obstruction sentence qualify the surviving
+  row as any row giving nonzero ordinary evaluation.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d4c-53f6-70ad-8888-6bbd7bdd627e
+:ADDED: [2026-12-15 Tue 22:21]
+:END:
+
+Minor revision. The selector error invalidates a cited step
+as written, but the independent generator repairs it locally
+without changing either numerical test. I would accept the
+conditional deductions after that correction. The actual
+nonvanishing question remains open.
+
+Follow-up on 117a3b155. I checked the revised selector,
+the fourth power and the transfer of the two missing roots.
+The major comment is resolved. I recommend acceptance of
+these conditional results.
