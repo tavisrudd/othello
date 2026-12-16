@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1705
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1704 gives a relative density obstruction independent of the even annihilator certificate. Seek a global survival criterion.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 19:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 20:12]
+  Note: Common quotient and single-value criterion in notes/C1705/2026-12-15-report.org. Actual graph survival open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Test projected mixed graph survival on a fixed linear Frobenius family at 29
 
 Private notes/C1705 only. Use [[file:../C1704/2026-12-15-report.org][the integral tests]], [[file:../C1704/density.org][the density proof]] and [[file:../C1677/law.org][the multiplicity quotient]]. No paper edits.
 
-* TODO Test projected mixed graph survival on a fixed linear Frobenius family at 29
+* DONE Test projected mixed graph survival on a fixed linear Frobenius family at 29
 :PROPERTIES:
 :ID: org:01a27ca0-a692-7713-ac61-3408e8d3748c
 :ADDED: [2026-12-15 Tue 19:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Fix the marked pair. Determine how the projected mixed inertia
@@ -47,3 +56,11 @@ nonzero lower bound on an admissible linear Frobenius family
 or identify a precise obstruction to comparing the quotients
 across moving levels. Distinguish a single nonzero instance
 from a density bound. Record a dated proof and next test.
+
+See [[file:2026-12-15-report.org][the dated report and mystery ledger]], [[file:model-check.org][model review]],
+[[file:finite-check.org][finite review]], [[file:z-referee.org][z-line referee report]] and [[file:cycle-referee.org][cycle referee report]].
+A common quotient has a uniform conditional lower bound, and one
+surviving value suffices at any depth under the stated hypotheses.
+No positive graph lower bound was obtained. The fibrewise comparison
+and the explicit witness have separate follow-ups, [[file:../C1711/index.org][C1711]]
+and [[file:../C1712/index.org][C1712]].
