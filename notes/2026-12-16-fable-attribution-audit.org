@@ -148,6 +148,8 @@ I preserved separate externally supplied reviews, prospective requirements,
 historical quotations and filenames needed by existing links. An old
 filename alone provides no evidence about the reviewer.
 
+Sol, Terra and Luna credits have [[file:2026-12-16-sol-terra-attribution-audit.org][a separate audit]].
+
 * Correction index
 
 The table lists each changed record once. Line numbers point to the

@@ -1,0 +1,262 @@
+#+title: Correction of Sol and Terra review credits in Othello
+#+date: 2026-12-16
+
+* Finding
+
+Codex workers named child tasks =sol= and =terra= and usually did not
+select a model. Most of those runs used the parent's model, OpenAI
+=gpt-6.3-astra=. Their reviews were then credited to Sol and Terra,
+which are separate models.
+
+- 136 threads started since 11 December have sol, terra or luna as a word
+  in the task name. 27 ran on the named model and 109 did not. Of the 126
+  run in Othello, 24 matched and 102 did not.
+- 51 more threads had no task name but were addressed as Sol, Terra or
+  Luna at the start of the launch prompt. 3 ran on the named model.
+- 57 runs are linked to wrong review credits in 176 records. All 57 used
+  =gpt-6.3-astra=. The records are corrected at 587e00a89.
+- 30 of the 57 inherited the parent's conversation. 27 of the 57 also
+  worked on a card whose record credits them with a check.
+- The one Luna task name is correct. Its two children, =sol_audit= and
+  =terra_audit=, also ran Luna. I found no wrong Luna credit.
+
+This was a provenance audit. No verdict, mathematics, card state,
+manuscript or public mirror changed, and no review was rerun. Two runs
+of one model do not show agreement between two models. The shared runs
+=/root/sol= and =/root/terra= reviewed many cards, so their checks do not
+count as a new reader each time.
+
+* What changed in the records
+
+Credits now read "Astra (sol)" or "Two Astra runs (sol and terra)", with
+the task name in parentheses. Each dated report has a short section with
+the model, the run ID and the starting context. It also says when the run
+committed files for the card, or when the record credits it with part of
+the work. Card checklists link here instead.
+
+I changed "independently" to "separately" where the run inherited the
+conversation or worked on the card. I kept it where a fresh run only
+checked. Fresh means that the run started without the parent's
+conversation. It says nothing about what the launch prompt disclosed.
+
+* Runs by name and model
+
+Threads in Othello whose task name contains the word:
+
+| Name  | Model that ran | Fresh | Inherited |
+|-------+----------------+-------+-----------|
+| sol   | gpt-6.3-astra  |    27 |        23 |
+| sol   | gpt-6.2-sol    |    11 |         0 |
+| sol   | gpt-6-luna     |     0 |         1 |
+| terra | gpt-6.3-astra  |    23 |        26 |
+| terra | gpt-6.1-terra  |    12 |         0 |
+| terra | gpt-6.2-sol    |     1 |         0 |
+| terra | gpt-6-luna     |     0 |         1 |
+| luna  | gpt-6-luna     |     1 |         0 |
+
+The ten in ergodis-private all inherited their context. Six ran
+=gpt-6.1-sol= and four ran =gpt-6.2-astra=. I did not search that
+repository for credits.
+
+* Check the evidence
+
+[[file:2026-12-16-sol-terra-attribution-audit.tsv][The TSV]] has one row per thread. It gives the parent and child IDs, the
+model, the context, the model requested at launch, the transcript path
+relative to =~/.codex= and the relevant line numbers. The last two columns
+give the reviewed cards the run also worked on and the corrected records.
+Its =kind= column separates task names, launch prompts and two near names,
+=solmax= and =terraeven=.
+
+On the machine that holds the private transcripts, run the
+[[file:2026-12-16-sol-terra-attribution-audit.py][read-only verifier]] from the repository root:
+
+#+begin_src sh
+python3 -B notes/2026-12-16-sol-terra-attribution-audit.py
+git show 587e00a89 -- notes/C1730/2026-12-16-quintic.org
+#+end_src
+
+It checks identity, model, context and launch arguments against the raw
+transcripts, and that each corrected record names its run or links here.
+It does not check that a run did the review a sentence describes.
+
+* Limits
+
+- I linked a sentence to a run by the session that committed it, the name,
+  the run's activity on the card, cited commits and timing. Where two runs
+  with one name fit, the record lists both. Every listed run used Astra.
+- "Committed files for this card" comes from commit output in the run's own
+  transcript. It misses work passed to the parent by message.
+- Launch messages after 12 December are encrypted. Thread names, models and
+  context are readable. The instructions are not.
+- I searched text tracked under notes/ and papers/ on lines added since
+  11 December, and text files in the public mirrors. I did not extract
+  text from PDFs. Deleted or remote transcripts are out of reach.
+- Two commit subjects mention Sol, 88b365a8e and 767bcbe69. Both refer
+  to real Sol runs.
+- Some research notes record SHA-256 hashes of files corrected here. Those
+  in C1565 and C1674 match the versions before 587e00a89.
+- I left the archive logs, card logs, quoted requests, filenames and the open
+  checklist item in [[file:C1736/index.org][C1736]]. The C1688 closing note and its
+  copy in the cubic-threefolds archive log still say "Sol and Terra
+  reviewed lem:models". [[file:C1688/2026-12-15-models.org][The C1688 report]] has the correction.
+
+* Unverified credits, unchanged
+
+I could not tie these to one run. Each contains a Sol or Terra credit
+that may be right or wrong.
+
+- C1445 · [[file:C1445/2026-12-12-skewness-peaks-evidence.org][2026-12-12-skewness-peaks-evidence.org]]
+- C1447 · [[file:C1447/2026-12-12-c1447-reach-ceiling-codex-astra.md][2026-12-12-c1447-reach-ceiling-codex-astra.md]], [[file:C1447/2026-12-12-intrinsic-recognition.org][2026-12-12-intrinsic-recognition.org]]
+- C1468 · [[file:C1468/2026-12-12-release.org][2026-12-12-release.org]]
+- main · [[file:main/2026-12-12-five-sample-e-return.md][2026-12-12-five-sample-e-return.md]], [[file:main/2026-12-12-older-results-review.md][2026-12-12-older-results-review.md]]
+
+* Credits for work, unchanged
+
+These credit Sol or Terra with writing, proposing or applying something.
+They are not review credits, so I left them. The runs I found for them
+used Astra, so the names are wrong here too.
+
+- C1439 · [[file:C1439/2026-12-11-c1439-cross-field-checks.md][2026-12-11-c1439-cross-field-checks.md]]
+- C1445 · [[file:C1445/2026-12-12-adelic-closure.md][2026-12-12-adelic-closure.md]], [[file:C1445/2026-12-12-distribution-v0.7.0.md][2026-12-12-distribution-v0.7.0.md]], [[file:C1445/2026-12-12-nilpotent-congruences.md][2026-12-12-nilpotent-congruences.md]]
+- C1478 · [[file:C1478/2026-12-12-brief.org][2026-12-12-brief.org]]
+- C1479 · [[file:C1479/examples.org][examples.org]]
+- C1482 · [[file:C1482/astra-review.org][astra-review.org]], [[file:C1482/edit-brief.org][edit-brief.org]], [[file:C1482/review.org][review.org]]
+- C1483 · [[file:C1483/edit-brief.org][edit-brief.org]], [[file:C1483/editorial.org][editorial.org]]
+- C1485 · [[file:C1485/brief.org][brief.org]]
+- C1487 · [[file:C1487/fable-review.org][fable-review.org]], [[file:C1487/guide.org][guide.org]]
+- C1490 · [[file:C1490/fable-review.org][fable-review.org]]
+- C1493 · [[file:C1493/brief.org][brief.org]], [[file:C1493/fable-review.org][fable-review.org]]
+- C1496 · [[file:C1496/guide.org][guide.org]]
+- C1501 · [[file:C1501/guide.org][guide.org]]
+- C1510 · [[file:C1510/report--details.org][report--details.org]]
+- C1511 · [[file:C1511/report--details.org][report--details.org]]
+- C1515 · [[file:C1515/2026-12-13-review.org][2026-12-13-review.org]]
+- C1523 · [[file:C1523/priority.org][priority.org]]
+- C1525 · [[file:C1525/report--details.org][report--details.org]]
+- C1526 · [[file:C1526/bridges.org][bridges.org]]
+- C1528 · [[file:C1528/hardware.org][hardware.org]], [[file:C1528/panels.org][panels.org]]
+- C1530 · [[file:C1530/report--details.org][report--details.org]]
+- C1532 · [[file:C1532/report--details.org][report--details.org]]
+- C1551 · [[file:C1551/maps.org][maps.org]]
+- C1554 · [[file:C1554/fixed-theta-transfer.org][fixed-theta-transfer.org]], [[file:C1554/source-repairs.org][source-repairs.org]], [[file:C1554/allen-adjoint.org][allen-adjoint.org]]
+- C1590 · [[file:C1590/uniform.org][uniform.org]]
+- C1592 · [[file:C1592/barrier.org][barrier.org]]
+- C1639 · [[file:C1639/checks.org][checks.org]], [[file:C1639/ideal.org][ideal.org]], [[file:C1639/one-companion.org][one-companion.org]], [[file:C1639/tame.org][tame.org]], [[file:C1639/unramified.org][unramified.org]]
+- C1640 · [[file:C1640/2026-12-15-report.org][2026-12-15-report.org]], [[file:C1640/inertia.org][inertia.org]], [[file:C1640/periods.org][periods.org]]
+- C1648 · [[file:C1648/index.org][index.org]]
+- C1649 · [[file:C1649/index.org][index.org]]
+- C1658 · [[file:C1658/2026-12-15-dickson.org][2026-12-15-dickson.org]]
+- C1728 · [[file:C1728/report.org][report.org]]
+
+* Review and work credits that are correct
+
+The matching runs used the named model.
+
+- C1015 · [[file:C1015/2026-12-12-pencil-referee.md][2026-12-12-pencil-referee.md]]
+- C1439 · [[file:C1439/2026-12-12-visual-guide.md][2026-12-12-visual-guide.md]]
+- C1445 · [[file:C1445/2026-12-12-exponential-separation.org][2026-12-12-exponential-separation.org]], [[file:C1445/2026-12-12-flajolet-packet-triage.md][2026-12-12-flajolet-packet-triage.md]], [[file:C1445/2026-12-12-skewness-window-comparison.md][2026-12-12-skewness-window-comparison.md]]
+- C1452 · [[file:C1452/2026-12-12-airy-transfer.md][2026-12-12-airy-transfer.md]]
+- C1460 · [[file:C1460/2026-12-12-source-comparison.md][2026-12-12-source-comparison.md]], [[file:C1460/2026-12-12-uncut-audit.md][2026-12-12-uncut-audit.md]]
+- C1461 · [[file:C1461/2026-12-12-translation-closeout.md][2026-12-12-translation-closeout.md]]
+- C1462 · [[file:C1462/2026-12-12-sunset-order-v0.2.0.md][2026-12-12-sunset-order-v0.2.0.md]]
+- C1477 · [[file:C1477/index.org][index.org]]
+- C1569 · [[file:C1569/checks.org][checks.org]], [[file:C1569/index.org][index.org]]
+- C1570 · [[file:C1570/audit.org][audit.org]], [[file:C1570/index.org][index.org]]
+- C1584 · [[file:C1584/recognition.org][recognition.org]]
+- C1587 · [[file:C1587/proof.org][proof.org]]
+- C1595 · [[file:C1595/arrays.org][arrays.org]], [[file:C1595/geometry.org][geometry.org]]
+- C1598 · [[file:C1598/release.org][release.org]]
+- C1600 · [[file:C1600/proof.org][proof.org]], [[file:C1600/seed.org][seed.org]]
+- C1670 · [[file:C1670/audit.org][audit.org]], [[file:C1670/index.org][index.org]]
+
+* Corrected records
+
+- C1014 · [[file:C1014/sol-retrospective.org][sol-retrospective.org]]
+- C1445 · [[file:C1445/2026-12-12-seven-surface-and-two.md][2026-12-12-seven-surface-and-two.md]], [[file:C1445/editorial-evidence.md][editorial-evidence.md]]
+- C1446 · [[file:C1446/2026-12-12-verification.org][2026-12-12-verification.org]]
+- C1467 · [[file:C1467/2026-12-12-three-ratios.org][2026-12-12-three-ratios.org]]
+- C1479 · [[file:C1479/2026-12-12-decision.org][2026-12-12-decision.org]]
+- C1480 · [[file:C1480/2026-12-13-headlines.org][2026-12-13-headlines.org]], [[file:C1480/2026-12-13-validation.org][2026-12-13-validation.org]]
+- C1487 · [[file:C1487/review.org][review.org]]
+- C1491 · [[file:C1491/brief.org][brief.org]]
+- C1493 · [[file:C1493/guide.org][guide.org]]
+- C1495 · [[file:C1495/brief.org][brief.org]]
+- C1509 · [[file:C1509/2026-12-13-review.org][2026-12-13-review.org]]
+- C1510 · [[file:C1510/2026-12-13-multi-review.org][2026-12-13-multi-review.org]], [[file:C1510/2026-12-13-rigidity.org][2026-12-13-rigidity.org]], [[file:C1510/2026-12-13-simplex.org][2026-12-13-simplex.org]], [[file:C1510/2026-12-13-transition.org][2026-12-13-transition.org]]
+- C1514 · [[file:C1514/equality.org][equality.org]], [[file:C1514/review.org][review.org]]
+- C1524 · [[file:C1524/comparison.org][comparison.org]], [[file:C1524/report--details.org][report--details.org]]
+- C1526 · [[file:C1526/2026-12-13-chains.org][2026-12-13-chains.org]]
+- C1554 · [[file:C1554/2026-12-14-direct-reduction.org][2026-12-14-direct-reduction.org]], [[file:C1554/adjoint-check.org][adjoint-check.org]], [[file:C1554/adjunction.org][adjunction.org]], [[file:C1554/alternatives.org][alternatives.org]], [[file:C1554/assembly.org][assembly.org]], [[file:C1554/automorphic-inputs.org][automorphic-inputs.org]], [[file:C1554/auxiliary.org][auxiliary.org]], [[file:C1554/classification-chain.org][classification-chain.org]], [[file:C1554/coefficient-geometry.org][coefficient-geometry.org]], [[file:C1554/coherent-residue.org][coherent-residue.org]], [[file:C1554/coinvariants.org][coinvariants.org]], [[file:C1554/cold-assembly.org][cold-assembly.org]], [[file:C1554/combined-place.org][combined-place.org]], [[file:C1554/coordinate.org][coordinate.org]], [[file:C1554/defect.org][defect.org]], [[file:C1554/direct-period.org][direct-period.org]], [[file:C1554/discriminant.org][discriminant.org]], [[file:C1554/even-without-transfer.org][even-without-transfer.org]], [[file:C1554/exact-depth.org][exact-depth.org]], [[file:C1554/extreme-projector.org][extreme-projector.org]], [[file:C1554/filtered-check.org][filtered-check.org]], [[file:C1554/fixed-inputs.org][fixed-inputs.org]], [[file:C1554/hyperbolic-descent.org][hyperbolic-descent.org]], [[file:C1554/hypotheses.org][hypotheses.org]], [[file:C1554/integral.org][integral.org]], [[file:C1554/local-avoidance.org][local-avoidance.org]], [[file:C1554/marked-vertex-row.org][marked-vertex-row.org]], [[file:C1554/normalization.org][normalization.org]], [[file:C1554/odd-by-parity.org][odd-by-parity.org]], [[file:C1554/open-complement.org][open-complement.org]], [[file:C1554/ordinary-frobenius.org][ordinary-frobenius.org]], [[file:C1554/packet-check.org][packet-check.org]], [[file:C1554/packet-forcing.org][packet-forcing.org]], [[file:C1554/pel-shift.org][pel-shift.org]], [[file:C1554/primitive-parity.org][primitive-parity.org]], [[file:C1554/pullback.org][pullback.org]], [[file:C1554/raised-support.org][raised-support.org]], [[file:C1554/rank-six-intersections.org][rank-six-intersections.org]], [[file:C1554/reconstruction.org][reconstruction.org]], [[file:C1554/reviews-2.org][reviews-2.org]], [[file:C1554/split-orientation.org][split-orientation.org]], [[file:C1554/split-test.org][split-test.org]], [[file:C1554/strata.org][strata.org]], [[file:C1554/trace-action.org][trace-action.org]], [[file:C1554/truncated.org][truncated.org]], [[file:C1554/vertical-support.org][vertical-support.org]], [[file:C1554/weighted-transfer.org][weighted-transfer.org]], [[file:C1554/whittaker-type.org][whittaker-type.org]]
+- C1555 · [[file:C1555/2026-12-15-reduced-transfer.org][2026-12-15-reduced-transfer.org]], [[file:C1555/both-signs.org][both-signs.org]], [[file:C1555/descent-disposition.org][descent-disposition.org]], [[file:C1555/field.org][field.org]], [[file:C1555/transfer.org][transfer.org]], [[file:C1555/window.org][window.org]]
+- C1566 · [[file:C1566/example.org][example.org]]
+- C1568 · [[file:C1568/review.org][review.org]]
+- C1577 · [[file:C1577/css-bridge.org][css-bridge.org]]
+- C1578 · [[file:C1578/2026-12-14-graph.org][2026-12-14-graph.org]]
+- C1581 · [[file:C1581/canonical.org][canonical.org]]
+- C1583 · [[file:C1583/rank-one.org][rank-one.org]]
+- C1584 · [[file:C1584/manuscript.org][manuscript.org]]
+- C1589 · [[file:C1589/families.org][families.org]], [[file:C1589/intersection.org][intersection.org]], [[file:C1589/release.org][release.org]], [[file:C1589/words.org][words.org]]
+- C1590 · [[file:C1590/boundary.org][boundary.org]], [[file:C1590/threshold.org][threshold.org]]
+- C1592 · [[file:C1592/decision.org][decision.org]], [[file:C1592/distance-review.org][distance-review.org]], [[file:C1592/proof.org][proof.org]]
+- C1593 · [[file:C1593/rigidity.org][rigidity.org]]
+- C1616 · [[file:C1616/review.org][review.org]]
+- C1617 · [[file:C1617/review.org][review.org]]
+- C1618 · [[file:C1618/review.org][review.org]]
+- C1619 · [[file:C1619/release.org][release.org]]
+- C1620 · [[file:C1620/release.org][release.org]]
+- C1635 · [[file:C1635/cycle-power-cusps.org][cycle-power-cusps.org]]
+- C1636 · [[file:C1636/transvection-paths.org][transvection-paths.org]]
+- C1638 · [[file:C1638/2026-12-15-report.org][2026-12-15-report.org]], [[file:C1638/review.org][review.org]]
+- C1639 · [[file:C1639/2026-12-15-report.org][2026-12-15-report.org]], [[file:C1639/power.org][power.org]]
+- C1648 · [[file:C1648/sources.org][sources.org]]
+- C1651 · [[file:C1651/2026-12-15-report.org][2026-12-15-report.org]]
+- C1652 · [[file:C1652/evidence.org][evidence.org]]
+- C1657 · [[file:C1657/2026-12-15-report.org][2026-12-15-report.org]]
+- C1663 · [[file:C1663/guide/plan.org][guide/plan.org]]
+- C1664 · [[file:C1664/2026-12-15-report.org][2026-12-15-report.org]]
+- C1666 · [[file:C1666/review.org][review.org]]
+- C1669 · [[file:C1669/brief.org][brief.org]], [[file:C1669/rewards.org][rewards.org]]
+- C1671 · [[file:C1671/2026-12-15-report.org][2026-12-15-report.org]]
+- C1672 · [[file:C1672/2026-12-15-report.org][2026-12-15-report.org]]
+- C1674 · [[file:C1674/2026-12-15-report.org][2026-12-15-report.org]], [[file:C1674/regular.org][regular.org]]
+- C1675 · [[file:C1675/2026-12-15-report.org][2026-12-15-report.org]]
+- C1677 · [[file:C1677/2026-12-15-report.org][2026-12-15-report.org]]
+- C1680 · [[file:C1680/2026-12-15-residual.org][2026-12-15-residual.org]]
+- C1682 · [[file:C1682/2026-12-15-detector-rows.org][2026-12-15-detector-rows.org]]
+- C1683 · [[file:C1683/2026-12-15-lift.org][2026-12-15-lift.org]]
+- C1684 · [[file:C1684/2026-12-15-unit-kernel.org][2026-12-15-unit-kernel.org]]
+- C1685 · [[file:C1685/2026-12-15-gap.org][2026-12-15-gap.org]]
+- C1686 · [[file:C1686/2026-12-15-assembly.org][2026-12-15-assembly.org]]
+- C1687 · [[file:C1687/2026-12-15-audit.org][2026-12-15-audit.org]], [[file:C1687/brief.org][brief.org]]
+- C1688 · [[file:C1688/2026-12-15-models.org][2026-12-15-models.org]]
+- C1690 · [[file:C1690/checklist.org][checklist.org]], [[file:C1690/finite-moment.org][finite-moment.org]], [[file:C1690/quadratic-base.org][quadratic-base.org]]
+- C1691 · [[file:C1691/2026-12-15-index.org][2026-12-15-index.org]]
+- C1692 · [[file:C1692/audit.org][audit.org]]
+- C1693 · [[file:C1693/2026-12-15-search.org][2026-12-15-search.org]]
+- C1694 · [[file:C1694/2026-12-15-packing.org][2026-12-15-packing.org]]
+- C1695 · [[file:C1695/2026-12-15-migration.org][2026-12-15-migration.org]]
+- C1696 · [[file:C1696/plan.org][plan.org]]
+- C1697 · [[file:C1697/2026-12-15-comparison.org][2026-12-15-comparison.org]], [[file:C1697/index.org][index.org]]
+- C1698 · [[file:C1698/2026-12-15-restriction.org][2026-12-15-restriction.org]], [[file:C1698/index.org][index.org]]
+- C1700 · [[file:C1700/report.org][report.org]]
+- C1701 · [[file:C1701/2026-12-15-joint.org][2026-12-15-joint.org]], [[file:C1701/index.org][index.org]]
+- C1706 · [[file:C1706/2026-12-15-integral.org][2026-12-15-integral.org]], [[file:C1706/index.org][index.org]]
+- C1707 · [[file:C1707/audit.org][audit.org]]
+- C1708 · [[file:C1708/audit.org][audit.org]]
+- C1709 · [[file:C1709/2026-12-15-degree.org][2026-12-15-degree.org]], [[file:C1709/index.org][index.org]]
+- C1710 · [[file:C1710/audit.org][audit.org]]
+- C1713 · [[file:C1713/2026-12-15-stabilizer.org][2026-12-15-stabilizer.org]], [[file:C1713/index.org][index.org]]
+- C1714 · [[file:C1714/2026-12-15-exact.org][2026-12-15-exact.org]], [[file:C1714/index.org][index.org]]
+- C1715 · [[file:C1715/audit.org][audit.org]]
+- C1716 · [[file:C1716/2026-12-15-adapted.org][2026-12-15-adapted.org]], [[file:C1716/index.org][index.org]]
+- C1717 · [[file:C1717/audit.org][audit.org]]
+- C1718 · [[file:C1718/2026-12-15-transport.org][2026-12-15-transport.org]], [[file:C1718/index.org][index.org]]
+- C1720 · [[file:C1720/2026-12-15-saturation.org][2026-12-15-saturation.org]], [[file:C1720/index.org][index.org]]
+- C1721 · [[file:C1721/audit.org][audit.org]]
+- C1723 · [[file:C1723/2026-12-15-overlattice.org][2026-12-15-overlattice.org]], [[file:C1723/index.org][index.org]]
+- C1724 · [[file:C1724/report.org][report.org]]
+- C1727 · [[file:C1727/2026-12-15-lift.org][2026-12-15-lift.org]], [[file:C1727/index.org][index.org]]
+- C1729 · [[file:C1729/report.org][report.org]]
+- C1730 · [[file:C1730/2026-12-16-quintic.org][2026-12-16-quintic.org]], [[file:C1730/index.org][index.org]]
+- C1732 · [[file:C1732/report.org][report.org]]
+- C1735 · [[file:C1735/audit.org][audit.org]], [[file:C1735/report.org][report.org]], [[file:C1735/search.org][search.org]]
