@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1773
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved next revision, arithmetic theorems and supporting algorithm, 2026-12-16
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+:ID: org:01a28048-ce4f-73af-bf43-993b5d0c8d93
+:ADDED: [2026-12-16 Wed 12:16]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 12:16]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+:END:
+#+title: C1773 — Integrate C1431 marked periods and arithmetic reconstruction into icosahedral-cubic-pencil
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28048-ce4f-73af-bf43-993ae480efd9
+:ADDED: [2026-12-16 Wed 12:16]
+:END:
+
+Integrate C1431 marked periods and arithmetic reconstruction into icosahedral-cubic-pencil
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28048-ce4f-73af-bf43-993934db3be0
+:ADDED: [2026-12-16 Wed 12:16]
+:END:
+
+Own notes/C1773, papers/icosahedral-cubic-pencil manuscript, README, verification and additive Makefile replay, summary abstract and corresponding guarded local exports. Exclude Lean and visual companion. Require proof, replay, rendered review and release gates.
+
+* TODO Integrate C1431 marked periods and arithmetic reconstruction into icosahedral-cubic-pencil
+:PROPERTIES:
+:ID: org:01a28048-ce4f-73af-bf43-99383a26e291
+:ADDED: [2026-12-16 Wed 12:16]
+:END:
+
+See [[file:brief.org][editorial brief and review disposition]]. Prove the marked and arithmetic converses and supply a bounded-list reconstruction tool.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
