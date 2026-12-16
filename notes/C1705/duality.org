@@ -1425,7 +1425,7 @@ of T on the unramified row. The fresh contribution has
 valuation exactly d, and \(d<j\). This coefficient of T
 must therefore be a unit, proving (15).
 
-** Iteration
+** Short iteration
 :PROPERTIES:
 :ID: org:01a27cc5-1e9d-758d-b3b6-a3dc3e3085b7
 :ADDED: [2026-12-15 Tue 19:53]
@@ -1450,6 +1450,106 @@ This argument stops at 28 because the next multiplier is p.
 In particular the single-w rank criterion now requires only
 \(d+\lfloor d/28\rfloor<n\) and gives that same upper bound
 on the p-exponent of the finite quotient.
+
+** Full iteration by summing the coefficient equations
+:PROPERTIES:
+:ID: org:01a27cc7-9d6a-76f7-8042-d3d95f01789f
+:ADDED: [2026-12-15 Tue 19:56]
+:END:
+
+The following strengthens (12) under exactly the same inputs:
+\[
+                     p^d S_{{\rm tr},n}^+=0.                   \tag{18}
+\]
+The short iteration suffices when \(d<28\). For general d it
+loses precision at a nonunit multiplier. Retain the successive
+coefficient equations at every degree instead.
+
+Suppose again that y has order \(p^j\) with \(j>d\) and use the
+primitive test over \(L=\mathbf Z/p^j\). In particular
+\(\lambda_0\in pL\) by (13), and \(v_p(s_0)=d\).
+Take \(K=2d+1\) and \(N=p^r-1\ge K\) for any such r.
+Apply (15) successively N times to the actual extended classes
+and their actual twists. At each step the preceding set of
+conductors, modules and lifting tests is finite. The new pair
+is supported on disjoint fresh conductors and split at the old
+places. The inverse shifted norm construction preserves the
+entire preceding graph on setting the last two variables to
+zero. For the dual test the same compatibility holds by
+construction of the lifts. Finite, transverse and unramified
+conditions persist on the full modules. In particular every
+step again satisfies the coefficientwise orthogonality (14).
+
+After b steps let
+\[
+ C_b=L[X_1,Y_1,\ldots,X_b,Y_b]/(X_i^2,Y_i^2:1\le i\le b).
+\]
+Write \(S_b,\Lambda_b\) for the rows. We have
+\[
+ S_b\Lambda_b=0,\qquad
+ \Lambda_b=\lambda_0+\sum_{i=1}^b X_iY_i U_i,\qquad
+                         U_i\in C_{i-1}^\times .
+\]
+The unit \(U_i\) can involve all earlier variables in arbitrary
+combinations. No subsequent step alters its displayed contribution,
+since the difference at that step is divisible by the product
+of the two new variables.
+
+Now, only in the ring of local rows, let \(\alpha_b\) fix every
+\(X_i\) and send \(Y_i\) to \(Y_i U_i\). This respects the
+square-zero relations. It is an automorphism by triangularity:
+the inverse sends \(Y_i\) to \(Y_i\,\alpha_{i-1}^{-1}(U_i)^{-1}\).
+Its restriction to each earlier ring is the earlier automorphism,
+and setting the last pair to zero commutes with both maps.
+Thus \(S'=\alpha_N^{-1}S_N\) has the original constant and
+satisfies
+\[
+           \left(\lambda_0+\sum_{i=1}^N X_iY_i\right)S'=0 .
+\]
+There is no substitution into a Galois action or a cochain.
+No mixed-variable substitution has to be a ray character.
+All geometric lift choices precede this normalization.
+
+For \(I\subset\{1,\ldots,N\}\) let \(s_I\) be the coefficient
+of exactly \(\prod_{i\in I}X_iY_i\) in \(S'\). Then
+\[
+              \lambda_0 s_I+\sum_{i\in I}s_{I\setminus\{i\}}=0 .
+\]
+Indeed a term containing only one member of some pair cannot
+contribute. Multiplication by that pair kills it and multiplication
+by another pair leaves it incomplete. This accounts for all
+other coefficients after the change of variables.
+
+Set \(t_a=\sum_{|I|=a}s_I\). Summing the equations at size
+\(a+1\) counts every a-subset in its \(N-a\) extensions. Hence
+\[
+ t_0=s_0,\qquad
+           \lambda_0 t_{a+1}=-(N-a)t_a\quad(0\le a<K).
+\]
+The choice of N makes \(v_p(N-a)=v_p(a+1)\) since
+\(1\le a+1\le K<p^r\). No binomial coefficient is inverted.
+
+Inductively \(t_a\ne0\) and \(v_p(t_a)\le d-a+v_p(a!)\).
+Indeed the right side of the recurrence has valuation at most
+\[
+                 d-a+v_p((a+1)!)\le d<j ,
+\]
+using \(v_p((a+1)!)\le a\) from the sum of the floors.
+It is therefore nonzero at every step, including when
+\(p\mid a+1\). Since \(\lambda_0\) is divisible by p, we obtain
+\(t_{a+1}\ne0\) and
+\(v_p(t_{a+1})\le d-(a+1)+v_p((a+1)!)\).
+Finally \(v_p(K!)\le K/28<d+1\) gives a negative upper
+bound at K, a contradiction. The step-by-step nonzero check
+avoids the loss from multiplying through by a factorial in L.
+
+Thus (18) holds. In particular the ordinary finite kernel B
+on \(S(k)[p^n]\) is killed by \(p^d\). With the two known
+independent rational classes, one projected singular value
+of valuation \(d<n\) at the indicated depth forces corank two
+and kills the quotient by the divisible subgroup by \(p^d\),
+using the two-generator argument of C1690. This conclusion
+is conditional on that value and the comparison inputs above.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -1482,5 +1582,7 @@ on the p-exponent of the finite quotient.
   value has been computed here.
 - At higher depth an independent fixed character removes
   the lifting loss. Controlling the second coefficient at w
-  reduces the extra d in (11) to \(\lfloor d/28\rfloor\).
-  The next iteration in (12) has a nonunit multiplier.
+  gives (12), and summing the equations in (18) removes
+  its remaining loss even at multiples of 29. The open
+  problem is actual graph survival. No further precision
+  is needed in this single-place argument.
