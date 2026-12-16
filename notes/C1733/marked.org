@@ -163,12 +163,13 @@ the valuation of D is \(v(t)\). For negative n one has
 of the two terms of D. For n zero the nonexceptional
 case follows by writing \(D=u+t(1-u)\). In the exceptional
 residue class take \(u=1\) so \(D=1\) and \(a=1\).
-In the first three rows the top coordinates on the
+In the first three rows the top coordinates in the displayed lattice basis on the
 two second generators are units. Choose the second
 generator times a unit so their sum is divisible by
 \(\pi\) in the lattice. Their top coordinates must
 cancel, giving the displayed ratio after multiplying
-by the first graph parameter u. In the last row use
+by the first graph parameter u. Keep both powers of the
+uniformizer in the ratio of second generators. In the last row use
 the bottom coordinates instead, giving t up to a
 principal unit. In particular a pole of order one or
 greater than two gives nothing.

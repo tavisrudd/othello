@@ -26,16 +26,21 @@ from the determinant-ratio correction, ignoring signs.
 The other places still contribute their own logs.
 
 The marked distribution is even, including on a field
-factor of degree greater than one. Multiplication by M
-exchanges the two decompositions and \(M^2=t\) times
-the identity on both summands. Thus it maps a common
-graph to another, with frames \((t d_2,d_1)\). The
-new transported matrix is the inverse of the original.
+factor of degree greater than one. Use the exchange
+\[
+  S=p+p'-1=M\operatorname{diag}(t,1),\quad
+  SM=\operatorname{diag}(1,t),\qquad S^2=t.
+\]
+It maps a common graph to another, with frames
+\((\operatorname{diag}(1,t)d_2,\operatorname{diag}(t,1)d_1)\).
+The new transported matrix is the inverse since
+\(\operatorname{diag}(1,t)^{-1}M\operatorname{diag}(t,1)=M^{-1}\).
 The complementary minor formula on the linear branch
 inverts its diagonal-block determinant ratio. This is
 an involution modulo the centralizer, preserving compact
-indices since M commutes with the centralizer. Hence the
-odd moments vanish.
+indices since S commutes with the centralizer.
+Hence the odd moments vanish. Here p and p' are the two
+projections of the next section.
 
 * No enumeration of field lattices outside a fixed interval
 :PROPERTIES:
@@ -101,7 +106,7 @@ the count. Put \(h=\ell_j\), including on nonunits.
 
 For the proof use the scalar table. The sum of any
 polynomial in the log of degree below 28 over all
-residue units is zero. If \(v(t)>0\), intermediate
+residue units is zero by surjectivity of the marked log. If \(v(t)>0\), intermediate
 positive n give a full unit sum with \(R\sim u^2\),
 where \(\sim\) denotes equality up to principal units.
 At \(n=v(t)\) write \(u=-tx\). Then
