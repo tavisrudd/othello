@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1705
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1704 gives a relative density obstruction independent of the even annihilator certificate. Seek a global survival criterion.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27ca0-a692-7713-ac61-340b61fd10b8
 :ADDED: [2026-12-15 Tue 19:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 19:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1705 — Test projected mixed graph survival on a fixed linear Frobenius family at 29
 #+date: 2026-12-15
