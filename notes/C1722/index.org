@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1722
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1712 gives an exact negative singleton test, a sufficient matrix rank bound and small candidate primes. The common functional has not been evaluated.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27d17-8560-7677-9353-83aae55fc874
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+#+title: C1722 — Test the signed arithmetic graph at one inert observation using explicit levels
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d17-8560-7677-9353-83a954a89d09
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+Read [[file:../C1712/inert.org][the inert test]], [[file:../C1712/rank-test.org][the rank bound]], [[file:../C1712/type.org][the type-prime obstruction]]
+and [[file:../C1712/observation-referee.org][the review]]. The arithmetic candidates for the negative
+singleton begin with 1181. At 359 one can instead test a
+positive ordinary value. A nonzero graph value is still missing.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d17-8560-7677-9353-83a8ec66f94a
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+Private notes/C1722 only. No manuscript, companion or mirror
+changes. Report one actual detection, or the first concrete
+blocked calculation with its exact arithmetic or geometric inputs.
+Use the evidence bundle conventions for any computation.
+
+* TODO Test the signed arithmetic graph at one inert observation using explicit levels
+:PROPERTIES:
+:ID: org:01a27d17-8560-7677-9353-83a75679b5ac
+:ADDED: [2026-12-15 Tue 21:23]
+:END:
+
+Make the smallest viable comparison explicit. At the type prime
+determine a level and a diagonal vector with nonzero period.
+Check whether the rank-seven newvector at conductor exponent
+six and its translates suffice with the even hyperspecial fixed.
+A first congruence truncation alone is excluded. Separate
+characteristic-zero periods from residual saturation.
+Then choose compatible raising and observation data for one
+singleton or the ordinary graph. Bound the two row dimensions
+and calculate the arithmetic pairing if feasible. A point count
+on the elliptic curve or a Frobenius trace on a split extension
+does not certify it. If the direct size is prohibitive, isolate
+the smallest quotient carrying the true rows and quantify the
+remaining map or arithmetic trace.
