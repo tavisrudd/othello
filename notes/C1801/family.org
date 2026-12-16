@@ -1,0 +1,183 @@
+#+title: Fixed quadratic companions on the full modular curve
+#+date: 2026-12-16
+
+* Release delta
+:PROPERTIES:
+:ID: org:01a28128-13e3-711c-a1a1-9760d931c68b
+:ADDED: [2026-12-16 Wed 16:20]
+:END:
+
+The baseline is sym5-fano-family v0.11.0. Theorem thm:cofinite
+concerns rational u, so it applies only to square δ on the z-line.
+Theorem thm:zline gives O(H^{3/2} log H) exceptions at seven and
+includes nonsquareness. Theorem thm:central-proportion counts on
+the full line by z-height. None of these density estimates can be
+restricted to a given thin slice by throwing away the exceptional
+set. A fixed slice itself has only order H points of z-height ≤ H.
+
+* Specialization
+:PROPERTIES:
+:ID: org:01a28128-13e3-711c-a1a1-975f9a09397c
+:ADDED: [2026-12-16 Wed 16:20]
+:END:
+
+Use the same m prime to 210 as in thm:cofinite. For any fixed
+finite list of primes ℓ≥7, outside a finite set of rational z,
+the two divided classes over K_z = Q(√δ(z)) span a saturated
+plane simultaneously for the list. This means the integral
+image in their rational span, with torsion discarded as in
+lines 57–63 of sym5_fano_family.tex. For nonsquare δ each
+eigenline descends to its respective rational Selmer group.
+There is no claim that either eigenline fills its eigenspace.
+
+Use [[file:../C1705/z-affine.org][the direct affine argument]] with these interfaces.
+
+1. The division a₀=cor(b)/2 in the proof of thm:central-proportion
+   works for every ℓ≥7. The integral geometric reduction of b
+   survives by the family content lemma. Pullback is injective on
+   the division ambiguity since there is no ℓ-torsion upstairs.
+   Equivalently m·res(a₀)=m·b, and cancellation holds upstairs.
+2. For the affine cover of degree d=ℓ⁶, inertia at zero and infinity
+   has transvection linear part of block size six, order ℓ even
+   after translation by the norm identity. There are at most ℓ
+   fixed points. Inertia at 5 acts by a translated negation,
+   with just one fixed point. The three contributions give
+   2g−2≥(1/2−2/ℓ)d−2ℓ+3/2>0. Transitivity uses the full translation
+   kernel by the central scalar and absolute simplicity.
+3. Exclude integral torsion independently. On any geometric orbit
+   of nonzero vectors, the transvection fixed proportion is at
+   most 1/(ℓ+1) by the pure-power lines. Both 5 and −27 contribute
+   at least half the degree, since inertia at −27 contains
+   negation after the degree-six good-model calculation. Thus
+   (2g−2)/degree ≥ −1+2(ℓ−1)/(ℓ+1)>0 even at seven.
+   Faltings on finitely many completed covers after a fixed field
+   extension excludes rational lifts. This step avoids any
+   assumption of cofinite full linear image at seven.
+4. The finite condition at ℓ uses lem:local-seven, explicitly for
+   ℓ≥7 even at bad reduction, and lem:away elsewhere. Transfer
+   the direct class at 729/z by prop:zline-fricke. The composite
+   with the dual acts by 3⁵, a unit. Restriction and half
+   corestriction identify the integral images with the two sign
+   summands by the integral idempotents (1±σ)/2. Hence primitivity
+   in each gives joint saturation. For square δ use thm:cofinite
+   itself for joint saturation. For just one fixed field one could
+   instead base change the original u-line covers and use Faltings
+   over that field. The downstairs proof lets K_z vary.
+5. For ℓ≥11 use [[file:../C1705/z-linear.org][the separate frame quotient argument]].
+   In the ℓ-divisible subgroup case any two distinct transvection
+   lines generate the full group, giving the line quotient otherwise.
+   Its genus bound is −4+2(ℓ−1)/3>0. For the prime-to-ℓ case the
+   two conjugate order-three elements have product squaring to a
+   nontrivial transvection, hence disjoint fixed sets. The genus
+   bound divided by degree is 1/3−2/ℓ>0. These give cofinite
+   full residual image over Q after restoring the determinant.
+
+* Fixed-slice signs and heights
+:PROPERTIES:
+:ID: org:01a28128-13e3-711c-a1a1-975e0d11ac3f
+:ADDED: [2026-12-16 Wed 16:20]
+:END:
+
+Fix nonzero squarefree D. Write t=a/b in lowest terms,
+A=729b²−5Da², B=5b²−Da², z=A/B. Then δ(z)=Dt².
+The two identities
+\[
+ A-5B=704b^2,\qquad 5A-729B=704Da^2
+\]
+show that gcd(A,B) divides 704|D| and that max(|A|,|B|) controls
+max(a²,b²) up to constants depending only on D. Thus H(z) is
+comparable to H(t)². Away from the branch points the fibres
+are ±t. Positive lower proportion by t-height passes to positive
+lower proportion by z-height *within this slice*, using the upper
+comparison to count successes and the lower to bound all inputs.
+The slice has Θ_D(H) parameters to z-height H. In particular for
+D=1 the exceptions to nonsquareness have order H. Combining
+this with cofinite saturation improves the combined exceptional
+count in thm:zline to the sharp order Θ(H), ineffectively.
+
+Use [[file:../C1705/all-conics.org][the all-D forms]], [[file:../C1705/cycle.org][the determinant switch]]
+and [[file:../C1705/imaginary.org][the radical sign argument]]. The following points matter
+when combining these proofs.
+
+- Outside S containing 2,3,5,11 and primes dividing D, the signs at
+  the two cusps are −(5/p) at A and −1 at B, regardless of valuation.
+  The twist A−5B is an S-unit times a square. The remaining
+  A+27B=32(27b²−Da²) contributes the −1 character on its absolute
+  S-free part, determined by primitive local data at S and infinity.
+  Include this in s(v). At S use the good-model continuity argument
+  for integral j. For nonintegral j the splitting square class −c₆
+  is locally constant and Tate uniformization gives the same
+  Weil–Deligne parameter up to scaling nonzero monodromy.
+- With f the prime-support parity of B and h its radical character
+  for 5, the sign is s(v)f(v)f(gv)h(gv). Here g(t)=27/(Dt),
+  an involution. In the four frames from the trace-zero relation
+  take u₁ large at S and at infinity. The limiting two adjacent
+  pairs are (v,gv) and (v₂,gv₂). Thus the product of the four
+  s(vᵢ)s(gvᵢ) is +1. Use the generic plus disks at determinant
+  primes and one switch at a large prime splitting both D and 5.
+  In the split-coordinate calculation the top-left entry is
+  −754/u₁ modulo that prime, so a unit. Fixing both switch disks
+  preserves all four ratios cᵢ=h(gvᵢ)/h(vᵢ₊₁) and their product +1.
+- For D≠1 prescribe h(vᵢ) independently. The four transported B
+  forms have disjoint projective roots after the finitely many
+  exclusions proved in all-conics.org. The valuation-two primes
+  require (D/p)=(5/p)=−1, possible also for D=5. The other
+  squarefree conditions admit the lattice tail since |Q(v)|≪‖v‖²
+  and a nonsplit form never vanishes on nonzero rational vectors.
+  At D=5 use the two rational linear factors on primitive inputs
+  as in the split tail estimate. Account for denominators and
+  primitive rescaling at the fixed exceptional primes.
+- Prescribe hᵢhᵢ₊₁=s(vᵢ)s(gvᵢ)cᵢ. Consistency follows by multiplying
+  round the cycle. All four pairs now have equal signs within
+  each pair. The switch makes the four direct signs multiply
+  to −1, so both equal patterns occur. Negating one prescribed
+  hᵢ instead forces unequal signs on the two incident pairs.
+  Applying g supplies both orientations. For D=1 the character
+  h is identically one by the root test for B. Partners are
+  isogenous, so simply switch the product of the direct signs
+  and omit the squarefree sieve. All frame maps have bounded
+  height distortion and bounded multiplicity. The signs are
+  proved on positive lower proportions, without an equidistribution
+  statement or constants uniform in D.
+
+* Which central zero follows
+:PROPERTIES:
+:ID: org:01a28128-13e3-711c-a1a1-975d96600969
+:ADDED: [2026-12-16 Wed 16:20]
+:END:
+
+For D<0 and 29 not dividing D, the published quadratic transfer
+in sym5-fano-selmer v0.10.0 suffices for a positive lower proportion
+with rational order at least two. Include 29 among the prescribed
+places. Take u₁ large there, so the four frames reduce projectively
+to v, gv, Hgv, gHgv for H=diag(5,27). The zeros of
+abAB(27b²−Da²) form a g-stable set of at most eight directions.
+Thus at most sixteen of thirty starting directions are forbidden.
+Choose an allowed disk, fixing the 29-adic data. The same
+specialization proof gives full image and a nonzero direct class
+cofinitely. Theorem 6.19 forces the product of the two L-values to
+vanish. In a positive-positive pair the vanishing orientation has
+order at least two. Count both orientations by bounded distortion.
+
+For the stronger result use [[file:order-thirteen.org][the variable transfer audit]].
+At the chosen ℓ the three forms A,B,27b²−Da² are all units for
+every primitive pair since the relevant square classes are 5D,5D,3D.
+In the cleared equation of the proof of thm:central-proportion
+substitute A,B for its numerator and denominator. Divide c₄,c₆,Δ
+by b⁴,b⁶,b¹² respectively, allowed since A−5B=704b².
+The new equation is integral with unit discriminant even if ℓ|b.
+No four-frame avoidance at ℓ is needed. The field is unramified.
+After the finite image and specialization exceptions the product
+vanishes on the entire slice. Thus the order over the fixed field
+is at least one cofinitely and at least two wherever the product
+sign is positive. Positive-positive pairs give positive lower
+proportion with rational order ≥2 for every negative D. Mixed
+patterns do not force an extra zero on the positive member.
+
+On 5<z<729/5, fixing one such large ℓ works outside the five
+directions 0,∞,5,−27,729/5 and finitely many further points.
+Primitive lattice counting in this sector gives upper exceptional
+density ≤5/(ℓ+1). Then let ℓ grow. This yields relative density one
+for product vanishing subject to the same extension, without
+interchanging the finite exceptions over infinitely many ℓ.
+No cofinite conclusion on this entire interval follows.

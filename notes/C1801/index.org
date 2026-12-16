@@ -33,7 +33,7 @@ Audit fixed-field saturation and vanishing for sym5-fano-family
 :ADDED: [2026-12-16 Wed 16:14]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private notes/C1801 only. Check the released proofs and identify remaining review dependencies. No export or manuscript change.
 
 * TODO Audit fixed-field saturation and vanishing for sym5-fano-family
 :PROPERTIES:
