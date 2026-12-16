@@ -1,0 +1,207 @@
+#+title: C1708 • When must a Pareto search pay for every empty box? • 2026-12-15 • private
+
+* The stronger converse
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c776f72b4025
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+The count in Klamroth, Lacour and Vanderpooten (KLV) §2.5 is exactly
+the instance optimum for a hidden finite front in an open real box,
+even with adaptive continuous strongly increasing objectives. There
+is a necessary and sufficient local condition on a family of objectives
+for this conclusion to hold on every front. This is the lead worth
+challenging. See [[file:audit.org][comparison and source depths]]. All converse arguments
+here are our deductions. Priority remains open.
+
+Let Z=(m,M)^p, p≥2, and let P be any nonempty finite antichain
+in the coordinatewise order. A call specifies C(v)={x∈Z : x_i<v_i
+for all i}, v∈(m,M]^p, and a real objective g from a known nonempty
+family. Assume g(x)<g(y) whenever x≤y and x≠y. The answer is EMPTY
+or one minimizer over P∩C(v), with arbitrary ties. Only this
+information is available. Recover P exactly by any deterministic
+adaptive strategy valid for every such input. Write U(P) for the
+corners of the inclusion-maximal empty boxes C(u). The axes and
+outer bounds are public. The possible coordinates of P are unknown.
+KLV Algorithm 1 receives X, f and M and counts iterations of its
+loop. The lower bound here requires the stated black-box restriction
+and does not apply to algorithms exploiting explicit feasible data.
+
+Consider the following condition on every permitted g.
+
+  (L) For y∈Z, choose any axis j and u with u_j=y_j and
+  y_i<u_i≤M for i≠j. There exists z∈C(u) with g(z)>g(y).
+
+One may replace > by ≥ in the last comparison, since z can be
+increased inside C(u). It suffices to move the other coordinates
+strictly up into the available slack, then approach y_j from below.
+Thus continuity suffices, as does separate left continuity in every
+coordinate. This uses p≥2. For example a sum of coordinates plus
+the indicator of x_1>a is left continuous in each axis but has a jump.
+
+** Theorem
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c7756d6a4acd
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+An algorithm always attains |P|+|U(P)| calls. This number is necessary
+on every legal transcript of every correct algorithm on every P if
+and only if (L) holds for the whole family. When (L) fails there is
+a front of at most p points and a universally correct strategy saving
+at least one call there, for all replies. It suffices for the necessity
+test to use the single offending objective throughout that strategy.
+
+** Proof of sufficiency
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c774ec09b0b8
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+For any finite set of points each maximal empty box has, for every
+axis j with u_j<M, a support y∈P satisfying y_j=u_j and y_i<u_i
+for i≠j. Otherwise increase that bound slightly, using finiteness.
+Conversely these supports guarantee maximality. Every empty box
+extends to a maximal one by enlarging each bound in turn to the first
+obstruction or M. Thus all maximal corners lie in finite lists of
+coordinates. The upper count follows from the search below.
+
+Every point must appear. Deleting an unseen point preserves all
+replies. For a singleton and a nonempty promise, replace an unseen
+point by a strictly higher one, since all calls were empty.
+
+Fix u∈U(P). Suppose no call tested C(u) itself. We will insert one
+more point z in C(u) arbitrarily close to u from below. Every query
+box failing to contain C(u) misses all sufficiently close such z.
+Every query box containing C(u) is strictly larger and therefore
+successful. For each such call C(v), take a j with v_j>u_j. Its
+support y belongs to C(v). Apply (L) to that call's own g to get
+z_v∈C(u) with g(z_v)>g(y). Choosing z above z_v preserves the old
+optimum strictly against the insertion. Finitely many requirements
+fit simultaneously by taking coordinatewise maxima inside C(u).
+
+No old point is ≤z by emptiness. Nor can u≤a for a∈P. Indeed then
+all axes are finite below M and any support is ≤a and different from
+a, contradicting the antichain property. So z close enough to u
+also avoids every ↓a. The enlarged antichain gives exactly the same
+transcript, a contradiction. Each maximal box therefore costs its own
+empty call, in addition to the successful calls. This proof permits
+arbitrary overlaps, repeated calls, adaptive objectives and thresholds.
+It even keeps the minimizer sets of old successful calls unchanged
+under this insertion.
+
+** Proof of necessity
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c773045889d0
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+Take a violation g,y,j,u. Every point of C(u) beats y strictly.
+Build P from y and, for each k≠j with u_k<M, one point having
+coordinate k equal to u_k and all others strictly between m and
+their u bounds. The supports are incomparable and C(u) is maximal
+empty. For each support expand just its own axis of C(u) to M.
+That query contains exactly this support from P. In particular
+the answer y to the j expansion certifies emptiness of C(u).
+
+Hardwire this test front into a strategy. Make the |P| expansion
+calls and test every other maximal empty box of the proposed front.
+If any reply differs, restart a universal search. Otherwise every
+proposed point was returned and the union of certified boxes covers
+every possible additional incomparable point. Indeed any such point
+x avoids ↑P and, by finiteness, lies in a slightly larger open box
+still avoiding P. Hence the strategy is universally correct and saves
+a call on the proposed input. This is an instance comparison. There
+is no requirement to guess arbitrary input coordinates in advance
+for the upper bound or to optimize on all exceptional fronts at once.
+
+In (0,1)^2 take g(x,y)=x+y+3·1{x≥1/2} and P={(1/2,1/2)}.
+The full-box answer excludes the whole left strip. One empty call
+on y<1/2 finishes. The unpruned count is three. With only this g, two calls are
+necessary here since a lone successful call cannot exclude an extra
+point just to the right and slightly below the given one with larger
+sum. A lone empty call cannot exhibit the singleton.
+
+* One search underlying two earlier boundaries
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c772b06dc890
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+Let Q be a poset. An ideal here is a nonempty downward closed set
+in which every finite nonempty subset has a common upper bound in
+the set. Suppose each complement of a finitely generated upset is a
+finite union of such ideals, with free access to that decomposition.
+The empty union is allowed. An ideal covered by finitely many lower
+sets lies in one of them, by taking a common upper bound of one
+counterexample per set. Thus the irredundant decomposition consists
+of exactly the maximal ideals in the complement.
+
+For an unknown finite antichain P, including possibly empty, a query
+to any ideal returns any member of P therein or EMPTY. Let D(P) be
+the maximal ideals in Q minus ↑P. There is a single strategy attaining
+the following exact cost on every instance, against every legal reply.
+
+  |P| + #{I∈D(P) : I is contained in no ↓a for a∈P}.
+
+Maintain discovered points R. Query any maximal ideal of Q minus ↑R
+that has not failed and is not contained in ↓a for a∈R. A hit adds
+one point. A miss stays maximal to the end, since its ideal survives
+and the residual only shrinks. A missed ideal cannot lie in ↓a for
+an undiscovered a either, since ↓a is still residual and contains a.
+Every unseen point lies in a selectable ideal. Hence termination.
+If we omit the skip rule every final ideal is tested and the exact
+count is |P|+|D(P)|. For the lower bound delete an unseen point,
+or add a point in an untested chargeable ideal avoiding all ↓a and
+all failed ideals by the finite-cover property. Arbitrary earlier
+hits stay valid. On finite Q the ideals are principal, so one pays
+for precisely those maximal negatives incomparable to all positives
+on the minimal boundary. On the two-point chain with just the top
+hidden, one hit certifies the bottom for free.
+
+In the open real product every ideal avoiding ↑R lies in a strict
+empty box. For each r∈R there is a coordinate where every ideal
+member is strictly below r, by directedness. Take minima of those
+bounds per axis, using M when unused. This proves the required
+finite decomposition and identifies D with KLV's zones. No final
+zone lies below a single known point, as proved above. Thus the
+generic search gives KLV's exact Algorithm 1 count, including its
+choice of any zone, and proves the promised upper bound for every
+objective family. A finite feasible set may contain dominated points.
+A strictly increasing objective over a lower box returns a front
+point and yields the same answer as searching the front alone.
+
+* Relation to identification
+:PROPERTIES:
+:ID: org:01a27cbd-53d5-756f-9db8-c771fa78d695
+:ADDED: [2026-12-15 Tue 19:45]
+:END:
+
+For any finite poset X, isotone f:X→{0,…,H}, encode the upset
+{(x,t):1≤t≤f(x)} in X times the reversed chain 1,…,H. Its minima
+are (x,f(x)) at positive class minima. The maximal negatives are
+(x,f(x)+1) at subtop class maxima. Conversely every upset has this
+form. No stability assumption is needed.
+
+For every isotone g≤f and every u maximal in its g-class j, equality
+implies u maximal in the same f-class. Otherwise every minimal point
+v≤u of the f-class i=f(u)>j has g(v)≤j, hence is missing from the
+i-class of g. This recovers Bioch Theorem 6, including existence,
+and reversing both orders gives Theorem 5. Equality uses the strict
+increase of g above u. Setting g to the envelope of any subset of
+positive minima and taking the dual upper envelope gives Lemma 4
+and the original hypotheses. On a three-element chain f=(0,2,2),
+g=(0,1,1) shows that arbitrary lower estimates go further.
+
+An ideal hit may have value below f(u), whereas the allocation
+oracle maximizes value. On a chain with values 1 and 2 a threshold
+of 1 over the whole chain admits either minimal pair. Thus the
+weak-oracle converse cannot be applied to the stronger interface.
+For Boolean membership alone every maximal negative must be queried,
+since flipping it preserves monotonicity. This recovers Ehlers
+Lemma 6 and explains why the skip rule requires a minimal witness.
+For scalar identification over all isotone maps, a certificate must
+probe the union of positive class minima and subtop class maxima.
+Lower or raise an omitted boundary point by one. These probes also
+suffice by monotonicity. This is an offline certificate, without a
+claim that a single online strategy always attains it.
