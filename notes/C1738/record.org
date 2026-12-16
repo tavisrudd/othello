@@ -1,0 +1,42 @@
+#+title: C1738 | Review conditions
+#+date: 2026-12-16
+
+* Frozen proof
+:PROPERTIES:
+:ID: org:01a27f7f-4209-71c8-bbf6-7f4ddfd8992b
+:ADDED: [2026-12-16 Wed 08:36]
+:END:
+
+9e9fca4b41412f92240f7ad580d3ac8e5dc225ca. The proof
+files remain unchanged throughout the review. The tasks
+were spawned with independent fresh contexts, without
+the drafting conversation. Each was instructed to avoid
+all prior reports and the other reader's work. The same
+checkout was used. This was context isolation, not OS
+isolation. No findings were passed between readers.
+
+* Run attribution
+:PROPERTIES:
+:ID: org:01a27f7f-4209-71c8-bbf6-7f4cc9a6d58e
+:ADDED: [2026-12-16 Wed 08:36]
+:END:
+
+The session_meta parent, path and ID and the turn_context
+model and effort were checked in the local Codex run
+records dated 2026-12-16. The parent thread was
+01a2780b-b7b4-7422-ae94-5ebf024ec620.
+
+- /root/hostile_one used gpt-6.3-astra, high,
+  01a27f7a-f278-7ce0-9594-c38f54d7b03f. The brief
+  emphasized reconstructing the arithmetic proof and
+  its local and global implications from the inputs.
+- /root/hostile_two used gpt-6.2-astra, high,
+  01a27f7b-1de0-7a71-abb2-37c727c22d16. The brief
+  emphasized working back from conclusions through
+  integral comparisons, geometry and computation.
+
+Both were asked to attack both routes, identify missing
+hypotheses and circularity, and report coverage limits
+in journal form. These are two runs in the same model
+family. Agreement does not certify an external theorem
+or replace the unevaluated arithmetic computation.
