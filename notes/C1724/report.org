@@ -1,0 +1,72 @@
+#+title: C1724 • Bayesian optimization and scalar Gaussian identification • 2026-12-15 • private
+
+Zero external sources read end to end. [[file:sources.org][Preliminary source comparison]]
+only. No novelty or software timing claim. No manuscript edits.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27d2e-51c9-7341-89c1-3d536d63753b
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+1. [[file:bayes.org][Bayesian optimization]]. Closest to an explicit published question.
+   Distinct coordinates give exactly one integration box per local
+   bound in an optimal partition. Direct support extraction avoids
+   a second partition. This number also equals the nonnegative
+   product rank of the independent Gaussian acquisition formula.
+   The sharp five-objective worst-case count and finite interval
+   are conditional on the internal C1721 results. The instance
+   theorem is independent of them. Prioritize an independent
+   comparison against direct partitions and tie conventions.
+2. [[file:skewness.org][Gaussian inverse problem]]. Strongest distinct statistical lead.
+   One weighted skewness law identifies the complete Gaussian
+   contrast law up to scale with a designed set of weights.
+   Singularity heights and antipodal amplitudes play different
+   roles. A new card would be needed for a priority audit and
+   quantitative stability. Keep this separate from the EHVI story.
+3. [[file:batches.org][December 13 Bayesian work]]. The fixed-budget coefficient tree
+   removes the discrete batch draw from the estimator. Test the
+   cost against sampling before any implementation recommendation.
+   The more theoretical result is an adaptive lower bound with
+   access only to anchored joint expectations. The two cost
+   models must remain separate.
+4. [[file:sampling.org][Sampling]]. Exact classification maximum, independent-feature
+   expectation and copula limit. A fixed iid singular model attains
+   the extreme quadratic box coefficient. Independent coordinates
+   yield polylogarithmic mean in the raw sample size.
+
+Sol checked the box and call proofs and supplied the tied rank
+argument. Terra checked the Gaussian contrast inversion and
+extended the local moment argument. The scope fixes on generic
+inputs and unique critical directions are applied. These were
+directed internal checks, not cold referee reads. No numerical
+experiments or new external publication actions.
+
+* Mystery ledger and ej + tt closeout
+:PROPERTIES:
+:ID: org:01a27d2e-51c9-7341-89c1-3d5284e18fd0
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+- Settled. A second pass can create tied coordinates on generic
+  data. Its order can cost extra. Tied original fronts can even
+  force seven boxes and rank seven with just six local bounds.
+  Neither statement predicts a specific BoTorch build's output.
+- Settled. The Gaussian product lower bound survives smoothing
+  by taking a finite-grid limit. With arbitrary correlated laws,
+  a different primitive exposes all the mixed Scarf faces.
+- Settled. One scalar distribution can recover a multivariate
+  contrast model because its critical directions sample a full
+  quadratic form. A polynomially spaced weight design suffices.
+  Even a finite moment prefix suffices on compact generic sets.
+- Open. Find a usable moment cutoff and uncertainty bounds for
+  estimating these coefficients from repeated independent draws.
+  Equal weights merge the rays. No general identification result
+  here for pooled hyperparameters or coincident critical values.
+- Open. Does rank equal the optimal partition size for every
+  tied front? Does a practical batch coefficient implementation
+  win on a realistic budget? These need a structural proof or
+  counterexample and a separate controlled benchmark respectively.
+- Gate. The December 13 search, skewness comparison and Bayesian
+  extensions are all requested work. No incidental log entry.
+  A full priority review and fresh reads precede publication.
