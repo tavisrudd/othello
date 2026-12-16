@@ -100,10 +100,11 @@ theorem upper (u : UnitKernel.Coordinates →ₗ[F] V) (f : V →ₗ[F] (F × F)
 
 /-- Conditional discrete quotient criterion. The global comparison
 lands in residual classes A. Away from seven the local conditions
-give the valuation test for the Kummer map into V. At seven the
-ordinary condition kills the first form. The moment kills the second
-on all global classes. The basis comparison identifies the rational
-image B separately from the discrete group S. -/
+give the valuation test for the Kummer map into the residual space V.
+At seven the ordinary condition kills the first form. For the second
+form it suffices that the moment vanish on the subgroup away.
+The basis comparison identifies the rational image B separately
+from the discrete group S. -/
 theorem quotient {A : Type*} [AddCommGroup A]
     (B : AddSubgroup S) (basis : B ≃+ Coordinate × Coordinate)
     (primary : ∀ x : S, ∃ n : ℕ, (7^n : ℕ) • x = 0)

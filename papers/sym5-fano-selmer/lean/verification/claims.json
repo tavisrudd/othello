@@ -1308,7 +1308,7 @@
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient",
-      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 19–64. Conditional discrete quotient criterion. The global comparison lands in residual classes A. Away from seven the local conditions give the valuation test for the Kummer map into V. At seven the ordinary condition kills the first form. The moment kills the second on all global classes. The basis comparison identifies the rational image B separately from the discrete group S.",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 19–64. Conditional discrete quotient criterion. The global comparison lands in residual classes A. Away from seven the local conditions give the valuation test for the Kummer map into the residual space V. At seven the ordinary condition kills the first form. For the second form it suffices that the moment vanish on the subgroup away. The basis comparison identifies the rational image B separately from the discrete group S.",
       "terminal_digest": "48c337f5253dc3907cc4f80c4ca9dafc29db2bd16d6083fe7d65131df77f025e"
     }
   ]
