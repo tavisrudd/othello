@@ -103,3 +103,18 @@ discovery to transfer. The best additive constant remains open. Reusing
 a diagonal list requires controlling its earlier jobs in the comparison.
 The fixed square leading constant still needs a stronger witness count
 or a better packing, as detailed in C1689. Neither is a release claim.
+* First local export • 2026-12-15
+:PROPERTIES:
+:ID: org:01a27c58-7ab9-711b-9ed4-dde48acd19f5
+:ADDED: [2026-12-15 Tue 17:55]
+:END:
+Tavis subsequently requested export. The approved paper at 5adc287ac
+is unchanged. Source 8e2fd8ed0 adds Zenodo metadata, registration and
+portfolio entry. Rechecked both disclosure copies, the nine public
+inputs, Pages PDF path and empty tracked .nojekyll. Audit zero findings.
+Manifest verification and clean standalone make check passed. The PDF
+matches the reviewed bytes above. Export digest
+04d4a17e2072a8dd55c50244917e33fb7d3f0949b6b398693b4482a8e6696be0.
+Mirror main 7a87821 and lightweight v0.1.0 agree. Summary check passed
+with 80 preprints. Summary mirror 7bd68bc matches the three updated files.
+Push, Pages deployment, public release and DOI remain with Tavis.
