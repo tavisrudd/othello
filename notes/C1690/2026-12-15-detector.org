@@ -1,0 +1,158 @@
+#+title: C1690 · Two independent Fano classes at 29 on 176c2
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27c51-bda5-710a-b6f9-7c82f604fd75
+:ADDED: [2026-12-15 Tue 17:47]
+:END:
+
+The classes of A and B of sym5-fano-selmer generate a saturated
+rank-two summand of the integral Bloch–Kato group for
+\(T=\mathrm{Sym}^5 T_{29}(176\mathrm c2)(-2)\). In particular
+the rational rank at 29 is at least the analytic order two.
+This conclusion about the lower bound does not require the
+automorphic reciprocity argument. It leaves the upper bound open.
+
+Here are the two evaluations on the minimal model
+\(y^2=x^3-x^2-77x+289\). Take the lexicographically first
+affine generator of the order-29 subgroup at each prime.
+
+| prime | generator | group order | A | B |
+|-------+-----------+-------------+---+---|
+|    71 | (0,17)    |          87 | 3 | 0 |
+|   971 | (187,62)  |         957 | 6 | 4 |
+
+The determinant is 12 modulo 29. See [[file:specialize.org][specialization and duality]]
+for the proof from these records. The first row recovers the
+already computed point (20,32). The unit graph rows are
+\((0,-1,0,0,-1)\) and \((0,10,8,-8,15)\). See
+[[file:2026-12-15-pencil.org][the diagonal calculation]] for an independent derivation.
+The coefficient eight is applied to the unit rows. Both signs
+give the same projected answer for each source, although their
+raw logarithms need not agree. For B at 971, the markings
+202 and −202 give raw rows (18,1,17,11,16) and (12,1,18,12,16)
+modulo 29. Their difference is killed by the displayed row.
+Both yield root log 6 and quotient point (812,439).
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a27c51-bda5-710a-b6f9-7c81287ebdc7
+:ADDED: [2026-12-15 Tue 17:47]
+:END:
+
+From the othello root, with GCC 15.3.0, SageMath 10.9 from Nix,
+and a disposable build directory, run
+
+#+begin_src sh
+set -eo pipefail
+d=notes/C1690
+tmp=$(mktemp -d)
+sha256sum -c "$d/check29.sha256"
+g++ -std=c++17 -O3 -Wall -Wextra -Werror "$d/test_enumerate.cpp" -o "$tmp/probe"
+"$tmp/probe"
+g++ -std=c++17 -O3 -Wall -Wextra -Werror "$d/star.cpp" -o "$tmp/star"
+choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/star.py" "$tmp/star" >"$tmp/result.json"
+cmp "$tmp/result.json" "$d/check29.json"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+choom -n 1000 -- nix shell nixpkgs#sage -c sage -python "$d/replay.py" "$tmp/result.json"
+#+end_src
+
+The final command is the longer independent comparison. The
+preceding commands suffice to regenerate every primary entry.
+Do not disable assertions. See check29.bytes and check29.sha256
+for sizes and hashes of the producer, reference programs and
+certificate. No random choices are needed. Test both signs of
+the square roots of −11 and 729/(−11) at exactly 71 and 971
+and all four nonidentity conjugacy types in §3. No inference
+about any other prime being ineligible is used.
+
+* How to check completeness
+:PROPERTIES:
+:ID: org:01a27c51-bda5-710a-b6f9-7c80bff13052
+:ADDED: [2026-12-15 Tue 17:47]
+:END:
+
+Neither native Ergodis nor Evolve exposes the twisted Fano
+correspondence and extension-field edge maps. Use the paper's
+Sage models and a card-local C++ kernel. For 971 the original
+Python inner search has about a billion choices per marking
+and conjugacy type. Completing the square and testing a norm
+before extracting a root reduces the surviving evaluations to
+the zeros of a polynomial of degree at most six per generic
+first row. It predicts order \(p^2\) extension-field sums,
+with \(p^3\) cheap scalar steps.
+
+For each descended cubic take the symmetric trilinear tensor T.
+In every pivot chart first require \(T(a,a,a)=0\).
+Eliminate one free variable of b by \(T(a,a,b)=0\) when
+possible. On the remaining plane use \(T(a,b,b)=0\) to
+complete the square, \(y^2=D(x)\). A linear or degenerate
+specialization is checked separately. Write the last cubic
+as \(A(x)+yB(x)\) on this conic. Test \(A^2-DB^2=0\)
+by forward differences, then test every available root in
+the original condition. A vanishing norm polynomial discards
+nothing. The callback checks the actual cubic at \(a+zb\)
+for z=0,1,2,3. This certifies the whole binary cubic. It also
+checks reduced pivots and uniqueness by sorting a lossless
+encoding of the pivot pair and six nonpivot entries.
+
+The output counts for every marking, in involution, two
+five-cycle, order-three order, are
+
+| prime | involution | first five | second five | three |
+|-------+------------+------------+-------------+-------|
+|    71 |       6027 |       5042 |        5042 |  4116 |
+|   971 |     932667 |     942842 |      942842 | 956676 |
+
+Each is compared to
+\(1+p^2-(1+p)t\chi(g)+(t^2\chi(g)^2-(t^2-2p)\chi(g^2))/2\),
+where t is the root elliptic trace and χ the deleted permutation
+character. This is Lefschetz on the surface using H¹, the
+exterior square for H² and duality in §3. Thus a missed point
+cannot be masked by a repeat or an invalid line.
+
+For each line compute all five edges over the exact descended
+field of degree 2, 3 or 5. Reduce polynomial products by the
+monic defining polynomial. Multiply the other Frobenius
+conjugates and invert the prime-field norm for division.
+Check each point on the short Weierstrass model before
+addition. Each total must be rational. Compare with every
+multiple of the chosen generator. Sage checks the graph
+against both tensor constructions, the normalized isogeny,
+the reciprocal scaling, both half-traces and the claimed rows.
+
+* Independent checks and limits
+:PROPERTIES:
+:ID: org:01a27c51-bda4-7689-a646-4edd9310f30c
+:ADDED: [2026-12-15 Tue 17:47]
+:END:
+
+The RREF test compares against exhaustive small prime charts,
+including degenerate tensors. At 71 the original orbit,
+incidence and chord implementation agrees on every raw log,
+count and permutation for all four markings, with only the
+eligibility assertion changed to 29. The second reference
+test uses the paper's NumPy enumeration, a reversed basis,
+the other edge representatives and Sage elliptic arithmetic
+on the four coordinates needed for B at 971, at both signs.
+It shares the geometric models. The certificate trusts these
+models, the §3 arithmetic diagonal, Sage, C++ integer and
+field arithmetic, and the group-theoretic interpretation.
+There is no proof-assistant coverage of this new computation.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27c51-bda4-7689-a646-4edcb557871e
+:ADDED: [2026-12-15 Tue 17:47]
+:END:
+
+The earlier zero for B at 71 is a local cancellation. It is
+excluded as a global dependence by 971. The two order-five
+terms at 971 contribute through their difference. The
+exceptional collapse at 71 and the free choice at residue
+two modulo seven are accounted for by the diagonal factors.
+A strict residual Selmer class at these two places would be
+invisible. Proving the strict residual group zero would prove
+rank two and vanishing of the finite quotient at 29. A rank
+upper bound alone does not settle that stronger test.
