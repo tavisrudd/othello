@@ -51,6 +51,7 @@
 - [2026-12-16 Wed 12:50] [[file:../C1779/index.org][C1779]] — Fresh referee and directed recheck complete. Two patterns necessary even at zero overlap. Private scope proposal only.
 - [2026-12-16 Wed 13:34] [[file:../C1781/index.org][C1781]] — Approved paper drafted and reviewed at 5fce08f90. Release preparation separate.
 - [2026-12-16 Wed 13:38] [[file:../C1785/index.org][C1785]] — Local v0.1.0 d35a7e2 and catalogue 5bb1221 ready. Guide owner notified, deployment with Tavis.
+- [2026-12-16 Wed 13:44] [[file:../C1787/index.org][C1787]] — Verified 25306415 and first deposit 25306416, local badge tag v0.1.1, guide owner notified.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

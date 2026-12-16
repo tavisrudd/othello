@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1787
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved publication and supplied concept DOI 10.5281/zenodo.25306415.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 13:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 13:44]
+  Note: Verified 25306415 and first deposit 25306416, local badge tag v0.1.1, guide owner notified.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,17 @@ Register the ame-verification concept DOI and verify the first release
 
 C1787, lane tracking, ame-verification README and the corresponding portfolio and local mirror entries. Verify Zenodo versions and preserve v0.1.0.
 
-* TODO Register the ame-verification concept DOI and verify the first release
+* DONE Register the ame-verification concept DOI and verify the first release
 :PROPERTIES:
 :ID: org:01a28098-0138-7631-a2d0-e41fa0f017b1
 :ADDED: [2026-12-16 Wed 13:42]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Apply the concept badge and first-release link. Carry forward [[file:../C1781/review.org][the draft review]] and [[file:../C1785/release.org][release checks]]. No manuscript or remote change.
+
+See [[file:release.org][first deposit and sync checks]].

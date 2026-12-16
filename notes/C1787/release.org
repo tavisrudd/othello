@@ -1,0 +1,23 @@
+#+title: ame-verification · first deposit and DOI links
+#+date: 2026-12-16
+
+Tavis approved and supplied the all-versions DOI. Metadata update only.
+Carry forward [[file:../C1781/review.org][the manuscript checks]] and [[file:../C1785/release.org][release record]].
+
+Zenodo API records/25306415 resolved to 25306416. The versions endpoint
+with size 25 returned exactly one record, v0.1.0 dated 2026-12-16.
+Verified title, GitHub tag, concept DOI 10.5281/zenodo.25306415 and
+first release DOI 10.5281/zenodo.25306416. Checked archived ZIP MD5
+3f5725909e32f38cc43efd6cf61c550b and compared the enclosed main.pdf
+byte for byte with the reviewed manuscript, SHA-256
+6af68449868cef79b22f886c6c24f283ef689cdb7176108ff561ef5df2354937.
+
+Authority 81a2a6143, eight public inputs reviewed, no reference findings,
+both disclosures identical, catalogue check passed. Paper mirror
+13c89ff, verified manifest and isolated pinned make check on clean tree.
+Local metadata tag v0.1.1. Original v0.1.0 stays at d35a7e2. Summary
+mirror e5d4549, both files byte identical. Guide owner notified.
+
+Pages preview returned would-enable and the PDF returned HTTP 404.
+Tavis controls activation via python3 papers/scripts/paper-pages.py --apply ame-verification
+and subsequent live verification via --check. No remote writes.
