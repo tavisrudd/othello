@@ -1,0 +1,84 @@
+#+title: C1722 | Unramified base change suffices at 29
+#+date: 2026-12-15
+
+* Descent lemma
+:PROPERTIES:
+:ID: org:01a27d32-62c3-70ed-9e45-73baea808cd7
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Fix a finite unramified extension \(L/K\) of p-adic fields.
+If a finite \(G_K\)-module X becomes a subquotient of a
+crystalline lattice of weights in I on restriction to \(G_L\),
+then it is already such a subquotient over K. Here the
+weight interval is simultaneous over embeddings and the
+coefficient ring can be \(\mathbf Z_p\). In particular this
+works when \(p\mid[L:K]\).
+
+Indeed the unit of restriction and coinduction embeds X
+into \(\mathrm{Ind}_{G_L}^{G_K}(X|_{G_L})\). In functions
+it sends x to the function \(g\mapsto gx\), with evaluation
+at 1 a left inverse on the underlying modules. Induction
+is exact and takes lattices to lattices. For the ambient
+rational crystalline representation V, the projection
+formula and evaluation give
+\[
+  D_{\rm cris,K}(\mathrm{Ind}\, V)=D_{\rm cris,L}(V)
+\]
+on restriction of scalars from \(L_0\) to \(K_0\). Indeed
+tensor induction with the period ring and take invariants.
+The dimension over \(K_0\) is \([L:K]\dim V\) since the
+extension is unramified. The identical calculation with
+the filtered de Rham ring gives precisely the original
+weight interval. Thus induction preserves the required
+ambient class and taking a submodule proves the assertion.
+This argument applies separately at every depth for an
+integral extension of a trivial module by a finite module.
+
+* Application to the singleton and the mixed derivative
+:PROPERTIES:
+:ID: org:01a27d32-62c3-70ed-9e45-73b977b5d22e
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Use the direct proof in [[file:../C1712/shortcut.org][C1712]] at \(p=29\). Ray extensions
+of conductor away from 29 are unramified there. Keep the
+good models over the unramified local base and the rational
+crystalline graph input of [[file:../C1705/resultant.org][the product argument]]. The
+integral edge extension after reduction and pushout is a
+crystalline lattice subquotient upstairs of weights in
+\([-6,5]\). Sums, scalar multiples and differences of such
+classes have the same property. Indeed their Baer sums use
+a direct sum, a pullback over the trivial quotient and a
+pushout on the kernel. The kernel and trivial modules
+themselves belong to this class. This also treats restrictions
+of all conjugate graphs at a fixed prime upstairs and both
+sign projections.
+
+Once a derivative descends globally by the projected norms
+and absence of global invariants, restrict its extension to
+a completion of the ray field. It is the one given by the
+upstairs sum, up to isomorphism of extensions. Apply the lemma
+to the entire middle module of the downstairs extension,
+at each finite depth if necessary. It is therefore torsion
+crystalline in the very same interval. Orthogonality in the
+product proof now applies **downstairs**. There is no division
+by the ray degree and no assertion that restriction on local
+cohomology is injective. This argument also applies to
+several labels, including the two successive fresh edges.
+
+In [[file:../C1712/shortcut.org][the two-coordinate proof]] and [[file:../C1712/pivot.org][the fresh-prime proof]]
+one may consequently delete the splitting condition over 29
+on both old and fresh labels. Keep splitting between new
+marks and earlier marks in the directions used for norm and
+specialization, and keep the other local hypotheses. The
+solvable restrictions in the fresh affine prescription have
+only decreased. At an inert observation every anti-ray label
+still splits by the generalized dihedral argument. In
+particular the [[file:../C1712/inert.org][negative singleton test]] does not need any
+Kummer conditions at 29.
+
+This statement concerns these direct arguments. The more
+elaborate auxiliary spaces of [[file:../C1705/duality.org][C1705]] use a tensor product
+description of local conditions with trivial ray action.
+That description has not been asserted for a nonsplit prime.
