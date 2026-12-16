@@ -1,0 +1,4 @@
+digraph selected_passages {
+  rankdir=LR;
+  "prop:states" [style=filled, fillcolor="#ffffff", tooltip="complete"];
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "edit-robust-summaries-lean-claims-v1",
+  "reviewer_module": "TavisRudd.Papers.EditRobustSummaries.PaperInterface",
+  "reviewer_modules": [
+    "TavisRudd.Papers.EditRobustSummaries.Combinatorics.Visibility",
+    "TavisRudd.Papers.EditRobustSummaries.PaperFacing.States"
+  ],
+  "terminal_namespace": "TavisRudd.Papers.EditRobustSummaries",
+  "axiom_audit_module": "TavisRudd.Papers.EditRobustSummaries.Verification.AxiomAudit",
+  "claims": [
+    {
+      "manuscript_label": "prop:states",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.cone",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.pred",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.visible",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.top",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.first",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.retained",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.decrease",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.minimal_cell",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.reserve",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.top_visible",
+        "TavisRudd.Papers.EditRobustSummaries.Visibility.thin",
+        "TavisRudd.Papers.EditRobustSummaries.States.hit",
+        "TavisRudd.Papers.EditRobustSummaries.States.equivalent",
+        "TavisRudd.Papers.EditRobustSummaries.States.replay",
+        "TavisRudd.Papers.EditRobustSummaries.States.sequences",
+        "TavisRudd.Papers.EditRobustSummaries.States.legal_sequences",
+        "TavisRudd.Papers.EditRobustSummaries.States.after_edits",
+        "TavisRudd.Papers.EditRobustSummaries.States.states"
+      ],
+      "uses": [],
+      "objects": "A score function on a finite partially ordered set takes natural values. The product grid is a special case. A query is recorded by whether its maximum reaches t for each positive integer t. The top table is represented by threshold counts capped at k+1, as in the proof.",
+      "hypotheses": "Edits are common named overwrites. Repeated writes count separately in a sequence. In a batch only the last value for each distinct cell matters. Scores may be restricted to 0 through S and legal_sequences enforces the same bound on writes. The argument permits k = 0, zero scores and ties.",
+      "conclusion": "Equality after every permitted sequence of at most k writes, equality of the visible scores and equality of the capped threshold tables are equivalent. A function occurs as a visible part precisely when every positive cell is visible.",
+      "proof_route": "Among the first k+1 distinct threshold witnesses in a linear extension, each has at most k earlier predecessors. Alternatively a minimal lost witness has more than k retained predecessors. This preserves the capped counts and all batch tests. At a minimal difference of visible scores, delete the shared predecessors reaching the higher score. That separates both the threshold query and the capped count. A batch can be implemented by writing once per cell.",
+      "cautions": "The j-th largest padded score reaches t > 0 exactly when the capped count is at least j, for 1 ≤ j ≤ k+1. Lean uses this count representation directly. At t = 0 the count depends only on the cone size. The decoding of a padded list and the extraction of a maximum from positive thresholds are mathematical identifications in prose. Lean does not implement a sorting routine or prove the later counting and space bounds.",
+      "statement_digest": "438ad442183e77886ada148d8decc20a5ec50aa51dda9c870ea4ba8ad726b75e",
+      "passage_digest": "f25e576c6d6bfa5facb2642ca858923e126a8e05e72d9caa21f6cb20277f8198",
+      "context_digest": "37904ce6b9da739f71a46ba35d219d5ce38e8a6ba75794511069a6a58f730528",
+      "terminal_digest": "477fe3342cf46e3067cd6cadac8191b5d1dc2120970fd68ee2dfb4e98eea85b6"
+    }
+  ]
+}

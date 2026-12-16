@@ -1,0 +1,18 @@
+TavisRudd.Papers.EditRobustSummaries.States.after_edits: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.States.equivalent: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.States.hit: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.States.legal_sequences: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.States.replay: none
+TavisRudd.Papers.EditRobustSummaries.States.sequences: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.States.states: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.cone: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.decrease: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.first: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.minimal_cell: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.pred: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.reserve: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.retained: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.thin: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.top: propext, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.top_visible: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.EditRobustSummaries.Visibility.visible: propext, Quot.sound
