@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1708
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested pj on C1707.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27cb7-4868-7703-8be7-f8a138704261
+:ADDED: [2026-12-15 Tue 19:38]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 19:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1708 — Generalize the finite-box comparison to monotone identification and empty orthants
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cb7-4868-7703-8be7-f8a025f25087
+:ADDED: [2026-12-15 Tue 19:38]
+:END:
+
+Generalize the finite-box comparison to monotone identification and empty orthants
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cb7-4868-7703-8be7-f89f5af30e05
+:ADDED: [2026-12-15 Tue 19:38]
+:END:
+
+Private notes/C1708 and lifecycle paths. Pin exact quantifiers, prove the transfer or record its obstruction. No manuscript edits.
+
+* TODO Generalize the finite-box comparison to monotone identification and empty orthants
+:PROPERTIES:
+:ID: org:01a27cb7-4868-7703-8be7-f89ee22b28ca
+:ADDED: [2026-12-15 Tue 19:38]
+:END:
+
+Compare [[file:../C1707/audit.org][C1707]] with the original boundary and enumeration results. Test an arbitrary finite chain for rewards and check which bounds are recovered.
