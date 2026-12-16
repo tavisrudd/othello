@@ -97,5 +97,20 @@
   (HTTP 200), accordion order, destinations, returns and the
   visual_accordion.py check. PDF SHA-256
   6ab48b58994fc82333e05b78267a16dcde7677c7ce2f05886c18fb70473243ac.
-- [ ] Export, mirror and release checks remain outside this revision.
-  Repeat on the actual release candidate. Publication belongs to Tavis.
+- [X] Tavis authorized the local export after the working revision.
+  Source fda27e3099e2f1a3e2f5c29cea25206e9560ba9a aligns the deposit
+  description and catalogue with the approved abstract. Both disclosure
+  blocks match the published standard. Zenodo records confirm the concept
+  and first release. The scoped plan and audit found no private references.
+  Both private ledgers and all card research stay outside the export.
+- [X] Verified standalone sym5-fano-selmer c27fd8f28e5f1c8fad6b9afdf8a452ef8d7bc05f
+  with lightweight tag v0.9.0. Export and verify agree on 202 tracked paths
+  and content SHA-256 3f68dcac9bfe8d181132d65286a51976ea0d51ee79e5bdca58bf2e18610e52b1.
+  All 112 supplement entries tracked and checksums verified. Clean before
+  and after make check visual. Ten tests passed, both PDFs match the hashes
+  above and all nine guide images reproduced. Source audit only. No new
+  Lean elaboration or full historical computation replay.
+- [X] Portfolio check passed. README and ABSTRACTS match math-papers-summary
+  2e611199428396b44df066fe7ffffa4e8fe9216d. A note dates the earlier
+  prediction in the separate portfolio guide relative to this proof.
+- [ ] Push, publication and live deployment remain with Tavis.
