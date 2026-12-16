@@ -14,6 +14,45 @@ receive identical guidance.
 - Never run two heavyweight Lake builds in the shared tree. CPU affinity does not isolate memory or
   artifacts, and Lake's configuration lock does not serialize builds.
 
+## New paper companions
+
+- Start each new paper with its own pinned Lean package in
+  `papers/<paper-alias>/lean/`. Keep the toolchain, dependency manifest, reviewer
+  entry points, verification scripts and replay instructions there. Prefer
+  Mathlib alone at first. Extract shared mathematics when a second consumer
+  needs it and the author agrees on the dependency. Preserve established
+  package names and pins when working on earlier papers.
+- Use `TavisRudd.Papers.<PaperName>` as the common namespace and matching
+  directory tree. Use a stable mathematical name in PascalCase for the
+  paper. Put paper-specific deductions in `PaperFacing/` and reusable lemmas
+  in subject modules. Keep a thin, import-only `PaperInterface.lean` as the
+  public entry point. A paper with several sections may split its reviewer
+  interface under `PaperInterface/`. Keep proofs out of the aggregate.
+- Follow the `cubic-stabilization-m1` audit layout. The separate module
+  `TavisRudd.Papers.<PaperName>.Verification.AxiomAudit` imports the public
+  interface and issues a fully qualified `#print axioms` for every reviewer
+  declaration, including auxiliary ones. Compare each result with its
+  recorded list. Audit the entire closure, check elaborated types, then
+  replay from a clean package with the guarded entry points below.
+- Use the manuscript macros and claim audit in
+  `../notes/formal-annotation-conventions.md`. Read it before adoption.
+  Keep the formal record in `lean/verification/`, separate from any
+  computational supplement pinned by the paper. Test both source-only and
+  captured-log modes and include negative controls. A passing source check
+  alone says nothing about kernel elaboration.
+- Prefer explicit hypotheses for external inputs. Tavis permits a temporary
+  imported classical theorem as an axiom when the Lean ecosystem lacks it.
+  Isolate it, cite the precise source and hypotheses, list each dependent
+  terminal and record a replacement plan on the owning card. Include the
+  exact name in the affected axiom lists and disclose the dependence in
+  the coverage record. This permission does not cover the paper's own
+  results, unchecked computations or placeholders.
+- Freeze the revision for a named directed reviewer. Record scope, findings,
+  disposition and recheck on the card before pinning a coverage claim.
+  For a cold read use fresh Astra or Fable with the full journal brief
+  under the parent guide. Follow the Clebsch practice of separating
+  structural proofs, certificate checks and independent replay evidence.
+
 ## Supported entry points
 
 Do not hand-compose `taskset`/`LEAN_NUM_THREADS`/`choom`/Nix/Lake commands.

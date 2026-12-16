@@ -165,6 +165,15 @@ must say which parts have been filled.
 
 ## Adopting the layer in another paper
 
+For new papers use the per-paper package and author namespace in
+`lean/AGENTS.md` under “New paper companions”. Put the six macros in
+`formal-annotations.tex` beside the manuscript. Keep the claim map, formal
+registries, graph, audit baselines, tests and checker together under the
+paper's `lean/verification/`. Keep existing computational manifests at their
+published paths. The paper's `make check` runs the source gate. Compare
+the captured Lean audit output separately. The earlier examples in this
+guide use the established paths of `cubic-stabilization-m1`.
+
 The standalone export copies a paper's directory, so every file the manuscript or
 its gate needs must live inside it. Copy `formal-annotations.tex`, the checker,
 the graph generator, the digest refresher, and both registries into the new
