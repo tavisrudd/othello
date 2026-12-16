@@ -1,0 +1,91 @@
+#+title: C1719 • Orders and orientation coverings • 2026-12-15 • private
+
+Zero works read at full text. Three partial primary reads and one
+secondary-only attribution. This bounded check found a close precursor
+for the maximal-family completion step. None of the passages checked
+supplies the uniform thresholds 36 and 1298 in C1717/five.org and
+C1717/six.org. No public priority inference or ledger change.
+
+* Evidence and adversarial comparison
+:PROPERTIES:
+:ID: org:01a27d06-3fb2-74b3-8ed5-ae42551f3cb1
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+All three primary reads used shared-cache PDF text extractions following
+key lookup and ingest. Comparisons with the C1717 results are my inferences.
+
+- partial. Agnarsson–Felsner–Trotter, published version, key
+  10.1016/S0012-365X(98)00309-4, https://trotter.math.gatech.edu/papers/109.pdf
+  SHA-256 fe161f70facba034a832990c905b693a9a1b181e8afa47e87850c7331ea2571d.
+  §4 introduction immediately before Theorem 4.1, theorem and start of
+  proof, later d+2 comparison. Their arbitrary-part-size construction
+  gives 25 colors at five orders. Their transfer with two extra orders
+  loses two coordinates. Neither argument in these passages lifts the
+  complete-graph values unchanged. OCR of the displayed inequalities is
+  poor, so I use the prose only.
+- secondary only. Hoşten–Morris, journal work cited as [9] by the
+  preceding partial read, §4 before Theorem 4.1. Complete graph limits
+  81 and 2646, as reported there. The cache missed
+  10.1016/S0012-365X(98)00315-X. I did not independently check its proof.
+  In particular the complete graph limits by themselves only test one
+  representative per class.
+- partial. Incidence Posets and Cover Graphs, preprint arXiv:1308.2471v1,
+  https://arxiv.org/pdf/1308.2471
+  SHA-256 b7284c90b69fb753f147c3f221c002291500b6434d103a734ce6a2d839a710c1.
+  §2 Questions 1–2, Theorem 2.2 and following comparison, Theorem 2.3
+  statement. The first bound has unspecified constants. The second gives
+  examples of arbitrarily high chromatic number at dimension ≤4. The
+  quantifier matters. No upper bound on χ of individual realizable
+  graphs follows from the C1717 uniform thresholds.
+- partial. Barnabás Janzer, A note on the orientation covering number,
+  preprint arXiv:2010.04450v1, https://arxiv.org/pdf/2010.04450
+  SHA-256 b40b99d1d8a0f9288fc81ce72a18d910adc58d68db933541831f56517bcb4b61.
+  Abstract, Theorems 1 and 3 statements, proof of Theorem 3. This is
+  the closest overlap in method. Extending the local intersecting
+  systems to maximal families gives a proper coloring because adjacent
+  vertices cannot share a completion. Credit this argument when
+  discussing six.org. The additional demand in six.org is two opposite-parity
+  completions for each repeated class, with disjoint choices across
+  classes. Janzer's condition asks for simultaneous outward orientations
+  of two incident edges. His reverse direction assigns a family by
+  color. That condition does not enforce linear orders, or the incidence
+  test of a vertex against a disjoint edge when the vertex has the
+  same color as one endpoint. Theorem 3 therefore cannot directly
+  substitute for the signed construction.
+
+* Search limits
+:PROPERTIES:
+:ID: org:01a27d06-3fb2-74b3-8ed5-ae41636f39bf
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+OpenAI web search, short response, no recency filter. First up to eight
+returned title/URL rows per query including duplicate hits and PDF
+fragments. Counts below are rows considered, not corpus counts.
+Manual title/URL screen for the incidence extremum, order or orientation
+comparisons, maximal-family parity and repeated parts. For the first
+nine queries I also inspected the first matching snippet fragment per
+row using the case-insensitive expression
+: suitable permut|maximal intersecting|incidence poset|blow.up|2646|self.dual monotone
+The last query resolved the orientation paper. Stop after checking the
+direct extremal source, the chromatic comparison and the orientation
+theorem above. Remaining hits are set-level leads only.
+: 8  "incidence posets" dimension "chromatic number" multipartite Trotter graph 5-colorable
+: 8  "suitable permutations" "maximal intersecting" dimension 2646 1298
+: 8  "incidence poset" "dimension" maximum edges graphs dimension five Agnarsson
+: 8  "suitable permutations" blowups multipartite graph dimension
+: 8  "maximal intersecting families" "suitable" permutations Hoşten Morris graph dimension
+: 8  "maximal intersecting families" "1298" self-dual monotone Boolean functions parity
+: 6  "self-dual" "1298" monotone boolean functions rank distribution 2646 games
+: 8  "3-suitable" "intersecting" permutations scramble orders complete graph Hosten
+: 8  "Hoşten–Morris" orientation covering chromatic number maximal intersecting families dimension graph
+: 1  site:arxiv.org "A note on the orientation covering number"
+
+No citation enumeration. MathSciNet, Google Scholar and zbMATH NOT
+COVERED in this slice. No transfer to unexamined published versions.
+The suitable-permutation and parity queries had considerable noise.
+They leave underdescribed constructions and alternate terminology open.
+
+Output hygiene incident. A preliminary web result type diagnostic
+printed string indices (28140 original tokens). Stopped and excluded
+that attempt, with no saved log available. Replaced by saved web
+responses with source-filtered title and snippet slices above.
