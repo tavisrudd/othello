@@ -1,0 +1,182 @@
+#+title: C1796 · Bloch–Kato priority inventory, 16 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a7dd963a2e6
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+Zero sources read at full text. This is triage against local release
+tags, with one partial external comparison. No independent novelty
+claim or change to a novelty ledger. No remote deposit verification.
+No new manuscript or DOI is needed for a strategy alone.
+
+My recommendation is to check the 89 specialization first for impact
+and prepare the CM component first if the goal is a short release cycle.
+Keep each result with the example or theorem it sharpens. Recheck all
+inputs before export. The evidence below is private work at e5268a421,
+read in part, with no new numerical replays. Two independent local
+inventories also used partial reads, zero full texts.
+
+* What the tags already contain
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a7c0adaf27a
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+Local tagged TeX and bibliographies agree with the corresponding
+monorepo files in the five checked packages (blob comparison).
+Partial reads of sym5-fano-selmer v0.10.0, README opening and
+sections/06e-companions.tex, and sym5-fano-family v0.11.0,
+sym5_fano_family.tex lines 65–103, 150–189, 1539–1559 and 1799–1816,
+together with C1748/release.org and family-brief.org, establish the
+baseline for this decision. The 176c2 equality at seven, saturated
+summand at 29, transfer at 29 and positive proportion by height on
+the full modular curve already have homes. Do not stamp them a second
+time as new attacks. The recent conditional Lean proofs improve trust.
+They supply no missing arithmetic rank upper bound. The
+commits after the tags for sym5-fano-second-fibre and
+sym5-fano-rigidity do not establish a new TeX result (tag metadata
+and blob comparison only for sym5-fano-rigidity v0.1.2).
+
+* Release candidates in order of mathematical upside
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a7bc15c5715
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+1. sym5-fano-second-fibre v0.4.2, TeX lines 40–101 and 153–171.
+   At u = 3/2, 29 is split multiplicative. The existing interval
+   for the second derivative cannot prove the central zero. The
+   older private argument used three companion values and a
+   biquadratic field. The better question is whether the newer
+   transfer works at 89 with just the imaginary twist −3.
+
+   Partial reads of C1555/field.org (test table), graph/report.org
+   (measurement), graph/preflight.org (integrality), values/report.org
+   (intervals and conditional implication), values/replay.org (arms),
+   C1554/transfer-89.org (disposition and final gates) and
+   C1711/theorem.org (statement, variable range and review boundary).
+   The direct half-trace at 257 gives (191,211) of order 89 in the
+   recorded computation. The −3 enclosure excludes zero. The
+   variable-prime numerical test is satisfied since 88/gcd(88,10)=44
+   and 11 divides 88. The field is unramified at 89. For an inert
+   test, 89 is 2 modulo 3.
+
+   My deduction, conditional on the missing transfer and class checks.
+   A nonzero rational finite class survives quadratic restriction at
+   89. The contrapositive forces the product of the rational and −3
+   factors to vanish. The latter is nonzero, so even sign and the
+   bounded-away-from-zero second derivative force order exactly two.
+   This would remove the 24 and −8 factors from this proof. Check the
+   detector transport into the actual finite group, image, integral
+   period and regulator comparison, special level and local inputs
+   in the new field, then independently replay the necessary enclosures.
+   No claim of an upper bound on the Selmer rank at 89.
+
+2. sym5-fano-family. The new target is a prescribed quadratic field.
+   Partial reads of C1705/z-affine.org (statement and genus argument),
+   z-linear.org (opening), all-conics.org (claims, sign argument
+   conclusion and lines 119–204), 2026-12-15-report.org (beyond the
+   single curve) and C1711/theorem.org (variable range).
+   First prove cofinite primitivity after common division on the
+   z-line, giving a saturated plane over the quadratic field. Density
+   one alone does not restrict to a thin slice. For each fixed negative
+   squarefree D prime to 29, on δ(z)=D t² the sign construction and
+   transfer at 29 target a positive lower proportion by t-height with
+   rational order at least two and a plane over the same fixed field.
+   The two rational eigenspaces are different. No rational rank-two
+   assertion follows. Review the all-D frame argument with the
+   specialization proof. The stronger cofinite product zero on each
+   negative slice, including D divisible by 29, requires variable
+   primes. It does not give cofinite untwisted vanishing. Bundle these
+   results if the stronger comparison clears review.
+
+3. sym5-fano-heights v0.22.1, sections/anchor.tex lines 80–116.
+   Partial reads of C1352/report.org (result, projection and leading
+   term, lines 122–145 and conclusion), report--graph-sum.org
+   (334–354) and verification/README.md (8–22). The tag leaves the
+   summands undetermined by its identities. At z=27 the private
+   computation identifies the graph contraction with +216P in its
+   chosen orientation, giving H₁ = −3240 times the canonical height
+   of P for twice the origin. The shifted elliptic factor has a
+   proposed simple zero and Ω_E H₁/L′(E,1) is rational and nonzero.
+   Recheck the 4356c2 rank and period inputs, projection normalization,
+   sign, and logarithm separation independently. No determination of
+   H₃, H₅, the full height or exact order three follows. This looks
+   closest to a bounded appendix revision.
+
+4. sym5-fano-selmer. Partial reads of C1705/seven.org (opening and
+   common tail) and sections/06e-companions.tex (comparison field and
+   conclusion). The 5 and −165 enclosures complete seven nonidentity
+   twists for Q(√3,√5,√−11). Four pair tests would preserve the
+   integral 29-adic group and analytic order after adjoining this
+   field to suitable common real layers. Recheck the added local
+   support and replay the intervals. Include at next substantive
+   revision. This does not bound growth inside the real tower.
+
+* Hold the independent upper-bound attacks
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a7ad52d91b8
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+Partial reads of C1733/2026-12-16-report.org (ray reduction),
+C1737/2026-12-16-report.org (status and review), three.org (opening)
+and three-review.org (verdict). The proposed degree-840 computation
+for 176c2 at 29 reduces under its local hypotheses to 3+a−r, with
+a the projected ordinary class dimension modulo the incidence norm
+and r the local rank of qualifying principal relations. A certified
+bound a ≤ m and m+1 independent witnesses would suffice. Neither is
+available. This is the clearest independent route to matching the
+saturated plane with a rank upper bound. Keep working privately.
+
+Partial internal triage of C1731, C1733 and C1738 dated report openings
+and obstruction sections. The alternative period approach still needs
+the geometric comparison and an actual nonzero square at 349.
+Local tests and a conditional criterion alone do not justify a release.
+
+* Literature scope and priority boundary
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a798f9b07e8
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+Hao Peng, On the Beilinson–Bloch–Kato conjecture for polarized motives,
+partial, arXiv:2509.18615 v1, cached text Theorems A and B and
+Remark 1.1.1, SHA-256
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+Also checked arXiv abstract/metadata online. Theorem A has a base
+restriction at r=3 and allows exceptional primes. B uses admissible
+places. My inference is that citing these statements alone cannot
+certify 89 here. See C1748/literature.org (partial, opening and P row)
+for the earlier admissibility comparison.
+
+Web search on 2026-12-16, two paired batches, 22 and 12 returned blocks
+including duplicates. Applied /symmetric fifth|Sym\^5|Fricke|4356c2|176c2|Beilinson.Bloch.Kato/i
+to titles, URLs and returned snippets. One bibliographic listing matched
+on a related title. No verdict rests on this screen. Queries verbatim
+
+- Selmer groups symmetric powers elliptic curves class groups torsion fields ray class group symmetric fifth Bloch Kato
+- explicit p descent elliptic curves Schaefer Stoll incidence lines class group Selmer upper bound
+- "symmetric fifth" "Bloch-Kato" elliptic curves Selmer rank central vanishing fifth symmetric powers Peng
+- "Fano" "symmetric fifth" elliptic curve cycles CM Ceresa Selmer heights rank Rudd
+
+No citation graph enumeration. MathSciNet, zbMATH search, Google Scholar
+and independent global priority clearance NOT COVERED. The inventory
+does not establish priority against the literature. No novelty verdict
+changed, so no public surface or ledger was revised.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a280e1-1b48-7165-bcea-4a7897f4b22b
+:ADDED: [2026-12-16 Wed 15:02]
+:END:
+
+ej and tt isolated the smallest useful second-fibre implication. The
+three auxiliary values arise from the earlier field choice. One
+suffices if the new comparison transfers. The remaining uncertainty is
+mathematical applicability at 89. The fixed-field upgrade likewise
+depends on cofinite specialization, since the released density-one
+statement can miss the entire slice. Both are direct audit findings.
+No independent incidental discovery requires a separate entry.

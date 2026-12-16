@@ -218,6 +218,7 @@
 - [2026-12-16 Wed 14:42] [[file:../C1793/index.org][C1793]] — Citation revision verified in authority and clean local mirror. See revision.org for checks, scope and tag.
 - [2026-12-16 Wed 14:42] [[file:../C1794/index.org][C1794]] — Citation revision verified in authority and clean local mirror. See revision.org for checks, scope and tag.
 - [2026-12-16 Wed 14:42] [[file:../C1795/index.org][C1795]] — Citation revision verified in authority and clean local mirror. See revision.org for checks, scope and tag.
+- [2026-12-16 Wed 15:02] [[file:../C1796/index.org][C1796]] — Separate latent Bloch–Kato approaches from stamped results
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
