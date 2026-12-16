@@ -65,10 +65,10 @@ No visual companion. Review and export decisions remain with C1748.
 - [ ] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route
@@ -93,3 +93,50 @@ The workflow, template and five role files come from Tavis's
 `62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
 Their editorial stages complement `papers/style-guide.md`. Existing mandatory
 blocks and mathematical, evidence and release requirements remain in force.
+
+* Assembly and checks • 2026-12-16
+:PROPERTIES:
+:ID: org:01a27ff8-d287-70b3-a928-4c97b1f4d1d5
+:ADDED: [2026-12-16 Wed 10:49]
+:END:
+At eba21536d, thm:central-proportion is Theorem 1.4 and its proof is
+Section 11. The extra 1,282 whitespace tokens (TeX 13,152 to 14,434)
+pay for the new result, direct specialization at 29, two local sign
+calculations, squarefree count and transfer. The title, author,
+README and manuscript protected suffixes are unchanged. The README
+lede, theorem, proof and dependency table match. No new diagram or
+finite computation. The existing three formal selectors cover only
+passages in thm:cofinite and thm:division-degree. All remain untouched.
+The proof of thm:central-proportion has no Lean coverage.
+The matching statement in sym5-fano-selmer/sections/06f-transfer.tex
+is thm:quadratic-transfer. We use only its rational-coefficient
+implication over the imaginary field. Consult [[file:literature.org][the literature record]]
+for Martin and Watkins, Table 6, and transfer comparisons.
+
+Clean builds with the Nix-store TeX Live 2025 environment and
+=make SHELL_ENV= manuscript check= agreed byte for byte, SHA-256
+18e67011cff2b95a798e7ac9945ca2e379693badffa13dde35a03a859b4cd69e.
+The pinned manuscript flake also passed the independent byte check
+with ~nix develop --offline "path:$PWD#manuscript" -c python3 verification/check-manuscript.py~.
+Inspected rendered text, including the proof break at the central
+product on page 25. Combined cold review, priority and export remain
+open. No mirror changes or tags.
+
+* Mystery ledger • ej and tt
+:PROPERTIES:
+:ID: org:01a27ff8-d287-70b3-a928-4c96616912a1
+:ADDED: [2026-12-16 Wed 10:49]
+:END:
+Two simplifications survive the proof check. A finite exceptional set
+is unnecessary because quantitative Hilbert costs o(H²). Removing a
+zero-density set after choosing a sign cannot spoil this count.
+Choosing a prime and a product of two primes in one progression
+flips exactly one Möbius sign while preserving the local conditions.
+The deliberate restriction to two multipliers loses an asymptotic
+fraction calculation inside the original box, irrelevant for the full
+height lower bound. The maximum of both heights is at most 108rX.
+Which reciprocal factor vanishes remains undetermined. Selecting a
+specific one would require additional information, for example
+nonvanishing of the other. These pairs cannot answer the same
+question for rational u because the quadratic parameter is negative.
+No new incidental result.
