@@ -1,0 +1,177 @@
+#+title: C1733 | A common similitude level for every definite eigensystem
+#+date: 2026-12-16
+
+* The statement
+:PROPERTIES:
+:ID: org:01a27f56-9e40-7158-9431-6b2cf0b68455
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Let \(E=\mathbf Q(\sqrt{-3})\), \(k=\mathbf Q(\sqrt5)\),
+\(F=kE\). Write U for restriction of scalars from k of the
+unitary group of the definite six-space \(\langle 1^5,11\rangle\)
+and G for its unitary similitude group with a single rational
+multiplier \(\mu\), so \(U=\ker\mu\). Use the full ambient level
+K of [[file:../C1731/recipe.org][the corrected test]] before projecting to a dyadic character.
+Set \(S=\{2,3,5,11\}\) as rational primes.
+
+Every automorphic representation of U in the definite function
+space at K is obtained in the restriction of some discrete
+automorphic representation of G trivial at infinity, with
+vectors at one common compact level hyperspecial outside S.
+More precisely restriction to U followed by orthogonal
+projection onto the given U-summand is nonzero on the lifted
+summand, even on the specified compact invariants. This suffices
+for every good Hecke operator simultaneously. No choice of a
+global extension of a central character of U is required.
+
+* Extension at finite level
+:PROPERTIES:
+:ID: org:01a27f56-9e40-7158-9431-6b2b418288cc
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+For \(p\notin S\) take
+\[
+        \widetilde K_p=K_p\,(\mathcal O_E\otimes\mathbf Z_p)^\times,
+\]
+using central scalar multiplication. This is the full
+similitude stabilizer of the lattice with unit multiplier.
+Indeed local norms from E surject onto rational units by
+étaleness and unramified norm surjectivity. The latter also
+follows by the finite-field norm and successive residue traces
+on the higher unit filtration. The scalar units of norm one
+belong to \(K_p\). The stabilizer is hyperspecial by the
+unimodular model, which becomes a product of general linear
+groups with a multiplier torus over an unramified splitting
+ring. A transported frame at 349 gives the conjugate statement.
+For \(p\in S\) take instead
+\[
+            \widetilde K_p=K_p(1+2p\mathbf Z_p)
+\]
+using rational scalars. Squaring maps the scalar subgroup
+homeomorphically onto an open subgroup of the rational units
+by the local logarithm, hence this compact is open by dividing
+by that section of the multiplier. Its intersection with U is
+exactly \(K_p\), also at 2. Write \(\widetilde K\) for the
+product. At every place its multipliers are units.
+
+There is an injection
+\[
+ U(\mathbf Q)\backslash U(\mathbf A_f)/K
+       \longrightarrow G(\mathbf Q)\backslash G(\mathbf A_f)/
+                                                     \widetilde K.
+\]
+In fact a rational element identifying two source representatives
+must have multiplier a finite unit at all primes and positive
+at infinity by definiteness, hence one. The compact element
+then has multiplier one as well. Extend a function by zero
+off this injection and take it invariant under all of
+\(G(\mathbf R)\).
+
+For clarity, the adelic quotient of G modulo its real split
+center is compact here. One elementary reduction uses the
+surjectivity of \(\mu(G(\mathbf Q))\) onto positive rationals.
+Pair the diagonal entries as two unit pairs and a pair
+\((1,11)\). For \(b=1,11\) and \(d>0\) rational, the equation
+\(N_E(x)+bN_E(y)=d\) is solvable in E by
+[[https://www-fourier.univ-grenoble-alpes.fr/~peters/Books/QuadraticForms/QuadForms.pdf#page=84][Meyer's theorem, Corollary 3.3.4]] applied to the homogenized
+indefinite form of rank five. The fifth coordinate cannot
+vanish on a nonzero rational solution. The two columns
+\((x,y)\), \((-b\bar y,\bar x)\) give the required similitude.
+Thus the finite multipliers can be reduced to units, then to
+finitely many representatives modulo \(\mu(\widetilde K)\).
+For each such representative the remaining quotient is covered
+by the finite class set of the definite U at a conjugate compact.
+At infinity dividing by positive real scalars leaves a compact.
+Consequently the function belongs to the discrete automorphic
+spectrum with trivial real split-center action.
+
+Decompose the extended function into its irreducible automorphic
+summands. Only finitely many terms occur because the compact
+and infinity invariants form a finite-dimensional space.
+Restriction at this level recovers the original function
+exactly. Taking a nonzero vector from any fixed irreducible
+U-summand and projecting back to that summand after restriction,
+some G-summand therefore has nonzero projection. Restriction
+on smooth infinity-invariant vectors at variable finite level
+commutes with right U translation. This also explains the sense
+of restriction used here without any multiplicity-one claim.
+Triviality at infinity follows from having invariants by the
+whole real group and gives degree-zero cohomology for the
+trivial algebraic weight.
+
+* Local compatibility
+:PROPERTIES:
+:ID: org:01a27f56-9e40-7158-9431-6b2ac4126275
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+At every good p and for \(h\in U(\mathbf Q_p)\), the right
+coset representatives in \(K_p h K_p\) also represent
+\(\widetilde K_p h\widetilde K_p\), because the extra factor
+is central and the intersection is exactly \(K_p\).
+With compact masses one these Hecke actions therefore commute
+with restriction. The nonzero projected vector has both
+sets of Hecke eigenvalues, the same equality holding for
+all good places on a single G-summand.
+
+In particular, when p splits completely in F, choose a branch
+of E and both places of k. In these coordinates G is
+\(\mathbf Q_p^\times\times\mathrm{GL}_6(\mathbf Q_p)^2\)
+and U is the last two factors, by retaining the multiplier
+and the matrices at the chosen E branch. Thus restriction
+keeps both general linear Satake systems without twisting.
+The opposite branch acts by the contragredient on U, since
+its matrix is the multiplier times the inverse adjoint.
+In the description of split base change as two copies of
+the G representation, this multiplier merely changes the
+character on the multiplier coordinate when one changes
+the branch used for the general linear coordinates.
+
+* Import and its boundary
+:PROPERTIES:
+:ID: org:01a27f56-9e40-7158-9431-6b2986f6e763
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Use [[https://math.berkeley.edu/~swshin/BCofU.pdf][Shin, Theorem 1.1 (i), (iii), (v) and (1.2)–(1.4)]].
+The group has the required rational multiplier and imaginary
+quadratic subfield. The theorem permits the inner form at 11.
+The lifted representation meets its discrete and cohomological
+hypotheses. Thus the general linear transfer over F is
+unramified outside the places above S, with the trivial-weight
+infinitesimal character and the discrete isobaric decomposition
+of that theorem. The completely split coordinates above give
+the required compatibility. This establishes a common
+ramification set only. No bound on local conductors at S,
+identification of bad local parameters, or construction of
+Galois representations is deduced here.
+
+There is a minor issue in reading Shin's proof. The auxiliary
+character in §1.1 extending the quadratic idele character of
+E cannot have *all* ramification at split places, since it
+must ramify over 3. The step (1.10) to (1.11) on the last
+page uses splitting only for the extra primes outside the
+original ramification set. Here no extra primes are necessary.
+Take the residue sign at the unique prime over 3 on integral
+units, trivial on other finite units, and \((z/|z|)^3\) at
+infinity. Their product is trivial on the global units
+\(\mu_6\). Extend trivially across \(E^\times\) by class
+number one of the Eisenstein integers. On rational ideles
+this restricts to the quadratic character of discriminant
+−3, as seen on finite units and real scalars since rational
+class number is one. The group is ramified at 3, since
+inertia there acts by the outer involution on the derived
+root datum. Both cohomological auxiliary primes in Shin's
+proof may be chosen split in E outside S.
+
+For comparison [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu, Appendix D.1,
+proof of Proposition D.1.3]] (cached PDF SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=)
+treats the honest unitary group with auxiliary torus data
+for a cohomology problem. Its use of associated functions
+at the omitted primes does not provide explicit local transfer
+there. The elementary injection above uses definiteness and
+degree zero and does not require that comparison at the bad
+primes.
