@@ -187,3 +187,20 @@ Those classes have relative density \(5/(\ell+1)\) in this
 interval by primitive lattice counting. Let the auxiliary
 prime grow after taking upper density. This does not prove
 a cofinite statement on the full interval.
+
+* The mixed sign patterns
+:PROPERTIES:
+:ID: org:01a27cd4-f771-771f-8c3f-db3ed7320387
+:ADDED: [2026-12-15 Tue 20:11]
+:END:
+
+For \(D\ne1\) all four ordered sign patterns occur with positive
+lower proportion. For the two missing patterns, take a consistent
+solution for equal signs on every frame and negate any one of
+its four prescribed radical characters. This is allowed by the
+independent valuation-two choices, without changing the small
+local factors or the determinant-prime ratios. On the two
+incident edges the right side of the pair-product equation
+therefore changes sign. One such edge and its reciprocal give
+both ordered mixed patterns. Bounded height distortion again
+suffices. For \(D=1\) the two signs necessarily agree by isogeny.

@@ -132,3 +132,17 @@ u-line nor an analytic upper bound nor a second independent
 rational class on the winning member. Over the imaginary quadratic
 field the two sign classes are independent and the base-change
 order is at least two on the entire positive-sign subfamily.
+
+* A bound within the square
+:PROPERTIES:
+:ID: org:01a27cd4-f781-7463-8cd1-e54b29d73e8a
+:ADDED: [2026-12-15 Tue 20:11]
+:END:
+
+The other half of the ordered pairs has two negative signs, so
+both factors vanish automatically. The lower limiting proportion
+with a central zero in the direct orientation is therefore at
+least three quarters *within this restricted square*. Every
+unordered pair has total order at least two, giving mean order
+at least one there after the finite exclusions. Neither fraction
+is asserted on the full z-line.
