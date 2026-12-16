@@ -1,5 +1,5 @@
 #+TITLE: Recent advances in mathematics, 2025 to December 2026 (research briefing)
-#+DATE: 2026-12-12
+#+DATE: 2026-12-16
 
 * How to read this briefing
 - Compiled 2026-12-09 from web searches and primary sources (arXiv abstract pages, lab posts,
@@ -8,6 +8,7 @@
 - Updated 2026-12-12 for [[#openai-dec12][OpenAI’s twelve new manuscripts]] and the techniques index.
   See also [[#tensor-proof-search][the proof-search analysis]] and the separate [[#maxwell-sphere-check][physics claim check]].
   Earlier entries retain their original review dates.
+- Updated 2026-12-16 for [[#anadim-information-theory][information theory, connections to our work and attribution]].
 - Status vocabulary used throughout:
   - Claim :: stated by the authors; no proof public, or proof public but unchecked.
   - Machine-checked :: a Lean proof compiles and has been checked by people other than the
@@ -655,6 +656,178 @@ Pointers are to item numbers above.
 - Algebraic geometry of threefolds/fourfolds: S^6 complex threefolds 1.5; cubic fourfolds and
   Kuznetsov's conjecture 2.6 (054); cubic threefolds and intermediate Jacobians: nothing found 4.7.
 - AI search plus formal verification as a method: 1.2, 1.3, 2.4, 2.6, 3.3.
+- Index coding, deletion channels and Gaussian detection: [[#anadim-information-theory][information theory appendix]].
+
+* Appendix · Information theory · anadim (16 December 2026)
+:PROPERTIES:
+:CUSTOM_ID: anadim-information-theory
+:END:
+- Status :: Claim. [[https://github.com/anadim/information-theory][Project]] at [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/README.md#L36-L48][afdd40a (workflow and estimates)]]. Public manuscripts and Lean sources.
+  No independent build, axiom inspection, formal-to-paper comparison or numerical replay here.
+  The account reports about five days and 9,400 agent runs through GitHub Copilot.
+  Waves passed on failed approaches as well as proofs. Several model families contributed.
+- Read depth :: 0 full texts. Partial reads of the pinned abstracts, theorem passages,
+  comparison sections and verification notes linked below. Our deductions are marked separately.
+
+** Four claims to keep distinct
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/paper/paper.tex#L76-L88][Multi-user channels]]. For finite rational channel tables with growing alphabets,
+  the authors rule out a single algorithm guaranteeing even a prescribed fixed positive
+  additive error in bits per use. Examples include private-message sum capacity for
+  [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/broadcast-channel/manuscript/paper.tex#L45-L57][two-receiver broadcast]] and single-message relay capacity. The quantifier over tables
+  matters. This leaves room for useful guarantees on restricted families.
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L55-L80][Noiseless directed single-unicast index coding]]. Even given an integer lower bound k,
+  deciding whether the asymptotic broadcast rate β equals k is claimed undecidable.
+  Equality cases are claimed not computably enumerable even for each fixed k ≥ 6 with both the
+  acyclic and polymatroid lower bounds equal to k. There is no promised separation above k
+  here. The fixed-error conclusion in the preceding item needs a different argument.
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/deletion-channel/paper/paper.tex#L76-L109][Binary deletion channel]]. For independent deletion probability 0 < d < 1, the
+  claimed capacity intervals have half-width below 0.006811407 bits per input bit.
+  At d = 1/2 they give 0.115623 ≤ C(d) ≤ 0.120063. [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/deletion-channel/README.md#L151-L168][Verification split]] between
+  finite reverse-window upper certificates, explicit input processes for lower bounds
+  and separate Lean results, including infinite Hankel rank for stationary optimizers.
+  The sharp numerical table requires its own replay.
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/mimo-ml-detection/paper/paper.tex#L71-L99][Gaussian sign detection]]. For y = √(ρ/n) Hx + w with uniform signs and independent
+  standard Gaussian matrix and noise entries, one detector reportedly attains both
+  optimal ensemble risks to relative error o(1), uniformly over ρ > 0 as n grows.
+  The benchmarks are posterior majority for bit errors and joint ML for block errors.
+  [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/mimo-ml-detection/README.md#L60-L68][Arithmetic and formal scope]]. Expected work O(n² log n), worst case O_ε(n^{11/4+ε})
+  with fast matrix products. The reported risk theorem and the work theorem have
+  different hypotheses. The latter retains a multiplication cost assumption.
+
+** What we can use, in order (our deductions)
+*** 1. Build optimal broadcasts from a coefficient port
+[[file:../papers/repair-prices/reconstruction.tex::102][repair-prices, visible circuits]] recovers the circuits of the visible column list from
+one full port. Remove loops and coloops as in [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L357-L362][their reduction]]. For the nonempty remainder
+write m for its size and r for its rank. For each circuit C and e in C, demand Z_e
+given the other messages in C. These are exactly the minimal scalar helper sets for e.
+Thus the port determines both [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L821-L863][their groupcast G_M and single-unicast U_M]] and,
+under the representability promise, their optimal rates m−r and 2m−r.
+
+With [[file:../papers/repair-prices/reconstruction.tex::135][coefficient maps]] we can actually send the symbols. Fix one minimal repair A₀.
+Take a basis of the span of the columns of X_A − X_{A₀} over all A, restricting
+the dependency space to vectors supported on the retained sites before taking the basis.
+Pairwise differences telescope, so this gives all m−r independent relations.
+Broadcast their dot products with Z. Each receiver forms its circuit equation and
+solves for Z_e. For U_M additionally broadcast Z_e − ∑_{C∋e} T_{e,C} for each e.
+A receiver knowing all shares gets Z_e. A share receiver recovers Z_e by its circuit
+and subtracts the other shares. Optimality follows since a basis determines every
+coordinate in a storage set, then by [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L534-L553][storage duality]] and the authors’ m-symbol shift.
+The linear construction uses the representing field. See [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L1727-L1748][their rate conventions]].
+
+Example over F₂. With columns u,v,u+v for independent u,v and target u the repairs
+are {1} and {2,3}. Their difference gives the single transmission Z₁+Z₂+Z₃.
+Three extra differences give the four transmissions for the six-message unicast graph.
+
+How many coefficient maps suffice?
+The exact check for this construction is whether their anchored differences span the
+required dependency space. Each further map adds at most dim(target) dimensions.
+For a scalar target with no removed sites, m−r+1 maps always suffice and are necessary
+for this check, by extracting a basis. For larger targets the dimension bound can be loose.
+Take b_i ≥ 2 copies of each coordinate vector and the whole space as target.
+A minimal repair picks one copy per class. Every copy must occur to span the
+within-class differences, and cycling through each class in parallel suffices
+since each column of a map isolates one class. Thus exactly max b_i maps suffice,
+where dimension counting gives only the rounded-up mean class size. Next test
+whether restrictions to subsets of sites explain the entire gap for general ports.
+Count maps separately from listing circuits, which can itself take exponential space.
+
+*** 2. Test a candidate on fresh Gaussian rows
+Take n ≥ 3. Fix a sign guess s independently of the validation rows. Write a = √(ρ/n),
+r = y − aHs, R = ‖r‖ and Z = diag(s) Hᵀr/R on those rows. If s = x, r is pure
+noise. Conditional on r the n entries of Z are independent standard normals.
+Thus [[file:../papers/skewness-distribution/README.md][skewness-distribution]] gives an exact signed-skewness null,
+even after observing R. This averages over the fresh design. Fixing H or selecting
+s on those same rows loses the argument.
+
+There is a Bayesian reason to test this statistic. For a uniform k-subset S of
+errors independent of the validation design, r = w − 2a∑_{i∈S} s_i H_i.
+Conditional on r and S, Gaussian regression gives Z mean −2aR 1_S/D and covariance
+I − 4a² 1_S 1_Sᵀ/D, where D = 1 + 4a²k. Centre Z, write the result as LU
+with U a unit vector, and condition on R,L. On the centred sphere the likelihood
+relative to uniform is proportional to the average over S of
+\[
+ \exp\{(-2aRL t_S-2a^2L^2 t_S^2)/(1+4a^2 k^2/n)\},\qquad
+ t_S=\sum_{i\in S} U_i .
+\]
+Indeed the centred indicator has squared length k−k²/n, giving the denominator
+by rank-one inversion. The first two moments of t_S are direction independent.
+Expanding the cube by distinct indices gives
+\[
+ E_S t_S^3=\frac{k(n-k)(n-2k)}{n(n-1)(n-2)}\sum_i U_i^3 .
+\]
+So the first possible directional term for small a at fixed R,L is
+\((-2aL)^3(R^3-3R)E_S t_S^3/6\). Its sign can reverse with R and it vanishes at
+k = n/2. Compare conditional power against the exact mixture for k = 1, where
+only n terms are needed, then against a residual-only test at equal false alarm.
+Any claim of better decoding would also have to charge for the held-out rows.
+
+*** 3. Keep the other comparisons narrow
+- [[file:../papers/compositional-recovery/README.md][compositional-recovery]] distinguishes using outside helpers from needing them
+  for a fixed code. Apply its separating functional to certify which side information
+  can be dropped in a given linear realization. Optimizing across all block lengths
+  and nonlinear storage sets is a separate question.
+- [[file:work-summary-results-snapshot.md::2757][Our erasure reliability]] knows which positions survived. Deletion hides their
+  positions. A useful experiment would compare the same short input process with
+  and without the surviving indices, keeping the normalization per input bit.
+- [[file:../papers/cycle-power-cusps/README.md::57][cycle-power-cusps]] controls theta. [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L459-L474][Their discussion of long messages]] explains the
+  danger of identifying the sequence of confusion graphs with ordinary powers.
+
+** Attribution check · 16 December
+No correction or contact indicated by the passages compared. The main attribution
+risk is in how we describe the combination. [[file:../papers/repair-prices/reconstruction.tex::90][repair-prices]] (15 December) already
+credits Lehman for support reconstruction. Its coefficient identity supplies the
+encoder above. [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L441-L458][The index-coding authors]] credit earlier storage duality and matroid
+reductions and specify their exact shift. Neither direction of that comparison
+requires the other paper’s distinctive theorem. Credit their instances and shift
+in any write-up. The Gaussian calculation here applies [[file:../papers/skewness-distribution/README.md][skewness-distribution]]
+(12 December) to their model. The stated detector guarantees concern risks, while our result
+reconstructs a density. Publication dates alone cannot establish dependence.
+
+
+*** Coverage and provenance
+Targeted comparison of public statements, not a field-wide priority search.
+Local partial reads at bef831f6f7ea include the linked propositions, README summaries
+and the reliability subsection. The snapshot and papers/summary/ABSTRACTS.md were
+also searched for =index[- ]cod|network cod|deletion channel|MIMO|interference channel|broadcast channel|almost.entropic|storage capacity|relay channel|Hankel rank|matroid port= (case insensitive).
+The unrelated Hankel-rank observation at snapshot line 2510 concerns a failed
+sparsity heuristic. The 8 paper.tex files, 13 bibliographies and 4 README files
+below were screened case insensitively for
+=Rudd\b|repair-prices|skewness-distribution|compositional-recovery|tavisrudd|2524596[67]|2205190[34]|2511267[12]=
+(zero matches). This only checks explicit references. The attribution assessment
+rests on comparing mathematical statements. No independent search of citation
+graphs, private drafts or earlier revisions.
+
+Retrieved via raw GitHub at the pinned commit. SHA-256 manifest for the source
+screen follows. Paths are relative to the shared lit-search cache directory
+=github/anadim-information-theory/afdd40a1ec3bff310383716546e023a02926839b/=.
+Only linked passages were read beyond the mechanical screen.
+#+begin_example
+f185e4f9d86d0564db921d56517ca28b867bc66370628a3dde780d6034475cfd  README.md
+417a6c6959acdc4663e4dfb0510f14485945c90759698d2088caf322138a71ad  deletion-channel/README.md
+401f0a9c04b8d0b7d1ba0cea9fdeebd314068c7790e36c7b5b772c189c8980f2  deletion-channel/paper/paper.bib
+f89df90477adf242e0701bff158505ae3698944fe3b590c4a04d3bd51de62264  deletion-channel/paper/paper.tex
+20aa29a9e3ac3a41288d87bfd1e569cb4f2759fcac5f4727a0027fe42df5bc1a  mimo-ml-detection/README.md
+09b4311d6bd6f893e0e641af0fa263e2129aed159f3eb557c289b46a3a4c204c  mimo-ml-detection/paper/paper.bib
+6c0e6100832024045f9bc3363f9521fd135a9e798d56848493f8c28e0570db8e  mimo-ml-detection/paper/paper.tex
+6f0fe4ad32e786d4ffb246de3bea650fd290f1e0b4cf95429d2d240856f886f8  multi-user-channels/README.md
+c11114fa0a482a27a55083486ed40eed0e9ef7ac22eae16ea4fed53e9bccab32  multi-user-channels/broadcast-channel/manuscript/paper.bib
+f761ebcecb4f926f744301e5b2d655f0d15105799db80d58303c4d638d8b99f3  multi-user-channels/broadcast-channel/manuscript/paper.tex
+4b3f3adf22c99ab22547c121fd1100eec544bfd6a8927da5ae4ae2db1075327c  multi-user-channels/broadcast-channel/manuscript/references.bib
+81736f5ed6ee721c9eb1c71e5b79216c0022d875eaccbbc25c1987e4af763b37  multi-user-channels/index-coding/manuscript/paper.bib
+91e0fe4c4fc0ed3b107c696ce1bafc9df679b9ecee93e5c002ffcec9c770cbc7  multi-user-channels/index-coding/manuscript/paper.tex
+18e2a31ce4861053107ad95c8d595331d167f9b68886c3f8ed2defe209291a44  multi-user-channels/index-coding/manuscript/references.bib
+aef5d658eae6cd3cef3c6c10c485b359f34a2f098b6480a0b39757c99decf0f8  multi-user-channels/interference-channel/manuscript/paper.bib
+b352f9cc46221a84cc3ee8528b6e7a55ca9e833a7441ba1409f2c388f58417eb  multi-user-channels/interference-channel/manuscript/paper.tex
+58357b09a5584e79362a9e2bab4aea1d88227852e5438cf7a3f334329f02d5f7  multi-user-channels/interference-channel/manuscript/references.bib
+060ae79af08563ec78288e374fc9d731cf370378bcdf149b010083e07c101775  multi-user-channels/network-coding/manuscript/paper.bib
+994b7aea142cbea9f0c85ca6c3296e08447c260e2e3dd0fafd76d2014b8f7c4b  multi-user-channels/network-coding/manuscript/paper.tex
+f36d63bd02d5b62d011854ffedcc80176aea9c0ae805be043f6927f136174038  multi-user-channels/network-coding/manuscript/references.bib
+35ea861c54ec7252347d048207ae90afd2bd0dd7fcdd2982a47d9ae102c5f5a0  multi-user-channels/paper/paper.bib
+c1ed81955a6c07dc61c787973eaa6c94026c4818c69cfc99d5561daed9f412c9  multi-user-channels/paper/paper.tex
+3227c8cf37acad6d73eb45f7fe7deb4b36ce567577484b100bbb5350aedd4bb5  multi-user-channels/relay-channel/manuscript/paper.bib
+3d1f8765d98fa7dd6f560f5db3f34388495ddade58fb6232d6378e2daf4246f3  multi-user-channels/relay-channel/manuscript/paper.tex
+b63afed9af927128f2a9aace00fe392641f19c43065053e5669ed17bf9053924  multi-user-channels/relay-channel/manuscript/references.bib
+#+end_example
 
 * Appendix · Quantizing gravity on intersecting null cones
 :PROPERTIES:
