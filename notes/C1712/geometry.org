@@ -1,0 +1,415 @@
+#+title: C1712 | From the common norm primitive to the singleton Frobenius
+#+date: 2026-12-15
+
+* Statement and order of choices
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-796803342e29
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Use the product before projection in [[file:../C1705/resultant.org][the reciprocal resultant]]
+and the global and transport conventions of [[file:../C1705/marks.org][the marked test]].
+Write \(p=29,\ \kappa=\mathbf F_p\). Work at residual precision
+with a finite coefficient algebra killed by p as in the product
+argument, allowing the final additive projection to \(\kappa\).
+Let X be the product of the actual unitary varieties of dimensions
+five and six, over F, with raised level at w. Denote the retained
+summand of \(H^{11}(X_{\bar F},\Lambda(6))\) by W and the common
+Galois map on it by \(\lambda:W\to M\), where M is the residual
+quintic. Use the concentration, split correspondence calculation
+and norm inputs of =sym5-fano-selmer= and C1699.
+
+Fix w and its levels *first*. Choose the two mutually splitting
+marks outside a finite set for these levels, and use the first
+mark, over Q, for the comparison. One can fix the second mark
+first, then exclude finitely many further primes when choosing
+the first. This order suffices for the affine prescriptions.
+For example if w detects a member of the known rational plane,
+choose the second marked row independent of the w-row and the
+first independent of the second. There is no uniform spreading
+claim over all moving levels in this proof.
+
+Let \(P=P_1\) be the unshifted Hecke norm at Q, with the
+*original* choice of split branches in its two operator algebras.
+Write \(H_i\) for their positive monic polynomials as in
+=resultant.org=. Choose any expression
+\[
+ P= A H_0(X_0)+B H_1(X_1)+(X_0X_1-1)D
+                                                        \tag{G1}
+\]
+in Laurent variables over those algebras modulo p. This exists
+by the substitution kernel in that note. The second norm is
+\(P_2\). At each mark \(\lambda P_i=0\) on W by the product
+argument, without a scalar Hecke action on W.
+
+At the chosen place v over Q write \(\Phi_i\) for geometric
+Frobenius on factor i with the other factor untouched. At its
+CM conjugate use the *inverse* of geometric Frobenius on each
+factor instead. These endomorphisms on W are defined by
+Künneth and the unramified action, with the twists immaterial
+since \(Q=1\bmod p\). Put \(\Phi=\Phi_0\Phi_1\). Use a lift
+of this same total Frobenius convention in the decomposition
+group. For the second-mark singleton let \(u_b\) be the W-valued
+unramified Abel–Jacobi coordinate of its b-th translate at this
+Frobenius, defined modulo \((\Phi-1)W\). Index the translates by
+\(\gamma_b^{-1}\) as dictated by the cocycle in (*) of =marks.org=.
+In the notation of the origin-free calculation there, the answer is
+\[
+ \boxed{\quad R_b=\lambda D(\Phi_0,\Phi_1)u_b,\qquad
+       z(\tau)=-\lambda D(\Phi_0,\Phi_1)\sum_b b\,u_b .\quad}       \tag{G2}
+\]
+Use the same edge sign for the singleton and the double graph.
+When using geometric Frobenius in the definition of \(u_b\)
+on *both* branches, insert a minus on the conjugate branch,
+keeping the inverse arguments of D there. The positive projection
+still requires both transported tame values. In particular (G2)
+does not assert that the two contributions add.
+
+The proof below takes place on complements with supports. An
+operator equality only on W would not imply (G2).
+
+* Integral descent of the split cycle relation
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-79670f6d52b4
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+At fixed w take the refinement at both ranks used in
+=06b-packets.tex:319–437=. At each rank the auxiliary fine
+PEL space maps to the actual unitary variety by forgetting the
+torus factor and refining the unitary level in the source.
+The canonical-model product with the torus is important here.
+The map \(\pi:X'\to X_i\) is finite étale over F, of positive
+constant degree by the coset description at neat levels.
+Spread these fixed proper smooth spaces, maps, auxiliary torus
+sets and product identifications, as well as the fixed fine
+moduli data of that proof, outside finitely many primes. We
+can also spread any fixed finite set of away correspondences
+needed to represent the projector below. At v and its conjugate
+all residue fields downstairs are \(\mathbf F_Q\).
+
+For clarity, finite correspondences here have both projections
+finite on their support. Use the cycle of the generic span with
+degrees included. Take closures and specializations at Q. The
+following details ensure that the output is an identity of
+actual cycles.
+
+1. On the fine space the lifted positive minuscule with the
+   correcting torus translation is \(C_j\) of the packet proof.
+   Its closure is finite above the source by the subgroup
+   argument there. The same finiteness holds above the other
+   end. Indeed the polarized adjoint isogeny in the reverse
+   direction has composite multiplication by Q and the same
+   polarization multiplier Q. Its possible kernels again
+   consist of a subgroup of the one-dimensional distinguished
+   divisible group killed by Q, its annihilator on the dual,
+   and prescribed extreme kernels on the other pairs.
+   Over an algebraically closed field the reduced part has
+   finitely many choices and the connected part is cut out
+   in a formal line, with at most one ideal of each colength.
+   A kernel determines the quotient and transported data,
+   with the reverse prime-to-Q marking given by the inverse
+   transport times Q. These descriptions persist at limits by
+   good reduction of the abelian schemes and extension of
+   isogenies over traits. Proper quasi-finite projections are
+   finite. The case \(C_0\) changes just the torus index.
+   Opposite operators follow by transposition. The actual
+   closures downstairs are finite on both sides as well:
+   their supports are the proper images of the fine ones,
+   and each point has only finitely many lifts and endpoints.
+2. Composition and specialization commute here *as cycles*.
+   In a triple product intersect the two pulled-back supports
+   over the middle factor. Finiteness bounds the dimension
+   in either fibre by the dimension of one space. Thus the
+   proper intersection formula for specialization (equivalently
+   refined diagonal pullback commuting with the fibre Cartier
+   pullback) gives equality in the Chow group **on that
+   intersection** in top dimension. This group is free on
+   the top components. Proper projection preserves the cycle
+   identity. The same argument applies to a product of spans.
+   In particular the specialized spherical operators commute
+   and the central top operator still has its inverse. The
+   generic spherical equalities used here count spans on the
+   finite étale tower and already hold as pushforward cycles.
+3. Write operators in the pullback convention, so the graph of
+   an endomorphism acts by its pullback. On the generic fibre
+   the identities \(C_j\pi^*=\pi^*U_j,\ C_0\pi^*=\pi^*\)
+   hold as correspondences. Indeed forgetting the torus
+   discards the correction and the Q-cosets on the two levels
+   agree since the refinement is away from Q. They therefore
+   specialize by step 2. For the Q-power Frobenius morphism
+   f the identity \(f'^*\pi^*=\pi^* f^*\) is automatic over
+   \(\mathbf F_Q\). Thus the integral alternating path-cycle
+   cancellation on the fine space in the packet proof, composed
+   with \(\pi^*\), gives
+   \[
+       \pi^*\sum_{j=0}^N(-1)^j Q^{\binom j2} U_j(f^*)^{N-j}=0 .
+   \]
+   The cancellation used there is at geometric generic points
+   of each source component with the branch lengths included.
+   Finite projections and the dimension of the cycles make
+   this a cycle identity. Compose with \(\pi_*\) and cancel
+   \(\deg\pi\) in the **free abelian group of cycles**, before
+   reducing coefficients. This uses no integral cohomological
+   trace splitting. It applies separately at ranks N = 6,7.
+
+Conjugating the reflex place interchanges the selected and dual
+split factors. In the original GL coordinates the inverse
+transpose sends a positive minuscule to the opposite one,
+\(U_j^-=U_{N-j}^+/(U_N^+)\), by a central translation. The
+same argument there gives the polynomial for the opposite
+operators on geometric Frobenius. Equivalently the positive
+polynomial kills its inverse by reversing the coefficients.
+Frobenius pullback is invertible here, either by universal
+homeomorphism or by the transposed correspondence divided
+by the degree, a Q-power. In this paragraph and below all
+polynomial conclusions after dropping Q-powers are modulo p.
+
+* The open cohomology carrying the common trivialization
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-7966ba7777ba
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+For a smooth geometric fibre X (generic or special) set
+\[
+  \mathcal L(X)=\varinjlim_{\dim Y\le5}
+                       H^{11}(X\setminus Y,\Lambda(6)).
+\]
+Localization and purity give an exact sequence
+\[
+ 0\longrightarrow H^{11}(X,\Lambda(6))
+ \longrightarrow\mathcal L(X)\xrightarrow{\partial}
+ Z^6(X)\otimes\Lambda\longrightarrow H^{12}(X,\Lambda(6)).
+                                                        \tag{G3}
+\]
+Here the superscript on Z is codimension. Indeed support
+cohomology is zero below 12, and in degree 12 records precisely
+the fundamental classes of codimension-six components. Remove
+a closed subset of codimension at least seven to make those
+components regular and disjoint. Its support groups vanish
+through degree 13 by purity and stratification. This also
+explains why replacing the group of cycles by Chow classes
+would lose the comparison.
+
+A correspondence finite on both sides acts on (G3). If the
+input omits Y, omit on the output the image of Y through
+the span, still of dimension at most five. Use pullback to
+the product, cup with the supported correspondence class,
+and proper trace to the output. More explicitly, over this
+output open the correspondence support misses the removed
+input, so excision extends the supported cup across the
+removed input before applying trace. This construction
+commutes with the boundary by localization and the supported
+cycle class rules. For composition one can shrink the output
+to avoid the union of the omitted sets along all intermediate
+paths. The projection formula, base change and cup on the
+triple product then give the supported class of the composed
+cycle as in step 2. In particular an equality of cycles
+acts identically on this limit even when the terms have
+different supports. These rules use the ordinary cycle class
+with supports, including compatibility with proper trace,
+proper intersections and restriction to a Cartier fibre.
+
+On the special product apply each rank correspondence times
+the identity on the other rank. Partial Frobenius pullbacks
+commute with the spherical actions. For example, on one
+rank conjugating a correspondence by Frobenius and its
+inverse amounts, in one orientation, to pushing the cycle
+forward by simultaneous Frobenius on both factors divided
+by \(Q^{\dim X_i}\). This permutes components by field
+conjugation with that common inseparable multiplicity, fixing
+the cycle defined over \(\mathbf F_Q\). Operators on different
+factors commute by the product rule. On the limit the product
+of the two partial pullbacks is the action of geometric
+Frobenius. Indeed absolute Frobenius factors as relative
+Q-power Frobenius and arithmetic action on the base field.
+Absolute Frobenius acts trivially on constant étale
+coefficients, and the twist contributes a trivial Q-power
+modulo p. For an open defined over an extension this compares
+it with its transported open, exactly as required in the
+limit. It follows that on the entire special \(\mathcal L\)
+\[
+                        P=D(\Phi_0,\Phi_1)(\Phi-1).            \tag{G4}
+\]
+
+Here are details of the specialization used to enter (G4).
+Take the strict trait at the chosen branch and allow finite
+extensions, including the ramified ray field. Use horizontal
+closed supports obtained by closing the generic cycles in the
+smooth proper product. Every irreducible closure is flat over
+the trait and the special support has dimension at most
+five. The analogue of (G3) on the total space with those
+supports uses the free group on the horizontal components.
+This follows by the same purity argument on the regular
+total space. In particular there is no path ambiguity with
+support in degree eleven. Absolute degrees eleven and twelve
+on the strict trait identify with both geometric fibres by
+proper and smooth base change. The supported classes restrict
+to the specialized cycles with multiplicities by Cartier
+pullback. Thus a geometric generic lift in (G3) of a cycle
+with vanishing absolute class can be represented over the
+strict trait after defining its components there. First
+lift the closed-up cycle by vanishing of its absolute class,
+then correct the result by the unique difference in absolute
+degree eleven. This proves existence and uniqueness in the
+limit, also after further extensions. Consequently the lift
+specializes compatibly with inertia and Frobenius. These
+statements require no base change theorem for the open
+complement itself.
+
+The same specialization respects every horizontal span just
+used. Apply the supported cup and trace construction on the
+total product over the trait. Proper base change for the
+projection and the compatibility of the cycle class with
+specialization identify the two fibre maps. Finiteness on
+both sides guarantees the new omitted supports satisfy the
+same bounds. If necessary enlarge them by special subsets
+of total codimension at least seven, which do not change
+the total groups in the relevant degrees. In particular the
+specialization obtained in this way on absolute classes is
+the ordinary smooth proper identification. No choice of
+a homotopy for a Hecke zero on absolute cohomology is made.
+
+* Computing the primitive
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-79654c60f3ab
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Choose one finite linear combination e of away Hecke operators
+whose action on absolute degrees eleven and twelve is the
+specified projector onto W and zero, respectively. Indeed the
+finite simultaneous Hecke image has the localization idempotent
+and the selected degree twelve is zero by concentration.
+Use the abstract localization away from the fixed bad places
+and, if needed, the finitely many exceptional primes for the
+given moving level. Represent e before choosing the marks,
+excluding its finite support from them. Fixed away Hecke spans
+spread with finite projections after a further finite exclusion.
+No idempotence on cycles or on \(\mathcal L\) is asserted.
+One can project the absolute group to W by e and extend
+\(\lambda\) by zero on the complementary summand. Below write
+\(\lambda e\) for this map. All partial Frobenii and marked
+operators preserve the summand. Indeed the projector operators
+are factorwise and commute on absolute cohomology with each
+factor's Galois action and the spherical operators.
+
+Write Y for the full graph of label zero and C for the
+second-mark singleton. Lift eY to L in (G3). The cocycle
+\(g\mapsto gL-L\) on the ray field is absolute, and after
+projection it gives the edge class of the pushed graph,
+up to the single boundary sign. To see this, pull the
+localization sequence back along the invariant supported
+class of eY. Its connecting cocycle is the obstruction to
+an invariant lift. In a cochain cone the supported class in
+degree 12 is represented by the boundary of the open lift.
+Applying the Galois differential to that lift gives its
+difference cocycle in degree 11, precisely the first
+Hochschild--Serre edge of the absolute cycle class with the
+chosen sign. Equivalently truncate the localization triangle
+in these two degrees and use that the supported complex has
+no lower cohomology. The arithmetic supported class is
+uniquely determined by its geometric degree 12 for the same
+reason. Projection onto W after applying e gives the original
+localized edge, since e acts there by the identity. This
+uses the identical convention for the singleton.
+
+Set \(L_{a,b}=\tau^{-a}\gamma_b^{-1}L\) and let \(C_b\)
+now denote the translate \(\gamma_b^{-1}C\). Choose any
+geometric lift \(J_b\) of \(eC_b\). The norm equality
+of [[file:../C1699/norm.org][C1699]] is an equality of cycles, with no shift by mutual
+splitting. Since the fixed away operators commute with P
+already on cycles,
+\[
+                  m'_b=\sum_a L_{a,b}-P J_b
+                               \in H^{11}(X_{\bar F},\Lambda(6)).
+\]
+For \(g\in G_Z\), take \(gm'_b-m'_b\) and apply \(\lambda e\).
+The second term contributes zero since \(gJ_b-J_b\) is
+absolute and \(\lambda P=0\) on W. The first gives precisely
+the row of conjugate cocycles in =marks.org= since the lifts
+of the labels act trivially on M. Therefore
+\(m_b=\lambda e m'_b\) is the unique norm primitive there.
+Changing \(J_b\) adds a killed term. Changing L adds p copies
+of the same projected absolute class to the row, hence zero.
+
+Specialize this absolute difference using the same trait for
+all a. Inertia fixes the geometric special fibre pointwise
+and acts trivially on the coefficients. The specialized
+\(L_{a,b}\) coincide for fixed b, so their sum is zero.
+By (G4) one obtains
+\[
+     m_b=-\lambda e\,D(\Phi_0,\Phi_1)(\Phi-1)J_{b,s}.
+\]
+Here \(J_{b,s}\) is the specialized lift. The second label
+splits at v so \((\Phi-1)J_{b,s}\) is absolute. Its projection
+to W represents \(u_b\) by the specialization compatibility
+and the same connecting cocycle formula. Thus \(\lambda e\)
+has never been applied to a nonabsolute class. The formula
+for \(R_b=-m_b\) and the mixed row follows.
+
+* Independence and the remaining test
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-7964e7018ad0
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Since \(\lambda D(\Phi-1)=\lambda P=0\) on W, the map
+\(\lambda D\) factors through the finite local coordinate
+\(W/(\Phi-1)W\). Its image consists of fixed vectors in M
+by equivariance for total Frobenius. Inverting the total
+Frobenius representative replaces the coordinate by
+\(-\Phi^{-1}u_b\), equal to \(-u_b\) in this quotient.
+Different division expressions in (G1) give the same value
+on the actual class by the absolute difference calculation.
+
+For clarity the b-indexed coordinates can be taken at a
+single chosen decomposition group by restricting all the
+translated singletons. Equivalently transport from the
+different primes of the singleton field with the same lifts.
+Changing a lift by a singleton Galois element changes a
+cocycle representative by a coboundary after the usual
+transport on W, by the cocycle rule. Changing the starting
+prime rotates the b-indices after transport. The resulting
+change in the weighted sum modulo \((\Phi-1)W\) is a scalar
+multiple of the unweighted sum. This sum is the finite
+coordinate of \(P_2\) applied to the unmarked class, by
+the second norm identity. One may lift the local Frobenius
+in the kernel of both labels by mutual splitting and adjusting
+by inertia at the first mark. The unweighted identity then
+applies directly on restriction to \(G_Z\). On W the second
+Hecke operator commutes with D since it is assembled from
+Galois-equivariant factorwise correspondences at a different
+prime. Therefore \(\lambda D P_2=\lambda P_2 D=0\).
+This proves independence of the starting prime for the
+*projected weighted row*. Neither independent choices of
+bases in W at the different primes nor an untransported
+comparison of vectors in differently based fibres is intended.
+
+This proof provides an equality for the actual projected
+graph. It does not imply that the singleton finite coordinate
+survives the map \(\lambda D\), nor does it identify the two
+conjugate terms before the positive projection. For a w
+detecting the first dual Fano row, the remaining test is
+nonvanishing of that projected combination in (G2). The
+duality calculation then tests the original moving singular
+coordinate. There is no inference from an abstract local
+extension to survival of the graph.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27cfb-2da9-7335-84bc-79639a676535
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+The zero norm class had concealed a possible choice of
+primitive. The common supported lifts and the transfer of
+the cycle identity to complements settle that choice, including
+the reversal at the conjugate branch. The argument only uses
+cofinitely many marks for fixed w. If marks are fixed first,
+one needs the integral-level cycle comparison at those marks
+for every relevant moving level. The rational trace in
+[[file:../C1699/split.org][the prescribed-level calculation]] alone would not imply the
+complement identity. No such strengthening or independent
+nonzero graph is claimed here.
