@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The two residual cocycles take every pair of values simultaneously on the kernel of the **full** elliptic Tate action. | Residual independence, the representation hypotheses, closedness, integral lift and field-degree claim. |
+| 1.2, `thm:division-degree` | The two residual cocycles take every pair of values simultaneously on the kernel of the **full** elliptic Tate action. Under the reduction and topology hypotheses the integral image is T². | Residual independence, the representation hypotheses, the integral comparison inputs and the field-degree claim. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -18,8 +18,12 @@ attained by a kernel element. This matters for transitivity.
 
 The two arguments share the scalar calculation in `Restriction`. We list
 its declarations once under Theorem 1.2. Theorem 1.1 uses them through
-`Translations`. For Theorem 1.2, start with
-`Joint.full_image_of_fixed_line`. Supply irreducibility of M and a group
+`Translations`. For Theorem 1.2, start with `Lift.integral_image`.
+This combines joint residual surjectivity and the integral lifting
+argument on the same kernel. The conclusion still depends on supplying
+the arithmetic objects and their comparison maps.
+
+For the residual argument, see `Joint.full_image_of_fixed_line`. Supply irreducibility of M and a group
 element whose fixed vectors form a specified line. An equivariant map
 acts by a scalar on that line. Its eigenspace is a nonzero submodule,
 so the same scalar works on all of M. This is
@@ -39,6 +43,23 @@ factorization and hence h = c f. The common restriction calculation then
 gives c • [t] = [s], contrary to independence. Without the inclusion,
 h(ker f) is the whole module by irreducibility. One can therefore change
 the h-value while leaving the f-value fixed.
+
+For the integral step the source group G is compact, q is continuous and
+its target is T₁. Thus ker q is closed and compact. It acts trivially on
+both coefficient modules. On this kernel the two continuous integral
+cocycles give a continuous additive homomorphism into T². Its image is
+closed because T is Hausdorff.
+Integer multiples of each image vector lie in this additive subgroup.
+By continuity and density, every ℓ-adic integral multiple also lies in it.
+Thus the image is a submodule.
+
+Supply an additive equivalence from T/ℓT to M. Agreement with the
+residual cocycles is only required on ker q. By `Lift.same_reduction_iff`
+equal reductions mean precisely that the difference belongs to ℓT.
+Using the same kernel element in both coordinates gives every vector
+modulo ℓ in T². Finite generation of T over the ℓ-adic integers allows
+Nakayama’s lemma to give all of T². The later construction of a
+field of the prescribed degree is outside this argument.
 
 ## Read a comparison
 

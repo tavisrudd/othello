@@ -114,7 +114,8 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
     modules = manifest.get("reviewer_modules")
     if modules != [NAMESPACE + "." + module for module in (
             "Cohomology.Restriction", "PaperFacing.Translations",
-            "LinearAlgebra.Separation", "PaperFacing.Joint")]:
+            "LinearAlgebra.Separation", "PaperFacing.Joint",
+            "Arithmetic.IntegralImage", "PaperFacing.Lift")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -310,7 +311,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     if [r["manuscript_label"] for r in rows] != list(PASSAGES):
         fail("the two selected manuscript labels must each occur once, in order")
     # Register the shared restriction step once. Keep the one-copy
-    # translation theorem separate from the joint residual argument.
+    # translation theorem separate from the joint argument and its integral lift.
     for row in rows:
         label = row["manuscript_label"]
         if row["coverage"] != "fragment":
@@ -322,7 +323,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                 fail(f"missing {field} for {label}")
         names = row.get("declarations", [])
         prefixes = (("Translations.",) if label == "thm:cofinite" else
-                    ("Restriction.", "Separation.", "Joint."))
+                    ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):

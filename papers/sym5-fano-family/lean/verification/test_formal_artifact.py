@@ -15,8 +15,8 @@ import review_claim
 class Correspondence(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(audit.CLAIMS.read_text())
-        self.restriction, self.translations, self.separation, self.joint = (
-            audit.reviewer_sources(self.data))
+        (self.restriction, self.translations, self.separation, self.joint,
+         self.integral_image, self.lift) = audit.reviewer_sources(self.data)
 
     def check(self, edits=None, *, log=None, error=None):
         read = Path.read_text
@@ -81,7 +81,7 @@ class Correspondence(unittest.TestCase):
         data = json.loads(audit.CLAIMS.read_text())
         data["claims"][1]["coverage"] = "complete"
         self.check({audit.CLAIMS: json.dumps(data)}, error="proof fragment")
-        for part in ("Joint", "Separation"):
+        for part in ("Joint", "Separation", "IntegralImage", "Lift"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -102,6 +102,30 @@ class Correspondence(unittest.TestCase):
         self.reject(self.joint, "![H1π A s, H1π A t]", "![H1π A t, H1π A t]", "terminal_digest")
         self.reject(self.joint, "∀ g x, L (A.ρ g x)", "∀ g x, L (A.ρ g 0)", "terminal_digest")
         self.reject(self.separation, "(hv : v ≠ 0)", "(hv : v = 0)", "terminal_digest")
+
+    def test_integral_lift(self):
+        for source in (self.integral_image, self.lift):
+            with self.subTest(module=source.stem):
+                self.reject(source, "/--", "/-", "non-doc comment")
+                self.check({source: source.read_text() + "\naxiom assumed_lift : True\n"},
+                           error="forbidden project axiom")
+        # Omitting either half of the lift from the public imports fails.
+        interface = audit.SOURCE_ROOT / "PaperInterface.lean"
+        for module in ("Arithmetic.IntegralImage", "PaperFacing.Lift"):
+            self.reject(interface, f"import {audit.NAMESPACE}.{module}", "",
+                        "reviewer aggregator does not import")
+
+    def test_lift_hypotheses(self):
+        for before, after in [
+                ("[T1Space Q]", "[T2Space Q]"),
+                ("(hq : Continuous q)", "(hq : True)"),
+                ("(hc : Continuous c)", "(hc : Continuous b)"),
+                ("(he : ∀ n ∈ q.ker,", "(he : ∀ n,"),
+                ("(Submodule.Quotient.mk (c n))", "(Submodule.Quotient.mk (b n))"),
+                ("x - y = (p : ℤ_[p]) • z", "x - y = (p : ℤ_[p]) ^ 2 • z")]:
+            with self.subTest(assumption=before):
+                self.reject(self.lift, before, after, "terminal_digest")
+        self.reject(self.integral_image, "[CompactSpace D]", "[T2Space D]", "terminal_digest")
 
     def test_sources(self):
         self.reject(self.restriction, "/--", "/-", "non-doc comment")
