@@ -42,3 +42,8 @@ Private notes/C1743/ and lifecycle. Extend the cut criterion beyond full product
 :END:
 
 Evidence in [[file:report.org][report]] and [[file:comparison.org][comparison]].
+
+The [[file:report.org][channel order theorem]] includes exact interior profiles, a perfect
+separation criterion and binary classification with unbounded lengths.
+The [[file:comparison.org][C1740 review]] adds a graph retraction and finite success formula.
+Priority remains open on both. Audit the noisy extension first.

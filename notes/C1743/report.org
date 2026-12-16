@@ -214,6 +214,143 @@ For a single binary symmetric channel with crossover strictly between
 values occur exactly. Thus even one noisy observation requires taking
 the closure for the sharp constant.
 
+** No uniform word bound even at fixed alphabet sizes
+:PROPERTIES:
+:ID: org:01a27fe2-8334-740e-9683-2e13411df18f
+:ADDED: [2026-12-16 Wed 10:24]
+:END:
+Use just four letters (x,t) with x,t bits. Channel A returns x.
+Channel B flips x with probability tδ, independently across positions.
+Consider the profile authorizing A and 1 only among 0,A,B,1.
+For every integer l≥1 take δ=1/(l+2). If the perfect pair exists
+at length n then
+\[
+ (1-\delta)^n\le 1/2 .
+\]
+Indeed the two possible sets of A words are disjoint. Under either
+input law B lands in its corresponding set with probability at least
+the no-flip probability. Identical B laws force the displayed bound.
+This argument applies separately to either length that might witness
+necessity in the vertex proof, and rules out cuts with both sides short.
+
+Conversely set n=2l+1. On one side take a uniform x word of weight l
+with noise enabled precisely at its zeros. On the other take a uniform
+word of weight l+1 with noise enabled precisely at its ones. At B the
+first output weight is l+Bin(l+1,δ), the second l+1−Bin(l+1,δ).
+Zero and one flips have identical probability since
+(l+1)δ/(1−δ)=1. The two laws therefore agree on both middle layers,
+including individual words by permutation invariance. For every
+higher layer add its first-law mass to the second input measure using
+uniform noiseless words of that weight. For every lower layer add
+its second-law mass to the first in the same way. The resulting
+measures have identical B outputs and equal total mass. Normalize.
+At A the first support has weights l or ≥l+2, the second l+1 or ≤l−1.
+They are disjoint. Two independent such encodings of a common fair
+bit realize the vertex exactly. Thus the minimum equal block length
+is Θ(1/δ) along this rational family. Writing l in binary makes this
+exponential in the bit length of the small channel table.
+
+Even length two can be the first successful length. Allow different
+flip probabilities for the two bits, 1/3 at zero and 1/2 at one when
+enabled. One use fails because the intervals of B probabilities of
+one for the two A values are disjoint. Give the first law mass 1 on
+00 with both flips enabled. Give the second mass 8/9 on a uniform
+weight-one word with noise only at the one, plus 1/9 on noiseless 11.
+Both B laws give weights 0,1,2 probabilities 4/9,4/9,1/9 and are
+exchangeable. Their A supports are disjoint.
+
+** Complete pair decision for a deterministic bit versus a noisy bit
+:PROPERTIES:
+:ID: org:01a27fe3-930b-7214-abe1-c72856386550
+:ADDED: [2026-12-16 Wed 10:25]
+:END:
+Let A be a nonconstant deterministic bit on a finite input set and B
+a binary-output channel on that same set. Let P₀,P₁ be the closed
+intervals spanned by B probabilities of 1 in the two A classes.
+The decision concerns two input laws with disjoint A-word supports
+and identical B-word laws. At a single position every point in its
+class interval is available by randomizing letters. Conditional on an
+A word, the possible B laws are exactly the convex hull of products
+of such rows, by mixing input words. This allows arbitrary dependence.
+
+If the intervals meet, one use suffices. Otherwise exchange classes
+if needed so P₀ lies strictly to the left. Apply the invertible linear
+map on binary output measures that takes the outer endpoints to the
+point masses at 0 and 1 respectively. It acts on probabilities by
+p↦(p−min P₀)/(max P₁−min P₀). Its tensor powers preserve equality
+in both directions. This is a change of coordinates on measures,
+not a postprocessing claim. The intervals become [0,u] and [1−v,1]
+with u+v<1.
+
+If u=0, every B word is supported inside the set of ones in its A
+word and that full set occurs with positive probability (at least
+(1−v)^n). Take an inclusion-maximal set among A words used by either
+law. The corresponding B word can arise only from that A word, a
+contradiction. Complement bits to handle v=0. Thus a singleton interval
+in the disjoint case rules out every finite length.
+
+For u,v>0 define
+\[
+ \rho=\sqrt{\frac{uv}{(1-u)(1-v)}},\qquad \eta=\rho/(1+\rho).
+\]
+The minimum length equals that of the symmetric example with δ=η.
+To see this, multiply the mass of every B word of weight j by λ^j,
+where λ²=v(1−u)/(u(1−v)), then normalize. On single rows this multiplies
+odds for 1 by λ. On product rows it acts independently, and it maps
+a convex hull onto the convex hull of the transformed rows because
+mixture weights are reweighted by strictly positive normalizers, an
+invertible operation. Reweight the input mixture correspondingly.
+Its A support is unchanged. The transformed maximum odds of flipping
+each bit are both ρ. The inverse tilt proves equivalence at every n.
+
+In particular the minimum length N is finite and obeys
+\[
+ \left\lceil\frac{\log 2}{\log(1+\rho)}\right\rceil
+ \le N\le 2\lceil 1/\rho\rceil-1 .
+\]
+The lower bound is the no-flip argument. For the upper choose
+l+1=ceil(1/ρ), so l≥1 and 1/(l+2)≤η. Thin the noise by mixing with
+the noiseless endpoints and use the two central layers above.
+Thus even very unequal class widths give a single parameter for
+the entire length question. If one normalized width tends to zero
+with the other fixed in (0,1), the scale is inverse square root of
+the shrinking width. The exact staircase N(ρ) remains open here.
+
+The first step is sharp. N=2 iff ρ≥1/√2. Sufficiency follows by
+tilting the asymmetric example above (u=1/3,v=1/2) and thinning.
+For necessity complete the two disjoint input supports to a partition
+of the four A words. A two versus two split distinguishes either a bit
+or parity. The corresponding B statistic agrees with probability
+strictly above half for every product row, by independence and both
+flip probabilities being below half. Mixtures retain this inequality.
+For a singleton split take the singleton as 00 by symmetry. With W the
+B weight, this side satisfies P(W=1)≤2ρ P(W=0). Every other input
+satisfies P(W=1)≥P(W=0)/ρ since at least one true one must flip for
+weight zero. The singleton gives positive mass to zero, forcing the
+threshold. Hence N=3 throughout 1/2≤ρ<1/√2 by the upper bound.
+
+** Exact finite test for the remaining staircase
+:PROPERTIES:
+:ID: org:01a27fe3-fd9c-766f-b37b-f382002abeea
+:ADDED: [2026-12-16 Wed 10:26]
+:END:
+At fixed n form a square matrix indexed by binary words. For each row
+x independently choose a subset J_x of positions. Put entry ρ^{|D|}
+in column x XOR D for every subset D of J_x, and zero elsewhere.
+Separation by length n is equivalent to at least one such determinant
+being nonpositive. Indeed, normalized rows are precisely product choices
+using the two extremal noises at each position. For each A word choose
+one conditional B law in their convex hull. Two disjoint input supports
+with equal output give a signed row dependence, and conversely the two
+parts of any dependence have equal mass because rows sum to one.
+Thus some matrix of convex combinations must be singular. Multilinearity
+forces some extreme determinant to be nonpositive. Conversely interpolate
+row by row from the identity to that normalized extreme matrix and apply
+continuity. Removing row normalizers preserves signs. This finite test
+can be very large. It shows every threshold inside (0,1) is algebraic
+since the determinants have constant term one and larger ρ can emulate
+smaller ρ. Longer blocks can always pad shorter ones.
+
 ** Transfer to linear recovery
 :PROPERTIES:
 :ID: org:01a27fe0-86d1-7559-a431-dbbda5821d71
@@ -223,8 +360,8 @@ Let observations be linear lists on the entire latent vector space.
 Comparison is row-space inclusion by the two-letter argument. A separating
 vector in ker B outside ker A is the same certificate used for failed
 repair in [[file:../C1740/report.org][C1740]]. This turns containment data into a sharp entropy
-inequality for every dependent input-block law. A chain of redundant
-observations or coincident spans must be collapsed before testing.
+inequality for every dependent input-block law. Combine weights for coincident spans and retain strict inclusions as
+upward implications.
 
 Example. On independent coordinates in the sense of the alphabet
 F₂² (input probabilities free), observe u, v, u+v and the whole pair.
@@ -233,7 +370,7 @@ one nonzero vector times a random bit only activates two scalars.
 Instead encode S by the two successive letters (S,0),(0,S) on each
 side. All three scalars recover S and the joint observation costs one
 bit across the cut. The gain is −1, exactly the worst possible per bit.
-At length one on each side this profile cannot occur: equality at all
+With either side of length one this profile cannot occur: equality at all
 three scalars requires different conditional-law classes to differ in
 all three observations, impossible for any two binary pairs.
 
@@ -242,8 +379,9 @@ all three observations, impossible for any two binary pairs.
 :ID: org:01a27fe0-86d1-7559-a431-dbbcc170f05e
 :ADDED: [2026-12-16 Wed 10:22]
 :END:
-The finite vertex criterion quantifies over word lengths. A one-letter
-test or effective word bound for perfect pair separation is open here.
+The finite vertex criterion quantifies over word lengths. No alphabet-only
+bound suffices. A general effective table-dependent upper bound or a
+decision procedure for perfect pair separation is open here.
 Likewise the exact nonvertex boundary for noisy channels is unclassified.
 Compare with secret sharing over noisy channels, less-noisy comparison,
 and information regions before any novelty claim. No contribution to
