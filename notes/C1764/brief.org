@@ -1,0 +1,33 @@
+#+title: channel-information-profiles · exact equality revision
+#+date: 2026-12-16
+
+* Author decision and evidence
+:PROPERTIES:
+:ID: org:01a2801d-52a9-72bf-b566-b5678e5cfc10
+:ADDED: [2026-12-16 Wed 11:28]
+:END:
+
+On 16 December Tavis said “proceed with the 2 new results” after the
+recommendation to integrate [[file:../C1761/report.org][C1761]] and [[file:../C1763/report.org][C1763]]. Owner Tavis Rudd.
+Keep the question title, primary audience, calibration, opening example,
+scope limits and protected text of [[file:../C1759/brief.org][C1759]], with [[file:../C1762/review.org][C1762]] credits. Baseline
+67a25ebfc, 14-page PDF, published v0.1.1, DOI metadata v0.1.2 locally.
+Investigate the skewness connection in the private record. No new paper.
+
+* Revision
+:PROPERTIES:
+:ID: org:01a2801d-52a9-72bf-b566-b566d828c095
+:ADDED: [2026-12-16 Wed 11:28]
+:END:
+
+For information theorists, distinguish finding a law from testing a
+fixed one. After thm:ends, replace the weaker positive tie discussion.
+Give the one-prior argument, the two linear tests at fixed law, then
+the one-letter tests for a prescribed interior tie. Demonstrate why
+different binary witnesses can be needed. Prove the tensor step through
+posterior constancy and injectivity, then construct high and low ratios
+and tune the raw information exactly. Conclude with the two-channel
+characterization and its unresolved length condition. Explain simulation
+to adjacent statisticians through decision problems. No novelty claim.
+Keep the rank cases and appendix downstream. Review the new proof as
+part of the whole paper. Local export only after the gates pass.
