@@ -1,0 +1,199 @@
+#+title: C1731 | The split Hermitian obstruction over 11
+#+date: 2026-12-15
+
+* Verdict for the original pair
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbdb1bcc2b87
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+Keep the compact levels and fields of [[file:definite.org][the original pair]].
+At either single place over 11 the Hermitian six-space is
+split over the unramified quadratic extension and all the
+relevant characteristic-zero local constituents are Steinberg.
+This forces the ordinary surface class to have zero image
+in the localization, even integrally, under the cohomology
+and transfer inputs of [[file:../C1722/steinberg.org][the reconstruction]]. It also kills
+the corresponding definite periods. Varying the dyadic flags
+cannot fix it. The argument applies to determinant labels
+trivial at this place, in particular to the split-prime ray
+labels of the direct test.
+
+* Sign
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbda2aa1aff4
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+Write L for the unramified quadratic extension of
+\(K=\mathbf Q_{11}\), W for this six-space, G for U(W),
+and D for the hyperbolic skew-Hermitian six-space. Take
+both splitting characters trivial (both dimensions even).
+The unitary Steinberg parameter is \(S_6\) with trivial
+Weil part by [[file:definite.org][the local calculation]]. For the equal-rank
+test of Atobe–Gan, [[https://arxiv.org/abs/1602.01299v1][arXiv:1602.01299v1]], Theorem D.1(2),
+take a trace-zero unit \(\delta\) and a conductor-zero
+additive character. Then
+\[
+ \omega_{L/K}(\delta^{-6}\operatorname{disc}D\operatorname{disc}W)
+   =+1,\qquad
+ \epsilon(1/2,S_6,\psi_2^L)=-1.
+\]
+Indeed all discriminants here are units modulo norms.
+The epsilon factor of the Weil part with the normalized
+absolute value powers is one, and the monodromy determinant
+on the quotient by the kernel contributes sign
+\((-1)^5\) by the single Jordan block. The central value
+has absolute value one. The determinant of \(S_6\) is trivial
+so the sign is independent of additive normalization.
+Equivalently in their Theorem 4.1 the chain starts and
+stops at zero since there is no \(S_2\), the source has
+\(\eta(z_\phi)=+1\), and the first occurrence at six is
+on the negative tower. Thus the full theta lift to the
+split D vanishes.
+
+* Why zero theta kills this period
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbd9fa9c4f54
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+Let H be the subgroup fixing a nondegenerate ordered triple
+pointwise. It is the unitary group of its orthogonal
+three-space. Then
+\[
+                   \operatorname{Hom}_H(\mathrm{St}_G,1)=0.
+\]
+Here the Weil representation restricted to G acts on
+\(\mathcal S(W^3)\) by ordinary pullback, as in Disegni,
+[[https://arxiv.org/abs/2410.08419v1][arXiv:2410.08419v1]], §2.1.4, interchanging the
+names of the groups. The orbit of the triple is the entire
+fibre of its Gram matrix by Witt extension. It is closed,
+and the orbit map identifies it topologically with \(H\backslash G\)
+using the inverse action. For example the orbit map is
+a submersion onto the nonsingular Gram fibre. Restriction
+of Schwartz functions onto the orbit surjects onto
+\(C_c^\infty(H\backslash G)\) since compact open pieces
+of a closed subset admit compact open extensions.
+
+A nonzero H-functional l on Steinberg would give a nonzero
+G-map from this last space to its smooth dual representation
+\(\mathrm{St}_G^\vee\), by sending f to the functional
+\[
+           v\longmapsto\int_{H\backslash G} f(g)\, l(gv)\,dg .
+\]
+Both groups are unimodular. The functional is smooth since
+f is, and a small compact open near the identity witnesses
+nonvanishing. Composition contradicts the vanishing of the
+theta lift since Steinberg is self-dual. This proof uses
+only one direction. Nonzero theta does not itself prove a
+period for this particular triple.
+
+* Integral arithmetic consequence
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbd8acb99d05
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+Fix every other level and all split Hecke conditions away
+from the exceptional places. Vary only the compact level
+B at this one place over 11, passing to subgroups with neat
+total level. All localized rational middle cohomology in
+this tower is Steinberg-isotypic there. Indeed the same
+residual localization, base change and the minimal inertia
+argument in [[file:local-lines.org][the local dimensions]] force the same
+Steinberg for every constituent, regardless of the smaller
+compact level. Betti comparison and the discrete automorphic
+decomposition on the compact quotient give semisimplicity
+for the local group. More explicitly the pullback limit
+of the rational localizations is
+\[
+                         \mathrm{St}_G\otimes B_0
+\]
+with Galois acting on the multiplicity space \(B_0\).
+To justify descent take the evaluation from Steinberg
+tensored with its G-Hom space. This is an isomorphism
+after scalar extension by the automorphic decomposition,
+hence before extension as well. Indeed the multiplicity
+is finite by taking invariants at the Iwahori, and a map
+out of Steinberg is specified by the image of one cyclic
+Iwahori vector subject to linear relations in this finite
+space. These commute with extension. Invariants at B
+recover the finite-level rational space by trace. Galois
+commutes with G. Thus over any fixed label field L' the
+corresponding degree-one Galois cohomology at B is
+\(\mathrm{St}_G^B\otimes H^1(L',B_0)\), with traces
+acting by unnormalized sums over cosets in the first factor.
+
+Write \(b_B\) for the arithmetic edge of the cycle at
+full intersection level \(D_B=H\cap B\), suppressing the
+away translate and conjugating H at 11 if necessary.
+For \(B'\subset B\), its trace to B is
+\([D_B:D_{B'}]b_B\) by pushforward of fundamental cycles.
+For a fixed label use the same union of components pulled
+back on the source. It follows that
+\[
+                 c_B=\frac{\mathrm{vol}(D_B)}{\mathrm{vol}(B)} b_B
+\]
+is compatible under normalized averaging from smaller
+to larger compact subgroups. Conjugation by H carries
+the family to itself by right translation of the source.
+Haar volumes are unchanged. Thus pairing with smooth dual
+vectors, taken at any level fixing the vector, gives an
+H-invariant map
+\(\mathrm{St}_G^\vee\to H^1(L',B_0)\) with trivial action
+on the target. It vanishes by the preceding result after
+composing with all scalar linear forms. The smooth dual
+pairs perfectly on every compact fixed space, so \(b_B=0\)
+rationally. The characteristic-zero Hom vanishing applies
+over the coefficient field by extension to complex scalars
+or by the same coinvariant relations over the rationals.
+
+For the free localized lattice A, no residual invariants
+occur over L' for the ordinary or abelian ray extensions.
+Indeed [[file:../C1722/steinberg.org][reconstruction]] gives only copies of the
+elliptic twisted fifth on residual semisimplification,
+and the elliptic special linear group survives solvable
+restriction. Thus \(H^0(L',A[1/29]/A)=0\) and the integral
+degree-one class injects into its rational version. Zero
+therefore persists under reduction and pushout. This does
+not assert a general mod-29 theta dichotomy or vanishing
+for cohomology classes which do not lift.
+
+* Definite trace
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbd72bc91ef1
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+For a characteristic-zero contributing automorphic function
+hold all other local vectors fixed. Integration over the
+compact adelic quotient of the definite three-group gives
+the same H-functional. A determinant character unramified
+at the chosen inert place is trivial on its norm-one units,
+hence on H. Finite label functions are linear combinations
+of such characters over characteristic zero. The finite
+sums in [[file:surface-boundary.org][the vertex formula]] have this form up to
+constant volume factors. Indeed the first term is an
+ordinary period. In the second, summing the specified
+neighbors at 971 defines an invariant local test under
+the source lattice stabilizer there. Equivalently integrate
+the sum of the corresponding right translates. The local
+test at 11 is unchanged. Neatness removes stabilizer weights.
+Thus these period sums vanish on the localized rational
+system, hence on its integral lattice and the reduction
+of that lattice. No division by the label group order
+on a residual lattice is needed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d6a-07e1-72d6-b8d0-bbd6e3b458d4
+:ADDED: [2026-12-15 Tue 22:53]
+:END:
+
+One split Steinberg place already kills the proposed test.
+The distinction between a formal flag and an arithmetic
+value is decisive. Changing both local Hermitian spaces
+to nonsplit reverses the discriminant sign and removes
+this particular obstruction. It leaves the actual period
+and arithmetic value open.
