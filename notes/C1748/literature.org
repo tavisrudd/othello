@@ -1,0 +1,133 @@
+#+title: C1748 | Fixed 29 and central vanishing in the Fricke family
+#+date: 2026-12-16
+
+* Positioning for sym5-fano-selmer and sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27ff5-7b15-7200-823c-88fe4a076e16
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+Zero sources read at full text, seven partial reads of cached primary or
+survey texts. This targeted comparison leaves priority open. No change to
+a novelty ledger or authorization for a priority sentence.
+
+- C1711/theorem.org, assertion and scope, asks for vanishing over imaginary
+  quadratic M at the specified prime 29 for a rational non-CM curve good
+  with full residual image there and M unramified there. Both rational
+  central factors must be nonzero. The comparison to make is with the
+  admissibility tests in P and Z below. Rank zero at an admissible prime
+  already has a precedent. Passing to a real cyclic layer can remove the
+  restriction on the totally real base but leaves the prime selection
+  problem. An effective finite exceptional set depending on the input
+  does not by itself exclude 29 from that set. Even a bound for each
+  individual input need not hold uniformly as the curve and field vary.
+  Any claim about bypassing admissibility must document which hypotheses
+  the comparison argument actually uses. I have not proved logical
+  independence of any local or global conditions.
+- C1705/z-density.org, claim and dependencies and Fricke square, uses
+  29 inert in the imaginary quadratic field. The joint conclusion worth
+  distinguishing is a positive lower proportion by rational parameter
+  height, even sign, central order at least two and a nonzero rational
+  Selmer class at 29. This is neither an exact-order count nor a density
+  among all elliptic curves. The source note depends on the transferred
+  comparison. Earlier numerical double zeros are explicit in MW. The
+  searches below did not identify a theorem with that joint conclusion.
+  This audit does not certify the transfer, the proof or any claim about
+  the first examples.
+
+* Evidence and read depths
+:PROPERTIES:
+:ID: org:01a27ff5-7b15-7200-823c-88fde0047512
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+All access below used the listed shared-cache PDF text extractions.
+Hashes are SHA-256 of the PDFs. Assessments of applicability are my own.
+No conclusions about other versions are implied.
+
+- P, Hao Peng, On the Beilinson–Bloch–Kato conjecture for polarized motives,
+  partial, arXiv:2509.18615 v1, Theorems A and B, Remark 1.1.1,
+  Conjecture E, Theorem G statement, Definition 5.1.6 and Lemma 5.1.7
+  statement. Theorem A excludes F+ = Q at r = 3 and allows a finite
+  exceptional set. Theorem B takes every admissible place. In Definition
+  5.1.6 the lower bound 4r+2 is only the first test. Λ5 includes rigidity
+  and Λ6 cohomological genericity. Lemma 5.1.7 gives cofinite admissibility
+  in the elliptic case over the specified larger base.
+  795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+- Peng, same title, partial, PENG:polarized-mit undated author copy,
+  Theorem A and opening of Remark 1.1.1. Same restrictions there.
+  ec254afc37a7afdec05c164961aca7f9ef3849d3e7c5ad97cb8015c20399aa8f
+- Peng, The Beilinson–Bloch–Kato conjecture and theta correspondence,
+  partial, PENG:thesis-MIT-2026, MIT thesis, Corollaries D and E,
+  Remark 1.1.0.8 and opening of strategy of proof. Corollary E retains
+  both restrictions. The self-dual discussion introduces a conjectural
+  orthogonal criterion.
+  d97feea2784c39c386c86c0acd558ce4bb7bfa8a39cc3a052238bca391906896
+- Peng, polarized motives II, partial, PENG:BBK-orthogonal author draft,
+  abstract, Theorem A through Theorem B heading, Theorem F and opening
+  of H including rank-zero bullet. Recheck before release. The abstract
+  advertises Cartesian powers over Q. Theorem A uses a nonzero orthogonal
+  pair period and admissibility for the pair. Theorem B has no statement
+  at this location in the cached draft. I cannot infer a fixed-29
+  specialization from these passages. Other sections remain unchecked.
+  3f8edc4d35062dc2258e0e11f0bed446ded792109b9c2b1b9847c5396d1eddcc
+- Z, Murilo Corato-Zanarella, First explicit reciprocity law for unitary
+  Friedberg–Jacquet periods, partial, arXiv:2602.09831 v1, Conjecture
+  1.1.1 and Theorem 1.1.2, elliptic example (a) in the introduction,
+  (L5)–(L6) immediately before Remark 7.2.2. Nonzero period, F+ distinct
+  from Q and admissibility enter the result. The last two conditions
+  in the admissibility list again include rigidity and genericity.
+  3311b2290eb5b040cc9fcfd0168861722e50b493ae8b387addd3565743eec962
+- Naomi Sweeting, The Bloch-Kato conjecture on Shimura varieties, and
+  the level-raising method, partial, S2:296980803 MIT notes, abstract
+  and survey bullets immediately preceding §3. Used to identify the
+  parallel unitary approaches and orthogonal follow-up, checked above.
+  6bde936048d8dcc36306ed79c7725085a33ee5e1ff54eb96dc2d71e519835389
+- MW, Phil Martin and Mark Watkins, Symmetric powers of elliptic curve
+  L-functions, partial, arXiv:math/0604095 v2, computational precision
+  discussion before Table 6, Table 6 through power five and opening of
+  Table 7. Table 6 gives 569 apparent order-two cases among 46,105
+  non-CM isogeny classes tested for power five. Numerical evidence alone
+  cannot certify a lower bound on order for a height family.
+  516f84e2eb35a29e2ece61922986a17ee50894f24e9763af0df230df98391c87
+
+* Search record and limitations
+:PROPERTIES:
+:ID: org:01a27ff5-7b14-750c-b5b2-f567adeea786
+:ADDED: [2026-12-16 Wed 10:45]
+:END:
+
+2026-12-16. Web search in short mode, one query at a time, first ten
+returned result blocks or fewer, including duplicates. Counts in brackets
+are screened blocks, not unique works. Manually screened first 88
+characters of title or result header for plausible odd-power Selmer
+vanishing, proof or data on central zeros, or the specific family.
+Additional snippet spot checks, not part of the negative, used up to
+five matching excerpts per query selected case-insensitively by
+: sym(?:metric)?\s*(?:\^?5|fifth)|fifth symmetric|176c2|odd symmetric|sympow
+Exact web queries follow.
+
+- [10] "symmetric fifth" elliptic curves "Selmer" rank zero Bloch Kato Peng
+- [10] "symmetric fifth" elliptic curves central vanishing rank positive density Fricke Sym5 L function
+- [10] "symmetric powers" "rank zero" Bloch Kato elliptic curves polarized Peng Liu Selmer nonvanishing
+- [10] "fifth symmetric power" elliptic curves rank two examples vanishing Fano cycles Selmer
+- [7] site:arxiv.org "polarized motives" Peng 2509.18615 Bloch Kato symmetric powers 2026
+- [10] site:arxiv.org "symmetric powers" elliptic curves vanishing central values Watkins rank fifth powers
+- [1] site:arxiv.org "Selmer" "odd symmetric powers" elliptic curves 2026 analytic rank zero cohomology
+- [10] "sym5" elliptic curve "vanishing" Watkins 176c2 L-function rank 2 symmetric powers
+- [10] "symmetric fifth power" "vanishing" elliptic curves 3-isogeny symmetric power high order vanishing
+- [10] "elliptic curves" "symmetric powers" "vanishing" Martin Watkins high rank sympow quintic cycles X0(3)
+- [3] "Fano" "Sym5" "Selmer" cubic 176c2 cycle L-function elliptic curve
+
+Separate arXiv literature search in short mode, first ten result
+headings through 80 characters, same manual test, no promotion.
+
+- [10] symmetric fifth power elliptic curves central vanishing positive proportion Selmer
+
+Stopped after those screens and the targeted cache checks above.
+No graph enumeration, published-version reconciliation or exhaustive
+survey. MathSciNet NOT COVERED (institutional access), Google Scholar
+NOT COVERED (automated access restrictions), zbMATH and other databases
+outside this pass. No search failure was counted as an empty set.
+The latest state of the orthogonal draft and any further specializations
+of admissibility are material gaps. No negative about those is warranted.
