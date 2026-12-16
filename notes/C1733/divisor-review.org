@@ -1,0 +1,119 @@
+#+title: C1733 | Astra cold referee report on the split divisor criterion
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593ef458081d
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+I read divisors.org, projector.org and separator.org at 1076c39cc
+as a private mathematical extract for specialists in definite unitary
+forms. The question is whether one can certify a nonzero square moment
+without listing the ambient definite classes. The proposed mechanism
+combines a Gram rank test, auxiliary traces bounding its required rank,
+and a relative orbit calculation. The split level makes singular
+contractions disappear and converts the remaining local incidence
+problem into a finite search over divisors of a three-dimensional map.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593d892c8f75
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+The useful distinction is between the two trace computations. Relative
+entries can dispense with all positive-rank class sets modulo 29.
+Ordinary traces still require centralizers, whose multiplicities the
+fresh minuscule factor bounds by three. This is a meaningful reduction
+of dimension even though the auxiliary field degrees and search sizes
+may be large. Failure of the partial Gram test is inconclusive. I take
+the upstream arithmetic inputs, including the exact line, local log,
+neatness, forced vanishings and freeness where invoked, as hypotheses.
+I have evaluated neither the moment nor the feasibility of the search.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593c68822cad
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+I find the conditional argument sound.
+
+- The compact enlargement counts genuine cosets because the level at
+  11 is unchanged. The small compact acts trivially on the reduction
+  of the saturated intersection, so the log descends to the coset
+  set. Left translation gives equal fibres even without normality.
+  Degree 27 is the correct endpoint since the sum of the 28th powers
+  in the prime field is nonzero.
+- In the graph reconstruction the identity
+  BR+DS=(BA+TS)/π=πI gives both induced maps in the rank tests.
+  Their bijectivity follows by injectivity and surjectivity respectively
+  at equal reduced ranks. The converse uses the same identity and
+  primitivity. Changing the graph basis preserves both tests. In the
+  full-pole case interchanging two blocks of size three gives the
+  advertised minus sign. The intermediate lattice is uniquely
+  recovered as the inverse image of the standard lattice by S.
+- The projector denominator uses primitivity on the full counting
+  lattice and freeness on the local summand. The fourth difference
+  detects the socle through its middle coefficient 6, a unit. The
+  partial Gram argument independently uses spanning and primitivity,
+  so it survives enlargement of the target block as a sufficient test.
+- A maximal disjoint minor permits bordering by distinct leftover
+  indices. The resulting diagonal Schur complement can have at most
+  N-k errors. The finite-ring alternative correctly counts generators
+  of the image, including nonzero nonunit diagonal entries. The
+  short-word argument retains the tracer outside the polynomial
+  algebra, as required by the slope restriction.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593b6d265a5d
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+The graph basis and its inverse construction are particularly clear.
+Read projector.org before separator.org and finish with divisors.org.
+A short forward link from the common-shift discussion in separator.org
+would prevent readers from implementing five unnecessary moments when
+the support avoids the chosen split pair.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593a65c7aa22
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+No blocking issue for the conditional criterion. A claim of actual
+detection would require a successful rank witness with certified
+dimension control or an exact valuation witness with its denominator.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-5939d96e3664
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+1. In separator.org specify the dyadic projection of the adjoint of
+   the square row when defining v. Equivalently restrict the row to V
+   before taking its adjoint. This makes the empty-filter convention
+   unambiguous and leaves evaluation on g unchanged.
+2. The last caveat of divisors.org can be strengthened in the regular
+   integral case. Write Y for the lower block of f. Then z_1 is
+   π Y S^{-1}, and S/π reduces to C(1-U). Hence det z_1 equals
+   det Y divided by det C det(1-U) up to principal units. Conjugation
+   by the indicated centralizer preserves this and the displayed
+   determinant ratio, hence both logs. The diagonal reduction therefore
+   also works for the separate weights, using joint distributions of
+   the two logs. This observation requires no assumption on the
+   uniformizer value of the log.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f4c-e9a3-70ce-93d7-593850880259
+:ADDED: [2026-12-16 Wed 07:41]
+:END:
+
+Accept the conditional reduction with minor clarifications. The local
+bijection and the separation of the two trace problems justify its
+value as a research note. A broader arithmetic conclusion remains open.
