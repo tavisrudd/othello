@@ -23,6 +23,11 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line
+#print axioms TavisRudd.Papers.Sym5FanoFamily.IntegralImage.smul_mem_of_closed
+#print axioms TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_mod
+#print axioms TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image
 
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel
@@ -40,3 +45,8 @@ with the records in the companion's verification directory.
 #check @TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation
 #check @TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent
 #check @TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line
+#check @TavisRudd.Papers.Sym5FanoFamily.IntegralImage.smul_mem_of_closed
+#check @TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_mod
+#check @TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact
+#check @TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image

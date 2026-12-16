@@ -1,7 +1,12 @@
 # Fully qualified terminal: exact kernel-reported axiom list
+TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_mod: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.IntegralImage.smul_mem_of_closed: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel: propext, Classical.choice, Quot.sound

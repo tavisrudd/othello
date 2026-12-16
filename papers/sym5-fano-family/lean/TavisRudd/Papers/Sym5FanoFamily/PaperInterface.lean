@@ -2,3 +2,5 @@ import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Restriction
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Translations
 import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.Separation
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Joint
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.IntegralImage
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Lift

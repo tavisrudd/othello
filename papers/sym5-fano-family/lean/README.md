@@ -15,6 +15,11 @@ that every linear endomorphism commuting with the group acts by a
 scalar. The variant `Joint.full_image_of_fixed_line` derives this
 condition from an element whose entire fixed space is one line.
 
+For the integral image, see `Lift.integral_image` in
+`TavisRudd/Papers/Sym5FanoFamily/PaperFacing/Lift.lean`. Under the
+residual and topological hypotheses below, for every pair x,y in T
+there is one n in ker q with b(n) = x and c(n) = y.
+
 Of 2 selected proof passages, 2 are fragments. The companion concerns
 the algebraic steps in the proofs of `thm:cofinite` and
 `thm:division-degree`. Neither conclusion is formalized in full.
@@ -35,12 +40,14 @@ module, even when the coefficients of the cocycle have been reduced.
 The kernel of the residual action of the absolute Galois group can
 strictly contain the full Tate-module kernel. Detecting a class only
 on that larger kernel would not suffice.
-Lean proves the joint **residual** assertion of the division argument.
-Applying it requires the image and scalar lift, irreducibility and
-residual independence for the chosen basis. The Lean statements use
-ordinary group cohomology. Constructing the continuous representations
-and classes, lifting the joint image to the integral lattice and
-proving the field-degree conclusions remain separate.
+Lean proves the joint residual assertion and its lift to the full
+integral image. The application requires the arithmetic representation,
+the scalar lift, irreducibility, an element with a one-dimensional
+fixed space and residual independence for the chosen basis. The
+cohomology groups in Lean use ordinary group cohomology. The integral
+theorem requires continuity of the representatives explicitly.
+Constructing the representations and classes and deducing the
+field-degree and prescribed-lattice conclusions remain separate.
 
 Two steps explain the independence input in this application. An
 invertible change of integral lattice basis stays invertible after
@@ -97,13 +104,33 @@ acts there by some scalar. Its eigenspace for that scalar is stable
 and nonzero, hence the entire space. The existence and fixed space of
 the transvection in the symmetric fifth representation are inputs.
 
+## Lifting the same pair
+
+Let T be a finitely generated module over the p-adic integers with a
+Hausdorff topology and continuous scalar multiplication. The map q
+is continuous from a compact group into a group with closed points.
+Its kernel acts trivially on both T and the residual representation.
+Supply an additive identification of T/pT with the residual module.
+Under it the two integral cocycles b,c must reduce to s,t on ker q.
+The lemma `Lift.same_reduction_iff` identifies equality of reductions
+with divisibility of the difference by p.
+
+The kernel is closed and hence compact. The pair (b,c) restricts to
+a continuous homomorphism on that kernel, so its image S is closed
+in T × T. Integer multiples of each point of S lie in S. Density
+of the integers and continuity of scalar multiplication give the same
+for all p-adic scalars. Thus S is a submodule. For any pair in T × T
+the residual argument gives one kernel element matching both
+coordinates modulo p. Consequently S + p(T × T) = T × T. Nakayama's
+lemma gives S = T × T.
+
 ## Verification
 
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the sixteen declarations. The diagonal example uses no axioms.
-The other fifteen use only `propext`,
+each of the twenty-one declarations. The diagonal example uses no axioms.
+The other twenty use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
