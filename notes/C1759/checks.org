@@ -7,20 +7,20 @@
 :ADDED: [2026-12-16 Wed 10:55]
 :END:
 
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 * Review and revision
@@ -29,26 +29,26 @@
 :ADDED: [2026-12-16 Wed 10:55]
 :END:
 
-- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
 
@@ -58,9 +58,90 @@
 :ADDED: [2026-12-16 Wed 10:55]
 :END:
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Evidence and issue ledger
+:PROPERTIES:
+:ID: org:01a28007-b3fd-77c6-9102-3cfdb68bc7b6
+:ADDED: [2026-12-16 Wed 11:05]
+:END:
+The six planning checks refer to [[file:brief.org][the charter]] at 1b32a8f9e. The paper
+has no earlier edition. Source 0d9605338 and its 13-page PDF are the
+cold baseline. [[file:math.org][Mathematical report]] and [[file:literary.org][literary report]] record separate
+cold and calibrated reads, including coverage and turn IDs. Both cold
+turns independently checked against turn_context as gpt-6.3-astra.
+The follow-up turns were 01a28005-4dcb-7e22-b15e-d431c8b639ed and
+01a28004-7380-7bf2-a0e5-f41db9d13c75. No identity or split change.
+Directed technical check of rank arguments previously marked unverified
+in the brief was subsequently identified by the worker as gpt-6.3-astra,
+thread 01a27ffd-2fae-73c1-9107-77e03f703f0d, turn
+01a27ffd-2ff9-7550-8592-8c31aa4b8a81. It carries no cold-read credit.
+
+All issues owned by the editor. Disposition at efe062ed7 except where
+specified. Preserve the parity example, entropy-zero slots, column
+extraction, middle layers and appendix placement. No theorem changed.
+
+- L1 substantive, prop:tie lead. Accepted. Prescribing an intermediate
+  value is stronger than existence at positive information. Explicit
+  existential wording completed at a285867b8, inspected p. 6.
+- L2 substantive, also M1, lem:layers. Accepted. Identify witness length
+  with least maximum length by extraction and independent encodings.
+  Verified both directions and p. 7. The minimum need not apply to each
+  side separately. The copied tails now place the first support entirely
+  below the second, correcting the two swapped tail descriptions in C1743.
+- L3 minor, parity example. Accepted. Drop the reversed visibility count.
+- L4 minor, abstract. Accepted. Use distinct comparable classes consistently
+  in PDF, README, metadata and catalogue.
+- L5 preference, lem:grid. Accepted. Explain the zero set before the rule.
+- Added a pointer to the resolvability method at lem:pair. Partial
+  read of Bloch and Laneman, arXiv:1105.5419v3, abstract opening
+  and Corollary 2 (cache extraction 9–14 and 1640–1657).
+  SHA-256 7acb7d634c28334fcc9ea5e076050d3cb13c86db3a2839e5a28c58775c196b43.
+  Additional checks of Rassouli and Gündüz Proposition 1, Makur and
+  Polyanskiy Proposition 2 and Zou et al. before Theorem 1 use the
+  preprints in [[file:../C1745/audit.org][the source audit]]. LSS correction Theorem 1 checked
+  at pp. 101–102 against the original via CWI. Hash in the math report.
+  The anadim citation points to the exact source in C1743. No claim
+  of priority by absence. All pair and endpoint arguments proved in
+  text, with Brouwer and standard elementary facts. The signed appendix
+  imports LSS. No formal or computational results or numerical certificates.
+
+* Final style and validation
+:PROPERTIES:
+:ID: org:01a28007-b3fc-75e6-a216-db96d472cbcf
+:ADDED: [2026-12-16 Wed 11:05]
+:END:
+- Opening, hierarchy and audience. Main result on page one. Definitions
+  precede the theorem. Minimal example, scope, closure versus exactness
+  and qualifications checked in order. No programme banners or venue claims.
+- Proof architecture. Checked 22 labels, references, order orientation,
+  conditioning, independent noise, arbitrary input laws, normalization,
+  tie quantifiers, the binary endpoints and generic restriction. No tables
+  or figures requiring sign-off. The appendix ends with the unresolved
+  matching case. A separate guide is deferred to C1760 after publication.
+- Blind comparisons. Independent specialist and combinatorics readers
+  preferred cedar (efe062ed7) over amber (0d9605338). The former cited
+  the equivalence classes, existential test and length argument. The
+  latter emphasized the grid interpretation and the opening. Model/run
+  unverified for both comparisons. No cold referee credit. Final change
+  after comparison substitutes “some positive value, possibly one”.
+  Text extraction diff on the 13-page output changed that one line.
+- Rendered passes. Compared both full page sets as contact sheets and
+  inspected the text difference. No overflow, reference or missing
+  character warnings. Prose estimate 5940 to 6022 words across all
+  three files before disclosure, removing commands and math spans by
+  the same regex. Net growth under 2 percent.
+- Release source a285867b8. README lede, catalogue abstract, Zenodo
+  description and TeX abstract agree modulo whitespace. License and both
+  standard disclosure blocks compared byte for byte with repair-prices.
+  No process terms outside disclosure. No pre-deposit DOI asserted.
+  The author retains final responsibility for the personal attestation.
+- Clean temporary rebuild in the pinned shell matched the committed PDF
+  SHA-256 67613fe7728280ecd709bfdf259e761e2d5b7e54face96e079867f8a12149f2f.
+  Ten intended public files, exporter audit zero findings. No visual
+  companion within this release.
