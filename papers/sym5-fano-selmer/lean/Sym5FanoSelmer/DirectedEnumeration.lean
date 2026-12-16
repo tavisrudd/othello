@@ -38,18 +38,23 @@ def enumeration (L : Fin n → ℤ) (S V : ℤ) (R : ℚ) (s : Fin n → Fin n �
     (δ w : Fin n → ℤ) : Finset (Fin n → ℤ) :=
   candidates L (fun i y => passes S V R s δ w i y = true) n
 
+/-- Every charge on a suffix depends only on the coordinates of that suffix. -/
+theorem charge_suffix (S : ℤ) (s : Fin n → Fin n → ℤ) (δ w : Fin n → ℤ)
+    (i : Fin n) (z y : Fin n → ℤ) (h : ∀ j, i ≤ j → z j = y j) :
+    ∀ j, i ≤ j → charge S s δ w z j = charge S s δ w y j := by
+  intro j hj
+  have hs : ∑ k ∈ Finset.Ioi j, s j k * z k = ∑ k ∈ Finset.Ioi j, s j k * y k := by
+    refine Finset.sum_congr rfl fun k hk => ?_
+    rw [h k (hj.trans (Finset.mem_Ioi.mp hk).le)]
+  unfold charge excess
+  rw [h j hj, hs]
+
 /-- A test at a given index is insensitive to all lower coordinates. -/
 theorem passes_suffix (S V : ℤ) (R : ℚ) (s : Fin n → Fin n → ℤ)
     (δ w : Fin n → ℤ) (i : Fin n) (z y : Fin n → ℤ)
     (h : ∀ j, i ≤ j → z j = y j) :
     passes S V R s δ w i z = passes S V R s δ w i y := by
-  have hc : ∀ j, i ≤ j → charge S s δ w z j = charge S s δ w y j := by
-    intro j hj
-    have hs : ∑ k ∈ Finset.Ioi j, s j k * z k = ∑ k ∈ Finset.Ioi j, s j k * y k := by
-      refine Finset.sum_congr rfl fun k hk => ?_
-      rw [h k (hj.trans (Finset.mem_Ioi.mp hk).le)]
-    unfold charge excess
-    rw [h j hj, hs]
+  have hc := charge_suffix S s δ w i z y h
   have ht : ∑ j ∈ Finset.Ioi i, (charge S s δ w z j : ℚ) =
       ∑ j ∈ Finset.Ioi i, (charge S s δ w y j : ℚ) := by
     refine Finset.sum_congr rfl fun j hj => ?_
