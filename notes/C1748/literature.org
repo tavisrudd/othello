@@ -8,7 +8,8 @@
 :END:
 
 Zero sources read at full text, seven partial reads of cached primary or
-survey texts. This targeted comparison leaves priority open. No change to
+survey texts and one author webpage at metadata depth. This targeted
+comparison leaves priority open. No change to
 a novelty ledger or authorization for a priority sentence.
 
 - C1711/theorem.org, assertion and scope, asks for vanishing over imaginary
@@ -65,12 +66,17 @@ No conclusions about other versions are implied.
   d97feea2784c39c386c86c0acd558ce4bb7bfa8a39cc3a052238bca391906896
 - Peng, polarized motives II, partial, PENG:BBK-orthogonal author draft,
   abstract, Theorem A through Theorem B heading, Theorem F and opening
-  of H including rank-zero bullet. Recheck before release. The abstract
+  of H including rank-zero bullet, opening of Theorem 3.7.2, conditions
+  (L1)–(L8) in Definition 9.1.1, statements of Theorem 9.2.3 and
+  Corollary 9.2.5 and hypotheses through the period in Theorem 9.2.6.
+  The abstract
   advertises Cartesian powers over Q. Theorem A uses a nonzero orthogonal
   pair period and admissibility for the pair. Theorem B has no statement
-  at this location in the cached draft. I cannot infer a fixed-29
-  specialization from these passages. Other sections remain unchecked.
+  at this location (PDF p. 3). See the renewed check below.
   3f8edc4d35062dc2258e0e11f0bed446ded792109b9c2b1b9847c5396d1eddcc
+- Peng author homepage, abstract/metadata only, preprint listing at
+  https://hpeng3538.github.io/ on 2026-12-16, web and direct HTML.
+  The self-dual item is labelled draft and links to BBK_orthogonal.pdf.
 - Z, Murilo Corato-Zanarella, First explicit reciprocity law for unitary
   Friedberg–Jacquet periods, partial, arXiv:2602.09831 v1, Conjecture
   1.1.1 and Theorem 1.1.2, elliptic example (a) in the introduction,
@@ -90,6 +96,32 @@ No conclusions about other versions are implied.
   non-CM isogeny classes tested for power five. Numerical evidence alone
   cannot certify a lower bound on order for a height family.
   516f84e2eb35a29e2ece61922986a17ee50894f24e9763af0df230df98391c87
+
+* Renewed draft check, 2026-12-16
+:PROPERTIES:
+:ID: org:01a27ff7-70f6-739c-b52f-d18c95582c0d
+:ADDED: [2026-12-16 Wed 10:47]
+:END:
+
+After a cache lookup, a direct GET of the author's linked draft at
+https://hpeng3538.github.io/BBK_orthogonal.pdf returned HTTP 200,
+application/pdf, 1,036,671 bytes. The SHA-256 matches PENG:BBK-orthogonal
+above and cmp confirmed byte identity with the December 13 cache copy.
+I checked the quantifier again with pdftotext -layout on PDF page 98.
+
+Theorem 9.2.3(2) allows finitely many exceptions even among admissible
+places. This applies both to the tensor conclusion for cuspidal Π0 and
+to the single-factor conclusion otherwise. The introduction's Theorem A
+states a stronger quantifier. Relying on the latter would miss an obstacle
+at 29. Definition 9.1.1 also includes rigidity (L6) and cohomological
+genericity (L7). The body requires a nonzero pair period and references
+“Hypothesis 3.7.2” for both dimensions, though §3.7 labels that number
+Theorem. I do not infer an open conjecture from this label mismatch.
+Corollary 9.2.5 still allows exceptions and adds special local conditions.
+Theorem 9.2.6 starts with two geometrically nonisogenous curves and a
+Hilbert form. None of these statements as checked supplies the needed
+fixed-29 implication by direct application. This addresses the linked
+draft as served, without adjudicating its proofs or possible refinements.
 
 * Search record and limitations
 :PROPERTIES:
@@ -129,5 +161,5 @@ No graph enumeration, published-version reconciliation or exhaustive
 survey. MathSciNet NOT COVERED (institutional access), Google Scholar
 NOT COVERED (automated access restrictions), zbMATH and other databases
 outside this pass. No search failure was counted as an empty set.
-The latest state of the orthogonal draft and any further specializations
-of admissibility are material gaps. No negative about those is warranted.
+Unlinked versions of the orthogonal draft and further specializations
+of admissibility remain outside coverage. No negative about those is warranted.
