@@ -127,6 +127,23 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial
 #print axioms TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus
 #print axioms TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ProductDifference.scalar
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ProductDifference.top
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ProductDifference.orbit
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FullChain.descend
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FullChain.grow
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FullChain.ranks
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ChainAction.simple
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.upper
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.weyl
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.square
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.translate
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.difference
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.sixth
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Quintic.exchange
+#print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticAction.criteria
+#print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.dimension
+#print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic
 
 set_option pp.deepTerms true
 
@@ -250,3 +267,20 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial
 #check @TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus
 #check @TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual
+#check @TavisRudd.Papers.Sym5FanoFamily.ProductDifference.scalar
+#check @TavisRudd.Papers.Sym5FanoFamily.ProductDifference.top
+#check @TavisRudd.Papers.Sym5FanoFamily.ProductDifference.orbit
+#check @TavisRudd.Papers.Sym5FanoFamily.FullChain.descend
+#check @TavisRudd.Papers.Sym5FanoFamily.FullChain.grow
+#check @TavisRudd.Papers.Sym5FanoFamily.FullChain.ranks
+#check @TavisRudd.Papers.Sym5FanoFamily.ChainAction.simple
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.upper
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.weyl
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.square
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.translate
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.difference
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.sixth
+#check @TavisRudd.Papers.Sym5FanoFamily.Quintic.exchange
+#check @TavisRudd.Papers.Sym5FanoFamily.QuinticAction.criteria
+#check @TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.dimension
+#check @TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic

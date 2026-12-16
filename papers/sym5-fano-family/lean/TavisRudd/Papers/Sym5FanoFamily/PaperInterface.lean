@@ -33,3 +33,9 @@ import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.MinusPower
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.TateImage
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.FifthAction
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.TateLift
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.ProductDifference
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.FullChain
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.ChainAction
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.Quintic
+import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.QuinticAction
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.QuinticDegree

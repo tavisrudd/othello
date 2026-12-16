@@ -126,11 +126,22 @@ the square of the determinant to clear the inverse-square twist.
 On −I the determinant is one and the five signs multiply to −1.
 On the full kernel both coefficient actions are trivial. Lean
 derives these statements and applies `Overlattice.of_independent`.
-The actual comparisons, residual image input, irreducibility, a
+For this entry point the comparisons, residual image, irreducibility, a
 one-dimensional fixed space and independence of the two residual
 classes remain arithmetic inputs, alongside the lattice and
-cocycle data in the theorem. The
-cohomology groups in Lean use ordinary group cohomology. The integral
+cocycle data in the theorem.
+
+For p ≥ 7, `QuinticDegree.of_quintic` in `PaperFacing/QuinticDegree.lean`
+derives irreducibility over the prime field, the fixed line, residual
+−I and spanning on the residual side. Supply two elements whose
+residual matrices in the same basis are U and w. Here U fixes e₁
+and sends e₂ to e₁ + e₂, while w sends e₁ to e₂ and e₂ to −e₁.
+Also supply a nonzero product v of five copies of e₂. The additive
+comparison with the quotient modulo p gives dimension six by
+cardinality. The action laws, integral spanning, independent classes
+and lattice and cocycle data remain inputs.
+
+The cohomology groups in Lean use ordinary group cohomology. The integral
 theorem requires continuity of the representatives explicitly.
 For the lower bound, `Degree.degree_of_independent` in
 `PaperFacing/Degree.lean` concludes that s⁶ divides [K : ℚ] and is
@@ -286,12 +297,22 @@ commutes with the action. Hence s equals a scalar multiple of t on the
 kernel, and `Restriction.class_eq_iff_agree` contradicts independence
 in first cohomology.
 
-The paper uses absolute simplicity and Schur's lemma. The alternative
-argument takes a transvection in the two-dimensional representation
-and assumes its action on the symmetric fifth power has a one-dimensional
-fixed space. A commuting map preserves this line and acts there by a
+The paper uses absolute simplicity and Schur's lemma.
+The formal argument needs a one-dimensional fixed space and
+irreducibility over the prime field. A commuting map preserves this line and acts there by a
 scalar. Its eigenspace for that scalar is stable and nonzero, hence the
-entire space. The existence of such a group element remains an input.
+entire space. The new entry point obtains this line as follows.
+
+Write N = ρ(U) − 1. On the product of five copies of t e₁ + e₂,
+N acts by forward difference. Multilinearity expands the product
+into terms indexed by subsets of the five inputs. Only the full
+subset survives five differences. Thus N⁵v is 5! times the pure
+product on e₁ and N⁶v vanishes. Applying w to N⁵v gives 5! v,
+which is nonzero. Also w² = −I. In dimension six the six strict
+inclusions among the successive kernels force ker N to be a line.
+Every nonzero stable subspace meets that line. Applying w then
+recovers v and the whole chain. The chain lies in the span of
+the products, so residual spanning follows too.
 
 ## Lifting the same pair
 
@@ -318,8 +339,9 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the 120 declarations. The diagonal example uses no axioms.
-The other 119 use only `propext`,
+each of the 137 declarations. The diagonal example uses no axioms.
+Three declarations use `propext` and `Quot.sound` alone. The other
+133 use `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
