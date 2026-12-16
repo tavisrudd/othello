@@ -1,0 +1,242 @@
+#+title: C1712 | Deleting the shared Frobenius root on every coefficient map
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27cfb-eb6c-758c-b176-e3ffa3ea440c
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+Use the fixed positive raising place w and graph of
+[[file:../C1705/resultant.org][the reciprocal resultant]]. Fix the two residual localizations
+on the raised varieties. Work first on \(W=A\otimes B\) over
+\(R=\mathcal O/29\), with A and B the reduced even and odd
+middle groups twisted as there. Let \(M=\operatorname{Sym}^5
+E[29](-2)\) and take the full space
+\[
+ {\cal L}=\operatorname{Hom}_{\mathbf F_{29}[G_F]}(W,M).
+\]
+All tensor products of the two cohomology groups are over R.
+In particular maps obtained by additive projection are allowed.
+
+At a split mark Q outside the fixed omissions impose
+
+- determinant one and a nonidentity transvection on E[29],
+- no eigenvalue one on the residual odd six-block.
+
+Use the basic orbit. In the full Laurent spherical algebra modulo
+29, let X,Y be the partial Frobenius variables in the convention
+of the split relations, and put
+\[
+ P=(1-XY)D\pmod {H_0(X),H_1(Y)} .
+\]
+On W, for all \(\lambda\in{\cal L}\),
+\[
+             \lambda D(X,Y)=(\Phi-1)^5(T_Q\lambda),              \tag{1}
+\]
+where \(\Phi\) on the right is the corresponding total Frobenius
+on M and \(T_Q\) is a *commuting invertible* operator on the
+space of maps. The same operator works on the conjugate branch
+using the inverse partial Frobenii in the same spherical convention.
+No assumption of semisimplicity on W, tensor factorization of the
+map, or scalar action of the spherical algebra on the map is needed.
+
+* Choosing marks after w
+:PROPERTIES:
+:ID: org:01a27cfb-eb6c-758c-b176-e3fede340918
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+Take the affine prescriptions of [[file:../C1705/marks.org][the marked selection proof]] for
+any finite independent list of classes unramified at t. The
+solvable restrictions for mutual splitting, splitting at 29
+and the principal-idele construction there are unramified at
+t. Indeed the ray fields ramify at their conductors and the
+radicands have valuations zero, or divisible by 29, over t.
+Keep all marked primes away from t. Choose a lift of the required
+special-linear affine element in the derived group of the
+subgroup fixing those solvable data. This is possible because
+the perfect special-linear translation subgroup survives in
+the image of that subgroup and of its derived group. In particular
+the residual odd six-block matrix C has determinant one.
+
+At the auxiliary type prime t use the inertia matrix
+\(D_t=\operatorname{diag}(\xi,\xi^t,\ldots,\xi^{t^5})\)
+from =sym5-fano-selmer=, =06b-packets.tex:12–38=. Reduction
+retains order \(t^6-1\). The power \(D_t^{t-1}\) has determinant
+one. Multiply the lift on the left by a power of that inertia
+element. This changes none of the affine or splitting data.
+The function
+\[
+          u\longmapsto \det(1-\operatorname{diag}
+                          (u,u^t,\ldots,u^{t^5}) C)
+\]
+on roots of order dividing \(m=1+t+\cdots+t^5\) has constant
+coefficient \(1+\det C=2\) modulo \(u^m-1\). Every proper
+nonempty subset has exponent strictly between 0 and m. Since
+29 does not divide m, this function is nonzero somewhere.
+The dual convention works as well. Chebotarev gives the desired
+oriented degree-one primes over F, outside any prescribed finite
+list after fixing w. This also works for classes with ramification
+at earlier marks, since t remains acyclic. No density independence
+from the odd block is asserted.
+
+* A quotient forced by all maps
+:PROPERTIES:
+:ID: org:01a27cfb-eb6c-758c-b176-e3fd7e1ac62a
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+Let the commuting split Hecke algebras on A and B include the
+chosen good mark. They have the prescribed residual systems
+after localization. Operators with zero residual value act
+nilpotently, since the images over R are local Artinian. One
+can use the two separate algebras even if their tensor product
+is not local. The split relations imply for each \(g\in G_F\)
+a monic annihilator of its action on each factor with reduction
+\[
+          \chi_{M(g)},\qquad (Z-1)\chi_{\bar r(g)}
+\]
+respectively, where \(\bar r\) is the residual odd six-block
+with the matching orientation. Indeed take good degree-one
+geometric Frobenii approaching g, up to conjugation, as in
+=06c-deformation.tex:17–32=. Each annihilation identity on the
+free localized lattice follows from the rational one. Keep the
+whole tuple of operators constant on a subsequence in the finite
+Hecke images. Use the twisted polynomial before reducing.
+
+Take h in inertia at t acting by the scalar \(\zeta\) of order
+\(t-1>6\) on the odd block. It is trivial on M and unipotent
+on A by the annihilator. Raise it to a power of 29 to make it
+trivial on A, still writing h and \(\zeta\) for the results.
+Every map in \({\cal L}\) factors through \(A\otimes B'\),
+where \(B'\) is the largest quotient on which h and its
+conjugates act trivially. This quotient is Hecke stable. On
+it every g acts unipotently. In fact the images of \(h^jg\)
+are all the same and their possible eigenvalues lie in
+\(\{1\}\cup\zeta^j\operatorname{Spec}(\bar r(g))\).
+Any nonidentity candidate is excluded for some j. This
+argument works over the residue field extended to split the
+matrices, and hence for nilpotence over the original finite ring.
+
+At Q write
+\[
+                 H_1(Z)=(Z-b)G(Z),\qquad b\equiv1 .
+\]
+The simple root lifts uniquely in the odd Hecke image by
+successive lifting through powers of its nilpotent maximal ideal.
+The endomorphism \(G(Y)\) on \(B'\) is invertible since Y is
+unipotent and the reduction of \(G(1)\) is nonzero. Hence
+\(Y=b\) there. This works with exactly the same b at the
+conjugate branch when Y denotes inverse Frobenius. In particular
+the two partial actions can now be separated after applying
+any map, without a Hecke eigenvector assumption.
+
+* The even polynomial on the map space
+:PROPERTIES:
+:ID: org:01a27cfb-eb6c-758c-b176-e3fc4eba4f04
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+Use right composition for the Hecke action, written multiplicatively.
+On the quotient, \(X=b^{-1}(XY)\), so applying \(\lambda\) to
+\(H_0(X)=0\) gives an identity
+\(\sum_{j=0}^6\Phi^j \lambda_j=0\) in which \(\lambda_j\)
+is \(\lambda\) composed with the j-th coefficient of
+\(H_0(b^{-1}Z)\). The six powers through degree five are
+independent on M. Indeed the fifth difference of an extreme
+monomial for a nontrivial transvection has nonzero coefficient
+\(5!\) times a fifth power, and the sixth difference vanishes.
+
+They remain independent with *map* coefficients. Choose an
+\(\mathbf F_{29}\)-basis of the maps. The simultaneous evaluation
+onto the corresponding direct sum of M is surjective, since a
+proper image would be killed by a nonzero scalar row by
+absolute simplicity. Apply the ordinary independence separately
+on each copy. Subtract the leading multiple of \((Z-1)^6\)
+before applying this argument. We obtain, as operators on
+\({\cal L}\),
+\[
+                     H_0(Z)=(Z-b^{-1})^6 .                       \tag{2}
+\]
+This deduction requires only cyclicity at the mark and
+simplicity globally.
+
+* The divided product
+:PROPERTIES:
+:ID: org:01a27cfb-eb6c-758c-b176-e3fb56621409
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+The basic norm is \(P=u\Delta\) with u a spherical unit,
+\(\Delta=\prod(1-\alpha_i\beta_j)\) for the two sets of
+formal roots. Work universally modulo the two monic equations.
+The polynomials factor as \((Z-X)H'_0(Z),(Z-Y)H'_1(Z)\).
+In these coordinates the remaining coefficients are free
+with invertible constant terms. Delete the single pair X,Y
+from the product and multiply by u to obtain D. This is a
+polynomial in the indicated quotient by separate symmetry,
+without choosing actual roots. In particular division is
+performed *before* specialization to zero divisors.
+
+After substitution \(Y=b\), the six remaining odd roots are
+the roots of G. Their factors with all six even roots give
+\(b^{-36}G(b)^6\) by (2). For the factors with the distinguished
+odd root one gets
+\[
+ b^5 H'_0(b^{-1})=b^5(X-b^{-1})^5 .
+\]
+Indeed \(H'_0(Z)\) is the divided difference of \(H_0\)
+between Z and X. Every occurrence of X after evaluation by
+a map acts as \(b^{-1}\Phi\) with b acting by precomposition.
+This proves (1) with
+\[
+                 T_Q\lambda=\lambda\circ(u b^{-36}G(b)^6).
+\]
+All factors are units. For u one may also evaluate its Laurent
+monomial in the two top operators, which are invertible.
+These operators commute at every finite set of good marks,
+and with the maps used in the derivative sums. No inverse of
+an element of positive valuation occurs.
+
+* Sign and coordinates
+:PROPERTIES:
+:ID: org:01a27cfb-eb6b-7490-a262-4e369ed15d66
+:ADDED: [2026-12-15 Tue 20:53]
+:END:
+
+Use [[file:geometry.org][the specialization calculation]] with the same positive
+spherical polynomial at the conjugate branch. At the first
+branch take geometric Frobenius x. After transport by conjugation
+the other branch takes \(x^{-1}\). For a finite cocycle with
+value a on x the value on \(x^{-1}\) is \(-x^{-1}a\). Thus
+\[
+              (x^{-1}-1)^5(-x^{-1}a)=(x-1)^5 a .
+\]
+The sign and the fifth power cancel, since \(x^{-6}\) fixes
+the image of \((x-1)^5\). The remaining sign comes from
+conjugating the tame generator, whose additive ray label
+is negated. The common convention for the norm primitive
+fixes an overall sign at both appearances of the same mark.
+
+The map from coinvariants to invariants given by the fifth power
+is an isomorphism of lines. Absorb its nonzero coordinate and
+the overall sign into \(T_Q\). With dual local coordinates the
+result is
+\[
+ v_i(z_{ij}^{+,\lambda})=A_i(z_j^{-,T_i\lambda}),\qquad
+ v_i(z_i^{-,\lambda})=A_i(b^{+,T_i\lambda}).
+\]
+The other sign follows by the same subtraction. One applies
+the weighted sum for the retained label in a split field, so
+the right side is the finite coordinate of its descended
+derivative. Changing the chosen lift adds an unweighted norm
+killed after the same map. This is precisely the operator
+version of [[file:propagation.org][the propagation identities]].
+
+[[file:FrobeniusEdge.lean][The Lean calculation]] checks the divided sixth power, descent to
+coinvariants, inversion and signed subtraction in a commutative
+ring. For the inversion step identify the cyclic block with
+its regular module over \(\mathbf F_{29}[n]/n^6\), \(x=1+n\).
+The geometric comparison, the global map argument and the
+Chebotarev choices are written proofs.
