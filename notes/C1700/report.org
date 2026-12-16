@@ -152,33 +152,71 @@ The original run must visit every such b. This proves exactness for
 the common score target. For s=r=2 and K=4 the five required probes
 on this run are (1,2), (2,2), (0,2), (1,1), (2,0).
 
-** Extension by alternating columns
+** How long can every removal expose two fresh maxima?
 :PROPERTIES:
-:ID: org:01a27c82-f110-7343-9414-59a93f8a01a4
-:ADDED: [2026-12-15 Tue 18:41]
+:ID: org:01a27c85-3118-71b9-88cc-90f5f2d8c2bf
+:ADDED: [2026-12-15 Tue 18:43]
 :END:
-For 2 ≤ s ≤ r an additional exact range is
-t ≤ sum over i=0,...,floor(s/2)−1 of 2(floor(r/2)−i).
-Use any prefix of this many loads, in decreasing reward order with
-gaps two and last reward two. Block i uses the indicated even number
-of rows, descending from r by ones. Alternate columns s−2i and
-s−2i−1, starting on the right. Each load removes an upper cone.
+The first extension proposed in e8246ed39 is false. For s=2,r=4
+the columns 2,1,2,1 at descending rows leave (0,4) maximal after
+the second step. It is still there at the fourth step, so only one
+new maximum appears at that step. Use the following constructions.
 
-To check the count, write h=s−2i for the high column. At the start
-of the block, the available heights in both columns are r. Columns
-to the left are untouched. The available height immediately to
-the right, when present, is strictly below this block's last row
-minus one, because successive block lengths decrease by two.
-On a right step at height y the surviving column h has height y−1,
-and column h−1 has strictly greater height (r or y). On a left
-step both columns fall to y−1 and h−2 still has height r. In each
-case the right end of each of these two steps in the new boundary
-is a fresh maximum. The two points are nonzero, even at the last
-row, since a left step leaves column h−2 at height r. Old maxima
-that disappear belong to the winner just assigned. Finish with
-skip. Exactly 1+2t different maxima were queried or exposed. The
-same insertion forces all of them. Resetting both columns to a
-full block length each time would lose the strict drop on the right.
+As before, choose t=K−2 loads with distinct decreasing even scores,
+the last score two. Consider removing their cones in that order.
+A maximal point exposed at any stage remains maximal until assigned,
+including assignment to skip at the end. All strictly larger budgets
+were assigned earlier and pay strictly more. Thus the insertion
+argument forces every exposed nonzero point. We seek two new points
+per removal in addition to the initial B.
+
+Write H(a) for the greatest remaining height in column a, or −1
+for an empty column. Heights are nonincreasing to the right. A drop
+at x means H(x−1)>H(x). To create a fresh left maximum when removing
+(x,y), one needs H(x−1)=H(x) before removal. Otherwise the candidate
+at the top of column x−1 was maximal already. Upon removal a new
+drop at x appears and earlier drops to its left stay unchanged.
+
+For t ≤ min(r,2^s−1), at step j starting from one take
+: x = s−ν₂(j),    y = r−j+1,
+where ν₂ counts factors of two. Every removal lowers the whole suffix
+from x to s to height y−1. At the first occurrence of a column x
+there is no drop at x since only a removal starting there makes one.
+Between consecutive occurrences there is a step further left, at
+the intervening multiple of 2^(s−x+1), which erases the drop.
+Thus the two equal heights split and give a new left maximum.
+The new right maximum (s,y−1) is fresh as well. The left point is
+nonzero even at x=1 since column zero is untouched.
+
+Conversely, encode drops by the integer sum of 2^(s−x) over their
+positions x=1,...,s. Each removal with two fresh maxima increases
+this integer strictly. The new most significant change is a one.
+Hence 2^s−1 is an absolute limit on a run consisting entirely of such
+steps. For K−2 above it the stated algorithm saves at least one query
+over 2K−3. This does not determine the exact cost after the limit.
+
+** A larger range on squares
+:PROPERTIES:
+:ID: org:01a27c85-3118-71b9-88cc-90f45defad1f
+:ADDED: [2026-12-15 Tue 18:43]
+:END:
+Set w=1+ceil(log₂ r). Use floor(s/w) vertical strips of w columns
+each, starting at the right. In strip i, starting at i=0, put
+h=s−iw and m=r−i. Use m steps with y=r−j+1, j=1,...,m.
+For j<m take x=h−ν₂(j). At j=m take x=h−w+1, the leftmost
+column of the strip. Stop after any prefix of the construction.
+
+Before that final step all x are strictly to the right of the
+leftmost column since j<r. All columns of this strip start untouched.
+For i>0 the column h+1 immediately to the right ended at height i−1
+in the preceding strip, by its last removal. Every new height y−1
+is at least i. Thus each removal lowers precisely columns x through h.
+The same reset of equal heights works inside each strip, including
+the last step since its x is new. Both points (x−1,old H(x−1))
+and (h,y−1) are fresh maximal points. Neither is the origin.
+This proves exact cost 2K−3 whenever K−2 is at most the sum of
+the strip lengths. In particular the exact range on large squares
+extends to order N/log N. Use the better of the constructions.
 
 * Adaptive scores without loads
 :PROPERTIES:
@@ -280,7 +318,8 @@ score anywhere, since each budget is bounded above by a queried
 maximum of the same score or is the known origin. Suppose some extra
 option at load z beats the known answer at a budget b ≥ z by a tie.
 Its score must already equal the score at z by monotonicity and the
-upper bound there. The known winner at z must use exactly z, else
+upper bound there. The winner at z fits at b too, so the extra
+option must outrank it. The known winner at z must use exactly z, else
 the strict-subload preference defeats the new option. A preferred
 option with the identical load would also win over this known winner
 at its queried representative. This is impossible.
