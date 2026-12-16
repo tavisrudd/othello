@@ -51,3 +51,21 @@ to [[file:walk.pdf][the private guide]]. SHA-256
 Reading copy in ~/Downloads/ordered-allocation-tests-guide.pdf.
 No incidental research observations. Publication would require the
 README accordion, image checks, Pages check and summary registration.
+
+* Approved guide export
+:PROPERTIES:
+:ID: org:01a27c6f-5ba5-7010-bd2a-d3afd2d69fe4
+:ADDED: [2026-12-15 Tue 18:20]
+:END:
+Tavis approved inclusion after the reading copy. Source fddbac3d4,
+mirror ecdcd93, lightweight v0.2.0, summary 99fb53b. Identical TeX
+and page renders at 180 dpi. Only PDF creation and modification dates
+differ from the private build under the public reproducibility settings.
+Release guide SHA-256 a2f93bf4d710cf3b4cc38f4ae0c5a0a3a0516881d595e27916732c10d23ce95b.
+Manuscript unchanged. Both disclosure comparisons, clean standalone
+and authority make check, four PNGs, labels, links, exporter audit,
+manifest verification, accordion and catalogue checks passed.
+Local Firefox README at 390 and 1200 pixels passed all seven image
+targets and three return links. Reviewed thumbnails and full plate
+order. Pages serves the exact manuscript. Guide URL awaits push and
+deployment. The Downloads copy matches the release guide.
