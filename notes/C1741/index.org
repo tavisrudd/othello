@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1741
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-16. Independent Gaussian follow-up to the anadim comparison and C1724, including cancellation regimes.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27fd5-87ec-7706-a751-6f40c9ed6244
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:10]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1741 — Derive Bayesian Gaussian validation scores on the centred sphere
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27fd5-87ec-7706-a751-6f3f325f0871
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Derive Bayesian Gaussian validation scores on the centred sphere
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27fd5-87ec-7706-a751-6f3edd05b90c
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Derive Bayesian Gaussian validation scores on the centred sphere
+:PROPERTIES:
+:ID: org:01a27fd5-87ec-7706-a751-6f3dc83faba2
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

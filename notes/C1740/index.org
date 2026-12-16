@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1740
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-16. Independent proofs for the anadim comparison, including compositional-recovery and extensions.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27fd5-8793-7018-8331-7448c687cc88
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:10]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1740 — Recover optimal broadcasts from repair maps and certify side information
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27fd5-8793-7018-8331-744716a80e22
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Recover optimal broadcasts from repair maps and certify side information
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27fd5-8793-7018-8331-7446ed6cad84
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Recover optimal broadcasts from repair maps and certify side information
+:PROPERTIES:
+:ID: org:01a27fd5-8793-7018-8331-74455ce31aab
+:ADDED: [2026-12-16 Wed 10:10]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
