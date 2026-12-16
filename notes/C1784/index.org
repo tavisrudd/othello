@@ -78,6 +78,16 @@
   Note: Red-team revisions incorporated into the portfolio PDF in Downloads for Tavis. See red-team.org for disposition.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state WAITING → NEXT [2026-12-16 Wed 14:11]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state NEXT → STARTED [2026-12-16 Wed 14:11]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → WAITING [2026-12-16 Wed 14:14]
+  Note: Portfolio cover and slides distinguish the positive projection test from the announced impossibility results. Downloads copy updated.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1784 — Refresh information-at-the-cut for the public channel reply
 #+date: 2026-12-16
