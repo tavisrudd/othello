@@ -36,7 +36,7 @@ library = Library(root, out)
 def page(path, title, body):
     if path.startswith('paper/'):
         for pdf in re.findall(r'href="([^"]+\.pdf)"',body):
-            papers[pdf] = path + '/'
+            papers[discover.relative_urls(pdf)] = path + '/'
     body = library.enrich(path, body)
     dest = out / path
     dest.mkdir(parents=True, exist_ok=True)
@@ -79,11 +79,26 @@ def diagram():
                 shapes += f'<circle cx="{x}" cy="{y}" r="3.6"/>'
             shapes += '</g>'
         x,y = 50+39*sin(i*pi/5),50-39*cos(i*pi/5)
-        parts.append(f'<button class="split" style="left:{x}%;top:{y}%" aria-label="{label}" aria-pressed="{str(i==0).lower()}"><svg viewBox="0 0 100 100">{shapes}</svg></button>')
+        parts.append(f'<button class="split" style="left:{x}%;top:{y}%" data-red="{red[0]+1}{red[1]+1}{red[2]+1}" aria-label="Red and blue groups: {label}" aria-pressed="{str(i==0).lower()}"><svg viewBox="0 0 100 100">{shapes}</svg></button>')
     return f'''<figure><div class="wheel">{''.join(parts)}
 <div class="middle"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>
-<output></output></div></div><figcaption><span class="eyebrow">Fig. 01</span>
-Six readings, two triples. Count clockwise from the top. Select a partition to see both groups.</figcaption></figure>'''
+</div></div>
+<figcaption><span class="eyebrow">Fig. 01</span> <strong>What changes the skewness?</strong>
+<p>Choose a split. Red starts at +1, blue at −1. Raise reading 2 and lower reading 3 by the same amount.</p>
+<div class="experiment"><div>
+<label for="shift">Shift <output id="amount" for="shift"></output></label>
+<input id="shift" type="range" min="0" max="1" step="0.01" value="0.50">
+</div>
+<svg viewBox="0 0 124 78" aria-label="Skewness as the shift increases from zero to one" role="img">
+<path d="M6 3V75M6 39H118" stroke="var(--muted)" fill="none"/>
+<path id="curve" fill="none" stroke-width="2.5"/>
+<circle id="marker" r="4"/></svg></div>
+<div aria-live="polite"><div id="readings"></div><div id="result"></div></div>
+<details><summary>Why ten splits?</summary>
+<p>At zero shift, every split balances three +1s against three −1s. Reversing every sign gives the same partition. The twenty sign patterns pair up to give the ten singular points of the Segre cubic.</p>
+<p>At each starting point, skewness has zero slope in every direction. Together these points explain the corner at zero in the skewness density for six independent normal readings.</p>
+<a href="{papers['../skewness-k3/main.pdf']}">Read the paper and visual guide →</a></details>
+</figcaption></figure>'''
 
 
 subjects = catalogue.generate(root, out, page)
@@ -107,7 +122,7 @@ page('',banner,f'''<section class="hero"><div><div class="eyebrow">Mathematics &
 {markdown(lead)}<div class="actions"><a href="discover/">Six places to start →</a>
 <a href="investigate/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
-<section><h2>From six readings to the Segre cubic</h2>
+<section><h2>The Hidden Structure of Hard Problems</h2>
 <p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="docs/">Explore the portfolio map →</a></p>
 <div class="plates">{thumbs}</div></section>''')
 
