@@ -80,17 +80,17 @@
 \newcommand{\anadim}[2]{\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/#1}{\textcolor{blue}{#2}}}
 \newcommand{\channels}[1]{\href{https://tavisrudd.github.io/channel-information-profiles/main.pdf}{\textcolor{blue}{#1}}}
 \newcommand{\mapref}[2]{\href{https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf\#page=#1}{\textcolor{blue}{#2}}}
-{\sizeat{19}{22}\color{blue}New Work Related to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s Results on Multi-User Channels}\par}
+{\sizeat{18}{21}\color{blue}New Work Related to the \href{https://github.com/anadim/information-theory}{Multi-User Channel Results Announced by Dimitris Papailiopoulos}\par}
 \vspace{12pt}\hr\vfill
 \begin{minipage}{.466\linewidth}
 {\sizeat{33}{37}We extend the test for\\coordinate projections\\to noisy receivers\par}
 \vspace{17pt}
 {\sizeat{15}{19}Can making two blocks independent lower a weighted sum of output entropies?\par}
 \vspace{11pt}
-{\sizeat{13}{16}Papailiopoulos’s project gives a test for receivers that read selected coordinates. Our \channels{preprint} gives a test for any finite list of noisy channels. It does not compute capacity.\par}
+{\sizeat{13}{16}His project tests receivers that read selected coordinates. Our \channels{preprint} extends the test to finite noisy channels. Once the weights are fixed, the receiver order determines the sharp bound per shared bit. The test does not compute capacity.\par}
 \vspace{12pt}{\sizeat{12}{16}
 \hyperlink{plate1}{\textcolor{blue}{I\quad The direct connection}}\par
-\hyperlink{plate5}{\textcolor{blue}{II\quad Our earlier and later work}}\par
+\hyperlink{plate5}{\textcolor{blue}{II\quad Related preprints (optional)}}\par
 \hyperlink{plate12}{\textcolor{blue}{III\quad Back to channels}}\par}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
@@ -121,13 +121,14 @@ node[midway,above=3pt,font=\sizeat{14}{16}]{always};
 \vfill\hr\vspace{10pt}
 \mono{Tavis Rudd / December 2026}\par\vspace{5pt}\repo\hfill\mono{Three parts / fourteen plates}
 
-\profile{Section 1 and Corollary 2.2}
+\profile{Theorem 1.1 and Corollary 2.2}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
-\sectionplate{1}{I / THE DIRECT CONNECTION}{We extend the projection test to noisy receivers}
-{Papailiopoulos’s project asks when an algorithm can compute channel capacity. It also gives a test for a different question. Can making two blocks independent lower a weighted sum of output entropies? Our \channels{channel preprint} extends that test.}
-\route{2}{Capacity}{The announced limits apply to algorithms that must handle every channel table in a class. We explain what remains decidable for a given list of receivers.}
+\sectionplate{1}{I / THE DIRECT CONNECTION}{The receiver order gives the sharp bound}
+{Take finitely many memoryless channels on a common finite alphabet of at least two letters. Add the identity and a constant channel. Which receivers can keep nearly all the information shared by two blocks while the rest keep almost none? Our \channels{preprint} shows that a group qualifies exactly when it contains the identity, excludes the constant and contains every receiver at least as informative as one of its members.}
+\route{2}{Capacity}{The announced limits concern computing capacity. We ask when replacing a joint distribution by the product of its two block marginals can lower an entropy score.}
 \route{3}{Projections}{The project considers receivers that see selected coordinates exactly. A receiver that sees more coordinates keeps at least as much shared information.}
-\route{4}{Noisy receivers}{We compare what receivers learn about an input. For two ordered noisy receivers, three sums decide whether a split can ever lower the score.}
+\route{4}{Noisy receivers}{The hard step is to construct one input law that works for all receivers at once. For a strictly ordered pair between constant and identity, only three sums remain to check.}
+\route{13}{Go to the algorithm}{A negative sum means some split hurts. It leaves open whether independent repetition is optimal. Part II is optional.}
 \finishsection
 
 \profile{Section 1, motivation and earlier work}
@@ -136,7 +137,7 @@ node[midway,above=3pt,font=\sizeat{14}{16}]{always};
 {Capacity asks how many bits per use can be sent reliably as the allowed block length grows. Our question is how a change in the input distribution affects an entropy score.}
 \begin{panel}
 \sub{What the project reports about capacity}{from the paper}
-\anadim{multi-user-channels/paper/paper.tex}{Papailiopoulos’s project} reports that no single algorithm can estimate certain capacities on every finite rational table, even for a fixed positive additive tolerance.
+\anadim{multi-user-channels/paper/paper.tex}{The project reports} that for any fixed positive error tolerance in bits per use, no algorithm can approximate the following capacities on every finite rational channel table as alphabet sizes grow.
 \begin{fig}
 \foreach \d/\n in {0/2,3/3,7/5}{
 \begin{scope}[shift={(\d+.36,1.15)},scale=.77]
@@ -151,7 +152,7 @@ node[midway,above=3pt,font=\sizeat{14}{16}]{always};
 Reported examples include the private-message sum capacity of the two-receiver broadcast channel and the single-message relay capacity. A restricted family may still admit a reliable algorithm.
 \nextpanel
 \sub{What our preprint tests}{local argument}
-Fix memoryless channels on the same input alphabet. Give each output entropy a weight. Include the input itself via the identity channel. Can making two blocks independent ever lower the score $F_n=\sum_C a_C H(C(X^n))$?
+Fix finite memoryless channels on a common input alphabet. Allow every input law. Weight the output entropies, including the input via the identity. Can splitting two blocks ever lower $F_n=\sum_C a_C H(C(X^n))$?
 \begin{fig}
 \foreach \i in {0,...,7}{
 \pgfmathsetmacro{\x}{1.1+1.4*\i}
@@ -166,7 +167,7 @@ Fix memoryless channels on the same input alphabet. Give each output entropy a w
 \vspace{7pt}
 The project also gives a \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{finite test for coordinate projections}. We ask what happens if receivers see noisy readings instead. This is a different optimization problem from capacity.
 \end{panel}
-\takeaway{Our test decides whether splitting can ever lower the score. It does not compute capacity.}
+\takeaway{For rational channel tables and rational weights we can decide whether any split lowers the score.}
 
 \profile{Section 2.4, the projection case}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
@@ -202,12 +203,12 @@ For a full product of coordinate alphabets, reading more coordinates cannot decr
 \end{fig}
 \captionline{The dots pick one upper set. Selecting coordinate 1 forces the pair. Add their weights, $a_{\{1\}}+a_{\{1,2\}}$. Repeat for each upper set.}
 \vspace{7pt}
-The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set cut theorem} tests these sums in polynomial time for rational weights. With at least two symbols in each coordinate, sharing one secret realizes every required yes-or-no pattern.
+The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set cut theorem} tests these sums in polynomial time for rational weights. With at least two symbols in each coordinate, one shared secret realizes each nonempty upper set exactly.
 \end{panel}
 \takeaway{A negative upper-set sum gives a counterexample. If every sum passes, independent repetition is optimal.}
 
-\profile{Theorems 1.1 and 4.3, profiles and ties}
-\plate{4}{I / THE DIRECT CONNECTION / NOISY RECEIVERS}{Which receiver keeps more information?}
+\profile{Theorem 1.1 and Sections 2.1--2.2}
+\plate{4}{I / THE DIRECT CONNECTION / NOISY RECEIVERS}{Why the order gives the best possible bound}
 {Write $A\le B$ if $B$ gives at least as much information about every hidden variable encoded in a letter. This order persists across independent uses, so $0\le x_A\le x_B\le1$.}
 \begin{panel}
 \sub{Why three sums suffice}{local argument}
@@ -223,34 +224,33 @@ Give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entrop
 \end{fig}
 \captionline{The three weights $1-x_B$, $x_B-x_A$ and $x_A$ are nonnegative and sum to one. They express the gain per shared bit as a weighted average of $1$, $2$ and $0$.}
 \vspace{7pt}
-In our \channels{channel preprint} we prove that for a strict pair between constant and identity the entire triangle is approachable. Only the top right corner gives zero gain.
+For $\mathbf 0<A<B<\mathbf 1$, our \channels{profile theorem} puts every corner within reach to arbitrary precision. For any weights, a negative corner therefore gives an actual losing split. See the \href{https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf}{\textcolor{blue}{channel guide}}.
 \nextpanel
-\sub{When can the two receivers tie?}{from the paper}
-A tie below one gives positive gain. If the channels can tie at one value between zero and one, they can tie at every such value.
+\sub{How to approach a corner}{from the paper}
+Choose an upper set as on plate 1. For each receiver inside it, split the same bit $S$ into fresh random shares whose XOR is $S$. Give each outside receiver its own column. The pairwise coding lemma lets the row receiver read that share while hiding it from the column receiver, with arbitrarily small errors.
 \begin{fig}
-\foreach \d/\lab in {0/{a shared visible bit},5.9/{strict binary pair}}{
-\begin{scope}[shift={(\d,0)}]
-\fill[blue!6] (.85,.95)--(.85,4.86)--(4.76,4.86)--cycle;
-\draw[solidline] (.85,.95)--(.85,4.86)--(4.76,4.86);
-
-\node at (2.85,.38){\lab};
-\end{scope}}
-\draw[highlight,line width=2pt] (.85,.95)--(4.76,4.86);
-\draw[red,densely dashed,thick] (6.75,.95)--(10.66,4.86);
-\foreach \i in {1,2,3}{\pip{.85+.9775*\i}{.95+.9775*\i}{red}\ring{6.75+.9775*\i}{.95+.9775*\i}{red}}
+\node at (5.7,5.0){hide from $E$};
+\node at (9.05,5.0){hide from $F$};
+\foreach \y/\name/\bit in {3.73/C/u,2.12/D/v}{
+\node[anchor=east] at (3.4,\y){$ \name $ reads};
+\boxat{5.7}{\y}{blue}{$\bit$}
+\node at (7.45,\y){$\oplus$};\boxat{9.05}{\y}{blue}{$S\oplus \bit$}
+\draw[blue,->] (10.05,\y)--(11.05,\y) node[right]{$S$};}
+\draw[red,dashed,thick] (4.43,1.35) rectangle (6.97,4.52);
+\node at (6.2,.65){$E$ misses one share in each row};
 \end{fig}
-\captionline{Left, combine a bit both can read with one both lose. Right, two inequivalent ordered channels on two input letters with $A$ nonconstant can never tie. Compare only the open diagonal.}
-\vspace{7pt}
-Try pairs of input laws for which a single relabelling with randomness turns $A$ into $B$ under both laws. Does $A$ distinguish some such pair? For some such pair, does $B$ lose information about the selecting bit relative to the input? Two yeses give the open edge. See the \href{https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf}{\textcolor{blue}{seven-plate guide}}.
+\captionline{\argumentlabel{illustration} Two rows and two columns of the construction. The masks $u,v$ are independent fair bits. Even knowing the other column would leave $E$ missing a fresh mask in each row.}
+\vspace{5pt}
+Encode the same fair bit twice with independent randomness to make the two blocks. Inside receivers recover it with vanishing error. Outside receivers learn vanishing information. This approaches the chosen pattern simultaneously.
 \end{panel}
-\takeaway{When every sum passes, independent copies of an optimal one-letter law are optimal at every length.}
+\takeaway{The inequality follows from the order. The construction proves sharpness. \hyperlink{plate13}{\textcolor{blue}{Go to the algorithm on plate 13.}}}
 
 \citeplate{Linear repair and side information}{repair-prices}{Repair Prices and Subspace Containment in Linear Codes}
 \links{\repourl{repair-prices}\quad\repourl{skewness-distribution}\quad\repourl{ame-verification}}
-\sectionplate{5}{II / OUR EARLIER AND LATER WORK}{What can we recover or verify from partial information?}
-{Our \paperlink{math-papers-summary}{other preprints} ask this question in three settings. We published the work on repair, statistics and quantum gates before our channel preprint on 16 December 2026. Our verification preprint appeared later that day.}
+\sectionplate{5}{II / RELATED PREPRINTS (OPTIONAL)}{What can we recover or verify from partial information?}
+{These are separate examples from our \paperlink{math-papers-summary}{other preprints}. The repair, statistics and gate papers appeared before our channel preprint of 16 December 2026. The verification paper appeared later that day. \hyperlink{plate12}{\textcolor{blue}{Skip to Part III for the channel results.}}}
 \route{6}{Repair and coding}{Plates 6--7. What a receiver already knows determines how many bits we must send. The same linear relation tells us which helpers can repair a missing symbol.}
-\route{8}{Statistics}{Plates 8--9. Given a proposed answer to the project’s sign detection problem, we can predict how a statistic behaves on fresh data if the answer is right.}
+\route{8}{Statistics}{Plates 8--9. We try a statistic on fresh data from the sign detection problem. It gives exactly the same distribution when every sign is wrong as when every sign is right.}
 \route{10}{Quantum codes}{Plates 10--11. Reduced states restrict the gates a code allows. A separate question asks which sites to inspect when we want to detect an error.}
 \finishsection
 
@@ -258,7 +258,7 @@ Try pairs of input laws for which a single relabelling with randomness turns $A$
 \links{\repourl{repair-prices}}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/index-coding/manuscript/paper.tex}{index coding}}
 \plate{6}{II / EARLIER WORK / INDEX CODING}{How much can a receiver’s side information save?}
-{In index coding, side information matters. Three receivers each know two of the independent bits $a,b,c$ and want the third. Everyone hears the same transmission.}
+{Three receivers each want a different bit from $a,b,c$ and know the other two. We want one fixed-length broadcast that works without error for every input.}
 \begin{panel}
 \sub{Subtract two repairs}{exact example}
 Over the two-element field take independent vectors $u,v$. We can make $u$ from the first column alone or by adding the other two.
@@ -273,7 +273,7 @@ Over the two-element field take independent vectors $u,v$. We can make $u$ from 
 \end{fig}
 \captionline{The three nonzero vectors of a binary plane. The two coefficient rows give the same target. Their difference gives a dependency.}
 \vspace{6pt}
-\paperlink{repair-prices}{Repair Prices and Subspace Containment in Linear Codes} recovers all dependencies on the visible columns from such differences. Pair the displayed row with the three message bits.
+\paperlink{repair-prices}{Repair Prices and Subspace Containment in Linear Codes} shows that differences of minimal repair maps span the dependencies on visible columns. Here the difference is $(1,1,1)$.
 \nextpanel
 \sub{What if one receiver knows less?}{exact example}
 Broadcast $p=a\oplus b\oplus c$. Each receiver cancels two known bits. Now suppose the receiver who wants $a$ knows only $b$. Fix $b=0$ and compare all four possibilities.
@@ -289,7 +289,7 @@ Broadcast $p=a\oplus b\oplus c$. Each receiver cancels two known bits. Now suppo
 \end{fig}
 \captionline{Every pair must get different broadcasts. Across columns $a$ differs at fixed $b$. Within a column $c$ differs at fixed $a,b$.}
 \vspace{6pt}
-Thus two bits are necessary even after redesign. Send $(a,b\oplus c)$. The map $(a,b,c)\mapsto(a,0,b\oplus c)$ fixes the four words and separates every confusable pair. The one-bit broadcast uses the \anadim{multi-user-channels/index-coding/manuscript/paper.tex}{project's circuit construction}.
+Two bits suffice. Send $(a,b\oplus c)$. The original one-bit XOR is the elementary three-element circuit in the project’s \anadim{multi-user-channels/index-coding/manuscript/paper.tex}{circuit groupcast} model. Here each requested bit has one receiver.
 \end{panel}
 \takeaway{One XOR serves all three receivers. Remove one piece of side information and the best broadcast doubles.}
 
@@ -333,8 +333,8 @@ Suppose $v,w,u$ cost two, three and six units. A block offering $v$ and a block 
 \citeplate{12 Dec 2026\quad The Gaussian null law}{skewness-distribution}{Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}
 \links{\repourl{skewness-distribution}}
 \let\localurl\repo\links{\localurl\project{mimo-ml-detection/paper/paper.tex}{Gaussian detection}}
-\plate{8}{II / EARLIER WORK / SIGN DETECTION}{How can we check a proposed sign vector?}
-{Papailiopoulos’s project asks how to recover signs from noisy measurements. Our preprints give the distribution of a statistic we can use to check a proposed answer.}
+\plate{8}{II / EARLIER WORK / SIGN DETECTION}{Can skewness distinguish a sign vector from its negative?}
+{Papailiopoulos’s project studies sign detection. Here we try a separate diagnostic on fresh Gaussian data. It misses a complete reversal of the signs.}
 \begin{panel}
 \sub{Count wrong signs or wrong vectors?}{exact example}
 In a \anadim{mimo-ml-detection/paper/paper.tex}{Gaussian sign experiment}, one can count wrong signs or count a single failure for the whole vector. Try this illustrative posterior on two signs.
@@ -350,10 +350,10 @@ In a \anadim{mimo-ml-detection/paper/paper.tex}{Gaussian sign experiment}, one c
 \end{fig}
 \captionline{Row and column majorities choose the dashed cell. The two solid outlines mark the most likely whole vectors. The table illustrates losses only.}
 \vspace{6pt}
-To minimize wrong signs, choose $(-,+)$. To maximize the chance of getting both signs right, choose $(-,-)$ or $(+,+)$.
+To minimize the expected number of wrong signs, choose $(-,+)$. To maximize the chance of getting both signs right, choose $(-,-)$ or $(+,+)$.
 \nextpanel
-\sub{Check the guess on independent data}{local argument}
-Let $y=aHx+w$ with independent standard normal entries in the fresh matrix $H$ and noise $w$. Fix a sign guess $s$ independently of those rows. Subtract its prediction, $r=y-aHs$.
+\sub{Why reversing every sign goes undetected}{local argument}
+Fix signs $x$ and a guess $s$ before drawing independent standard normal entries for $H,w$. For $y=aHx+w$, form $r=y-aHs$ and project each signed column $G_i=s_i H_i$ onto $r/\|r\|$ to get $Z_i$.
 \begin{fig}
 \draw[solidline,->] (1,1.15)--(10.86,1.15) node[right]{$r$};
 \foreach \x/\y/\v in {2.5/3.52/1,5.61/4.5/2,9.34/3.53/3}{
@@ -363,16 +363,17 @@ Let $y=aHx+w$ with independent standard normal entries in the fresh matrix $H$ a
 \end{fig}
 \captionline{\argumentlabel{illustration} Project the signed columns onto the direction of $r$. Three projections are shown schematically. Their signs and magnitudes vary.}
 \vspace{6pt}
-If $s=x$, then $r=w$. Given this nonzero residual, the numbers $Z_i=s_iH_i^{\mathsf T}r/\|r\|$ are independent standard normals. Each is a unit projection of a fresh Gaussian column. This gives an exact null distribution for their sample skewness.
+If $s=x$, then $r=w$. If $s=-x$, then $r=w-2a\sum_i G_i$. In both cases the centered Gaussian columns $G_i-\bar G$ are independent of $r$, since they are independent of the sum and of $w$.
+\par\vspace{5pt}Projecting them along $r$ therefore gives the same centered normal sample law in both cases. Skewness uses only the centered readings.
 \end{panel}
-\takeaway{The normal law uses fresh random columns. Reusing the rows that selected the guess can invalidate it.}
+\takeaway{Any test based only on this skewness rejects a completely reversed guess just as often as a correct one.}
 
 \citeplate{12 Dec 2026\quad Six readings}{skewness-k3}{A K3 Period for the Density of Sample Skewness at Zero}
 \links{\repourl{skewness-k3}\quad \repourl{skewness-distribution}\par\repourl{skewness-k3-five}\quad \repourl{weighted-sphere-moments}}
-\plate{9}{II / EARLIER WORK / SAMPLE SKEWNESS}{Why the density of sample skewness has a corner at zero for six readings}
+\plate{9}{II / EARLIER WORK / SAMPLE SKEWNESS}{Where the six-reading skewness density changes slope}
 {For the projected readings write $m_j=n^{-1}\sum_i(Z_i-\bar Z)^j$ and $G=m_3/m_2^{3/2}$. Under the null this is ordinary sample skewness.}
 \begin{panel}
-\sub{Why six readings give a corner}{from the paper}
+\sub{Where the sum of cubes is stationary}{from the paper}
 Center six independent standard normals and divide by their length. Three equal positive entries and their three negatives make the sum of cubes stationary.
 \begin{fig}
 \foreach \j/\i/\k in {0/2/3,1/2/4,2/2/5,3/2/6,4/3/4,5/3/5,6/3/6,7/4/5,8/4/6,9/5/6}{
@@ -388,7 +389,7 @@ Center six independent standard normals and divide by their length. Three equal 
 All squared entries are equal. Thus the derivative $3\sum_i u_i^2\,du_i$ vanishes for centered changes. These ten pairs give the ten nodes of the Segre cubic. See the \mapref{24}{atlas on six points}.
 \nextpanel
 \sub{How high is the density at zero?}{from the paper}
-The \paperlink{skewness-distribution}{density of signed skewness} for six normal readings has a corner at zero. The whole zero level contributes to the height, including its smooth part.
+Our \paperlink{skewness-distribution}{density formula} gives a corner at zero through its $k=3$ correction for six readings. The stationary directions locate the critical value. The whole zero level contributes to the height.
 \begin{fig}
 \fill[blue!10] (4.6,1)--(4.6,3.96)--(6,4.6)--(7.4,3.96)--(7.4,1)--cycle;
 \draw[axis] (1,1)--(11,1) node[right]{$G$};
@@ -402,15 +403,15 @@ The \paperlink{skewness-distribution}{density of signed skewness} for six normal
 \vspace{6pt}
 Our \paperlink{skewness-k3}{six-reading paper} evaluates $d_6$ as a K3 period. \paperlink{skewness-k3-five}{Five readings} give a different period. For unequal known relative precisions, \paperlink{weighted-sphere-moments}{weighted skewness} has its own singularities.
 \end{panel}
-\takeaway{This predicts how often a correct guess gives nearly zero skewness. It gives no error rate for wrong guesses.}
+\takeaway{The probability of nearly zero skewness is the same for the correct signs and for their complete reversal.}
 
 \citeplate{3 Aug 2026\quad Application of AME rigidity}{mds-css-transversal-groups}{Exact Transversal Logical Groups of Quantum MDS--CSS Codes}
 \links{\repourl{mds-css-transversal-groups}\quad \repourl{ame-lu}\quad \repourl{css-local-equivalence}}
 \plate{10}{II / EARLIER WORK / LOGICAL GATES}{When can a logical gate exchange the two axes?}
-{Our quantum preprints ask which operations a code allows. Rigidity forces exact local conversions to respect a discrete set of axes.}
+{Take an odd prime $q$ and a linear $[2m,m,m+1]_q$ MDS code $C$, $m\ge2$. Use one site of the uniform superposition over $C$ as input. The remaining $2m-1$ sites encode one logical qudit. Can separate unitaries on those sites exchange the logical Pauli $X$ and $Z$ axes?}
 \begin{panel}
 \sub{Recover the axes from a marginal}{from the paper}
-For additive stabilizer states maximally entangled across every balanced cut of $2m$ parties, $m\ge2$, local unitary equivalences must act by Clifford gates on the individual sites.
+In prime-power dimension, local unitaries relating two additive stabilizer states maximally entangled across every balanced cut of $2m$ sites must act by Clifford gates on each site.
 \begin{fig}
 \foreach \x/\i in {1/1,4.3/2,7.6/3,10.9/4}{\node[circle,draw=blue,minimum size=8mm] at (\x,2.75){$\i$};}
 \draw[solidline] (1,3.31)--(1,4.19)--(7.6,4.19)--(7.6,3.31) (4.3,4.19)--(4.3,3.31);
@@ -423,7 +424,7 @@ For additive stabilizer states maximally entangled across every balanced cut of 
 \paperlink{ame-lu}{Robust Local-Unitary Rigidity of Stabilizer AME States} supplies this restriction in prime-power dimension. See the \mapref{33}{atlas on rigidity}. \paperlink{css-local-equivalence}{The CSS classification} gives a related replacement theorem on labelled prime-dimensional sites.
 \nextpanel
 \sub{Solve for the allowed gates}{from the paper}
-Take an odd-prime linear $[2m,m,m+1]_q$ MDS code $C$. Look for a vector $s$ with $s\star C\subseteq C^\perp$, where $\star$ means entrywise product.
+Keep each physical site fixed and ignore global phase. Look for a \emph{nonzero} vector $s$ with $s\star C\subseteq C^\perp$, where $\star$ means entrywise product.
 \begin{fig}
 \node at (6,4.95){$\displaystyle\sum_i s_i c_i d_i=0\qquad(c,d\in C)$};
 \foreach \x/\k/\g in {3/0/T,9/1/{\mathrm{SL}_2(q)}}{
@@ -446,7 +447,7 @@ Take an odd-prime linear $[2m,m,m+1]_q$ MDS code $C$. Look for a vector $s$ with
 {Each register should hold the same absolutely maximally entangled state of four qutrits, $3^{-1}\sum_{x,y\in\mathbb F_3}|x,y,x+y,x-y\rangle$. We want to detect errors in the joint state, even if the registers are correlated.}
 \begin{panel}
 \sub{Two ways to allocate nine sites}{from the paper}
-Each measurement outcome can involve at most nine sites. We allow no false alarms. Our \paperlink{ame-verification}{verification preprint} proves that an optimal test can use just these two allocations, with the registers in random order.
+Each outcome effect acts as the identity outside at most nine sites. We allow no false alarms. Our \paperlink{ame-verification}{verification preprint} shows that two allocations suffice. Permute the registers uniformly.
 \begin{fig}
 \foreach \x/\name in {2.8/{Two complete tests},9.1/{Three partial tests}}{
 \node at (\x,5){\name};
@@ -457,12 +458,12 @@ Each measurement outcome can involve at most nine sites. We allow no false alarm
 \ifnum\useit=1\pip{\xx}{\yy}{blue}\else\ring{\xx}{\yy}{secondary}\fi}}}
 \node at (2.8,.45){$4+4=8$};\node at (9.1,.45){$3+3+3=9$};
 \end{fig}
-\captionline{Each row is a register. A dot marks a site we inspect. The first test leaves one site unused. The second checks one more register.}
+\captionline{Each row is a register. The dots show one draw. In each partial test, independently omit one uniformly random site and test the support of the target state on the remaining three.}
 \vspace{7pt}
 Let $J$ count how many registers would fail ideal tests. We know only that its distribution is a mixture of two possibilities. In the first, $J=2$. In the second, $J=1$ with probability $3/10$ and $J=3$ otherwise.
 \nextpanel
 \sub{Which mixture misses fewer errors?}{exact example}
-Choose the first allocation with probability $p$. For each possible law the miss probability varies linearly with $p$. Choose $p$ to minimize the larger miss probability.
+Choose the first allocation with probability $p$. Each line gives the worst-case miss probability for one endpoint distribution of the failure count. Choose $p$ to minimize the larger risk.
 \begin{fig}
 \draw[axis] (1,.65)--(10.95,.65) node[right]{$p$};
 \draw[axis] (1,.65)--(1,5.1);
@@ -491,11 +492,12 @@ At $p=0$ the two risks are $5/32$ and $427/2560$. At $p=1$ they are $1/6$ and $3
 \finishsection
 
 \profile{Corollary 2.2, splitting a block}
-\plate{13}{III / BACK TO CHANNELS / THE ALGORITHM}{How to test every block length with one minimum cut}
-{Fix any finite list of channels on a common alphabet of at least two letters. Include the identity and a constant with weight zero if absent.}
+\let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
+\plate{13}{III / BACK TO CHANNELS / THE ALGORITHM}{Once we know the receiver order, one minimum cut suffices}
+{Use rational channel tables and weights. Include the identity and a constant with weight zero if absent. We apply the project’s minimum-cut method to the less noisy order in place of coordinate inclusion.}
 \begin{panel}
 \sub{Find the smallest allowed sum}{from the paper}
-Group channels equivalent in the less noisy order and add their weights. Select the identity, exclude the constant and follow every upward arrow. Minimize the sum of the selected weights.
+Combine equivalent channels and sum their weights. Connect the source to negative terms and positive terms to the sink using absolute weights. Use capacity $M>\sum_C|a_C|$ to force upward closure, include the identity and exclude the constant.
 \begin{fig}
 \foreach \y/\lab/\c in {4.65/input/1,2.95/B/1,1.25/A/-2}{
 \node[draw=blue,fill=blue!5,minimum width=2cm,minimum height=.8cm] at (5.7,\y){$\mathrm{\lab}$};}
@@ -511,7 +513,7 @@ Group channels equivalent in the less noisy order and add their weights. Select 
 \end{fig}
 \captionline{Plate 4 gave the input, $B$ and $A$ weights $1,1,-2$. Here $M>4$. Omit the excluded constant. The dashed cut costs $1+1=2$. Subtract the total magnitude of negative weights, here $2$, to recover the selected sum of zero.}
 \vspace{6pt}
-For rational tables, real quantifier elimination decides the order. Given that order and rational weights, one network minimum cut suffices. Connect negative terms to the source as shown and positive ones to the sink, using absolute weights. Force implications and memberships with $M>\sum_C|a_C|$.
+To decide $A\le B$, test concavity of $H(pB)-H(pA)$. Its second derivatives are rational functions. Clearing denominators on the interior gives a real algebraic test. Section 2.4 gives the details.
 \nextpanel
 \sub{Split off one letter at a time}{local argument}
 Our \href{https://tavisrudd.github.io/channel-information-profiles/main.pdf\#page=4}{\textcolor{blue}{cut corollary}} identifies the minimum sum with the infimum of gain per shared bit. Thresholding a profile gives upper sets, and every allowed upper-set indicator can be approached. This makes the bound sharp.
@@ -537,11 +539,11 @@ After all splits, every letter scores at most the one-letter maximum. Independen
 \end{panel}
 \takeaway{A negative sum proves that some cut loses score. It leaves open whether a product law is optimal.}
 \profile{Theorems 5.2 and 5.5, privacy and witness length}
-\plate{14}{III / BACK TO CHANNELS / EXACT PRIVACY}{Hiding one bit can require an exponentially long message}
-{Our channel preprint also studies a different pair of observers. Can one read a bit perfectly while the other sees exactly the same output law for either message?}
+\plate{14}{III / BACK TO CHANNELS / EXACT PRIVACY}{Sending one private bit can require exponentially many channel uses}
+{For each bit the encoder draws a random input word of length $n$. The first receiver must see disjoint output supports for the two bits. The second must see identical output distributions. How large must $n$ be?}
 \begin{panel}
 \sub{How many letters are necessary?}{local argument}
-Send $(x,t)$ with two binary entries. The first receiver reads $x$. The second flips $x$ with probability $t\delta$, where $0<\delta<1/2$.
+Each input letter is a pair of bits $(x,t)$. The first receiver reads $x$. The second independently flips each $x$ with probability $t\delta$, $0<\delta<1/2$. Two fixed words cannot work. Wherever their $x$ bits differ, the probabilities of seeing one lie on opposite sides of $1/2$.
 \begin{fig}
 \foreach \y/\n/\v in {4.18/1/7.5,2.77/2/5.625,1.36/3/4.21875}{
 \node[left] at (1.29,\y){$n=\n$};
@@ -551,21 +553,21 @@ Send $(x,t)$ with two binary entries. The first receiver reads $x$. The second f
 \draw[red,dashed] (6.5,.7)--(6.5,4.93);
 \node at (6.5,.38){$1/2$};
 \end{fig}
-\captionline{At $\delta=1/4$, each bar has length $(3/4)^n$ on a unit scale. Only the last row passes the test. Passing it need not suffice.}
+\captionline{At $\delta=1/4$ each bar has length $(3/4)^n$. Only the last row passes this necessary test.}
 \vspace{7pt}
 With no flips the second output lies in the first receiver's decoding set. The two disjoint sets must each get mass at least $(1-\delta)^n$ under one common law. Thus $2(1-\delta)^n\le1$.
 \nextpanel
 \sub{Which tests need long words?}{from the paper}
 \channels{The two-middle-layer construction} gives a matching order of growth. Put $\delta=2^{-k}$ for $k\ge2$. The shortest witness needs order $2^k$ letters in the worst case for this family of $O(k)$-bit tables.
 \begin{fig}
-\foreach \y/\q/\a in {4.55/{Can a split hurt?}/{upper-set sums},2.83/{Can they tie?}/{two tests},1.11/{Can one hide a bit?}/{length matters}}{
+\foreach \y/\q/\a in {4.55/{Can a split hurt?}/{upper-set sums},2.83/{Can $0<x_A=x_B<1$?}/{Theorem 4.3},1.11/{Can one hide a bit?}/{length matters}}{
 \node[anchor=west] at (.25,\y){\q};
 \draw[solidline,->] (5.18,\y)--(6.53,\y);
 \node[anchor=west,blue] at (6.8,\y){\a};}
 \end{fig}
-\captionline{First fix a weighted entropy score. Then ask for an interior tie of two ordered channels. Finally ask for opposite endpoints. The last question requires control of the word length.}
+\captionline{For the first two questions, take the ordered pair on plate 4. The privacy example uses an incomparable pair. Only the first reads $x$ perfectly. Only the second responds to $t$ at fixed $x$.}
 \vspace{7pt}
 For a deterministic first receiver and rational tables the paper gives a finite deletion test for perfect privacy. Arbitrary noisy receivers still leave a length question in the characterization.
 \end{panel}
-\takeaway{The entropy test uses three sums. Perfect privacy can require a word exponentially longer than the channel description.}
+\takeaway{Three sums suffice for the ordered pair on plate 4. Here the number of uses can grow exponentially in the table’s bit length.}
 \end{document}

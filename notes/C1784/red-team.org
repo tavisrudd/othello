@@ -153,3 +153,24 @@ cold reads. The cold reader did not independently audit the papers.
 The two readings of the Gaussian example found the same reversal case.
 The report above incorporates my comparison with the source statements
 and the public project, plus the original pinned references in review.org.
+
+* Disposition after Tavis requested revision
+
+Revised only the private portfolio. Part I states the simultaneous
+approximation result and explains the row and column construction.
+Plates 1 and 4 link straight to 13. Part II is optional. The quantum
+and statistical examples remain separate applications and analogies.
+Plate 6 distinguishes the elementary groupcast instance. Plates 8–9
+explain complete reversal, with the independent Gaussian model explicit.
+Plates 10–11 specify the encoder, gates, inspection law and worst case.
+Plate 13 distinguishes computing the order from minimizing on that order.
+Plate 14 specifies randomized encoding and independent channel uses.
+The cover credits the announcement. No new capacity or priority claim.
+
+The two directed readers rechecked the affected examples as follow-ups,
+not additional cold reads. Incorporated the remaining suggestion about
+independence. Rebuilt twice, checked changed plates in colour and
+grayscale, and tested footer links, jumps and the 25 public destinations.
+The three contents pages triggered the same label notices as before.
+Reviewed them as navigation, with no mathematical panels. Downloads
+PDF compared byte for byte. Public portfolio unchanged for author review.

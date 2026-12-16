@@ -25,8 +25,8 @@ for full in (False, True):
         expected += [{"repair-prices", "skewness-distribution", "ame-verification"}]
         expected += portfolio[:-1] + [channel] * 3
         sources = {0: theorem, 1: theorem, 2: project[1], 3: theorem,
-                   6: project[4], 8: project[6]}
-        routes = {0: {1, 5, 12}, 1: {2, 3, 4}, 5: {6, 8, 10}, 12: {13, 14}}
+                   6: project[4], 8: project[6], 13: theorem}
+        routes = {0: {1, 5, 12}, 1: {2, 3, 4, 13}, 4: {13}, 5: {6, 8, 10, 12}, 12: {13, 14}}
     with pdf.open(root / "proof/guide.pdf") as doc:
         assert len(doc) == len(expected)
         for i, (page, repos) in enumerate(zip(doc, expected)):
