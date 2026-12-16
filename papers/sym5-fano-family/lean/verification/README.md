@@ -209,6 +209,10 @@ At the subgroup fixing L, `FieldRestriction.IntegralAt` means that
 the restricted class lies in the image of ordinary integral H¹.
 `FieldRestriction.res_class` computes restriction on cocycles.
 
+The fields in Lean are intermediate fields of the fixed Galois extension
+Ω/ℚ. Taking Ω to be an algebraic closure of ℚ includes every number
+field up to a choice of embedding.
+
 Every finite intermediate field L over which each class in M becomes
 integral has degree divisible by s⁶. There is a single field K of that
 degree for which every class x in P satisfies the equivalence
