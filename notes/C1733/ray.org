@@ -1,0 +1,195 @@
+#+title: C1733 | An exact ray class presentation of the rational residual test
+#+date: 2026-12-16
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27f6b-a73e-7729-8b78-0a6cc4c2bba0
+:ADDED: [2026-12-16 Wed 08:14]
+:END:
+
+Use [[file:lines.org][the degree-840 field]] \(U=K_\theta\), the one
+prime P of U at 29 and the propagated finite conditions
+of [[file:../C1690/specialize.org][the detector argument]]. Take
+\[
+             C=\mathrm{Cl}_{P^{86}}(U)/29
+\]
+and divide by all prime classes over 71, 971 and over
+all good rational primes whose elliptic Frobenius is
+conjugate modulo 29 to that of 349. Take the equivariant
+dual of this quotient in the convention of (1) of
+lines.org. Subject to the local inputs detailed below,
+it is exactly the rational strict residual group.
+For an upper certificate any finite subset of the
+extra primes suffices if the resulting dual is zero.
+This is a proposed *test*. No assertion about the
+resulting class group is being made.
+
+* Why acyclic primes suffice
+:PROPERTIES:
+:ID: org:01a27f6b-a73e-7729-8b78-0a6b76dc3ac5
+:ADDED: [2026-12-16 Wed 08:14]
+:END:
+
+Write I for the 30-dimensional induced module of lines.org
+and Q for its quotient by M. The latter is a determinant
+twist of degree 23. It is simple over the elliptic image.
+Indeed the split diagonal torus distinguishes all monomials.
+An invariant subspace containing one contains a pure
+power by translation and torus projection, hence all by
+Vandermonde. Central minus one acts negatively.
+
+By [[file:../C1731/square.org][the hand count]] the elliptic matrix at 349
+has determinant one and trace 14 modulo 29. Its roots
+have order 15. Their cubes have trace 5 and hence order
+five by the fifth cyclotomic polynomial, whereas trace
+14 excludes order five for the original roots. The
+order-15 element g has two 15-cycles on the projective
+line, no fixed vector on M and two on Q (weights
+\(\pm15\)). Thus at any prime of that type an unramified
+M-class is zero locally and every ray evaluation above
+it must vanish.
+
+Conversely let a candidate give an I-cocycle not coming
+from M. Its Q-class is nonzero and its restriction to
+the elliptic kernel maps onto Q by simplicity and the
+central minus-one argument of lines.org. Vary a lift u
+of g by left multiplication by an element h of that
+kernel. The change in the Q-cocycle on the fifteenth
+power is
+\[
+                     (1+g+\cdots+g^{14})z_Q(h).
+\]
+This fills the fixed plane. Hence the I-cocycle on the
+fifteenth power is nonzero for some lift. Apply Chebotarev
+in the finite quotient given by the elliptic action and
+the I-cocycle, avoiding all ramification. At least one
+line evaluation is nonzero. The line has orbit length
+15 and the fifteenth power fixes the twisted vector,
+so this is a Frobenius evaluation at an actual prime
+of U of residue degree 15. This contradicts the quotient
+condition. In particular *no matching of lines across
+primes* is needed to impose this sieve.
+
+The same argument works with order seven in the special
+linear group, using the four fixed monomials of weights
+\(\pm7,\pm21\) in Q. A line where the evaluated fifteenth
+power argument (now with seventh power) is nonzero has
+orbit length seven, since the scalar on a fixed line in
+the induced module is nontrivial. One may use both types.
+
+At good primes away from 29 an M-class recovered this way
+is unramified. The elliptic extension is unramified and
+the I-cocycle is zero on inertia by all its evaluations.
+At 2 and 11 use acyclicity as in lines.org. At the two
+detectors the elliptic eigenvalues are 1 and q modulo 29,
+of joint order n dividing 28. A zero on all primes over
+q forces the cocycle on the nth Frobenius power to vanish
+on every line by the transporter formula. In coinvariants
+this is n times the original unramified class. Thus the
+test is equivalent to strictness there. For propagated
+conditions at good primes away from p, the residual
+unramified group is the propagated one by surjectivity
+of reduction on Frobenius coinvariants and the absence
+of inertia on the coefficient lattice.
+
+* The prime over 29
+:PROPERTIES:
+:ID: org:01a27f6b-a73e-7729-8b78-0a6a8c3c4823
+:ADDED: [2026-12-16 Wed 08:14]
+:END:
+
+Here is a hand check on the displayed model of 176c2.
+Modulo 29 its cubic is \(x^3-x^2+10x-1\). The square
+residues including zero are
+\[
+       0,1,4,5,6,7,9,13,16,20,22,23,24,25,28 .
+\]
+At x from 0 through 14 the values are
+\(28,9,23,18,0,4,7,15,5,12,13,14,21,11,19\).
+At minus 1 through minus 14 use the sum with the
+positive argument, \(-2(x^2+1)\), giving
+\(16,25,20,24,2,6,1,10,27,17,3,8,26,22\).
+Thus there are fourteen nonzero squares and one zero.
+The trace is zero and the reduction supersingular.
+
+Inertia on V is the full niveau-two group of order 840.
+Indeed the height-two formal group gives all nonzero
+torsion parameters valuation \(1/840\) by the Newton
+polygon of multiplication by p. The extension of one
+point is tame of degree 840, since there are just 840
+points to permute. Over the maximal unramified base
+tame inertia therefore acts through the cyclic quotient
+of order 840. Leading coefficients relative to a chosen
+840th root of p distinguish the parameters by the formal
+difference law, giving the fundamental character and
+its 29th power. The twisted vector has exponent
+\(1+5\cdot30=151\), coprime to 840. Thus U has a single
+totally ramified prime. The local elliptic field W
+has inertia of order 840 and residue degree two.
+Indeed Frobenius normalizes this nonsplit torus by
+the nontrivial field automorphism, and the centralizer
+of the torus is the torus. Thus W is unramified quadratic
+over the completion of U.
+
+* The small conductor condition
+:PROPERTIES:
+:ID: org:01a27f6b-a73e-7729-8b78-0a698fe9d2ce
+:ADDED: [2026-12-16 Wed 08:14]
+:END:
+
+For the forward inclusion use the Fontaine ramification
+bound in the crystalline, absolutely unramified,
+killed-by-p case. See [[https://www.comm.tcu.ac.jp/~shinh/rametalep/rametalep.pdf][Hattori, introduction, p. 1]]
+for the bound and conversion to Serre numbering. The
+extension representing a finite class before reduction
+is crystalline. More explicitly M has no local invariants
+by the weights below, nor does the divisible module have
+invariants. The preimage of its finite part in residual
+cohomology is the reduction of integral finite classes
+by the coefficient sequence: if a rational finite class
+has image killed by p, its p-multiple lifts integrally
+and reducing that lift gives the required class. Twist
+the extension by 2 to put all weights in the interval
+of length five starting at zero (or dualize for the
+opposite Hodge convention). Twisting does not change
+wild inertia. Thus in Serre upper numbering all groups
+above \(5/28\) act trivially. Tame base change to W
+gives a break at most 150.
+
+To sharpen this and prove sufficiency, restrict to W.
+Its group over the rationals locally has order prime to
+29. Hence local cohomology identifies with equivariant
+homomorphisms from \(W^\times/W^{\times29}\) to M by
+class field theory. The uniformizer part has no image.
+On the ith principal unit grade the two inertia weights
+are \(i,29i\) modulo 840 via the same fundamental
+character. On M the weights are
+\[
+             85,57,29,1,-27,-55
+\]
+from \(5\) symmetric factors and twist minus two.
+For \(1\le i\le150\) only \(1,29,57,85\) can match,
+and grade 29 is killed by pth powers of grade one by
+the binomial theorem and perfection of the residue
+field. Each of the remaining grades contributes at most
+one dimension: the two distinct inertia lines are
+exchanged by Frobenius, so an equivariant map is
+determined by one scalar after scalar extension.
+Semisimplicity permits this bound on the filtered group.
+Thus the finite classes have conductor at most 86,
+and *all* local classes with that bound have dimension
+at most three. The finite subspace has dimension three
+by the crystalline Bloch–Kato dimension formula (three
+strictly positive Tate weights and no invariants), with
+injective reduction of the saturated integral lattice.
+This proves equality.
+
+Finally the bound on W and that imposed on the single
+ray character over U agree. Restriction to W is by
+the local norm, surjective at each unit depth for the
+unramified quadratic extension. All line evaluations
+are obtained locally by conjugation since inertia is
+transitive on the twisted vectors. Hence the conductor
+bound on one ray character bounds the whole restriction
+of the M-cocycle, using injectivity into I. This proves
+the claimed presentation.
