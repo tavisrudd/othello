@@ -121,6 +121,19 @@ Each is called a Brianchon point.</p>
 <div><div class="pair-list"></div><p role="status"></p><button class="show-point">Show this point in the decoder ↑</button></div></div>
 <p>Each of the ten Brianchon points lies on three of the fifteen lines. The twelve deep-hole directions lie on none of them.
 <a href="discover/#absence">Return to the decoding diagram ↑</a></p>
+<h3 id="clebsch-journey">From decoding errors to the icosahedron</h3>
+<p>We followed these six points across the map of mathematics. One trail
+starts with the ties you just saw. When several codewords are equally close,
+the pattern of ties gives us a <a href="docs/#r2">matrix of plus and minus signs</a>.
+Those same signs can tell six oscillators which pairs attract and which repel.
+The <a href="discover/#clocks">ten clocks above</a> use a larger relative of that matrix.</p>
+<p>Project the six coordinate axes onto either of the matrix’s two eigenspaces
+and the <a href="docs/#r3">six axes of an icosahedron</a> appear.
+Another trail leads from the original hexagon to
+<a href="docs/#r1">which gates a quantum code allows</a>.</p>
+<p>We tell the story of the six papers in
+<a href="guides/clebsch-series/guide.pdf"><em>Clebsch: Rigidity from Sparse Shadows</em> ↗</a>.
+<a href="subject/the-clebsch-and-conference-matrix-series/">Browse the series →</a></p>
 </section>""")
         if key == 'repair':
             html.append("""<section id="compose" class="switching">
