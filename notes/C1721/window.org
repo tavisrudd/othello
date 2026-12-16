@@ -1,0 +1,86 @@
+#+title: C1721 • Exact initial segment beyond the ordinary clique • 2026-12-15 • private
+
+* Keeping the unused signatures
+:PROPERTIES:
+:ID: org:01a27d1d-7a0d-7273-b5bd-2d21de0d54b2
+:ADDED: [2026-12-15 Tue 21:30]
+:END:
+
+Let L be the maximum ordinary clique size in d orders, equivalently
+the number of maximal intersecting families, and r the signed maximum.
+For the following rows set q=L−2r.
+
+| d | L | r | q | L+r |
+| 4 | 12 | 4 | 4 | 16 |
+| 5 | 81 | 36 | 9 | 117 |
+| 6 | 2646 | 1298 | 50 | 3944 |
+
+In each case one can realize the join of K_q with r paths of
+arbitrary positive sizes, with all edges between different paths.
+Thus for n≥q+r, writing N=n−q,
+
+  M(n,d) ≥ binom(q,2)+qN+t_r(N)+N−r
+         = t_r(n)+(1+q/r)n+O_d(1).
+
+To see this, use a binary membership tree on all L maximal
+families that pairs off 2r of them in sibling leaves. Collapse
+each such pair to a block, signed by the distinguishing question.
+The other q leaves are single vertices. Earlier path wins lie
+in both families of each block, so each meets both sides of
+the sign cut. Every singleton leaf also has intersecting wins.
+Hence the ordinary block lift with paths in [[file:linear.org][the linear bound]]
+works, since singleton blocks need no internal comparison.
+
+Here is why the required sibling pairs exist. In any membership
+tree on a target subset, preserve even tests constant on that
+subset when some other families could take the other branch.
+Route all families through the same questions. Off-target branches
+can always be resolved individually by further membership tests.
+It suffices that each target path leave exactly two full families,
+one of them the target, after adding any necessary extra questions.
+
+- On four axes first separate the singleton families by singleton
+  tests. Ask two of the three middle splits in the remaining cube.
+- On five axes separate singleton families likewise. Follow the
+  even targets of [[file:../C1717/five.org][C1717]]. When an isolate is reserved, resolve all
+  other variables. A residual even P_2 requires just the empty
+  choice, so ask one end with target NO and reserve the other.
+  Keep the even P_3 center test even though YES has no target.
+  These rules leave exactly two completions at each target.
+- On six axes use [[file:../C1717/six.org][the odd targets]] after the singleton tests.
+  At four YES spokes the only possible pair graphs contain just
+  those spokes or the full star. Neither has a free triple split.
+  On other target paths all pairs are decided and precisely one
+  free triple split remains at the end.
+
+* Exact interval
+:PROPERTIES:
+:ID: org:01a27d1d-7a0d-7273-b5bd-2d20d9c8333a
+:ADDED: [2026-12-15 Tue 21:30]
+:END:
+
+For every n≤L+r in these rows,
+
+  M(n,d)=binom(n,2)−max(0,n−L).
+
+Up to L take a clique. At n=L+j with 0≤j≤r use j paths on three
+vertices and r−j on two. Exactly j edges are absent. Conversely,
+deleting one endpoint per missing edge leaves a clique of size
+at least n minus the number missing. Equality above L requires
+the missing edges to be a matching, since two meeting edges can
+share a deletion. Whether a larger matching is possible at full
+clique number is a separate question.
+
+Thus the exact formula in [[file:../C1717/consequences.org][C1717]] determines all five-variable
+Betti maxima through n=117 (use its small-n clause), and the
+five-objective oracle maximum through v=112 under (L). In the
+latter formula substituting n=v+5 gives
+
+  P_5(v) = v²+4v+1−2 max(0,v−76).
+
+For large n the graph remainder O_d(n) transfers directly to all
+five-variable Betti maxima and to β_2 in six variables. Likewise
+the two-deletion costs in dimensions five and six have linear
+errors by [[file:../C1715/transfer.org][C1715]]. The five-objective formula gives (35/36)v²+O(v).
+These conclusions use the same hypotheses and literature ledger
+as the cited cards. Higher uniformities retain their previous bound.

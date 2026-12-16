@@ -55,12 +55,14 @@ minimal in U by reversibility of the flip. Thus J_yx is outside
 U too, forcing J_yx=V. The flips are therefore pairwise disjoint,
 with some axis left over for each pair.
 
-If a flip is a singleton a, its client is the unique family of
-all sets containing a. In U the only other minimal members are
-the pairs containing a. Other clients must therefore flip in
-(d−2)-sets avoiding a, at most one for d=4,5. Without a singleton
-there are at most two clients by size. Thus each used group costs
-two families for one vertex or three for two. On four axes there
+In fact for every d≥4 exactly one axis remains outside W and V.
+If two or more remained, split the remainder into nonempty parts
+and give one to W and one to V. Both resulting sides would lose,
+being proper subsets of the minimal winners complementing V and W.
+This is impossible. Three clients would force every flip to be
+a singleton and d=3. Hence for L maximal families the general
+upper bound is floor(2L/3). Each group costs two families for
+one vertex or three for two. On four axes there
 are four singleton families and eight choices on the three middle
 splits, giving at most eight vertices.
 
