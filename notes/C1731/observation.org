@@ -1,0 +1,248 @@
+#+title: C1731 | A divisor test and a relative Frobenius extension at 71
+#+date: 2026-12-15
+
+* Reduction
+:PROPERTIES:
+:ID: org:01a27d66-17af-747a-b583-7c38886d7440
+:ADDED: [2026-12-15 Tue 22:49]
+:END:
+
+Each particular ordinary surface in [[file:../C1722/quotient.org][the 71 test]] factors
+through a compact ball threefold W. Its projected trace only
+depends on the geometric divisor class on W. One may subtract
+the common Hodge line. There is a single relative degree-five
+extension for all divisor tests through the same W and the
+same map to Y. Ordinary Frobenius traces on that extension
+alone cannot detect the answer.
+
+Use the direct setup \(F=\mathbf Q(\sqrt5,\sqrt{-3})\),
+\(d=3-14\sqrt5\), \(p=29\), \(k_0=\mathbf F_{71^2}\).
+Let \(Y\) be the fivefold and take the negative-signature
+three-space A of [[file:../C1722/dyadic.org][the dyadic construction]]. With a unit
+coordinate line L in its positive complement put
+\(W=\mathrm{Sh}(\mathrm U(A\oplus L))\). For each translate
+z take full intersection level on W with \(zKz^{-1}\).
+Then the corresponding \(\mathrm U(A)\) source S has unchanged
+level by transitivity of intersection. We have maps
+\[
+                  S \xrightarrow{j} W \xrightarrow{i} Y ,
+\]
+with z used on i. Write \(d_S=j_*1\) for the divisor,
+with all multiplicities. Maps here include finite unions
+of components. Work first on the generic fibre and specialize
+by the graph correspondences at 71. As for the direct models,
+the groups have a compact real place and the local lattices
+are unimodular at both places above 71. The lower ranks use
+the same CM type. Proper smooth specialization preserves
+the maps on cohomology and their adjunction. This argument
+does not require an embedding of integral models.
+
+Let \(\kappa=\mathbf F_{29}\), extending scalars if needed.
+Use a genuine equivariant quotient
+\(\mu:\mathcal A/p\to M\) as in [[file:../C1722/two-primes.org][the two-prime test]] and
+write e for the actual cohomological localization on Y.
+Let x be arithmetic Frobenius. The desired value factors as
+\[
+  H^2(W_{\bar k_0},\kappa(1))^{x=1}
+       \longrightarrow M/(x-1)M,\qquad
+  d\longmapsto \mu\, e\,i_* \widetilde d .                 \tag{1}
+\]
+Here lift d to arithmetic degree two, use arithmetic Gysin,
+and on the localized target take the degree-one edge.
+Any lift gives the same result. In particular the value at
+the geometric class of \(d_S\) equals the original trace
+in the one-dimensional target.
+
+* Why the lift ambiguity disappears
+:PROPERTIES:
+:ID: org:01a27d66-17af-747a-b583-7c37ab9002b0
+:ADDED: [2026-12-15 Tue 22:49]
+:END:
+
+The ambiguity is the coinvariant space of geometric
+\(H^1(W,\kappa(1))\) by cohomological dimension one. Its
+image vanishes because on the geometric generic fibres
+\[
+       \mu\,e\,i_*: H^1(W_{\bar F},\kappa(1))\to M
+                              \quad\text{is zero}.          \tag{2}
+\]
+This is a statement about a global Galois map. Comparing
+dimensions of fixed spaces at 71 would not prove it.
+
+Here are two coefficient versions.
+
+- For an integral test on \(H^2(W_{\bar k_0},\mathbf Z_{29}(1))^{x=1}\),
+  it suffices to show that \(e\,i_*\) vanishes on integral
+  geometric degree one. Its target is free. By
+  [[file:../C1722/steinberg.org][the reconstruction]], every characteristic-zero
+  simple target is a six-dimensional R with absolutely
+  irreducible reduction M. The split polynomial proof of
+  =sym5-fano-selmer=, =06b-packets.tex:318–438=, applies
+  in rank four to W in every cohomological degree.
+  On a simultaneous spherical eigenmodule it gives a
+  monic polynomial of degree four annihilating geometric
+  Frobenius at almost all completely split primes. The
+  correspondence argument precedes any restriction to
+  middle degree. A nonzero map to R would force this
+  annihilator on R for some source eigenmodule. At a split
+  prime with determinant-one elliptic diagonal of order
+  28, the six residual eigenvalues of R are distinct,
+  impossible. Equivalently one may filter by generalized
+  eigencharacters, as below. This proves the integral
+  version without a torsion hypothesis on \(H^2(W)\).
+- For (1) one needs the same annihilator with finite
+  coefficients, including possible extra \(H^1\) from
+  integral \(H^2\)-torsion. Here take z supported at 2
+  as in the 105 tests. Refine the rank-four product
+  with the CM line to a principal level supported on
+  \(2,3,5,11,971\), of sufficiently large exponents.
+  This is a prime-to-29 refinement. At any such local
+  factor a compact subgroup in rank four preserves a
+  lattice, with pro-residue-characteristic kernel and
+  residue image contained in \(\mathrm{GL}_4(\mathbf F_r)\)
+  on each field factor. The residue sizes r are 4,9,25,
+  \(11^2\), \(971^2\), respectively. Each has order
+  greater than four modulo 29. For the CM line the
+  corresponding residue sizes divide these in the sense
+  of subfields, so their orders also exceed one. This
+  checks the index even for nonstandard frames at 2.
+  Lattices at all other places use the standard bases.
+  The product principal kernel splits because the line
+  coordinate forces the common scalar congruence.
+  The proof on the refined level uses integral cycle
+  multiplicities, with equality tested by geometric
+  generic points of the finite correspondence and then
+  applied in cohomology by specialization. In particular
+  the denominators from tracing back from principal level
+  are units here. Torus constants include the cohomology
+  as a Galois submodule without averaging. Thus the same
+  split polynomial holds over \(\kappa\).
+
+For precision in the last step, work over an algebraic
+closure of the coefficients. Filter the degree-one source
+by Galois-stable subspaces with scalar action on successive
+quotients of the commuting split spherical algebra outside
+the fixed omissions. This follows by taking radicals of
+the finite-dimensional commutative image and its local
+idempotents. If M were a quotient of the source, restrict
+to the first filtration term with nonzero image. Simplicity
+makes that image M and the preceding term maps to zero.
+The scalar degree-four polynomial would annihilate M,
+contradicting the same six-root test. Twists and reversal
+of split label preserve distinctness. By Chebotarev the
+test primes avoid every fixed finite exceptional set.
+This proves (2) and hence (1).
+
+* A primitive divisor obstruction
+:PROPERTIES:
+:ID: org:01a27d66-17af-747a-b583-7c3627bb2061
+:ADDED: [2026-12-15 Tue 22:49]
+:END:
+
+The geometric divisors factor through
+\(\operatorname{NS}(W_{\bar k_0})/29\) by Kummer, since
+multiplication by 29 on the connected Picard variety
+is surjective over the algebraic closure. In particular
+any class divisible there by 29 is invisible. One may
+also subtract multiples of the restriction of the common
+ambient Hodge line. Indeed its arithmetic Chern class is
+transported by the away isogenies, so cup with it commutes
+with the retained Hecke operators by the projection formula.
+Arithmetic \(e\,i_*1\) in degree four on Y is zero by
+concentration in geometric degree five. Hence (1) kills
+that restriction by another application of the projection
+formula. This does not apply to arbitrary pullbacks from
+Y, or to independent component coefficients without a
+Hecke compatibility check.
+
+Consequently, for any fixed i, an upper bound on the
+rank of several projected columns is the dimension of
+their geometric divisor span modulo this common class.
+The divisor and its relations can equally be tested on
+the geometric generic fibre by proper smooth base change,
+or in singular cohomology modulo 29 after embedding in
+the complex numbers. A nonzero divisor in this quotient
+does not yet give a nonzero projected column.
+
+* The geometric linear map left to compute
+:PROPERTIES:
+:ID: org:01a27d66-17af-747a-b583-7c3508bd224d
+:ADDED: [2026-12-15 Tue 22:49]
+:END:
+
+Choose a true fixed row a on the geometric degree-five group
+of Y with twist three, by composing \(\mu\) with a fixed
+covector of M. Under Poincaré duality a belongs to geometric
+degree five with twist two in the adjoint localization.
+By (2) its pullback to W is geometrically zero. Use arithmetic
+degree five on Y in the adjoint localization to lift a.
+The lift is unique there by concentration. Its pullback
+has edge
+\[
+  b_i(a)\in H^4(W_{\bar k_0},\kappa(2))/(x-1).
+\]
+The scalar in (1) is precisely \(\langle b_i(a),d\rangle\)
+by multiplicativity of the arithmetic edge and proper trace,
+with a common sign depending on the edge convention.
+
+One can form this linear map using the geometric relative
+complex of i. In cohomology take the homotopy fibre of the
+pullback from the adjoint summand on Y to the full W,
+both with twist two. Equivalently use the inclusion of
+the adjoint summand followed by pullback as a morphism
+in the derived category over the finite field. One can
+obtain the summand by telescoping a Hecke operator which
+acts on cohomology as the adjoint localization idempotent.
+Such an operator is given by the finite simultaneous
+commutative image on geometric cohomology. The telescope
+has exactly the required geometric cohomology by exactness
+of filtered colimits. The map to the original complex
+can also be made via the splitting by the two telescopes
+of this operator and its complement. Thus no Hecke action
+on W compatible with i is required.
+
+Write T for the span of the true fixed rows. Pull the
+degree-five relative group back along the inclusion of T
+into the kernel of geometric pullback. The exact sequence
+is
+\[
+ 0\longrightarrow H^4(W_{\bar k_0},\kappa(2))
+  \longrightarrow E_i\longrightarrow T\longrightarrow0 .
+\]
+There is no incoming degree-four quotient from the adjoint
+summand. For a lift \(\hat a\) in \(E_i\), the class of
+\((x-1)\hat a\) in the coinvariants is \(b_i(a)\) up to
+the cone sign. Indeed the finite-field two-term complex
+for x−1 gives the connecting map in that sequence.
+Equivalently write an invariant class a as a closed geometric
+cochain y with \((x-1)y=\mathrm d h\) on Y, and choose t
+on W with \(\mathrm d t=i^*y\). Then the arithmetic edge
+of the pullback is represented by \(i^*h-(x-1)t\).
+This is the same obstruction as the Frobenius difference
+in the relative group.
+
+For a span B of invariant geometric divisor classes push
+this exact sequence out by the pairing to \(B^\vee\).
+The two end actions are identity. The rank of x−1 on the
+resulting middle space equals the rank of the full pairing
+between T and B. This works even when x on geometric
+\(H^4(W)\) is not semisimple. The pushout is a small
+target for a genuine relative Frobenius computation. It
+is not obtainable from a characteristic polynomial of x.
+The identity on both ends makes that polynomial independent
+of the desired rank.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d66-17af-747a-b583-7c3460be2f7f
+:ADDED: [2026-12-15 Tue 22:49]
+:END:
+
+The input of a surface loses its entire arithmetic divisor
+ambiguity on passage through W. The resulting trace is
+a pairing against a geometric divisor and a secondary
+restriction of the adjoint row. What remains unknown is
+the rank of the relative Frobenius difference on the
+indicated pushout for the actual maps at 71. Neither
+a primary intersection matrix nor the existence of a
+nonzero row gives this rank.
