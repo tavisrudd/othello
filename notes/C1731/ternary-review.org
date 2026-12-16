@@ -1,0 +1,99 @@
+#+title: C1731 | Astra referee report on the ternary coefficient
+#+date: 2026-12-15
+
+Reviewed [[file:ternary.org][ternary.org]], Git blob ef3cf346224110f9c53dc60021f696ece3e1286f.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d8f-ddca-7797-be5c-fc92c810b203
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Formula (T) rewrites the square-weighted transverse bracket as a sum
+over circle classes and rational orthonormal frames with bounded
+denominators. Its key contribution is an explicit local multiplicity
+for each frame, including frames whose residual domain is singular.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d8f-ddca-7797-be5c-fc9101303bfc
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+This removes two auxiliary enumerations and makes each local weight
+accessible by small linear algebra. The cost of obtaining the ambient
+classes, eigenfunction and frames remains open. I take the corrected
+levels, determinant labeling, neatness and transverse bracket as inputs.
+This review concerns the reindexing only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d8f-ddca-7797-be5c-fc90fcdada5d
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+The circle term counts integral frames once by orthogonal splitting.
+For the second term the pointwise stabilizer acts simply transitively
+on transverse graphs after reduction. A bullet stabilizer in H preserves
+the intersection lattice in the complementary summand, hence belongs
+to the circle compact there and fixes the graph. Thus each source
+class with a graph contributes once at the smaller level. Primitivity
+is the exact bullet condition. With normalized cross pairing, the
+partner correction leaves Gram P C²/4 before renormalization. The
+renormalizing matrix is integral invertible and iteration converges.
+
+Witt extension identifies source fibers with frames modulo the ambient
+arithmetic stabilizer, which is trivial here. Counting incident pairs
+with one marked frame therefore preserves every edge, even if several
+edges have the same endpoints in the quotient. A representative change
+by a rational element transports the frame as well, leaving the away
+compact witness unchanged. A change at w contributes zero label.
+Thus transposition preserves the full square weight.
+
+For a fixed circle and frame the admissible maxima contain R. The
+inverse image of M under reduction of Tu on D measures exactly the
+relations modulo P in the bullet. A kernel in the map to the quotient
+kills every choice. Otherwise two distinct forbidden lines in one
+maximum would pull back to a totally isotropic plane in the standard
+three-space, impossible even for degenerate D. Hence subtraction counts
+each excluded maximum once. As endpoint checks, d=0 gives one choice
+and d=3 gives P³(P+1)(P²−1)(P³+1), the order of the residual unitary group
+acting on graphs. Both coefficients in (T) follow without further factors.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d8f-ddca-7797-be5c-fc8f838592dd
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+The local definitions preceding (T) let the reader apply the test
+independently of the orbit proof. The passage back from bullets to
+circles is the one place where the concise exposition could obscure
+which objects carry multiplicity.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d8f-ddc9-75f8-bfd5-0bf546fad807
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+None within the conditional scope.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d8f-ddc9-75f8-bfd5-0bf447fa50ae
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Consider explicitly mentioning marked edge orbits in the last paragraph
+and giving the d=3 graph count as a normalization check.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d8f-ddc9-75f8-bfd5-0bf3816b0403
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Accept as a conditional lemma. The proof accounts for the full source
+fiber and every local incidence, and the conclusion appropriately limits
+the computational claim.
