@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1720
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1718 transports the integral image. Use the same full kernel to derive rational independence and saturation in actual global H¹ and connect thm:cofinite with thm:division-degree.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → NEXT [2026-12-15 Tue 21:22]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-15 Tue 21:25]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
