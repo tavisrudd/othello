@@ -1,0 +1,130 @@
+#+title: C1731 | What the rank of the definite period array measures
+#+date: 2026-12-15
+
+* One alternating form
+:PROPERTIES:
+:ID: org:01a27d83-51ed-7488-b266-c4a97d246120
+:ADDED: [2026-12-15 Tue 23:21]
+:END:
+
+Work over the prime field on a fixed additive coordinate
+of one fixed projected surface. Use all eligible transvection
+marks of [[file:mixed.org][the two-mark comparison]] with the [[file:shifted-edge.org][shift correction]].
+Keep the same functional at w and hence the same scalar
+for every period. Use the singular coordinate as entry.
+Take \(r=2A-3B,\ y=A/6\) so \(L(r)=0,L(y)=1\).
+If the ordinary class b is zero, \(z_i\in S=S^-\) for
+each negative singleton by the first edge. Write
+\[
+ f_i=A_i|_S,\qquad a_i=2c_i A_i(r)f_i,\qquad
+                   d_i=2c_i A_i(y)f_i .
+\]
+Each edge unit is fixed at its own prime by the common
+primitive calculation. The same choice of orientation
+is used throughout. For distinct underlying rational primes
+we have
+\[
+ a_i(z_j)+a_j(z_i)=0,\qquad s_{ij}=-d_i(z_j)-d_j(z_i).
+\]
+There exists a unique linear \(B:S^*\to S\) with
+\[
+                 z_i=B a_i,\qquad f(B f)=0\quad(f\in S^*).
+\]
+
+Indeed enlarge the indices formally by multiplying the pair
+\((a_i,z_i)\) by any common unit. Every row occurs away from
+any finite exclusion by affine interpolation, prescribing
+\(A_i(r)\ne0\) and the negative row independently. If rows
+coincide, their vectors have the same evaluations against
+every auxiliary row at a third prime, so coincide. Now
+repeat one row at a new prime to get skewness also across
+the excluded diagonal. The resulting function B is linear
+since each \(f(Bg)=-g(Bf)\) is linear in g. Odd characteristic
+gives alternation. This argument, including removal of the
+missing diagonal, is checked by =RayWitness.recover= in
+[[file:RayWitness.lean][RayWitness.lean]]. The hypotheses on the rows and the edge
+are arithmetic inputs to that check.
+
+The rank e of B is even by splitting off alternating planes.
+It equals the dimension spanned by the negative singletons.
+In particular a one-dimensional negative finite group cannot
+account for a nonzero derivative when b vanishes.
+
+* Exact ranks without diagonal entries
+:PROPERTIES:
+:ID: org:01a27d83-51ed-7488-b266-c4a8bdb130ab
+:ADDED: [2026-12-15 Tue 23:21]
+:END:
+
+Define the array rank to be the supremum of ranks of finite
+rectangles on disjoint rational prime sets. Then
+\[
+ \operatorname{rank}(s_{ij})=
+ \begin{cases}
+ 2e,& b=0,\\
+ \infty,& b\ne0 .
+ \end{cases}
+\]
+
+When b vanishes the formula factors through the symmetric
+pairing on \(S^*\oplus S^*\) given by
+\[
+                 -d(Ba')-d'(Ba).
+\]
+Its rank is \(2e\), and the pairs \((a_i,d_i)\) span the
+whole space even outside any finite exclusion. Indeed set
+either rational coordinate to zero and the other to a unit,
+then prescribe the negative row. Thus the upper bound is
+attained on disjoint sets.
+
+When b is nonzero it spans r. Take arbitrarily many row
+primes i with \(A_i(y)=0,\ A_i(r)\ne0\). The \(z_i\) are
+independent since each is ramified at its own prime by the
+first edge, and the others are unramified there. For each
+column prime j prescribe \(A_j(y)\ne0\) and prescribe the
+evaluations on these \(z_i\) to be a coordinate vector.
+The opposite signs allow this by affine interpolation.
+Only the term \(-2c_j A_j(y)A_j(z_i)\) remains. This gives
+invertible rectangles of every size. The rows and columns
+can even be chosen successively with mutual splitting.
+
+Hence the array is zero, of positive finite rank divisible
+by four, or of unbounded rank. Any nonzero entry suffices
+for the arithmetic upper bound. If an independent bound
+\(\dim S\le m\) is available, a rectangle of rank greater
+than \(4\lfloor m/2\rfloor\) forces ordinary detection,
+hence also \(S=0\). This distinction concerns the entire
+array. A small observed rank on one rectangle alone gives
+no upper bound.
+
+* Consequences for benign squares
+:PROPERTIES:
+:ID: org:01a27d83-51ed-7488-b266-c4a77b6e2e93
+:ADDED: [2026-12-15 Tue 23:21]
+:END:
+
+Assume b vanishes. Pairing (3) of [[file:converse.org][the benign converse]]
+with the preceding formula gives, up to the common choices
+of signs in the first-order weight and the edge,
+\[
+       u_j=\pm m_j B h_j(-,r).
+\]
+Indeed \(e_i\) there is \(2c_i\) up to the same global
+sign for every i, since the retained-label edge is the
+same and the two branches contribute equally. Test on a
+separating list of rows, with j chosen under the indicated
+splitting prescriptions. In particular the quadratic test
+is nonzero exactly when
+\[
+                   h_j(-,A)\big(B h_j(-,r)\big)\ne0 .
+\]
+For a uniform ordered pair of columns on S the fraction
+passing is exactly \((1-29^{-e})(1-29^{-1})\). The first
+column must avoid the kernel, and the second must avoid a
+single hyperplane. This count holds for uniform Frobenius
+lifts over the fixed elliptic and solvable prescriptions
+of [[file:ray-pairing.org][the variation argument]], since commutator translation
+bijects the fibres for any two matrices. In particular
+it is at least \((1-29^{-2})(1-29^{-1})\) whenever some
+negative singleton survives with b zero. No uniformity
+assumption on automorphic values enters the calculation.
