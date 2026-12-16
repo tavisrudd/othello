@@ -31,10 +31,11 @@ the arithmetic objects and their comparison maps.
 
 ## Residual action on quintics
 
-For Theorem 1.2 use `QuinticDegree.of_quintic` and assume ℓ ≥ 7. In the residual two-dimensional action
-supply a transvection U fixing e₁ and sending e₂ to e₁ + e₂, and a
-matrix w sending e₁ to e₂ and e₂ to −e₁. Then w² = −I. Supply a
-five-linear product map into the residual representation A, with
+For Theorem 1.2 use `QuinticDegree.of_quintic` and assume ℓ ≥ 7.
+Supply Galois elements u and w. In the residual two-dimensional
+action q̄, the matrix U = q̄(u) fixes e₁ and sends e₂ to e₁ + e₂.
+The matrix q̄(w) sends e₁ to e₂ and e₂ to −e₁. Thus q̄(w²) = −I.
+Supply a five-linear product map into the residual representation A, with
 the action law below. Its value v at five copies of e₂ must be
 nonzero. `QuinticDegree.dimension` counts T/ℓT and uses the supplied
 additive equivalence to recover the dimension six of A.
@@ -45,7 +46,8 @@ the product at five copies of e₁. Thus D⁵v is nonzero, as w carries
 it to 120v and ℓ ≥ 7. Also D⁶v = 0. For every subspace containing the
 chain v, Dv, …, D⁵v, `FullChain.ranks` uses the growth of successive
 kernel intersections to show that the subspace is all of A and
-that the fixed space is the line through D⁵v.
+that the fixed space has dimension one. `ChainAction.simple`
+identifies D⁵v as a generator of that line.
 Every nonzero invariant subspace meets that line and therefore
 contains v by the action of w. This proves irreducibility over 𝔽_ℓ
 in `ChainAction.simple`. The span of the products contains every
