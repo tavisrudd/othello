@@ -1,0 +1,131 @@
+#+title: C1724 • Orthant classifiers and random fronts • 2026-12-15 • private
+
+* Two denominators
+:PROPERTIES:
+:ID: org:01a27d2c-8c22-7089-be7a-83574b2839d8
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+For N independent observations with continuous independent coordinates
+and a worse reference enclosing their support, reflect the coordinates
+to maximization and use marginal ranks. The improvement tips are
+precisely the minimal generators of the record-setting region of
+Fill and Naiman, Definition 1.2 and Theorem 7.6 (see [[file:sources.org][sources]]).
+Thus [[file:bayes.org][the optimal box count]] has mean
+
+  (log N)^{d−1}+O_d((log N)^{d−2}).
+
+The mean number of current records is asymptotic to this divided
+by (d−1)!. In five objectives the ratio of means tends to 24.
+The worst case (35/36)n²+O(n) uses the number n of Pareto sites,
+not the original N. Posterior dependence or adaptive choice of
+the observations can invalidate the iid comparison.
+
+There is also a fixed iid law attaining the five-dimensional
+quadratic leading term almost surely. Use the interval mixture
+below, which produces an antichain in general position. Its
+Scarf edges include all cross-block pairs even after adjoining
+the pure walls, so the five-dimensional sphere identity in
+[[file:batches.org][the knot count]] gives the lower bound. The upper bound is uniform.
+
+* Exact two-positive classification maximum
+:PROPERTIES:
+:ID: org:01a27d2c-8c22-7089-be7a-83567c44ca5f
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Let T_k count distinct k-element subsets cut out on n labeled
+observations by x_i≤t_i simultaneously for all i. A subset occurs
+iff no outsider lies below its coordinatewise join. For d≥2
+the maximum T_2 equals M(n,d) exactly, even without assuming
+an antichain. The lower bound uses rank vectors. Conversely
+remove vertices of degree at most one in the pair graph until
+minimum degree two or the empty graph. The remaining points
+are incomparable, since if x≤y every pair containing y must
+contain x. Strict outsider tests survive tie refinement. At
+most one edge was lost per removed vertex, with none at the
+last vertex if emptied. An antichain realization can always
+be extended by one vertex and at least one edge. Put the new
+vertex last in coordinate one and first everywhere else.
+It escapes all old edges. Join it to the old vertex ranked
+first in coordinate two. Every other old vertex escapes that
+edge there. This proves equality, starting with a singleton
+if needed. Hence the intervals in [[file:../C1721/window.org][C1721]] apply unchanged.
+
+* Independent features
+:PROPERTIES:
+:ID: org:01a27d2c-8c22-7089-be7a-8355a77d4df3
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Transform the marginal coordinates to independent uniforms.
+For a fixed k-subset, 1≤k≤n, its join volume V is a product
+of d independent Beta(k,1) variables. Its density on (0,1) is
+k^d v^{k−1}(−log v)^{d−1}/(d−1)! by the gamma law for −log V.
+The probability of no outsider given the join is (1−V)^{n−k}.
+Consequently, with B distributed Beta(k,n−k+1),
+
+  E T_k = k^{d−1} E[(−log B)^{d−1}]/(d−1)!.
+
+For fixed k this is asymptotic to k^{d−1}(log n)^{d−1}/(d−1)!
+since −log B is a sum of independent exponentials of rates
+k,…,n by factoring its Laplace transform. The mean is log n+O_k(1)
+and higher fixed cumulants are bounded. In d=2 sort on coordinate
+one. A trace ending at position j must be exactly the k lowest
+second ranks through j. It occurs iff j has insertion rank ≤k.
+Thus T_k is a sum of independent Bernoulli(k/j), j=k,…,n.
+
+Conditioning a preselected subset on being a trace tilts the
+Beta law by (−log B)^{d−1}. For fixed k the tilt divided by
+its mean tends to one in L¹ by the same moment argument, so
+nV tends to Gamma(k,1) by the beta-gamma representation.
+The probability it remains a trace after floor(cn) additional
+observations tends to (1+c)^{−k}, by taking the expectation
+of (1−V)^floor(cn). This conditioning weights samples by their
+number of traces. It differs from drawing a sample first and
+then choosing uniformly among its traces.
+
+* Dependence and a contamination threshold
+:PROPERTIES:
+:ID: org:01a27d2c-8c22-7089-be7a-83542ee79227
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Take iid rows of a fixed copula μ. Put a(x,y)=μ([0,x∨y]).
+Almost surely T_2/binom(n,2) converges to
+
+  θ(μ)=Pr{a(X,Y)=0} ≤ 1−1/r_d  for d≥4.
+
+Zero-mass pairs survive almost surely, and the proportion of
+pairs with mass below any fixed positive δ converges by the
+bounded U-statistic law. Alternatively, the pair average changes
+by at most 2/n per row, giving summable exponential tails by
+bounded differences. The chance any surviving pair has mass
+at least δ is ≤n² exp(−(n−2)δ). Squeeze along δ decreasing to
+zero. The upper bound follows from the classification theorem.
+An absolutely continuous law gives zero, since almost every
+draw is a positive density point with positive mass immediately
+below it, by differentiation in shrinking cubes.
+
+Attain the upper bound by choosing one of the r_d signed vertices
+uniformly. Give its block the corresponding rank interval of
+length 1/r_d on each coordinate. Within it use the same uniform
+parameter or its reflection according to the local signs.
+Each marginal is uniform. Cross pairs have zero lower mass by
+the outsider test in a third block and both signs on the winning
+coordinates in either endpoint block. Same-block pairs contain
+the parameter interval between their endpoints, of positive mass.
+Block frequencies converge almost surely. These observations also
+prove the random-front assertion above.
+
+For a clean sample contaminated independently per row with a fresh
+uniform product draw of probability ε_n tending to zero, if
+n ε_n→τ<∞ the limiting expected pair fraction is
+
+  ∫ 1{a(x,y)=0} exp(−τ ∏_i max(x_i,y_i)) dμ(x)dμ(y).
+
+Condition on clean endpoints, then raise the one-outsider avoidance
+probability to n−2 and use dominated convergence. For n ε_n→∞
+the fraction tends to zero in L¹ by the same proof. This scale
+concerns replacement noise. It gives no additive Gaussian jitter
+threshold and no concentration claim at the critical scale.
