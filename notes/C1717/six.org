@@ -1,0 +1,154 @@
+#+title: C1717 • A parity bound for repeated classes and the six-order threshold • 2026-12-15 • private
+
+* From individual vertices to arbitrarily large classes
+:PROPERTIES:
+:ID: org:01a27cff-12f3-76cf-918e-b3d5c6ad6887
+:ADDED: [2026-12-15 Tue 20:57]
+:END:
+
+Let r_d be the maximum signed clique size in d orders, d≥4. See
+[[file:five.org][the five-order proof]] for the order criterion, signing, and block
+lift. With b=binom(d,floor(d/2)) the same obstruction purge gives
+
+  t_{r_d}(n) ≤ M(n,d) ≤ t_{r_d}(n)+O_d(n^{2−1/b}).
+
+Indeed replace five by d and 10 by b in the initial-segment argument.
+Thus r_d is the largest r for which every r-colorable graph has
+incidence dimension ≤d, and equivalently the largest number of
+parts in a complete multipartite graph with arbitrarily large equal
+parts realizable in d orders. No common signing is assumed of the
+orders witnessing the upper bound.
+
+An intersecting family here consists of nonempty subsets of [d]
+intersecting pairwise. A maximal such family is upward closed and
+chooses exactly one side of each complementary pair. If a nonempty
+set is missing, it misses some member, so its complement belongs.
+Conversely any intersecting family with this choice property is
+maximal. These are the winning sets of self-dual monotone Boolean
+functions. Choose one reference side per split, and color a maximal
+family by the parity of how many reference sides it contains.
+Changing the reference convention can only swap the two classes.
+
+** Upper bound
+:PROPERTIES:
+:ID: org:01a27cff-12f3-76cf-918e-b3d4e9e01fcd
+:ADDED: [2026-12-15 Tue 20:57]
+:END:
+
+The maximum signed clique size is bounded by the smaller parity
+class. At a clique vertex x the winning sets J(x,y) intersect
+pairwise. Each meets both sides of the local sign cut. Thus there
+are maximal families extending these sets with either side of
+that cut. These completions are disjoint from those of any other
+vertex, by their direct comparison.
+
+To see that both parities occur, take two distinct completions U,V
+and a maximal member A of V minus U under inclusion. Replace the
+complement of A in U by A. No other member B of U is disjoint from
+A. Otherwise the complement of B would be a strict superset of A
+in V minus U. The result still extends the prescribed comparisons
+since V contains A. This changes parity in a single step.
+
+For comparison, with no sign requirement one can use every maximal
+family as a vertex. Ask membership questions until the families
+are separated. At a test of A, put the YES block later on axes in
+A and earlier on all others. Each vertex's winning sets belong to
+its own family. Thus they intersect, giving the outsider criterion.
+The comparison is the maximal-intersecting-family version of the
+ordinary complete graph parameter. The new constraint for the
+signed construction is to leave a compatible question unused at
+every leaf.
+
+* Six axes
+:PROPERTIES:
+:ID: org:01a27cff-12f3-76cf-918e-b3d3d6005a8e
+:ADDED: [2026-12-15 Tue 20:57]
+:END:
+
+For d=6 fix as references all singles, all pairs and those triples
+containing axis 1. The empty split has a fixed answer and can be
+ignored. A family containing a singleton consists of all sets
+containing that axis. Otherwise its chosen pairs H are an
+intersecting graph. They form a star, possibly empty, or a triangle.
+
+A complementary pair of triples is forced if one side contains a
+chosen pair. Otherwise either orientation is possible. In the latter
+case both triples meet every chosen pair. Distinct noncomplementary
+triples always intersect, all four-sets meet each triple, and a
+chosen pair meets each chosen four-set because its complement is
+excluded. Hence the free choices are independent.
+
+For a star of size s≥1 a free partition puts the center with two
+nonleaves, giving binom(5−s,2) free partitions. With no chosen pairs
+all ten partitions are free. For a triangle no partition is free.
+The resulting counts are exact.
+
+| H or exception | choices | free splits | even | odd |
+| empty          | 1       | 10          | 512  | 512 |
+| single pair    | 15      | 6           | 480  | 480 |
+| two spokes     | 60      | 3           | 240  | 240 |
+| three spokes   | 60      | 1           | 60   | 60 |
+| four spokes    | 30      | 0           | 30   | 0 |
+| five spokes    | 6       | 0           | 0    | 6 |
+| triangle       | 20      | 0           | 20   | 0 |
+| singleton axis | 6       | 0           | 6    | 0 |
+| total          |         |             | 1348 | 1298 |
+
+To check the forced parities, the two large stars and the singleton
+case choose all triples containing their center. Of these 10 or 4
+contain axis 1. A triangle chooses triples holding at least two
+triangle vertices. Of these 7 or 3 contain axis 1. Add the chosen
+singles and pairs. The total 2646 agrees with the ordinary threshold
+reported in AFT §4. This proof also counts it directly.
+
+** Realization of all 1298 odd leaves
+:PROPERTIES:
+:ID: org:01a27cff-12f3-76cf-918e-b3d24d395561
+:ADDED: [2026-12-15 Tue 20:57]
+:END:
+
+Restrict the membership tree to the odd families from the outset.
+Suppress empty branches. Ask the pair questions in any fixed order.
+On seeing four YES spokes stop immediately. This must be the full
+five-spoke star. The fourth YES could not follow a NO on the
+remaining spoke on this path, since a four-spoke family is even.
+The last spoke is therefore unasked, and both its orientations
+give maximal completions (the full star and the four-spoke star).
+Use that spoke against its complement as the sign cut.
+
+For every remaining path, after all pair questions, H is fixed with
+at least one free triple partition. Ask all free partitions but one.
+Parity fixes the last. The last split has maximal completions in both
+orientations before imposing parity. Use it for the sign cut.
+
+Build the six orders recursively by the reference-side rule above.
+Each actual winning set was supplied by a question on the path.
+Both sides of the reserved split meet each such set, since both
+completions are possible when parity is ignored. Thus every leaf
+has a valid signing. This attains the upper bound.
+
+Consequently r_6=1298 and
+
+  M(n,6) = (1297/2596)n² + O(n^{39/20}).
+
+This gives the first nontrivial quotient Betti coefficient β_2
+in six variables and the leading two-deletion cost on six axes by
+[[file:../C1715/transfer.org][the pair transfer]]. The six-objective Pareto coefficient instead
+depends on good triples. It does not follow from the graph result.
+
+** Checks in neighboring dimensions
+:PROPERTIES:
+:ID: org:01a27cff-12f3-76cf-918e-b3d1d0e5b038
+:ADDED: [2026-12-15 Tue 20:57]
+:END:
+
+On five axes choose singles and pairs as reference sides. There
+are 76 intersecting pair families, of which 36 are even. The five
+singleton-axis cases each contribute five chosen reference sides.
+Thus the smaller side is 36, consistent with the independent
+direct upper proof. The tree in five.org attains it. On four
+axes use singles and pairs containing 1 as references. The eight
+nonsingleton cases give four of either parity and the four
+singleton-axis cases all have even parity. The smaller side is four,
+attained by the four orders in [[file:../C1715/constant.org][C1715]]. No assertion that the parity
+bound is attained in every dimension.
