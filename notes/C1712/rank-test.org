@@ -114,7 +114,7 @@ and the six twisted roots are \(1,a,\ldots,a^5\).
 Using geometric Frobenius inverts them all. In either case
 1 is an extreme root. To match the square-determinant
 proof in the paper one can instead take a of order 14,
-the square of a generator. Use this latter choice below.
+the square of a generator. Both choices work.
 The six roots are still distinct and 1 is extreme.
 The affine prescription over F can simultaneously prescribe
 the two Fano evaluations arbitrarily. Restrict their joint
@@ -132,18 +132,21 @@ It then detects the ordinary line if that line occurs.
 For this P, let \(\mathcal A\) be the even integral lattice
 and take the trace-lattice decomposition of
 =06c-deformation.tex:240–297= at w. Its complement misses
-the residual root 1 at P as well. To check this last point,
-repeat the extreme-root test for a rational constituent
-having eigenvalue reducing to 1 here. With \(a=c^2\) the
-elliptic diagonal equals \(c^5\operatorname{diag}(c,c^{-1})\).
-The residual scalar acts by that scalar. Thus the same
-determinant-one test gives an extremal weight \(c^{\pm5}\).
-The six-weight argument and component argument yield the
-same six-dimensional systems reducing to M. Every such
-system sees the extreme at w and belongs to the detected
-summand. This applies to either Frobenius convention. It
-would be invalid to infer this merely from a simple
-*interior* fixed root.
+the residual root 1 at P as well. Indeed the
+semisimplification of its reduction factors through the elliptic
+image, by =06c-deformation.tex:42–49=. If a has order 14, the
+matrix already has the form
+\(c^5\operatorname{diag}(c,c^{-1})\) with c a generator.
+For a of order 28 its square has precisely that form with
+c=a. Choose a to match the generator used for w in the
+second case or its square in the first. More generally the
+diagonal after this step is a power of the w matrix by an
+exponent prime to 28. Neither inversion nor such a power
+changes the multiplicity of the eigenvalue one. A root one
+at P would force a root one in the complement at w, which
+the extreme-root argument excludes. This reasoning cannot
+be justified by a simple *interior* fixed root such as those
+at 71 and 971 in [[file:observation.org][the two observations]].
 
 Consequently at this P the following identity holds for the
 full list of retained trace equations:
@@ -202,7 +205,14 @@ exclude all nontrivial summands and extensions in this case.
 These steps use the fixed Frobenius only at the final
 separation, where x works as well as the original w.
 Intersecting back with the lattice proves the claim. Reduction
-of this saturated intersection preserves its rank. It does
+of this saturated intersection preserves its rank. In fact on
+the exact saturated good-character lattice the residual
+primary projector at one already splits off precisely this
+part. On the remaining full finite summands the same weight
+alternative puts the spectrum inside the odd six-block, hence
+x minus one is a unit there. Hensel factorization separates
+the two sets integrally. This permits imposing Frobenius
+invariance after reduction of the exact saturated lattice. It does
 not identify all invariant rows which exist only after
 reduction.
 
