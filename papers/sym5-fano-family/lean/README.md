@@ -46,8 +46,28 @@ the scalar lift, irreducibility, an element with a one-dimensional
 fixed space and residual independence for the chosen basis. The
 cohomology groups in Lean use ordinary group cohomology. The integral
 theorem requires continuity of the representatives explicitly.
-Constructing the representations and classes and deducing the
-field-degree and prescribed-lattice conclusions remain separate.
+For the lower bound, `Degree.degree_of_independent` in
+`PaperFacing/Degree.lean` concludes that s⁶ divides [K : ℚ] and is
+at most [K : ℚ]. Here K is a finite intermediate field of a Galois
+extension of ℚ. The two divided restrictions must admit integral
+representatives in rational group cohomology. Forgetting continuity
+suffices for this implication. The arithmetic classes, the choice of
+basis and the index identity s = p^(a+d) remain inputs. The realizing
+field and equality of the prescribed lattice are separate questions.
+
+A rational coboundary can have a witness with larger denominator
+than either power in the problem. The equivariant lattice spans
+the rational space after inverting p. Thus an element fixing the
+whole lattice fixes the witness too. On the intersection with the
+field subgroup, both cocycles therefore vanish modulo their respective
+powers. The surjective translation map gives a quotient of cardinality
+(p^(a+d))^6, including when either exponent is zero.
+
+The subgroup fixing K need not be normal. The full linear kernel C
+is normal, so the left cosets of its intersection with the field
+subgroup correspond to cosets of the field subgroup in their product.
+The index in that product divides the degree. See
+`GroupTheory/IndexExample.lean` for a point stabilizer in S₃.
 
 Two steps explain the independence input in this application. An
 invertible change of integral lattice basis stays invertible after
@@ -129,8 +149,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the twenty-one declarations. The diagonal example uses no axioms.
-The other twenty use only `propext`,
+each of the thirty-eight declarations. The diagonal example uses no axioms.
+The other thirty-seven use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
