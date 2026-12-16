@@ -1,4 +1,4 @@
-#+title: C1705 | A positive proportion of double zeros on the full modular curve
+#+title: C1705 | Central order at least two on a positive proportion of the full modular curve
 #+date: 2026-12-15
 
 * Claim and dependencies
@@ -23,6 +23,18 @@ Positive proportion means positive lower density. We give no
 effective starting height. The coefficient prime is 29 throughout.
 There is no twist nonvanishing assumption in this statement.
 
+Precisely, assume the definite period construction and integral
+graph comparison of =sym5-fano-selmer=, including
+=prop:integral-reciprocity=, with \(E_z\) in place of the fixed
+curve over \(kM\), \(M=\mathbf Q(\sqrt{\delta(z)})\), for the
+late degree-29 layer k in =central.org=. Allow the fixed bad set
+and all losses to depend on \(E_z,k,M\). Only their independence
+of the moving depth and raising place for that triple is needed.
+The argument adapting =06e-companions.tex:43–177= is in the
+linked note. The printed fixed-curve corollary alone does not give
+this hypothesis. These are the scope and inertness clarifications
+requested in [[file:z-referee.org][the independent report]].
+
 * Put the Fricke involution in a square
 :PROPERTIES:
 :ID: org:01a27cc3-9aa7-721a-a6eb-d15a28b517ed
@@ -40,7 +52,8 @@ independent of the divisor of the family classes. Then
 This box is invariant under swapping the two coordinates.
 Both parameters are 27 modulo 29. Their elliptic models have
 good reduction at 29 by the discriminant formula, and \(\delta\)
-is a unit there. At the remaining small places take m sufficiently
+reduces to \(-27\equiv2\bmod29\), a nonsquare. Thus only the
+inert case at 29 is needed. At the remaining small places take m sufficiently
 divisible to apply [[file:z-sign.org][the sign calculation]] at \((a,b)=(27x,y)\).
 We obtain, for a constant \(\sigma=\pm1\),
 \[
