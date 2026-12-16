@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1799
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a full GitHub Pages site using the visual-proof identity and ~/Downloads/ergodis-design-packet.zip. Extend the existing C1402 companion site.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
+:ID: org:01a280ee-12fd-7612-85bd-f536ef7df6e3
+:ADDED: [2026-12-16 Wed 15:16]
+:END:
+#+title: C1799 — Build the full math-papers-summary GitHub Pages site in the White Atlas and Ergodis visual identity
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a280ee-12fd-7612-85bd-f535cc8a737a
+:ADDED: [2026-12-16 Wed 15:16]
+:END:
+
+Extend [[file:../C1402/index.org][C1402]] into one complete portfolio site. Coordinate content with [[file:../C1469/index.org][C1469]].
+Keep the GitHub repository and the website usable from the same =main= branch.
+Prefer Pages from =/(root)= so =index.html= serves the site, =README.md=
+serves repository readers and both share the existing PDFs and figures.
+
+Use =notes/visual-proof-design.md= and =~/Downloads/ergodis-design-packet.zip=
+(DESIGN.md, tokens.css and the interactive reference). Adapt the Atlas and
+Carbon themes, STIX Two Text and Math, IBM Plex Mono and captioned subject
+plates to the portfolio. Respect system theme and save explicit overrides.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a280ee-12fd-7612-85bd-f534f129e674
+:ADDED: [2026-12-16 Wed 15:16]
+:END:
+
+Work in =papers/summary/= and =notes/C1799/=. Follow
+=notes/export-and-mirror-conventions.md= before downstream sync to
+=~/src/math-papers/math-papers-summary=. Retain C1402 content and validation
+gates. Leave GitHub settings, push and publication to Tavis.
+
+* TODO Build the full math-papers-summary GitHub Pages site in the White Atlas and Ergodis visual identity
+:PROPERTIES:
+:ID: org:01a280ee-12fd-7612-85bd-f533c302d026
+:ADDED: [2026-12-16 Wed 15:16]
+:END:
+
+1. Inventory the root landing page, =docs/= atlas and portfolio sources.
+   Agree architecture before implementation. Generate both views from shared
+   metadata and keep the Markdown catalogue usable without the site.
+2. Connect subject browsing, paper entries, visual guides and the interactive
+   atlas. Preserve Papers, Objects and Questions deep links, map controls,
+   field notes and existing PDF routes. Keep =.nojekyll= at root.
+3. Preview under =/math-papers-summary/= on desktop and phone. Verify math,
+   keyboard navigation, theme contrast, plate alt text, and links in both
+   GitHub Markdown and Pages, including =guides/<slug>/guide.pdf= and
+   =atlas/atlas.pdf=. Record checks and hand off the validated local mirror.
