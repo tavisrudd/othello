@@ -49,6 +49,11 @@ observation needed for the following sufficient test is
                  (\dim E_0-m_0)+(\dim E_1-m_1).                 \tag{R}
 \]
 
+Throughout any sequence of cuts keep the subspaces witnessing
+the two lower bounds. Here K is the coefficient field, independent
+of the finite field of definition of the special fibre.
+[[file:ObservationRank.lean][ObservationRank.detect]] checks the sufficient inequality.
+
 Indeed restricting a bilinear form to two subspaces costs at
 most the sum of the codimensions, by deleting the complementary
 rows and columns. Thus H is nonzero on \(D_0\times D_1\).
@@ -168,7 +173,14 @@ global maps factor through that reduction. Indeed the
 complement has no map to M by the missing root, and on
 the summand the projected coefficient row kills trace
 differences by the trace-lattice argument of
-[[file:../C1705/tensor.org][the coefficient calculation]]. This proves the identity.
+[[file:../C1705/tensor.org][the coefficient calculation]]. Explicitly the projected scalars
+\(P_q gP_q\) generate the trace algebra. The entries of
+\(C(g)\) in the six-translate proof are these scalars for
+translated arguments, and the unit determinant permits inversion
+of C in their finite closed algebra. Thus the trace of
+\(C^{-1}C(g)\) gives every retained trace. A Galois map
+intertwines each projected scalar, hence each trace on the
+projected space and its six translates. This proves the identity.
 
 In particular any nonzero Frobenius-fixed row on A at this
 extreme observation proves U is nonzero. Nakayama then gives

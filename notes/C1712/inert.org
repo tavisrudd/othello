@@ -18,7 +18,7 @@ Require on \(E[29]\) at one place of k over P the matrix
 up to conjugacy, with a generating \(\mathbf F_{29}^\times\).
 The residue field at the observation v of F is \(\mathbf F_{P^2}\).
 The first concrete elliptic candidate in [[file:extreme/2026-12-15-extreme.org][the small search]]
-is 1181 with trace 30 and roots 14,16 modulo 29. There is
+is 1181 with trace 30, \(a=19\) and roots 14,16 modulo 29. There is
 no certification of the raised varieties or odd block at 1181.
 
 Write x for arithmetic Frobenius over k. The eigenvalues on
@@ -60,7 +60,10 @@ of [[file:shortcut.org][the two-coordinate theorem]] follow. Alternatively test
 on the full simultaneous M-quotient over \(\mathbf F_{29}\)
 of [[file:observation.org][the ordinary calculation]], now applied to (I). This
 last version detects every allowed additive projection.
-The smaller tensor test over the residue field is sufficient.
+The smaller tensor test over the coefficient residue field K is
+sufficient. A zero at v alone cannot exclude a negative singleton.
+The next argument either varies v for a given nonzero class or
+varies j for a fixed v. These are different quantifiers.
 
 On good extended source models one can implement the pairing
 without computing each label's edge separately. The determinant
