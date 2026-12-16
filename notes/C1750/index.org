@@ -9,10 +9,13 @@
 :SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :ID: org:01a27ff6-6014-7324-9dd5-7920ec5df514
 :ADDED: [2026-12-16 Wed 10:46]
-:DEPENDS_ON: C1751 C1752 C1753 C1754
+:DEPENDS_ON: C1751 C1752 C1753 C1754 C1757
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1751 C1752 C1753 C1754 [2026-12-16 Wed 10:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- DEPENDS_ON C1751 C1752 C1753 C1754 → C1751 C1752 C1753 C1754 C1757 [2026-12-16 Wed 10:48]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -52,6 +55,7 @@ inputs do not imply simultaneous builds.
 - [ ] [[file:../C1752/index.org][C1752]] uniform reciprocity contradiction and rational factor.
 - [ ] [[file:../C1753/index.org][C1753]] discrete seven-primary vanishing criterion, independent.
 - [ ] [[file:../C1754/index.org][C1754]] public mod-29 detector, independent.
+- [ ] [[file:../C1757/index.org][C1757]] primitivity through degree 58 and both signs in C1748.
 - [ ] Compose matching terminals on the same data. List remaining
   geometry, local conditions, level and lattice comparisons, periods,
   analytic estimates and computational inputs. Neither private C1737

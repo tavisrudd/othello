@@ -59,8 +59,13 @@ thm:fano-class-29. Only the public calculation belongs in this map.
   with explicit comparison hypotheses. Rational local vanishing
   at 71 cannot erase an integral detector.
 - [ ] Cross-check against private C1690, where 3 is the final log
-  against (0,17). Do not import the private 971 row, equate 8 with
-  3 or infer an upper bound from a nonzero minor.
+  against (0,17). Compare 8 and 3 only after the stated transport.
+- [ ] When C1748 integrates the second row, check the exact data
+  and both generator choices separately. At 71,971 the rows
+  (3,0),(6,4) have minor 12. Use ResidualPair.independent_of_minor
+  and lift to saturation of their own plane with the correct
+  comparison maps. No upper bound or 29-primary quotient vanishing
+  follows. Keep private evidence out of the public claim map.
 
 Verification checklist
 
