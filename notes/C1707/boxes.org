@@ -1,0 +1,147 @@
+#+title: C1707 • Finite boxes and the value of returning a load • 2026-12-15 • private proof record
+
+* Two tests left by the audit
+:PROPERTIES:
+:ID: org:01a27caf-f6fc-71ec-9c8c-1a32831a020d
+:ADDED: [2026-12-15 Tue 19:30]
+:END:
+
+Use [[file:../C1700/report.org][C1700]] verbatim for the oracle promise. In particular we know how
+to compare two tied winning answers, and K includes the free skip.
+All d side capacities are positive. N counts budgets, 2≤K≤N.
+Write W and S for deterministic minimax witness and score costs.
+The following are deductions for [[file:audit.org][the audit]], with priority open.
+
+Call b a corner if b≠0 and every immediate successor strictly improves
+its score. This includes the top. Let M(K) maximize the corner count
+over admissible menus on the given grid, with M(1)=1 for skip alone. Then
+
+  M(K−1) ≤ W ≤ M(K),     M(K−1) ≥ (1−d/(K−1)) M(K),
+  S = Θ_d(M(K) + K log₂(1+N/K)).
+
+In particular W/M(K) tends to one uniformly in shape at fixed d as
+K grows. For three resources with sorted side *lengths* A≤B≤C including
+zero, the explicit answer for every K is
+
+  W = Θ(min{ABC, K², AK}),     S = Θ(W + K log₂(1+ABC/K)).
+
+* Why a single missing winner costs little
+:PROPERTIES:
+:ID: org:01a27caf-f6fc-71ec-9c8c-1a314ec5103c
+:ADDED: [2026-12-15 Tue 19:30]
+:END:
+
+For the lower bound take an extremizer for K−1 and double all scores.
+At any corner b one extra option at b scoring F(b)+1 changes the
+answer exactly there. The next larger scores differ by at least two.
+The change introduces at most one winner. The original transcript
+must visit every corner even with witnesses.
+
+For the upper bound rank the actual winners strictly by score then
+tie priority, including skip last. The load of each winner is unchanged
+if these ranks become distinct integer rewards with skip at zero.
+Run the cached downset peel of [[file:../C1702/transfer.org][C1702]], selecting the best *rank*
+among current maxima by comparing the returned answers. The ranks
+need never be known numerically. When a maximum is queried, all its
+strict successors have already been removed for better winners.
+Thus every paid probe is a corner of this single ranked table.
+This avoids identifying true corners with corners after tie breaking.
+
+Strip losers first. If an M(K) extremizer uses exactly K winners,
+delete a uniformly chosen positive winner. Each old corner survives
+provided its immediate successors keep their winners. Its own score
+can only fall. The union bound and expectation give the second
+inequality. With fewer winners no deletion is required. For small
+K≤2d+1 the orthant bound in C1702 gives M(K)=O_d(1) and W≥1.
+Thus W=Θ_d(M(K)) throughout.
+
+The arbitrary-order algorithm in [[file:optimization.org][the optimization comparison]] gives
+the stated scalar upper bound by packing disjoint constant boxes,
+using m≤K−1 and monotonicity of m log(1+N/m). The final true corner
+count is ≤M(K). Also S≥W. It remains to force the logarithmic term.
+
+* One bit per query on any grid
+:PROPERTIES:
+:ID: org:01a27caf-f6fc-71ec-9c8c-1a30794e639b
+:ADDED: [2026-12-15 Tue 19:30]
+:END:
+
+Write L for the greatest side length and P=N/L for the number of
+columns parallel to that axis. For K=2 put one option on this axis
+at a variable positive coordinate or omit it. This gives L different
+tables, two possible replies per budget, and log N≤d log L.
+
+For K≥3 split the axis into t=ceil(K/(4P)) consecutive bands as
+equally as possible. Since K≤PL and L≥2, t≤floor(L/2).
+Select any min{floor((K−1)/2),Pt} column-band pairs, at least K/4.
+Order pairs first by band, then by any linear extension of the column
+order, increasing with the other coordinates. At each selected pair
+put a baseline at its band start and a higher bonus at one of the
+later cells in the band or omit the bonus. Order both rewards below
+the next baseline. Use skip for a baseline at the origin if selected.
+This fits K including skip.
+
+At each budget the last feasible baseline is fixed independently
+of all choices. Only that pair's bonus can affect the reply. If no
+pair is feasible the reply is skip. At a selected column within
+its selected band that very pair has the last feasible baseline,
+so all the choices give distinct tables. The decision tree is binary.
+For K<4P each pair has L choices and log(1+N/K)≤(d+1)log L.
+Otherwise t≤K/(2P), so each pair has at least floor(L/t)≥max{2,N/K}
+choices. This proves the lower bound, also for d=1.
+
+* Three resources, including dense grids
+:PROPERTIES:
+:ID: org:01a27caf-f6fc-71ec-9c8c-1a2fe7a25baa
+:ADDED: [2026-12-15 Tue 19:30]
+:END:
+
+The volume bound is immediate. The four-dimensional orthant bound
+from C1702 gives O(K²). Fix the first coordinate. In this slice each
+corner remains maximal at its score. The two-dimensional table has
+at most K generators including any constant baseline, since projecting
+the winning options feasible at the fixed coordinate suffices.
+The three-dimensional orthant bound gives O(K) maxima per slice,
+including the slice origin and top. This gives O(AK) overall.
+
+For K≥3 put w=min{B,floor((K−1)/2)}, r=min{A,w} and
+q=min{floor(C/w),floor((K−1)/(2w))}. Divide the third axis into q
+slabs of length w, extending the last to use all remaining cells.
+Give every later slab higher scores than every earlier one.
+
+At slab start z put r increasing low scores at (i,0,z), 0≤i<r,
+using skip at the origin. Add w−1 higher blockers at
+(0,j,z+w−j), 1≤j<w. All fit. The total including skip is at most
+q(r+w−1)≤K−1. Within the slab the last two coordinates avoiding
+the blockers have exactly w maximal pairs. For w≥2 they are
+(0,last height), (j,z+w−1−j) for 1≤j≤w−2, and (B−1,z).
+For w=1 use the single top pair. Cross these with the r ends of
+first-coordinate score intervals 0,…,r−2,A−1. Every product point
+is a corner except possibly the origin. A successor either increases
+the low score, hits a blocker or enters the next slab.
+
+This gives at least max{1,qrw−1} corners. When w=B this has order
+A min{C,K}, since q has order min{C,K}/B. Otherwise w has order K
+and q≥1, giving Ω(K min{A,K}). K=2 needs only the top. Apply the
+insertion bound. In particular no upper bound by AB alone is valid,
+as a vertical line can improve repeatedly.
+
+* Interpretation
+:PROPERTIES:
+:ID: org:01a27caf-f6fc-71ec-9c8c-1a2e2d55be7d
+:ADDED: [2026-12-15 Tue 19:30]
+:END:
+
+In three dimensions the scalar to witness cost ratio has order
+1 + log(1+N/K)/min{N/K,K,A}. If B,C≥K and N is polynomial in K,
+the threshold for a bounded ratio is A=Ω(log K). Even a growing
+third resource can leave an unbounded advantage. At K comparable
+to N both costs have order N. The same comparison for any fixed
+dimension reduces to estimating M(K) on that box.
+
+There is a stronger conclusion in the high corner regime. If
+K log₂(1+N/K)=o(M(K)), then S/W tends to one. Indeed the scalar
+upper bound charges each corner at most once, with coefficient one,
+and the deletion bound loses a vanishing fraction. For polynomial
+N and B,C≥K this applies when A/log K tends to infinity. It concerns
+worst cases. It makes no assertion about an individual menu.
