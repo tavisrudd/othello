@@ -125,7 +125,8 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "PaperFacing.AdaptedBasis", "Cohomology.BasisTransport", "PaperFacing.Transport",
             "Cohomology.GlobalClasses", "Cohomology.KernelTest", "PaperFacing.Saturation",
             "LinearAlgebra.Plane", "Cohomology.PlaneClasses", "Cohomology.FieldRestriction",
-            "PaperFacing.Overlattice")]:
+            "PaperFacing.Overlattice", "Arithmetic.MinusPower", "Arithmetic.TateImage",
+            "Arithmetic.FifthAction", "PaperFacing.TateLift")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -285,7 +286,7 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
 # inside each named proof by unique boundaries, never by mutable line offsets.
 PASSAGES = {
     "thm:cofinite": (r"\emph{The two classes.}", "Simplicity now gives all translations."),
-    "thm:division-degree": (r"Choose a basis \(y_1,y_2\)", "contradicting the divisibility just proved."),
+    "thm:division-degree": (r"Write \(T=T_{u,\ell}\)", "contradicting the divisibility just proved."),
     "thm:cofinite/saturation": ("There are no residual invariants on the remaining fibres", "relation."),
 }
 INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"],
@@ -361,7 +362,8 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                      "IndexExample.", "Stabilizer.", "ContinuousDivision.", "Realization.", "Sharp.",
                      "Multiplier.", "Combination.", "Witness.", "ExactLattice.",
                      "ElementaryDivisors.", "AdaptedBasis.", "BasisTransport.", "Transport.",
-                     "Plane.", "PlaneClasses.", "FieldRestriction.", "Overlattice."))
+                     "Plane.", "PlaneClasses.", "FieldRestriction.", "Overlattice.",
+                     "MinusPower.", "TateImage.", "FifthAction.", "TateLift."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):

@@ -23,7 +23,8 @@ class Correspondence(unittest.TestCase):
          self.multiplier, self.combination, self.witness, self.exact_lattice,
          self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport,
          self.global_classes, self.kernel_test, self.saturation,
-         self.plane, self.plane_classes, self.field_restriction, self.overlattice) = (
+         self.plane, self.plane_classes, self.field_restriction, self.overlattice,
+         self.minus_power, self.tate_image, self.fifth_action, self.tate_lift) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -69,10 +70,53 @@ class Correspondence(unittest.TestCase):
         self.reject(audit.MANUSCRIPT, r"\label{thm:cofinite}", r"\label{other}", "theorem thm:cofinite")
         self.reject(audit.MANUSCRIPT, r"s^6\mid[K:\Q]", r"s^5\mid[K:\Q]", "statement_digest")
         self.reject(audit.MANUSCRIPT, "geometric elliptic monodromy", "another action", "passage_digest")
-        self.reject(audit.MANUSCRIPT, r"\emph{full} Tate module", "residual module", "context_digest")
+        self.reject(audit.MANUSCRIPT, r"\emph{full} Tate module", "residual module", "passage_digest")
         self.reject(audit.MANUSCRIPT, "a nonzero scalar combination of the two projections",
                     "some combination", "passage_digest")
         self.reject(audit.MANUSCRIPT, r"\emph{The two classes.}", "Moved", "ambiguous passage")
+
+    def test_full_tate_passage(self):
+        key = "thm:division-degree"
+        _, proof, _, _, context = audit.passage(key)
+        start = r"Write \(T=T_{u,\ell}\)"
+        self.assertTrue(proof.startswith(start))
+        self.assertTrue(proof.endswith("contradicting the divisibility just proved."))
+        self.assertFalse(context.strip())
+        self.reject(audit.MANUSCRIPT, start, "Changed notation", "ambiguous passage")
+        self.reject(audit.MANUSCRIPT, start, "Assume a lift. " + start, "context_digest changed for " + key)
+        self.reject(audit.MANUSCRIPT, r"has \(\ell^n\)-th powers", r"has \(\ell\)-th powers",
+                    "passage_digest changed for " + key)
+        self.reject(audit.MANUSCRIPT, "and the image is closed.", "and the image is dense.",
+                    "passage_digest changed for " + key)
+
+    def test_minus_identity_at_all_depths(self):
+        for path, before, after in [
+                (self.minus_power, "Matrix (Fin 2) (Fin 2) ℤ_[p]", "Matrix (Fin 2) (Fin 2) (ZMod p)"),
+                (self.minus_power, "PadicInt.toZMod.mapMatrix X", "PadicInt.toZMod.mapMatrix 0"),
+                (self.minus_power, "^ (k + 1 + 1) • B", "^ (k + 1) • B"),
+                (self.minus_power, "-(X ^ (p ^ n))", "X ^ (p ^ n)"),
+                (self.minus_power, "(hp : 2 < p)", "(hp : 2 ≤ p)"),
+                (self.tate_image, "∀ n : ℕ, ∃ A", "∃ n : ℕ, ∃ A"),
+                (self.tate_image, "∃ g, reduce (q g).val = -1", "∃ g, (q g).val = -1"),
+                (self.tate_image, "∃ z, (q z).val = -1", "∃ z, reduce (q z).val = -1"),
+                (self.tate_image, "Commute (q z) (q g)", "Commute (q z) (q z)")]:
+            with self.subTest(term=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_twisted_action_and_residual_input(self):
+        for path, before, after in [
+                (self.fifth_action, "Fin 5 => Fin 2", "Fin 4 => Fin 2"),
+                (self.fifth_action, "D.det ^ 2 •", "D.det ^ 3 •"),
+                (self.fifth_action, "L w = -w", "L w = w"),
+                (self.tate_lift, "∃ g, reduce (q g).val = -1", "∃ g, (q g).val = -1"),
+                (self.tate_lift, "Set.range aT) = ⊤", "Set.range aT) ≤ ⊤"),
+                (self.tate_lift, "Set.range aA) = ⊤", "Set.range aA) ≤ ⊤"),
+                (self.tate_lift, "Compatible aT (q g).val", "Compatible aT 1"),
+                (self.tate_lift, "Compatible aA (reduce (q g).val)", "Compatible aA 1"),
+                (self.tate_lift, "∀ n ∈ q.ker", "∀ n ∈ (⊥ : Subgroup _)"),
+                (self.tate_lift, "Conclusion j hj b c M", "Conclusion j hj b c (lattice j hj b c)")]:
+            with self.subTest(term=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:division-degree")
 
     def test_distinct_passages_on_same_theorem(self):
         first, _, third = self.data["claims"]
@@ -225,7 +269,8 @@ class Correspondence(unittest.TestCase):
                      "Stabilizer", "ContinuousDivision", "Realization", "Sharp",
                      "Multiplier", "Combination", "Witness", "ExactLattice",
                      "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport",
-                     "Plane", "PlaneClasses", "FieldRestriction", "Overlattice"):
+                     "Plane", "PlaneClasses", "FieldRestriction", "Overlattice",
+                     "MinusPower", "TateImage", "FifthAction", "TateLift"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"][:2]
@@ -294,7 +339,7 @@ class Correspondence(unittest.TestCase):
 
     def test_adapted_basis(self):
         self.reject(audit.MANUSCRIPT, r"Choose a basis \(y_1,y_2\)",
-                    "Choose two elements", "ambiguous passage")
+                    "Choose two elements", "passage_digest")
         self.reject(audit.MANUSCRIPT, r"has basis \(\ell^{-a_i}y_i\)",
                     r"has basis \(\ell^{a_i}y_i\)", "passage_digest")
         for before, after in [

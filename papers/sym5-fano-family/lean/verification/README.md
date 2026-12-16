@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem and selector | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Specialization, the arithmetic identification of the input cocycles, residual independence and comparison with continuous cohomology. |
+| 1.2, `thm:division-degree` | The proof lifts residual −I to the full Tate image and obtains T² on the **full** elliptic Tate kernel under the given hypotheses. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Specialization, the arithmetic identification of the input cocycles, residual independence and comparison with continuous cohomology. |
 | 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
 
 The third selector points to the same theorem as the first. The
@@ -49,6 +49,33 @@ factorization and hence h = c f. The common restriction calculation then
 gives c • [t] = [s], contrary to independence. Without the inclusion,
 h(ker f) is the whole module by irreducibility. One can therefore change
 the h-value while leaving the f-value fixed.
+
+## Lifting minus the identity
+
+The proof of Theorem 1.2 starts from an element acting by −I modulo ℓ.
+`MinusPower.powers` shows that its ℓⁿ-th power acts by −I modulo ℓⁿ⁺¹.
+The sets of elements acting by −I to successive depths are nested,
+closed and nonempty.
+Compactness supplies one element in their intersection. Separation
+by all reductions makes its action exactly −I in `TateImage.lift`. This element has
+central image in the full Tate action. The argument uses oddness
+of ℓ to preserve the minus sign.
+
+For the combined theorem `TateLift.of_residual`, supply a continuous
+action q by invertible two-by-two matrices and this residual occurrence
+of −I. The full kernel is ker q throughout. `FifthAction.Compatible`
+expresses the action on a spanning family of five-linear products.
+For D equal to q(g) or its reduction, applying D to all five inputs
+gives the action of g on the product multiplied by det(D)². This
+accounts for the inverse determinant square in the twist.
+
+Supply the product law separately on T and the residual module. At I
+it gives trivial action on the full kernel. At −I the determinant is
+one and five minus signs give negation. Centrality in q(G) follows
+from the scalar matrix itself. This argument leaves the construction
+of the two product maps and their arithmetic interpretation external.
+
+## From residual to integral translations
 
 For the integral step the source group G is compact, q is continuous and
 its target is T₁. Thus ker q is closed and compact. It acts trivially on
@@ -197,7 +224,7 @@ containing Λ and set N = Λ.submoduleOf M. The index s is the cardinality
 of M/N. Finiteness of this quotient forces M into P, since s times any
 element of M belongs to Λ.
 
-Use `Overlattice.of_independent` for the combined result. It first
+`TateLift.of_residual` now applies `Overlattice.of_independent`. The latter
 derives joint attainment on the kernel. `Overlattice.of_joint` then
 uses the independence proved by `Saturation.of_joint` to construct a
 basis of N over the ℓ-adic integers. `PlaneClasses.represents` identifies the class of
@@ -306,8 +333,10 @@ target is compared here.
 ## Review changes
 
 A row binds the parent theorem statement, the selected proof text and the
-preceding context in that proof separately. This catches a change to the
-definition of the kernel before the second passage. The digests ignore TeX
+preceding context in that proof separately. The degree passage starts with the
+definition of the full Tate kernel.
+Its preceding proof context is empty. The coverage remains a fragment
+because the arithmetic inputs are conditional. The digests ignore TeX
 comments and normalize whitespace. The declaration digest
 includes the source headers and variable context, definition bodies and
 recorded Lean types. Review proof changes even when these digests are
