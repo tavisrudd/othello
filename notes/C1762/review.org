@@ -57,3 +57,7 @@ only, no new theorem or priority claim. C1761 remains private.
   Both disclosures equal repair-prices and the baseline byte for byte.
 - [X] Ten unchanged public paths checked. Export plan and audit clean.
   Portfolio check passed. No public release or deposit action.
+- [X] Local mirror ab02b09, tag v0.1.1, verified 14 tracked files,
+  export 9d9bfe34ba855203b473ddafc4c86603eed736fabe99d67d86e928ea63e4652c.
+  Clean pinned make check and byte comparison passed. Local portfolio
+  318d2fa matches the authority abstract. Previous tag retained.

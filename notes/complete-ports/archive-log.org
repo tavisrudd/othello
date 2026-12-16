@@ -44,6 +44,7 @@
 - [2026-12-16 Wed 10:48] [[file:../C1749/index.org][C1749]] — New criteria and constructions for noisy separation, including rank-two branching and generic signed classification. General case remains open.
 - [2026-12-16 Wed 11:06] [[file:../C1759/index.org][C1759]] — channel-information-profiles v0.1.0 verified locally at 8322419. Public release belongs to Tavis. C1760 follows publication.
 - [2026-12-16 Wed 11:14] [[file:../C1761/index.org][C1761]] — Prescribed ties characterized by two one-letter tests. Every realizable two-channel profile allows arbitrary positive input information. Private proof in report.org.
+- [2026-12-16 Wed 11:23] [[file:../C1762/index.org][C1762]] — Seven review points addressed. Local v0.1.1 at ab02b09, verified. No publication.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports
