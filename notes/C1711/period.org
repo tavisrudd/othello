@@ -1,0 +1,442 @@
+#+title: C1711 | The fixed prime, the real degree and the definite period
+#+date: 2026-12-15
+
+* Result and boundary
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed7c184da00
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+The period construction of =sym5-fano-selmer=, sections
+=06b-packet-comparison.tex= (base change), =06b-period.tex= and
+=06e-companions.tex= (real degree and levels), works in the
+following setting. I found no additional conjectural input for
+this change of fields. This is a check of the transfer of that
+proof, retaining the theorems it cites. The period argument is
+conditional on the nonzero analytic values used for contradiction.
+It does not by itself prove the graph comparison, the fixed
+annihilator or the final central zero.
+
+Take a non-CM elliptic curve E over Q good at 29 with full mod-29
+image, an imaginary quadratic M inert at 29, and a totally real
+cyclic k of degree 29 splitting the primes over
+\(2\cdot29\cdot N_E\,|\operatorname{disc}(M)|\). Write
+\(F=kM,\ \eta=\eta_{F/k}\). Use the CM type extending a single
+embedding of M throughout. Suppose the central values for the
+symmetric fifth twisted by every character of k and by each such
+character times \(\chi_M\) are nonzero. This is the finite input
+from the late layer of [[file:../C1705/central.org][the one-companion reduction]]. All subsequent
+choices can depend on this fibre and this layer.
+
+We get the conclusion of the spherical globalization lemma of
+=06b-period.tex:42–64=, with 29 real places and the primitive
+type at all 29 places over one split t. The two definite groups
+are spherical at every place above 29. The period has a fixed
+nonzero integral multiple after finite coefficient extension.
+No division by 29 with a uniform cost or nonvanishing modulo
+29 is claimed.
+
+* Base change and fixed support
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed677c5cdbd
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+The commutator subgroup of the mod-29 image is SL₂, hence
+survives abelian restriction. The determinant remains onto
+over F by unramifiedness at 29 and total ramification of the
+cyclotomic extension. Thus F and the elliptic 29-division field
+are disjoint. Newton–Thorne A supplies the cuspidal symmetric
+fifth. Apply Arthur–Clozel III 4.2(a), 5.1 in the two cyclic steps
+through k. For the first step a self-twist of order 29 is
+impossible already by the central character in degree six.
+For the quadratic step use a prime of k inert in F with
+elliptic Frobenius identity modulo 29, avoiding bad places.
+The trace of the fifth symmetric power is 6 modulo 29 before
+unitary scaling and thus nonzero. The twist changes its sign.
+This also explains why a cyclic degree divisible by the
+coefficient prime causes no lifting problem here.
+
+Write \(\Pi_0\) for the unitary lift. At the good unramified
+places strong base change raises Satake roots to the residue
+degree by Arthur–Clozel I §6. The real lift restricts the Weil
+parameter, with doubled coordinates \(5,3,1,-1,-3,-5\) at
+every chosen complex place. Conjugate self-duality follows
+at good places and by multiplicity one. Apply LTXZZ 2.3.3(1)
+to this regular algebraic conjugate self-dual cusp for
+temperedness. Abelian factorization gives the required central
+nonzero for \(\Pi_0\) outside any fixed exceptional set. The
+deleted rational factors are regular and nonzero there by
+the elliptic local parameters and finite-order twisting.
+The same holds for the CM factors by temperedness. No
+ramified local base-change comparison of epsilon factors is
+needed. At 29 the strong lift is unramified even though M
+is inert.
+
+For the splitting character first work over M. On units at the
+ramified primes extend the product of the rational quadratic
+unit characters, imposing \(\zeta\mapsto\zeta^{-1}\) on the
+diagonal roots of unity of M. These prescriptions agree on the
+intersection. A nonrational root of unity generates M and
+cannot be rational in a ramified completion. On the two signs
+compatibility is exactly the oddness of \(\chi_M\). The prescribed
+character is continuous on the closed subgroup since it is
+continuous on each of finitely many compact cosets. Separate
+its kernel by a finite quotient of the ambient unit group and
+extend there by divisibility of the unit circle. Take trivial
+unit characters elsewhere. The product with the infinite
+\(z/|z|\) is trivial on global units, hence extends trivially
+across principal ideles and then over the finite ideal class
+quotient by taking roots. It restricts to \(\chi_M\) on rational
+ideles by the rational units, infinity and rational scalars.
+Pull back by \(N_{F/M}\). The result \(\mu\) restricts to
+\(\eta\) by norm compatibility and has exponent one at every
+chosen embedding. This handles extra units, including the
+Eisenstein case. At the 29 inert places its unramified local
+character is quadratic, since a downstairs uniformizer is
+also an upstairs uniformizer. Use trivial splitting in even
+rank, \(\mu\) on the line and in odd rank.
+
+Fix B away from 29 containing all bad and ramified places,
+those over two, a chosen place for neatness and the supports
+of ideal representatives generating the class group of F,
+coprime to 29 by approximation. Enlarge by all places over
+the same rational primes if needed. Thus every ideal class
+can be removed by corrections supported over B. The original
+fixed splitting in k need only concern the initial list.
+There is no requirement that primes ramified in k or later
+chosen for principalization split in k.
+
+* First descent and the 261-dimensional variety
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed5ed8e277c
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Use the hyperbolic skew six-space W and \(G=U(W)\). Apply
+Labesse 5.1 to the individual \(D_0\) pseudocoefficient at
+each real place and principal list \(\Pi_0^\vee\).
+The real trace proof of =06b-period.tex:73–187= is local.
+In brief the index on \(\bigwedge^j\mathfrak p^+\otimes L_a\)
+is computed on the unitary dual by harmonic cochains.
+The missing-cell Cartan calculation excludes discrete series
+in degree below nine for \(a=0\). For \(a=1\) the wedge
+calculation already excludes every lower degree for unitary
+representations. The compact Levi fixes a nonzero split
+direction for proper induction, killing the alternating
+index there. Standard characters identify the index at the
+specified infinitesimal character with the normalized
+pseudocoefficient trace, zero trace outside that character.
+Thus the first test gives some \(j_v\le9\) at each real place.
+The second has trace 1 on \(D_1\) and zero on every other
+unitary irreducible. Products preserve both conclusions.
+
+One must keep the prescribed principal test in 5.1. At B
+realize a nonzero twisted trace by the inverse intertwiner
+on a finite space of compact invariants and transfer by 4.1.
+Match proper terms separately by 4.9(i). The proof of 5.1
+uses 4.12 for any associated principal functions, 4.10–11
+and removal of an auxiliary regular test at another split
+place. Its real-degree bound in 3.11 and Remark 5.2 is at
+least two. Lemma 4.7 gives a nonzero real twisted trace.
+Neither the unramified-inert hypothesis of 5.4–5.5 nor
+an arbitrary prescribed local packet is used.
+
+Designate all places above 29, the generic split test below
+and any further proper-twist defects outside B. At these
+places vary the spherical GL functions with stable transfers
+by 4.2, taking any proper matches. For a fixed such choice
+separate elsewhere by the Hecke variables as in 4.8–9 and
+the first separation in §5. Fixed levels give finitely many
+lists. Proper sums and strings cannot match this cuspidal
+GL list almost everywhere. Thus, as the designated functions
+vary, the remaining unitary side has fixed coefficients
+from the real and B traces on the systems matching outside
+the designated set and B. The principal side is a nonzero
+constant times the specified character. Independence gives
+one system with every required spherical parameter. Inert
+Satake pairs determine the unitary parameter up to its Weyl
+group even with repetitions. A noncuspidal residual exponent
+would give a proper block determinant of nonunit modulus at
+good split places, impossible by temperedness.
+
+Choose a different rational prime P split completely in F
+with elliptic residual Frobenius \(\operatorname{diag}(b,b^{-1})\)
+for b of order 28, by disjointness. Thus \(P=1\bmod29\).
+For Hamann–Lee use the common-similitude group on the
+six-space and the M-line. Their §2.1.1 permits the algebra
+\(F\times M\) with conjugation and the product order.
+The alternating trace forms and signs in =06b-period.tex=
+give positivity with multiplicities \((3,3)\) repeated 29
+times and \((1,0)\) on the line. Choose maximal orders and
+self-dual lattices at P. Multiplying a unitary element by
+the common M-scalar identifies this group and datum with
+the product of \(\operatorname{Res}_{k/\mathbf Q}G\) and
+the M-torus. At P every field degree in Table (1) is one.
+The 29 copies of the split six-block and the split line are
+all of the first kind in that table. In particular its degree
+test involves no factor \([k:\mathbf Q]\). The adjoint is
+Q-simple by transitivity on the geometric simple factors.
+Assumption 1.15 follows by Remark 1.16 in dimension 261.
+All coroot ratios use \(b^{\pm1},b^{\pm3},b^{\pm5}\) within
+a single block. They avoid \(1,P,P^{-1}\) modulo 29.
+The torus contributes none. Constants on its finite class
+set embed the desired cohomology, without dividing by the
+cardinality. At product level take the torus character of
+the constants and the specified unitary Hecke character.
+
+The cuspidal classes inject into ordinary cohomology by
+pairing against rapidly decreasing Hodge duals extending
+by zero. Hamann–Lee 5.2 for ordinary cohomology gives the
+lower bound 261 after mod-29 localization, hence also for
+this characteristic-zero system by finite generation and
+the coefficient sequence. Thus \(\sum j_v\ge261\) forces
+every \(j_v=9\). The cusp copy \(\sigma_0\) has \(D_0\)
+everywhere at infinity. P is only the generic test. No
+application of that theorem to an inert even block at
+the coefficient place has been made.
+
+* Keeping the 29 data through both theta steps
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed49b8e4468
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Use the doubling proof of =06b-period.tex:314–639= with
+\(S=B\cup S_\infty\). Its open orbit, powers and local
+indices depend on the dimension six. The ratio at zero is
+\[
+         L^S(1/2,\Pi_0)\big/\prod_{i=1}^6 L^S(i,\eta^{6-i}).
+\]
+The factor at 1 is nonzero by the two zeta residues, and
+higher factors converge absolutely. Over k the change in
+the moderate-growth estimate amounts to concatenating the
+two k-rational flags as before. Bernstein–Lapid give
+meromorphy into a common growth space on a bounded set,
+and cusp decay makes pairing continuous. GQT 6.1 excludes
+a pole at zero. At B use the small compact charts, with
+no temperedness assumption on the exceptional unitary
+constituents. Each of the 29 lowest-line Gaussian integrals
+is a nonzero scalar times the integral of the square modulus
+of the real discrete-series coefficient. Their finite product
+is nonzero. The integral frame change uses only powers of two
+in denominators. At every place above 29 retain the unramified
+section and the self-dual lattice indicator. The trace
+character has unit conductor there. This argument does not
+need dyadic spherical formulas or a local test vector at
+ramified places.
+
+At zero use GQT 5.1 at split and 5.2(ii) at nonsplit finite
+places to span the required exceptional sections. Outside B
+use the standard lattice image, and at infinity use the
+positive-space image. Incoherent contributions vanish by
+the functional equation and GQT 6.3(ii). A surviving
+coherent six-space \(V_6\) is anisotropic by definiteness.
+GQT 7.1 or Yamana 5.8(i) identifies the value with a nonzero
+multiple of the convergent theta integral. This is the
+anisotropic equal-rank case. The Hermitian scaling by two
+does not change the local determinant class in dimension
+six. Inverse Fourier transform and the finite sum of tensors
+at B yield a nonzero forward lift with the retained data.
+At good places use a global rational Schwartz model with
+local lattices identified integrally almost everywhere.
+Select a nonzero irreducible definite projection a and
+write \(r\) for its reverse lift. Pairing with the same
+cuspidal vector recovers \(\|a\|^2\). The only use of r is
+through a cusp pairing and its translate span, so no
+cuspidality assertion for r is required.
+
+Choose \(t>1000\) outside the fixed list, split completely
+in F, with elliptic residual Frobenius scalar of order seven.
+Disjointness supplies t, and the determinant gives t of order
+seven modulo 29. Hence \(29\nmid t^6-1\). Let T be all
+29 places of k above t. Pairing the span of the translates
+of r at T with the fixed outside cusp data gives a nonzero
+map onto the irreducible tensor \(\sigma_{0,T}\). This keeps
+one a for all terms. At each place the first congruence
+invariants of the unramified tempered full principal series
+are the flag module. The line oscillator includes the
+nonzero-row module. Pair the last row with the opposite flag.
+The stabilizer is \(\operatorname{diag}(B_5^-,1)\). In the
+finite cusp attached to a primitive character of order
+\(t^6-1\), the column argument gives a generic upper
+unipotent vector. The last changed row of a nonidentity
+stabilizer element changes the character on the next
+column, so the distinct translates are orthogonal and their
+sum is nonzero. Thus the desired finite cusp occurs.
+Take the external tensor of all 29 types and lift by compact
+averaging over the complex numbers. The projection, including
+this averaging, is prior to any lattice choice.
+
+For the line multiplication choose \(g_*\) where the
+vector-valued sum is nonzero. Left rational translation
+preserves the r-values. For its finite determinant write
+\(x/\bar x\) by local Hilbert 90, choosing unit lifts almost
+everywhere. Principalize x away from B. Lift the rational
+determinant correction and the remaining local unit
+determinants through the hyperbolic Levi. Strong approximation
+for the simply connected special unitary group, noncompact
+at infinity, makes \(g_*\) integral outside B. This replaces
+the original explicit class group calculation. Keep all
+places at infinity, over 29 and over t, and use additive
+strong approximation away from one place over two to find
+a rational argument with nonzero prescribed value. Shrinking
+there isolates it in the theta sum by the same Schwartz
+majorant, now for a lattice of larger finite rank. Outside
+the retained set and B inverse translation preserves the
+indicators. Multiplication is equivariant, so a nonzero
+function R still has the whole finite type. A single
+factor at t kills every proper constant term by the finite
+radical argument. At each real place the line vacuum adds
+one to the first determinant exponent, giving \(D_1\).
+In the resulting cusp copy \(\tau\), \(w=P_\tau R\ne0\).
+With the same a for every term, the rank-seven theta
+integral against w has diagonal pairing \(\|w\|^2\) with a.
+Project on the definite side preserving a nonzero pairing.
+
+* Return transfer, including the inert comparison
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed378eea45f
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+At each place in T extend the finite cusp by the actual
+central character. On residue units this agrees by the
+occurring type, and the uniformizer value can be chosen
+on the unramified degree-six extension. Mieda 5.1 and 5.3
+give an irreducible supercuspidal with the stated primitive
+inertia orbit. The unramified rectifier does not affect
+inertia. Labesse 5.3 applies by the second real trace and
+includes all split places, even ramified representations
+there. One supercuspidal component rules out every proper
+sum and every nontrivial discrete string. Consequently the
+return transfer \(\Xi\) is a conjugate self-dual cusp with
+doubled coordinates \(7,5,3,-1,-3,-5\) at each chosen
+embedding. LTXZZ 2.3.3(1) gives temperedness. The twist
+by \(\mu^{-1}\) leaves the type inertia unchanged.
+
+For the support calculation the two local output maps have
+targets \(\sigma_{0,v}\boxtimes\pi_{0,v}^\vee\) and
+\(\tau_v\boxtimes\pi_{1,v}\). At good split places the
+first-projection calculations of =06b-period.tex:805–826=
+apply by the split matrix rule and Ichino 8.4. Drop the
+sentence there about splitting at 29. At every place over
+29 use instead the inert calculation in lines 828–901.
+The following details check the relevant hypotheses.
+
+Both groups at a good inert place are quasi-split, from the
+unimodular standard lattices. The spherical inputs embed in
+normalized induction from an unramified unitary
+\(\mathrm{GL}_3\) principal series \(\rho\), since their
+base changes are tempered and the spherical pairs are
+reciprocal. Li §2.1 gives the Siegel coinvariants by
+restriction to \(T^*T=0\). Normalization leaves exponent
+\(c_m=(m-3)/2\) for \(m=6,7\). In rank \(h<3\) the kernel
+block has exponent \(c_m-h/2>0\), excluded by the unitary
+central characters in the opposite Jacquet module. On the
+open rank-three stratum the image parabolic acts through
+the matrix fibre with factor
+\(\chi(\det a)|\det a/\det l|^{c_m}\) for source and target
+Levis a and l. Right regular coinvariants after tensoring
+with \(\rho^\vee\) therefore give
+\((\chi\circ\det)\rho^\vee\) on the target Levi, with the
+remaining unitary factor trivial. Here \(\chi=1,\mu\)
+respectively. Dualizing a reciprocal Satake list only
+permutes it. Since \(\mu=\mu^{-1}\) locally at these places,
+the lists are exactly \(\Pi_0\) and
+\((\Xi\otimes\mu^{-1})\boxplus1\). This proves the prescribed
+good supports without invoking a local theta conjecture.
+The only Ichino calculations used here are the compact
+vacuum and the split formula, independent of the conditional
+global classification in his introduction.
+
+Fix the rank-six level preserving a and the rank-six
+Schwartz input. Translates act on the other member of the
+dual pair and commute with it. At the exceptional places
+including T take the rank-seven product with a deep normal
+congruence subgroup as in lines 903–915. The extra subgroup
+can be chosen to intersect rank six inside its chosen level.
+Use a deep place over B for neatness and the paired self-dual
+lattices elsewhere. Thus the exact intersection and spherical
+conditions hold. The same finite Hecke algebra argument gives
+algebraic vectors retaining the nonzero counting period.
+All denominators at this step are fixed before any moving
+prime or precision.
+
+* Reading boundary and primary pins
+:PROPERTIES:
+:ID: org:01a27cec-6db3-73d7-9733-5ed21087362a
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Directed source check, no priority claim. Thirteen cached primary
+texts consulted in part, zero cover-to-cover. Each row gives the
+cache key, version or identifying edition, passages checked and
+PDF SHA-256 recomputed here. This is an applicability check of
+the named results, without a new audit of their proofs or all
+of their cited sources. In particular I retain the standard
+local and global representation-theory inputs of the paper
+(including strong approximation, standard characters, Satake,
+cuspidal decay and the local induction formalism).
+
+- Newton–Thorne =arXiv:2009.07180= v2, opening Theorem A
+  and Corollary B, statements.
+  =0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf=
+- Arthur–Clozel =web:arthur-clozel-base-change=, 248-page
+  Clay scan, I 6.2, III 1.2, 4.2(a), 5.1, statements.
+  =3033d863634f5a1e8c26e48ba5b5ec9d8f95fb411b2a6d21c1580db80bc01737=
+- LTXZZ =arXiv:2108.06998= v1, Proposition 2.3.3(1)–(2),
+  statement.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- Labesse =Labesse-CBCM-2011=, CBCM author PDF, introduction
+  restrictions, 3.11, 4.1–2, 4.7, 4.9, 4.12, proof of 5.1
+  in excerpts, Remark 5.2, condition (*) and 5.3, also
+  5.8–9 for scope. The separation argument follows
+  [[file:../C1674/labesse.org][the fixed principal transfer check]].
+  =5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865=
+- Dalal =arXiv:2106.09313= v3, §§2.1.1–2.1.2 excerpt on
+  discrete series and standard-module traces.
+  =cf61af47ec882790017b234a4c50ece0e5adc1b8f808066a2d7f88a7b402f27c=
+- Hamann–Lee =arXiv:2309.08705= v6, Definition 1.1,
+  Table (1), 1.8–9, 1.15–16, §2.1.1 and Theorem 5.2
+  with opening of proof, passages on the assumptions.
+  =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=
+- Bernstein–Lapid =arXiv:1911.02342= v3, §7.1 and corollary
+  at end of §8, growth space and meromorphy excerpts.
+  =ce6f72bbc5f63c37aa7d2b025ba0449e227e2d107026f8bd6f11264a20940837=
+- Li =arXiv:2402.12159= v2, §§2.1, 2.4 formulas for
+  oscillator, polarization and local doubling.
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+- Gan–Qiu–Takeda =arXiv:1207.4709= v3, Propositions
+  5.1–2, 6.1, Lemma 6.3(ii), Theorem 7.1 and §11.3,
+  statements and excerpts.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- Yamana =10.1112/S0010437X11005379=, Compositio 147
+  (2011), Proposition 5.8(i), statement. For the exact
+  match of conventions I retain [[file:../C1677/doubling.org][the doubling check]].
+  =59d5496453f28ebb6b4239bea445bd92b11cf02ec71c7b7afe624b0f49e017d4=
+- Ichino =arXiv:2008.06174= v2, introduction dependency
+  caveat, Lemma 7.10 compact weights and §8.1.3 Lemma 8.4,
+  excerpts. No invocation of Theorem 1.1.
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=
+- Moss–Trias =arXiv:2312.12031= v1, §1.3 parameter map
+  and diagram, equal-size specialization.
+  =1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e=
+- Mieda =Mieda-explicit-LLC=, 55-page author PDF,
+  Definition 5.1 and Theorem 5.3, type and parameter statements.
+  =7a51b8251227ca18036d3f5617a4143102188402fbb98dd872ed471863e01bbf=
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27cec-d843-7705-bac6-7025eb39639d
+:ADDED: [2026-12-15 Tue 20:37]
+:END:
+
+The degree-29 coincidences cause no loss in this step. The first
+self-twist is excluded by the central character, the split local
+degrees for Hamann–Lee are one, and the torus insertion is by
+constants. Inertness at 29 changes the local oscillator proof to
+the matrix-fibre calculation above. No unexplained field-dependent
+condition remains in this part. Neither the size of the fixed
+integral period nor a uniform nonvanishing of its reduction is
+established or needed.
