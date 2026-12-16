@@ -139,3 +139,44 @@ summand by an independent local cohomology representative loses
 the information. A realization must use one common global
 cocycle or an equivalent comparison of trivializations. Thus
 (*) relocates the witness requirement without proving it.
+
+* An origin-free test on each row
+:PROPERTIES:
+:ID: org:01a27cd7-bb92-7428-b462-754f5e9a391e
+:ADDED: [2026-12-15 Tue 20:14]
+:END:
+
+There is a useful saving in (*). Keep the normalized lifts
+\(\gamma_b\), and let \(\beta_b\) be the conjugate cocycle
+\(g\mapsto\beta(\gamma_b g\gamma_b^{-1})\) on \(G_Z\). View its
+affine action \(x\mapsto g_M x+\beta_b(g)\) on a torsor for M.
+For each a the element \(\tau^a h\tau^{-a}\) has linear part
+minus one, so it has a unique fixed point \(x_{a,b}\) in that
+torsor. In any affine origin its coordinate is
+\(\beta_b(\tau^a h\tau^{-a})/2\). Hence
+\[
+ R_b=\sum_{a\in\kappa}x_{a,b}\in M,\qquad
+                    z(\tau)=-\sum_b b R_b .
+\]
+Here summing p points means adding their differences from any
+chosen origin. The result is in the translation space since
+the coefficients add to zero. Thus *each row may have its own
+origin*. One only needs the common linear identification of M
+across rows and compatible transport within each row. Independent
+origins for each cell still destroy the test.
+
+In fact \(R_b\) is independent of h. The norm of the conjugate
+class is zero by commutation of the two ray actions on cohomology.
+Thus on \(G_Z\) one has
+\[
+ \sum_a\beta_b(\tau^a g\tau^{-a})=(g_M-1)m_b
+\]
+for a unique \(m_b\in M\) by absence of invariants. Evaluating
+at h gives \(R_b=-m_b\). This works with a different h in each
+row. By Chebotarev one can use a good Frobenius acting as minus
+one on M and trivial on the ray quotient, choosing the lift in
+the common finite extension through which the row actions factor.
+Transport of its conjugates by the prescribed tame generator
+still matters. The norm identity and its primitive are a test
+on an affine extension. The ordinary local restriction class at
+such a Frobenius is always zero since \(h_M-1\) is invertible.

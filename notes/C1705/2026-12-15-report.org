@@ -147,3 +147,9 @@ See (18) and (19). The older density implication remains valid.
   from the missing extension. A strict-class certificate remains
   necessary on the alternate descent route. The incidental
   involution observation was recorded in the lane discovery log.
+
+The final refinement of (*) in [[file:marks.org][the marks note]] identifies each
+norm primitive as a sum of affine fixed points. Different rows
+can use different origins and different minus-one Frobenii.
+This settles the normalization ambiguity across rows, leaving
+the within-row transport and the nonzero weighted sum for C1712.
