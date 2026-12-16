@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1722
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1712 gives an exact negative singleton test, a sufficient matrix rank bound and small candidate primes. The common functional has not been evaluated.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27d17-8560-7677-9353-83aae55fc874
 :ADDED: [2026-12-15 Tue 21:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 21:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1722 — Test the signed arithmetic graph at one inert observation using explicit levels
 #+date: 2026-12-15
