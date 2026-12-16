@@ -1,0 +1,45 @@
+"""Check the PDF annotations in the footer of every review page."""
+from pathlib import Path
+import pymupdf as pdf
+
+channel = {"channel-information-profiles"}
+portfolio = [
+    {"repair-prices"}, {"compositional-recovery"}, {"skewness-distribution"},
+    {"skewness-k3", "skewness-distribution", "skewness-k3-five", "weighted-sphere-moments"},
+    {"mds-css-transversal-groups", "ame-lu", "css-local-equivalence"},
+    {"ame-verification"}, channel,
+]
+theorem = "multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md"
+project = {0: theorem, 1: "multi-user-channels/paper/paper.tex", 2: theorem,
+           4: "multi-user-channels/index-coding/manuscript/paper.tex",
+           6: "mimo-ml-detection/paper/paper.tex"}
+pinned = "https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/"
+for full in (False, True):
+    root = Path(__file__).parent
+    if full:
+        root /= "portfolio"
+    expected = [channel] * 4 + (portfolio if full else [channel])
+    with pdf.open(root / "proof/guide.pdf") as doc:
+        assert len(doc) == len(expected)
+        for i, (page, repos) in enumerate(zip(doc, expected)):
+            assert abs(page.rect.width-842)<1 and abs(page.rect.height-595)<1
+            urls = {item["uri"] for item in page.get_links()}
+            assert not any("/blob/" in u and ".pdf" in u for u in urls)
+            pages = "https://tavisrudd.github.io/"
+            if i == 0:
+                assert pages+"channel-information-profiles/main.pdf" in urls
+            if i == 4 and not full:
+                assert pages+"channel-information-profiles/main.pdf#page=4" in urls
+            if full and i == 3:
+                assert pages+"channel-information-profiles/visual_proof/guide.pdf" in urls
+            if full and i == 9:
+                assert pages+"ame-verification/main.pdf#page=2" in urls
+            foot = {item["uri"] for item in page.get_links() if item["from"].y0 > 510}
+            need = {"https://github.com/tavisrudd/"+name for name in repos}
+            if i in project and (i<4 or full):
+                need.add(pinned+project[i])
+            assert need <= foot, (i, need-foot)
+            if i:
+                assert "Our preprint" in page.get_text()
+                assert f"{i}/{len(doc)-1}" in page.get_text()
+        print(root.name, len(doc), "pages checked")

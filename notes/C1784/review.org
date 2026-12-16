@@ -81,3 +81,29 @@ zero false alarms, even allowing correlated inputs.
 
 Source pointers still pending public availability. The fraction 81/209
 depends on this particular promise. Do not label it universal.
+
+* Revised review copies, 16 December
+Tavis asked for direct headings and clear credit after the model of
+one-arithmetic-many-languages. The reply covers the projection theorem
+and the noisy channel extension. The longer portfolio explicitly marks
+the direct connection on plates 1–3, then turns to related questions.
+Plate 9 uses the published ame-verification preprint. Plate 10 returns
+to exact privacy. Public portfolio unchanged pending Tavis's review.
+
+Both PDFs use Pages for PDF targets and repository URLs in the footers.
+Papailiopoulos's results link to his project's specific pinned sources.
+This supersedes the earlier GitHub preview suggestion. In the last check
+the channel Pages links worked. Only the ame-verification Pages PDF
+returned 404. Tavis will handle Pages. Its public TeX matched locally.
+
+Repeat the build command above with ../../notes/C1784/portfolio for
+the longer guide. Both builds reproduced each PDF and its PNGs. Inspected
+colour, grayscale and routing. Both passed the label check (28 panels).
+Run =uv run --with pymupdf python notes/C1784/check_links.py= for all
+16 pages including source attribution, repository links and PDF targets.
+
+The seven standalone paper repositories added since 15 December all had
+tracked empty .nojekyll files in HEAD and returned HTTP 200 with zero
+bytes from the corresponding public main branch. Checked ame-verification,
+channel-information-profiles, edit-robust-summaries, odd-symmetric-nonvanishing,
+ordered-allocation-tests, repair-prices and sym5-fano-rigidity.
