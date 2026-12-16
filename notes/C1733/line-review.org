@@ -1,0 +1,122 @@
+#+title: C1733 | Astra referee report on line.org at a62bb3782
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c449845e8c09
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+For a fixed definite input the note compares Gram-identity periods
+across determinant characters and choices of local data. It obtains
+a matrix of rank at most one by identifying the untwisted theta
+outputs inside one automorphic realization. The final identification
+matters because abstract isomorphism alone would leave open which
+Fourier functional each row sees.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c448eaa9860a
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+This separates the dependence on split rays from the dependence on
+the 105 flags, even allowing a zero row. It gives algebraic minors
+usable at 29. It supplies neither a nonzero period nor an integral
+normalization of the common line. My assessment takes the corrected
+C1731 input and the local test identities as hypotheses. I checked
+their use here, without redoing the construction of g.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c447ac2ba32c
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+The inverse transpose convention works. For the U action substitute
+N = M x^{-t}. The Jacobian factors in the displayed contraction
+cancel, leaving the inverse determinant character times the action
+of x^{-t}. For the G action substitute N = h^{-1}M. The new inverse
+character cancels the input twist. Thus the local Howe quotient uses
+the contragredient of the written input and the output untwist has
+positive sign. At a moving pair the mixed test has positive compact
+determinant character, cancelling the contraction weight. In the
+original model the negative character on k cancels the positive one
+in the unfolded integral.
+
+At 2 the determinant of A is −8 and the valuation of det z is −3.
+The factor from the contraction divided by that from unfolding
+therefore contributes η₂(2)^6 to the counted period, with the written
+choice of split factor. This is independent of the flag. Permuting
+the flag basis by an integral invertible matrix cannot alter
+this unramified factor. Neither this computation nor proportionality
+requires any of the rows to survive the Fourier functional.
+
+The lower towers are excluded even in the full column rank stratum.
+The complementary factor has dimension at least two there, so its
+trivial representation cannot occur among the normalized Jacquet
+constituents of this unitary principal series. In smaller ranks
+the complementary central exponent suffices. For equal ranks the
+open orbit thus controls the full quotient by right exactness.
+
+I checked the cited theorem statements against the cached extracts
+of Atobe (arXiv:1610.07794), Atobe–Gan (arXiv:1602.01299) and Mok
+(arXiv:1206.0882). All three PDF hashes agree with line.org.
+First occurrence gives cuspidality. The local quotient statements
+and global irreducibility apply to the nonzero lifts. The split
+Satake argument rules out every longer Arthur string because two
+roots coming from one inducing root have distinct absolute values.
+Mok's generic multiplicity statement then identifies the realizations.
+With the fixed infinity test and a finite union of the exceptional
+places for two rows, the tensor argument indeed compares the same
+Fourier functional.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c446fc855b0a
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+The order from counts through local comparison to global uniqueness
+is effective. A short scalar calculation at 2 as above would help
+readers distinguish the two occurrences of the row character.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c445eb92d5d8
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+None for the stated conditional rank bound.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c444fed72d70
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+1. Cite C1731/definite.org, lines 82–107, for temperedness and the
+   dyadic unitary principal series. The character calculation in
+   C1733/dyadic.org alone does not identify the representation.
+2. In Mok add §2.4 around (2.4.21)–(2.4.22) and §2.5 pp. 33–34
+   for localization and the split singleton packet. These supply
+   the link from the global parameter to split Satake roots.
+3. State that split.org uses q = π = 349 only for its example.
+   For general support separate residue size q from uniformizer π,
+   take a conductor-O additive character and use the residue-field
+   Gauss sum. This also covers residue degree two. Only order-29
+   characters on units are needed at ramified pairs away from 29.
+   At 29 the two primes of k are inert in F since 29 is 4 modulo
+   5 and 2 modulo 3. Thus wild support cannot arise here.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f42-af8f-7508-bc46-c4433370f188
+:ADDED: [2026-12-16 Wed 07:30]
+:END:
+
+Accept with minor clarifications for the residue-character scope.
+The proof has a credible mechanism for global uniqueness and the
+local scalar signs are consistent. The level-one graph test limits
+the scope of the comparison to characters factoring on units through
+the residue field at the moving primes.
