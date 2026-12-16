@@ -12,7 +12,7 @@ check update:
 	if grep -m 5 -E 'Overfull|Underfull|Warning|Missing character' guide.log; then exit 1; fi; \
 	pdftoppm -png -r 180 guide.pdf pages/page; \
 	for i in 1 2 3 4 5 6 7 8 9; do mv pages/page-0$$i.png pages/page-$$i.png; done; \
-	test -s pages/page-10.png; \
+	test -s pages/page-15.png; test ! -e pages/page-16.png; \
 	if test "$@" = update; then \
 	  mkdir -p "$(dest)/pages"; cp guide.pdf "$(dest)/"; cp pages/*.png "$(dest)/pages/"; \
 	fi; \

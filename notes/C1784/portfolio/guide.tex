@@ -37,13 +37,22 @@
 \newcommand{\links}[1]{\def\repo{#1}}
 \newcommand{\profile}[1]{\citeplate{#1}{channel-information-profiles}{Which Information Profiles Can Finite Channels Realize?}\links{\repourl{channel-information-profiles}}}
 \links{\repourl{channel-information-profiles}\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
-\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+\newcommand{\startplate}[1]{\newpage\def\pageno{#1}\hypertarget{plate#1}{}}
+\newcommand{\sectionplate}[4]{\startplate{#1}\pdfbookmark[1]{#2}{part#1}
+\vspace*{\fill}\mono{#2}\par\vspace{13pt}
+{\sizeat{24}{27}#3\par}\vspace{18pt}
+{\sizeat{13}{16}#4\par}\vspace{16pt}}
+\newcommand{\route}[3]{\noindent
+\begin{minipage}[t]{.265\linewidth}\hyperlink{plate#1}{\mono{\ifnum#1<10 0\fi#1}\quad{\sizeat{15}{18}\color{blue}#2}}\end{minipage}\hfill
+\begin{minipage}[t]{.725\linewidth}\sizeat{13}{16}\raggedright #3\end{minipage}\par\vspace{14pt}}
+\newcommand{\finishsection}{\vspace*{\fill}\hr\vspace{9pt}\credit\vspace{5pt}\repo\hfill\mono{\pageno/14}}
+\newcommand{\plate}[4]{\startplate{#1}%
  \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{8pt}\credit\vspace{5pt}\repo\hfill\mono{\pageno/10}}
+ \vspace{8pt}\credit\vspace{5pt}\repo\hfill\mono{\pageno/14}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -79,7 +88,10 @@
 {\sizeat{15}{19}Can making two blocks independent lower a weighted sum of output entropies?\par}
 \vspace{11pt}
 {\sizeat{13}{16}Papailiopoulos’s project gives a test for receivers that read selected coordinates. Our \channels{preprint} gives a test for any finite list of noisy channels. It does not compute capacity.\par}
-\vspace{8pt}{\sizeat{12}{15}Plates 1--3 give the direct connection. Our other \paperlink{math-papers-summary}{preprints} explore related questions in repair, statistics and quantum codes. Plate 10 returns to channels.\par}
+\vspace{12pt}{\sizeat{12}{16}
+\hyperlink{plate1}{\textcolor{blue}{I\quad The direct connection}}\par
+\hyperlink{plate5}{\textcolor{blue}{II\quad Our earlier and later work}}\par
+\hyperlink{plate12}{\textcolor{blue}{III\quad Back to channels}}\par}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering
@@ -107,11 +119,20 @@ node[midway,above=3pt,font=\sizeat{14}{16}]{always};
 \captionline{\argumentlabel{exact example}\quad Both receivers read the middle bit. The first reports it exactly. The second flips it with probability $1/4$.}
 \end{minipage}
 \vfill\hr\vspace{10pt}
-\mono{Tavis Rudd / December 2026}\par\vspace{5pt}\repo\hfill\mono{Ten plates}
+\mono{Tavis Rudd / December 2026}\par\vspace{5pt}\repo\hfill\mono{Three parts / fourteen plates}
+
+\profile{Section 1 and Corollary 2.2}
+\let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
+\sectionplate{1}{I / THE DIRECT CONNECTION}{We extend the projection test to noisy receivers}
+{Papailiopoulos’s project asks when an algorithm can compute channel capacity. It also gives a test for a different question. Can making two blocks independent lower a weighted sum of output entropies? Our \channels{channel preprint} extends that test.}
+\route{2}{Capacity}{The announced limits apply to algorithms that must handle every channel table in a class. We explain what remains decidable for a given list of receivers.}
+\route{3}{Projections}{The project considers receivers that see selected coordinates exactly. A receiver that sees more coordinates keeps at least as much shared information.}
+\route{4}{Noisy receivers}{We compare what receivers learn about an input. For two ordered noisy receivers, three sums decide whether a split can ever lower the score.}
+\finishsection
 
 \profile{Section 1, motivation and earlier work}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/paper/paper.tex}{multi-user capacity}}
-\plate{1}{I. CHANNELS / THE ANNOUNCEMENT}{Channel capacity and the effect of splitting a block}
+\plate{2}{I / THE DIRECT CONNECTION / THE CAPACITY RESULT}{Channel capacity and the effect of splitting a block}
 {Capacity asks how many bits per use can be sent reliably as the allowed block length grows. Our question is how a change in the input distribution affects an entropy score.}
 \begin{panel}
 \sub{What the project reports about capacity}{from the paper}
@@ -149,7 +170,7 @@ The project also gives a \anadim{multi-user-channels/positive-results/proofs/13-
 
 \profile{Section 2.4, the projection case}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{projection test, Theorem 1}}
-\plate{2}{I. CHANNELS / THE PROJECTION TEST}{Making two blocks independent raises entropy by their mutual information}
+\plate{3}{I / THE DIRECT CONNECTION / THE PROJECTION TEST}{Making two blocks independent raises entropy by their mutual information}
 {Write $J=I(Y;Z)>0$ for the shared information. An observation $A$ applied independently at every position keeps a fraction $x_A$.}
 \begin{panel}
 \sub{How much does the entropy increase?}{visual proof}
@@ -186,7 +207,7 @@ The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-lett
 \takeaway{A negative upper-set sum gives a counterexample. If every sum passes, independent repetition is optimal.}
 
 \profile{Theorems 1.1 and 4.3, profiles and ties}
-\plate{3}{I. CHANNELS / OUR PREPRINT / NOISY RECEIVERS}{Which receiver keeps more information?}
+\plate{4}{I / THE DIRECT CONNECTION / NOISY RECEIVERS}{Which receiver keeps more information?}
 {Write $A\le B$ if $B$ gives at least as much information about every hidden variable encoded in a letter. This order persists across independent uses, so $0\le x_A\le x_B\le1$.}
 \begin{panel}
 \sub{Why three sums suffice}{local argument}
@@ -224,10 +245,19 @@ Try pairs of input laws for which a single relabelling with randomness turns $A$
 \end{panel}
 \takeaway{When every sum passes, independent copies of an optimal one-letter law are optimal at every length.}
 
-\citeplate{Differences of repairs}{repair-prices}{Repair Prices and Subspace Containment in Linear Codes}
+\citeplate{Linear repair and side information}{repair-prices}{Repair Prices and Subspace Containment in Linear Codes}
+\links{\repourl{repair-prices}\quad\repourl{skewness-distribution}\quad\repourl{ame-verification}}
+\sectionplate{5}{II / OUR EARLIER AND LATER WORK}{What can we recover or verify from partial information?}
+{Our \paperlink{math-papers-summary}{other preprints} ask this question in three settings. We published the work on repair, statistics and quantum gates before our channel preprint on 16 December 2026. Our verification preprint appeared later that day.}
+\route{6}{Repair and coding}{Plates 6--7. What a receiver already knows determines how many bits we must send. The same linear relation tells us which helpers can repair a missing symbol.}
+\route{8}{Statistics}{Plates 8--9. Given a proposed answer to the project’s sign detection problem, we can predict how a statistic behaves on fresh data if the answer is right.}
+\route{10}{Quantum codes}{Plates 10--11. Reduced states restrict the gates a code allows. A separate question asks which sites to inspect when we want to detect an error.}
+\finishsection
+
+\citeplate{15 Dec 2026\quad Differences of repairs}{repair-prices}{Repair Prices and Subspace Containment in Linear Codes}
 \links{\repourl{repair-prices}}
 \let\localurl\repo\links{\localurl\project{multi-user-channels/index-coding/manuscript/paper.tex}{index coding}}
-\plate{4}{II. INDEX CODING / SIDE INFORMATION}{How much can a receiver’s side information save?}
+\plate{6}{II / EARLIER WORK / INDEX CODING}{How much can a receiver’s side information save?}
 {In index coding, side information matters. Three receivers each know two of the independent bits $a,b,c$ and want the third. Everyone hears the same transmission.}
 \begin{panel}
 \sub{Subtract two repairs}{exact example}
@@ -263,9 +293,9 @@ Thus two bits are necessary even after redesign. Send $(a,b\oplus c)$. The map $
 \end{panel}
 \takeaway{One XOR serves all three receivers. Remove one piece of side information and the best broadcast doubles.}
 
-\citeplate{Labelled repair costs}{compositional-recovery}{Exact Compositional Transfer of Bounded Linear Recovery}
+\citeplate{22 Aug 2026\quad Labelled repair costs}{compositional-recovery}{Exact Compositional Transfer of Bounded Linear Recovery}
 \links{\repourl{compositional-recovery}}
-\plate{5}{II. LINEAR RECOVERY / WHAT A HELPER KNOWS}{Which repairs actually need outside help?}
+\plate{7}{II / EARLIER WORK / LINEAR REPAIR}{Which repairs actually need outside help?}
 {Keep the target $u$ from the previous plate. A helper supplies a column. A set of helpers succeeds if their columns span $u$.}
 \begin{panel}
 \sub{Can local helpers recover the target?}{exact example}
@@ -300,10 +330,10 @@ Suppose $v,w,u$ cost two, three and six units. A block offering $v$ and a block 
 \end{panel}
 \takeaway{With both local helpers the repair costs five. Lose either one and we need the outside helper at cost six.}
 
-\citeplate{The Gaussian null law}{skewness-distribution}{Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}
+\citeplate{12 Dec 2026\quad The Gaussian null law}{skewness-distribution}{Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}
 \links{\repourl{skewness-distribution}}
 \let\localurl\repo\links{\localurl\project{mimo-ml-detection/paper/paper.tex}{Gaussian detection}}
-\plate{6}{III. STATISTICS / A DIFFERENT QUESTION}{How can we check a proposed sign vector?}
+\plate{8}{II / EARLIER WORK / SIGN DETECTION}{How can we check a proposed sign vector?}
 {Papailiopoulos’s project asks how to recover signs from noisy measurements. Our preprints give the distribution of a statistic we can use to check a proposed answer.}
 \begin{panel}
 \sub{Count wrong signs or wrong vectors?}{exact example}
@@ -337,9 +367,9 @@ If $s=x$, then $r=w$. Given this nonzero residual, the numbers $Z_i=s_iH_i^{\mat
 \end{panel}
 \takeaway{The normal law uses fresh random columns. Reusing the rows that selected the guess can invalidate it.}
 
-\citeplate{Six readings}{skewness-k3}{A K3 Period for the Density of Sample Skewness at Zero}
+\citeplate{12 Dec 2026\quad Six readings}{skewness-k3}{A K3 Period for the Density of Sample Skewness at Zero}
 \links{\repourl{skewness-k3}\quad \repourl{skewness-distribution}\par\repourl{skewness-k3-five}\quad \repourl{weighted-sphere-moments}}
-\plate{7}{III. STATISTICS / SAMPLE SKEWNESS}{Why the density of sample skewness has a corner at zero for six readings}
+\plate{9}{II / EARLIER WORK / SAMPLE SKEWNESS}{Why the density of sample skewness has a corner at zero for six readings}
 {For the projected readings write $m_j=n^{-1}\sum_i(Z_i-\bar Z)^j$ and $G=m_3/m_2^{3/2}$. Under the null this is ordinary sample skewness.}
 \begin{panel}
 \sub{Why six readings give a corner}{from the paper}
@@ -374,9 +404,9 @@ Our \paperlink{skewness-k3}{six-reading paper} evaluates $d_6$ as a K3 period. \
 \end{panel}
 \takeaway{This predicts how often a correct guess gives nearly zero skewness. It gives no error rate for wrong guesses.}
 
-\citeplate{Application of AME rigidity}{mds-css-transversal-groups}{Exact Transversal Logical Groups of Quantum MDS--CSS Codes}
+\citeplate{3 Aug 2026\quad Application of AME rigidity}{mds-css-transversal-groups}{Exact Transversal Logical Groups of Quantum MDS--CSS Codes}
 \links{\repourl{mds-css-transversal-groups}\quad \repourl{ame-lu}\quad \repourl{css-local-equivalence}}
-\plate{8}{IV. QUANTUM CODES / A FINITE SYMMETRY TEST}{When can a logical gate exchange the two axes?}
+\plate{10}{II / EARLIER WORK / LOGICAL GATES}{When can a logical gate exchange the two axes?}
 {Our quantum preprints ask which operations a code allows. Rigidity forces exact local conversions to respect a discrete set of axes.}
 \begin{panel}
 \sub{Recover the axes from a marginal}{from the paper}
@@ -410,9 +440,9 @@ Take an odd-prime linear $[2m,m,m+1]_q$ MDS code $C$. Look for a vector $s$ with
 \end{panel}
 \takeaway{Rigidity lets us decide whether the axes can be exchanged by solving one linear system.}
 
-\citeplate{Theorem 1.1 and Example 4.2}{ame-verification}{Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}
+\citeplate{16 Dec 2026\quad Theorem 1.1 and Example 4.2}{ame-verification}{Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}
 \links{\repourl{ame-verification}\quad\href{https://tavisrudd.github.io/ame-verification/main.pdf\#page=2}{\mono{Theorem 1.1}}}
-\plate{9}{IV. QUANTUM CODES / STATE VERIFICATION}{How should we divide nine inspections among four registers?}
+\plate{11}{II / LATER WORK / STATE VERIFICATION}{How should we divide nine inspections among four registers?}
 {Each register should hold the same absolutely maximally entangled state of four qutrits, $3^{-1}\sum_{x,y\in\mathbb F_3}|x,y,x+y,x-y\rangle$. We want to detect errors in the joint state, even if the registers are correlated.}
 \begin{panel}
 \sub{Two ways to allocate nine sites}{from the paper}
@@ -453,8 +483,61 @@ At $p=0$ the two risks are $5/32$ and $427/2560$. At $p=1$ they are $1/6$ and $3
 \takeaway{For this promise about the number of failures, randomizing between the two allocations beats either alone.}
 
 
+\profile{Corollary 2.2 and Theorem 5.2}
+\sectionplate{12}{III / BACK TO CHANNELS}{When can we avoid searching over block lengths?}
+{Return to our \channels{channel preprint}. The first question asks whether a split can ever lower the score. The second asks for a code that gives one receiver a bit and keeps the other completely ignorant of it.}
+\route{13}{Entropy scores}{Once we know the order of the receivers, one minimum cut tests every block length. If the test passes, repeating an optimal one-letter input is optimal at every length.}
+\route{14}{Perfect privacy}{A yes or no answer can be much shorter than the code that proves it. Even with four input symbols and binary outputs, the shortest code can be exponentially long in the size of the channel description.}
+\finishsection
+
+\profile{Corollary 2.2, splitting a block}
+\plate{13}{III / BACK TO CHANNELS / THE ALGORITHM}{How to test every block length with one minimum cut}
+{Fix any finite list of channels on a common alphabet of at least two letters. Include the identity and a constant with weight zero if absent.}
+\begin{panel}
+\sub{Find the smallest allowed sum}{from the paper}
+Group channels equivalent in the less noisy order and add their weights. Select the identity, exclude the constant and follow every upward arrow. Minimize the sum of the selected weights.
+\begin{fig}
+\foreach \y/\lab/\c in {4.65/input/1,2.95/B/1,1.25/A/-2}{
+\node[draw=blue,fill=blue!5,minimum width=2cm,minimum height=.8cm] at (5.7,\y){$\mathrm{\lab}$};}
+\draw[solidline,->] (5.7,1.7)--(5.7,2.5) node[midway,right]{$M$};
+\draw[solidline,->] (5.7,3.4)--(5.7,4.2) node[midway,right]{$M$};
+\boxat{1.1}{2.95}{secondary}{source}\boxat{10.65}{2.95}{secondary}{sink}
+\draw[axis] (2,3.25)--(4.65,4.6) node[midway,above]{$M$};
+\draw[axis] (2,2.65)--(4.65,1.25) node[midway,below]{$2$};
+\draw[axis] (6.75,4.65)--(9.75,3.25) node[midway,above]{$1$};
+\draw[axis] (6.75,2.95)--(9.75,2.95) node[midway,below]{$1$};
+\draw[red,dashed,thick] (8,5.2)--(8,.7);
+\node at (5.7,.25){all three selected};
+\end{fig}
+\captionline{Plate 4 gave the input, $B$ and $A$ weights $1,1,-2$. Here $M>4$. Omit the excluded constant. The dashed cut costs $1+1=2$. Subtract the total magnitude of negative weights, here $2$, to recover the selected sum of zero.}
+\vspace{6pt}
+For rational tables, real quantifier elimination decides the order. Given that order and rational weights, one network minimum cut suffices. Connect negative terms to the source as shown and positive ones to the sink, using absolute weights. Force implications and memberships with $M>\sum_C|a_C|$.
+\nextpanel
+\sub{Split off one letter at a time}{local argument}
+Our \href{https://tavisrudd.github.io/channel-information-profiles/main.pdf\#page=4}{\textcolor{blue}{cut corollary}} identifies the minimum sum with the infimum of gain per shared bit. Thresholding a profile gives upper sets, and every allowed upper-set indicator can be approached. This makes the bound sharp.
+\begin{fig}
+\foreach \i in {0,1,2}{
+\pgfmathsetmacro{\yy}{4.6-1.7*\i}
+\foreach \j in {0,...,4}{
+\pgfmathsetmacro{\xx}{1.4+1.27*\j}
+\node at (\xx,\yy){$X_{\the\numexpr\j+1\relax}$};
+\ifnum\j<\i\draw[blue] (\xx-.51,\yy-.48) rectangle (\xx+.51,\yy+.48);\fi}
+\draw[blue] (.89+1.27*\i,\yy-.48) rectangle (6.99,\yy+.48);
+\ifnum\i<2\draw[red,dashed,thick] (2.035+1.27*\i,\yy-.68)--(2.035+1.27*\i,\yy+.68);\fi}
+\node at (9.6,4.6){$F_5$};
+\node at (9.6,2.9){$F_1+F_4$};
+\node at (9.6,1.2){$F_1+F_1+F_3$};
+\end{fig}
+\captionline{Here $F_n$ is the weighted entropy score on $n$ letters. Separate boxes are independent. If the minimum is nonnegative, each split preserves or increases the score. Each term uses its own marginal law.}
+\vspace{7pt}
+After all splits, every letter scores at most the one-letter maximum. Independent copies of an optimal letter attain that bound. Hence
+\[
+\max_{P_{X^n}} F_n=n\max_{P_X} F_1.
+\]
+\end{panel}
+\takeaway{A negative sum proves that some cut loses score. It leaves open whether a product law is optimal.}
 \profile{Theorems 5.2 and 5.5, privacy and witness length}
-\plate{10}{V. EXACT PRIVACY / THE LENGTH OF A WITNESS}{Hiding one bit can require an exponentially long message}
+\plate{14}{III / BACK TO CHANNELS / EXACT PRIVACY}{Hiding one bit can require an exponentially long message}
 {Our channel preprint also studies a different pair of observers. Can one read a bit perfectly while the other sees exactly the same output law for either message?}
 \begin{panel}
 \sub{How many letters are necessary?}{local argument}

@@ -116,3 +116,24 @@ symmetric channel. Plate 4 of the shorter guide now cites plate 3.
 Both builds reproduced and the changed pages passed colour and grayscale
 inspection. The 25 distinct link targets now all return HTTP 200,
 including the ame-verification Pages PDF. Both Downloads copies updated.
+
+* Three parts for the portfolio
+Tavis chose the portfolio version and requested separate section slides
+like one-arithmetic-many-languages. The cover links to plates 1, 5 and
+12. Each opener links to the relevant plates. The last part brings
+the minimum-cut algorithm back before the exact privacy example.
+The separate shorter PDF is unchanged.
+
+Earlier and later refer to first publication relative to the channel
+preprint. The first-publication lines in the standalone READMEs date
+the primary works on plates 6 through 10. The first published Zenodo
+records on 16 December 2026 were created at 18:25 UTC for
+[[https://zenodo.org/records/25303121][channel-information-profiles]] and 20:42 UTC for
+[[https://zenodo.org/records/25306416][ame-verification]]. No priority claim relative to the external project.
+
+Inspected all fifteen pages in colour and grayscale. The label audit
+flagged only PDF pages 2, 6 and 13. These are navigation pages without
+mathematical panels, as in the model. Reviewed each and retained the
+unlabelled contents layout. The build reproduced. The revised link
+check covers internal routes, external attribution and page numbers.
+All 25 external destinations returned HTTP 200.

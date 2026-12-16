@@ -18,26 +18,37 @@ for full in (False, True):
     root = Path(__file__).parent
     if full:
         root /= "portfolio"
-    expected = [channel] * 4 + (portfolio if full else [channel])
+    expected = [channel] * 5
+    sources = {i: project[i] for i in (0, 1, 2)}
+    routes = {}
+    if full:
+        expected += [{"repair-prices", "skewness-distribution", "ame-verification"}]
+        expected += portfolio[:-1] + [channel] * 3
+        sources = {0: theorem, 1: theorem, 2: project[1], 3: theorem,
+                   6: project[4], 8: project[6]}
+        routes = {0: {1, 5, 12}, 1: {2, 3, 4}, 5: {6, 8, 10}, 12: {13, 14}}
     with pdf.open(root / "proof/guide.pdf") as doc:
         assert len(doc) == len(expected)
         for i, (page, repos) in enumerate(zip(doc, expected)):
             assert abs(page.rect.width-842)<1 and abs(page.rect.height-595)<1
-            urls = {item["uri"] for item in page.get_links()}
+            urls = {item["uri"] for item in page.get_links() if "uri" in item}
+            if i in routes:
+                dests = {item.get("page") for item in page.get_links() if "uri" not in item}
+                assert dests == routes[i], (i, dests)
             assert not any("/blob/" in u and ".pdf" in u for u in urls)
             pages = "https://tavisrudd.github.io/"
             if i == 0:
                 assert pages+"channel-information-profiles/main.pdf" in urls
-            if i == 4 and not full:
+            if i == (13 if full else 4):
                 assert pages+"channel-information-profiles/main.pdf#page=4" in urls
-            if full and i == 3:
+            if full and i == 4:
                 assert pages+"channel-information-profiles/visual_proof/guide.pdf" in urls
-            if full and i == 9:
+            if full and i == 11:
                 assert pages+"ame-verification/main.pdf#page=2" in urls
             foot = {item["uri"] for item in page.get_links() if item["from"].y0 > 510}
             need = {"https://github.com/tavisrudd/"+name for name in repos}
-            if i in project and (i<4 or full):
-                need.add(pinned+project[i])
+            if i in sources:
+                need.add(pinned+sources[i])
             assert need <= foot, (i, need-foot)
             if i:
                 assert "Our preprint" in page.get_text()
