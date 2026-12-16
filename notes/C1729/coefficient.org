@@ -6,10 +6,19 @@
 :ADDED: [2026-12-15 Tue 22:26]
 :END:
 
+Fix d≥4. Let M(n,d) maximize edges of an n-vertex simple graph
+whose vertex-edge incidence order has dimension at most d. Use
+the equivalent criterion in [[file:../C1717/five.org][C1717]]. In d strict vertex orders
+each vertex beats each other on at least one axis. For each edge
+every outsider beats both endpoints on some common axis. A signed
+clique allows at each vertex a local cut of the axes meeting
+every win against another member on both sides.
+
 Write L for the number of maximal intersecting families on [d],
 r for the signed clique threshold, and t_r(n) for the balanced
-Turán edge count. Suppose the smaller flip parity class has
-size r. Then
+Turán edge count. Join maximal families by an edge if
+they differ on one complementary pair. Suppose this flip graph
+has a vertex cover S of size r. Then
 
   M(n,d) ≤ t_r(n)+(L/r−1)n+O_d(1).
 
@@ -21,7 +30,20 @@ Together with the sibling constructions of [[file:../C1721/window.org][C1721]] t
 | 6 | 2646 | 1298 | 674/649 |
 
 The bounded error is relative to t_r(n) plus the indicated linear
-term. The proof below requires no classification of the coordinate
+term. In these three cases the smaller parity class is such a
+cover. More generally the cover hypothesis is equivalent to
+matching number r. Each signed clique of size r yields r disjoint
+flip edges by the pool argument below. Conversely, for a maximum
+matching in this bipartite graph, start alternating paths at all
+unmatched left vertices, traversing unmatched edges to the right
+and matched ones to the left. Unreached left vertices together
+with reached right vertices cover every edge. They take exactly
+one endpoint of each matched edge and no unmatched vertex, since
+a reached unmatched right vertex would give an augmenting path.
+Only the upper bound here uses the cover alone. Attainment also
+needs a construction.
+
+The proof below requires no classification of the coordinate
 orders in large multipartite graphs. For the parity counts and
 sign criterion see [[file:../C1717/six.org][C1717]]. Use the bounded degeneracy theorem
 of [[file:../C1721/linear.org][C1721]] only to find parts with O_d(n) internal edges.
@@ -37,8 +59,8 @@ the set of axes on which x follows y. For any clique C, let the
 pool of a common neighbor x consist of all maximal intersecting
 families extending its wins J_xv for v in C. It is nonempty
 because x escapes each edge of C. Call x counted if its pool
-contains no minority label, where a label is one maximal family.
-A counted pool is a singleton of the other parity by connectedness
+contains no label in S, where a label is one maximal family.
+A counted pool is a singleton outside S by connectedness
 under single flips. Moreover different counted neighbors have
 different labels. Even if x and y are nonadjacent, J_xy meets
 every J_xv by the outsider test on yv, so it belongs to the
@@ -49,14 +71,18 @@ unique extension at x. Likewise J_yx belongs at y. Thus
 Two ways to force contributions will be used. Call a representative
 signable within a clique if its wins against the rest can be cut
 by one bipartition meeting each win on both sides. This guarantees
-a minority label in its own pool. Pools at members of a clique
+a label in S in its own pool. Indeed one can adjoin either side
+of the cut to the wins and extend by maximality, giving distinct
+completions. The single-flip step of C1717/six.org decreases the
+number of disagreements with a target completion, so any such
+pool contains an edge. Pools at members of a clique
 are disjoint by opposite comparisons.
 
 1. If C has r representatives, all signable in C∪{x}, a common
    neighbor x is counted. The representatives consume all r
-   minority labels.
+   labels in S.
 2. If C' has r−1 representatives and C'∪{x,y} is a clique with
-   all representatives signable there, at most one minority label
+   all representatives signable there, at most one label in S
    is available to the two endpoints together. Thus either x
    is counted at C'∪{y} or y at C'∪{x}, possibly both. We do
    not require signability of either endpoint.
@@ -77,7 +103,7 @@ are missing and that all part sizes are n/r+O_d(√n).
 
 Remove from the parts the set H of vertices of internal degree
 at least n/(10r). Its size h is bounded. Write B_i for the
-remaining parts, N=n−h, m and M for their smallest and largest
+remaining parts, N=n−h, m and M (local to this estimate) for their smallest and largest
 sizes. Put Δ=max_i ||B_i|−N/r|. Let I count the internal edges
 remaining, X the missing cross edges among the B_i. For x in
 B_i let a_x count missing neighbors in other remaining parts.
@@ -155,4 +181,5 @@ main terms, repeatedly delete low-degree vertices as above.
 Each deletion reduces the deficit by at least L/r−1, and the
 proved upper bound bounds the deficit below uniformly. Thus
 only boundedly many deletions are possible and the structural
-conclusion still holds.
+conclusion still holds. The bounds here depend on d and the
+chosen additive tolerance.
