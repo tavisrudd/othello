@@ -1,0 +1,35 @@
+#+title: 2026-12-16 | Clebsch series guide | Arithmetic finale
+Scope approved by Tavis for C1780. Reader moving from configuration
+recovery to arithmetic, as in the C1773 brief. Which candidate did one
+measurement come from? Use icosahedral-cubic-pencil, 0b3f9f84c,
+thm:one-prime, lem:fricke-only, §7 example and modular/reconstruct.json.
+Public destination https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf
+under github.com/tavisrudd/math-papers-summary.
+* Plate plan
+Retain the existing cover and plates 1–7, moving from absence through
+symmetry, codes, signs, cubics and sections to Pfaffian presentations.
+Plate 8 takes three candidates up to relabelling. Plot the counts at 17
+at equal scale, reflect the lower one across 5220 and read off the
+collision. Ask which coincidences persist for general lists. Show reversal
+of the two elliptic endpoints, distinguish it from the sign of t, and
+import the simultaneous prime choice with the full quantifiers.
+Plate 9 updates the reading map's final entry, keeping the link to §7.
+Plate 10 closes with the unchanged verse and programme map.
+* Build and check
+Stage the contents of notes/main/visual-guide-sources/summary/clebsch-series
+and papers/summary/guides/clebsch-series together in an empty temporary
+directory. From it run make update or make check under the pinned
+texliveFull and poppler-utils nix shell named by the source Makefile.
+Copy only guide.pdf and pages back on update. Do not update sibling guides.
+* Results
+Pinned isolated make update and make check passed after incorporating
+the independent reader's request to specify odd normalizer relabelling.
+An earlier comparison caught the intervening edit as expected.
+Final guide SHA-256 302f1c6e2c675fd4a3d38cad78bc724d00b1d5d686c23058d6d5cd3fd1db9ca6.
+Inspected 11 pages in colour and grayscale including numbers and URLs.
+The two arrows converge at 255. Label checker passed 26 panels.
+The parent reader recovered exactly the collision and absent 81.
+Summary checker passed, and the series block matches visual_accordion.py's
+accordion function for 11 images with the absolute target and page fragments.
+Its CLI parser expects visual_proof paths rather than summary's guides paths.
+Browser and local downstream checks coordinated by the parent.

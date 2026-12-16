@@ -7,7 +7,7 @@ export FORCE_SOURCE_DATE := 1
 export LC_ALL := C
 export TZ := UTC
 
-PAGE_FILES := $(addprefix page-,$(addsuffix .png,1 2 3 4 5 6 7 8 9 10))
+PAGE_FILES := $(addprefix page-,$(addsuffix .png,1 2 3 4 5 6 7 8 9 10 11))
 
 .PHONY: check update
 check update:
@@ -20,9 +20,9 @@ check update:
 		fi; \
 	done; \
 	if grep -E 'Overfull|Missing character|LaTeX (Font )?Warning' "$$work/guide.log"; then exit 1; fi; \
-	test "$$(pdfinfo "$$work/guide.pdf" | awk '/^Pages:/ {print $$2}')" = 10; \
+	test "$$(pdfinfo "$$work/guide.pdf" | awk '/^Pages:/ {print $$2}')" = 11; \
 	pdfinfo -url "$$work/guide.pdf" > "$$work/links"; \
-	awk -v url="$(SUMMARY_URL)" '$$3 == url { count[$$1]++ } END { for (n = 1; n <= 10; n++) if (count[n] != 1) exit 1 }' "$$work/links"; \
+	awk -v url="$(SUMMARY_URL)" '$$3 == url { count[$$1]++ } END { for (n = 1; n <= 11; n++) if (count[n] != 1) exit 1 }' "$$work/links"; \
 	mkdir "$$work/pages"; \
 	pdftoppm -png -r 180 "$$work/guide.pdf" "$$work/pages/page"; \
 	for n in 1 2 3 4 5 6 7 8 9; do mv "$$work/pages/page-0$$n.png" "$$work/pages/page-$$n.png"; done; \
