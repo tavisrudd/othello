@@ -1,0 +1,108 @@
+#+title: C1715 • Reading an edit-robust summary from ranked pages • 2026-12-15 • private
+
+* One bit of metadata buys one edit
+:PROPERTIES:
+:ID: org:01a27ceb-e3cf-762d-b07f-0918f467bbd3
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+In the binary grid model of =edit-robust-summaries= take unknown
+A⊆[R]^d, one possible row per cell, and let V_t(A) contain rows
+with fewer than t strict predecessors in A (strict in the poset,
+allowing coordinate ties). This is the t-skyband. Use only anchored
+boxes ↓b. A page gives up to q≥1 rows in a fixed dominance-respecting
+order. With an overflow flag it also says whether more than q matched.
+Set t=q without the flag and t=q+1 with it, capped at N=R^d.
+
+For fixed public ranking, the entire page function and V_t determine
+each other. Hence the exact states of the page function are precisely
+the (t−1)-thin sets. Learning V_t from pages does not require knowing
+the ranking. In the flag case a row may be forced without ever
+appearing in a reply.
+
+Indeed every returned row belongs to V_q. The first q rows of a
+prefix can be read from V_t by applying the ranking. If there are
+at least q+1 matches then its first q+1 belong to V_{q+1}, so the
+flag is determined too. Conversely an unflagged row in V_q is read
+at its own budget. With the flag, at any budget b the truncated
+count min(t,|A∩↓b|) is known. Call b saturated if its count reaches
+t. A row with exactly t−1 strict predecessors is a minimal saturated
+budget. At such a budget all strict lower prefixes are unsaturated.
+Their union identifies every row strictly below b. If the union
+has t−1 rows then b must be present. Otherwise the union already
+has ≥t rows and b cannot belong to V_t. An unsaturated prefix
+returns all its rows. This reasoning also works for the unflagged
+case and at the cap. Every (t−1)-thin set realizes itself.
+
+The same V_t is the complete state for answering all binary anchored
+existence queries after up to t−1 cell overwrites. An omitted original
+row has t predecessors, so cannot be needed after those edits. For
+necessity, if x belongs to one visible set but not the other, erase
+the first set's strict predecessors at x. If the other set has any
+extra strict predecessor, an earlier difference can instead be used.
+Formally choose a minimal point x of the symmetric difference of
+visible sets. All strict predecessors in the first input are visible
+and shared. Any additional predecessor in the second would have a
+minimal additional one with fewer than t predecessors, impossible.
+Thus x was absent in the other input. Erasure distinguishes them.
+
+Consequently the sharp enumeration in =edit-robust-summaries= gives
+a count of distinct ranked reply functions, with no ranking storage
+charge. In the plane, for k=t−1 growing and o(R²), the bit cost is
+(π/(√3 ln 2)+o(1))R√k. In particular the paper's exact one-edit
+count applies to top two without overflow and top one with overflow.
+Only anchored predicates are allowed. Equality filters on every
+axis reveal the whole database. A ranking that encodes information
+about unreported rows would also break the forward implication.
+
+* Sharp query cost over the entire density range
+:PROPERTIES:
+:ID: org:01a27ceb-e3cf-762d-b07f-091772472cd1
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+For fixed d≥2 the deterministic minimax number of pages for V_t is
+
+  Θ_d((1+R−t/R^{d−1})^{d−1}).
+
+This is uniform in 1≤t≤N with either interface above. It concerns
+learning the database state needed for future edits. C1710 instead
+asks for the skyline alone with arbitrary page size.
+
+Put a=floor((t−1)/R^{d−1}). One query per axis reads its whole
+slab up to a because it contains at most t−1 cells. Saturation is
+possible only in the remaining cube of side W=R−a. For each fixing
+of the first d−2 coordinates there, scan the last two coordinates
+along the boundary. Start with largest last coordinate. For each
+penultimate coordinate in increasing order, query and decrease the
+last coordinate while saturated. At the first unsaturated budget
+retain this last coordinate for the next row. If none remains, all
+later rows are saturated. At most 2W queries in this slice determine
+the entire saturation boundary and return every row belonging to
+any unsaturated prefix of the slice. The previous slab queries
+cover the rest. This recovers the unsaturated data globally.
+Compute the minimal saturated budgets and apply the union test
+above. Filtering recorded rows by their own budgets costs no probes.
+The total is at most d+2W^{d−1}.
+
+For the lower bound let a'=ceil((t−1)^{1/d}). Put t−1 common rows
+in the bottom cube of side a'. In the opposite cube with every
+coordinate >a', take a largest constant-sum layer L. It has size
+at least (R−a')^{d−1}/d when nonempty, by averaging. All points
+in L are visible. Test deletion of each separately. Every query
+meeting L sees all common rows first. Without overflow it can
+therefore expose at most one layer row. With overflow and t=q+1
+it exposes none and its flag changes only on a singleton match
+in L. Thus each call distinguishes at most one deletion. If the
+cap t=N truncates the actual page length, one call is a sufficient
+lower bound. Finally R−a' ≥ (R−(t−1)/R^{d−1})/d−1 by factoring
+the difference of dth powers. Combine with one mandatory query.
+
+For the same unflagged page depth without metadata, one more edit
+is impossible in general whenever a cell has q strict predecessors.
+Place q rows below that cell and toggle the cell. The page function
+is identical, but deleting those q rows distinguishes it. The
+analogous obstruction with overflow uses q+1 predecessors. This
+pinpoints the role of metadata in the top-one discussion of §7 of
+the skyline technical report. A tuple that cannot be returned can
+still be detected by overflow.
