@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1692
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved C1689 recommendation to hold DOI, audit priority and lead with the adaptive separation.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27c37-4d16-77a9-82bf-77af7038b4f6
+:ADDED: [2026-12-15 Tue 17:18]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 17:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1692 — Check prior work and lead ordered-allocation-tests with the adaptive separation
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c37-4d16-77a9-82bf-77ae6987174a
+:ADDED: [2026-12-15 Tue 17:18]
+:END:
+
+Check prior work and lead ordered-allocation-tests with the adaptive separation
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c37-4d16-77a9-82bf-77ade93e70f7
+:ADDED: [2026-12-15 Tue 17:18]
+:END:
+
+Own notes/C1692/, papers/ordered-allocation-tests/ and lifecycle paths.
+Tavis approved the [[file:../C1689/report.org][adaptive separation]] as the new lead, with priority
+audit first, on 2026-12-15. Preserve [[file:../C1669/brief.org][the original audience]] and the
+endpoint results. Source d77304b6b. No export or DOI.
+
+* TODO Check prior work and lead ordered-allocation-tests with the adaptive separation
+:PROPERTIES:
+:ID: org:01a27c37-4d16-77a9-82bf-77ac42c53be9
+:ADDED: [2026-12-15 Tue 17:18]
+:END:
+
+Record prior work and evidence limitations. If the comparison holds,
+revise the note, verify the PDF, run fresh two-stage referee reviews
+and record dispositions. No historical priority assertion.

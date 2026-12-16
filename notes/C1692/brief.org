@@ -1,0 +1,48 @@
+#+title: ordered-allocation-tests • amended charter • 2026-12-15
+
+* Decision and identity
+:PROPERTIES:
+:ID: org:01a27c3a-4238-73af-b4e3-826e7993bb4b
+:ADDED: [2026-12-15 Tue 17:22]
+:END:
+Tavis Rudd approved the C1689 recommendation on 2026-12-15. Replace
+the equality of fixed and adaptive costs as the headline with their
+separation at intermediate precision. Hold DOI. Carry forward the
+[[file:../C1669/brief.org][original brief and calibration]], [[file:../C1678/review.org][baseline editorial decisions]],
+[[file:../C1689/report.org][new proofs]] and d77304b6b manuscript and PDF. No venue selected.
+Working title /When Adaptation Saves Lists in Two-Resource Allocation/.
+
+Short discrete optimization paper for combinatorial search and
+identification readers. The adjacent algorithm designer needs to know
+why a comparison can be carried out by an optimum, and the index reader
+needs the distinction between a growing list and a growing selected set.
+No running time or total precision as a resource claim.
+
+* Spine
+:PROPERTIES:
+:ID: org:01a27c3a-4238-73af-b4e3-826d9459b143
+:ADDED: [2026-12-15 Tue 17:22]
+:END:
+1. Retain the capacity-two reversal. Ask whether observing an answer
+   before choosing another offer saves fresh starts. State the two orders,
+   the additive bracket and the square family with four versus n/4.
+2. Charge fixed designs for every load in a half-sized rectangle. A job
+   support can encode only q distinctions. Explain why that argument
+   cannot be applied to different adaptive runs.
+3. Force a common adaptive run. Combine the first choices of new jobs
+   across q+1 prefixes to contradict the unit gap. Count the least
+   possible sum of distinct coordinates once and reuse it in the scan.
+4. Split at an offset diagonal. One menu and cheap copies read each low
+   strip. Use prior failures to implement the familiar staircase on each
+   remaining rectangle. Include a small worked trace.
+5. Retain the paired-column construction and exact endpoint comparisons,
+   fixed integer reading count and score scaling. State the numerical
+   gap for half-integer rewards. Ask about the additive constants.
+
+Use the theorem and construction for the title and abstract. Put the
+stronger fixed square truncation and failed approaches in private notes.
+Keep all arithmetic self-contained. No hardness, implementation,
+higher-dimensional claim or historical priority. Growth beyond the
+old six pages is expected to prove the new results. Keep examples,
+stable labels where applicable and mandatory blocks. Independent cold
+reads, source verification and rendered checks before author review.
