@@ -854,7 +854,7 @@ an ellipsoid in dimension \(48\).  The enumeration is carried out in
 integer arithmetic with rounded coefficients; the next lemma records the
 one-sided inequalities that make it complete.
 
-\begin{lemma}[Directed Fincke--Pohst enumeration]\label{lem:directed-fp}\coverage{absent}
+\begin{lemma}[Directed Fincke--Pohst enumeration]\label{lem:directed-fp}\coverage{complete}\lean{EllipsoidBox.radius,EllipsoidBox.coordinate_sq,EllipsoidBox.mem_box,DirectedRounding.shifted,DirectedRounding.excess,DirectedRounding.charge,DirectedRounding.excess_le,DirectedRounding.charge_le,DirectedRounding.suffix_bound,DescendingSearch.extend,DescendingSearch.candidates,DescendingSearch.suffix_reached,DescendingSearch.reached,DirectedEnumeration.passes,DirectedEnumeration.enumeration,DirectedEnumeration.charge_suffix,DirectedEnumeration.passes_suffix,DirectedEnumeration.reaches_ellipsoid,RealLevel.width,RealLevel.spent,RealLevel.search,RealLevel.spent_iff,RealLevel.spent_suffix,RealLevel.reaches_ellipsoid}
 Let \(Q(y)=\sum_{i=1}^n d_i\big(y_i+\sum_{j>i}u_{ij}y_j\big)^2\) be a
 positive definite quadratic form on \(\Q^n\), with \(d_i>0\) and
 \(u_{ij}\) rational, and let \(R>0\).  Put

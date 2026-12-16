@@ -18,7 +18,7 @@ digraph manuscript {
   "lem:calibration" [fillcolor="#ffffff", tooltip="absent"];
   "lem:central-derivative" [fillcolor="#ffffff", tooltip="absent"];
   "lem:detector" [fillcolor="#fde8c8", tooltip="fragment"];
-  "lem:directed-fp" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:directed-fp" [fillcolor="#cdeccd", tooltip="complete"];
   "lem:elliptic-image-29" [fillcolor="#ffffff", tooltip="absent"];
   "lem:fano-cohomology" [fillcolor="#ffffff", tooltip="absent"];
   "lem:fixed-annihilator" [fillcolor="#ffffff", tooltip="absent"];

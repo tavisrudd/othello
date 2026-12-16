@@ -1,7 +1,7 @@
 # Claim audit
 
-Of 60 claims, 49 are absent, 10 are fragments, 0 are conditional deductions
-and 1 is complete. Of 83 reviewer terminals, 7 are auxiliary results.
+Of 60 claims, 48 are absent, 10 are fragments, 0 are conditional deductions
+and 2 are complete. Of 107 reviewer terminals, 7 are auxiliary results.
 
 The labels in `claims.json` cover the numbered definitions, lemmas,
 propositions, theorems and corollaries. Each row restates the mathematical

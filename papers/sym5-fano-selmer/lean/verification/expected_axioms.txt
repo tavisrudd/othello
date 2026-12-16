@@ -1,4 +1,8 @@
 # Fully qualified terminal: exact kernel-reported axiom list
+Sym5FanoSelmer.DescendingSearch.candidates: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DescendingSearch.extend: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DescendingSearch.reached: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DescendingSearch.suffix_reached: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.DetectorRows.Five: none
 Sym5FanoSelmer.DetectorRows.Markings: none
 Sym5FanoSelmer.DetectorRows.changed_transport: propext, Quot.sound
@@ -26,6 +30,20 @@ Sym5FanoSelmer.DetectorRows.w97: propext, Quot.sound
 Sym5FanoSelmer.DetectorRows.z23: propext, Quot.sound
 Sym5FanoSelmer.DetectorRows.z653: propext, Quot.sound
 Sym5FanoSelmer.DetectorRows.z97: propext, Quot.sound
+Sym5FanoSelmer.DirectedEnumeration.charge_suffix: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedEnumeration.enumeration: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedEnumeration.passes: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedEnumeration.passes_suffix: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedEnumeration.reaches_ellipsoid: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.charge: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.charge_le: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.excess: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.excess_le: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.shifted: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.DirectedRounding.suffix_bound: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.EllipsoidBox.coordinate_sq: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.EllipsoidBox.mem_box: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.EllipsoidBox.radius: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.IntegralPair.basis_of_residual_pair: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.IntegralPair.spans_of_independent_image: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.RationalSeparation.boundary_example: propext, Classical.choice, Quot.sound
@@ -33,6 +51,12 @@ Sym5FanoSelmer.RationalSeparation.endpoint_bounds: propext, Classical.choice, Qu
 Sym5FanoSelmer.RationalSeparation.eq_of_gap: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.reaches_ellipsoid: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.search: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.spent: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.spent_iff: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.spent_suffix: propext, Classical.choice, Quot.sound
+Sym5FanoSelmer.RealLevel.width: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ReciprocalModels.elliptic_models: propext, Classical.choice, Quot.sound
 Sym5FanoSelmer.ReciprocalModels.multiplier: propext, Quot.sound
 Sym5FanoSelmer.ReciprocalModels.quotient: propext, Quot.sound

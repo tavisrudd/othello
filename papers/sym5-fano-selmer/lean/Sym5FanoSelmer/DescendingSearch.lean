@@ -35,7 +35,7 @@ def candidates : ℕ → Finset (Fin n → ℤ)
   | k + 1 => if h : k < n then
       extend L ok ⟨n - (k+1), by omega⟩ (candidates k) else ∅
 
-/-- If the box and every suffix test admit the desired vector, the
+/-- If the box and every suffix test accept the desired vector, the
 search after k steps contains a partial vector agreeing with it on the
 last k coordinates. -/
 theorem suffix_reached (y : Fin n → ℤ) (hbox : ∀ i, |y i| ≤ L i)

@@ -69,15 +69,26 @@ The companion makes no assertion about the analytic order.
    seven. The proof does not identify the first projection space in
    the index calculation with the unit directions in the Selmer bound.
 
+8. `Sym5FanoSelmer.RealLevel.reaches_ellipsoid` proves completeness
+   of the directed Fincke–Pohst search in `lem:directed-fp`. The
+   inverse Gram matrix bounds each coordinate. Subtracting the
+   rounding allowance gives a lower bound for the cost on a suffix.
+   The search extends each surviving suffix by every integer in the
+   next interval. It retains equality with the remaining budget.
+   For real cutoffs, the recursion needs just the integer widths and
+   the floor of the scaled budget. The proof applies in every finite
+   dimension. The particular input matrices, arithmetic safety and
+   output of the dimension-48 implementation remain separate.
+
 ## Verification
 
-Of 60 claims, 49 are absent, 10 are fragments, 0 are conditional deductions
-and 1 is complete. Of 83 reviewer terminals, 7 are auxiliary results.
+Of 60 claims, 48 are absent, 10 are fragments, 0 are conditional deductions
+and 2 are complete. Of 107 reviewer terminals, 7 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `Sym5FanoSelmer.PaperInterface`. The audit module
-is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 83 declarations, three
-use no axioms, 30 use propext and Quot.sound, and 50 also use
+is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 107 declarations, three
+use no axioms, 30 use propext and Quot.sound, and 74 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 
