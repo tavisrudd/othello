@@ -1,0 +1,169 @@
+#+title: C1731 | The common deformation quotient at the minimal levels
+#+date: 2026-12-15
+
+* Rings and levels
+:PROPERTIES:
+:ID: org:01a27d63-0c37-7400-9e9e-a37807bbef51
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+Take [[file:definite.org][the definite target levels]], their raised partner
+and the integral character idempotent at 2. Write O for
+the unramified coefficient DVR containing the third roots
+of unity, with residue field K of characteristic 29. Use
+O-linear maps in this note. An additional finite unramified
+extension for residual eigenvalues is harmless. Use the
+matched character or its inverse on the adjoint side. Keep
+the unprojected level when applying a theorem about the
+cohomology of a Shimura variety.
+
+Let B be the localized definite functions and A the
+localized raised geometric degree-five cohomology twisted
+by 3, initially at the full levels. Use the residual
+system of the untwisted unitary transfer. Include both
+places over 971, all places over 29, and all those over
+2,3,5,11 among the omissions. Denote the complete local
+Hecke images by \(S_0,S_1\) respectively. These are
+away images, with no operators at 971 in their definition.
+
+We use [[https://arxiv.org/abs/2108.06998v1][Liu–Tian–Xiao–Zhang–Zhu, deformation paper]]
+(D), Theorem 3.6.3 directly. The hypotheses are as follows.
+
+1. Both hermitian spaces are standard with the stated
+   lattices. The ordinary level-raising set is empty for
+   B and consists only of w over 971 for A. The latter
+   form is nonsplit there with special maximal stabilizer.
+   The sibling stays hyperspecial. The neatness argument
+   is [[file:../C1722/split-two.org][the two-place argument at 11]]. The bad set for
+   D is precisely the chosen places over 2,3,5,11.
+2. D0–2 hold by the weight interval [0,5] before twist,
+   unramified 29, \(29\ge14\) and the elliptic special
+   linear image over the cyclotomic field. D3 is
+   [[file:rigidity.org][the all-lifts check]]. At w the eigenvalues before
+   twist for arithmetic Frobenius are powers of 971
+   with exponents \(-10,-8,-6,-4,-2,0\) modulo 29.
+   Thus the distinguished pair occurs once, and
+   \(29\nmid971(971^2-1)\).
+3. D4 on B is automatic. For A apply the concentration
+   argument of [[file:../C1722/quotient.org][the rank-six adaptation]] at each permitted
+   sublevel, even those shrinking above 29. It uses a new
+   completely split auxiliary place outside the enlarged
+   omissions. At that prime the data remain hyperspecial.
+   The proper PEL product with a CM line has the same
+   generic character test. If a nonproduct sublevel away
+   from that prime occurs, one can use the corresponding
+   sublevel times the torus level under the product
+   isomorphism. Concentration here is the mod-29 assertion,
+   without any division by a sublevel index. No integral
+   crystalline assertion at a shrunk 29-level is needed.
+4. Nonzero localized images come first, by [[file:definite.org][the definite
+   vector]] and [[file:transfer.org][the transposed incidence construction]].
+   The latter uses the corrected geometrical products
+   and the vertical lemma, not Hecke freeness. To see that
+   the full residual localization suffices if one started
+   with split operators, use the last paragraph below on
+   characteristic-zero contributors. Torsion-free integral
+   concentration then gives the same summand.
+
+Consequently \(S_0,S_1\) identify with the universal
+unramified and ramified rings of D and the two modules
+are respectively free over them. The theorem itself
+does not demand transferability at bad levels.
+The character summands are direct summands over the
+local rings, hence free. This application does not use
+the singular isomorphism of the Rankin–Selberg paper.
+
+Here and below use the split trace convention matched
+to the Galois representation, or its conjugate throughout.
+All characteristic-zero contributors are simple relevant
+base changes by [[file:transfer.org][the split test and classification]].
+At every good omitted-from-the-test inert place outside
+the level, the normalized characteristic coefficients
+are recovered integrally from the split traces by
+[[file:omission.org][the joint image argument]] with 971 replaced by
+the residue norm of that place. At a split place of
+any residue degree use the minuscule operators and the
+central inverse. The conversion after twist is by powers
+of the norm, a unit. This both pins the residual spherical
+system and proves that on it the completed algebra generated
+by the retained split traces is the entire away image.
+The argument works on A using the transferred systems,
+or the reconstructed six-dimensional systems. In particular
+the characteristic-zero constituents of the split
+localization have no further residual character choices.
+
+* The quotient from both sides
+:PROPERTIES:
+:ID: org:01a27d63-0c37-7400-9e9e-a3777de64d38
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+Put \(P=971,\ Q=P^2\). In D Definition 3.5.1 impose both
+the unramified and ramified conditions on the same global
+deformation problem. Denote the representing ring of
+this intersection by H. There are canonical surjections
+\[
+                S_0/(G)\simeq H\simeq S_1/(a).
+\]
+More precisely these are isomorphisms. Here on the definite
+side \(G=\det(Q-x)\) on the degree-six representation
+after twist, x arithmetic Frobenius at w. On the raised
+side a is the tame inertia entry between its distinguished
+lines, in the basis after twist. The quotient does not
+depend on the chosen generator.
+
+Indeed on the unramified problem the distinguished roots
+are Hensel separated. In twisted coordinates polarization
+pairs the roots reducing to 1 and Q with product Q, since
+the conjugate Frobenius is conjugate to the same element
+at this inert place. Thus forcing the second root to be
+Q is equivalent to imposing both required roots of D
+after untwisting. All other factors of G are units.
+On the ramified problem the two roots are exact already.
+Inertia is trivial on the complement by definition of
+the mixed problem. On the distinguished block it is one
+entry by D Proposition 3.5.2, or directly on the reduced
+flat Hecke ring by the Steinberg calculation over every
+characteristic-zero factor. Its vanishing imposes the
+unramified problem. The use of conjugate labels merely
+conjugates the local representation. These identifications
+also follow the calculation on pp.116–117 of
+[[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu on Rankin–Selberg motives]].
+Here the determinant formula uses =sym5-fano-selmer=,
+=sections/06c-incidence.tex:293–310=.
+
+The algebra H is nonzero with residue K. It has finite
+O-length since G never vanishes rationally by temperedness.
+All its presentations agree on the retained traces by the
+universal property. In particular the target augmentation
+on \(S_0\) carries G to 29 times a unit by the elliptic
+calculation at 971. Reduction of that augmentation gives
+the residual character on H.
+
+* Consequence for inertia
+:PROPERTIES:
+:ID: org:01a27d63-0c37-7400-9e9e-a376e14e528e
+:ADDED: [2026-12-15 Tue 22:46]
+:END:
+
+Use [[file:../C1722/steinberg.org][reconstruction]] and the integral six-translate
+basis, now over \(S_1\). The common 1-primary Frobenius
+coordinate at w cuts out a multiplicity module U with
+\[
+                A=V\otimes_{S_1} U,\quad
+                C=H^1(I_w,A)^{x=1}\simeq U/aU .
+\]
+The statement on inertia is [[file:../C1722/quotient.org][the two-line calculation]].
+The representation V is the matching twist of the universal
+one since it has the same traces and absolutely irreducible
+residual representation. Equivalently one can use the same
+rank-one projector and six translates on both to identify
+their matrices by traces. U is a direct summand of A, hence
+free over \(S_1\). Thus C and \(B/GB\) are free over H of
+ranks \(\operatorname{rank}_{S_1} A/6\) and
+\(\operatorname{rank}_{S_0} B\) respectively. The first
+rank here means one sixth the rank of A. These conclusions
+apply also after taking the chosen character summands.
+Equality of ranks requires a separate calculation. No
+conclusion about the index of the model image follows
+from freeness alone.
