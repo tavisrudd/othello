@@ -181,3 +181,37 @@ density ≤5/(ℓ+1). Then let ℓ grow. This yields relative density one
 for product vanishing subject to the same extension, without
 interchanging the finite exceptions over infinitely many ℓ.
 No cofinite conclusion on this entire interval follows.
+
+* Optional precise exceptional count
+:PROPERTIES:
+:ID: org:01a28128-ef38-724e-882a-2f28c63781d5
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+There is an asymptotic with elementary constant. For fixed D put
+M=704|D| and let R_D be the first-quadrant region
+\[
+      \max(|729y^2-5Dx^2|,|5y^2-Dx^2|)\le1.
+\]
+Use x,y>0. The two identities above bound the region. It has positive
+area and piecewise smooth rectifiable boundary. For residue pairs
+v modulo M with gcd(v₁,v₂,M)=1, set g(v)=gcd(A(v),B(v),M).
+The number of distinct z of height at most H on this slice is
+\[
+ C_D H+O_D(\sqrt H\log(2H)),\qquad
+ C_D=\frac{\operatorname{area}(R_D)}{M^2}
+   \prod_{p\nmid M}(1-p^{-2})
+   \sum_{v\bmod M\ {\rm primitive}}g(v).
+\]
+Indeed each admissible z has exactly one positive coprime pair,
+after deleting finitely many missing or branch points. Its common
+divisor is exactly g(v). For each primitive residue pair count in
+√(g(v)H) R_D. Möbius inversion for coprimality uses divisors n
+prime to M only. Dividing by n imposes one residue class n⁻¹v
+and scales both dimensions by 1/n. The boundary error is
+O_D(√H/n+1) for n≪_D√H. Beyond this range only the area sum
+has a tail, O_D(√H). Sum over the fixed residue pairs.
+In particular take D=1 for the full exceptional count of thm:zline.
+The possible additional finite set changes only the bounded term,
+whose size here is ineffective. The same constant is not asserted
+for any one root-number pattern.

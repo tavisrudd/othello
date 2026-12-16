@@ -41,6 +41,13 @@ and the released sections 06b–06f. Order 13 replaces the auxiliary
 scalar order only. The odd rank, the number of translates and the
 number of characters in the collision test stay seven.
 
+Proposed implication. Fix such an ℓ. For every non-CM elliptic
+curve E/Q with good reduction and full mod-ℓ image at ℓ, and
+every imaginary quadratic M unramified at ℓ, let T=Sym⁵ T_ℓ(E)(−2)
+and V=T[1/ℓ]. If the central values for Sym⁵ E and its twist by
+the character of M are both nonzero, then H¹_f(M,V)=H¹_f(M,T)=0.
+The centre is 3. The family application uses the contrapositive.
+
 1. Keep the good, full-image and unramified hypotheses at ℓ.
    The order prime is admissible by the definition in
    odd-symmetric-nonvanishing §1. Use the same simultaneous tail
@@ -56,9 +63,12 @@ number of characters in the collision test stay seven.
 2. In 06b-period and 06f-transfer prescribe at the split auxiliary
    prime t an elliptic scalar of exact order 13. It exists by the
    disjointness just obtained. Its determinant still has order 13,
-   so ℓ does not divide t⁶−1, in particular neither t−1 nor any
-   required smaller tʲ−1 for j from 1 through 6. The six inertia
+   so ℓ does not divide tʲ−1 for j from 1 through 6 since 13
+   divides none of these exponents. The six inertia
    characters of a primitive type remain distinct with full order.
+   For the seven translates in 06c-odd the inertia generator raised
+   to (t⁶−1)/(t−1) acts by a scalar of order t−1. This is a
+   different scalar from the elliptic Frobenius of order 13.
    Use the same fixed outside data, a nonzero projection and the
    irreducible local tensor at all ℓ places. The first descent
    bound is 9ℓ. For concentration choose the split generic primes
@@ -75,7 +85,8 @@ number of characters in the collision test stay seven.
    the prescribed residual scalar and the higher ℓ-group, while
    retaining a six-cycle. The discriminant test avoiding all
    nonzero field elements has individual Laurent exponents bounded
-   by 10+ℓ−1. A difference of exponent vectors gives a sum
+   by 10+ℓ−1, replacing 38. The difference bound 76 becomes
+   2(ℓ+9). A difference of exponent vectors gives a sum
    Σ cᵢtⁱ of absolute value below t⁶−1 since |cᵢ|≤2(ℓ+9).
    A collision forces the sum to be zero and successively every
    coefficient zero modulo t, hence zero. Use the published Sylow
@@ -99,7 +110,9 @@ number of characters in the collision test stay seven.
    by λ² is faithful. The central commutator argument uses ℓ>6,
    the seven-character collision bound uses 21/ℓ<1 and the
    normalizer cannot act with order 13 on at most six characters.
-   For *each* prescribed elliptic determinant d choose c=a² for
+   For the six-weight step interpolate on ℓ−1 nonzero values
+   in place of 28. For *each* prescribed elliptic determinant d
+   choose c=a² for
    a square and c=a otherwise. Take b²=d/c. The split diagonal
    (cb,b) has determinant d and ratio of order (ℓ−1)/2 or ℓ−1.
    A six-term progression has a unique term without predecessor,
@@ -107,11 +120,26 @@ number of characters in the collision test stay seven.
    generic discriminant test on each component. Using the scalar
    order 13 for both determinant classes would be incorrect.
 
-6. Keep 06f's reduction argument for the fixed loss. The widths
+6. The finite torus set in 06b-packets, lines 262–267, admits
+   the diagonal constant embedding even with torsion coefficients.
+   Evaluation at any index is a module retraction. No equivariant
+   average divided by the class number or by ℓ is needed. In
+   06c-coordinate, lines 71–87, trace divided by the covering
+   degree is only used in the rational crystalline test.
+   The integral restriction of the primitive rational class was
+   already handled in step 1.
+
+7. Keep 06f's reduction argument for the fixed loss. The widths
    ten and five satisfy the same Fontaine–Laffaille bounds, ℓ>14
    for adequacy, and the residual central scalar excludes
    invariants on the original lattice. The adjoint scalar lifts.
-   No uniform loss as ℓ or the curve varies is needed. With
+   Killing the moving ramification leaves the *same* relaxed
+   adjoint groups D_j for every raising place at fixed E, kM, ℓ
+   and outside data. The cotangent-dual injections commute with
+   reduction by their definition on specialized matrices. Thus
+   the first zero reduction D_{j₀} → D₁ and d=dim D₁ control every
+   such quotient by the single loss h₀=d(ej₀−1) as in 06f,
+   lines 202–211. No uniform loss across ℓ or curves is needed. With
    en>a′+h₀+eb the single nonzero invariant contradicts reciprocity
    exactly as at 29. The twist exchanges the factors and preserves
    determinant and residual special linear image. For the family
