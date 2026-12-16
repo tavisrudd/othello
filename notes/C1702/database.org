@@ -1,0 +1,132 @@
+#+title: C1702 • hidden databases and XOR bids • 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27c96-bf74-75ed-a64a-ad40e76b28b5
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+Zero sources read at full text. Two partial primary reads. This
+slice finds close precedents for both the representation and the
+operations. Credit the split into overlapping lower orthants and
+the coordinate minimization of a successful bundle. I would compare
+the sharp counts and the pure value-query bound explicitly. Neither
+checked passage gives those conclusions under the C1700 contract.
+This is a scoped comparison only. The reductions below are my own.
+
+* A skyline with a known primary sorting key
+:PROPERTIES:
+:ID: org:01a27c96-bf74-75ed-a64a-ad3fdfc18229
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+Partial. Asudeh, Thirumuruganathan, Zhang and Das,
+[[https://www.vldb.org/pvldb/vol9/p600-asudeh.pdf][Discovering the Skyline of Web Databases]]. Published PVLDB PDF,
+introductory model and technical highlights, §2 skyline, interface
+and objective paragraphs, §3.1 split example, Algorithm 1, Theorems
+1 and 2 statements, worst-case bound paragraph and opening of
+average-case analysis. Shared cache 10.14778/2904483.2904491
+SHA-256 f7f24546fde416637f35a5edf27f94cbd8835b75a5fb77de5d8392b8862013ff.
+The publisher PDF points to a separate report for the lower proof.
+That proof and the alternative preprint version were not assessed.
+Do not transfer that lower bound.
+
+The one-ended SQ model permits threshold and equality predicates.
+Ranking must respect dominance. Algorithm 1 starts unrestricted
+and for each top tuple makes children requiring strict improvement
+in one coordinate. For top one it branches on every nonempty
+reply. Their cost discussion allows arbitrary dominance-consistent
+rankings and repeated retrieval in overlapping branches.
+
+Give a nonempty option of load z and value v the ranking attributes
+(z,−v), all minimized. Collapse exact duplicates. Under the stated
+strict-subload preference the winners are precisely these skyline
+points. A dominated point loses wherever feasible. A skyline point
+wins at its own load. The known empty choice is handled separately.
+The score table determines the skyline as the strict-score generators,
+so even score recovery has a skyline interpretation.
+
+With score primary, a query imposing only upper bounds on loads
+and a lower bound on score is answered by one witness query, testing
+the score threshold afterwards. It cannot simulate arbitrary equality
+filters. In Algorithm 1 with top one, requiring strict improvement
+in the score alone returns nothing, since the parent returned its
+highest score. The other children are exactly lower-orthant cuts.
+Algorithm 1 therefore supplies a direct antecedent to the recursive
+splitting idea. C1700 additionally keeps only maximal residual
+budgets, compares all their winners before peeling and exploits a
+known bound on the number of distinct winners. A budget of dimension
+two corresponds to three ranking attributes. Substituting two into
+a skyline theorem would miscount. A fixed family of arbitrary SQ
+queries is also richer than a fixed family of budgets. The fixed
+layer lower bounds should not be asserted for that interface.
+
+* Exact learning of an XOR representation
+:PROPERTIES:
+:ID: org:01a27c96-bf74-75ed-a64a-ad3ecb0d2fc4
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+Partial. Lahaie and Parkes, [[https://cs.uwaterloo.ca/~klarson/teaching/F04-886/papers/p214-lahaie.pdf][Applying Learning Algorithms to Preference Elicitation]],
+proceedings paper via university-hosted copy, §6.2 equation (7),
+discussion of monotone DNF, Lemma 2 statement and minimization
+step plus final query accounting, Theorem 3 statement. Also located
+the Lemma 2 step in indexed extracts of the author-hosted copy,
+PDF page 7. Shared cache 10.1145/988772.988800
+SHA-256 60607743c3a66c58f8dd7bad16b9cc6a9ddaf97333173b2bddb420e1bd35509e.
+Their XOR bid takes the greatest weight of a contained atomic
+bundle. Lemma 2 uses t+1 equivalence and at most tm membership
+queries for t atoms on m items. At a counterexample bundle remove
+one item at a time when the value stays the same. The result is
+an atomic bundle. Theorem 3 addresses elicitation with both value
+and demand queries.
+
+Make one chain of B_i distinct items per resource. Load z corresponds
+to the union of the first z_i items of each chain. Containment is
+exactly feasibility. Every arbitrary item subset has the same XOR
+value as its largest such prefix union, so even an unrestricted
+membership query on this embedding costs one score query. Conversely
+any budget translates to its prefix union. Thus the C1700 score task
+is exactly value-only learning for this structured XOR class.
+An equivalence query asks for a discrepancy anywhere and cannot
+simply be charged as one value query. Likewise a returned maximizing
+bundle at chosen prices is a different primitive from a returned
+winning load within a box.
+
+The all-unit-capacity subcase gives ordinary normalized XOR valuations.
+In that case H_j is the collection of nonempty bundles omitting at
+most j items. Hence the fixed score result itself has an auction
+formulation. Allowing the winning atomic bid as feedback removes one
+whole layer in the required test family. Do not claim the learning
+setup, atomic representation or local minimization step as new.
+
+* Screen and limits
+:PROPERTIES:
+:ID: org:01a27c96-bf74-75ed-a64a-ad3d6f8cf38c
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+Web search via web.run, medium setting, separate requests. Counts
+are displayed result records with citation markers including repeat
+URLs and sections, not unique papers. Screened heading/title and
+URL fields, then selected excerpts for relevance. Manual criterion
+was direct reconstruction from one-sided ranked access, or recovery
+of max-over-feasible valuations by value or demand queries. Deprioritize
+index construction on visible data, aggregate-only demand, approximate
+learning and later retellings of a located primary. This was a targeted
+lead screen with two promotions, not a systematic exclusion.
+
+: 24 hidden database skyline discovery top-k query complexity single-ended SQ-DB
+: 18 "skyline" discovery "query cost" hidden database single-ended lower bound points
+: 18 "demand queries" learning valuations budget constraints exact learning multi dimensional
+: 5 "skyline" "hidden databases" top-k "single-ended" unknown ranking restricted query attributes work skyline crawling 2024
+: 18 "XOR" "value queries" learning valuations exact bidding languages query complexity multi-minded bundles
+: 18 "demand queries" "XOR" exact learning multi-unit valuations value queries Lahaie multi-minded
+: 5 "top-1" "hidden database" "skyline" discovery optimal algorithm dominance oracle ranks point queries
+: 6 "unit-demand" "multi-unit" "XOR bids" exact learning "value queries" reconstruction elicitation two types of goods
+: 16 "skyline discovery" "web databases" extending Asudeh "worst-case" efficient cost SQ-DB-SKY optimal algorithm
+: 18 "top-1" hidden databases skyline reconstruction "query complexity" dominant tuples ranked enumeration maximal points database single-ended attributes
+
+For record resolution only, Crossref works?query.title=Discovering%20the%20Skyline%20of%20Web%20Databases&rows=1
+and works?query.title=Applying%20learning%20algorithms%20to%20preference%20elicitation&rows=1
+each returned one record. Checked title and DOI. No citation-graph
+negative. Neither MathSciNet nor Google Scholar nor zbMATH was used
+in this slice. Both selected primary PDFs were accessible. The broader
+database and auction literatures remain open, especially sharp bounds
+for restricted classes of XOR bids.

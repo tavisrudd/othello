@@ -1,0 +1,154 @@
+#+title: Learning and valuation comparison • C1702 • 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27c93-5f80-7252-89a3-8d2a0eb00b3e
+:ADDED: [2026-12-15 Tue 18:59]
+:END:
+Zero sources read at full text. Four cached papers read in part.
+The score model has a direct predecessor on Boolean boxes. The
+coordinate descent used to find a generator has the same logic as
+deleting unneeded items in XOR learning. The important distinction
+is how to find the next generator from value queries alone. This
+pass does not establish priority for any bound. In particular it
+does not close the fixed-query case of unrestricted-width terms.
+
+* Closest comparisons
+:PROPERTIES:
+:ID: org:01a27c93-5f80-7252-89a3-8d2979cc00fe
+:ADDED: [2026-12-15 Tue 18:59]
+:END:
+- Partial. Lahaie and Parkes, [[https://doi.org/10.1145/988772.988800][Applying Learning Algorithms to
+  Preference Elicitation]], EC 2004 proceedings copy via [[https://cs.uwaterloo.ca/~klarson/teaching/F04-886/papers/p214-lahaie.pdf][Waterloo]],
+  cache 10.1145/988772.988800 SHA-256
+  60607743c3a66c58f8dd7bad16b9cc6a9ddaf97333173b2bddb420e1bd35509e.
+  Read title and venue, query definitions through Definition 1,
+  §6.2 equation (7), Lemma 2 statement and proof passages on deletion,
+  atomicity and progress, Theorem 3 statement. DOI from dblp metadata
+  in web screen 15. Equation (7) assigns a bundle the maximum bid
+  among contained atomic bundles. Lemma 2 gives t+1 equivalence
+  queries and at most tm membership queries for t atomic bids on m
+  items. The equivalence oracle supplies a discrepancy if needed.
+  Theorem 3 concerns value and demand queries.
+- Partial. Abasi, Bshouty and Mazzawi, [[https://arxiv.org/abs/1502.04137v1][Non-Adaptive Learning a Hidden
+  Hipergraph]], preprint arXiv:1502.04137v1, cache arXiv:1502.04137 SHA-256
+  a5b4c789b3c7cb8e220ea09598f4ff780c8b16f3429766defbbf36599dddd3f4.
+  Read title, §1 pp. 1–2 model and cover-free comparison, Lemma 2
+  opening and selected reference lines. Page 2 reports sufficient
+  (s,r) and necessary (s−1,r) cover-free designs for Boolean
+  membership learning of at most s terms of width at most r.
+  The historical credit on that page is secondary only here.
+  The possible journal counterpart [[https://doi.org/10.1016/j.tcs.2017.11.019][Non-adaptive learning of a hidden
+  hypergraph]] was seen at abstract/metadata only, ScienceDirect
+  indexed abstract in screen 11. No theorem transferred to it.
+- Partial. Same authors, [[https://arxiv.org/abs/1405.0792v1][On Exact Learning Monotone DNF from
+  Membership Queries]], arXiv:1405.0792v1, cache arXiv:1405.0792 SHA-256
+  e8cc9f4eee7ab8106479a2932b759d6748d8d8257648a772afef62143a6c469e.
+  Read title, abstract, §1 opening, §2.2 definition and final
+  nonadaptive question. The adaptive results are framed in terms of
+  variable count, term count and term width. Its Boolean queries
+  ask if a hidden edge is contained in the submitted set.
+- Partial. Abasi, [[https://doi.org/10.4230/LIPIcs.MFCS.2018.3][Error-Tolerant Non-Adaptive Learning of a Hidden
+  Hypergraph]], published Dagstuhl PDF, cache 10.4230/LIPIcs.MFCS.2018.3
+  SHA-256 533596881a68fc7d72aa5bfed283ca38f2e4f82ab94294fd1a47f7f6407c58c4.
+  Read abstract, introductory passage defining dense families and
+  Definition 3. Binary edge detection with errors. Definition 3
+  formalizes the separation requirement used in the comparison below.
+- Abstract/metadata only. Lahaie, Constantin and Parkes, [[https://ijcai.org/proceedings/2005/191][More on the
+  Power of Demand Queries in Combinatorial Auctions]], IJCAI proceedings
+  abstract via screen 12. Learning atomic languages including XOR via
+  the price-based elicitation framework. No verdict on value-only
+  lower bounds elsewhere in the text.
+- Abstract/metadata only. Bshouty et al., [[https://doi.org/10.1137/S0097539794274246][Exact Learning of Discretized
+  Geometric Concepts]], published SIAM abstract indexed in screen 5.
+  Identifying unions of grid boxes using membership and equivalence
+  probes is a nearby task. Equivalence counterexamples are extra input.
+
+* Transfer tests (our deductions)
+:PROPERTIES:
+:ID: org:01a27c93-5f80-7252-89a3-8d28ef7f3f3c
+:ADDED: [2026-12-15 Tue 18:59]
+:END:
+1. A single alternative is an atomic bid for x units of one good and
+   y of a second. Take their maximum subject to free disposal. By
+   discarding dominated duplicates and retaining the strict generators
+   from C1700 the irredundant count is exactly H−1. One may encode each
+   coordinate as a prefix of distinct goods. An arbitrary bundle decodes
+   to its vector of longest initial prefixes. Every bid is itself a
+   product of prefixes, so arbitrary Boolean membership queries on the
+   encoded valuation cost one budget query each. The arbitrary Boolean
+   class in the other direction requires unbounded dimension. Treat
+   the XOR representation and value-preserving deletion as prior.
+2. For two chains C1700 avoids an equivalence oracle. Given the current
+   partial maximum after peeling, every discrepancy lies in the residual
+   downset. A positive maximal query there is a counterexample. Two
+   newly exposed maxima per peel and the disjoint-area charge bound
+   the total effort. The score-only result can therefore be positioned
+   as query-efficient exact elicitation of sparse XOR valuations on two
+   types of goods with multiple integer units. A winning load is a
+   contained atomic maximizer. The price-based demand comparison
+   cannot silently stand in for this oracle.
+3. On the Boolean box all scores one specialize to monotone disjunctive
+   normal form with at most t=K−1 terms of unbounded width. For a
+   nonempty set with j omitted coordinates, the old necessary design
+   with j+1 allowed terms and width n−j forces that very query,
+   since its prescribed zeros and ones cover all coordinates.
+   This supplies the layers j<t (the top query follows directly).
+   It does not supply the last layer j=t by this substitution.
+   The two functions in C1700's score lower bound force that layer
+   by replacing all immediate upper neighbors by one point, instead
+   of keeping the old terms and adding a term. Conversely top t+1
+   layers realize the sufficient cover-free separation whenever the
+   prescribed disjoint sets fit, apart from the known empty point.
+   The regime is the extreme unrestricted-width end, so do not claim
+   an improvement on sparse bounded-width designs.
+4. One might seek a narrower fixed-query formulation for tied scores.
+   Even a binary family already forces the entire C1700 fixed score
+   lower bound. For witnesses with unrestricted scores, two positive
+   levels suffice to force the stated witness layers. This covers
+   the blocker example regardless of tie priority among blockers.
+
+* Search and gaps
+:PROPERTIES:
+:ID: org:01a27c93-5f7f-7557-83ce-4eb19c6121f6
+:ADDED: [2026-12-15 Tue 18:59]
+:END:
+Web search tool, single query per numbered row, medium response.
+Count is the number of leading returned segments inspected, split
+at the response separator (ten for rows 0–2 and eight thereafter,
+or fewer when exhausted). Includes duplicate hits and any continuation
+fragments. Fields were title or first line and URL, then selected
+abstract snippets for plausible matches. Manual screen for monotone
+function identification from point queries, term-count or width
+dependence, weighted maxima, elicitation and geometric concept learning.
+The screen is bounded and has no citation-count conclusion. Where a
+paper was downloaded the text extraction of that PDF was used.
+The Harvard PDF link for EC 2004 returned HTTP 403, resolved via
+Waterloo. No MathSciNet login, Google Scholar, zbMATH or forward
+citation closure here. The unrestricted-width Boolean subproblem and
+multiple-unit auction vocabulary warrant deeper follow-up. No general
+nonexistence conclusion follows.
+: 0 10 "query complexity" monotone threshold grid functions identify learning minimal points oracle monotone integer functions multiterm
+: 1 10 "learning" monotone "multi-valued" functions membership queries monotone DNF finite lattices exact reconstruction
+: 2 10 "learning" "monotone" "membership queries" product of chains minimal true vectors gorunescu
+: 3 8 "learning" "XOR" bids elicitation value queries hidden monotone valuations bundles exact learning preference
+: 4 8 "Learning" staircase functions value queries exact sparse monotone multidimensional grid terms corners
+: 5 8 "learning" "unions of boxes" membership queries integer grids exact learning corners boxes overlap
+: 6 8 "learning" "monotone" functions "multivalued" Hansel query monotone k valued logic chain reconstruction
+: 7 8 "exact learning" monotone functions posets products of chains membership queries output sensitive monotone dualization lattice oracle learning sparse positive examples
+: 8 8 "XOR" "value queries" exact learning bids elicitation learning XOR bidders representation queries multi-unit auctions support
+: 9 8 "exact learning" "threshold DNF" unions orthants membership queries unate Boolean functions grid corner points
+: 10 8 "learning" "value queries" XOR bids monotone valuations hidden set minimal bundles multi-unit multi-item query complexity learning bidder
+: 11 8 nonadaptive learning monotone DNF with membership queries s terms cover free families minimal unrestricted terms hidden hypergraph nonadaptive lower bound
+: 12 8 "XOR" "value queries" "learning" "support" exponential lower bounds  Lahaie Parkes XOR learning bids powers single-minded bidders
+: 13 8 "learning monotone" "terms" nonadaptive lower bound n choose s unbounded length membership queries DNF
+: 14 8 "Non-adaptive learning of a hidden hypergraph" arxiv cover-free tight learning
+: 15 8 "Applying Learning Algorithms to Preference Elicitation" doi 2004 lahaie
+: 16 3 "membership queries" "product of chains" monotone dualization identification monotone generation lattice query minimal vectors positive examples
+: 17 8 "monotone" "multi-valued" oracle learning membership queries antichain poset unknown minimal elements dualization product chains generation quasi polynomial
+: 18 8 "learning" "monotone DNF" "value queries" XOR minimal bundles multi-unit auction preference elicitation queries independent price valuations
+: 19 5 "multi-unit" "XOR" "exact learning" bidding valuations query complexity multiunit elicitation two goods monotone values
+: 20 8 "XOR" "equivalence queries" membership value-only lower bound number of atomic bids exact learning valuations elicitation Lahaie Parkes
+: 21 8 "multi-item" "value queries" exact learning sparse XOR valuation two goods value query communication complexity auction learning valuation classes
+: 22 8 "CFF" "s−1" "r−1" "non-adaptive" learning hidden hypergraph monotone DNF necessity cover-free lower bound
+: 23 1 site:arxiv.org "Non-Adaptive Learning a Hidden Hipergraph"

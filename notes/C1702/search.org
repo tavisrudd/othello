@@ -1,0 +1,111 @@
+#+title: C1702 • search and access ledger • 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27c96-bf5e-74ad-964c-6b262442901c
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+Zero full texts read end to end. Read depths for promoted records
+in [[file:audit.org][the comparison]] and the two linked subject screens. Counts here are
+for the multiobjective search and citation comparison. Search hits
+are metadata leads unless promoted. No inference from a count alone.
+
+* Citation screens
+:PROPERTIES:
+:ID: org:01a27c96-bf5e-74ad-964c-6b253f327eae
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+On 2026-12-15 used the following independent templates. DOIs below.
+For the preprint use the arXiv identifier on S2. OA resolves to the
+stated ID before the second call. All OA enumerations fit one page.
+
+: https://api.crossref.org/works/{DOI}
+: https://api.openalex.org/works/https://doi.org/{DOI}
+: https://api.openalex.org/works?filter=cites:{W}&per_page=200&select=id,doi,title
+: https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount,citations.title
+: https://api.semanticscholar.org/graph/v1/paper/ARXIV:1512.05207?fields=title,citationCount,citations.title
+
+CR = is-referenced-by-count, OA = cited_by_count / returned count,
+S2 = citationCount / citations length. For OA results length equalled
+meta.count. Count only parsed replies over HTTP 200 with expected
+fields. 404 and 429 are gaps. No citing list inferred from CR.
+
+| set | DOI | OA ID | CR | OA | S2 |
+| A | 10.1007/s10898-014-0205-z | W1974080590 | 66 | 92/88 | 85/85 |
+| A | 10.1007/s00186-023-00841-0 | W4393037560 | 11 | 24/24 | 20/20 |
+| A | 10.48550/arXiv.1512.05207 | W2282876058 | 404 | 10/7 | 429 |
+| B | 10.1145/988772.988800 | W2102399453 | 31 | 105/96 | 113/113 |
+| B | 10.14778/2904483.2904491 | W2193968147 | 22 | 31/30 | 404 |
+| B | 10.1016/j.ejor.2015.03.031 | W2087591761 | 91 | 117/112 | 110/110 |
+
+Screened all returned titles in both services, no missing title.
+Within each set deduplicated by lowercasing and deleting [^a-z0-9].
+Case insensitive Python re.search on the resulting representatives'
+original titles. A 132 titles, 32 matches. B 270 titles, 53 matches.
+These are worklist sizes after imperfect normalization, not unique
+publication counts. Inspected matched titles for exact enumeration
+by constrained optimization, learned valuation functions, hidden
+skyline discovery or exact budgets. Emphasized theorem matches
+and references in the closest papers, not every positive title.
+
+A
+: scalariz|tricriteria|tri.objective|triobjective|number of|bound on|complexity|oracle|search region|enumerat|local upper bound|objective space|pareto front|box decomposition|criterion space|ε.constraint|epsilon.constraint|nondominated set|query
+B
+: quer(y|ies)|elicit|learning.*(preference|auctions|bids|valuation)|XOR|learning.*function|skyline|hidden data|orthants|scalarization|solver calls|enumeration of the nondominated|efficient computation of the search|complexity.*multi.objective
+
+Not exhaustive. OA header excesses of 4, 3, 9, 1 and 5 for rows
+1, 3, 4, 5 and 6 remain unresolved. S2 lacks rows 3 and 5 here.
+Seed versions can split citations. Do not infer closure.
+OA detail query https://api.openalex.org/works/W4288284987 gave
+the indexed abstract. zbMATH DOI checks with curl -G --data-urlencode
+"search_string=doi:{DOI}" https://api.zbmath.org/v1/document/_search
+gave one matching title 1338.90369 for row 1, and an explicit no-results
+JSON on 404 for row 4. No review relied on. No institutional
+MathSciNet access. Automated Google Scholar not covered.
+
+* Search-engine screen
+:PROPERTIES:
+:ID: org:01a27c96-bf5e-74ad-964c-6b2461279a61
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+One web.run long-response query per line, in numbered order.
+Counts are returned text segments split on a standalone separator
+of eight or more hyphens, then number of leading segments inspected.
+Segments can contain several snippets or continuation text.
+Examined first line (title or extract and locator when shown), then
+selected matched snippets. Manual screen for exact Pareto enumeration,
+subproblem counts, oracle feedback, elicitation, and sharp adaptive
+or nonadaptive query costs. Deprioritized approximation, continuous
+optimization and implementation reports without a relevant theorem.
+Individual results outside the leading slice were sometimes used to
+locate a copy or DOI. No claim about the uninspected tail.
+
+: 0 13 8 triobjective integer programming exact "2n" scalarizations enumeration bounds nondominated points 2N+1
+: 1 17 8 "scalarizations" "2N" tricriteria discrete optimization linear number objective space search local upper bounds Pareto
+: 2 11 8 Pareto front enumeration oracle calls "2k" epsilon constraint three objectives number subproblems lower bound
+: 3 18 6 "tricriteria" "scalarizations" 2| nondominated points improved bound Klamroth  epsilon constraint redundant
+: 4 13 6 "number of" "scalarizations" multiobjective discrete optimization lower bound local upper bounds epsilon Klamroth Klamroth redundant solvers improved 2025
+: 5 1 1 site:arxiv.org enumerate Pareto front multiobjective discrete optimization oracle calls scalarizations search region redundancy Klamroth Lacour
+: 6 18 5 "Pareto front" Ehlers efficient enumeration oracle co-pareto points calls exact complexity
+: 7 6 5 "2N + 1" "triobjective" scalarizations augmented epsilon constraint algorithm bounds "2N" nondominated points
+: 8 5 5 "solver calls" "tri-objective" upper bound "scalarizations" Tamby Vanderpooten enumeration lexicographic 2025 2026
+: 9 15 5 "oracle" pareto enumeration optimal number weighted constrained solver calls multiobjective discrete optimization "local upper bounds"
+: 10 17 5 learning "Pareto front" "co-Pareto" Ehlers oracle queries improved algorithm dense fronts monotone enumeration
+: 11 16 5 "Pareto" "oracle calls" front enumeration monotone functions minimization Ehlers improved upper bounds output-sensitive 2025
+: 12 7 5 "scalarizations" "2|ZN|" epsilon constraint tricriteria Dächert improvements "upper bound" nondominated lookup exact 2N−1
+: 13 11 5 "learning" "XOR" multi-unit valuation value queries monotone elicitation k demand price budget reconstruction learning monotone functions sparse bids
+: 14 11 4 "Computing the Complete Pareto Front" Ehlers DOI arxiv FMCAD journal
+: 15 9 4 "Efficient Colored Orthogonal Range Counting" maximal orthants Kaplan pdf Theorem
+: 16 13 4 "A linear bound on the number" 2|ZN|−1 Dächert eps-constraint 2|N| correct erratum 2015 new upper number solver calls
+: 17 5 5 "Learning Pareto Front From Membership Queries" bound learning Pareto front oracle dimension
+: 18 14 5 "number of" "local upper bounds" "solver calls" Tamby non redundant epsilon constraint optimization upper bound p solver calls 2n
+: 19 15 5 "search zones" "number of subproblems" Tamby Vanderpooten bound scalarizations nondominated |U(N)| efficiency Pareto enumeration minimum
+: 20 10 5 "local upper bounds" "scalarizations" optimality minimum number calls constrained objectives Dächert 2026 enumeration Pareto box algorithms
+: 21 16 5 "multiobjective" "oracle complexity" enumeration Pareto optimal points boxes lexicographic minimization lower bounds epsilon constraint exact enumeration query complexity 2025
+: 22 13 3 "Learning the Valuations of a k-demand Agent" valuation queries sparse single minded XOR
+: 23 11 3 "Learning Strong Substitutes Demand" "queries" two goods bids super bids oracle query bounds
+: 24 10 3 "Enumeration of the nondominated set" "Tamby" upper bound number optimization problems solver calls scalarizations
+: 25 18 4 "monotone" "queries" maximal empty orthants query complexity oracle learning monotone integer function maximal false points product chains
+: 26 13 4 "query complexity" "XOR valuations" learning exact value queries number bids valuation classes bundle oracle
+: 27 12 4 "Learning" "monotone" membership queries maximal true minimal false vectors number queries discrete monotone functions chain products sparse thresholds multi-valued
+: 28 11 4 "Enumeration" "Pareto front" constrained optimization oracle query complexity orthant output sensitive maximal empty points exact calls epsilon constraint lower bound
