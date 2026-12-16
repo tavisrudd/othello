@@ -118,7 +118,8 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "Arithmetic.IntegralImage", "PaperFacing.Lift",
             "GroupTheory.RelativeIndex", "Arithmetic.PowerQuotient",
             "Cohomology.Denominators", "PaperFacing.Division", "PaperFacing.Degree",
-            "GroupTheory.IndexExample")]:
+            "GroupTheory.IndexExample", "GroupTheory.Stabilizer",
+            "Cohomology.ContinuousDivision", "PaperFacing.Realization", "PaperFacing.Sharp")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -278,7 +279,7 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
 # inside each named proof by unique boundaries, never by mutable line offsets.
 PASSAGES = {
     "thm:cofinite": (r"\emph{The two classes.}", "Simplicity now gives all translations."),
-    "thm:division-degree": (r"\(b_i\) for the \(y_i\). We claim", r"where normality of \(C\) gives the last divisibility."),
+    "thm:division-degree": (r"\(b_i\) for the \(y_i\). We claim", "gives integral cocycles there."),
 }
 INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"]}
 
@@ -323,7 +324,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     if [r["manuscript_label"] for r in rows] != list(PASSAGES):
         fail("the two selected manuscript labels must each occur once, in order")
     # Register the shared restriction step once. Keep the one-copy
-    # translation theorem separate from the joint image and degree bound.
+    # translation theorem separate from the joint image, degree bound and field construction.
     for row in rows:
         label = row["manuscript_label"]
         if row["coverage"] != "fragment":
@@ -337,7 +338,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
         prefixes = (("Translations.",) if label == "thm:cofinite" else
                     ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift.",
                      "RelativeIndex.", "PowerQuotient.", "Denominators.", "Division.", "Degree.",
-                     "IndexExample."))
+                     "IndexExample.", "Stabilizer.", "ContinuousDivision.", "Realization.", "Sharp."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):

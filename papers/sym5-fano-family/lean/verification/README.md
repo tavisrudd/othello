@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The order of the two power quotients divides the field degree. | Arithmetic and comparison inputs, identification of the lattice index and the converse construction. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree for dividing the selected pair. | Arithmetic and comparison inputs, identification of the lattice index and the exclusion of additional integral directions. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -91,9 +91,35 @@ of W as (ℓ^(a₁ + a₂))^d. A zero exponent gives a trivial quotient in
 that coordinate. The index of the fixing subgroup equals [K : ℚ] by
 `IntermediateField.finrank_eq_fixingSubgroup_index`. With d = 6 this
 gives both divisibility and a lower bound once the paper’s lattice
-index s is identified with ℓ^(a₁ + a₂). The choice of adapted basis and this identification remain
-external. Constructing a field of exactly that degree and identifying its
-integral classes require the later argument outside this passage.
+index s is identified with ℓ^(a₁ + a₂). The choice of adapted basis and
+this identification remain external.
+
+## Attaining the degree for the chosen pair
+
+Start with `Sharp.sharp_degree`. It produces a finite intermediate field K
+whose degree divides that of every finite intermediate field L admitting
+integral representatives for the divided pair. All fields here lie in
+the same ambient Galois extension.
+
+The common zero stabilizer consists of g for which b(g) and c(g)
+vanish modulo the respective powers of ℓ. By the cocycle law, two
+elements x,y have the same residue pair exactly when x⁻¹y lies in
+this subgroup. `Stabilizer.cosets` therefore gives a bijection of its
+left cosets with W, using the simultaneous attainment already proved
+on C. No normality of the stabilizer is needed.
+
+In `Realization.exists_field`, simultaneous surjectivity on the ambient
+group already suffices. A surjective continuous cocycle exhibits T as
+a compact image. Multiplication by each power of ℓ is then a closed
+embedding since T is free and Hausdorff. This makes the common zero
+stabilizer closed and gives a continuous inverse on each power image.
+
+The fixed field of the stabilizer has degree s⁶ in rank six. The predicate
+`Realization.Divided` records both a continuous integral cocycle with the
+pointwise division identity and equality in rational cohomology. The audited passage ends at “gives
+integral cocycles there.” The next sentence on the same line excludes
+additional integral directions. That final step remains outside the
+correspondence.
 
 ## Read a comparison
 

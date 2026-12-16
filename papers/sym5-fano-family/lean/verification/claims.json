@@ -13,7 +13,11 @@
     "TavisRudd.Papers.Sym5FanoFamily.Cohomology.Denominators",
     "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Division",
     "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Degree",
-    "TavisRudd.Papers.Sym5FanoFamily.GroupTheory.IndexExample"
+    "TavisRudd.Papers.Sym5FanoFamily.GroupTheory.IndexExample",
+    "TavisRudd.Papers.Sym5FanoFamily.GroupTheory.Stabilizer",
+    "TavisRudd.Papers.Sym5FanoFamily.Cohomology.ContinuousDivision",
+    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Realization",
+    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Sharp"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoFamily.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoFamily",
@@ -50,6 +54,13 @@
         "thm:cofinite"
       ],
       "declarations": [
+        "TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree",
+        "TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field",
+        "TavisRudd.Papers.Sym5FanoFamily.Realization.Divided",
+        "TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.exists_divided",
+        "TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.integral",
+        "TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.power_embedding",
+        "TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.closed",
         "TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent",
         "TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd",
         "TavisRudd.Papers.Sym5FanoFamily.Division.index_dvd",
@@ -81,18 +92,24 @@
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel",
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing",
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.index",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.cosets",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.pair",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.single",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.fiber_iff",
+        "TavisRudd.Papers.Sym5FanoFamily.Stabilizer.zero_iff",
         "TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer"
       ],
-      "objects": "Theorem 1.2, the integral image and the necessary field degree. In the paper C is the kernel of the full elliptic Tate action. Lean uses H for the subgroup fixing K, whereas the paper writes H for Gℚ/C. The integral cocycles b,c in T reduce on C to residual cocycles in M = T/ℓT. For exponents a₁,a₂ ≥ 0, put W = T/ℓ^{a₁}T × T/ℓ^{a₂}T. Write s for the paper’s lattice index.",
-      "hypotheses": "Use an odd prime ℓ, a Galois extension Ω/ℚ and a finite intermediate field K. Put G = Gal(Ω/ℚ) and H = Gal(Ω/K). Supply a continuous homomorphism q from G to a group with T₁ topology. Its kernel C acts trivially on T and M. Take T free of rank six over ℤ_ℓ with Hausdorff topology and continuous scalar multiplication. Assume M irreducible over 𝔽_ℓ. Supply z acting by −1 on M with q(z) commuting with q(G), and a group element with a one-dimensional fixed space on M given by a specified nonzero vector. Assume b,c continuous and supply an additive equivalence T/ℓT ≃ M carrying their reductions on C to residual cocycles with independent cohomology classes. Give an equivariant additive embedding j : T → V into a rational representation such that a power of ℓ carries each vector of V into j(T). Each divided class over H must have an integral representative in ordinary group cohomology. Supply s = ℓ^(a₁ + a₂).",
+      "objects": "Theorem 1.2, the integral image, necessary field degree and attainment for the two chosen directions. In the paper C is the kernel of the full elliptic Tate action. Lean uses H for the subgroup fixing K, whereas the paper writes H for Gℚ/C. The integral cocycles b,c in T reduce on C to residual cocycles in M = T/ℓT. For exponents a₁,a₂ ≥ 0, put W = T/ℓ^{a₁}T × T/ℓ^{a₂}T. Write s for the paper’s lattice index.",
+      "hypotheses": "Use an odd prime ℓ, an ambient Galois extension Ω/ℚ and G = Gal(Ω/ℚ). Supply a continuous homomorphism q from G to a group with T₁ topology. Its kernel C acts trivially on T and M. Take T free of rank six over ℤ_ℓ with Hausdorff topology and continuous scalar multiplication. Assume M irreducible over 𝔽_ℓ. Supply z acting by −1 on M with q(z) commuting with q(G), and a group element with a one-dimensional fixed space on M given by a specified nonzero vector. Assume b,c continuous and supply an additive equivalence T/ℓT ≃ M carrying their reductions on C to residual cocycles with independent cohomology classes. Give an equivariant additive embedding j : T → V into a rational representation such that a power of ℓ carries each vector of V into j(T). Supply s = ℓ^(a₁ + a₂). For a competing finite intermediate field L, the divisibility assertion assumes that both divided classes over Gal(Ω/L) have integral representatives in ordinary group cohomology. Constructing the attaining field needs no such input.",
       "conclusion": "The paper deduces the full integral image T². It then proves divisibility of the field degree by s⁶ and constructs a field of that degree realizing precisely the prescribed lattice of index s.",
-      "lean_conclusion": "The two cocycles give the full integral image T² on C. The degree theorem derives both s⁶ ∣ [K:ℚ] and s⁶ ≤ [K:ℚ]. Neither exponent is required to be positive. K/ℚ need not be Galois.",
-      "proof_route": "The paper separates a proper submodule of M² by a scalar combination using semisimplicity and Schur’s lemma. An equivariant map preserves the fixed line. Its scalar there extends to all of M by irreducibility. Take f to be the restriction of the second residual cocycle and h the restriction of the first. Conjugation acts simultaneously on both values. The single-copy argument makes f surjective because the second class is nonzero. If ker f lies in ker h, then h factors through f by an equivariant endomorphism, hence h = c f. The restriction lemma forces the same scalar relation between the two classes, contradicting independence. Otherwise h(ker f) is nonzero and stable, hence all of M. This gives joint surjectivity. The diagonal illustrates why separate surjectivity does not suffice.\n\nThe kernel of the continuous map q is closed in the compact Galois group. The two integral cocycles restrict to one continuous additive homomorphism into T². The image is compact, hence closed. Density of the integers in ℤ_ℓ gives stability under ℓ-adic scalars. The comparison on the kernel gives joint attainment modulo ℓ, and Nakayama’s lemma gives the full integral image.\n\nOver H, subtracting an integral representative gives a rational coboundary. Every element of C fixes every rational vector by clearing a power of ℓ. Hence both power reductions vanish on C ∩ H. The order of W divides [C:C ∩ H] = [C ⊔ H:H], which divides [G:H] by normality of C. A free basis gives |W| = (ℓ^(a₁ + a₂))⁶. The index of the fixing subgroup is the actual field degree.",
-      "cautions": "The arithmetic construction of q, the representation and topology inputs, the central lift, the transvection with a single Jordan block, residual independence and comparison with continuous cohomology remain external. No simplicity of M² is assumed. The integral cocycles, the identification of the quotient and agreement on ker q are supplied. The arithmetic choice of lattice bases and identification of the paper’s index with ℓ^(a₁ + a₂) remain external. The converse construction of a field realizing the prescribed lattice is outside this passage. IndexExample.nonnormal_stabilizer is a separate control for the normality condition.",
+      "lean_conclusion": "The two cocycles give the full integral image T² on C. There exists a finite intermediate field K of degree s⁶ whose fixing subgroup is the common zero stabilizer. Both divided restrictions have continuous integral cocycle representatives with pointwise division identities and the required rational class equalities. For every competing L as above, s⁶ divides [L:ℚ] and s⁶ ≤ [L:ℚ]. Neither field needs to be Galois over ℚ. Either exponent may be zero.",
+      "proof_route": "The paper separates a proper submodule of M² by a scalar combination using semisimplicity and Schur’s lemma. An equivariant map preserves the fixed line. Its scalar there extends to all of M by irreducibility. Take f to be the restriction of the second residual cocycle and h the restriction of the first. Conjugation acts simultaneously on both values. The single-copy argument makes f surjective because the second class is nonzero. If ker f lies in ker h, then h factors through f by an equivariant endomorphism, hence h = c f. The restriction lemma forces the same scalar relation between the two classes, contradicting independence. Otherwise h(ker f) is nonzero and stable, hence all of M. This gives joint surjectivity. The diagonal illustrates why separate surjectivity does not suffice.\n\nThe kernel of the continuous map q is closed in the compact Galois group. The two integral cocycles restrict to one continuous additive homomorphism into T². The image is compact, hence closed. Density of the integers in ℤ_ℓ gives stability under ℓ-adic scalars. The comparison on the kernel gives joint attainment modulo ℓ, and Nakayama’s lemma gives the full integral image.\n\nOver the fixing subgroup H of a competing field, subtracting an integral representative gives a rational coboundary. Every element of C fixes every rational vector by clearing a power of ℓ. Hence both power reductions vanish on C ∩ H. The order of W divides [C:C ∩ H] = [C ⊔ H:H], which divides [G:H] by normality of C. A free basis gives |W| = (ℓ^(a₁ + a₂))⁶. The index of that fixing subgroup is the actual field degree.\n\nFor attainment, the cocycle law identifies left cosets of the common zero stabilizer with W. The orbit map is onto because translations on C attain every pair. One surjective continuous cocycle makes T compact. Multiplication by each power of ℓ is a closed embedding, so the stabilizer is closed. Its fixed field has the required degree. Inverting each embedding on its image gives continuous divided representatives. Cancelling the power proves the cocycle identity and applying the coefficient map gives the class equality.",
+      "cautions": "The arithmetic construction of q, the representation and topology inputs, the central lift, the transvection with a single Jordan block, residual independence and comparison with continuous cohomology remain external. No simplicity of M² is assumed. The integral cocycles, the identification of the quotient and agreement on ker q are supplied. The arithmetic choice of lattice bases and identification of the paper’s index with ℓ^(a₁ + a₂) remain external. The proof passage ends after constructing the two integral representatives. Excluding additional integral directions on that field remains external. IndexExample.nonnormal_stabilizer is a separate control for the normality condition.",
       "statement_digest": "d35a7a0671627faa95149ea9d516a330eccd6e1f8e856c6dcca4d511ce20b6ca",
-      "passage_digest": "edfb3287746f767c6fcefd0b1675e1034cf1fcccfac8601833e2abf1ddbf9353",
+      "passage_digest": "4abe08751f725bb451dc4a70cca5f64cbda4d4e57cb7895bda01becaea8962f8",
       "context_digest": "a3578b38c44127ecf0a0ed05ac63a7acc516992bc7fd424c0382c6b8e31eba6a",
-      "terminal_digest": "f6d117ed4dc9eb5b2c7f8c76c71403ddaac7de71378fa60108c0d744a4286885"
+      "terminal_digest": "466d9a6299528a3b84e8f82879d347861610367f5a5c8899706981aac4cbb0a1"
     }
   ]
 }

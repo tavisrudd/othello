@@ -17,7 +17,8 @@ class Correspondence(unittest.TestCase):
         self.data = json.loads(audit.CLAIMS.read_text())
         (self.restriction, self.translations, self.separation, self.joint,
          self.integral_image, self.lift, self.relative_index, self.power_quotient,
-         self.denominators, self.division, self.degree, self.control) = (
+         self.denominators, self.division, self.degree, self.control,
+         self.stabilizer, self.continuous_division, self.realization, self.sharp) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -84,7 +85,8 @@ class Correspondence(unittest.TestCase):
         data["claims"][1]["coverage"] = "complete"
         self.check({audit.CLAIMS: json.dumps(data)}, error="proof fragment")
         for part in ("Joint", "Separation", "IntegralImage", "Lift",
-                     "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample"):
+                     "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample",
+                     "Stabilizer", "ContinuousDivision", "Realization", "Sharp"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -138,6 +140,49 @@ class Correspondence(unittest.TestCase):
                 ("(hspan : ∀ w : V, ∃ m : ℕ", "(hspan : ∃ w : V, ∃ m : ℕ")]:
             with self.subTest(hypothesis=before):
                 self.reject(self.denominators, before, after, "terminal_digest")
+
+    def test_field_passage_boundary(self):
+        self.reject(audit.MANUSCRIPT, r"The translations from \(C\) act transitively.",
+                    "The translations may have several orbits.", "passage_digest")
+        self.reject(audit.MANUSCRIPT, "gives integral cocycles there.",
+                    "gives rational cocycles there.", "ambiguous passage")
+        # The proof continues on the very same line, outside this correspondence.
+        marker = "gives integral cocycles there. Any additional integral direction"
+        text = audit.MANUSCRIPT.read_text()
+        self.assertIn(marker, text)
+        self.check({audit.MANUSCRIPT: text.replace(marker, "gives integral cocycles there. Outside")})
+
+    def test_degree_continuity(self):
+        self.reject(self.degree, "(hb : Continuous b)", "(hb : True)", "terminal_digest")
+        self.reject(self.degree, "(hc : Continuous c)", "(hc : True)", "terminal_digest")
+
+    def test_continuous_division(self):
+        for source in (self.continuous_division, self.realization):
+            self.reject(source, "Continuous (fun h : H => (u h : T)) ∧", "True ∧",
+                        "terminal_digest")
+        self.reject(self.continuous_division, "[CompactSpace T]", "[T1Space T]", "terminal_digest")
+        self.reject(self.sharp, "(hc : Continuous c)", "(hc : True)", "terminal_digest")
+        self.reject(self.realization, "K.fixingSubgroup = Stabilizer.pair b c a d",
+                    "K.fixingSubgroup ≤ Stabilizer.pair b c a d", "terminal_digest")
+
+    def test_sharp_degree(self):
+        for before, after in [
+                ("Module.finrank ℚ K = index ^ 6", "Module.finrank ℚ K ≤ index ^ 6"),
+                ("Divided K.fixingSubgroup j hj d c", "IntegralOver K.fixingSubgroup j hj d c"),
+                ("Module.finrank ℚ K ∣ Module.finrank ℚ L",
+                 "Module.finrank ℚ L ∣ Module.finrank ℚ K")]:
+            with self.subTest(statement=before):
+                self.reject(self.sharp, before, after, "terminal_digest")
+
+    def test_stabilizer(self):
+        for before, after in [
+                ("b (x⁻¹ * y)", "b (x * y⁻¹)"),
+                ("single b a ⊓ single c d", "single b a ⊓ single c a"),
+                ("G ⧸ pair b c a d", "G ⧸ pair b c a a"),
+                ("(pair b c a d).index = (p ^ (a + d)) ^ r",
+                 "(pair b c a d).index = (p ^ (a + a)) ^ r")]:
+            with self.subTest(coset=before):
+                self.reject(self.stabilizer, before, after, "terminal_digest")
 
     def test_degree_bound(self):
         self.reject(audit.MANUSCRIPT, "s^6=|W|", "s^5=|W|", "passage_digest")
