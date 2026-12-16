@@ -1,0 +1,138 @@
+#+title: C1722 | Integral projection to the conductor line
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27d2d-3ac9-728e-b264-75678ea0e863
+:ADDED: [2026-12-15 Tue 21:47]
+:END:
+
+Keep [[file:newvector.org][the model and notation]], assume t has order seven modulo
+29 and use the tempered pair at the type place. In a sum of
+copies of the same odd representation, with any stable lattice
+L over a 29-adic coefficient ring containing the parameters,
+\[
+ L^{K_{1,7}(m)}=\bigoplus_{\lambda_1\le m-6}
+               T^-_\lambda L^{K_{1,7}(6)},\qquad m\ge6.
+\]
+All partitions here have at most six nonzero parts. A stable
+lattice may be obtained by intersecting the fixed characteristic
+zero summand with integral functions on the smooth tower.
+The statement applies to this intersection even with other
+congruent systems in the ambient space. It does not assert
+a decomposition of the ambient lattice by eigensystem.
+
+In particular the ideal of values of any integral diagonal
+period on an even spherical eigenvector paired against all
+K-fixed vectors in L is exactly its ideal at the new level.
+Indeed the even Hecke eigenvalues are integral on a stable
+spherical lattice and the central character on t is a unit.
+Use the translation and adjunction in [[file:newvector.org][the period test]].
+This is an equality for the same functional evaluated on tower
+vectors. Any extra level-dependent volume, norm or projection in
+a geometric comparison must be accounted for separately.
+
+* A compact test in the dual
+:PROPERTIES:
+:ID: org:01a27d2d-3ac9-728e-b264-75666b198468
+:ADDED: [2026-12-15 Tue 21:47]
+:END:
+
+Write \(T^\pm_j\) for the partition with j ones. Put
+\[
+ D_r=\sum_{j=0}^6 c_j T^-_j,\qquad
+ c_0=1,\quad c_{l+1}=-r t^lc_l\quad(0\le l<6).
+\]
+On H the restriction of \(D_r W\) is supported on UK with
+value \(\psi(u)\) at uk. To check this, right K-invariance
+and the simple root characters force any relevant diagonal
+\(\mu\) to be dominant. The right cosets in the j-th sum
+are represented by \(u a_{-1_I}\), with \(|I|=j\) and free
+entries \(u_{ik}\in t^{-1}O/O\) for \(i\in I,\ k\notin I,\ i<k\),
+all other off-diagonal entries zero. Indeed these are the
+subspaces of \(t^{-1}O^6/O^6\) obtained from column echelon
+form, with pivots in rows **outside** I if applied to the
+annihilator.
+
+Correction to the parametrization is important for the sign
+of the powers. A superlattice has columns
+\(t^{-1}(e_k+\sum x_{ik}e_i)\) at pivots \(k\in I\), and
+ordinary columns elsewhere. Thus for the negative sum the
+actual representatives \(u a_{-1_I}\) have
+\(u_{ik}\in O/tO\) for \(i\notin I,\ k\in I,\ i<k\).
+For these representatives the simple characters are trivial
+by dominance. Only \(\mu-1_I=(b',0,\ldots,0)\) with \(b'\ge0\)
+can contribute. At zero only the identity occurs. Otherwise
+\(\mu=(b,1^l,0^{5-l})\) with \(b\ge1\), and the two choices
+of I are rows 2 through \(l+1\), or rows 1 through \(l+1\).
+They have respectively \(t^l\) and 1 representatives, giving
+\(c_l t^l r^b+c_{l+1}r^{b-1}\). This vanishes with
+\(c_{l+1}=-rt^l c_l\).
+
+* Pairing and integral operators
+:PROPERTIES:
+:ID: org:01a27d2d-3ac9-728e-b264-756503d0dc45
+:ADDED: [2026-12-15 Tue 21:47]
+:END:
+
+Take the dual newvector \(W'\) for the inverse character and
+\(r'=t^{-3}\chi(t)^{-1}\). Use the invariant bilinear pairing
+\[
+ B(V,V')=\int_{U\backslash H} V(h)V'(h)\,dh
+\]
+with UK of volume 1. This is Bernstein's mirabolic pairing,
+see [[https://arxiv.org/abs/1812.00047v2][Beuzart-Plessis, Theorem 2.8.2]] and the preceding formula,
+using complex conjugation to realize the contragredient of a
+tempered representation. It gives
+\[
+ B(W,W')=\sum_{b\ge0}t^{5b}(rr')^b=(1-t^{-1})^{-1}=\beta,
+ \qquad B(V,D_{r'}W')=V(1)\quad(V\in\pi^K).
+\]
+The first volume is the inverse Borel modulus at the specified
+diagonal. The geometric series is evaluated over the complex
+numbers. Only the resulting algebraic identity is transported
+to the coefficient field.
+
+Let e average over \(K_{1,7}(6)\). Its reduction modulo t
+has a \(\mathrm{GL}_6\) block and unipotent radical, and its
+congruence kernel is pro-t. All finite quotients have order
+prime to 29. Hence e preserves L. By moving the double cosets
+as in [[file:newvector.org][the period test]] and then averaging against the fixed
+dual vector, the operator
+\[
+ \beta\sum_{j=0}^6 c_j(r')\,e T^+_j T^+_\mu
+\]
+sends V to \((T^+_\mu V)(1) W\). It preserves L, since
+\(\beta\) is a unit. This identity on each copy uses only
+group actions and algebraic coefficients, so is independent
+of the choices of Whittaker realizations in a multiplicity space.
+
+* Spherical evaluations still have unit determinant
+:PROPERTIES:
+:ID: org:01a27d2d-3ac9-728e-b264-7564a886d5b4
+:ADDED: [2026-12-15 Tue 21:47]
+:END:
+
+For \(\mu\) in the rectangle, \((T^+_\mu V)(1)\) is a linear
+combination of \(V(a_\nu)\) for partitions of equal weight
+dominated by \(\mu\). Indeed the upper triangular Iwasawa
+representative is integral, the simple characters force
+dominance, and the minors on the last i rows and columns
+have valuation at least the sum of the smallest i elementary
+divisors. At equality of partitions write the representative
+as \(u a_\mu\). Replacing the first row in each trailing
+principal minor by any earlier row forces \(u\in U(O)\).
+Conversely every such u occurs, all characters are trivial
+and the number of distinct cosets is
+\[
+ [U(O):U(O)\cap a_\mu K a_{-\mu}]
+      =t^{\sum_{i<j}(\mu_i-\mu_j)}.
+\]
+Thus the change of evaluations is triangular within each
+weight with unit diagonal entries. Its product with the
+evaluation matrix in [[file:newvector.org][the oldform proof]] is invertible over
+the integers of the coefficient field. Inverting recovers
+each coefficient times W inside L by integral operators.
+For multiplicities this recovers the entire coefficient
+vector in the new space. The reverse inclusion follows
+from stability under the sums. This proves the formula.
