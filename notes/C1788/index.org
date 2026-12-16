@@ -106,3 +106,38 @@ Timeline and evidence (2026 throughout)
   22666173, 24798578, 25143543 confirmed dates. Appending /versions/latest
   for the latter four returned 25025396, 25024550 (both Dec 9), 24798578
   and 25143543 respectively. Use the September PDFs for stable numbering.
+
+** Mathematical additions, 2026-12-16
+:PROPERTIES:
+:ID: org:01a280a6-bcfc-72d0-adff-6026f6b995d4
+:ADDED: [2026-12-16 Wed 13:59]
+:END:
+The [[file:2026-12-16-drafts.org][revised emails]] use these gifts in place of a second citation
+topic for He. Optional to share. The path construction is private,
+outside the September priority claim. No external delivery.
+No new literature claim or full-text read. Same R, P and H pins
+above plus H Theorem 1 lines 124–144 and P 146–161 (partial passages).
+Keep the C1786 weight classification separate.
+
+Prakash. Specialize [[file:../C1776/2026-12-16-equality.org][C1776]] (38692917a, lines 182–211) to t=3,
+choosing the same symmetric four nodes on each line. No rescaling
+is required. In order −1,0,1,2 the weights (−1,3,−3,1)/6 have
+moments 0,0,0,1. Incident weights at 1 and 0 cancel. Only adjacent
+lines intersect, and each retains at least two points. Hence all
+slopes are independent even for p=5. The trilinear form on three
+affine inputs is the sum of products of corresponding slopes. Its
+radical is precisely the constants. No weight-one check annihilates
+the constants and a difference on two sites separates affine values,
+giving d_Z=2. This also covers k=1 using the intact four nodes.
+
+He. R Proposition 1.2 uses v=a1+u with sum u=0 in characteristic p,
+so sum v=0 and u₀=v₀−a. In the second sheet the shift is u₀,
+not v₀ for a general affine input. Thus the full words are
+(v,v+b1) with sum v=0 and b arbitrary (choose a=v₀−b).
+For b nonzero weight is at least p. For b=0 the nonconstant minimum
+is four by a difference of two unit vectors. For the path take k=p−1.
+The first coordinate minus one has weight three. A word supported on
+one or two sites would yield a singleton by multiplying by an affine
+separator, contradicting the full-support quadratic relation. Thus
+d_X=3 with the same p,N,Kτ,d_Z. Both tensor and distances checked
+symbolically. No assertion about optimality or historical firstness.
