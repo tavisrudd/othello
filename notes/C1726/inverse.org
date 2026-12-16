@@ -1,0 +1,125 @@
+#+title: C1726 • Gaussian contrasts from one scalar law • 2026-12-15 • private
+
+* Model and revised scope
+:PROPERTIES:
+:ID: org:01a27d3a-69dc-7319-8714-83ade2d01f5a
+:ADDED: [2026-12-15 Tue 22:01]
+:END:
+
+Use the explicit statistic, projection and Hessian calculation of
+[[file:../C1724/skewness.org][C1724]]. Let n≥3, m=n−1 and Y be a Gaussian vector with nonsingular
+law on differences. Give the n positions positive weights w summing
+to one. Center Y by its weighted mean and divide by its weighted
+root mean square residual. T is the weighted mean of the cubes
+of the resulting coordinates. Set s_i=√w_i, E=s^⊥ and project
+diag(s)Y orthogonally onto E. The projected Gaussian has mean b
+and positive covariance C. Signed T depends only on its direction.
+
+Require that each singleton and each two-element subset have a
+mass attained by no other subset. The population law of T identifies
+n, the sorted weights and the law of the differences Y_i−Y_n up
+to simultaneous relabeling and one common positive scale. Common
+random offsets are invisible. The weaker separation assumption
+here supersedes the full subset condition in C1724 even when w
+is unknown. Known labeled weights determine the indexing.
+
+* Why invisible collisions elsewhere are harmless
+:PROPERTIES:
+:ID: org:01a27d3a-69dc-7319-8714-83ac6828fcc3
+:ADDED: [2026-12-15 Tue 22:01]
+:END:
+
+For every nonempty proper subset A let p_A=∑_{i∈A}w_i and write
+v_A for the projection of diag(s)1_A onto E. At the critical
+direction u_A=v_A/√(p_A(1−p_A)) the height is
+
+  h(p_A)=(1−2p_A)/√(p_A(1−p_A)).
+
+The singular support of the scalar law is contained in this
+finite list by smooth pushforward at regular values. At a unique
+height the localized Fourier transform has a nonzero term of
+order t^{−(n−2)/2}, by the C1724 stationary phase calculation
+and positivity of the angular density. A localized smooth density
+would have rapid Fourier decay. Thus every required mass occurs
+when we invert h on the observed singular support.
+
+Take the smallest observed mass not expressible as a subset sum
+of already recovered weights. It equals the smallest unrecovered
+weight. Indeed each unrecovered singleton is visible and cannot
+be expressed using earlier weights. Any mass outside the generated
+set must use at least one new weight. Remove all generated sums
+at each stage, including sums whose own heights were invisible.
+Stop at total mass one. The number of steps gives n. This avoids
+counting or resolving any collision among larger subsets.
+
+* A minimal set of amplitude ratios for known weights
+:PROPERTIES:
+:ID: org:01a27d3a-69dc-7319-8714-83abd7973371
+:ADDED: [2026-12-15 Tue 22:01]
+:END:
+
+Fix the weights for this paragraph. Normalize the Gaussian scale
+by det C=1 in orthonormal contrast coordinates. The parameter
+dimension is p=m+m(m+1)/2−1. Only p real ratios of leading
+absolute Fourier amplitudes are needed. First divide out the
+known stationary phase factors given in C1724. The resulting
+numbers are angular densities f(u) up to one common multiplier.
+
+Use both signs of u_i for i=1,…,m and only the positive u_{ij}
+for 1≤i<j≤m. These give p+1 directions and hence p ratios to
+one fixed direction. All are observable, including when n=3,
+where the positive pair is the antipode of the omitted singleton.
+Write Q=C^{-1}, g=Qb. Polar integration gives
+
+  f(u)=D F(uᵀQu,uᵀg),
+  F(a,c)=∫_0^∞ r^{m−1} exp(−ar²/2+cr) dr,
+
+with D positive independent of u. If the observed values are
+f(u)/f(u_0), absorb D/f(u_0)=λ by taking Q'=λ^{−2/m}Q and
+g'=λ^{−1/m}g. Indeed F(ta,√t c)=t^{−m/2}F(a,c).
+
+At each basis direction the antipodal ratio determines c/√a
+by strict monotonicity of F(1,z)/F(1,−z). Either observed value
+then determines a, and hence c. The v_i for i≤m form a basis,
+since the only dependence among all n vectors is their sum.
+Thus g' is known. At a pair direction c is now known, and F(a,c)
+is strictly decreasing in a with negative derivative. One value
+there suffices. Rescaling from unit to v directions and using
+v_{ij}=v_i+v_j recovers all entries of Q' by polarization. Set
+C'=Q'^{-1}, b'=C'g'. Rescale C' to determinant one and b' by
+the square root of the same multiplier. The resulting map from
+ratios is smooth locally, since every scalar inversion has
+nonzero derivative. Convert coordinates back by Z_i/s_i−Z_n/s_n
+for Z the projected vector. No smaller number of continuous real
+coordinates can identify an open p-parameter set, by invariance
+of domain. This cardinality statement counts ratios of population
+amplitudes, not samples, frequencies or ordinary moments.
+
+* A design with optimal mass separation order
+:PROPERTIES:
+:ID: org:01a27d3a-69dc-7319-8714-83aadcb70b09
+:ADDED: [2026-12-15 Tue 22:01]
+:END:
+
+Take a prime n≤P<2n by Bertrand's postulate. Index i=0,…,n−1.
+Set a_i=2Pi+(i² mod P) using least nonnegative residues and
+normalize raw weights 1+a_i/(10P²) to sum one. Each raw weight
+lies in [1,1.2). Singletons and pairs are therefore separated by
+size from each other and from every larger subset. A pair sum of
+the a_i determines i+j by division by 2P and then i²+j² modulo P.
+As P is odd, the two roots of the resulting quadratic determine
+the unordered pair modulo P, hence exactly. Distinct target masses
+are separated from any competing mass by at least
+
+  1/(12nP²) ≥ 1/(48n³).
+
+This is the classical prime-based Sidon construction applied to
+weights. Conversely at least half the weights are ≤2/n. Their
+quadratically many pair sums lie in [0,4/n], forcing a gap of
+order at most n^{−3} for large n. The exponent is sharp even
+allowing unbalanced weights. For the displayed balanced design
+the selected heights have gaps of order at least n^{−3/2} since
+|h'(p)|=1/(2[p(1−p)]^{3/2}) and masses up through pairs are
+O(1/n). For a larger competing mass use the first mass-gap length
+of the interval starting at the pair, still O(1/n). This spacing
+does not bound the sizes of the singular coefficients.
