@@ -19,8 +19,9 @@ largest uniform chromatic threshold. See [[file:audit.org][source scope]].
 
 The two ingredients are an obstruction to coloring the coordinates
 at a vertex, and a decision tree on the ten pairs of five axes.
-This record is self-contained apart from the standard graph edge
-bound, for which an argument is also included.
+Here AFT denotes Agnarsson, Felsner and Trotter (1999), cited
+in [[file:audit.org][the source ledger]]. The proof includes the standard graph edge
+bound.
 
 * Orders and signs
 :PROPERTIES:
@@ -28,20 +29,24 @@ bound, for which an argument is also included.
 :ADDED: [2026-12-15 Tue 20:52]
 :END:
 
-A graph has incidence dimension ≤5 if its vertices have five orders
+Use finite simple graphs. The incidence order has vertices below
+exactly their incident edges and no other strict comparisons. Its
+dimension is at most five if and only if the vertices have five orders
 such that every two appear in both relative orders, and for each
 edge xy every third vertex z comes after both somewhere. Indeed
 restriction of a realizer gives these conditions. Conversely map
 vertices to rank vectors and edges to coordinatewise maxima of
 their ends. These vectors realize the incidence order by dominance,
 since each noncommon endpoint separates an edge from another one.
-Refine ties in each coordinate by a common linear extension.
+For a nonincident vertex z, one endpoint beats z somewhere by
+vertex incomparability, so the edge is not below z either. Refine
+ties in each coordinate by a common linear extension.
 
 Let J(x,y) be the axes where x comes later than y. On a clique,
 the sets J(x,y) at x are pairwise intersecting, by applying the
 outsider condition to an edge between two neighbors. Call a system
 signed if at each vertex its five axes can be colored with two
-colors so that every incident J there sees both colors. Colorings
+colors, both used, so that every incident J there sees both colors. Colorings
 may vary from vertex to vertex.
 
 ** Signed cliques have at most 36 vertices

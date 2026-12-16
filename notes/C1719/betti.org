@@ -1,0 +1,157 @@
+#+title: C1719 • Astra referee report on the Betti transfer • 2026-12-15
+
+Zero external papers read end to end. I consulted no external texts.
+I reviewed C1717/consequences.org against C1715/{constant,parity,algebra}.org
+at 872772c55. I assume the stated graph thresholds, generic deformation
+inequality, generic Scarf resolution and Artinian triangulation theorems.
+I checked the deductions independently of the attribution of the finite
+identity. Oracle complexity, priority and the graph proofs are outside
+this report.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e536569de97e
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The note converts a face extremum into sharp leading coefficients for
+every total quotient Betti number in fixed dimension. The main step
+is to identify a common central face count controlling the upper half
+of the resolution. In five variables the graph theorem then supplies
+all remaining numerical coefficients.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e535e6df22ae
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The finite signed polynomial optimization is useful even where its
+size precludes evaluation. It separates the different powers of n
+and shows why only one optimization matters from the middle onwards.
+In dimension six a graph result determines the quadratic term at
+index two. The cubic terms still need the triple optimum. No claim
+of simultaneous optimality below the middle is required.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e5346a953f51
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+** Reduction with the number of generators fixed
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e53328a346ce
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+After generic deformation, distinct positive ranks replacing mixed
+zeros preserve strict comparisons, incomparability, outsider separation
+and private maxima. Singleton faces survive by minimality. There is
+also a direct check of the Artinian reduction for n≥d. Start with all
+generators made positive and tie-free by refining ranks. For each
+axis in turn retain only that coordinate of its unique highest vertex.
+An earlier pure power cannot win an unprocessed axis while unprocessed
+vertices remain. For a face containing the changed vertex, its join
+can only decrease, all other owners retain their private maxima and
+the changed vertex owns that axis. For a face omitting it, that axis
+still separates it as an outsider. Hence every old nonempty Scarf
+face survives each step, including singletons. This extends the edge
+argument of algebra.org and explains why no additional generators
+are charged. The resulting class is itself allowed over every field.
+
+** Leading count and error
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e532ae8aa45b
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+For v=n−d≥1 the completed Scarf ball has only the d pure boundary
+vertices. Every proper subset of these is a face and their full set
+fails the outsider test. Capping adds exactly one facet. For i≤h
+the mixed count differs from the ball count by at most
+d binom(n−1,i−1), and every rank antichain can be completed.
+In the capped sphere the coefficient a_h differs from the actual
+mixed h-count by O_d(n^{h−1}) uniformly. Earlier terms satisfy that
+bound outright and symmetry controls the later ones except for the
+odd central partner. Substitution of t=1+x gives precisely the two
+binomial weights stated, with only one in even dimension. The
+positive multiplier permits maximization and simultaneous attainment
+for i≥h. At d=6 the weights at indices 3 through 6 are 1,3,3,1.
+
+The signed estimate survives scrutiny. A common tuple of partner
+sets for two centers would split every forbidden axis set by their
+relative orders, since each center is an outsider to each opposite
+edge. The product bound and Hölder cost at most O_d(v^{k−2^{-d}})
+after summing over the fixed families. Minimum support forces pair
+coverage by affinity along a two-weight exchange. Restricting support
+can create edges but this only improves the candidate under the
+bounded optimization. The monotone subsequence argument therefore
+suffices for finiteness. Compact polynomial optimization over rationally
+defined simplices yields an algebraic optimum. Positivity follows
+from one edge. Every positive support vertex used in a minimum-support
+optimum owns both signs somewhere, so rounding and cloning preserve
+incomparability and all desired transversals. The rounding cost and
+the shift from n−d to n are O_d(n^{k−1}). Neither worsens the stated
+error.
+
+** Numerical specialization
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e531f4950416
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+For n>5 and e edges the capped coefficients are
+(1,n−5,e−4n+10,e−4n+10,n−5,1).
+Inverting and removing the closing facet reproduces all five entries.
+The rank purification above realizes e=M(n,5) from an extremal graph,
+and the Scarf graph satisfies the converse incidence bound after
+refining zero ties. The multipliers on e are 1,4,5,2. With 35/72
+these give exactly the four advertised coefficients. Even the balanced
+construction on n−5 sites loses only O(n) against the leading edge
+term, and the upper error O(n^{19/10}) propagates unchanged.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e530aeb16d73
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The order from numerical example to general theorem works well.
+Give the capped coefficient vector beside the finite formula. This
+makes the quotient indexing and the final subtraction visible before
+the reader reaches the general argument.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e52f98548eaa
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+No blocking issue for the asymptotic claims or their attainment.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e52e2acebd6e
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+1. Restrict the opening exact identity to n≥5. At n=4 the complete
+   graph has M=6, witnessed by four orders each putting a different
+   vertex last. The claimed fifth entry is then −1, whereas the
+   Taylor resolution gives zero. At n=5 the five pure powers attain
+   the binomial bounds from Taylor and M=10 by the same order test.
+   This endpoint needs no cap.
+2. Define M as the incidence-poset extremum at first use. Specify
+   n−5 mixed sites in the balanced construction to avoid accidentally
+   counting the completion twice.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d03-ef2c-77df-ad7a-e52d01c78d3c
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+Accept after minor revision. The finite range correction is necessary
+and local. The central transfer, sharp leading constants and uniform
+errors require no change under the declared inputs.

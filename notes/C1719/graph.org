@@ -1,0 +1,197 @@
+#+title: Cold referee report on the five- and six-order graph results
+#+author: Astra
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0ac13ce2c086
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The two notes notes/C1717/five.org and notes/C1717/six.org determine
+the limiting edge densities for simple graphs whose vertex-edge incidence
+posets have dimension at most five or six. They identify the largest
+uniform chromatic thresholds as 36 and 1298. The argument removes few
+edges to make local two-colorings possible, bounds the resulting cliques
+by counting families of subsets, and constructs matching orders with
+independent choices of colorings at different vertices.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0ac07b86662e
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The most useful conceptual point is the equivalence between a finite
+signed clique problem and an asymptotic graph problem in every fixed
+dimension under consideration. The parity bound then accounts for the
+difference between ordinary cliques and arbitrarily large repeated
+classes. Its attainment in dimension six requires an additional
+construction. Neither equality in general nor sharp error terms follow.
+I assess only the two supplied proofs. Priority, the AFT attribution,
+the linked four-order construction and the applications through the
+pair transfer are outside this review.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abfec09c09c
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+** Poset and passage to signed graphs
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abe3ebc026c
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+For distinct vertices, both comparisons occur by restriction of any
+realizer. An outsider incomparable with an edge must follow that edge
+somewhere, hence follows both endpoints there. Conversely each endpoint
+is strictly below the edge maximum in some coordinate by incomparability
+of the two endpoints. For a nonendpoint z the outsider condition gives
+one strict comparison with that maximum and incomparability with an
+endpoint gives the other. For two distinct edges pick an endpoint
+exclusive to each and apply the outsider property in both directions.
+Thus dominance has exactly the required relations, with no collisions.
+A common linear extension used for ties preserves all strict witnesses.
+This also covers isolated vertices and graphs with fewer than three
+vertices.
+
+In the purge, a tuple common to x and z contains neither. In coordinate
+class J, the two edges to the same tuple entry force opposite comparisons
+of x and z inside J, even if xz is absent. Hence at most one center per
+ordered tuple. Minimal obstruction classes form an antichain and the
+initial-segment probabilities give t ≤ b. The minimum class size is at
+most the geometric mean, including zero counts. Summing by Hölder costs
+at most n^(2−1/t) per obstruction, including t=1. Deletions cannot create
+a new obstruction. Constants depend only on d. Every remaining clique
+inherits the local cuts. Merging nonadjacent masses preserves optimality
+by choosing the better endpoint, so the minimum-support argument gives
+the asserted density. Rounding balanced parts costs O_d(1). A balanced
+graph with one more part has a strictly larger quadratic coefficient,
+which proves the converse threshold for all sufficiently large orders.
+
+The lift works because a same-block outsider can be placed after its
+blockmate using one of the two colors that already win against the other
+block. A third block uses the original outsider witness. Opposite orders
+within each block and the original between-block comparisons give vertex
+incomparability. Restriction preserves every required witness.
+
+** Five orders
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abd93537964
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+In a signed clique each comparison has sizes 2 and 3. A won pair cannot
+be the complement of any won triple. In the 2+3 case the won pairs form
+an intersecting subgraph of K_(2,3), hence at most three spokes. Adding
+the two-side when needed preserves intersection and excludes no required
+win. Both orientations of that cut were forbidden as wins. The 1+4 star
+also meets the coding conditions. The distinct even codes number
+1+5·6+5=36.
+
+I recover the branch counts independently. The six-cycle has six singles,
+15−6=9 independent pairs and two alternating triples. Rejecting 12 before
+accepting 13 leaves a path with five singles and one alternating triple.
+Before accepting 23 the rejections 12 and 13 remove opposite cycle
+vertices, leaving two edges with four odd choices. Three rejections give
+18 choices since the isolated 45 fixes parity. The sum is 8+6+4+18=36.
+On C_6 the two branches have 6 and 2 choices, on P_5 they have 5 and 1,
+and on two edges they have 3 and 1. The even P_3 has only two choices
+and neither uses its center. Even P_2 forces the empty set. In each
+terminal case an unasked viable pair survives. It splits every actual
+win because it meets every YES and differs from every tested pair.
+The first separating test supplies exactly the claimed comparison.
+Independently the five-axis families by pair count have multiplicities
+1,10,30,30,5 including ten triangles at size three. The five principal
+families add only odd cases.
+
+** General parity and six orders
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abc834301cb
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+For a nontrivial signed clique each local cut has two nonempty sides.
+Adjoining either separately preserves intersection. The resulting
+extensions for different vertices cannot coincide since they would
+contain complementary wins. In the flip argument any disjoint member
+other than the complement would have a complement strictly above A,
+in V by upward closure and outside U by intersection. Thus the flip
+works and cannot remove a prescribed comparison shared with V. This
+establishes both parities for each vertex. The ordinary membership
+construction also works because only a proper split can branch.
+
+Without singletons, all five-sets are forced and the four-sets are
+determined by the pairs. A triple disjoint from a chosen pair has its
+opposite forced. No two different free partitions conflict. For zero
+through three spokes the numbers of pair graphs are 1,15,60,60 and
+the free counts are 10,6,3,1. Each parity receives
+512+480+240+60=1292. Four spokes give 6·5 even families, five spokes
+give six odd families. A triangle has seven reference triples if it
+contains 1 (six with exactly one other triangle point and one with
+both), three otherwise. Its three pairs therefore give twenty even
+families in total. Principal families contribute six more even cases
+since the singleton and five pairs contribute six and the reference
+triple count is 10 or 4. Totals are 1348 and 1298. On four axes the
+three independent pair orientations split 4+4 and principal families
+have 4 or 2 reference sides, as claimed.
+
+Four accepted spokes in an odd family force the fifth. It cannot have
+been queried, since it would either have been accepted already or ruled
+out the full star. Dropping it preserves all earlier answers, and both
+stars admit the same forced triples. All other paths retain a free
+partition whose two orientations preserve the earlier answers. The
+second completion need not be odd, since it witnesses intersection
+only. This verifies the signing even when unary branches are omitted.
+The coefficients 35/72 and 1297/2596 and exponents 19/10 and 39/20
+follow directly.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abb986b1bf5
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+The five-axis construction provides a useful concrete introduction to
+reserving a split. In a combined treatment I would state the general
+purge and lift together and introduce the two-completion criterion
+before the six-axis count. This helps explain why counting one parity
+alone could never certify attainment.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0abadad29412
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+I found no invalid implication or missing mathematical case in the two
+graph results. Keep the application statements explicitly conditional
+on the separate transfer result in any standalone version.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d03-ef1f-71c9-85cb-0ab9a19261f7
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+1. Specify finite simple graphs and the inclusion convention for the
+   incidence poset. Parallel edges would break the maximum-vector proof.
+2. State that cuts are proper, or take a proper cut for the vacuous
+   one-vertex case. Include the reverse strict comparison for a vertex
+   outside an edge in the order criterion.
+3. Define AFT bibliographically in a standalone version and distinguish
+   actual branching tests from answers forced by parity.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d03-ef1e-7630-9f4d-ae19384cc80e
+:ADDED: [2026-12-15 Tue 21:02]
+:END:
+
+Accept the graph arguments with minor expository revisions. The upper
+bounds, matching constructions and growth estimates survive independent
+reconstruction, and the local signing condition explains exactly why
+the constructions scale. A publication decision would additionally
+require checking the surrounding literature and any imported applications.

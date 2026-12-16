@@ -33,7 +33,7 @@ Adversarial review of the five- and six-order thresholds and Betti transfer
 :ADDED: [2026-12-15 Tue 20:59]
 :END:
 
-Private notes/C1719 and lifecycle paths. Independent referee checks and targeted priority comparison. No manuscript edits.
+Private notes/C1719, corrections to the reviewed private C1717 records and lifecycle paths. Independent referee checks and targeted priority comparison. No manuscript edits.
 
 * TODO Adversarial review of the five- and six-order thresholds and Betti transfer
 :PROPERTIES:

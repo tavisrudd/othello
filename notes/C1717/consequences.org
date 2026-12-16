@@ -9,10 +9,19 @@
 Use quotient indexing throughout. Let β_i(d,n) maximize the ith
 total Betti number of R/I over monomial ideals with n minimal
 generators in d variables over any fixed field. Agnarsson–Felsner–
-Trotter (AFT) §5 equation (8) gives for d=5, with M=M(n,5),
+Trotter (AFT) §5 equation (8) gives for d=5 and n≥5 the following
+identity. Here M=M(n,5) is the largest number of edges of a simple
+graph on n vertices with incidence order of dimension at most five.
 
   (β_1,β_2,β_3,β_4,β_5)
   = (n, M, 4M−10n+20, 5M−15n+30, 2M−6n+11).
+
+At n=5 the five pure powers give the binomial bounds of the Taylor
+resolution and M=10 by putting each vertex last in one order. For
+n<5 use n separate pure powers instead. The corresponding maxima
+are binom(n,i) by the same argument. Using the displayed formula
+with n=4 and M=6 would
+give a negative last entry.
 
 Thus [[file:five.org][the 36-part construction and upper bound]] yield simultaneous
 leading terms for the last four maxima, in units of n²/72,
@@ -20,7 +29,7 @@ leading terms for the last four maxima, in units of n²/72,
   35, 140, 175, 70.
 
 The errors are O(n^{19/10}). One family suffices for these leading
-terms. Use a balanced blow-up and the pure-power completion in
+terms. Use a balanced blow-up and the pure-power completion on n sites in
 [[file:../C1715/algebra.org][C1715]], or take n−5 mixed sites and adjoin five outer powers.
 This answers the leading-order question. Exact finite maxima still
 require M(n,5).
@@ -51,9 +60,11 @@ where b_{d,i}=1 for i≤h and otherwise
 Within i≥h a single family attains all leading coefficients. We
 make no simultaneous assertion for the smaller indices.
 
-Indeed use Bayer–Peeva–Sturmfels (BPS) §5 Corollary 5.3, §6 Lemma
+Indeed use Bayer–Peeva–Sturmfels (BPS, preprint v1) §5 Corollary 5.3, §6 Lemma
 6.1 and the reduction around Corollary 6.2 to maximize on generic
-Artinian ideals. Generic means distinct nonzero exponents in each
+Artinian ideals. In the published version the deformation inequality
+is Corollary 4.4 and the triangulation is Corollary 5.5, in place
+of preprint Corollaries 5.3 and 4.5. Generic means distinct nonzero exponents in each
 variable. By BPS Corollary 3.3 the index i for the quotient counts
 faces with i vertices. One may ensure that the n−d mixed generators
 have all coordinates positive with no ties. In each coordinate
