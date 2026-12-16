@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1753
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -20,6 +20,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → NEXT [2026-12-16 Wed 13:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-16 Wed 14:16]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
