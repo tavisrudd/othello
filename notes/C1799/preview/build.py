@@ -180,6 +180,8 @@ page('',banner,f'''<section class="hero"><div>
 for asset in ['atlas.js', 'data.js', 'atlas.css']:
     (maps/asset).write_bytes((root/'docs'/asset).read_bytes())
 atlas = (root/'docs/index.html').read_text()
+css_version = hashlib.sha256((maps/'atlas.css').read_bytes()).hexdigest()[:12]
+atlas = re.sub(r'href="atlas\.css(?:\?[^"]*)?"', f'href="atlas.css?v={css_version}"', atlas)
 for script in ('atlas.js', 'data.js'):
     version = hashlib.sha256((maps/script).read_bytes()).hexdigest()[:12]
     atlas = re.sub(r'src="' + re.escape(script) + r'(?:\?[^"]*)?"',
