@@ -142,7 +142,7 @@ function createPane(root,api,host){
   const {terms,index,show,declaration}=api;
   function inspect(id){
     api.inspect(id);
-    companion.toggleAttribute('data-featured',hasGuide(id));
+    companion.toggleAttribute('data-featured',hasVisual(id));
   }
   const companion=$('companion'),scroller=$('compScroll');
   // Share the interactive controls and their state across both views.
@@ -207,8 +207,8 @@ function createPane(root,api,host){
     $('locate').title='Find this statement in the paper';
     $('fullProof').hidden=!featured;
     if(featured)$('fullProof').hash=api.chapter;
-    for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'?!claims[id]:btn.dataset.pane==='visual'&&!featured;
-    if(which==='lean'&&!claims[id])which='links';
+    for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'?!claims[id]:btn.dataset.pane==='visual'&&!hasVisual(id);
+    if(which==='lean'&&!claims[id]||which==='visual'&&!hasVisual(id))which='links';
     if(which==='notation'&&mode==='notation')return;
     pane(featured||which==='notation'?which:'links');
   }
@@ -218,9 +218,10 @@ function createPane(root,api,host){
     const cited=new Map();
     for(const [key,node] of sources){
       const context=element('section','','source-context');
-      const [pinpoint,use]=node.detail.split('\n\n');
+      const [pinpoint,use='']=node.detail.split('\n\n');
       context.append(element('small',heading),element('h3',node.title),
-        element('p',pinpoint),element('p',use));
+        element('p',pinpoint));
+      if(use)context.append(element('p',use));
       if(node===sources[0][1])context.append(copy);
       context.append(api.sourceNotes(node));
       renderMathInElement(context,{throwOnError:false});
@@ -367,7 +368,7 @@ function createPane(root,api,host){
   function navigateLink(link){
     const id=link.hash.slice(1);
     if($(id)&&paper.contains($(id))){
-      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,hasGuide(id)?'visual':'links');
+      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,defaultPane(id));
       else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
       else{
         if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
@@ -390,7 +391,7 @@ function createPane(root,api,host){
       if(nodes[key].page)openResult(key,'links');
       else {inspect(key);pane('links')}
       scrollToElement(scroller,$('map'));
-    }else if(hasGuide(keyFor(type)))openResult(keyFor(type),'visual');
+    }else if(hasGuide(keyFor(type)))openResult(keyFor(type),defaultPane(keyFor(type)));
   }
 
   function sync(key){
@@ -487,7 +488,7 @@ for(const el of paper.querySelectorAll('.statement')){
   const key=el.id;
   if(!nodes[key])continue;
   const row=element('div','','jumpbar');
-  const opts=claims[key]?['visual','lean','links']:hasGuide(key)?['visual','links']:['links'];
+  const opts=['visual','lean','links'].filter(t=>t==='links'||(t==='visual'?hasVisual(key):claims[key]));
   for(const type of opts){
     const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage.replaceAll('_',' '),links:'Connections'}[type];
     const btn=element('button',title);
@@ -796,7 +797,8 @@ function binding(e){
   e.preventDefault();
   const id=link.hash.slice(1);
   if(link.dataset.explore){
-    visit(()=>targetPane('visual').openResult(link.dataset.explore,'visual'));
+    const mode=defaultPane(link.dataset.explore);
+    visit(()=>targetPane(mode).openResult(link.dataset.explore,mode));
     return;
   }
   if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
@@ -809,7 +811,7 @@ function binding(e){
     return;
   }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
-    hasGuide(keyFor(id))?'visual':link.closest('.statement h3')?(hasGuide(id)?'visual':'links'):'ref';
+    hasGuide(keyFor(id))?defaultPane(keyFor(id)):link.closest('.statement h3')?(defaultPane(id)):'ref';
   visit(()=>targetPane(type).navigateLink(link));
 }
 desk.addEventListener('click',binding);

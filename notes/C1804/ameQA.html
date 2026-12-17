@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>AME reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/robust-local-unitary-rigidity-of-stabilizer-ame-states/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+for(const width of [1440,375]){
+  const [w,d,q,all]=await load('read/#thm:quantitative-rounding',width);
+  check(all('button[data-pane]').map(b=>b.dataset.pane).join(',')==='links,notation,ref,lean,visual','pane order');
+  const extra=q('.extraPane');
+  if(width===1440){
+    check(q('#companion').dataset.pane==='links'&&extra?.shadowRoot.querySelector('#companion').dataset.pane==='notation','desktop panes');
+    check(Math.abs(extra?.offsetHeight/(q('#sidebar').clientHeight-11)-.2)<.01,'notation height');
+    extra?.shadowRoot.querySelector('.closePane').click();
+  }else check(!extra,'single mobile pane');
+  q('button[data-pane=visual]').click();
+  const {claims,nodes,profile}=JSON.parse(q('#sources').textContent);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===53&&all('#paperText .written').length===46,'paper blocks');
+  check(!q('.katex-error'),'paper math');
+  // Unsupported commands may render as red text inside an otherwise valid formula.
+  check(!q('#paperText .katex-html [style*="color: rgb(204, 0, 0)"]')&&
+    !all('#paperText .katex-html').some(el=>/\\[a-zA-Z]+/.test(el.textContent)),'unrendered command');
+  const used=new Set(all('#paperText [data-symbol]').map(el=>+el.dataset.symbol));
+  const symbols=JSON.parse(q('#notation').textContent);
+  console.log('AUDIT',used.size,symbols.length,all('#paperText [data-symbol]').length,JSON.stringify(symbols.filter((s,i)=>!used.has(i)).map(s=>s.forms[0])).slice(0,220));
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  q('button[data-layout=paper]').click();
+  check(q('#manuscript').offsetWidth>=width-3,'paper only width');
+  q('button[data-layout=side]').click();
+  for(const [key,scene] of Object.entries(profile.visuals)){
+    d.getElementById(key).querySelector('.jumpbar button').click();
+    check(q('#model').offsetWidth&&!q('#formal').offsetWidth,'visual '+scene);
+    for(const slider of all('#choices input')){
+      for(const val of [slider.min,slider.max]){
+        slider.value=val;slider.dispatchEvent(new w.Event('input'));
+        check(slider.isConnected&&q('#caption').textContent&&!q('#model').textContent.includes('NaN'),'slider '+scene);
+      }
+    }
+    if(scene==='cut'){
+      const seen=new Set();
+      for(let i=0;i<6;i++){
+        seen.add(all('.ame-sites [aria-pressed=true]').map(b=>b.textContent).join(','));
+        check(new Set(all('.ame-grid button').map(b=>[...b.querySelectorAll('.observed')].map(t=>t.textContent).join(''))).size===9,'cut');
+        q('#choices button').click();
+      }
+      check(seen.size===6,'all pairs');
+    }
+    if(scene==='match'){
+      q('#choices button').click();
+      check(q('.ame-result').textContent.includes('0.0000'),'shifted matching');
+    }
+    check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'visual width '+scene);
+  }
+  let n=0;
+  for(const [key,c] of Object.entries(claims)){
+    const statement=d.getElementById(key);
+    [...statement.querySelectorAll('.jumpbar button')].find(b=>b.textContent.startsWith('Lean')).click();
+    check(q('#status').textContent.includes(c.coverage.replaceAll('_',' ')),'coverage '+key);
+    q('#record').open=true;
+    check(!q('.katex-error'),'claim math '+key);
+    for(const decl of c.declarations){
+      const item=all('#declarations a').find(a=>a.textContent===decl.name);
+      check(item,'missing '+decl.name);item?.click();
+      check(q('#source').href===decl.url&&q('#signature code').textContent.includes(decl.name),'declaration '+key);
+      n++;
+    }
+    check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'Lean width '+key);
+  }
+  q('button[data-pane=links]').click();
+  check(!q('.spread').offsetHeight,'no unrelated visual');
+  const plain=all('#paperText .statement').find(el=>nodes[el.id]&&!claims[el.id]&&!profile.visuals[el.id]);
+  plain.querySelector('.jumpbar button').click();
+  check(q('#connections').offsetHeight&&!q('.spread').offsetHeight,'no stale visual');
+  check(n===13,'declaration count');
+  for(const bib of new Set(Object.values(nodes).map(n=>n.bib).filter(Boolean))){
+    const link=all('#paperText [data-ref]').find(a=>a.hash==='#'+bib);
+    if(link){
+      link.click();
+      check(all('#citation .source-context').length===Object.values(nodes).filter(n=>n.bib===bib).length,bib);
+    }
+  }
+  q('button[data-pane=notation]').click();
+  for(const a of all('#sectionList a')){
+    a.click();
+    for(const row of all('#glossary details'))row.open=true;
+    await delay();
+    check(!q('.katex-error'),'glossary '+a.hash);
+  }
+  console.log('READER',width,JSON.stringify(errors.slice(0,6)));
+}
+const [w,d,q,all]=await load('proof/#thm:path-barrier',1200);
+check(q('#formal').hidden&&q('#model svg'),'visual-only explorer');
+check(q('#map .passage')?.hash==='#thm:path-barrier','reader link');
+q('.chapters a:nth-child(2)').click();await delay();
+check(q('.ame-grid')&&!q('#formal').hidden&&q('#signature code').textContent,'Lean explorer');
+console.log('AMERESULT',errors.length,JSON.stringify(errors.slice(0,10)));
+document.body.textContent=JSON.stringify(errors);
+</script>

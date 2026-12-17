@@ -13,7 +13,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--recovery']:
+if flags == ['--ame']:
+    import ame_manuscript as manuscript
+    import ame_network as network
+    import ame as guide
+    alias = 'ame_lu'
+    title = 'Stabilizer AME States'
+    route = 'paper/robust-local-unitary-rigidity-of-stabilizer-ame-states/proof/'
+elif flags == ['--recovery']:
     import recovery_manuscript as manuscript
     import recovery_network as network
     import recovery as guide
@@ -29,7 +36,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

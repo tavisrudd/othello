@@ -1,0 +1,373 @@
+\ReaderSymbol{paper-start}{\psi}
+  {Source state}{Unit vector}
+  {The state on which the proposed change of local bases acts.}
+  {In the path argument this is the normalized Choi state of the fixed encoder.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{\psi}
+\ReaderUse{sec:dictionary}{paper-start}{\psi}
+\ReaderUse{sec:rigidity}{paper-start}{\psi}
+\ReaderUse{sec:atlas}{paper-start}{\psi}
+\ReaderUse{sec:uniform-rounding}{paper-start}{\psi}
+\ReaderUse{sec:paths}{paper-start}{\psi}
+\ReaderSymbol{paper-start}{\phi}
+  {Target state}{Unit vector}
+  {The conversion aims to reach the ray of this state.}
+  {A common phase has no effect on the ray.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{\phi}
+\ReaderUse{sec:rigidity}{paper-start}{\phi}
+\ReaderUse{sec:atlas}{paper-start}{\phi}
+\ReaderUse{sec:uniform-rounding}{paper-start}{\phi}
+\ReaderSymbol{paper-start}{m}
+  {Half the number of parties}{Integer at least two}
+  {Every set of at most $m$ parties has a maximally mixed marginal.}
+  {Designating one party as a reference leaves $2m-1$ physical outputs.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{m}
+\ReaderUse{sec:dictionary}{paper-start}{m}
+\ReaderUse{sec:rigidity}{paper-start}{m}
+\ReaderUse{sec:atlas}{paper-start}{m}
+\ReaderUse{sec:uniform-rounding}{paper-start}{m}
+\ReaderUse{sec:paths}{paper-start}{m}
+\ReaderSymbol{paper-start}{q}
+  {Local dimension}{Integer at least two}
+  {Each site has Hilbert space $\mathbb C^q$.}
+  {The stabilizer results require a prime power. The exact endpoint path bound allows any integer dimension.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{q}
+\ReaderUse{sec:dictionary}{paper-start}{q}
+\ReaderUse{sec:rigidity}{paper-start}{q}
+\ReaderUse{sec:atlas}{paper-start}{q}
+\ReaderUse{sec:uniform-rounding}{paper-start}{q}
+\ReaderUse{sec:paths}{paper-start}{q}
+\ReaderUse{sec:conclusion}{paper-start}{q}
+\ReaderSymbol{paper-start}{\AME(2m,q)}
+  {Absolutely maximally entangled state}{State of $2m$ parties}
+  {Every reduction to $k\le m$ parties is the identity divided by $q^k$.}
+  {Across every balanced cut the two halves are maximally entangled.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{\AME(2m,q)}
+\ReaderUse{sec:rigidity}{paper-start}{\AME(2m,q)}
+\ReaderUse{sec:atlas}{paper-start}{\AME(2m,q)}
+\ReaderUse{sec:uniform-rounding}{paper-start}{\AME(2m,q)}
+\ReaderUse{sec:paths}{paper-start}{\AME(2m,q)}
+\ReaderSymbol{paper-start}{\varepsilon}
+  {Conversion error}{Phase-minimized vector distance}
+  {Minimize the norm of $U\psi-z\phi$ over unit phases $z$.}
+  {A distance of at most $1/4$ suffices for exact Clifford conversion under the stabilizer hypotheses.}
+  {paper-start}
+\ReaderUse{sec:introduction}{paper-start}{\varepsilon}
+\ReaderUse{sec:uniform-rounding}{paper-start}{\varepsilon}
+\ReaderSymbol{sec:introduction}{\F_q}
+  {Coordinate field}{Finite field of order $q=p^e$}
+  {Its elements index the computational basis of each party.}
+  {Weyl label transformations need only be linear over the prime field.}
+  {sec:introduction}
+\ReaderUse{sec:dictionary}{sec:introduction}{\F_q}
+\ReaderUse{sec:rigidity}{sec:introduction}{\F_q}
+\ReaderUse{sec:atlas}{sec:introduction}{\F_q}
+\ReaderSymbol{sec:introduction}{\F_p}
+  {Prime field}{Field of characteristic $p$}
+  {The additive Weyl label space is a vector space over this field.}
+  {The field trace takes values here.}
+  {sec:introduction}
+\ReaderUse{sec:dictionary}{sec:introduction}{\F_p}
+\ReaderUse{sec:atlas}{sec:introduction}{\F_p}
+\ReaderSymbol{sec:introduction}{U}
+  {Proposed basis change}{Product unitary}
+  {Each site has its own unitary acting on that site alone.}
+  {The state comparison allows a common phase.}
+  {sec:introduction}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{U}
+\ReaderSymbol{sec:introduction}{U_i}
+  {Local basis change}{Single-site unitary}
+  {This is the factor acting on site $i$.}
+  {A product unitary cannot couple different sites.}
+  {sec:introduction}
+\ReaderUse{sec:dictionary}{sec:introduction}{U_i}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{U_i}
+\ReaderSymbol{sec:introduction}{K}
+  {Exact conversion}{Product Clifford}
+  {The theorem produces a map carrying the source state to the target ray exactly.}
+  {A proposed approximate unitary need not itself be Clifford.}
+  {sec:introduction}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{K}
+\ReaderSymbol{sec:introduction}{K_i}
+  {Rounded factor}{Single-site Clifford}
+  {Conjugation by this factor permutes the projective Weyl axes.}
+  {An overall phase does not alter this permutation.}
+  {sec:introduction}
+\ReaderUse{sec:dictionary}{sec:introduction}{K_i}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{K_i}
+\ReaderSymbol{sec:introduction}{\delta(X,Y)}
+  {Local distance}{Normalized Hilbert–Schmidt distance}
+  {Minimize the Frobenius norm of $X-zY$ over phases, then divide by $\sqrt q$.}
+  {Both operators act on one site.}
+  {sec:introduction}
+\ReaderAlias{sec:introduction}{\delta(X,Y)}{\delta(U_i,K_i)}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{\delta(X,Y)}
+\ReaderSymbol{sec:introduction}{h_i}
+  {Local logarithm}{Traceless Hermitian matrix}
+  {Its exponential $e^{ih_i}$ gives the residual unitary after rounding and removing phases.}
+  {The spectral chart additionally controls the spread of eigenvalues.}
+  {sec:introduction}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{h_i}
+\ReaderSymbol{sec:introduction}{G(\psi)}
+  {Ray stabilizer}{Group of product unitaries}
+  {These transformations preserve the state up to phase.}
+  {A scalar multiple of a symmetry is also a symmetry.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\varepsilon(U)}
+  {Symmetry defect}{Nonnegative real}
+  {Measure the distance between $U\psi$ and the ray of $\psi$.}
+  {This specializes the conversion error to equal source and target.}
+  {sec:introduction}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{\varepsilon(U)}
+\ReaderSymbol{sec:introduction}{\Gamma_\psi}
+  {Projective symmetry group}{Fixed-party product symmetries}
+  {Identify transformations that differ by a scalar phase.}
+  {A party permutation must be specified separately.}
+  {sec:introduction}
+\ReaderUse{sec:atlas}{sec:introduction}{\Gamma_\psi}
+\ReaderSymbol{sec:dictionary}{\chi}
+  {Additive character}{Map to unit phases}
+  {Apply the absolute field trace and exponentiate with angle $2\pi/p$ times its value.}
+  {This turns addition in the field into multiplication of phases.}
+  {sec:dictionary}
+\ReaderSymbol{sec:dictionary}{X(a)}
+  {Shift operator}{Single-site Weyl factor}
+  {Send the basis label $x$ to $x+a$.}
+  {All label arithmetic takes place in the coordinate field.}
+  {sec:dictionary}
+\ReaderSymbol{sec:dictionary}{Z(b)}
+  {Phase operator}{Single-site Weyl factor}
+  {Multiply the basis vector indexed by $x$ by $\chi(bx)$.}
+  {The basis label stays fixed.}
+  {sec:dictionary}
+\ReaderSymbol{sec:dictionary}{W_v}
+  {Weyl operator}{Single-site unitary}
+  {The label $v=(a,b)$ specifies the shift and phase in $X(a)Z(b)$.}
+  {Its projective axis forgets scalar phase.}
+  {sec:dictionary}
+\ReaderAlias{sec:dictionary}{W_v}{W_a,W_u}
+\ReaderUse{sec:rigidity}{sec:dictionary}{W_v}
+\ReaderUse{sec:uniform-rounding}{sec:dictionary}{W_v}
+\ReaderSymbol{sec:dictionary}{\mathcal S}
+  {Stabilizer group}{Abelian Pauli subgroup}
+  {The chosen lifts fix the pure state.}
+  {For $n$ sites the group has order $q^n$.}
+  {sec:dictionary}
+\ReaderSymbol{sec:dictionary}{L}
+  {Stabilizer labels}{Additive isotropic space}
+  {Forget the phases of the stabilizer operators and retain their Weyl labels.}
+  {The label group alone does not specify the eigenphases.}
+  {sec:dictionary}
+\ReaderUse{sec:rigidity}{sec:dictionary}{L}
+\ReaderUse{sec:atlas}{sec:dictionary}{L}
+\ReaderSymbol{sec:dictionary}{L(A)}
+  {Supported subgroup}{Labels supported inside $A$}
+  {All coordinates outside the retained set vanish.}
+  {For $m+1$ sites in a stabilizer AME state it contains $q^2$ labels.}
+  {sec:dictionary}
+\ReaderAlias{sec:dictionary}{L(A)}{L_\psi(A),L(B),L(A_j)}
+\ReaderUse{sec:rigidity}{sec:dictionary}{L(A)}
+\ReaderUse{sec:atlas}{sec:dictionary}{L(A)}
+\ReaderSymbol{sec:dictionary}{\widetilde W_\ell}
+  {Stabilizer lift}{Phased Weyl operator}
+  {Choose the phase of the operator with label $\ell$ so that it fixes the state.}
+  {The stabilizer character encodes this phase choice.}
+  {sec:dictionary}
+\ReaderSymbol{sec:dictionary}{\rho^\psi_A}
+  {Reduced state}{Density matrix}
+  {Trace out the sites outside $A$.}
+  {The surviving Weyl terms are exactly the labels in $L(A)$.}
+  {sec:dictionary}
+\ReaderUse{sec:rigidity}{sec:dictionary}{\rho^\psi_A}
+\ReaderSymbol{sec:introduction}{p_i}
+  {Projection to one site}{Additive map}
+  {Read the label on site $i$ of a supported stabilizer.}
+  {On a minimum support of size $m+1$ this is a bijection onto $\F_q^2$.}
+  {sec:introduction}
+\ReaderUse{sec:rigidity}{sec:introduction}{p_i}
+\ReaderUse{sec:atlas}{sec:introduction}{p_i}
+\ReaderSymbol{sec:introduction}{M_A(i,j)}
+  {Transition map}{Map of Weyl labels}
+  {Lift a label at site $i$ to the unique element of $L(A)$, then read site $j$.}
+  {The support $A$ has $m+1$ parties.}
+  {sec:introduction}
+\ReaderUse{sec:dictionary}{sec:introduction}{M_A(i,j)}
+\ReaderUse{sec:atlas}{sec:introduction}{M_A(i,j)}
+\ReaderSymbol{sec:dictionary}{F_i}
+  {Change of Weyl frame}{Local symplectic map}
+  {It describes how a Clifford conjugation relabels the Weyl axes on one party.}
+  {The map respects the trace-symplectic pairing.}
+  {sec:dictionary}
+\ReaderUse{sec:atlas}{sec:dictionary}{F_i}
+\ReaderSymbol{sec:dictionary}{K_B}
+  {Systematic map}{Additive map between half-sets}
+  {The labels outside $B$ determine the labels inside $B$.}
+  {Its graph is the stabilizer label space.}
+  {sec:dictionary}
+\ReaderUse{sec:atlas}{sec:dictionary}{K_B}
+\ReaderSymbol{sec:rigidity}{T}
+  {Diagonal tensor}{Tensor with nonzero diagonal coefficients}
+  {Each summand uses one common index across the factors.}
+  {With at least three factors the coordinate axes are intrinsic.}
+  {sec:rigidity}
+\ReaderSymbol{sec:rigidity}{e_{ij}}
+  {Basis vector}{Vector in the factor $E_i$}
+  {The index $j$ selects the same diagonal summand at all sites.}
+  {Each displayed basis is orthonormal.}
+  {sec:rigidity}
+\ReaderSymbol{sec:rigidity}{\lambda_j}
+  {Diagonal coefficient}{Nonzero complex number}
+  {It weights the tensor product with common index $j$.}
+  {None of the diagonal terms may vanish.}
+  {sec:rigidity}
+\ReaderSymbol{sec:atlas}{P_j}
+  {Local label space}{Two coordinates over $\F_q$}
+  {The two coordinates label a shift and a phase at party $j$.}
+  {As a prime-field space its dimension is $2e$.}
+  {sec:atlas}
+\ReaderSymbol{sec:atlas}{K_{I,J}}
+  {Party submatrix}{Block map}
+  {Restrict the systematic map to input parties $J$ and read output parties $I$.}
+  {For equal-size sets this block is invertible under the AME condition.}
+  {sec:atlas}
+\ReaderSymbol{sec:atlas}{A_j}
+  {Minimum support}{Party set}
+  {Adjoin one outside party $j$ to the half-set $B$.}
+  {The corresponding supported subgroups decompose the full label space.}
+  {sec:atlas}
+\ReaderSymbol{sec:uniform-rounding}{A_i(a)}
+  {Conjugated Weyl operator}{Single-site matrix}
+  {Conjugate $W_a$ by the proposed factor $U_i$.}
+  {The squared magnitudes of its Weyl coefficients sum to one.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{\mu_{i,a}}
+  {Output label law}{Probability distribution}
+  {Each mass is the squared normalized Weyl coefficient of $A_i(a)$.}
+  {The two-site argument samples the local laws independently.}
+  {sec:uniform-rounding}
+\ReaderAlias{sec:uniform-rounding}{\mu_{i,a}}{\mu_{i,a}(u)}
+\ReaderSymbol{sec:uniform-rounding}{F_i(a)}
+  {Dominant output label}{Mode of a probability law}
+  {For this input axis one output has mass greater than $3/4$.}
+  {Uniqueness lets the proof recover a consistent frame.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{t_i(a)}
+  {Off-mode mass}{Probability}
+  {Subtract the largest atom of the local law from one.}
+  {The uniform argument bounds this quantity below $1/4$.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{b_i}
+  {Average off-mode mass}{Mean over input labels}
+  {Average $t_i(a)$ over the uniformly chosen input label.}
+  {Pairing two sites bounds the sum of their losses.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{\Pi}
+  {Stabilizer projector}{Orthogonal projection}
+  {Average target stabilizer lifts on the second support.}
+  {This projection fixes the target vector.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{R_{\mathrm{opt}}(\psi)}
+  {Spectral chart radius}{Supremal guaranteed radius}
+  {Residual local logarithms must fit a semicircle and obey the collective norm budget.}
+  {For $q\ge64$ the sharp radius is $2/\sqrt q$.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:uniform-rounding}{V}
+  {Source encoder}{Isometry}
+  {Encode a single logical site into $2m-1$ physical sites.}
+  {Its normalized Choi state is AME.}
+  {sec:uniform-rounding}
+\ReaderUse{sec:paths}{sec:uniform-rounding}{V}
+\ReaderSymbol{sec:uniform-rounding}{W}
+  {Target encoder}{Isometry}
+  {The target code space is the range of this map.}
+  {The projector onto that range is $WW^\dagger$.}
+  {sec:uniform-rounding}
+\ReaderUse{sec:paths}{sec:uniform-rounding}{W}
+\ReaderSymbol{sec:introduction}{\ell}
+  {Average leakage}{Probability}
+  {This is the average probability that the output leaves the target code space.}
+  {The encoder conversion result assumes leakage at most $1/32$.}
+  {sec:introduction}
+\ReaderUse{sec:uniform-rounding}{sec:introduction}{\ell}
+\ReaderSymbol{sec:uniform-rounding}{\Omega}
+  {Mean acceptance operator}{Average of output projectors}
+  {Each test checks the support of a selected target Choi marginal.}
+  {The test acts only on physical outputs.}
+  {sec:uniform-rounding}
+\ReaderSymbol{sec:paths}{N}
+  {Number of physical sites}{Positive integer}
+  {Set $N=2m-1$ after reserving site zero as the reference.}
+  {The product path acts on these sites.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{T(s)}
+  {Gate on the path}{Product unitary}
+  {A continuous family on the physical sites with exact endpoints.}
+  {The fixed encoder is unchanged along the path.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{\ell(T)}
+  {Average leakage}{Probability}
+  {Subtract the normalized squared Frobenius norm of $V^\dagger TV$ from one.}
+  {Zero leakage means the gate preserves the code space.}
+  {sec:paths}
+\ReaderAlias{sec:paths}{\ell(T)}{\ell(U),\ell(T(s))}
+\ReaderSymbol{sec:paths}{\ell_{V,W}}
+  {Conversion leakage}{Probability}
+  {Measure how much of the maximally mixed source code leaves the target code under the gate.}
+  {This version allows different source and target encoders.}
+  {sec:paths}
+\ReaderAlias{sec:paths}{\ell_{V,W}}{\ell_{V,W}(T)}
+\ReaderSymbol{sec:paths}{p_i(U)}
+  {Local trace defect}{Real number in $[0,1]$}
+  {Subtract the squared magnitude of the normalized trace of $U_i$ from one.}
+  {The result vanishes exactly for a scalar factor.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{a(U)}
+  {Mean trace defect}{Average over physical sites}
+  {Average $p_i(U)$ across the $N$ outputs.}
+  {A nonscalar exact endpoint has mean defect at least $m/N$.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{D_i(z)}
+  {Interpolating matrix}{Matrix polynomial}
+  {Keep the scalar part of $D_i$ fixed and multiply the traceless part by $z$.}
+  {At one this gives the original factor.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{F(z)}
+  {Overlap polynomial}{Complex polynomial}
+  {Take the expectation of the tensor product of the interpolating matrices in the Choi state.}
+  {The coefficients of degrees one through $m$ vanish by maximal mixing.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{c_i}
+  {Scalar coefficient}{Normalized trace}
+  {Divide the trace of $D_i$ by $q$.}
+  {Subtracting $c_i I$ leaves a traceless matrix.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{r}
+  {Comparison radius}{Real number greater than one}
+  {Bound the polynomial on the circle of this radius before evaluating at one.}
+  {The path estimate uses radius two.}
+  {sec:paths}
+
+\ReaderSymbol{proof-thm:uniform-transport}{\ell}
+  {Source stabilizer label}{Element of $L_\psi(D)$}
+  {This label specifies the source stabilizer supported on $D$.}
+  {Its two shared coordinates supply the inputs for the transition test.}
+  {proof-thm:uniform-transport}
+\ReaderSymbol{proof-thm:uniform-transport}{x}
+  {Squared vector error}{Nonnegative real}
+  {The phase-minimized squared distance equals $2-2|\langle\phi|U|\psi\rangle|$.}
+  {At the threshold $x$ is at most $1/16$.}
+  {proof-thm:uniform-transport}
+\ReaderSymbol{proof-thm:uniform-transport}{D}
+  {First support}{Set of $m+1$ parties}
+  {The first stabilizer label lives on these sites.}
+  {The second support intersects this one in the two sites being compared.}
+  {proof-thm:uniform-transport}
+\ReaderSymbol{proof-thm:uniform-transport}{E}
+  {Second support}{Set of $m+1$ parties}
+  {Take the complement of $D$ together with the shared sites $i,j$.}
+  {Averaging its stabilizers tests the target transition graph.}
+  {proof-thm:uniform-transport}

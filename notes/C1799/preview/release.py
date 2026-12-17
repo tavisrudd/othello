@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as work:
     shutil.copytree(root/'assets', site/'assets')
     subprocess.run([sys.executable, '-B', here/'build.py', site], check=True)
     reader = here.parents[1]/'C1804/build.py'
-    for flags in ([], ['--m1'], ['--recovery']):
+    for flags in ([], ['--m1'], ['--recovery'], ['--ame']):
         subprocess.run(['uv', 'run', '--no-project', reader, site, *flags], check=True)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]
@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as work:
         files.extend(p.relative_to(site) for p in sorted((site/section).rglob('index.html')))
     for folder in ('read', 'proof'):
         files.extend(p.relative_to(site) for p in sorted((site/'paper').glob('*/'+folder+'/*'))
-                     if p.suffix in {'.css', '.js', '.svg'})
+                     if p.suffix in {'.css', '.js', '.svg'} or p.match('ame-*.png'))
     # A new slug must not silently leave an old paper or subject behind.
     stale = {p.relative_to(root) for s in sections for p in (root/s).rglob('index.html')} - set(files)
     if stale:
