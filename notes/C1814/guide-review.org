@@ -1,0 +1,107 @@
+#+TITLE: kuramoto-split-square-barrier — cold literary referee report on the visual guide
+#+DATE: 2026-12-16
+
+* Evidence and limits
+Run 01a2829c-8772-7673-844c-20cd0673afce (CODEX_THREAD_ID).
+Model identity unverified. Keep any named-model gate open.
+Read the rendered cover and all five plates of visual_proof/guide.pdf first
+(SHA-256 ee8a2704e7dfdc765cd75c0eb972933e6c3325f31a0bdce619e1b80f47f16aa1).
+Then compared main.tex from title through conclusion
+(SHA-256 3c8b10741168a4bbb898598b632901797902bd6099ce087f270c4f4e09772f47)
+under papers/kuramoto-split-square-barrier. Used the White Atlas, style
+and literary referee guidance. No charter, venue calibration, prior reviews,
+README, manuscript PDF, independent verification of imported results or
+release checks. Scores apply to the guide alone.
+
+* Summary and contribution from the guide alone
+A reader of coupled oscillator dynamics comfortable with multivariable
+calculus wants to know how high a stable split square has to climb to
+synchronize. For the weighted seven-phase branch the barrier has order
+s^6(s+t)^2, hence s^8 at t=0. The tempting two soft rotations alone lose
+the cubic. Let the stiffer one adjust and the mixed cubic buys a negative
+quartic. Four corners then realize a unit pass in the limiting energy.
+The paper is invoked for stiffnesses, control away from the limiting
+plane and continuation. I read this as a path cost, with no prediction
+of waiting times or conclusion about arbitrary dense graphs.
+
+** Plate 3, reconstructed without the manuscript
+Put P=u²+v². In the disk P≤2, the product u²v² is at most P²/4,
+so the minimized cost f is at least P/2. An endpoint below zero
+must be outside. Every continuous escape crosses P=2, where the
+cost is at least one, with equality only when |u|=|v|=1 and w=-uv.
+Changing w adds a square. Along u=v=λ and w=-λ² the cost
+1−(1−λ²)² reaches one at λ=1, returns to zero at √2 and becomes
+negative beyond it. This proves both inequalities for the limiting
+escape problem. The cover's question now has an answer. The circle
+alone says nothing about the cost of completing the trip to synchrony.
+
+* Significance and scope
+The comparison with thm:barrier revealed a stronger payoff than I could
+state from the close. The cheapest escape to lower energy already pays
+for the entire trip to synchrony to leading order. Equal orders alone
+allow different leading constants. That distinction will matter to a
+reader who wants to use a local computation to answer a global question.
+
+* Correctness and evidence boundaries
+The signs of the two incident changes on plate 1, the unlike-half
+dashed links, the sign products on plate 2, plate 3's bounds, plate 4's
+exceptional entries and plate 5's centre rotations agree with main.tex.
+The plate 3 labels are justified for the stated limiting model. The
+actual compact boundary and error estimates remain in Section 3.
+The plate 4 sign test checks singularity on the sum-zero hyperplane.
+Calling those points nodes also uses their nondegeneracy. Attribute
+that classification to Section 4 or give the Hessian eigenvalues
+−2,4,4 at one and use sign symmetry. No claim of equal finite-s
+heights follows. This is a scope check, not a proof audit.
+
+* Exposition and organization
+Protect the cover question, the cancellation when A turns, the two
+dots on the parabola and the return of the cover diagram next to the
+diagonal graph. The reader can predict the answer before calculating
+it. Plate 4 earns a place because the row with −3 in column CW
+reappears in the final motion. Pointing back to that row would make
+the return to angles easier.
+
+Structure 8/10 (the last transition is abrupt), spine 8 (the missing
+comparison weakens the finish), clarity 7 (two coordinate systems),
+elegance 9 (one slice explains the whole saving), precision 7 (scope
+of the branch), surprise 9 (the stiff motion makes escape possible),
+rhythm 8 (a dense algebraic interlude), economy 8 (useful captions).
+Charter comparison unavailable. The sign partitions need a gloss for
+the inferred dynamics reader.
+
+* Major comments
+1. Plates 1 and 5, high priority for the audience. Identify O’Keeffe’s
+   path-corrected weighted family, s>0, t≥0, s+t→0. Pair the current
+   final order with the leading equivalence of the two path costs.
+   Avoid promising exact equality at finite splitting. No coefficient
+   table is needed.
+2. Plate 5 left, high priority for the proof. Coincident centres leave
+   seven phases split. Use the paragraph under the diagram to say that
+   the negative margin persists by continuity on the fixed outer arc
+   and that removing the small offsets near synchrony stays below the
+   starting energy. Attribute the join at fixed radius to Section 3.
+   Keep the lower end of the arc positive and fixed. A uniform margin
+   down to angle zero would be false.
+
+* Minor comments
+1. Plate 2 right, audience-essential. Identify u,v,w as individual
+   positive rescalings of x,y,z, with z the stiffer mode, and credit
+   Section 3 for the model. Reserve the visual proof label for the
+   square completion. The scales differ, which matters on plate 4.
+2. Plate 4 right, adjacent-reader help. Name the Segre cubic when
+   giving its two equations and say that overall sign is immaterial.
+   Keep the caution about rescaled directions.
+3. Plate 5 right, low cost. Put t=0 in the heading instead of
+   “endpoint”, which can also mean the end of the illustrated path.
+
+* Opening and recommendation
+Keep the cover puzzle. On plate 1 identify the seven-phase starting
+state, define cost as the largest energy rise along a continuous path
+minimized over such paths, and ask whether reaching synchrony costs
+more than finding lower energy. Let the existing one-corner turn
+show why a quadratic calculation alone cannot answer this.
+
+Minor revision. The core visual proof succeeds unaided. The main
+payoff and last step need explicit wording before sign-off. Both
+fit the present five plates. I would leave plate 3 intact.

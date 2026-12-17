@@ -709,3 +709,9 @@ id = "ame_verification"
 dir = "papers/ame-verification"
 main = "main.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "kuramoto_split_square_barrier"
+dir = "papers/kuramoto-split-square-barrier"
+main = "main.tex"
+lane = "conference-networks"

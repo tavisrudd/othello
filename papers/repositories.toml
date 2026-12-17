@@ -1285,3 +1285,11 @@ release_output_policy = "immutable-source"
 source = "papers/ame-verification"
 paper_ids = ["ame_verification"]
 disposition = "active"
+
+[[repository]]
+name = "kuramoto-split-square-barrier"
+source = "papers/kuramoto-split-square-barrier"
+paper_ids = ["kuramoto_split_square_barrier"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

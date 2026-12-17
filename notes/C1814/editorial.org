@@ -1,0 +1,117 @@
+#+TITLE: Cold literary referee report on kuramoto-split-square-barrier
+#+DATE: 2026-12-16
+
+* First reading and coverage
+
+I infer a reader who studies synchronization on dense networks and knows
+how to use a Hessian to test stability. How much energy must a path gain
+to escape a strict minimum, and is there a second price for going all
+the way to synchrony? On this weighted seven-phase branch the two path
+heights agree to leading order. At the critical baseline the cost is of
+order eight in the splitting. The decisive move is to let the third
+rotation relax. That turns an apparently absent cubic interaction on
+the soft plane into a downhill quartic term. The proof then confines
+every cheap path, follows one diagonal out, and recovers the original
+square for the final arc. The result is deterministic and specific to
+the branch, with no assertion of a universal degree law.
+
+I read notes/C1811/kuramoto-split-square-barrier/main.tex in full and
+inspected all six rendered pages of main.pdf at e555dfd61, including
+the title, abstract, displays, closing geometry and references. This
+is a first reading with the charter, venue, exemplars and earlier
+reviews withheld. No calibrated comparison, README review, independent
+source check or mathematical certification is implied.
+Run 01a2829a-8439-7c42-bc3f-d00899077031, turn
+01a2829a-84be-7fd0-b7fd-30a866ec7476. The session record's turn_context
+identifies the model as gpt-6.3-astra.
+
+* Summary, contribution and significance
+
+Theorem 1 gives the coefficient through the crossover between two
+stiffness regimes. In the account here, O'Keeffe supplies the family and
+local stiffness information. The present contribution is the passage
+from curvature to a minimax height, including the continuation beyond
+the local approximation. The distinction matters even to a reader who
+knows the Hessian calculation. A path reaching lower energy could in
+principle face another obstacle before reaching synchrony. The exact
+negative sine cube on page 5 is the satisfying answer. This is a good
+specialist short paper. The connection to cubic surfaces rewards a
+second audience without making algebraic geometry a prerequisite.
+
+* Correctness and scope of judgment
+
+I provisionally accept the mathematical claims for this literary read.
+The proof distinguishes a bound for every path from a single
+construction, and explicitly controls the interval beyond bounded
+scaled coordinates. I found no apparent missing stage in that argument.
+The distinction between limiting saddles and nearby physical critical
+points needs greater care in the abstract. I refer verification of
+imported identities and the coefficient algebra to the technical referee.
+
+* Exposition and organization
+
+Scores use 5 for substantial friction, 7 for good specialist prose,
+9 for exceptional work and 10 for a rare benchmark.
+
+- Structure 8/10. The theorem fits on page 1. Section 2 is dense but
+  keeps the branch specification and coefficient calculation together.
+- Spine 9/10. The two tasks at line 55 predict exactly what Section 3 does.
+- Clarity 8/10. The square gives an immediate physical model. The switch
+  of edge orientation requires inference.
+- Elegance 9/10. The same completed square supplies the pass and later
+  the determinant.
+- Precision 8/10. The endpoint caveat is excellent. The abstract's
+  saddle language permits a stronger reading than the proof warrants.
+- Surprise 9/10. Freezing the stiffer mode hides the way out.
+- Rhythm 8/10. The short verbs at line 50 and the successive ranges
+  of the path give momentum. The last paragraph changes audience abruptly.
+- Economy 8/10. The proof map earns its place. The binary array connection
+  is the one excursion whose payoff requires an outside lookup.
+- Fit to an approved charter or venue is unassessed.
+
+Protect the opening experiment, lines 50–55, the reason for computing
+the splitting derivative at line 131, and the outer arc at lines 194–198.
+Keep the minimum-degree qualification at line 57. None needs a second
+road map. Displays remain legible across the page turns.
+
+* Major comments
+
+No major revision requested. The one priority before acceptance is a
+small correction of scope in the abstract.
+
+* Minor comments in priority order
+
+1. Abstract, line 21, precision and audience. A reader could infer the
+   constructed path crosses an exact saddle at positive splitting.
+   Locate that crossing explicitly in the limiting scaled potential.
+   Use the same sentence to foreground agreement of the two leading
+   costs, escape to strictly lower energy and arrival at synchrony.
+   Keep the asymptotic qualifier for both. Exact equality of the two
+   barriers is beyond the statement.
+2. Section 2, lines 131–135, sign convention. Specify the cyclic order
+   AB, BC, CW, WA at the cosine identity. A reader carrying forward AW
+   from line 80 can get the opposite sign. Leave the displayed block
+   data in their existing order.
+3. Section 4, line 208, adjacent-reader help. The Hessian eigenvalues
+   refer to the restriction R=0. Mention the identity block in R when
+   invoking persistence in the full chart. Keep the explicit warning
+   about finite-s heights.
+4. Section 4, lines 210–218, optional. Mark the Segre correspondence as
+   a separate closing remark. The current transition makes the reader
+   wonder whether identifying the binary rows proves anything further
+   about escape. Preserve the final distinction between scaled and
+   physical directions. No additional algebraic background is needed.
+
+* Opening architecture and recommendation
+
+Keep the experiment with one rotating group, then widen to simultaneous
+rotations and the vanishing quadratic term. Move directly from the
+split construction and its known stiffnesses to the two destinations.
+Retain the definitions and theorem before explaining the third mode.
+This requires only sharpening the question at line 28 if the comparison
+has yet to appear in the abstract.
+
+I recommend acceptance after minor revision on editorial grounds,
+subject to independent technical review. The principal result and its
+mechanism are already easy to retain. After the local clarifications
+above I see no reason for another structural pass.

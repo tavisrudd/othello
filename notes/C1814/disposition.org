@@ -1,0 +1,31 @@
+#+title: kuramoto-split-square-barrier — first export review, 2026-12-16
+Carry forward Tavis's approved [[file:../C1811/brief.org][charter]], reviewed e555dfd61 scope, paper
+title, byline, December date, license, citation and disclosure. The new
+author instruction calls for explanatory headings throughout.
+* Independent reads
+Verified local session metadata agent_path and turn_context.model.
+- [[file:editorial.org][Manuscript cold editorial report]], gpt-6.3-astra 01a2829a-8439-7c42-bc3f-d00899077031.
+- [[file:guide-review.org][Standalone guide cold editorial report]], gpt-6.3-astra 01a2829c-8772-7673-844c-20cd0673afce.
+- Directed style comparison gpt-6.3-astra 01a2829a-97ef-7271-ab9f-42a04c668842.
+Calibrated follow-ups count only as comparisons. Earlier cold mathematical
+review in C1811. No new mathematical claim or computational result.
+* Decisions
+- Lead with equal leading costs. Distinguish reaching the lower sublevel
+  from a prescribed target and the limiting saddle from finite saddles.
+- Define the two parameters and a* up front. Pin the stiffness antecedent
+  precisely, separate coefficient symbols from corner labels, specify the
+  oriented edges and the full Hessian. Keep thm:barrier on page one.
+- Guide review accepted. Plate 3 worked independently. Plates 1–2 now
+  locate the weighted construction and rescaling, plate 4 supplies the
+  gradient test and Hessian reference, plate 5 the final merging step,
+  limits and common leading cost. Direct headings and labels throughout.
+- Checked six pages of each PDF, all guide plates in colour and grayscale.
+  STIX Two and Plex, panel labels, links, plate numbering, metadata,
+  regenerated PNGs and byte replay pass. Local Firefox accordion tested
+  at 1280 and 390. Public deployment pending.
+- README follows skewness-k3-five and conference-noise-metastability.
+  Opening matches the abstract, then the companion, reduced model,
+  related works and build. No DOI until deposit. Checked protected
+  blocks, style, dependencies, citations, reader path and public scope.
+  No author correspondence in the public set. Source review and theory
+  limits in C1811 still apply. The two-target formula is unchanged.
