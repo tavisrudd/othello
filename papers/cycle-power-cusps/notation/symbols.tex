@@ -1,0 +1,424 @@
+% Abstract and graph conventions
+\ReaderSymbol{paper-start}{p}
+  {Cycle length}{Positive integer}
+  {The cycle has $p$ vertices. A regular sample of $p$ points places these vertices at equal intervals.}
+  {The graph ratio is $p/b\ge 2$.}
+  {sec:slopes}
+\ReaderSymbol{paper-start}{b}
+  {Distance threshold}{Positive integer}
+  {Two distinct vertices are adjacent when their cyclic distance is less than $b$.}
+  {The greatest allowed distance is $b-1$.}
+  {sec:slopes}
+\ReaderSymbol{paper-start}{a}
+  {Base numerator}{Positive integer}
+  {The numerator of the reduced ratio $a/c$ determines both cusp powers and the eventual spacing of sampling improvements.}
+  {Keep $a>2c$ and $\gcd(a,c)=1$.}
+  {thm:cusp}
+\ReaderSymbol{paper-start}{c}
+  {Base denominator}{Positive integer}
+  {The base ratio is $a/c$ and the circle radius is $c/a$.}
+  {The closed circle includes pairs at exactly this radius.}
+  {thm:cusp}
+
+% Two slopes at one ratio
+\ReaderUse{sec:slopes}{paper-start}{p}
+\ReaderUse{sec:slopes}{paper-start}{b}
+\ReaderUse{sec:slopes}{paper-start}{a}
+\ReaderUse{sec:slopes}{paper-start}{c}
+\ReaderSymbol{sec:slopes}{E_{p/b}}
+  {Power of a cycle}{Graph}
+  {On the cycle of length $p$, join distinct vertices at distance less than $b$.}
+  {Reducing $p/b$ preserves theta but can change the graph.}
+  {sec:slopes}
+\ReaderAlias{sec:slopes}{E_{p/b}}{C_p^{b-1},E_{a/c}}
+\ReaderSymbol{sec:slopes}{K_{p/b}}
+  {Circular complete graph}{Graph}
+  {The complement of $E_{p/b}$ joins distinct vertices at cyclic distance at least $b$.}
+  {Here $p\ge 2b$.}
+  {sec:slopes}
+\ReaderSymbol{sec:slopes}{\vartheta}
+  {Lovász theta}{Graph parameter}
+  {A cohomomorphism from one graph to another can only increase theta.}
+  {The argument uses maps that preserve distinct nonadjacent pairs.}
+  {sec:known}
+\ReaderSymbol{sec:slopes}{T}
+  {Theta as a function of the ratio}{Continuous function}
+  {At a rational ratio, $T(p/b)=\vartheta(E_{p/b})$. The extension satisfies $T(r)=1/A(1/r)$.}
+  {The domain is $r\ge 2$.}
+  {sec:slopes}
+\ReaderSymbol{sec:slopes}{x}
+  {Distance from the cusp}{Positive real}
+  {The new ratio is $a/c+\sigma x$.}
+  {Let $x$ decrease to zero at fixed $a/c$.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{\sigma}
+  {Side of approach}{Sign}
+  {Use $-1$ to approach $a/c$ from the left and $+1$ from the right.}
+  {For the neighbouring fractions, $pc-ab=\sigma$.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{\delta}
+  {Signed displacement}{Rational number}
+  {The shift $\delta=\sigma/a$ moves one progression of zeros from $1$ to $1+\delta$.}
+  {Its magnitude is less than $1/2$.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{s}
+  {Cusp exponent}{Real power}
+  {The leading change in theta has order $x^s$ with $s=1+2\delta$.}
+  {The left power is $1-2/a$ and the right power is $1+2/a$.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{C_\delta}
+  {Signed leading coefficient}{Real constant}
+  {This multiplies $(c^2x)^s$ in the change of theta. Its sign is $\sigma$.}
+  {The base ratio $a/c$ is implicit. Sampling uses the negative coefficient.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{P}
+  {Base polynomial}{Trigonometric polynomial}
+  {The product over $1\le j<c$ in the cusp formula has mean $T(a/c)/a$.}
+  {It has period one and degree at most $c-1$. For $c=1$ it equals one.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{B}
+  {Weighted mean}{Positive constant}
+  {Average $P(t)\sin^2(\pi t)$ over one period to get the factor $B$ in the cusp coefficient.}
+  {Positivity follows by averaging on the $a$ equally spaced grid points.}
+  {thm:cusp}
+\ReaderSymbol{sec:slopes}{M_z}
+  {Sine moment}{Integral}
+  {Integrate $(\sin\pi t)^{2z}$ from zero to one.}
+  {The integral converges for real $z>-1/2$. The constants calculation also uses its meromorphic continuation.}
+  {thm:cusp}
+\ReaderAlias{sec:slopes}{M_z}{M_{-\delta}}
+\ReaderSymbol{sec:slopes}{m}
+  {Sampling budget}{Positive integer}
+  {One may choose at most $m$ points on the circle of circumference one.}
+  {The optimal number of points can be smaller than the budget.}
+  {thm:sample}
+\ReaderSymbol{sec:slopes}{\Delta_m}
+  {Sampling deficit}{Nonnegative real}
+  {Subtract the best theta attainable with at most $m$ points from $T(a/c)$.}
+  {The adjacency radius $c/a$ includes equality. The asymptotic formula holds for large $m$.}
+  {thm:sample}
+\ReaderSymbol{sec:slopes}{R}
+  {Inverse on the grid}{Residue class}
+  {The relation $Rc\equiv1\pmod a$ places the roots at indices $\pm Rj$.}
+  {Use $1\le j<c$.}
+  {sec:known}
+\ReaderSymbol{sec:slopes}{A}
+  {Periodic Turán maximum}{Real function}
+  {Maximize the integral over one period of an even continuous positive definite function of period one, equal to one at zero and zero for $h\le |t|\le 1/2$.}
+  {For $0<h\le1/2$ the value is $1/T(1/h)$.}
+  {eq:reciprocal}
+
+% The two progressions
+\ReaderUse{sec:progressions}{paper-start}{p}
+\ReaderUse{sec:progressions}{paper-start}{b}
+\ReaderUse{sec:progressions}{paper-start}{a}
+\ReaderUse{sec:progressions}{paper-start}{c}
+\ReaderUse{sec:progressions}{sec:slopes}{T}
+\ReaderUse{sec:progressions}{sec:slopes}{\sigma}
+\ReaderUse{sec:progressions}{sec:slopes}{\delta}
+\ReaderUse{sec:progressions}{sec:slopes}{s}
+\ReaderUse{sec:progressions}{sec:slopes}{C_\delta}
+\ReaderUse{sec:progressions}{sec:slopes}{P}
+\ReaderUse{sec:progressions}{sec:slopes}{B}
+\ReaderUse{sec:progressions}{sec:slopes}{M_z}
+\ReaderAlias{sec:progressions}{M_z}{M_\delta,M_{-\lambda/2},M_{-(\nu+2)/2}}
+\ReaderSymbol{sec:progressions}{D}
+  {Rescaled length}{Positive real}
+  {Along $pc-ab=\sigma$, the identity $D=p/a=(b+\delta)/c$ puts the zeros on progressions of step one.}
+  {Let $b$ tend to infinity with $a,c,\sigma$ fixed.}
+  {thm:farey}
+\ReaderSymbol{sec:progressions}{N}
+  {Truncation order}{Nonnegative integer}
+  {Keep the terms through $D^{-2N}$ after factoring out $D^{-s}$.}
+  {The remainder constant may depend on $N$.}
+  {thm:farey}
+\ReaderSymbol{sec:progressions}{d_k}
+  {Expansion coefficients}{Real constants}
+  {The coefficient of $D^{-s-2k}$ in the change of theta is $aB d_k(\delta)$.}
+  {In particular $aB d_0=C_\delta$. The coefficients are independent of the cutoff.}
+  {thm:farey}
+\ReaderAlias{sec:progressions}{d_k}{d_0,d_1}
+\ReaderSymbol{sec:progressions}{x_b}
+  {Neighbour distance}{Positive real}
+  {The gap $|p/b-a/c|$ equals $1/(bc)$ for these fractions.}
+  {The denominators on either fixed side advance by $c$.}
+  {proof-thm:cusp}
+\ReaderSymbol{sec:progressions}{X}
+  {Rescaled coordinate}{Real variable}
+  {The grid integral becomes an integral over $0\le X\le D$ with argument $X/D$.}
+  {The limiting product extends to the whole real line.}
+  {proof-thm:farey}
+\ReaderSymbol{sec:progressions}{L_D}
+  {Finite product}{Function}
+  {The rescaled sine product integrates to $T(p/b)/a$ on $[0,D]$.}
+  {Reflection about $D/2$ preserves its value.}
+  {proof-thm:farey}
+\ReaderSymbol{sec:progressions}{z_j}
+  {Zeros from the left}{Sequence}
+  {For $1\le j<b$ the zero is $\lfloor jp/b\rfloor/a$.}
+  {Continue by the progressions of step one beyond the finite list.}
+  {proof-thm:farey}
+\ReaderAlias{sec:progressions}{z_j}{z_{jc+l}}
+\ReaderSymbol{sec:progressions}{z'_j}
+  {Zeros from the right}{Sequence}
+  {Reflect the finite list to get $D-z_{b-j}$ for $1\le j<b$.}
+  {Extend by progressions starting at the offsets $v_l$.}
+  {proof-thm:farey}
+\ReaderSymbol{sec:progressions}{u_j}
+  {Left offsets}{Starting points}
+  {For $1\le j<c$ start at $\lfloor ja/c\rfloor/a$.}
+  {The last offset is $u_c=1+\min(\delta,0)$.}
+  {proof-thm:farey}
+\ReaderAlias{sec:progressions}{u_j}{u_l,u_c,u_{c-j}}
+\ReaderSymbol{sec:progressions}{v_j}
+  {Right offsets}{Starting points}
+  {For $1\le j<c$ the reflected offset is $1-u_{c-j}$.}
+  {The last offset is $v_c=1+\max(\delta,0)$.}
+  {proof-thm:farey}
+\ReaderAlias{sec:progressions}{v_j}{v_l,v_c,v_{l'}}
+\ReaderSymbol{sec:progressions}{L}
+  {Infinite product}{Even function}
+  {Each zero $z$ on the two extended lists contributes $1-X^2/z^2$. The product factors as $P(X)W_\delta(X)$.}
+  {The decay exponent is $\nu=s+1>1$.}
+  {proof-thm:farey}
+\ReaderSymbol{sec:progressions}{W_\delta}
+  {Two remaining progressions}{Product factor}
+  {The zeros beginning at $1$ and $1+\delta$ give a sinc factor times a gamma quotient.}
+  {All the other progressions pair up to give $P$.}
+  {proof-thm:farey}
+
+% Endpoint corrections and Fourier analysis
+\ReaderSymbol{sec:progressions}{\nu}
+  {Decay exponent}{Real number}
+  {The limiting product decays as $O(|X|^{-\nu})$ with $\nu=s+1$.}
+  {The bounds $1<\nu<3$ allow integration of the quadratic error.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{y}
+  {Normalized coordinate}{Real variable}
+  {In the endpoint expansion $y=X/D$ is the step of the centered differences.}
+  {Work on $[0,3/4]$ and extend the Fourier tests evenly.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{H}
+  {Smooth logarithm}{Function}
+  {Removing both endpoint zeros gives $H(t)=\log(\sin(\pi t)/(\pi t(1-t)))$.}
+  {Fill in the removable values at zero and one.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{H_y}
+  {Centered difference}{Function}
+  {The residual logarithm contributes $H(t+y)+H(t-y)-2H(t)$.}
+  {Its symmetry about $1/2$ pairs the two endpoints.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{F_y}
+  {Tail logarithm}{Function}
+  {The factors added in extending the lists contribute $\log(1-y^2/t^2)$.}
+  {The tails have $t\ge7/8$ for large $D$ and $0\le y\le3/4$.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{\mathcal B_m}
+  {Bernoulli polynomial}{Polynomial}
+  {The endpoint formula evaluates this polynomial at the offsets of the progressions.}
+  {The convention is $\mathcal B_1(t)=t-1/2$.}
+  {sec:endpoints}
+\ReaderAlias{sec:progressions}{\mathcal B_m}{\mathcal B_1}
+\ReaderSymbol{sec:progressions}{b_m}
+  {Sum over offsets}{Coefficient}
+  {Sum $\mathcal B_m(u_l)+\mathcal B_m(v_l)$ over $1\le l\le c$.}
+  {For odd $m$ only the offsets $1$ and $1+\delta$ remain after cancellation.}
+  {sec:endpoints}
+\ReaderAlias{sec:progressions}{b_m}{b_1,b_{2r+1},b_3}
+\ReaderSymbol{sec:progressions}{S_y}
+  {Difference near zero}{Even function}
+  {Take the centered second difference of $\log(\sin(\pi t)/(\pi t))$ with step $y$.}
+  {Its odd derivatives vanish at zero, cancelling the terms of odd order in $1/D$.}
+  {sec:endpoints}
+\ReaderSymbol{sec:progressions}{E_j}
+  {Endpoint correction}{Smooth function}
+  {After extracting $(\pi y/\sin\pi y)^\nu$, this is the coefficient of $D^{-2j}$ in the remaining factor.}
+  {Here $E_0=1$ and the higher coefficients vanish at least quadratically at zero.}
+  {sec:endpoints}
+\ReaderAlias{sec:progressions}{E_j}{E_0}
+\ReaderSymbol{sec:progressions}{\eta}
+  {Cutoff}{Smooth function}
+  {The identity $\eta(y)+\eta(1-y)=1$ divides the integral between its two ends.}
+  {The function equals one below $1/4$ and zero above $3/4$.}
+  {sec:fourier}
+\ReaderSymbol{sec:progressions}{f_j}
+  {Fourier test}{Smooth even function}
+  {Multiply $E_j(y)$ by $\eta(|y|)(\pi y/\sin\pi y)^\nu$.}
+  {Extend by zero beyond the cutoff.}
+  {sec:fourier}
+\ReaderAlias{sec:progressions}{f_j}{f_0,f_1}
+\ReaderSymbol{sec:progressions}{P_j}
+  {Fourier coefficients}{Numbers}
+  {The coefficient at integer frequency $j$ is the mean of $P(t)e^{-2\pi i jt}$ over one period.}
+  {The first two satisfy $P_0-P_1=2B$.}
+  {sec:fourier}
+\ReaderAlias{sec:progressions}{P_j}{P_0,P_1}
+\ReaderSymbol{sec:progressions}{H_*}
+  {Normalized sine integral}{Function}
+  {Integrate $\sin^{2\delta}(\pi u)$ from zero to $r$ and divide by $M_\delta$.}
+  {For $|r|\le1$ the Fourier transform of $L$ is $P_0-2B H_*(|r|)$.}
+  {sec:fourier}
+\ReaderSymbol{sec:progressions}{I_z}
+  {Cosine transform}{Function}
+  {Transform the probability density proportional to $\cos^{2z}(\pi t)$ on $[-1/2,1/2]$.}
+  {Use real $z>-1/2$. At $z=\delta$ this gives the gamma quotient in $W_\delta$.}
+  {sec:fourier}
+\ReaderAlias{sec:progressions}{I_z}{I_\delta,I_{\delta+1},I_{\delta+m}}
+\ReaderSymbol{sec:progressions}{h_\ell}
+  {Local Fourier expansion}{Coefficient}
+  {The term of degree $s+2\ell$ in $H_*(r)$ is $h_\ell r^{s+2\ell}$.}
+  {Expand for $r\ge0$ near zero.}
+  {sec:fourier}
+\ReaderAlias{sec:progressions}{h_\ell}{h_0,h_1}
+\ReaderSymbol{sec:progressions}{T_\lambda}
+  {Continued integral}{Linear functional}
+  {Continue the integral of $|y|^{-\lambda}f(y)$ over the line from $\Re\lambda<1$.}
+  {For an even smooth compactly supported test the only possible poles are positive odd integers.}
+  {sec:constants}
+\ReaderAlias{sec:progressions}{T_\lambda}{T_\nu,T_{\lambda+2}}
+\ReaderSymbol{sec:progressions}{K_s}
+  {Fourier normalization}{Positive constant}
+  {Integrate $(1-\cos 2\pi y)|y|^{-1-s}$ on the real line to obtain $K_s$.}
+  {The integral converges for $0<s<2$.}
+  {sec:constants}
+\ReaderSymbol{sec:progressions}{f_{0,\lambda}}
+  {Variable exponent test}{Function}
+  {Replace the exponent $\nu$ in $f_0$ by the complex parameter $\lambda$.}
+  {The cutoff and extension by zero stay fixed.}
+  {sec:constants}
+\ReaderSymbol{sec:progressions}{\kappa}
+  {Second term factor}{Real constant}
+  {The factor $\delta s(s+1)/12$ occurs in $f_1$ and in $d_1/d_0$.}
+  {It changes sign with the side of approach.}
+  {sec:constants}
+
+% Sampling the closed circle
+\ReaderAlias{sec:slopes}{C_\delta}{C_{-1/a}}
+\ReaderUse{sec:sampling}{paper-start}{p}
+\ReaderUse{sec:sampling}{paper-start}{b}
+\ReaderUse{sec:sampling}{paper-start}{a}
+\ReaderUse{sec:sampling}{paper-start}{c}
+\ReaderUse{sec:sampling}{sec:slopes}{m}
+\ReaderUse{sec:sampling}{sec:progressions}{D}
+\ReaderSymbol{sec:sampling}{s}
+  {Left cusp exponent}{Real power}
+  {The deficit decays like $p^{-s}$ with $s=1-2/a$.}
+  {The best admissible ratio is below $a/c$.}
+  {thm:sample}
+\ReaderSymbol{sec:sampling}{C_{-1/a}}
+  {Left cusp coefficient}{Negative constant}
+  {Its absolute value gives the leading factor in the sampling deficit $|C_{-1/a}|(a/p)^s$.}
+  {Use the left side of the cusp at $a/c$.}
+  {thm:sample}
+\ReaderSymbol{sec:sampling}{r}
+  {Reciprocal radius}{Real number}
+  {Join distinct points at circular distance at most $1/r$.}
+  {The lemma allows any $r>2$. The sampling theorem takes $r=a/c$.}
+  {lem:sample}
+\ReaderSymbol{sec:sampling}{u_m(r)}
+  {Best admissible ratio}{Rational number}
+  {Maximize $p/b$ subject to $2\le p/b<r$ and $p\le m$.}
+  {The upper bound is strict because the circle includes edges at distance $1/r$.}
+  {lem:sample}
+\ReaderSymbol{sec:sampling}{E_{u_m(r)}}
+  {Greatest sample graph}{Graph}
+  {Every sample of at most $m$ points admits a cohomomorphism to this fraction graph.}
+  {Use the reduced numerator of $u_m(r)$ equally spaced points to realize it.}
+  {lem:sample}
+\ReaderSymbol{sec:sampling}{x_i}
+  {Ordered positions}{Real coordinates}
+  {The inequalities compare positions in circular order before reduction modulo one.}
+  {Positions can coincide if nonedges are preserved.}
+  {proof-lem:sample}
+\ReaderAlias{sec:sampling}{x_i}{x_j}
+\ReaderSymbol{sec:sampling}{t}
+  {Required gap}{Real variable}
+  {Both oriented gaps of every nonedge must be at least $t$.}
+  {For a sample with a nonedge the greatest feasible value is a fraction $b/p>1/r$.}
+  {proof-lem:sample}
+\ReaderSymbol{sec:sampling}{\epsilon_{ij}}
+  {Wrap indicator}{Binary variable}
+  {This equals one when the oriented step from $i$ to $j$ crosses the origin and zero otherwise.}
+  {Subtract this indicator from $t$ to obtain the weight for a nonedge step.}
+  {proof-lem:sample}
+
+\ReaderSymbol{sec:sampling}{E_{p/b}}
+  {Power of a cycle}{Graph}
+  {A nonedge maps to two distinct vertices at cyclic distance at least $b$ on a cycle of length $p$.}
+  {Rounding gives a further map to the graph at the optimal ratio.}
+  {proof-lem:sample}
+\ReaderSymbol{sec:sampling}{w}
+  {Constraint weight}{Real number}
+  {A directed edge from $i$ to $j$ requires $x_j\ge x_i+w$.}
+  {Feasibility rules out cycles of positive total weight.}
+  {proof-lem:sample}
+\ReaderSymbol{sec:sampling}{l}
+  {Rival determinant}{Positive integer}
+  {For a competing fraction $p'/b'<a/c$, set $l=ab'-cp'$.}
+  {The case $l=1$ gives the same numerator congruence as the optimal sample.}
+  {proof-thm:sample}
+
+% Consequences for the periodic problem
+\ReaderUse{sec:periodic}{paper-start}{a}
+\ReaderUse{sec:periodic}{paper-start}{c}
+\ReaderUse{sec:periodic}{paper-start}{b}
+\ReaderUse{sec:periodic}{paper-start}{p}
+\ReaderUse{sec:periodic}{sec:slopes}{A}
+\ReaderUse{sec:periodic}{sec:slopes}{T}
+\ReaderSymbol{sec:periodic}{h}
+  {Support radius}{Positive real}
+  {Admissible functions in the periodic maximum vanish on $h\le |t|\le1/2$.}
+  {The small support estimate takes $h=1/q$ tending to zero.}
+  {sec:support}
+\ReaderSymbol{sec:periodic}{u}
+  {Step in the radius}{Positive real}
+  {The distance from the base radius is $u$.}
+  {Take $u$ tending to zero with $h_0$ fixed.}
+  {sec:periodic}
+\ReaderSymbol{sec:periodic}{h_0}
+  {Base radius}{Rational number}
+  {The support radius $h_0=c/a$ corresponds to the graph ratio $a/c$.}
+  {Take $0<h_0<1/2$ in lowest terms.}
+  {sec:periodic}
+\ReaderSymbol{sec:periodic}{\tau}
+  {Side in the radius variable}{Sign}
+  {The radius changes from $h_0$ to $h_0+\tau u$ for a positive step $u$.}
+  {Taking the reciprocal reverses the side of approach.}
+  {sec:periodic}
+\ReaderSymbol{sec:periodic}{\delta}
+  {Shift after inversion}{Rational number}
+  {The graph ratio moves to the opposite side, so $\delta=-\tau/a$.}
+  {This gives the power $1+2\delta$ in the expansion of $A$.}
+  {sec:periodic}
+\ReaderSymbol{sec:periodic}{C_\delta}
+  {Graph cusp coefficient}{Real constant}
+  {The change in the periodic maximum has coefficient $-A(h_0)^2 C_\delta$ on the scale $a^2u$.}
+  {Use the graph side opposite to $\tau$.}
+  {sec:periodic}
+\ReaderSymbol{sec:periodic}{q}
+  {Large ratio}{Real variable}
+  {The support radius $1/q$ tends to zero as $q$ tends to infinity.}
+  {Continuity reduces the proof to rational $q=p/b$ in lowest terms.}
+  {thm:profile}
+\ReaderSymbol{sec:periodic}{V}
+  {Periodic quadratic}{Function}
+  {Multiply the fractional part of $t$ by one minus that fractional part.}
+  {This gives a continuous function of period one with values in $[0,1/4]$.}
+  {thm:profile}
+\ReaderSymbol{sec:periodic}{D_0}
+  {Periodic correction}{Function}
+  {The uniformly convergent sum $2\sum_{n\ge1}V(nt)/n^2$ determines the leading correction to $T(q)$ and $A(1/q)$.}
+  {It vanishes at every integer.}
+  {thm:profile}
+\ReaderSymbol{sec:periodic}{\xi_j}
+  {Fractional shift}{Real number}
+  {Take the fractional part of $jq$ to shift the zero from $j$ to $j-\xi_j/q$.}
+  {Use signed integer indices, including negative ones.}
+  {proof-thm:profile}
+\ReaderAlias{sec:periodic}{\xi_j}{\xi_n}
+\ReaderSymbol{sec:periodic}{R_n}
+  {Shifted product}{Real number}
+  {At $n$ multiply the factors $1-n^2/(j-\xi_j/q)^2$ over all nonzero integers $j$.}
+  {The product is even in $n$, equals one at zero and vanishes at nonzero multiples of $b$.}
+  {proof-thm:profile}
+\ReaderAlias{sec:periodic}{R_n}{R_0,R_{-n}}
