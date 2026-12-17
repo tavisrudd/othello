@@ -1,0 +1,55 @@
+# Native guide previews
+
+Run from the workspace root with uv, Chromium and a full TeX Live installation
+on PATH. Use **trusted local sources only**. The converter runs pdfLaTeX on
+the guide preamble and drawings or executes the pinned Clebsch source in
+Chromium. The output directory must be new.
+
+For the side-by-side inspector, set WEB to the local preview server's
+document root. It must already serve math-papers-summary/site.css,
+math-papers-summary/assets/fonts.css and the original PNGs at
+<alias>/visual_proof/pages/page-N.png. Serve only the preview tree.
+
+```sh
+set -eu
+out="${WEB:?set WEB to the local preview root}/native-guides"
+mkdir "$out"
+for a in clebsch-rigidity conference-noise-metastability cycle-power-cusps kuramoto-split-square-barrier
+do
+  case "$a" in
+    clebsch-rigidity) src=notes/main/visual-guide-sources/$a/interactive.html ;;
+    conference-noise-metastability) src=papers/$a/visual_proof/noise_visual_proof.tex ;;
+    *) src=papers/$a/visual_proof/guide.tex ;;
+  esac
+  uv run papers/scripts/guide_html.py "$src" --out "$out/$a"
+done
+python3 papers/scripts/check_guide_html.py "$out"/*/
+cp papers/scripts/guide_web/compare.html "$out/index.html"
+```
+
+Open /native-guides/#clebsch-rigidity/9 over HTTP. The arrows change both
+panes. Plate 1 matches PNG page 2 because the cover occupies page 1.
+Click the PNG to zoom about a point. Click a native diagram to inspect it.
+Expand either pane and press Escape to return. The original image retains
+its print colors. The HTML uses the Atlas and Carbon variables copied from
+the summary site's CSS at conversion time. Rebuild after palette changes.
+
+## Reuse and checks
+
+Each bundle works independently at index.html#plate-1. Embed that page
+in an iframe for isolated styles and controls. For individual illustrations
+use plate-N-figure-M.svg, inline for CSS variables. Preserve the SVG's
+internal IDs and references and avoid duplicating IDs on the same page.
+plate-N.html contains the article markup before KaTeX rendering. Use
+guide.html and guide.js as the template for math, navigation and interaction.
+guide.json records the digest of the expanded TeX or pinned HTML, plate
+titles, diagram IDs and captions.
+
+The four example sources cover 24 numbered plates and 58 drawings.
+The TeX parser handles the two tested families of paired panels. TikZ
+labels are vector outlines. Body text is selectable. The Clebsch pair
+selector and the oscillator ground graph have specific interaction code.
+New layouts or mathematical controls may need an adapter. Check content,
+pairings and legibility against the original after every conversion.
+The browser test checks layout, rendering and controls at two widths in
+both themes. It cannot certify the mathematical fidelity of a transcription.

@@ -1,0 +1,126 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const plates=[...document.querySelectorAll('article.nativePlate')];
+const select=byId('pages'),dialog=document.querySelector('dialog'),view=byId('zoom');
+const theme=byId('theme');
+function setTheme(name){
+  document.documentElement.dataset.theme=name;
+  theme.textContent=name==='carbon'?'Atlas':'Carbon';
+}
+setTheme(localStorage.theme||'atlas');
+theme.onclick=()=>setTheme(theme.textContent.toLowerCase());
+for(const [i,p] of plates.entries())select.add(new Option(i+1,i+1));
+byId('count').textContent='/ '+plates.length;
+for(const el of document.querySelectorAll('.formula')){
+  katex.render(el.textContent,el,{throwOnError:false,displayMode:el.classList.contains('display'),
+    macros:{'\\s':'\\mathsf{s}'}});
+}
+function go(n){
+  if(n>=1&&n<=plates.length)location.hash='plate-'+n;
+}
+function show(){
+  const active=plates.find(p=>'#plate-'+p.dataset.plate===location.hash)||plates[0];
+  for(const p of plates)p.hidden=p!==active;
+  const n=plates.indexOf(active)+1;
+  for(const display of active.querySelectorAll('.formula.display')){
+    display.style.fontSize='';
+    if(display.scrollWidth>display.clientWidth)
+      display.style.fontSize=Math.max(.86,(display.clientWidth-2)/display.scrollWidth)+'em';
+  }
+  select.value=n;
+  byId('prev').disabled=n===1;
+  byId('next').disabled=n===plates.length;
+  document.title=active.querySelector('h1').textContent;
+  window.scrollTo(0,0);
+}
+select.onchange=()=>go(+select.value);
+byId('prev').onclick=()=>go(+select.value-1);
+byId('next').onclick=()=>go(+select.value+1);
+window.onhashchange=show;
+document.fonts.ready.then(show);
+window.addEventListener('keydown',e=>{
+  if(dialog.open||e.target===select||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight')go(+select.value+1);
+  if(e.key==='ArrowLeft')go(+select.value-1);
+});
+let origin,scale;
+function zoom(n){
+  const svg=view.firstElementChild;
+  if(!svg)return;
+  const box=svg.viewBox.baseVal;
+  scale=Math.min(8,Math.max(1,n));
+  svg.style.width=Math.floor(scale*Math.min(view.offsetWidth,view.offsetHeight*box.width/box.height))+'px';
+  byId('less').disabled=scale===1;
+  byId('more').disabled=scale===8;
+  view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;
+  view.scrollTop=(view.scrollHeight-view.clientHeight)/2;
+}
+for(const button of document.querySelectorAll('.drawing')){
+  button.onclick=()=>{
+    origin=button;
+    const svg=button.querySelector('svg');
+    button.style.height=button.offsetHeight+'px';
+    view.append(svg);
+    byId('figureTitle').textContent='Plate '+select.value+' · Figure '+button.id.split('-').pop();
+    dialog.showModal();zoom(1);
+  };
+}
+byId('less').onclick=()=>zoom(scale/2);
+byId('more').onclick=()=>zoom(scale*2);
+byId('fit').onclick=()=>zoom(1);
+byId('close').onclick=closeDiagram;
+view.onclick=()=>zoom(scale===8?1:scale*2);
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.oncancel=e=>{e.preventDefault();closeDiagram()};
+function closeDiagram(){
+  dialog.close();
+  const svg=view.firstElementChild;
+  svg.style.removeProperty('width');origin.append(svg);
+  origin.style.removeProperty('height');origin.focus({preventScroll:true});
+};
+new ResizeObserver(()=>{if(dialog.open)zoom(scale)}).observe(view);
+show();
+
+function choice(before,title,choices,change){
+  const label=document.createElement('label'),control=document.createElement('select');
+  label.className='operation';
+  label.append(title+' ',control);
+  for(const [key,name] of choices)control.add(new Option(name,key));
+  control.onchange=()=>change(control.value);
+  before.before(label);
+  return control;
+}
+for(const plate of plates){
+  const graph=plate.querySelector('[data-arc]')?.closest('button');
+  if(graph){
+    const arcs=[...graph.querySelectorAll('[data-arc]')];
+    const pairs=[...new Set(arcs.map(el=>el.dataset.arc))].sort();
+    const numeral='₀₁₂₃₄₅₆';
+    const change=pair=>{
+      for(const path of arcs){
+        const active=path.dataset.arc===pair;
+        path.style.stroke=active?'var(--rust)':'color-mix(in srgb,var(--blue) 40%,var(--paper))';
+        path.style.strokeWidth=active?'1.79329':'.59776';
+      }
+    };
+    choice(graph,'Highlight both arcs',pairs.map(k=>[k,'s'+numeral[k[0]]+' ↔ s'+numeral[k[1]]]),change);
+  }
+  const states=plate.querySelector('.pairs');
+  if(states){
+    const data=JSON.parse(states.content.textContent);
+    const fields=plate.querySelectorAll('.drawing,.caption');
+    const graph=plate.querySelector('[data-pair]').closest('button');
+    const change=pair=>{
+      control.value=pair;
+      fields.forEach((el,i)=>{
+        if(el.matches('.drawing'))el.innerHTML=data[pair][i];
+        else if(el.textContent.trim()!==data[pair][i]&&!el.querySelector('i'))el.textContent=data[pair][i];
+      });
+    };
+    const control=choice(graph,'Matching pair',Object.keys(data).sort().map(k=>[k,k]),change);
+    graph.addEventListener('click',e=>{
+      const pair=e.target.closest('[data-pair]')?.dataset.pair;
+      if(pair){e.stopImmediatePropagation();change(pair)}
+    },true);
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare guide plates</title>
+<link rel="stylesheet" href="../math-papers-summary/assets/fonts.css">
+<link rel="stylesheet" href="../math-papers-summary/site.css">
+<style>
+body{height:100dvh;display:flex;flex-direction:column}
+nav,.row,.group{display:flex;align-items:center;gap:.6em}
+nav,.row{padding:.35rem 1rem;justify-content:space-between;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+nav,.row,select,button{font:14px/1.4 var(--mono)}
+button,select{padding:.4em;color:var(--blue);cursor:pointer;background:var(--paper);border:none}
+button:hover:enabled{text-decoration:underline}
+button:disabled{color:var(--muted);opacity:.6;cursor:default}
+select{max-width:90vw}
+#guide{font:1.35rem 'STIX Two Text',serif;color:var(--ink)}
+#prev,#next{font-size:1.35em;padding:.2em .5em}
+#panes{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}
+section+section{border-left:1px solid var(--rule)}
+.row{color:var(--rust)}
+iframe,#scroll{border:0;width:100%;flex:1;min-height:0;overflow:auto}
+#scroll{background:color-mix(in srgb,var(--ink) 6%,var(--paper));padding:.75rem}
+img{display:block;margin:auto;cursor:zoom-in;box-shadow:0 1px 5px #0002;max-width:none}
+#panes:has(.only){grid-template-columns:1fr;grid-template-rows:1fr}
+#panes:has(.only) section:not(.only){display:none}
+@media(max-width:760px){
+ #panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .row,nav{padding:.1rem .45rem;gap:.2em}
+ .group{gap:.15em}
+ .row{border-top:1px solid var(--rule)}
+}
+</style>
+<nav aria-label="Comparison">
+<select id="guide" aria-label="Guide">
+<option value="clebsch-rigidity">Clebsch rigidity</option>
+<option value="conference-noise-metastability">Noise and six states</option>
+<option value="kuramoto-split-square-barrier">Split-square barrier</option>
+<option value="cycle-power-cusps">Cycle-power cusps</option>
+</select>
+<div class="group"><button id="prev" aria-label="Previous plate">←</button>
+<label>Plate <select id="number" aria-label="Plate"></select></label>
+<span id="total"></span><button id="next" aria-label="Next plate">→</button></div>
+<button id="theme"></button>
+</nav>
+<div id="panes">
+<section>
+<div class="row">HTML <div class="group">
+<button id="smaller" aria-label="Smaller HTML">−</button><button id="reset">100%</button><button id="larger" aria-label="Larger HTML">+</button>
+<button class="expand">Expand</button></div></div>
+<iframe title="Native guide plate"></iframe>
+</section>
+<section>
+<div class="row"><span id="label">Original PNG</span><div class="group">
+<button id="less" aria-label="Smaller PNG">−</button><button id="fit">Fit</button><button id="more" aria-label="Larger PNG">+</button>
+<button class="expand">Expand</button></div></div>
+<div id="scroll"><img alt="Original guide plate"></div>
+</section>
+</div>
+<script>
+const el=id=>document.getElementById(id),guide=el('guide'),num=el('number');
+const frame=document.querySelector('iframe'),img=document.querySelector('img'),box=el('scroll');
+let plate,alias,items,zoom=1,factor=1,child;
+function theme(name){
+  document.documentElement.dataset.theme=name;
+  if(child)child.documentElement.dataset.theme=name;
+  el('theme').textContent=name==='atlas'?'◐ Carbon':'◑ Atlas';
+}
+theme(localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'carbon':'atlas'));
+el('theme').onclick=()=>theme(localStorage.theme=document.documentElement.dataset.theme==='atlas'?'carbon':'atlas');
+function size(){
+  if(!img.naturalWidth)return;
+  const width=Math.min(img.naturalWidth,box.clientWidth-24,(box.clientHeight-24)*img.naturalWidth/img.naturalHeight);
+  img.style.width=Math.round(width*zoom)+'px';
+  img.style.cursor=zoom>1?'zoom-out':'zoom-in';
+  el('less').disabled=zoom<=1;
+  el('more').disabled=zoom>=4;
+}
+new ResizeObserver(size).observe(box);
+img.onload=size;
+img.onerror=()=>img.alt='Original PNG unavailable';
+function scale(z){zoom=Math.min(4,Math.max(1,z));size()}
+el('less').onclick=()=>scale(zoom/1.3);
+el('more').onclick=()=>scale(zoom*1.3);
+el('fit').onclick=()=>scale(1);
+img.onclick=e=>{
+  const x=e.offsetX/img.width,y=e.offsetY/img.height;
+  scale(zoom>1?1:2.5);
+  box.scrollTo(x*img.width-box.clientWidth/2,y*img.height-box.clientHeight/2);
+};
+function resize(n){
+  factor=Math.max(.6,Math.min(2,n));
+  if(child)child.body.style.zoom=factor;
+  el('reset').textContent=Math.round(factor*100)+'%';
+}
+el('smaller').onclick=()=>resize(factor-.1);
+el('larger').onclick=()=>resize(factor+.1);
+el('reset').onclick=()=>resize(1);
+for(const btn of document.querySelectorAll('.expand'))btn.onclick=()=>{
+  btn.textContent=btn.closest('section').classList.toggle('only')?'Compare':'Expand';
+};
+function go(n){
+  if(n>=1&&n<=items.length) location.hash=alias+'/'+n;
+}
+function key(e){
+  if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||child?.querySelector('dialog[open]'))return;
+  if(e.key==='Escape')document.querySelector('.only .expand')?.click();
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.stopImmediatePropagation();e.preventDefault();
+  go(plate+(e.key==='ArrowRight'?1:-1));
+}
+document.addEventListener('keydown',key);
+frame.onload=()=>{
+  child=frame.contentDocument;
+  child.querySelector('nav').style.display='none';
+  child.addEventListener('keydown',key,true);
+  theme(document.documentElement.dataset.theme);
+  resize(factor);
+};
+guide.onchange=()=>location.hash=guide.value+'/1';
+num.onchange=()=>go(+num.value);
+el('prev').onclick=()=>go(plate-1);
+el('next').onclick=()=>go(plate+1);
+async function show(){
+  const hash=location.hash,[slug,n]=hash.slice(1).split('/');
+  const next=[...guide.options].some(o=>o.value===slug)?slug:guide.options[0].value;
+  if(next!==alias){
+    const response=await fetch(next+'/guide.json');
+    const data=await response.json();
+    if(hash!==location.hash)return;
+    alias=guide.value=next;
+    items=data.plates;
+    num.replaceChildren(...items.map(p=>new Option(p.number,p.number)));
+    el('total').textContent='/ '+items.length;
+  }
+  plate=Number.isInteger(+n)&&+n>=1&&+n<=items.length?+n:1;
+  num.value=plate;
+  el('prev').disabled=plate===1;
+  el('next').disabled=plate===items.length;
+  document.title=items[plate-1].title+' · Compare';
+  child=null;
+  frame.contentWindow.location.replace(new URL(alias+'/index.html?compare='+plate+'#plate-'+plate,location.href));
+  el('label').textContent='Original PNG · p. '+(plate+1);
+  img.alt=items[plate-1].title;
+  img.src='../'+alias+'/visual_proof/pages/page-'+(plate+1)+'.png';
+  scale(1);box.scrollTo(0,0);
+}
+window.onhashchange=show;
+show();
+</script>
+</html>

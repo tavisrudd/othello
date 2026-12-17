@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@title</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="katex.min.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="katex.min.js"></script>
+<script defer src="guide.js"></script>
+</head><body>
+<nav aria-label="Guide controls">
+<button id="prev" aria-label="Previous plate" title="Previous plate (←)">←</button>
+<label>Plate <select id="pages" aria-label="Plate number"></select> <span id="count"></span></label>
+<button id="next" aria-label="Next plate" title="Next plate (→)">→</button>
+<button id="theme">Carbon</button>
+</nav>
+<main>@plates</main>
+<dialog aria-labelledby="figureTitle">
+<div class="tools"><span id="figureTitle"></span>
+<button id="less" aria-label="Zoom out">−</button><button id="fit">Fit</button>
+<button id="more" aria-label="Zoom in">+</button><button id="close">Close ×</button></div>
+<div id="zoom" tabindex="0"></div></dialog>
+</body></html>
