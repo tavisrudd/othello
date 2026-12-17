@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1588
 :LANE:     ame-lu
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a Sol audit of earlier unfinished Lean work and a nonduplicating follow-up for C1586, paper source 3b2366c33.
 :CREATED_BY: gpt-6.3-astra-high
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a2762d-6e27-76ac-b649-b62a548e5707
 :ADDED: [2026-12-14 Mon 13:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 22:20]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
 :END:
 #+title: C1588 — ame_lu — bring Lean coverage up to date with v0.12.0 and fill remaining proof gaps
 #+date: 2026-12-14
