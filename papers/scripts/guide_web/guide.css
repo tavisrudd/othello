@@ -60,7 +60,7 @@ body:has(dialog[open]){overflow:hidden}
 .det-row .drawing svg{max-height:11em}
 
 /* The inspector scales a single landscape sheet. Standalone articles reflow. */
-.sheet main{width:1440px;margin:0 auto;padding:0}
+.sheet main{width:1440px;margin:0;padding:0}
 .sheet .nativePlate:not([hidden]){display:flex;flex-direction:column;min-height:1018px;padding:42px 66px;line-height:1.2}
 .sheet .nativePlate .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
 .sheet .nativePlate header{margin-bottom:.85em}
