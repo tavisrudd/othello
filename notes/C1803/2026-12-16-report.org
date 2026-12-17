@@ -1,0 +1,120 @@
+#+title: C1803 · Transfer and fixed fields · 16 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a28160-64f6-74d5-840a-f1d01e700450
+:ADDED: [2026-12-16 Wed 17:21]
+:END:
+
+Recommend versioning the existing papers in dependency order.
+No new article. See [[file:brief.org][approved briefs]], [[file:review.org][independent reports]],
+[[file:../C1802/2026-12-16-report.org][transfer and import checks]] and [[file:../C1801/family.org][family proof]].
+This revision makes no new priority claim and adds no numerical
+input. Literature and computational scope carry forward. No external
+action, new DOI, or claim that a local tag is already published.
+
+* sym5-fano-selmer v0.11.0
+:PROPERTIES:
+:ID: org:01a28160-64f6-74d5-840a-f1cf9a7b2710
+:ADDED: [2026-12-16 Wed 17:21]
+:END:
+
+Theorem 6.19 on p. 89. Fix a prime ℓ ≥ 29 with a prime divisor
+r ≥ 7 of ℓ−1 and (ℓ−1)/gcd(ℓ−1,10) > 7. For a non-CM curve
+good with full residual image there, over an imaginary quadratic
+field unramified there, nonvanishing of both central factors forces
+rational and lattice Selmer vanishing. No conclusion for V/T.
+The order r protects the auxiliary six-cycle. A generator controls
+the moving ratio. Primitivity crosses degree ℓ by zero invariants.
+
+Main f6346cf04, bcaddf375. Release branch release-c1803-selmer
+at 6f144d6d62d40c33129e108748429c5e3d4e92a7 descends from the prior
+paper b926dddb9. Same manuscript and PDF. It keeps the public Lean
+tree from 263d985 except for hypotheses, conclusion and statement
+digest in the absent transfer row. Checked by comparing the two
+tagged JSON trees and paths. The separate newer Lean development
+on main stays private. No new Lean result or kernel build.
+
+Main, clean release snapshot and downstream 0af7c0a passed make check
+including static formal checks, lint and warning checks. The PDF
+reproduced byte for byte, SHA-256
+2dd823aa12982f290171e49138f0bb83daef49420202204964baae0cb544107e.
+Inspected pp. 1–4 and 89–92 after restoring the link to pp. 3–4.
+
+* sym5-fano-family v0.12.0
+:PROPERTIES:
+:ID: org:01a28160-64f6-74d5-840a-f1ced547d2da
+:ADDED: [2026-12-16 Wed 17:21]
+:END:
+
+Cofinite specialization uses separate covers for the affine class,
+absence of torsion and full residual image. It applies for fixed
+finite sets of primes ≥ 7, with full image asserted from 11.
+For nonsquare δ the two classes belong to opposite eigenspaces.
+The number of parameters on any fixed square class is asymptotic
+to C_D H, pinpointing why the old quantitative bound cannot decide
+this problem. On each imaginary slice, one prime works for the
+whole slice, and can even serve finitely many slices together.
+Thm 6.19 is cited by version for the argument at 29 and again
+for the varying-prime argument. Ordered pairs of signs come from
+a four-step cancellation, one local switch and independent
+valuation-two prescriptions when D differs from 1.
+
+The release checks cover byte reproduction, the existing certificates
+and the prefix of 100 in the root-number replay. No new exhaustive
+root-number or L-value run was needed. All 228 entries across six
+verification manifests point to tracked inputs in the authority.
+Inspected the revised opening and specialization, sign and transfer
+pages. One combined run terminated by signal 15 after producing the
+updated PDF. The text delta from the preceding successful check was
+only the D ≠ 1 qualification and its line wrapping on p. 29.
+The separate make release-check passed on that PDF, SHA-256
+f15b7cff8f78f578ceaaf90e31e280aff41c058057e5ceeaf82c81b6f117e052.
+Authority 6e7da195b, mirror 57350a9. Theorem 1.5 is the fixed-field
+application, Theorem 7.4 the cofinite specialization and Proposition
+12.1 the sign distribution.
+
+* Shared gates
+:PROPERTIES:
+:ID: org:01a28160-64f6-74d5-840a-f1cddf48c0ad
+:ADDED: [2026-12-16 Wed 17:21]
+:END:
+
+Both mirror replays passed, including make release-check in
+sym5-fano-family, and both PDFs matched the authority bytes.
+The downstream manifests verified after the builds. Checked local
+tags v0.11.0 at 0af7c0a and v0.12.0 at 57350a9. All three mirrors clean.
+
+Both export plans and audits at their specific source commits had
+zero findings. Both mandatory disclosures matched the standard,
+including the README copies. Author, citation and license retained.
+Each tracked export includes its empty .nojekyll. Summary d95a23a95
+passed python3 papers/scripts/check_summary.py, and both changed
+files agree byte for byte with the summary mirror c917a64.
+The separate Lean work in sym5-fano-selmer should be reconciled on
+the next formal release, starting from the updated main claim row.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28160-64f6-74d5-840a-f1ccf0e8c913
+:ADDED: [2026-12-16 Wed 17:21]
+:END:
+
+- ej + tt. What does the product tell us even when we cannot select
+  the vanishing factor? On every fixed negative slice, outside a
+  finite set, equal signs already imply base-change order at least
+  two. For two negative signs both factors vanish by parity. For
+  two positive signs at least one vanishes to even order. Thus
+  Proposition 12.1 gives positive lower proportions by two distinct
+  mechanisms. This is an immediate consequence and requires no new
+  manuscript theorem. The product does not identify an individual
+  factor in the positive pair. A nonzero companion would suffice.
+- Settled the size discrepancy by separating the finite exceptional
+  set for the plane from the entire square slice in the original
+  conjunction. No uniform exceptional set as ℓ varies is proved.
+  The order restriction at 71 is a limit of this local argument.
+  Neither finite quotient vanishing nor rational rank two follows
+  on the nonsquare slices. The natural formal follow-up C1736
+  targets the affine step including ℓ=7.
+- Reviewed the discovery track. The four-step cancellation is
+  already recorded. No new incidental observation to append.

@@ -224,6 +224,7 @@
 - [2026-12-16 Wed 15:45] [[file:../C1800/index.org][C1800]] — Prepare sym5-fano-heights v0.23.0 with the exact elliptic CM projection and clean local replay
 - [2026-12-16 Wed 16:21] [[file:../C1801/index.org][C1801]] — Audit fixed-field saturation, sign slices and the order-thirteen transfer route
 - [2026-12-16 Wed 16:32] [[file:../C1802/index.org][C1802]] — Check variable transfer imports and unify the numerical range with the case at 29
+- [2026-12-16 Wed 17:21] [[file:../C1803/index.org][C1803]] — Integrate variable-prime transfer and fixed-field vanishing in two verified local releases
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

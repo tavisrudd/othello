@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1803
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1801 and C1802 cleared the private transfer and family audits. Await Tavis approval for revisions.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 17:03]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 17:21]
+  Note: Integrate variable-prime transfer and fixed-field vanishing in two verified local releases
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Integrate variable-prime transfer and the fixed-field application in the two exi
 
 After approval, notes/C1803, sym5-fano-selmer and sym5-fano-family with corresponding summary entries and guarded local mirrors. No remote action.
 
-* TODO Integrate variable-prime transfer and the fixed-field application in the two existing papers
+* DONE Integrate variable-prime transfer and the fixed-field application in the two existing papers
 :PROPERTIES:
 :ID: org:01a28132-f2ee-741c-bfba-7aa0c4dc7f5f
 :ADDED: [2026-12-16 Wed 16:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 17:21] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Record approval and editorial briefs before drafting. First integrate
@@ -53,3 +62,5 @@ checks, clean builds and local release checks. Reserve remote actions
 and DOI versions for Tavis.
 
 See [[file:brief.org][the two approved briefs]] and [[file:review.org][review dispositions]].
+
+[[file:2026-12-16-report.org][Proof boundaries, referee disposition and clean replay]].
