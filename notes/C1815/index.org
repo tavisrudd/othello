@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1815
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied 10.5281/zenodo.25317096 as all-versions DOI.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 23:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:20]
+  Note: Concept 25317096 and first release 25317097 verified on Zenodo. README and summary synchronized locally.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
@@ -35,10 +39,15 @@ Record kuramoto-split-square-barrier concept and first-release DOIs
 
 Metadata only. README, index, portfolio, private record and standard downstream mirrors. Verify Zenodo concept, v1, Pages and byte replay.
 
-* TODO Record kuramoto-split-square-barrier concept and first-release DOIs
+* DONE Record kuramoto-split-square-barrier concept and first-release DOIs
 :PROPERTIES:
 :ID: org:01a282a5-eaa4-7154-bab9-9d9d88b475e2
 :ADDED: [2026-12-16 Wed 23:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:20] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
 
 Carry forward [[file:../C1811/brief.org][approved brief]] and [[file:../C1814/disposition.org][review]]. The records/25317096 API
@@ -46,3 +55,5 @@ redirects to 25317097. Its versions endpoint with size=25 has one
 entry, v0.1.0, first public deposit 2026-12-17, concept 10.5281/zenodo.25317096.
 Metadata refresh only. No change to either PDF. Live Pages check and
 downloaded PDF byte comparisons passed.
+
+Source f9fc07725, paper metadata e1a007c and portfolio 0db13d1. Mirror verified and replayed. Firefox verified live guide page targets 2–6. Keep v0.1.0 at fefe8ea. C1816 owns the independent proof check and any correction.
