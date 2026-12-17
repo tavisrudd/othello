@@ -1,0 +1,85 @@
+#+title: Third ten visual guides · 17 December 2026
+#+date: 2026-12-17
+
+* Editorial disposition
+:PROPERTIES:
+:ID: org:01a2865e-6b83-73ae-834d-9cee2c4c2334
+:ADDED: [2026-12-17 Thu 16:37]
+:END:
+Continue the approved presentation pass for a reader scanning only the
+covers and plate headings. No new paper claims or formal review.
+Compared each PDF with 68acc7545. All ten covers and 81 of the 82 plate
+headings changed. The other heading, “A line carries one block of
+readings”, already gives the point. The 44 question headings now state
+the result or subject. Extracted text below the heading area on all 82
+numbered plates matches the prior PDFs, including questions. Page sizes
+and counts match. All 92 pages were inspected in colour and grayscale.
+
+See the [[file:sol.org][first three guides]], [[file:terra.org][guides four through six]] and
+[[file:next-ten.org][the next ten candidates]]. No incidental mathematical findings.
+
+* Last four guides
+:PROPERTIES:
+:ID: org:01a2865e-6b83-73ae-834d-9ced136ef4b2
+:ADDED: [2026-12-17 Thu 16:37]
+:END:
+- projective-block-recovery · c9de94c13. Keep the unique decoding radius
+  and randomness on the cover. A full star suffices within the promise.
+  The last plate distinguishes recovery from checking the promise by
+  giving the lower bound for the latter. The original first plate PNG
+  is unchanged.
+- cubic-stabilization-irrationality · 16fcbd37b. The family is essential.
+  Use a birational model for the generic surface. Keep the difference
+  between one and two added variables explicit.
+- cubic-stabilization-m1 · f03fb0d4b. Only the stabilization companion
+  changed. Its count doubles on taking a product with a projective line.
+  Distinguish the isogeny test from reconstruction. The private guide
+  source stays under notes/main/visual-guide-sources.
+- sym5-griffiths-exceptional · b38651f7a. Identify the symmetric-fifth
+  summand explicitly. Put the rational j restriction and finite exceptional
+  set in the subtitle. The plate on the 3-isogeny parameter states the
+  quartic equation bound without claiming the polynomial is irreducible.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a2865e-6b83-73ae-834d-9cec5089ed13
+:ADDED: [2026-12-17 Thu 16:37]
+:END:
+The two public guide.tex builds used make visual-update visual.
+projective-block-recovery used make -C visual_proof update check.
+For cubic-stabilization-m1 ran only the stabilization directory with
+the pinned supplement.mk update and check in isolation. Verified
+disclosure wording, PDF titles, page numbers, URLs, unchanged links,
+README accordions and matching previews. check_labels.py found 62 panels
+in 35 pages across these four. The 55 verification manifest entries are
+tracked. Exported from committed sources after audit. Compared changed
+mirror files and exporter metadata against the expected paths. Rechecked
+export manifests, tracked PDFs, guide assets and tags at clean HEADs.
+
+The catalogue at 3a192135e and its local mirror at a46d3df agree with
+the PDF metadata. check_summary.py passed. No remote writes. The
+channel-information-profiles mirror retains its prior scope through
+the isolated release described in [[file:terra.org][the export record]].
+
+* Local revisions
+:PROPERTIES:
+:ID: org:01a2865e-6b83-73ae-834d-9ceb5ca7f542
+:ADDED: [2026-12-17 Thu 16:37]
+:END:
+| Guide | Revised cover | Plates | Mirror tag |
+|-------+---------------+--------+------------|
+| =balanced-trace-decoding= | Recovering sign matrices from balanced fourth traces | 13 | =v0.1.2= |
+| =repair-prices= | What repair costs reveal about linear codes | 6 | =v0.3.1= |
+| =surviving-block-loss= | The cost of spanning after one block fails | 14 | =v0.1.2= |
+| =local-circuit-traversal= | Traversal bounds for local quantum circuits | 5 | =v0.3.1= |
+| =phasor-moments= | Exact moments and gradients of random phasors | 6 | =v0.1.3= |
+| =channel-information-profiles= | Information profiles of finite channels | 7 | =v0.3.1= |
+| =projective-block-recovery= | Two batches recover projective line records | 13 | =v0.1.2= |
+| =cubic-stabilization-irrationality= | Cubic threefolds that need exactly two extra variables | 7 | =v0.15.2= |
+| =cubic-stabilization-m1= | Cubic threefolds after one stabilization | 5 | =v0.25.4= |
+| =sym5-griffiths-exceptional= | The symmetric-fifth summand of the Griffiths group | 6 | =v0.4.2= |
+
+Mirror checks for entries seven through ten passed. In order, ran
+=make check= and the guide check at db9dc42, =nix develop --command make check=
+and =make visual= at e412ba2, the root and both companion =make check=
+targets at 58eed79, and =make release-check visual= at ca94d7c.

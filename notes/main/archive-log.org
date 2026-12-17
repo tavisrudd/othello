@@ -85,3 +85,4 @@
 - [2026-12-17 Thu 15:43] [[file:../C1827/index.org][C1827]] — Completed C1821 entries 5–10, checked 42 pages and verified all six local paper mirrors and the guide catalogue.
 - [2026-12-17 Thu 16:14] [[file:../C1829/index.org][C1829]] — Ten guides and local tags verified, including the approved compositional-recovery Pages marker correction.
 - [2026-12-17 Thu 16:21] [[file:../C1830/index.org][C1830]] — Verified Reader cap, coordinate wrap and neighboring page preparation in all four native bundles.
+- [2026-12-17 Thu 16:37] [[file:../C1831/index.org][C1831]] — Ten covers and 81 headings revised. All 92 pages checked, ten clean tagged mirrors and portfolio updated locally.

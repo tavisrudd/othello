@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1831
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued the guide cleanup from the C1829 shortlist.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 16:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 16:37]
+  Note: Ten covers and 81 headings revised. All 92 pages checked, ten clean tagged mirrors and portfolio updated locally.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -35,10 +39,17 @@ Continue [[file:../C1829/next-ten.org][the ranked shortlist]]. Tavis approved di
 
 Only those ten guides, including only the stabilization companion of cubic-stabilization-m1. Cover, metadata, plate headings and matching renders. Preserve manuscripts and approved body text. Check fit, links, metadata, colour, grayscale, accordion and local mirror parity.
 
-* TODO Revise the third ten visual guide covers and plate headings
+* DONE Revise the third ten visual guide covers and plate headings
 :PROPERTIES:
 :ID: org:01a28652-d241-7687-b5af-253f832e3ade
 :ADDED: [2026-12-17 Thu 16:25]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 16:37] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
 
 Check scope and hypotheses against each plate. Record changes and validation here.
+
+[[file:review.org][Editorial and verification report]] · [[file:next-ten.org][Next shortlist]].
