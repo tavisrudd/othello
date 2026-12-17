@@ -47,11 +47,26 @@ at the figure. The pages together should explain why the argument works.
 ## Voice · Conway's playfulness and Milnor's clarity
 
 **Aim for surprise and delight through the mathematics.** Give the reader
-a small puzzle they can solve with you. John Milnor's clarity comes from
+a concrete mathematical step they can check for themselves. John Milnor's clarity comes from
 showing the object and making each choice intelligible. Take from John Conway
 the pleasure of trying a move and discovering that it does more than you
 expected. Let the reader see the trick just before you say what it proves.
 Use these as principles. Write in the author's own voice.
+
+### Direct, explanatory titles and labels
+
+Use direct, explanatory language for the guide title, plate headings, panel
+subheads, figure labels and thumbnail text. Name the object and say what
+happens to it, what the reader should compare or what the diagram proves.
+Avoid cute titles, riddles, teasers and unexplained metaphors. Let the
+mathematics supply the surprise. A question in the body can invite the
+reader to check a specific step after the heading has identified it.
+
+For example, use “The energy barrier to synchrony” for the cover,
+“The diagonal attains the lower bound” for a panel and “Maximum at λ = 1”
+for the marked point. Avoid “Four ways out”, “Can you find the exit?”
+and “The trick”. Keep the prescribed evidence labels alongside the
+explanatory heading.
 
 ### How to stage a discovery
 
@@ -80,12 +95,12 @@ be a better punch line than another picture.
 
 | Place | Job | Example |
 |---|---|---|
-| Cover | Give a concrete reason to open the guide | How much of a cubic survives a node? |
-| Heading | Pose a question the page will answer, or name the decisive move | Which terms survive at the boundary? |
+| Cover | Name the object and the result | Recovering a cubic from its nodal section |
+| Heading | State the decisive move or conclusion | Only the first frequency pair survives at the boundary |
 | Orientation | Tell the reader where to look and what to try | Set the smoothing parameter to zero. Follow the two columns that remain. |
 | Subhead | Start the next inference | Differentiate twice along the ray |
 | Caption | Decode a visible mark and tell the reader what it establishes | The two solid columns have exponent zero. Every dashed column carries a positive power of the smoothing parameter. |
-| Closing line | Give a result that the heading alone did not reveal | The two signs give the same second derivative. The ray has picked out a singular direction of the cubic. |
+| Closing line | State the precise consequence of the step | The two signs give the same second derivative. The ray has picked out a singular direction of the cubic. |
 
 The example presupposes an invariant odd characteristic and a vanishing
 normalized gradient. Put these hypotheses on the plate. A reader should
@@ -116,6 +131,9 @@ exact value once the possible answers are discrete.
 
 ### Voice check
 
+- [ ] Read the cover title, plate headings and panel labels alone. Do they
+  identify the subject and trace the argument in order? Replace any line
+  that asks readers to guess the topic or decode a joke.
 - [ ] Read the headings, figures and closing lines in order. Can a reader
   retell the proof? Then read the prose aloud. Alternate short instructions
   with complete explanations. Cut duplicate orientation.
@@ -235,7 +253,7 @@ and no automatic running page numbers.
 | Element | Size / leading in pt | Placement |
 |---|---|---|
 | Running label, date, URL, number | 9 / 11 mono | Cobalt, consistent baselines |
-| Cover title | 36 / 40 | Narrative, often two lines |
+| Cover title | 36 / 40 | Direct and descriptive, often two lines |
 | Cover description | 15 / 19 | A visual guide to the proof |
 | Formal paper title | 13 / 16 | Exact title, with natural breaks |
 | Plate heading | 22 / 25 | Regular serif, 23 / 26 also fits the sunset series |
@@ -271,14 +289,14 @@ precedence over the typical colour roles.
 
 Use an unnumbered sheet with a genuine subject identifier at the upper left,
 for example `VISUAL PROOF / SAMPLE SKEWNESS`. Give the left side a narrative
-title, the guide description, formal title, author and month/year. Add a short
-question if the construction needs an invitation. Use the right side for
+title, the guide description, formal title, author and month/year. Use the description
+to introduce the specific mathematical question if needed. Use the right side for
 one generous mathematical motif with its own caption. The skewness cover
 uses widths 46.6% and 50%, centered vertically with open space above and
 below. Keep the motif and caption together. Avoid decorative panels and
 invented series numbers. Preserve the manuscript's status and attribution.
 
-Follow the `sunset-monodromy` cover. Set the story title first, then a short
+Follow the `sunset-monodromy` cover. Set the explanatory title first, then a short
 description of the guide, then the formal paper title. Leave 9–11 pt before
 the single left-aligned byline, in regular 9 pt IBM Plex Mono, cobalt
 `#254C87`. Use the guide's month in full and a four-digit year, for example
