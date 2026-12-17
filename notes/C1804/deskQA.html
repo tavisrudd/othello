@@ -64,6 +64,12 @@ onload=async()=>{
  q('#paperText [aria-label="Hessian at a saddle"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await delay();
  test(extra(0).querySelector('#glossary details[open]')?.textContent.includes('Hessian at a saddle'),'route notation');
  extra(0).querySelector('#lock').click();
+ const toggle=q('#toggleStack'),pinned=extra(0);
+ test(toggle.offsetWidth>=44,'phone stack button');
+ toggle.click();await delay();
+ test(toggle.getAttribute('aria-expanded')==='false'&&!q('#sidebar').offsetHeight&&p.offsetHeight>500,'hide stack');
+ toggle.click();await delay();
+ test(toggle.getAttribute('aria-expanded')==='true'&&q('#sidebar').offsetHeight&&extra(0)===pinned&&pinned.querySelector('#lock').getAttribute('aria-pressed')==='true','restore pinned stack');
  visit('sec:bridge');await delay();
  test(extra(0).querySelector('#glossary').dataset.scope==='sec:six'&&q('#lock').getAttribute('aria-pressed')==='false','independent pin');
  visit('sec:six');await delay();
