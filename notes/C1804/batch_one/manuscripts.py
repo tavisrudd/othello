@@ -1,0 +1,284 @@
+# /// script
+# dependencies = ["pymupdf>=1.25"]
+# ///
+"""Private Reader fragments for three verified source layouts. Requires Pandoc 3."""
+import base64
+from collections import Counter
+from html import escape, unescape
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unicodedata
+
+import pymupdf
+
+PAPERS = Path(__file__).resolve().parents[3] / 'papers'
+sys.path.insert(0, str(PAPERS / 'scripts'))
+import reader_batch as batch
+
+TRACE, LISTS, GRID = PAPERS_IN_BATCH = (
+    'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries')
+PROOFS = {
+    TRACE: 'thm:clean lem:seven prop:vote',
+    LISTS: 'lem:run lem:axes lem:row prop:columns prop:queries',
+    GRID: 'prop:states lem:boxes prop:upper lem:lower thm:sharp thm:one thm:fixed lem:ck thm:sharpscores',
+}
+# Reading routes for results proved across sections. Do not wrap intervening
+# statements or change the scope of their proofs.
+ROUTES = {
+    TRACE: {'thm:robust': (5,), 'thm:checks': (6,)},
+    LISTS: {'thm:precision': (2, 3, 4, 5), 'thm:lists': (6,)},
+    GRID: {'thm:scores': (3,)},
+}
+# Source spans, inclusive, from batch_review/sol-oracle.org. The route
+# links are coarse section anchors, not proof wrappers or exact boundaries.
+# checks:126 ends at "This proves Theorem..." before the next sentence.
+# precision excludes the later separation example. lists uses earlier bounds
+# and the whole endpoint argument, not only Proposition 6.1. scores includes
+# the nested boxes lemma. Recheck these locators on any source update.
+ARGUMENTS = {
+    'thm:robust': ('protection.tex', 3, 122, (2, 3, 4)),
+    'thm:checks': ('checks.tex', 18, 126, ()),
+    'thm:precision': ('main.tex', 189, 483, ()),
+    'thm:lists': ('main.tex', 492, 569, (2, 3, 4, 5)),
+    'thm:scores': ('main.tex', 258, 346, ()),
+}
+FIGURES = {
+    'fig:hidden': (1, 458, 555, 'Two data sets shade the same query cells before deletion.'),
+    'fig:hook': (6, 173, 295, 'A boundary path with six steps of each kind and the cell specified by steps i and j.'),
+}
+BIB = re.compile(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', re.S)
+CITE = re.compile(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}')
+HEAD = re.compile(r'\\(section\*?|subsection)\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?')
+BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|remark)\}\s*\\label\{([^}]+)\}')
+PROOF = re.compile(r'\\begin\{proof\}(?:\[Proof of Theorem~\\ref\{([^}]+)\}\])?')
+MATH = re.compile(r'\$([^$]+)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]|\\begin\{align\*\}(.*?)\\end\{align\*\}', re.S)
+EQ = re.compile(r'\\begin\{equation\}\\label\{([^}]+)\}(.*?)\\end\{equation\}', re.S)
+FLOAT = re.compile(r'\\begin\{(figure|table)\}\[ht\](.*?)\\caption\{(.*?)\}\\label\{([^}]+)\}\s*\\end\{\1\}', re.S)
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def compact(s):
+    return ''.join(unicodedata.normalize('NFKC', s.replace('’', "'").replace('-\n', '')).split())
+
+
+def inputs(alias):
+    require(alias in PAPERS_IN_BATCH, alias)
+    root = (Path.home() / 'src/math-papers' / alias).resolve()
+
+    def read(name):
+        data = batch.local(root, name).read_bytes()
+        require(data == batch.local((PAPERS / alias).resolve(), name).read_bytes(), name+' differs')
+        return data
+
+    raw = read('main.tex').decode()
+    full = re.sub(r'\\input\{([\w-]+)\}', lambda m: read(m[1]+'.tex').decode(), raw)
+    require(r'\input' not in full, 'unexpanded input')
+    disclosure = read('disclosure.tex').decode().split(r'\section*{AI assistance disclosure}')[1].split(r'\begin{thebibliography}')[0].strip()
+    readme = (root / 'README.md').read_text().split('## AI assistance\n')[1].split('## ')[0]
+    require(disclosure.split() == readme.split(), 'disclosure')
+    return full, disclosure, pymupdf.open(stream=read('main.pdf'), filetype='pdf')
+
+
+def prepare(alias, full, disclosure, pdf):
+    body, rows = batch.statements(full)
+    stats = batch.compare(body, rows, pdf)
+    for k in ('duplicate_labels', 'missing_targets', 'statement_link_delta', 'unresolved_pdf'):
+        require(not stats[k], k)
+    require(stats['aligned'] and stats['labeled'], 'statement labels')
+    names = pdf.resolve_names()
+    pages = [compact(p.get_text()) for p in pdf]
+    meta = [re.search(r'\\'+k+r'\{([^}]+)\}', full)[1] for k in ('title','author','date')]
+    require(all(compact(t) in pages[0] for t in meta), 'metadata')
+    require(compact(disclosure) in ''.join(pages), 'PDF disclosure')
+    intro, rest = body.split(r'\begin{abstract}')[1].split(r'\end{abstract}')
+    main = rest.split(r'\section*{AI assistance disclosure}')[0]
+    idx = {}
+
+    def add(key, kind, n, title, dest):
+        require(key not in idx and dest in names, key)
+        page = names[dest]['page'] + 1
+        require(compact(title) in pages[page-1], (title, page))
+        idx[key] = dict(kind=kind, number=str(n), title=title, page=page, destination=dest)
+
+    for row in rows:
+        add(row['label'], row['kind'], row['number'], row['title']+' '+row['number'], row['destination'])
+    for key, n in stats['equations'].items():
+        add(key, 'equation', n, f'({n})', f'equation.{n}')
+    headings, sections = {}, {}
+    sec = sub = 0
+    for m in HEAD.finditer(main):
+        kind = m[1]
+        if kind == 'section':
+            sec += 1
+            sub = 0
+            n = str(sec)
+        elif kind == 'subsection':
+            sub += 1
+            n = f'{sec}.{sub}'
+        else:
+            require(alias == GRID and m[2] == 'Computation', m[2])
+            n = ''
+        key = m[3] or 'sec:'+(n or 'computation')
+        if kind == 'section':
+            sections[sec] = key
+        headings[m[2]] = key
+        add(key, kind.rstrip('*'), n, (n+' '+m[2]).strip(), kind+'.'+(n or '5'))
+    for kind, _, _, key in FLOAT.findall(main):
+        n = 2 if key == 'fig:hook' else 1
+        add(key, kind, n, kind.title()+' '+str(n), kind+'.'+str(n))
+    require(set(batch.LABEL.findall(body)) <= idx.keys(), 'unmapped labels')
+    for n, (key, _) in enumerate(BIB.findall(body), 1):
+        add('bib-'+key, 'citation', n, f'[{n}]', 'cite.'+key)
+    links = Counter(l['nameddest'] for p in pdf for l in p.get_links() if l.get('nameddest'))
+    expected = Counter(idx[k]['destination'] for k in batch.REF.findall(body))
+    expected.update('cite.'+k.strip() for _, ks in CITE.findall(body) for k in ks.split(','))
+    require(expected == links, (expected-links, links-expected))
+    urls = {l['uri'] for p in pdf for l in p.get_links() if l.get('uri')}
+    require(urls == set(re.findall(r'\\(?:href|url)\{([^}]+)\}', body)), 'URLs')
+    proof_pages = [(p.number+1, m[1]) for p in pdf for m in
+                   re.finditer(r'Proof(?: of Theorem (\d+\.\d+))?\.', p.get_text())]
+    keys = PROOFS[alias].split()
+    require(set(keys) | ROUTES[alias].keys() == {r['label'] for r in rows if r['kind'] != 'remark'}, 'proof coverage')
+    for k, nums in ROUTES[alias].items():
+        name, first, last, prior = ARGUMENTS[k]
+        idx[k]['route'] = [sections[n] for n in nums]
+        idx[k]['prior'] = [sections[n] for n in prior]
+        idx[k]['argument'] = [name, first, last]
+    for k, m, (page,n) in zip(keys, PROOF.finditer(main), proof_pages, strict=True):
+        previous = list(BEGIN.finditer(main[:m.start()]))[-1][2]
+        require((m[1] or previous) == k and (idx[k]['number'] if m[1] else None) == n, k)
+        idx['proof-'+k] = dict(kind='proof', page=page, number='', proof=k,
+                               title='Proof of Theorem '+n+'.' if n else 'Proof.')
+    return idx, headings, meta, intro, main
+
+
+def labels(alias):
+    full, disclosure, pdf = inputs(alias)
+    with pdf:
+        return prepare(alias, full, disclosure, pdf)[0]
+
+
+def article(alias):
+    full, disclosure, pdf = inputs(alias)
+    with pdf:
+        idx, headings, (title, author, date), intro, main = prepare(alias, full, disclosure, pdf)
+        images = {}
+        if alias == GRID:
+            for key, (page, top, bottom, alt) in FIGURES.items():
+                require(idx[key]['page'] == page, key)
+                p = pdf[page-1]
+                clip = pymupdf.Rect(75, top, p.rect.width-75, bottom)
+                pix = p.get_pixmap(clip=clip, dpi=190)
+                data = base64.b64encode(pix.tobytes('png')).decode()
+                images[key] = f'<img src="data:image/png;base64,{data}" alt="{alt}" style="max-width:100%">'
+
+    tags = {}
+    def token(html, inline=False):
+        key = f'MANUSCRIPTMARK{len(tags)}END'
+        tags[key] = html
+        return key if inline else '\n\n'+key+'\n\n'
+
+    def heading(m):
+        key = headings[m[2]]
+        h = 'h4' if m[1] == 'subsection' else 'h2'
+        return token(f'<{h} id="{key}">{escape(idx[key]["title"])}</{h}>')
+
+    def statement(m):
+        k = m[2]
+        return token(f'<div class="statement" id="{k}" data-for="{k}">'
+                     f'<h3><a href="#{k}">{idx[k]["title"]}</a></h3>')
+
+    proofs = iter(PROOFS[alias].split())
+    def proof(m):
+        k = next(proofs)
+        text = idx['proof-'+k]['title']
+        n = idx[k]['number']
+        if m[1]:
+            text = text.replace(n, f'<a href="#{k}">{n}</a>')
+        return token(f'<div class="written" id="proof-{k}" data-for="{k}"><h4>{text}</h4>')
+
+    def floating(m):
+        kind, content, caption, k = m.groups()
+        art = token(images[k]) if kind == 'figure' else content
+        return (token(f'<figure id="{k}">') + art + token(f'<figcaption>{idx[k]["title"]}: ')
+                + caption + token('</figcaption></figure>'))
+
+    def ref(m):
+        k = m[2]
+        n = idx[k]['number']
+        return token(f'<a href="#{k}">{f"({n})" if m[1]=="eqref" else n}</a>', True)
+
+    def cite(m):
+        parts = [f'<a href="#bib-{k}">{idx["bib-"+k]["number"]}</a>'
+                 for k in map(str.strip,m[2].split(','))]
+        note = ', '+escape(m[1].replace('~',' ').replace('--','–')) if m[1] else ''
+        return token('['+', '.join(parts)+note+']', True)
+
+    raw = token(f'<h1 id="paper-start">{escape(title)}</h1>'
+                f'<p class="byline">{escape(author)} · {escape(date)}</p><h4>Abstract</h4>') + intro + main
+    raw += token('<h2 id="ai-assistance-disclosure">AI assistance disclosure</h2>'
+                 f'<p>{escape(disclosure,quote=False)}</p>'
+                 '<h2 id="references">References</h2><ol class="bibliography">')
+    for k, content in BIB.findall(full):
+        raw += token(f'<li id="bib-{k}">') + content + token('</li>')
+    raw += token('</ol>')
+    raw = HEAD.sub(heading, raw)
+    raw = BEGIN.sub(statement, raw)
+    raw = re.sub(r'\\end\{(?:theorem|lemma|proposition|remark)\}',lambda _: token('</div>'), raw)
+    raw = PROOF.sub(proof, raw)
+    qed = '<span class="qed" aria-label="End of proof">□</span>'
+    raw = re.sub(r'\\end\{proof\}', lambda _: token(qed+'</div>'),raw)
+    raw = re.sub(r'\\qed\b', lambda _: token(qed,True),raw)
+    raw = FLOAT.sub(floating,raw)
+    raw = re.sub(r'\\paragraph\{([^}]+)\}',lambda m:r'\textbf{'+m[1]+'} ',raw)
+    raw = re.sub(r'\\(eqref|ref)\{([^}]+)\}',ref,raw)
+    raw = CITE.sub(cite,raw)
+    macros = dict(re.findall(r'\\newcommand\{(\\\w+)\}\{(.*)\}',full))
+    def expand(tex):
+        return re.sub(r'\\[a-zA-Z]+',lambda m:'{'+macros[m[0]]+'}' if m[0] in macros else m[0],tex)
+
+    def equation(m):
+        k = m[1]
+        return token(f'<div class="equation" id="{k}"><div class="expressions">'
+                     f'<div>\\[{escape(expand(m[2].strip()))}\\]</div></div>'
+                     f'<a href="#{k}">{idx[k]["title"]}</a></div>')
+
+    def math(m):
+        tex = expand(m[m.lastindex].strip())
+        if m.lastindex == 4:
+            tex = r'\begin{aligned}'+tex+r'\end{aligned}'
+        return (r'\('+tex+r'\)') if m.lastindex <= 2 else (r'\['+tex+r'\]')
+
+    expected_math = [math(m) for m in MATH.finditer(EQ.sub(lambda m:r'\['+m[2]+r'\]',raw))]
+    raw = EQ.sub(equation,raw)
+    raw = MATH.sub(lambda m:token(escape(math(m)),m.lastindex<=2),raw)
+    run = subprocess.run(['pandoc','--sandbox','-f','latex','-t','html','--mathjax',
+                          '--wrap=none','--fail-if-warnings'], input=raw, text=True,
+                         capture_output=True, timeout=20)
+    require(not run.returncode, run.stderr[:300])
+    html = re.sub(r'<p>(MANUSCRIPTMARK\d+END)</p>', r'\1',run.stdout)
+    for key, block in reversed(tags.items()):
+        require(html.count(key)==1, 'markup '+key)
+        html = html.replace(key,block)
+    fragments = batch.Fragments()
+    fragments.feed(html)
+    require(all(fragments.ids[k]==1 for k in idx), 'fragment ids')
+    require(not fragments.links.keys()-fragments.ids.keys(), 'broken links')
+    links = Counter(batch.REF.findall(full))
+    links.update('bib-'+k.strip() for _, ks in CITE.findall(full) for k in ks.split(','))
+    links.update(k for k,v in idx.items() if v['kind'] in ('equation','theorem','lemma','proposition','remark'))
+    require(links == fragments.links, (links-fragments.links,fragments.links-links))
+    require(expected_math == [m[0] for m in MATH.finditer(unescape(html))], 'math payload')
+    require(html.count('<table')==full.count(r'\begin{tabular}'), 'table count')
+    return html+'<script id="notation" type="application/json">[]</script>'
+
+
+if __name__ == '__main__':
+    for paper in PAPERS_IN_BATCH:
+        print(paper, len(labels(paper)), 'labels,', len(article(paper)), 'characters')
