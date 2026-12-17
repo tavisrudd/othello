@@ -1,0 +1,176 @@
+% cubic-stabilization-m1. Scope follows the reader's section identifiers.
+\ReaderSymbol{paper-start}{\PP^1}
+  {Projective line}{Complex projective space of dimension one}
+  {Taking the product with a projective line adds one independent parameter up to birational equivalence.}
+  {The classification concerns one such factor. Larger projective spaces allow more parameters.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{X\times\PP^1}
+  {First stabilization}{Fourfold}
+  {The product of the threefold $X$ with one projective line. Rationality here would mean that the product is birational to projective four-space.}
+  {For a smooth complex Fano threefold of Picard rank one, the product is rational exactly when $X$ is rational.}
+  {thm:fano-one-step-classification}
+\ReaderAlias{paper-start}{X\times\PP^1}{Y\times\PP^1}
+
+\ReaderUse{sec:introduction}{paper-start}{\PP^1}
+\ReaderUse{sec:introduction}{paper-start}{X\times\PP^1}
+\ReaderSymbol{sec:introduction}{\mathcal F}
+  {Nine Fano families}{Collection of deformation families}
+  {The index-two degrees are $1,2,3$. The index-one genera are $2,3,4,5,6,8$.}
+  {These are the Picard-rank-one families for which the first stabilization is irrational.}
+  {thm:hodge-conservation}
+\ReaderSymbol{sec:introduction}{H^3(X,\Q)}
+  {Third cohomology}{Rational Hodge structure}
+  {The degree-three rational cohomology of $X$ together with its Hodge decomposition after complexification.}
+  {For members of the nine families, birational first stabilizations force isomorphic rational Hodge structures.}
+  {thm:hodge-conservation}
+\ReaderAlias{sec:introduction}{H^3(X,\Q)}{H^3(Y,\Q)}
+\ReaderSymbol{sec:introduction}{\PP^2}
+  {Projective plane}{Complex projective space of dimension two}
+  {A product with this space adds two independent parameters up to birational equivalence.}
+  {The one-step theorem addresses the product with a line.}
+  {sec:introduction}
+
+\ReaderSymbol{sec:atomic-one-step}{K_Y}
+  {Coefficient field}{Fraction field}
+  {Take the fraction field of the numerical coefficient domain after reducing by the divisor equation.}
+  {The numerical construction sets the odd bulk variables to zero and uses the even cohomology fibre.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{\overline K_Y}
+  {Splitting field used here}{Algebraic closure of the coefficient field}
+  {The construction forms whole generalized eigenspaces over this algebraic closure.}
+  {Extending the coefficient field further cannot split one eigenvalue into several.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{E_Y}
+  {Euler field}{Cohomology-valued expression}
+  {The first Chern class of $Y$ plus the bulk terms weighted by one minus half their cohomological degree.}
+  {Quantum multiplication by this field gives the leading operator of the connection.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{\mu_Y}
+  {Grading operator}{Endomorphism of cohomology}
+  {On degree $k$ it acts by multiplication by $(k-n)/2$, where $n$ is the complex dimension of $Y$.}
+  {The horizontal equation contains this operator with coefficient $-z$.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{N}
+  {Centred Euler operator}{Nilpotent endomorphism on a primary block}
+  {Subtract the eigenvalue times the identity from the Euler multiplication operator on its generalized eigenspace.}
+  {The numerical tests require rank two, $N\ne0$ and $N^2=0$.}
+  {eq:atomic-fold}
+\ReaderSymbol{sec:atomic-one-step}{\delta^\sharp}
+  {Residue discriminant}{Scalar}
+  {For the canonical modified rank-two residue $R$, this is $(\mathrm{tr}\,R)^2-4\det R$, the squared difference of its eigenvalues.}
+  {A nonzero value distinguishes the eigenvalues. An integer square still allows them to agree modulo integers.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{I_{\mathrm{exp}}}
+  {Exponent count}{Nonnegative integer}
+  {Count whole rank-two primary blocks with nonzero square-zero centred operator whose modified residue eigenvalues are distinct modulo integers.}
+  {An integer difference contributes zero, even if the eigenvalues differ.}
+  {eq:atomic-fold}
+\ReaderSymbol{sec:atomic-one-step}{I_{\mathrm{lat}}}
+  {Lattice count}{Nonnegative integer}
+  {Count the same eligible rank-two blocks whenever the two canonical modified residue eigenvalues differ.}
+  {The difference may be a nonzero integer. The test is exactly $\delta^\sharp\ne0$ on eligible blocks.}
+  {sec:atomic-one-step}
+
+\ReaderUse{sec:blowup-centers}{sec:atomic-one-step}{I_{\mathrm{exp}}}
+\ReaderUse{sec:blowup-centers}{sec:atomic-one-step}{I_{\mathrm{lat}}}
+\ReaderSymbol{sec:blowup-centers}{\Bl_ZY}
+  {Blowup along a centre}{Smooth projective variety}
+  {Replace the smooth centre $Z$ inside $Y$ by its projectivised normal bundle.}
+  {If the codimension is $c\ge2$, each numerical count gains $c-1$ copies of the count for $Z$.}
+  {prop:numerical-blowup}
+
+\ReaderSymbol{sec:cubic-proof}{R_{a,b}}
+  {Two-parameter residue}{Two-by-two matrix}
+  {The modified residue of the zero-primary block in the model calculation. Its discriminant is $4(b-2a)/(b+2a)$.}
+  {The calculation assumes $(2a+b)q\ne0$.}
+  {eq:universal-residue}
+\ReaderUse{sec:cubic-proof}{sec:atomic-one-step}{\delta^\sharp}
+\ReaderUse{sec:cubic-proof}{sec:atomic-one-step}{I_{\mathrm{exp}}}
+\ReaderUse{sec:cubic-proof}{paper-start}{\PP^1}
+\ReaderSymbol{sec:cubic-proof}{U_X}
+  {Small cubic quantum operator}{Four-by-four matrix}
+  {Quantum multiplication by the first Chern class in the even basis of powers of the hyperplane class on the cubic.}
+  {The leading term of the horizontal equation has a two-dimensional zero-primary block.}
+  {eq:cubic-small-even-connection}
+\ReaderSymbol{sec:cubic-proof}{D_X}
+  {Cubic grading term}{Diagonal four-by-four matrix}
+  {The entries are $3/2,1/2,-1/2,-3/2$ in increasing cohomological degree.}
+  {It occurs in the horizontal equation as $U_X+zD_X$.}
+  {eq:cubic-small-even-connection}
+
+\ReaderUse{sec:fano-classification}{sec:atomic-one-step}{I_{\mathrm{exp}}}
+\ReaderUse{sec:fano-classification}{sec:atomic-one-step}{I_{\mathrm{lat}}}
+\ReaderUse{sec:fano-classification}{sec:atomic-one-step}{\delta^\sharp}
+\ReaderUse{sec:fano-classification}{sec:introduction}{\mathcal F}
+\ReaderSymbol{sec:fano-classification}{O_3}
+  {Odd dimension selected by even rank}{Nonnegative integer}
+  {Among whole primary factors whose even part has rank three, sum the dimensions of their odd parts.}
+  {This records the full odd dimension in each selected factor.}
+  {lem:odd-selector}
+\ReaderUse{sec:applications}{paper-start}{\PP^1}
+\ReaderSymbol{sec:applications}{-K_V}
+  {Anticanonical class}{Divisor class}
+  {The negative of the canonical class of the Fano threefold $V$.}
+  {In the index-two classification it equals twice the ample generator $H$.}
+  {thm:index-two-classification}
+
+\ReaderUse{sec:hodge-conservation}{sec:introduction}{\mathcal F}
+\ReaderUse{sec:hodge-conservation}{sec:introduction}{H^3(X,\Q)}
+\ReaderUse{sec:hodge-conservation}{paper-start}{X\times\PP^1}
+\ReaderSymbol{sec:hodge-conservation}{H^{p,q}}
+  {Hodge summand}{Complex vector space}
+  {The part of complex cohomology of bidegree $(p,q)$, in total degree $p+q$.}
+  {The circle acts on this summand by the character $\lambda^{p-q}$.}
+  {sec:hodge-conservation}
+\ReaderUse{sec:torelli}{paper-start}{X\times\PP^1}
+\ReaderSymbol{sec:torelli}{H^3}
+  {Middle cohomology}{Rational Hodge structure}
+  {For these hypersurface threefolds the entire third cohomology is primitive.}
+  {The cancellation result assumes that the first cubic or quartic is very general.}
+  {cor:generic-cancellation}
+
+\ReaderUse{sec:general-operations}{sec:atomic-one-step}{I_{\mathrm{exp}}}
+\ReaderUse{sec:general-operations}{sec:atomic-one-step}{I_{\mathrm{lat}}}
+\ReaderUse{sec:general-operations}{sec:blowup-centers}{\Bl_ZY}
+\ReaderUse{sec:general-operations}{paper-start}{\PP^1}
+\ReaderUse{sec:motivic}{sec:atomic-one-step}{I_{\mathrm{exp}}}
+\ReaderUse{sec:motivic}{sec:atomic-one-step}{I_{\mathrm{lat}}}
+\ReaderUse{sec:motivic}{sec:atomic-one-step}{\delta^\sharp}
+\ReaderSymbol{sec:motivic}{\mathcal D}
+  {Allowed discriminants}{Subset of the complex numbers}
+  {Remove all squares of integers from the complex plane. The residue discriminants counted by the exponent test lie in the remaining set.}
+  {Zero is excluded as well.}
+  {lem:constant-residue-spectrum}
+\ReaderSymbol{sec:motivic}{\mathfrak S}
+  {Discriminant spectrum}{Formal sum}
+  {Each block passing the exponent test contributes a basis element indexed by its residue discriminant.}
+  {Summing the coefficients recovers the exponent count.}
+  {sec:motivic}
+\ReaderUse{sec:split-basis}{sec:cubic-proof}{U_X}
+\ReaderUse{sec:split-basis}{sec:cubic-proof}{D_X}
+\ReaderSymbol{sec:split-basis}{r}
+  {Splitting parameter}{Square root in the extended coefficient field}
+  {The choice $r=(3q)^{1/2}$ writes the nonzero eigenvalues of $U_X$ as $6r$ and $-6r$.}
+  {The two zero eigenvalues remain together in a rank-two block.}
+  {prop:cubic-block-data}
+\ReaderSymbol{sec:fano-data}{U}
+  {Fano input matrix}{Four-by-four matrix}
+  {The six entries in a family row supply the parameters of the displayed matrix for its spectral calculation.}
+  {Passing a matrix test alone does not establish the geometric identification for every member of a family.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{D}
+  {Grading term}{Diagonal four-by-four matrix}
+  {The diagonal entries are $3/2,1/2,-1/2,-3/2$.}
+  {The nine family inputs share this matrix.}
+  {sec:fano-data}
+\ReaderSymbol{sec:arithmetic-partners}{L/K}
+  {Field extension}{Finite extension}
+  {The partner threefold is defined over $L$, with the original cubic defined over $K$.}
+  {The degree of the extension is bounded by the fixed positive integer $D$.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{D}
+  {Degree bound}{Positive integer}
+  {An upper bound on the degree of the field of definition of a partner over the original base field.}
+  {The finiteness conclusion counts geometric isomorphism classes.}
+  {cor:bounded-degree-partners}
+\ReaderUse{sec:arithmetic-partners}{paper-start}{\PP^1}
