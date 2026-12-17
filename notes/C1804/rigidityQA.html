@@ -34,9 +34,17 @@ for(const width of [1440,375]){
   check(Object.keys(claims).length===11,'formal anchors');
   check(Object.values(claims).flatMap(x=>x.declarations).length===40,'formal passages');
   check(all('#model [data-point]').length===133,'all directions');
-  all('#choices button').find(b=>b.textContent==='15').click();
+  const slider=q('#model input[type=range]');
+  for(const n of [0,1,5,10,15]){
+    slider.value=n;slider.dispatchEvent(new w.Event('input'));
+    check(q('#model input')===slider&&all('#model [data-point]').length===133,'drag continuity');
+  }
   check(q('#model').textContent.includes('12 missed directions'),'conic');
   check(q('#model [data-symbol]'),'diagram symbol');
+  q('#model [data-point="0"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  check(q('.r-counter').textContent.includes('of 20'),'deep hole choices');
+  all('#choices button').find(b=>b.textContent==='Next nearest').click();
+  check(q('.r-counter').textContent.includes('2 of 20'),'nearest words');
   q('button[data-pane=lean]').click();await delay();
   check(q('#signature code').textContent.includes('theorem'),'formal statement');
   q('button[data-pane=links]').click();
@@ -54,7 +62,40 @@ for(const width of [1440,375]){
   for(const a of many('.chapters a').slice(0,4)){
     a.click();await delay();
     check(get('#choices button'),'visual '+a.hash);
-    get('#choices button')?.click();
+    if(width===1440&&a.hash==='#prop:decoding-oracle'){
+      const H=[[1,10,0],[1,9,1],[1,4,7],[1,8,5],[0,1,4],[1,1,7]];
+      const syndrome=word=>[0,1,2].map(j=>word.reduce((sum,n,i)=>sum+n*H[i][j],0)%11);
+      let total=0;
+      for(let i=0;i<133;i++){
+        get('[data-point="'+i+'"]').dispatchEvent(new v.MouseEvent('click',{bubbles:true}));
+        const target=i<121?[1,i%11,Math.floor(i/11)]:i<132?[0,1,i-121]:[0,0,1];
+        const count=Number(get('.r-counter').textContent.split(' of ')[1]);
+        const seen=new Set();
+        let received;
+        for(let k=0;k<count;k++){
+          const values=many('.r-word span').map(el=>Number(el.textContent));
+          const word=values.slice(8,14),nearest=values.slice(-6);
+          received??=word.join();
+          check(received===word.join()&&syndrome(word).join()===target.join(),'received '+i);
+          check(syndrome(nearest).every(n=>n===0),'codeword '+i);
+          check(nearest.filter((n,j)=>n!==word[j]).length===word.filter(Boolean).length,'distance '+i);
+          seen.add(nearest.join());
+          if(k+1<count)many('#choices button').find(b=>b.textContent==='Next nearest').click();
+        }
+        check(seen.size===count,'distinct '+i);
+        total+=count;
+      }
+      check(total===396,'nearest words '+total);
+    }else if(a.hash==='#def:hexagon'){
+      let concurrent=0;
+      for(let i=0;i<15;i++){
+        const n=many('[data-meeting]').length;
+        check(n===1||n===3,'meeting points');
+        if(n===1)concurrent++;
+        many('#choices button').find(b=>b.textContent==='Next pairing').click();
+      }
+      check(concurrent===10,'concurrent pairings');
+    }else get('#choices button')?.click();
     check(!get('.katex-error'),'guide math');
     check(doc.body.scrollWidth<=width,'guide width '+width);
   }
