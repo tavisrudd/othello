@@ -47,7 +47,7 @@
 \newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
 \newcommand{\finish}[1]{\end{panel}\takeaway{#1}}
 \newcommand{\coverend}{\end{minipage}\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}}
-\hypersetup{pdftitle={How much of a code survives?},pdfauthor={Tavis Rudd},pdflang=en,
+\hypersetup{pdftitle={Survival along transversal paths in stabilizer LDPC codes},pdfauthor={Tavis Rudd},pdflang=en,
  pdfsubject={A visual guide to Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes}}
 \newcommand{\stringplot}[1]{%
 \draw[axis] (1,.65)--(11.4,.65) node[right] {$\theta$};
@@ -64,7 +64,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / TRANSVERSAL SURVIVAL}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How much of a code\\survives?\par}
+{\sizeat{36}{40}Survival along\\transversal paths in\\stabilizer LDPC codes\par}
 \vspace{15pt}{\sizeat{15}{19}A visual guide to the working note\par}
 \vspace{32pt}{\sizeat{13}{16}Exponential Survival Bounds for Transversal Paths\\in Stabilizer LDPC Codes\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
@@ -76,7 +76,7 @@
 \captionline{\argumentlabel{exact example} Rotate the four factors of a minimum logical Pauli through the same angle. Halfway through, the code accepts one eigenspace with probability $1/4$. The other disappears.}
 \coverend
 
-\plate{1}{THE CODE TEST}{Which terms can return to the code?}
+\plate{1}{THE CODE TEST}{Only the identity and the full logical Pauli return to the code}
 {Choose a shortest nontrivial logical Pauli. On each of its $d$ qubits turn on the corresponding factor $P_e$ by $e^{i\theta P_e}$.}
 \begin{panel}
 \sub{Try selecting just two factors}{local argument}
@@ -103,7 +103,7 @@ Let $V$ encode and $A(U)=V^*UV$. On a unit logical input $x$, survival is $\|A(U
 In general the amplitudes are $\cos^d\theta\pm i^d\sin^d\theta$. For odd $d$ the cross term vanishes. For even $d$ choose the constructive sign. Convexity in $\cos^2\theta$ puts the minimum of the larger probability at $\pi/4$.
 \finish{The best input on this path has minimum survival $f(d)=2^{1-d}$ for odd distance and $2^{2-d}$ for even distance.}
 
-\plate{2}{OBSERVATIONS}{Can another route keep one input safe?}
+\plate{2}{OBSERVATIONS}{For large $d$, continuous paths changing logical action force survival $\le e^{-cd}$}
 {Allow products on fixed sites of at most $q$ qubits. Bound check weight by $w$ and checks per qubit by $\Delta$. Both endpoints preserve the code.}
 \begin{panel}
 \sub{A closed product leaves a test}{from the paper}
@@ -138,7 +138,7 @@ Now observe only vertices. An update changes factors on any subset of an allowed
 Minimize the number $t$ of sites outside one allowed set needed to support a nontrivial logical Pauli. For large $d$, the best achievable minimum of $\|A\|^2$ over finite sequences changing logical action lies between $2^{-t}$ and $e^{-ct}$ by the distance outside an update theorem.
 \finish{On a continuous path changing logical action, one instant forces survival $\le e^{-cd}$ for every input, for large $d$.}
 
-\plate{3}{A PRESCRIBED TARGET}{How much does a particular Pauli cost?}
+\plate{3}{A PRESCRIBED TARGET}{Pauli generation cost bounds optimal worst-case survival from both sides}
 {Take finite updates covering all sites. Begin at the identity and end at any exact representative of the chosen nonidentity logical Pauli $P$, up to phase.}
 \begin{panel}
 \sub{Pay for generators separately}{local argument}
@@ -171,7 +171,7 @@ At adjacent vertices set $Y=A(U)$ and $Z=A(W)$. Insert a logical Pauli $R$ repre
 “Changing just one letter” bounds the odd part at these leaves using local test failures. If all singular values stay above $e^{-ch/2}$ and the old odd part is sufficiently small, the even reference remains invertible with controlled inverse. Descending keeps each new odd part small, contradicting the endpoint.
 \finish{At every distance the optimal minimum over all vertices and all inputs lies between $2^{-h}$ and $e^{-ch}$.}
 
-\plate{4}{SIMULTANEOUS LOSS}{Can just one direction disappear?}
+\plate{4}{SIMULTANEOUS LOSS}{A whole subspace has low survival at the same step}
 {Encode a basis by $v_i^{\otimes L}$ for orthonormal row states $v_1,\dots,v_N$. Change one row unitary at a time between two different permutations.}
 \begin{panel}
 \sub{Fill the last blank}{local argument}
@@ -206,7 +206,7 @@ Some vertex therefore has at most $N-2$ marks. Keep just those entries. The rema
 \argumentlabel{from the paper} The uniform survival theorem goes beyond repeated rows. For any prescribed Pauli as on plate 3, if each site is correctable, at least $\lceil\beta N\rceil$ squared singular values fall below or equal to $e^{-ch}$ together. Both constants depend only on $q,w,\Delta$. The same bound holds continuously using single-site costs.
 \finish{A whole subspace suffers the loss at one vertex. Its position can depend on the path.}
 
-\plate{5}{TWO CYLINDERS}{What can a fixed encoded qubit keep?}
+\plate{5}{TWO CYLINDERS}{Equal Pauli costs can hide an exponential gap in encoded qubit survival}
 {Compare two CSS codes of equal length and distance $d\ge3$, both encoding two qubits. Use single-qubit sites and singleton updates.}
 \begin{panel}
 \sub{Match every generation cost}{from the paper}
