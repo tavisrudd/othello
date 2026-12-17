@@ -189,3 +189,22 @@ uv run notes/C1804/cycle_pilot/cycle_manuscript.py
 uv run papers/scripts/reader_audit.py --paper cycle-power-cusps
 python3 notes/C1804/sync_readers.py --paper cycle-power-cusps --rebuild
 #+end_src
+
+* Embedded visual guide plates
+The Reader and proof explorer use the same native dialog. The guide's cover
+is omitted. Printed plate n opens page n+1 of the paper's image set.
+The viewer borrows alt text from the paper's README. For a guide update
+check image order, captions, distinct scenes and the fallback PDF URL.
+
+Run check_readers.py with --browser. plateQA.html exercises phone and
+desktop navigation, fit, zoom, bounds, dismissal and focus restoration.
+m1QA.html checks opening plate 9 from its thumbnail and Zoom, changing
+plates and closing without disturbing the inline position. A local pass
+also loaded all 59 plate images across the nine proof explorers.
+
+Viewer outputs at summary commit c95c8c7 were independently rebuilt.
+The cubic-stabilization-m1 paper revision changed with identical tracked
+inputs. Existing guide differences in cycle-power-cusps, clebsch-rigidity
+and ame_lu remain for their owners. Only output hashes were updated for
+those three. The portfolio dry run found seven unrelated catalogue pages
+awaiting regeneration. None is a Reader or proof explorer page.
