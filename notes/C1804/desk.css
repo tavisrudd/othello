@@ -56,7 +56,8 @@
 #paperText .jumpbar button{font-size:15px;min-height:36px}
 #paperText .jumpbar button:hover{text-decoration:underline}
 #paperText figure{margin:1.6em auto;overflow:auto}
-#paperText img,.citation-copy img{max-width:100%;height:auto;display:block;background:white}
+:root[data-theme=atlas]{color-scheme:light}
+#paperText img,.citation-copy img{max-width:100%;height:auto;display:block;color-scheme:inherit}
 #paperText figcaption{max-width:none;font-size:.88em;color:var(--muted)}
 #paperText table,.citation-copy table{border-collapse:collapse;font-size:.86em}
 #paperText :is(td,th),.citation-copy :is(td,th){padding:.4em;border-bottom:1px solid var(--rule)}

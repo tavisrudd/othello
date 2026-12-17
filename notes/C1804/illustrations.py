@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 import pymupdf
+import figure_svg
 
 PAPER = Path(__file__).resolve().parents[2] / 'papers/conference-noise-metastability'
 
@@ -59,9 +60,10 @@ def _table(body):
 
 
 def extract(dest):
-    """Write PNGs to dest and return labelled HTML in body.tex source order."""
+    """Write theme-aware SVGs to dest and return labelled HTML in body.tex source order."""
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
+    letters = figure_svg.lettering(dest.parents[2]/'assets')
     text = (PAPER / 'body.tex').read_text(encoding='utf-8')
     counts = {'figure': 0, 'table': 0}
     result = []
@@ -76,10 +78,10 @@ def extract(dest):
             with pymupdf.open(PAPER / 'figures' / f'{stem}.pdf') as doc:
                 if len(doc) != 1:
                     raise ValueError(f'Expected a single page for {stem}')
-                pix = doc[0].get_pixmap(dpi=216, alpha=False)
-                pix.save(dest / f'{stem}.png')
-            content = (f'<img src="@route/{stem}.png" alt="{alt}" loading="lazy" '
-                       f'width="{pix.width}" height="{pix.height}" style="max-width:100%;height:auto">')
+                page = doc[0]
+                width, height = figure_svg.render(page, letters, dest/f'{stem}.svg')
+            content = (f'<img src="@route/{stem}.svg" alt="{alt}" loading="lazy" '
+                       f'width="{width}" height="{height}">')
         result.append(f'<figure id="{escape(label)}">{content}'
                       f'<figcaption>{kind.title()} {counts[kind]}. {_inline(caption)}</figcaption></figure>')
     if counts != {'figure': 5, 'table': 1}:
