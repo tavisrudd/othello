@@ -1,0 +1,202 @@
+#+title: C1737 · A half-degree search for ray witnesses
+#+date: 2026-12-16
+
+* Norm-one representatives
+:PROPERTIES:
+:ID: org:01a281f8-118a-7759-a9bd-0c48ac07d7de
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Use the inputs of [[file:ordinary.org][ordinary.org]], the principal test
+[[file:relations.org][relations.org]] and the label L of [[file:dlog.org][dlog.org]]. Write
+\(\sigma=2I,\ \tau=\sigma^{14},\ F=U^{\langle\tau\rangle}=U_{14}\)
+in the notation of [[file:primitive.org][primitive.org]]. Put \(w=E/D\) from
+[[file:chord.org][the chord construction]]. Thus \(\tau w=-w,\ v_P(w)=19\)
+at the unique prime of U above 29 and \(d=w^2\in F\).
+For this reduction one needs only a nonzero anti-invariant w.
+In particular the argument does not rely on finding a short chord.
+
+For any \(x\in U^\times\) put \(y=x/\tau x\). Then
+\[
+ N_{U/F}(y)=1,\qquad L(y)=2L(x),\qquad
+ e\,{\rm div}(y)=2e\,{\rm div}(x)
+\]
+with e the faithful scalar projector of the test. Indeed τ acts
+by −1 in both targets. The last equality is on the projected
+divisor, with the character convention of relations.org. At the
+prime over 29, y is a unit even if x was not. Thus the search
+for the rank r loses no direction by testing norm-one elements.
+For products with projected divisor cancelling only in combination,
+multiply first, or keep the signed columns for the linear solve.
+The projected tensor formulation gives the same conclusion since
+each element modulo 29 is represented by an ordinary finite product
+after projection. In the reverse direction any passing y is an
+ordinary candidate. No assertion about the ordinary class bound a
+follows. Below we use z for the half trace to avoid this letter.
+
+For a nonconstant norm-one y set
+\[
+ z=(y+y^{-1})/2,\qquad y=z+bw,\qquad z^2-1=d b^2 .
+\]
+The square test takes place entirely in F of degree 420. Either
+root is allowed since it replaces y at most by its inverse.
+If z is integral and the test passes then y is a unit, by
+\(Y^2-2zY+1=0\). Conversely a unit y always gives integral z,
+including at two, as proved below. For any passing y we can
+recover its divisor and label exactly. This is a reduction to a
+search, not a local-to-global assertion for the square test.
+
+* Dyadic integrality and the denominator
+:PROPERTIES:
+:ID: org:01a281f8-118a-7759-a9bd-0c4728a91315
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+At every prime above two the inertia on twisted vectors has order
+six and the wild scalar is τ. It fixes the prime and acts on the
+completion as the order-two inertia of U/F. Indeed in the division
+field the decomposition group contains this central element. Its
+inertia acts freely, so passage to the twisted point field removes
+no ramification. The lower break of τ is 3 since the positive
+upper groups up to 1 have index three in inertia. Equivalently
+one can apply the lower group inequality in the division field
+itself, whose ramification index at two is also six. For integral
+h one has \(v(\tau h-h)\ge v(h)+3\) for nonzero h in this
+completion, by expanding in a uniformizer with unramified digits.
+Here v(2)=6. Since y is a unit there, apply this to h=y−1 and
+h=y+1 in turn. The factorization
+\[
+        \tau y-y=-(y-1)(y+1)/y
+\]
+gives \(v(y\pm1)\ge3\). Thus \(z\pm1=(y\pm1)^2/(2y)\)
+are integral. The constant cases y=±1 have zero label.
+
+Away from two, z can have a pole only at a prime q of F splitting
+in U/F, with opposite nonzero valuations ±k for y above q.
+Then the order of the pole is exactly |k|. All nonsplit primes
+give units for y by the norm equation. Consequently
+\[
+   N_F{\rm den}(z)=N_U{\rm den}(y).
+\]
+For each q in the denominator one only needs to decide which
+lift has the pole, for instance by checking which of z±bw has
+the negative valuation at a chosen prime. The corresponding
+signed difference of the two primes with coefficient |k| is
+the whole divisor block. Apply the full incidence test to these
+columns. There is no requirement of invariance of the denominator
+for this general test.
+
+* Two scalar square filters
+:PROPERTIES:
+:ID: org:01a281f8-118a-7759-a9bd-0c461066cfd2
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Change the sign of y if necessary to have y≡1 over 29. This is
+possible since τ acts trivially on the residue field and the norm
+is one. For \(y\ne1\) the integer
+\(n=v_{F,29}(z-1)=v_{U,29}(y-1)\) is positive and odd:
+\((y-1)/(y+1)\) is anti-invariant and τ acts by −1 on a tame
+uniformizer modulo its square. Thus \(v_{F,29}(z+1)=0\).
+For \(m=N_F{\rm den}(z)\), necessary conditions are
+\[
+       m |N_{F/\mathbf Q}(z-1)|=29 s^2,\qquad
+       m |N_{F/\mathbf Q}(z+1)|=t^2
+       \quad(s,t\in\mathbf Z).
+\]
+Indeed the denominators cancel individually. Off 2 and 29 the
+extension U/F is unramified because the central involution
+does not meet the order-29 inertia at 11. At primes of integrality
+the two factors cannot both vanish modulo the prime. Their product
+has even valuation since d defines an unramified or split extension.
+
+At two all residue degrees in F are 28. To see this, take a lift
+g of arithmetic Frobenius. It inverts the order-three inertia,
+so it exchanges its two eigenlines and has trace zero on the
+elliptic plane. Its square on the determinant-fifth twist is
+the scalar \(-2^{11}=2^{25}\) of order 28 modulo 29. On pairs of
+opposite vectors modulo the remaining cubic inertia the square
+has order 14 on every orbit, since the cubic has no eigenline over
+the prime field. Therefore g has cycles of length 28 on this set
+of 140 inertia orbits. In particular the dyadic norm exponents
+are even. This proves both filters. The two rational norms also
+have the same sign. Of the 28 real places of F exactly 14 split
+in U. At the others z is strictly between −1 and 1, and at the
+split ones the two factors have the same sign.
+
+* Local rejection before the global square test
+:PROPERTIES:
+:ID: org:01a281f8-118a-7759-a9bd-0c45c47d0c98
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+If n>85 the label vanishes, since y≡1 modulo \(P^{86}\).
+For smaller n, in the scalar parameter T of dlog.org put
+\[
+   A=(z-1)/(z+1),\qquad q=(y-1)/(y+1),\qquad q^2=A .
+\]
+Use the square root only locally. In the truncated ring the
+coordinate on F is \(T^2\), since τ sends T to −T.
+A nonsquare leading coefficient rejects the candidate. Otherwise
+the two signs give opposite vectors by extracting the coefficients
+of degrees 1,57,85 from
+\[
+                         2Tq'(T)/(1-q(T)^2).
+\]
+For precision through degree 85 it suffices to know A modulo the
+F-prime to power \((85+n)/2+1\): after factoring out \(T^{2n}\)
+one determines the unit square root through degree \(85-n\).
+Do not reduce the input to the label ring modulo \(T^{86}\):
+at n=85 the leading coefficient of A sits at \(T^{170}\).
+All computations are below the residue-characteristic cutoff
+\(T^{840}\). If combining candidates, keep the sign of the
+local label consistent with the orientation of the global divisor.
+Discarding zero labels individually is sound for a single witness,
+but zero columns can still cancel divisor obstructions in a batch.
+
+* Height and a smaller denominator search
+:PROPERTIES:
+:ID: org:01a281f8-118a-7759-a9bd-0c442cd9aacc
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Use the unrooted multiplicative heights of [[file:bounded.org][bounded.org]], each
+over its indicated field. At each embedding of F write R for
+the larger of the moduli of the two inverse roots. Then
+\[
+ \max(1,|z|)\le R\le |z|+\sqrt{1+|z|^2}
+       \le(1+\sqrt2)\max(1,|z|).
+\]
+Together with the denominator equality these give
+\[
+ H_F(z)\le H_U(y)\le(1+\sqrt2)^{420}H_F(z),\qquad
+ H_U(y)\le H_U(x)^2 .
+\]
+Hence a height-H search in U is covered after projection by
+enumerating z of height at most H² in F, using the inverse ideals
+for the candidate denominators and the [[file:lattice.org][even lattice]].
+This is a dimension reduction with a height cost. One must still
+test the intended height if a bounded y itself is required.
+The enlarged search can give extra candidates and does not certify
+that any particular y has a preimage x of height at most H.
+
+For the special target \((1-\sigma^4)(1-\tau){\rm div}(x)=0\)
+of [[file:cycles.org][cycles.org]], write \(J=\langle\sigma^4\rangle\) of order seven.
+The condition says precisely that the signed divisor of y is
+J-invariant. Consequently the denominator of z descends to
+\(F^J=U_2\) of degree 60: all poles are split in U/F and
+F/U₂ is unramified there, since J meets inertia trivially away
+from 29. Its norm is therefore a seventh power \(m_0^7\le H^2\).
+A prime downstairs must split in the quadratic U₄/U₂,
+equivalently its lifts split in U/F, by odd residue degree in
+F/U₂. For each such prime the poles of y must all lie above
+the same one of the two U₄ primes. This last check is essential,
+since invariant absolute valuations need not have invariant signs.
+It suffices by transitivity of J on the primes over each U₄ prime.
+
+Conversely a passing norm-one y with invariant signed divisor
+gives the genuine unit \(y/\sigma^4 y\) with label
+\((1-16)L(y)\). This tests single edges and also applies to a
+product along a path after adjusting the height bound. It does
+not bound a path product by the height of one edge. The seventh
+power restriction is specific to this unit construction.

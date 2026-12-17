@@ -1,0 +1,258 @@
+#+title: C1737 · An integral lattice for the twisted point field
+#+date: 2026-12-16
+
+* Result and inputs
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c6eaaf34b7e
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Use the full-image and local hypotheses of [[file:ordinary.org][ordinary.org]] and
+[[file:frames.org][frames.org]]. Put M = ℚ(R), M⁺ = ℚ(x(R)), F = U^{⟨τ⟩} where τ is
+the central involution. Here F denotes a field of degree 420.
+We give an integral basis construction for U and F. It uses one
+degree-420 division polynomial, quotient polynomials, a sum over
+28 scalars and a single linear calculation modulo 29. In particular
+one need not normalize the order of the degree-840 chord generator.
+
+The construction is symbolic. It controls the index and the cost
+of transport in the archimedean norm. We have no reduced basis or
+numerical upper bound for the shortest useful relation.
+
+* A simultaneous basis at 2 and 11
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c6d5f2b41d2
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+In \(y^2=x^3-x^2-77x+289\) put
+\(X=x-19,\ Y=y/2-121\). Write
+\[
+ f(Z)=\prod_{\{Q,-Q\}\subset E[29]\setminus0}(Z-X(Q)),
+ \qquad Q_j(Z)=\left\lfloor f(Z)/Z^{420-j}\right\rfloor_{\rm pol}
+ \quad(0\le j<420).
+\]
+Thus f is the shifted 29-division polynomial made monic, and the
+floor keeps the polynomial part. In particular Q₀ = 1. For j<14
+set \(w_j=\delta_j=0\). Otherwise write
+\(j=14+29(k-1)+l\) with \(1\le k\le14,\ 0\le l<29\) and put
+\[
+ \delta_j=3k/29,\qquad w_j=3k(k-1)/2+l\delta_j.
+\]
+For ε = 0,1 define
+\[
+ B_{j,\epsilon}=
+ \frac{Q_j(X(R))Y(R)^\epsilon}
+ {2^{\lfloor4j/3+\epsilon/2\rfloor}
+  11^{\lfloor w_j+\epsilon\delta_j\rfloor}} .
+\]
+These form a basis away from 29 for the integers of M. The even
+half gives M⁺. Here “even half” means ε = 0 only, without asserting
+that the other half is anti-invariant.
+
+We verify this prime by prime, using valuations of rational primes
+normalized to one. Evaluation at all conjugates gives a determinant
+whose square is the discriminant. Before the displayed divisions
+its valuation is twice that of the Vandermonde on the 420 roots
+plus the sum over those roots of the valuations of y. Indeed
+subtract the two rows over each X, using Y(Q)−Y(−Q)=y(Q).
+For the even half alone use just one Vandermonde. At every good
+prime other than 29 and 2, reduction separates torsion points,
+so all these determinants are units there.
+
+** Two
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c6c8c8e62d2
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Use the good model in sym5-fano-selmer, sections/06-analytic-order.tex,
+in the proof at 2. Over a field containing i and λ with λ³=2,
+\(-x-1=\lambda^4 X_0,\ y/2=\pm i(1+2Y_0)\).
+All the nonzero torsion points reduce away from infinity.
+The equation modulo the maximal ideal is
+\(Y_0^2+Y_0=X_0^3+1\), so distinct opposite pairs have distinct
+reduced X₀. Thus X has valuation at least 4/3 since 20 has
+valuation two. All distinct root differences have valuation 4/3.
+Also y has valuation one and Y has valuation 1/2 since
+\(v_2(\pm i-1)=1/2\). Every term in Q_j evaluated on a root has
+valuation at least 4j/3 by the elementary symmetric functions.
+After the divisions the determinant valuation is
+\[
+ \sum_{j=0}^{419}
+ (8j/3+1-\lfloor4j/3\rfloor-\lfloor4j/3+1/2\rfloor)=560.
+\]
+For the even half the value is 140. These are maximal since
+the discriminant exponents are 1120 and 280 respectively.
+Indeed the point field has the inertia action of ordinary.org
+without the unramified twist, and on pairs the wild scalar
+disappears leaving a free tame action of order three.
+
+** Eleven
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c6b87102e8b
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+The valuations of the 420 roots, in increasing order starting at
+index zero, are exactly δ_j. Distinct roots differ with valuation
+the minimum of their valuations, and y has valuation δ_j over a
+root in that block.
+
+Here are details of the coordinate choice. Over the unramified
+splitting extension take the Tate curve with parameter q of
+valuation three. Its x-coordinate x_T, with the node at zero
+in the model with a₁=1, has the expansion in G. Everest,
+[[https://nyjm.albany.edu/j/1999/5-9.pdf][Explicit Local Heights]], p. 118, (13). For the representatives
+\(u=\zeta^a q^{k/29}\), \(1\le k\le14\), the first term is u
+up to higher valuation. Indeed the opposite tail begins at
+valuation \(3-3k/29>3k/29\). The 29 leading coefficients for
+each k are distinct. At k=0 the 14 remaining pairs give distinct
+nonzero reductions \(u/(1-u)^2\), since equality identifies
+only inverses or identical arguments.
+
+The minimal change of coordinates has \(x=c x_T+r\) with c a unit.
+After completing the square the Tate cubic has quadratic coefficient
+1/4 and linear and constant coefficients in q times the integers.
+Thus \(3r^2-2r-77\equiv0\bmod 11^3\), with r reducing to the
+double root 8 of the original cubic. The derivative of this
+quadratic is a unit there and its value at 19 is 968 = 8·121.
+It follows that \(v_{11}(r-19)\ge2>42/29\).
+In the completed Tate square the quadratic term dominates at
+positive depths below 3/2, proving the assertion about y.
+At depth zero y is a unit since the smooth reduction of a
+nontrivial point of order 29 cannot be of order two.
+In particular \(v_{11}(Y)=v_{11}(y)\).
+
+Write \(f(Z)=\sum_{m=0}^{420} c_m Z^{420-m}\).
+Then \(v_{11}(c_m)\ge w_m=\sum_{i<m}\delta_i\), extending
+the sum to m=420. For a root α of depth s at least δ_j, the
+polynomial part gives \(v(Q_j(\alpha))\ge w_j\).
+If \(s<\delta_j\), use the complementary tail instead:
+\[
+ Q_j(\alpha)=-\sum_{m>j} c_m\alpha^{j-m},\qquad
+ v(Q_j(\alpha))\ge w_j+\delta_j-s.
+\]
+This proves integrality for both ε, including the extra division
+for the second column. The Vandermonde valuation is \(\sum_j w_j\).
+The determinant after division therefore has valuation
+\(\sum_j(\{w_j\}+\{w_j+\delta_j\})=14\cdot28=392\)
+since both lists in each positive block run through all fractions
+with denominator 29 once. The even half gives 196. These attain
+the discriminant exponents 784 and 392 from the transvection
+orbits (28 and 14 moving orbits, respectively).
+
+* Twenty-nine in the point fields
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c6ae65cd430
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Put \(m=2j+3\epsilon\), and replace each B by
+\(b_m=29^{\lceil m/840\rceil}B_{j,\epsilon}\).
+The pole orders m run through 0, 2 through 839, and 841.
+With v(29)=840 the depths of these b's are precisely the least
+residues of −m modulo 840. Indeed the roots X have valuation −2
+by supersingularity and the formal parameter calculation in
+frames.org. The rational coefficients c_j for 1≤j<420 have
+valuation at least −2j > −840 and hence are integral. In Q_j
+the leading term therefore strictly dominates. Also Y has valuation
+−3. This proves the depth assertion. The distinct depths 0 to 839
+give an integral basis by the valuation of a linear combination.
+For the even half use the even depths. Consequently both point
+field bases are global.
+
+* Fourier transport
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c69cfce4da2
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+On M let \(S_c h(R)=h([c]R)\), for c in the nonzero prime field.
+Use the map
+\[
+ \Phi h=\sum_{d\ne0}\zeta^d S_{d^{-5}} h .
+\]
+By the diagonal action in frames.org this lands in U. The full
+image gives \([M(\zeta):M]=28\). Expansion in the basis
+\((\zeta^d)_{d=1}^{28}\) recovers h as the first coefficient.
+Thus Φ is a rational linear isomorphism. Off 29 the same expansion
+is integral (the cyclotomic basis has unit discriminant there),
+so it identifies maximal lattices. Negation of R commutes with
+Φ and induces τ, hence Φ restricts from M⁺ to F.
+
+Use all 840 embeddings, repeating complex pairs. For each line
+order the 28 points cyclically and choose the extensions of the
+embeddings fixing ζ, possible by full image. On that block each
+row permutes the nonconstant Fourier row. With rows and columns
+indexed by multiples a,b of a fixed generator, the entry is
+\(\zeta^{(a/b)^{17}}\), since 5·17≡1 modulo 28.
+The inner product of
+distinct columns is −1 by summing the additive character over
+nonzero residues, since the fifth power permutes these residues.
+The diagonal is 28. Thus exactly
+\[
+ \|\Phi h\|^2=29\|h\|^2-
+       \sum_{\rm lines}\left|\sum_{R\ {\rm on\ line},\,R\ne0} h(R)\right|^2 .
+\]
+In particular the singular values are 1 on the block constants
+and √29 on their orthogonal complement. This also holds on even
+functions after dividing both squared norms by two. This is
+linear transport only. Multiplication in U can be recovered by
+expanding two such sums, using \(\zeta^0=-\sum_{d\ne0}\zeta^d\)
+and reading the coefficient of ζ.
+
+* One modular correction
+:PROPERTIES:
+:ID: org:01a281f8-117d-73c8-8a9a-0c688e6d1a39
+:ADDED: [2026-12-16 Wed 20:07]
+:END:
+
+Index the point basis by its depth i. Let \(e_i\) be the
+Teichmüller character projector on M at 29 for
+\(S_c\mapsto[c]^i\), with [c] now denoting a Teichmüller lift.
+For the basis element b of depth i, \(e_i b\) has the same
+depth, since the formal uniformizer transforms to first order
+by c. These projected elements therefore still give a local basis.
+Let \(k_i\in[0,27]\) be the least residue of 5i modulo 28. Then
+\[
+ v(\Phi(e_i b))=i+30 k_i .
+\]
+In fact the factor multiplying \(e_i b\) is
+\(\sum_d [d]^{-5i}\zeta^d\). Expand in \(\zeta-1\), of depth
+30. Modulo 29 the coefficients of orders below k_i vanish
+by character orthogonality and at k_i the coefficient is
+\(28/k_i!\). This includes k_i=0. All omitted lower terms
+are too deep to interfere.
+
+The displayed values reduce modulo 840 to 151i, a permutation
+since 151 is coprime to 840. Divide exactly those images with
+\(i+30k_i\ge840\) by 29, once. The resulting elements have
+distinct depths from 0 to 839 and so form a maximal basis.
+On even indices they give the analogous result for F.
+Summing the depths before and after reduction shows that the
+numbers of divisions are respectively
+\(30(30\sum_{k=0}^{27} k)/840=405\) and
+\(30(30\sum_{k=0,2,\ldots,26} k)/840=195\).
+
+An independent volume check uses the Gram matrix. The nonconstant
+subspaces per line have dimensions 27 and 13, giving covolume
+factors \(29^{30\cdot27/2}\) and \(29^{30\cdot13/2}\). The point
+and twisted fields have the same discriminant and signature in
+each comparison (in the even case conjugation fixes 28 pairs).
+Thus the two volume factors give exactly the same indices.
+
+No infinite precision operation is needed. For each selected i
+compute the coordinate vector of \(e_i b\) modulo 29 using
+\(\frac1{28}\sum_c c^{-i} S_c\) on the global point basis.
+The matrices are integral since S_c are field automorphisms.
+They may be computed in characteristic zero by rational point
+multiplication and basis conversion before reduction. Put
+these independent vectors in reduced row echelon form, lift each row with entries in [−14,14]
+and replace each pivot basis vector by the corresponding lifted
+row divided by 29. The lifted pivot submatrix is the identity. Apply Φ. The index change is exactly one
+factor 29 per pivot, integrality follows by reduction, and the
+change is invertible at every other prime. This gives a global
+basis using no coordinate lift larger than 14 in this last step.
+For the degree-420 search perform this construction on the
+even basis alone.
