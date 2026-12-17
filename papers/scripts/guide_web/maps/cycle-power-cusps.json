@@ -1,0 +1,51 @@
+{
+  "slug": "rational-cusps-of-lov-sz-theta-for-powers-of-cycles",
+  "plates": {
+    "1": {
+      "p": ["sec:slopes", "p"],
+      "b": ["sec:slopes", "b"],
+      "T": ["sec:slopes", "T"],
+      "E_{p/b}": ["sec:slopes", "E_{p/b}"],
+      "C_p^{b-1}": ["sec:slopes", "C_p^{b-1}"],
+      "E_{5/2}": ["sec:slopes", "E_{p/b}"]
+    },
+    "2": {
+      "p": ["sec:progressions", "p"],
+      "b": ["sec:progressions", "b"],
+      "a": ["sec:progressions", "a"],
+      "c": ["sec:progressions", "c"],
+      "\\sigma": ["sec:progressions", "\\sigma"],
+      "\\delta": ["sec:progressions", "\\delta"],
+      "z_j": ["sec:progressions", "z_j"]
+    },
+    "3": {
+      "a": ["sec:progressions", "a"],
+      "c": ["sec:progressions", "c"],
+      "T": ["sec:progressions", "T"],
+      "\\delta": ["sec:progressions", "\\delta"],
+      "B": ["sec:progressions", "B"],
+      "L": ["sec:progressions", "L"],
+      "H_*": ["sec:progressions", "H_*"]
+    },
+    "4": {
+      "p": ["sec:slopes", "p"],
+      "b": ["sec:slopes", "b"],
+      "a": ["sec:slopes", "a"],
+      "c": ["sec:slopes", "c"],
+      "x": ["sec:slopes", "x"],
+      "\\sigma": ["sec:slopes", "\\sigma"],
+      "\\delta": ["sec:slopes", "\\delta"],
+      "s": ["sec:slopes", "s"],
+      "C_\\delta": ["sec:slopes", "C_\\delta"],
+      "D": ["sec:progressions", "D"]
+    },
+    "5": {
+      "p": ["sec:sampling", "p"],
+      "b": ["sec:sampling", "b"],
+      "a": ["sec:sampling", "a"],
+      "c": ["sec:sampling", "c"],
+      "m": ["sec:sampling", "m"],
+      "C_{-1/a}": ["sec:sampling", "C_{-1/a}"]
+    }
+  }
+}
