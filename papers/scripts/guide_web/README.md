@@ -30,9 +30,9 @@ cp papers/scripts/guide_web/compare.html "$out/index.html"
 Open /native-guides/#clebsch-rigidity/9 over HTTP. The arrows change both
 panes. Plate 1 matches PNG page 2 because the cover occupies page 1.
 Click the PNG to zoom about a point. Click a native diagram to inspect it.
-Fit caps the HTML sheet at 75% (1080 CSS pixels wide) and shrinks it further when needed. The HTML
-percentage shows the scale relative to the 1440 × 1018 CSS pixel sheet.
-Click the percentage for 100%. Manual zoom carries across plate changes
+At 100% the HTML plate is 1152 CSS pixels wide. Fit shrinks it only
+when needed. Click the percentage for 100%. Both panes zoom in steps
+of five percentage points. Manual zoom carries across plate changes
 and expansion.
 Expand either pane and press
 Escape to return. Standalone articles reflow with the screen width. The original image retains

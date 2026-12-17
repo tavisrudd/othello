@@ -47,7 +47,7 @@ img{display:block;margin:auto;cursor:zoom-in;box-shadow:0 1px 5px #0002;max-widt
 <div id="panes">
 <section>
 <div class="row">HTML <div class="group">
-<button id="reset" title="Fit up to 75%">Fit</button>
+<button id="reset" title="Fit up to 100%">Fit</button>
 <button id="smaller" aria-label="Smaller HTML">−</button><button id="native" title="Show at native size (100%)">100%</button><button id="larger" aria-label="Larger HTML">+</button>
 <button class="expand">Expand</button></div></div>
 <iframe title="Native guide plate"></iframe>
@@ -72,9 +72,11 @@ function theme(name){
 }
 theme(localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'carbon':'atlas'));
 el('theme').onclick=()=>theme(localStorage.theme=document.documentElement.dataset.theme==='atlas'?'carbon':'atlas');
+const nativeWidth=1152;
+const step=(value,direction)=>Math.round((value+direction*.05)*10000)/10000;
 function size(){
   if(!img.naturalWidth||box.clientWidth<=24||box.clientHeight<=24)return;
-  const width=Math.min(img.naturalWidth,box.clientWidth-24,(box.clientHeight-24)*img.naturalWidth/img.naturalHeight);
+  const width=Math.min(img.naturalWidth,box.offsetWidth-24,(box.offsetHeight-24)*img.naturalWidth/img.naturalHeight);
   img.style.width=Math.round(width*zoom)+'px';
   img.style.cursor=zoom>1?'zoom-out':'zoom-in';
   el('less').disabled=zoom<=.5;
@@ -83,8 +85,8 @@ function size(){
 new ResizeObserver(size).observe(box);
 
 function scale(z){zoom=Math.min(4,Math.max(.5,z));size()}
-el('less').onclick=()=>scale(zoom/1.3);
-el('more').onclick=()=>scale(zoom*1.3);
+el('less').onclick=()=>scale(step(zoom,-1));
+el('more').onclick=()=>scale(step(zoom,1));
 el('fit').onclick=()=>scale(1);
 box.onclick=e=>{
   if(e.target!==img)return;
@@ -95,24 +97,26 @@ box.onclick=e=>{
 function resize(){
   if(!child||!sheet||frame.clientWidth<=24||frame.clientHeight<=24)return;
   const main=child.querySelector('main');
-  const fit=Math.min(.75,(frame.clientWidth-24)/main.offsetWidth,
-                       (frame.clientHeight-24)/main.offsetHeight);
+  const unit=nativeWidth/main.offsetWidth;
+  const fit=Math.min(1,(frame.clientWidth-24)/nativeWidth,
+                       (frame.clientHeight-24)/(main.offsetHeight*unit));
   ratio=factor??fit;
+  const renderScale=ratio*unit;
   el('native').textContent=Math.round(ratio*100)+'%';
   el('smaller').disabled=ratio<=.05;
   el('larger').disabled=ratio>=4;
-  sheet.style.width=main.offsetWidth*ratio+'px';
-  sheet.style.height=main.offsetHeight*ratio+'px';
-  sheet.style.marginTop=Math.max(12,(frame.clientHeight-main.offsetHeight*ratio)/2)+"px";
-  main.style.transform='scale('+ratio+')';
+  sheet.style.width=main.offsetWidth*renderScale+'px';
+  sheet.style.height=main.offsetHeight*renderScale+'px';
+  sheet.style.marginTop=Math.max(12,(frame.clientHeight-main.offsetHeight*renderScale)/2)+"px";
+  main.style.transform='scale('+renderScale+')';
 }
 function setZoom(value){
   factor=value;
   resize();
 }
 new ResizeObserver(resize).observe(frame);
-el('smaller').onclick=()=>setZoom(Math.max(.05,ratio/1.25));
-el('larger').onclick=()=>setZoom(Math.min(4,ratio*1.25));
+el('smaller').onclick=()=>setZoom(Math.max(.05,step(ratio,-1)));
+el('larger').onclick=()=>setZoom(Math.min(4,step(ratio,1)));
 el('native').onclick=()=>setZoom(1);
 el('reset').onclick=()=>setZoom(null);
 for(const btn of document.querySelectorAll('.expand'))btn.onclick=()=>{
