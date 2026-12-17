@@ -28,26 +28,28 @@
  \fi
  \noindent\usebox{\panelheading}\par\vspace{8pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
-\newcommand{\partlink}[2]{%
- \hyperlink{section#1.1}{\ifnum\whichpart=#1\relax
- {\color{red}\ttfamily\sizeat{9}{11}\bfseries\underline{#2}}\else\mono{#2}\fi}}
-\newcommand{\sectionnav}[1]{\def\whichpart{#1}%
- \partlink{1}{I. THE GAME}\hspace{16pt}\partlink{2}{II. BLOCH-KATO}\hspace{16pt}\partlink{3}{III. BOTH PROBLEMS}}
+\newcommand{\partlink}[1]{\hyperlink{section#1.1}{\mono{\ifcase#1\or I. The Game\or II. Bloch--Kato\or III. Both Problems\fi}}}
+\newcommand{\sectionnav}[1]{%
+ \ifnum#1=0 \partlink{1}\hspace{16pt}\partlink{2}\hspace{16pt}\partlink{3}\else
+ \ifnum#1=1 \partlink{2}\hspace{16pt}\partlink{3}\fi
+ \ifnum#1=2 \partlink{1}\hspace{16pt}\partlink{3}\fi
+ \ifnum#1=3 \partlink{1}\hspace{16pt}\partlink{2}\fi\fi}
 \newcommand{\sectionheading}[3]{\newpage\pdfbookmark[1]{#2}{section#1}%
  \vspace*{\fill}{\color{blue}\ttfamily\sizeat{16}{20}#3}\par\vspace{12pt}}
 \newcommand{\roadtitle}[1]{{\sizeat{26}{31}\raggedright #1\par}\vspace{24pt}}
 \newcommand{\resultrow}[3]{\nointerlineskip\hbox to \linewidth{%
  \makebox[.23\linewidth][l]{\hyperlink{plate#1.2}{\mono{\ifnum#1<10 0\fi#1}\hspace{10pt}{\color{blue}\sizeat{18}{22}#2}}}%
  \hfil\begin{minipage}[c]{.76\linewidth}\raggedright\sizeat{15}{19}#3\end{minipage}}\par\vspace{16pt}}
-\newcommand{\roadend}[2]{\vspace{3pt}{\sizeat{15}{19}\raggedright #2\par}\vfill\hr\vspace{10pt}\repo\hfill\sectionnav{#1}}
+\newcommand{\roadend}[2]{\vspace{3pt}{\sizeat{15}{19}\raggedright #2\par}\vfill\hr\vspace{10pt}\hfill\sectionnav{0}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
  \pdfbookmark[2]{#1. #2}{plate#1}%
- \mono{\ifnum#1<10 0\fi#1 / #2}\hfill\sectionnav{\ifnum#1<8 1\else\ifnum#1<10 2\else 3\fi\fi}\par\vspace{8pt}
- {\sizeat{22}{25}#3\par}\vspace{4pt}
- {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+ \edef\partno{\ifnum#1<8 1\else\ifnum#1<10 2\else 3\fi\fi}%
+ \partlink{\partno}\mono{ / \ifnum#1<10 0\fi#1 / #2}\hfill\sectionnav{\partno}\par\vspace{13pt}
+ {\sizeat{22}{25}#3\par}\vspace{9pt}
+ {\sizeat{12}{14}#4\par}\vspace{15pt}\hr\vspace{32pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{15pt}\repo\hfill\mono{\pageno/12}}
+ \vspace{15pt}\hfill\mono{\pageno/12}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -55,7 +57,6 @@
 \tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
  other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
-\newcommand{\repo}{\href{https://github.com/tavisrudd/sym5-fano-selmer}{\mono{RELATED PAPER / github.com/tavisrudd/sym5-fano-selmer}}}
 \newcommand{\gap}{\par\vspace{7pt}}
 \newcommand{\F}{\mathbf F}
 \newcommand{\dotat}[2]{\fill[blue] (#1,#2) circle(3pt);}
@@ -138,10 +139,10 @@
 \begin{minipage}{.93\linewidth}\raggedright
 {\sizeat{12}{15}\textcolor{blue}{A related question.} The classical cap-set problem asks how large a set with no three collinear points can be in $\F_3^n$. Our conjecture asks who can force the last move in $\mathrm{PG}(2,q)$.\par}
 \vspace{10pt}
-\captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. The linked paper establishes the rank at 7 and a lower bound at 29.}
+\captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. Our \href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Selmer paper}} establishes the rank at 7 and a lower bound at 29.}
 \end{minipage}
 \end{minipage}
-\vfill\repo
+\vfill\null
 
 \newpage
 \pdfbookmark[1]{Why the second search feels familiar}{prologue}
@@ -203,7 +204,7 @@ We got the local conditions we wanted. Every one of those 28 inputs still had an
 \end{panel}
 \vfill\hr\vspace{10pt}
 {\centering\sizeat{13}{16}\bfseries We could skip almost the entire search and still be one bad move or one bad prime away from failure.\par}
-\vspace{15pt}\repo\hfill\hyperlink{section1.1}{\mono{BEGIN WITH THE GAME}}
+\vspace{15pt}\hfill\hyperlink{section1.1}{\mono{BEGIN WITH THE GAME}}
 
 \sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}
 \roadtitle{We tried to find a reply for the second player.\\At order 31 we found a way to beat every game reply.}
@@ -630,7 +631,7 @@ Its fractional linear action is the rotation on plate 2. Over the quadratic exte
 \takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
 
 \plate{11}{A LOCAL CANCELLATION}{Any two pentads are independent. Three can cancel.}
-{For Frobenius of order five we test binary quintics. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
+{For Frobenius of order five we test homogeneous polynomials $f$ of degree five in two variables. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
 \begin{panel}
 \sub{Keep the invariant monomials}
 \begin{fig}
@@ -645,10 +646,10 @@ Its fractional linear action is the rotation on plate 2. Over the quadratic exte
 \end{fig}
 For a multiplier $b\ne1$ with $b^5=1$, the sum $1+b+\cdots+b^4$ vanishes.
 \gap
-In the residual fifth power, testing a vector means evaluating homogeneous polynomials of degree five on it. At this prime, weight each orbit sum by the valuation at the corresponding prime of the degree-840 field and add.\gap
-In the six monomial coordinates the only surviving entries of $\Phi(v)$ are $5(x^5,y^5)$. Their ratio separates the six rows of plate 10. Two different rows therefore give independent columns, even after extending scalars.
+For each prime in the degree-840 field above this one, multiply its orbit sum by its valuation in the divisor. Add the results.\gap
+The surviving entries of $\Phi(v)$ are $5(x^5,y^5)$. Their ratio separates the six rows of plate 10. Distinct rows give independent columns in pairs.
 \gap
-Scaling $v$ by $s$ scales its column by $s^5$. First combine contributions within each row with these weights. A cancellation with any nonzero row left needs at least three rows.
+Scaling $v$ by $s$ scales its column by $s^5$. Combine terms in each row with these weights. If any rows survive, at least three must participate in a cancellation.
 \end{panel}\hfill
 \begin{panel}
 \sub{Choose three compatible lifts}

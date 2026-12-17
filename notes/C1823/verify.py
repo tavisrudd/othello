@@ -47,12 +47,13 @@ for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
     assert {link.get("page") for link in page.get_links() if "page" in link} == {3,11,14} | {plates[i-1] for i in sections.get(n, [])}, n
-    expected = {"https://github.com/tavisrudd/sym5-fano-selmer"}
-    if n == 12:
+    expected = set()
+    if n in (0, 12):
         expected.add("https://doi.org/10.5281/zenodo.24802771")
     assert links == expected
     text = page.get_text()
     assert "VISUAL GUIDE /" not in text and "twelve plates" not in text
+    assert "github.com" not in text and "RELATED PAPER" not in text
     tags = {"local argument", "illustration", "visual proof", "exact example",
             "numerical evidence", "heuristic", "from the paper"}
     assert not tags.intersection(line.strip().lower() for line in text.splitlines())
@@ -70,5 +71,8 @@ for n, page in enumerate(pdf):
         assert "every game reply" in text and "every prime" in text
     if n in plates:
         i = plates.index(n)+1
+        left = next(link for link in page.get_links() if link["from"].x0 < 50)
+        assert left["page"] == (3 if i < 8 else 11 if i < 10 else 14)
+        assert all(s["color"] == 0x254C87 for s in spans if s["origin"][1] < 55)
         assert f"{i:02d} /" in text and f"{i}/12" in text
 print("PDF dimensions, language, title, byline, 12 plate numbers and destinations OK")

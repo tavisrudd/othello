@@ -87,3 +87,10 @@ The private verifier checks their absence, the author line and both
 sets of windmill signs. The shared proof label checker is unchanged.
 Diagrams now carry their own keys. Verified both render modes, all
 changed areas and the independent rebuild. Updated Downloads.
+
+Layout revision requested by Tavis. Moved the current section link
+to the left breadcrumb and kept the other two on the right in blue.
+Increased spacing under the rule to 32 pt. Removed repository URLs
+from every footer and linked the Selmer DOI on the cover and plate 8.
+Reviewed the render in both modes, checked destinations and section
+placement, rebuilt independently and compared the Downloads copy.
