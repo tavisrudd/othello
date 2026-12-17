@@ -237,7 +237,7 @@ onload=async()=>{
  q('#swap').click();q('#swap').click();
  test(q('#companion').offsetWidth>=1000,'wide split');
  q('button[data-pane=links]').click();
- test(!q('.spread').offsetHeight&&q('#connections').offsetHeight,'only connections on wide screens');
+ test(q('.spread').offsetHeight&&q('.spread').offsetTop>=q('#connections').offsetTop+q('#connections').offsetHeight,'visual below connections');
  q('button[data-pane=visual]').click();
  test(q('.spread').offsetHeight&&!q('#connections').offsetHeight,'only visual on wide screens');
  const reloaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));

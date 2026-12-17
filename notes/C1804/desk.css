@@ -90,7 +90,8 @@
 .book #reader #leanIndex label{border:none;padding:0}
 .book #reader .controls button{min-height:40px}
 .book #reader .controls{gap:.45em}
-#companion:not([data-pane=visual]) #reader .spread,#companion:not([data-pane=lean]) #formal,
+#companion:not([data-pane=visual],[data-pane=links][data-featured]) #reader .spread,
+#companion:not([data-pane=lean]) #formal,
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] :is(#reader,.current){display:none}
 #citation{margin-top:.45em;overflow-wrap:anywhere}

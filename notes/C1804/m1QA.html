@@ -6,7 +6,7 @@ function check(ok,label){if(!ok)errors.push(label)}
 const delay=()=>new Promise(r=>setTimeout(r,80));
 async function load(path,width){
   const frame=document.createElement('iframe');
-  frame.width=width;frame.height=840;frame.src=base+path;
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
   const ready=new Promise(r=>frame.onload=r);
   document.body.replaceChildren(frame);await ready;
   const w=frame.contentWindow,d=w.document;
@@ -14,8 +14,16 @@ async function load(path,width){
   await d.fonts.ready;await delay();
   return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
 }
-for(const width of [375,1440]){
+for(const width of [1440,375]){
   const [w,d,q,all]=await load('read/#thm:every-cubic',width);
+  check(all('button[data-pane]').map(b=>b.dataset.pane).join(',')==='links,notation,ref,lean,visual','pane order');
+  const extra=q('.extraPane');
+  if(width===1440){
+    check(q('#companion').dataset.pane==='links'&&extra?.shadowRoot.querySelector('#companion').dataset.pane==='notation','desktop panes');
+    check(Math.abs(extra?.offsetHeight/(q('#sidebar').clientHeight-11)-.2)<.01,'notation height');
+    extra?.shadowRoot.querySelector('.closePane').click();
+  }else check(!extra,'single mobile pane');
+  q('button[data-pane=visual]').click();
   const {claims,nodes}=JSON.parse(q('#sources').textContent);
   w.dispatchEvent(new w.Event('beforeprint'));
   check(all('#paperText .statement').length===36&&all('#paperText .written').length===36,'paper blocks');
@@ -45,6 +53,11 @@ for(const width of [375,1440]){
     }
     check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'Lean width '+key);
   }
+  q('button[data-pane=links]').click();
+  check(q('.spread').offsetHeight,'featured visual');
+  const plain=all('#paperText .statement').find(el=>nodes[el.id]&&!claims[el.id]);
+  plain.querySelector('.jumpbar button').click();
+  check(q('#connections').offsetHeight&&!q('.spread').offsetHeight,'no stale visual');
   check(n===37,'declaration count');
   for(const bib of new Set(Object.values(nodes).map(n=>n.bib).filter(Boolean))){
     const link=all('#paperText [data-ref]').find(a=>a.hash==='#'+bib);
