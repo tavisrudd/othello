@@ -55,7 +55,7 @@ The limiting cubic vanishes on the plane of the two soft rotations. Holding the 
  u^2+v^2+w^2+2uvw
  =1-(1-u^2)(1-v^2)+(w+uv)^2.
 \]
-On the circle $u^2+v^2=2$ the cost is at least one. The diagonal $u=v$, with $w=-uv$, reaches one and then descends. The proof has to close off the other directions of escape and follow that descent out of the range of the local approximation.
+On the circle $u^2+v^2=2$ the cost is at least one. The diagonal $u=v$, with $w=-uv$, reaches one and then descends. Every path whose cost is asymptotically optimal must approach one of four passes in the rescaled coordinates. To reach synchrony we must also follow the descent beyond the range of the local approximation.
 
 The theorem concerns this weighted branch. At $t=0$ the actual minimum degree still falls short of the limiting connectivity. We do not infer a barrier for every graph of a given degree or a stochastic transition time.
 
@@ -172,7 +172,10 @@ Put $\tau=s+t$, $a_x=A_t t+A_s s$ and $a_y=B_t t+B_s s$. Both are comparable to 
 The term $4s^2(U_0-U_{\rm d})yz$ is covered by the $\tau |z||\xi|$ bound inside the braces. Choosing $U_{\rm d}$ in the link data instead removes this mixed term and gives the same leading barrier, since the splitting derivatives at $q_*$ use only the common endpoint value. All coefficients are analytic in a fixed neighbourhood. In particular the quadratic form is positive for small parameters, by absorbing the mixed terms into the $z^2$ term and an $O(\tau^2)$ correction on the other two coordinates.
 
 \paragraph{A lower bound for every escape path.}
-Use the change of variables
+To see the scale, try $|x|=|y|=X$. Minimizing $s^2 C_0 z^2+Jxyz$
+gives a gain of order $X^4/s^2$. Balancing it against $s^2\tau X^2$
+suggests $X$ of order $s^2\sqrt\tau$. For the lower bound we allow
+all directions and use the change of variables
 \[
  x=s^2\sqrt{a_y/K}\,u,\qquad y=s^2\sqrt{a_x/K}\,v,\qquad
  z=s^2\sqrt{a_xa_y/(KC_0)}\,w,\qquad
@@ -191,6 +194,18 @@ $p_0\le2,\ Q\le2$ contains the origin. Throughout it,
 \]
 On the boundary $F\ge1$. The exact scaled energy increment stays nonnegative inside, by uniform convergence off a small ball and positive Hessian near its stationary origin. Every path to lower energy therefore costs at least $(1-o(1))D$.
 
+\paragraph{Where nearly optimal paths must pass.}
+Consider any sequence of paths to either target with maximum energy
+increment at most $(1+o(1))D$. Each first meets the boundary of the
+compact region above at a point where $F\le 1+o(1)$. On $Q=2$ the
+cost is at least two. On $p_0=2$ equality $F=1$ requires
+$u^2=v^2=1$ and $Q=0$. By compactness, the distance of the first
+contact to the four points
+\[
+ (u,v,w,R)=(\pm1,\pm1,-uv,0)
+\]
+tends to zero, with the two signs chosen independently. This conclusion allows the closest pass to vary along the sequence.
+
 \paragraph{A path attaining the leading cost.}
 On $u=v=\lambda$, $w=-\lambda^2$, $R=0$ the limiting cost is
 $2\lambda^2-\lambda^4$. Follow this path first to a large fixed $\lambda_0$. Its maximum is $1+o(1)$ in the exact scaled energy. To continue, let
@@ -202,7 +217,7 @@ Dividing \eqref{eq:expand} by $D/a_*^2$ and then by $\lambda^4$ gives
 \]
 So the continuation stays below the starting energy.
 
-At its end $|\xi|\asymp s^2$ and the direction is in a compact subset of the octant $x,y>0$, $z<0$. Keep $r=h(\xi)$ and dilate along that direction to a small fixed radius $\delta$. Divide the energy increment by $|\xi|^3$. At the initial radius it is bounded above by a strictly negative constant since $D/\tau^2\asymp s^6$. The exact quadratic contribution decreases with radius, the cubic contribution stays fixed and the remaining terms are $O(\delta)$. The margin persists.
+At its end $|x|,|y|,|z|\asymp s^2$. The parabolic choice $w=-\lambda^2$ has brought the third rotation up to the scale of the other two. Thus the direction is in a compact subset of the octant $x,y>0$, $z<0$. Keep $r=h(\xi)$ and dilate along that direction to a small fixed radius $\delta$. Divide the energy increment by $|\xi|^3$. At the initial radius it is bounded above by a strictly negative constant since $D/\tau^2\asymp s^6$. The exact quadratic contribution decreases with radius, the cubic contribution stays fixed and the remaining terms are $O(\delta)$. The margin persists.
 
 \paragraph{Continuation to synchrony.}
 At radius $\delta$ join the direction to $(1,1,-1)/\sqrt3$ by normalizing the straight interpolation. The directions stay in a compact part of the octant. There the negative cubic dominates for small fixed $\delta$ followed by small $\tau$. Return $r$ to zero along the segment from $h$, at cost $O(s^2\delta^2)$ by the uniform Hessian bound. Now take $x=y=\theta$, $z=-\theta$ up to $\theta=\pi/2$. The four differences are $(\theta,\theta,-3\theta,\theta)$. This is the descent ray of \cite[Eq.~(B1)]{sharp} with reversed parameter and a cyclic relabelling. At $s=t=0$ the energy increment is
@@ -244,7 +259,7 @@ the same rule and put $p=u^2+v^2+w^2$. For $p>0$,
  \ \ge\ p-2(p/3)^{3/2}+|R|^2/2 .
 \]
 Indeed $|uvw|\le(p/3)^{3/2}$ by the arithmetic--geometric mean inequality.
-The lower bound is positive for $0<p<27/4$, so every path from the origin to negative energy crosses $p=3$.
+The lower bound is positive for $0<p<27/4$, so every path from the origin to $F<0$ crosses $p=3$.
 There the cost is at least one, attained only for $R=0$ and
 $|u|=|v|=|w|=1$ with $uvw=-1$. These are exactly the four permutations
 of $(-3,1,1,1)$ in $\widetilde d$. Each radial path through one of them
@@ -265,38 +280,6 @@ At the corresponding physical saddles the scaling in Section~\ref{sec:pass}
 gives $|x|,|y|\asymp s^2\sqrt\tau$ and $|z|\asymp s^2\tau$.
 Consequently $-G_4(d)\asymp\sqrt\tau$ tends to zero. The $3:1$ ratio
 holds in the limiting rescaled variables and on the chosen outer ray.
-
-One can see the four points inside the Segre cubic as well \cite{Huy}. Write $d=\widetilde d$ for this calculation. With homogenizing variable $h_0$ set
-\[
- Y=(-h_0-d_0,-h_0-d_1,-h_0-d_2,-h_0-d_3,2h_0,2h_0).
-\]
-This parametrizes the linear space $\sum Y_i=0$, $Y_5=Y_6$ bijectively. Since $\sum d_k^2=4(u^2+v^2+w^2)$,
-\[
- \sum Y_i^3=12\bigl(h_0^3-h_0(u^2+v^2+w^2)-2uvw\bigr).
-\]
-The chart $h_0=1$ identifies the critical surface with the part $Y_5=Y_6\ne0$ of the projective six-observation zero-skewness cubic \cite{skew}. At the four passes, $Y/2$ has two final entries $+1$ and a single $+1$ among the first four. These are the four nodes where the last two signs agree, oriented to make both positive.
-
-\paragraph{What the four signs determine in a conference network.}
-For a separate application, consider the ten oscillators of
-\cite[Eq.~(7)]{noise}. Its array has one column per binary state and
-one row per oscillator. The rows are the ten balanced sign partitions
-up to sign. Which oscillators agree between two states, and how are
-they coupled? Multiply each row by its fifth entry. On the four rows where columns five and six
-agree, the rows are exactly the vectors $Y/2$ above. Two distinct rows
-differ in two places, so their inner product is two. With $J_4$ the
-all-ones matrix, the row Gram matrix is $4I_4+2J_4$. Subtracting
-$3I_4$ from half this matrix gives the agreement block $J_4-I_4$
-of the switched coupling.
-
-Let $M$ be the block coupling these four oscillators to the other six.
-The full coupling squares to $9I_{10}$, so
-\[
- MM^\top=9I_4-(J_4-I_4)^2=8I_4-2J_4.
-\]
-On the three-dimensional space perpendicular to the constant vector,
-$MM^\top/9$ therefore has eigenvalue $8/9$. This recovers the factor
-in the restoring rates along the switching arc \cite[Theorem~3.1]{noise}.
-The energy along the arc itself is constant.
 
 \section{What skewness measures}
 
@@ -360,7 +343,42 @@ $-\sum_i\sin(\varepsilon v_i)=105\varepsilon^5+O(\varepsilon^7)$,
 which is negative for small $\varepsilon<0$. The third moment measures
 the cubic asymmetry. A barrier depends on the full energy along a path.
 
+\appendix
+\section{The four passes as nodes of the Segre cubic}
+One can see the four points inside the Segre cubic as well \cite{Huy}. Write $d=\widetilde d$ for this calculation. With homogenizing variable $h_0$ set
+\[
+ Y=(-h_0-d_0,-h_0-d_1,-h_0-d_2,-h_0-d_3,2h_0,2h_0).
+\]
+This parametrizes the linear space $\sum Y_i=0$, $Y_5=Y_6$ bijectively. Since $\sum d_k^2=4(u^2+v^2+w^2)$,
+\[
+ \sum Y_i^3=12\bigl(h_0^3-h_0(u^2+v^2+w^2)-2uvw\bigr).
+\]
+The chart $h_0=1$ identifies the critical surface with the part $Y_5=Y_6\ne0$ of the projective six-observation zero-skewness cubic \cite{skew}. At the four passes, $Y/2$ has two final entries $+1$ and a single $+1$ among the first four. These are the four nodes where the last two signs agree, oriented to make both positive.
+
+\paragraph{What the four signs determine in a conference network.}
+For a separate application, consider the ten oscillators of
+\cite[Eq.~(7)]{noise}. Its array has one column per binary state and
+one row per oscillator. The rows are the ten balanced sign partitions
+up to sign. Which oscillators agree between two states, and how are
+they coupled? Multiply each row by its fifth entry. On the four rows where columns five and six
+agree, the rows are exactly the vectors $Y/2$ above. Two distinct rows
+differ in two places, so their inner product is two. With $J_4$ the
+all-ones matrix, the row Gram matrix is $4I_4+2J_4$. Subtracting
+$3I_4$ from half this matrix gives the agreement block $J_4-I_4$
+of the switched coupling.
+
+Let $M$ be the block coupling these four oscillators to the other six.
+The full coupling squares to $9I_{10}$, so
+\[
+ MM^\top=9I_4-(J_4-I_4)^2=8I_4-2J_4.
+\]
+On the three-dimensional space perpendicular to the constant vector,
+$MM^\top/9$ therefore has eigenvalue $8/9$. This recovers the factor
+in the restoring rates along the switching arc \cite[Theorem~3.1]{noise}.
+The energy along the arc itself is constant.
+
 \input{disclosure}
+\clearpage
 \begin{thebibliography}{99}\raggedright
 \bibitem{TSS} A. Townsend, M. Stillman and S. H. Strogatz,
 Dense networks that do not synchronize and sparse ones that do,

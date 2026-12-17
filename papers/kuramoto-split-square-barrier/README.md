@@ -60,7 +60,7 @@ $$
 f(u,v)=1-(1-u^2)(1-v^2).
 $$
 
-Every path from the origin to negative energy crosses the circle $u^2+v^2=2$, where $f$ is at least one. The diagonal reaches one at $(1,1)$ and then descends. For the seven phases, the proof bounds the energy in the other directions and continues the path to synchrony below the starting energy after the initial descent. The result concerns the weighted branch in [O’Keeffe’s construction](https://arxiv.org/abs/2610.21271v2).
+Every path from the origin to negative energy crosses the circle $u^2+v^2=2$, where $f$ is at least one. The diagonal reaches one at $(1,1)$ and then descends. Every asymptotically optimal path must come close to one of the four passes in the rescaled coordinates. For the seven phases, the proof bounds the energy in the other directions and continues the path to synchrony below the starting energy after the initial descent. The result concerns the weighted branch in [O’Keeffe’s construction](https://arxiv.org/abs/2610.21271v2).
 
 ## What skewness measures at the four passes
 
@@ -68,9 +68,9 @@ In the unsplit square, the four changes in successive angular differences sum to
 
 The four angular minima of [O’Keeffe’s cubic](https://arxiv.org/abs/2612.02130v1) give the least expensive crossings of the sphere $u^2+v^2+w^2=3$ in the rescaled model. These crossings have the most negative skewness. One difference is −3 and the other three are +1. Any of the four differences can be the exceptional one. In the original angular coordinates, the skewness at the saddles tends to zero as the splitting and density shortfall vanish.
 
-Section 4 identifies the four limiting saddles with four nodes of the Segre cubic studied in [A K3 Period for the Density of Sample Skewness at Zero](https://github.com/tavisrudd/skewness-k3). The same four sign partitions label the oscillators on which two binary states agree in [Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators](https://github.com/tavisrudd/conference-noise-metastability).
-
 Section 5 gives one explicit orbit of the unsplit square with the inverse-displacement escape time seen in [Townsend, Stillman and Strogatz’s simulations](https://doi.org/10.1063/5.0018322). Its departure direction differs from the direction of extremal skewness. On a general network, the third moment weighted by equilibrium flows describes the cubic energy term. An eight-cycle illustrates the limit of this test. The energy can decrease at fifth order even when the skewness is zero.
+
+Appendix A identifies the four limiting saddles with four nodes of the Segre cubic studied in [A K3 Period for the Density of Sample Skewness at Zero](https://github.com/tavisrudd/skewness-k3). The same four sign partitions label the oscillators on which two binary states agree in [Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators](https://github.com/tavisrudd/conference-noise-metastability).
 
 ## Build
 
