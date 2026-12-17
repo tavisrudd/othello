@@ -826,3 +826,537 @@
   {Multiplying the target label by $\omega$ gives the label required of the external block.}
   {The two block prices must be added for this matched pair.}
   {proof-prop:functional-label-separation}
+
+\ReaderSymbol{sec:introduction}{I}
+  {Inner code}{Linear code}
+  {An encoded symbol occupies one block with coordinate set $E$.}
+  {A chosen encoder identifies the message field with this code.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{L}
+  {Outer alphabet}{Extension field}
+  {Each outer symbol becomes an inner message over the base field.}
+  {The chosen identification matters when comparing labels.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{O}
+  {Outer code}{Linear subspace}
+  {The outer word supplies the messages for the $N$ inner blocks.}
+  {Its dual constrains which functional labels can occur together.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{N}
+  {Block count}{Integer}
+  {Length of an outer word.}
+  {Escape requires a block other than the target block.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{j}
+  {Target block}{Block index}
+  {The target positions being recovered lie in this block.}
+  {A coefficient in any other block witnesses equation escape.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{t}
+  {Requested rank}{Integer}
+  {Number of independent directions to recover.}
+  {Several physical targets can represent dependent combinations.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\ell}
+  {Recoverable rank}{Dimension}
+  {Dimension of the space visible from both targets and helpers.}
+  {It bounds the rank of a local request.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{d(0)}
+  {Empty distance minimum}{Extended value}
+  {The zero code has no nonzero word to minimize over.}
+  {Its distance is taken to be infinity.}
+  {sec:introduction}
+\ReaderSymbol{sec:recovery-equations}{x}
+  {Target coordinate}{Position}
+  {The symbol at this position must be reconstructed from other symbols.}
+  {A check can solve for it precisely when its coefficient is nonzero.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{E}
+  {Coordinate set}{Finite set}
+  {All positions of the codeword, including targets.}
+  {The single-target helper pool excludes $x$.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{w_x}
+  {Target coefficient}{Field element}
+  {Divide the dual equation by this nonzero entry to normalize the target.}
+  {The resulting target coefficient is one.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{c_x}
+  {Requested symbol}{Field element}
+  {Entry of the stored codeword at the missing position.}
+  {The recovery equation writes it as a linear combination of surviving entries.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{-\frac{w_y}{w_x}}
+  {Recovery coefficient}{Field element}
+  {Negate the ratio of the helper coefficient to the target coefficient in the dual check.}
+  {Multiplying the entire check by a nonzero scalar leaves this ratio unchanged.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{A}
+  {Surviving helpers}{Coordinate subset}
+  {These positions are available to the decoder.}
+  {The decoder may choose just a subset of them.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{s_y}
+  {Helper survival}{Probability}
+  {Chance that helper $y$ remains available.}
+  {The product model allows different probabilities at different helpers.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:relative-weights}{L(A)}
+  {Directions available on a set}{Quotient subspace}
+  {Project the words of $D$ supported on $A$ to the quotient by $K$.}
+  {A request lifts on these positions precisely when its image lies in this subspace.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\F_q^A}
+  {Supported vectors}{Coordinate subspace}
+  {View vectors indexed by $A$ as full vectors with zero entries elsewhere.}
+  {Intersecting with $D$ keeps exactly the words available on $A$.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{e_i^*}
+  {Dual encoder}{Linear map}
+  {Convert physical coefficients on block $i$ into a functional on its message space.}
+  {Different blocks may have different message spaces.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\operatorname{ann}(O)}
+  {Annihilator}{Space of functionals}
+  {Tuples of functionals whose total evaluation vanishes on the outer relation.}
+  {This compatibility test works without choosing a common extension field.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\rho_{j,T}}
+  {Local target cost}{Helper count}
+  {Fewest helpers for the prescribed directions inside block $j$.}
+  {For zero-label escape add the cheapest nonzero check in another block.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\bar\pi}
+  {Outer projection}{Quotient map}
+  {Send the intermediate labels in $R_1$ to their class modulo $R_0$.}
+  {Composing this projection with the intermediate lift must give the prescribed map.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{B}
+  {Prescribed operation}{Linear map}
+  {Assign a quotient value to each argument of the request space.}
+  {A lift must realize every assigned value simultaneously.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\supp L}
+  {Subspace support}{Coordinate set}
+  {Union of the supports of all words in the subspace.}
+  {Taking a basis gives the same union.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:confinement}{b_e}
+  {Trace coefficient}{Field element}
+  {Represent the encoder coordinate functional by pairing with this element under the field trace.}
+  {The fixed message coordinates determine the coefficient uniquely.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{f}
+  {Separating functional}{Linear map}
+  {For the minimal repair test choose a functional killing the local helper span and nonzero on the request.}
+  {Such a choice certifies that the local helpers alone cannot recover every direction.}
+  {sec:confinement}
+\ReaderSymbol{proof-thm:ungated-ranked-confinement}{Y_h}
+  {Block coefficients}{Linear map}
+  {Restrict the system to the coefficients on block $h$.}
+  {Applying the encoder label map yields the block request.}
+  {proof-thm:ungated-ranked-confinement}
+\ReaderSymbol{proof-thm:ungated-ranked-confinement}{f}
+  {Rank-one multiplier}{Linear functional}
+  {A nonzero functional on the requested space scales a fixed external check.}
+  {This creates external coefficients with zero functional label.}
+  {proof-thm:ungated-ranked-confinement}
+\ReaderSymbol{proof-thm:minimal-support-confinement}{v}
+  {Missed direction}{Target vector}
+  {Choose a direction outside the span of local helpers in the repair.}
+  {A separating functional can be scaled to take value one here.}
+  {proof-thm:minimal-support-confinement}
+\ReaderSymbol{proof-thm:minimal-support-confinement}{G_A}
+  {Local helper matrix}{Column block}
+  {Restrict the generator to the local helpers of the proposed repair.}
+  {The target lies in its column span exactly when those helpers suffice.}
+  {proof-thm:minimal-support-confinement}
+\ReaderSymbol{sec:exact-recovery-optimization}{y_{gij}}
+  {Physical leaf}{Binary symbol}
+  {The indices choose the group, the copy within the group and the leaf within that copy.}
+  {Copies store equal values but have separate prices and availability.}
+  {sec:exact-recovery-optimization}
+\ReaderAlias{sec:exact-recovery-optimization}{y_{gij}}{y_{a12},y_{a21},y_{a22}}
+\ReaderSymbol{sec:exact-recovery-optimization}{\lambda(1)}
+  {Odd parity cost}{Minimum price}
+  {One of the two leaves must participate to produce odd parity.}
+  {Choose the cheaper leaf.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\lambda(0)}
+  {Even parity cost}{Minimum price}
+  {Using neither leaf gives even parity for free.}
+  {This applies to an ordinary pair.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\mu(0)}
+  {Normalized even parity}{Helper price}
+  {The target already contributes one, so its sibling must also contribute one.}
+  {An unavailable sibling makes this pair choice infeasible.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\mu(1)}
+  {Normalized odd parity}{Helper price}
+  {The target alone supplies odd parity in its pair.}
+  {No helper charge is incurred.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{D_N(c)}
+  {Final optimum}{Table entry}
+  {Minimum cost of realizing the requested output after all blocks have been processed.}
+  {Stored predecessors recover an attaining choice when the optimum is finite.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{Q=q^{mt}}
+  {Ambient state count}{Integer}
+  {Count all linear output maps from a rank $t$ request to the dimension $m$ message space.}
+  {The direct recursion maintains one cost per state.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{S=q^{st}}
+  {Local label count}{Integer}
+  {Count all maps from the request space to a dimension $s$ block label space.}
+  {The direct recursion tries every local label at each predecessor.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{c-\iota_T}
+  {Helper residual}{Linear map}
+  {Subtract the fixed target contribution from the requested output.}
+  {Check feasibility of the target normalization before solving the helper problem.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\pi_a(p)}
+  {Demand price}{Minimum total price}
+  {Cheapest bounded repair of request $a$ at helper prices $p$.}
+  {A price below its objective weight exposes a violated dual constraint.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{w_a}
+  {Demand weight}{Objective coefficient}
+  {Value assigned to serving one unit of request $a$.}
+  {Every repair must cost at least this much at feasible dual prices.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{p_h}
+  {Resource price}{Dual variable}
+  {Price charged per use of helper $h$ in the fractional optimization.}
+  {Sum the prices of participating helpers to price a repair.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{c_h}
+  {Resource limit}{Capacity}
+  {Maximum total service available from helper $h$.}
+  {The dual objective weights helper prices by capacities.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{p_S(s)}
+  {State potential}{Lower bound}
+  {A certified floor on the cost of realizing state $s$ in subtree $S$.}
+  {Check the inequality for every allowed pair of child states.}
+  {sec:exact-recovery-optimization}
+\ReaderAlias{sec:exact-recovery-optimization}{p_S(s)}{p_{S_L}(s_L),p_{S_R}(s_R)}
+\ReaderSymbol{sec:exact-recovery-optimization}{p_E(c)}
+  {Root potential}{Lower bound}
+  {The potential at the root for the requested output.}
+  {An attaining feasible witness certifies optimality if the potential inequalities hold.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\tau_i}
+  {Worker tensor}{Bilinear form}
+  {The tensor product of the two worker functionals represents the returned product.}
+  {Linear combinations of these tensors describe all outputs of linear aggregation.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{Qe_i}
+  {Worker column}{Tensor}
+  {In the bilinear example the aggregation map sends the coordinate vector of worker $i$ to its tensor.}
+  {The span of the contacted columns must contain the requested task.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\ker Q}
+  {Redundant worker combinations}{Linear subspace}
+  {Coefficient choices annihilated by the bilinear aggregation map.}
+  {Adding any of these choices leaves the output unchanged.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:separations}{s}
+  {Common survival}{Probability}
+  {Each helper survives independently with this probability.}
+  {The reliability polynomials count successful survivor sets.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{R}
+  {Full-quotient budget}{Helper count}
+  {Limit on the joint support of a lift covering the entire quotient.}
+  {Padding the base example adds the lengths of the forced components to the budget.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{S}
+  {Random survivors}{Helper subset}
+  {Independently retained helper positions in the full-quotient experiment.}
+  {Every participating helper must belong to this set.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{\ell}
+  {Quotient rank}{Dimension}
+  {Dimension of $D$ modulo $K$.}
+  {The padding construction adds one rank per repetition block.}
+  {sec:separations}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{u}
+  {Union marker}{Formal variable}
+  {An exponent records how many distinct helpers occur in a subfamily of triples.}
+  {Substitution of the survival probability gives the chance all these helpers survive.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{k}
+  {Subfamily size}{Integer}
+  {Number of distinct triples selected in an inclusion-exclusion term.}
+  {The sign alternates with the parity of this count.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{\ell_1}
+  {Supporting lines}{Projective lines}
+  {Each of the five lines carries a designated triple.}
+  {Extra incidences would introduce unintended repairs.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderAlias{proof-prop:rank-one-reliability-separation}{\ell_1}{\ell_2,\ell_3,\ell_4,\ell_5}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{p_i}
+  {Projected helper}{Plane representative}
+  {A vector representing the chosen projective point in three coordinates.}
+  {The lift adds a freely chosen first coordinate.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{h_i}
+  {Lifted helper}{Four-coordinate column}
+  {Adjoin a first coordinate to the projected helper.}
+  {The lift avoids unwanted dependence among helpers.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderSymbol{proof-prop:rank-one-reliability-separation}{t_i}
+  {Lift parameter}{Scalar}
+  {First coordinate of the lifted helper column.}
+  {The choices avoid finitely many forbidden hyperplanes.}
+  {proof-prop:rank-one-reliability-separation}
+\ReaderSymbol{proof-prop:strict-weighted-transfer}{S}
+  {Encoder directions}{Projective subset}
+  {The coordinate functionals of the single-parity-check encoder give this set of points.}
+  {A dual multiplication map moves all of them off the original set.}
+  {proof-prop:strict-weighted-transfer}
+\ReaderSymbol{proof-prop:strict-weighted-transfer}{\gamma}
+  {Separating multiplier}{Nonzero field element}
+  {Multiplication by this element acts on the message field.}
+  {The dual action sends each encoder direction outside the original set.}
+  {proof-prop:strict-weighted-transfer}
+\ReaderSymbol{proof-prop:strict-weighted-transfer}{a^*(S)}
+  {Moved directions}{Projective subset}
+  {Apply the dual multiplication map to the original coordinate directions.}
+  {Disjointness forces extra weight in the pointed check.}
+  {proof-prop:strict-weighted-transfer}
+\ReaderSymbol{sec:outer-distance-collapse}{M_\gamma}
+  {Multiplication matrix}{Three by three matrix}
+  {Matrix of the selected multiplier in the explicit power basis over the field of five elements.}
+  {Its rows describe transformed coordinate functionals.}
+  {sec:outer-distance-collapse}
+\ReaderSymbol{sec:consequences}{e}
+  {Erasure count}{Integer}
+  {Cardinality of the target set in cooperative recovery.}
+  {Here all target coefficients must be recoverable.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{H_Q}
+  {Entropy function}{Real function}
+  {The alphabet has size $Q$ in the random outer code estimate.}
+  {The primal and dual bounds use distinct relative distances.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\delta}
+  {Relative distance bound}{Real number}
+  {Lower bound on asymptotic minimum distance divided by outer length.}
+  {Combining with the inner minimum distance gives the concatenated distance estimate.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\delta^\perp}
+  {Dual relative distance}{Real number}
+  {Minimum fractional weight sought for outer dual words.}
+  {Its entropy must lie below the chosen rate in the counting argument.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\mathcal M_a^{(\leq r)}}
+  {Allowed service routes}{Clutter}
+  {Minimal repairs for demand $a$ using at most $r$ helpers.}
+  {Service for this demand is allocated across these alternatives.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\lambda_a}
+  {Service demand}{Nonnegative amount}
+  {Total service allocated to request $a$.}
+  {Sum the flows over its allowed repair sets.}
+  {sec:consequences}
+\ReaderSymbol{sec:projective-simplex}{m}
+  {Target dimension}{Positive integer}
+  {The projective helper columns have this many coordinates.}
+  {The inner code has this many target positions.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{t}
+  {Recovered rank}{Integer}
+  {Number of independent target equations requested.}
+  {An admissible failure span has codimension at least this large.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{s}
+  {Point survival}{Probability}
+  {Each projective helper remains available independently with this probability.}
+  {A specified failed point contributes the complementary probability.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{\qbinom ab}
+  {Gaussian count}{Integer}
+  {Number of dimension $b$ subspaces of an $a$-dimensional vector space over the base field.}
+  {The reliability expansion groups spaces by dimension.}
+  {sec:projective-simplex}
+\ReaderAlias{sec:projective-simplex}{\qbinom ab}{\qbinom mt,\qbinom bj,\qbinom{m-v}{j}}
+\ReaderSymbol{sec:projective-simplex}{\mathbb P(V)}
+  {Points of a subspace}{Projective subset}
+  {All one-dimensional subspaces contained in $V$.}
+  {Failure confined to these points requires every outside point to survive.}
+  {sec:projective-simplex}
+\ReaderAlias{sec:projective-simplex}{\mathbb P(V)}{\mathbb P(U)}
+\ReaderSymbol{sec:projective-simplex}{M_1(D,0)}
+  {Minimum helper weight}{Support size}
+  {Least weight of a nonzero word of the comparison code $D$.}
+  {At the stated projective length, attaining the simplex value forces every projective point to occur once.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:contextual-refinement}{G_x}
+  {Target label}{Trace coefficient}
+  {Field element describing the target column under trace pairing.}
+  {A nonzero target label permits scaling all columns relative to it.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{L^A}
+  {Supported outer vectors}{Coordinate subspace}
+  {Outer vectors whose coordinates outside $A$ vanish.}
+  {The definition permits zero coordinates inside the allowed set.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{Lb}
+  {Outer dual line}{One-dimensional subspace}
+  {All extension-field multiples of a nonzero outer check.}
+  {One probe minimizes over the nonzero words of this line.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{a_j}
+  {Distinguished covector}{Linear functional}
+  {The generator coordinate of the outer dual at the target position.}
+  {The remaining covectors must span the whole parameter dual.}
+  {sec:contextual-refinement}
+\ReaderSymbol{proof-thm:rank-one-contextual-state}{L(1,a)}
+  {Two-block test}{Outer dual line}
+  {The check generator has first entry one and second entry $a$.}
+  {A one-helper escape tests membership of its projective ratio in the available directions.}
+  {proof-thm:rank-one-contextual-state}
+\ReaderSymbol{proof-thm:rank-one-contextual-state}{L(0,1)}
+  {Zero-symbol test}{Outer dual line}
+  {The second outer symbol is forced to vanish.}
+  {An external coefficient can be added to a local repair for one extra helper.}
+  {proof-thm:rank-one-contextual-state}
+\ReaderSymbol{proof-prop:rank-bounded-outer-tests}{D_B}
+  {Witness span}{Outer dual subspace}
+  {Take the extension-field span of the label map image.}
+  {The images of a target basis generate this space.}
+  {proof-prop:rank-bounded-outer-tests}
+\ReaderSymbol{proof-prop:rank-bounded-outer-tests}{S}
+  {Occupied external blocks}{Index set}
+  {External blocks carrying nonzero coefficients of the witness.}
+  {A zero label can still cost helpers and must be retained.}
+  {proof-prop:rank-bounded-outer-tests}
+\ReaderSymbol{proof-prop:rank-bounded-outer-tests}{Y}
+  {Recovery witness}{System of coefficient maps}
+  {A system attaining the response under examination.}
+  {Restricting the outer dual to its label span preserves this witness.}
+  {proof-prop:rank-bounded-outer-tests}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{W}
+  {Locally covered directions}{Target subspace}
+  {Intersect the requested space with the span of the chosen local helpers.}
+  {A useful external repair requires this intersection to be proper.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{d}
+  {Local deficit}{Codimension}
+  {Number of requested directions left uncovered by the local helpers.}
+  {When it is one, just one extra equation can complete the request.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{a}
+  {Local expenditure}{Helper count}
+  {Number of local helpers in a smallest external minimal repair.}
+  {Their columns are independent by minimality.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{m}
+  {External expenditure}{Helper count}
+  {Number of external helpers in that same minimal repair.}
+  {The proof bounds this count by studying where external coefficients vanish.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{b}
+  {Helper span rank}{Dimension}
+  {Extend the chosen local columns to a basis of the full helper span.}
+  {Its size cannot exceed the extension degree.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{S}
+  {Direction representatives}{Field subset}
+  {Choose one representative of each distinct nonzero projective column direction of the first code.}
+  {Each appears repeatedly in the constructed line test.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{p}
+  {Test length outside target}{Block count}
+  {Repeat each representative once for each of the $k-t+1$ copies.}
+  {This repetition makes a missing column direction exceed the budget.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-cor:bounded-contextual-state}{u/s}
+  {Transport multiplier}{Field ratio}
+  {Ratio of scalar factors of the two rank-one target labels.}
+  {It carries the first set of column directions into the second.}
+  {proof-cor:bounded-contextual-state}
+\ReaderSymbol{proof-prop:plane-test}{T}
+  {Common target}{Hyperplane}
+  {A dimension $t$ subspace of the extension field with basis starting at one and $z$.}
+  {Both problems ask for this same space.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{J}
+  {Shared helper basis}{Column set}
+  {Choose a vector outside the hyperplane and its translates by the target basis.}
+  {These columns span the ambient space while each lies outside the target.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{[z]}
+  {First omission}{Projective point}
+  {The first problem removes the direction of the second target basis vector.}
+  {The second problem instead removes the direction of one.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{\lambda}
+  {Scalar price}{Helper count}
+  {Zero costs nothing, a present direction costs one and the omitted direction costs two.}
+  {Columns are compared up to nonzero base-field scaling.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{p}
+  {External weight minimum}{Block count}
+  {Least number of external nonzero positions in an outer check with nonzero target entry.}
+  {Deleting fewer external blocks cannot erase all evidence of a nonzero target label.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{Q}
+  {Projective population}{Point count}
+  {Number of one-dimensional base-field directions in the extension field.}
+  {Fewer than this many active positions leave some scaling avoiding the omitted point.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{h}
+  {Target label rank}{Dimension}
+  {Rank of the target label after allowing the selected local helpers.}
+  {Even after deleting $p-1$ external blocks the remaining labels must jointly carry this rank.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{a}
+  {Local helper count}{Integer}
+  {Number of helpers used in the target block of the candidate repair.}
+  {The cheaper separating solution must use none.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{G}
+  {External generator}{Base-field matrix}
+  {Begin with the identity columns and one all-ones column.}
+  {For rank two additional columns can use distinct projective directions.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{XG}
+  {External entries}{Outer check block}
+  {Multiply the parameter row by the external generator.}
+  {The target entry combines the same parameters with the target basis.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{[s]}
+  {Common image line}{Projective point}
+  {In an optimal cost $m$ solution the rank-one maps have coincident image lines.}
+  {The target identity forces the scaling to preserve the hyperplane.}
+  {proof-prop:plane-test}
+\ReaderSymbol{proof-prop:plane-test}{sT=T}
+  {Stabilizer condition}{Subspace equality}
+  {Multiplication by the common image representative preserves the target space.}
+  {The stabilizing field degree divides two consecutive integers, leaving only base-field scalars.}
+  {proof-prop:plane-test}
+\ReaderAlias{sec:exact-recovery-optimization}{\mu_a(x)}{\mu_a(0),\mu_a(\varepsilon)}
+\ReaderAlias{sec:exact-recovery-optimization}{\lambda_b(x)}{\lambda_b(\varepsilon),\lambda_c(\varepsilon)}
+\ReaderUse{sec:recovery-equations}{paper-start}{r}
+\ReaderUse{sec:confinement}{sec:introduction}{I}
+\ReaderUse{sec:confinement}{sec:introduction}{L}
+\ReaderUse{sec:confinement}{sec:introduction}{O}
+\ReaderUse{sec:confinement}{sec:introduction}{j}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{T}
+\ReaderUse{sec:outer-distance-collapse}{sec:introduction}{I}
+\ReaderUse{sec:outer-distance-collapse}{sec:introduction}{L}
+\ReaderUse{sec:outer-distance-collapse}{sec:introduction}{O}
+\ReaderUse{sec:outer-distance-collapse}{sec:introduction}{j}
+\ReaderUse{sec:outer-distance-collapse}{sec:recovery-equations}{T}
+\ReaderUse{sec:contextual-refinement}{sec:introduction}{I}
+\ReaderUse{sec:contextual-refinement}{sec:introduction}{L}
+\ReaderUse{sec:contextual-refinement}{sec:introduction}{O}
+\ReaderUse{sec:contextual-refinement}{sec:introduction}{j}
+\ReaderUse{sec:contextual-refinement}{sec:recovery-equations}{T}
