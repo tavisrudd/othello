@@ -27,7 +27,7 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
 
 banner = 'The Hidden Structure of Hard Problems'
 wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
-routes = ['Discover', 'Papers', 'Visual Guides', 'Ergodis']
+routes = ['Discover', 'Papers', 'Visual Guides']
 (out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
 (out / 'site.js').write_text((here/'site.js').read_text())
 
@@ -74,7 +74,7 @@ def site_header(path, prefix=''):
         nav += f'<a {active} href="{prefix}{route}/">{label}</a>'
     active_atlas = 'aria-current="page" ' if path == 'docs' else ''
     return f'''<header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="{prefix or './'}">{wordmark}</a>
-<nav>{nav}<a {active_atlas}href="{prefix}docs/">Atlas ↗</a></nav>
+<nav>{nav}<a {active_atlas}href="{prefix}docs/">Atlas</a><a href="https://tavisrudd.github.io/ergodis/">Ergodis ↗</a></nav>
 <button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>'''
 
 
