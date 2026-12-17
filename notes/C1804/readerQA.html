@@ -38,7 +38,7 @@ onload=async()=>{
     q('#travel').value=0;q('#travel').dispatchEvent(new w.Event('input'));
     test(q('#scene').textContent.includes('0.00'),'junction');
    }
-   q('#proofSource').open=true;
+   test(q('#proofSource').open,'proof open by default');
    if(width>940){
     const before=q('#signature').clientWidth;
     q('#toggleIndex').click();
