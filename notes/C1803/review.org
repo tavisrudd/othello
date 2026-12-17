@@ -1,0 +1,63 @@
+#+title: C1803 · Coordinated revision reviews · 16 December 2026
+
+* Scope and record
+:PROPERTIES:
+:ID: org:01a2815a-8215-7065-b7e5-07b4730a1b50
+:ADDED: [2026-12-16 Wed 17:15]
+:END:
+
+Three fresh journal-style source reports on the revised sections,
+their introductions and immediate dependencies. No prior discussions,
+reports or [[file:brief.org][brief]] supplied on the cold reads. Model gpt-6.3-astra
+verified by session_meta agent paths and turn_context. Each recommended
+minor revision, then accepted on targeted reread with the brief.
+No reader claimed a full independent verification of the earlier
+automorphic comparison, external references or computational certificates.
+
+* sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a2815a-8215-7065-b7e5-07b3b87e9951
+:ADDED: [2026-12-16 Wed 17:15]
+:END:
+
+- [X] 01a28154-a147-7a60-bc05-ba84e60a6c7d, mathematical referee,
+  sections/06f-transfer.tex SHA-256
+  12a7cc253c1b718b0e609ee6c5977d3806acad3e8152787bb3ee2964081c0287.
+  Identified the two distinct orders, rank-zero target, restriction
+  across degree ℓ and the boundary at V/T. Checked the exclusion of
+  71, the weights and cotangent bound. Added the determinant congruence
+  fixing the sign of p, and qualified the introduction with reduction,
+  image and ramification hypotheses. Retained 29 and shortened the
+  opening to keep the proof map accessible.
+
+* sym5-fano-family
+:PROPERTIES:
+:ID: org:01a2815a-8215-7065-b7e5-07b225e0e4ec
+:ADDED: [2026-12-16 Wed 17:15]
+:END:
+
+- [X] 01a28155-70ce-7c11-940b-b8bc2282f1f5, mathematical referee,
+  z-specialization.tex SHA-256
+  da41d5324601cb88938794a9ecc106bace6a6e0222316f399441c3d5e1de4c31,
+  fixed-signs.tex SHA-256
+  b1e84aa74a892f78569345535fcd474481f4aefac411a5140a28fe81d23bf9ee.
+  Checked the genus thresholds at 7 and 11, half corestriction,
+  scaling for the common prime, sign switch and split sieve.
+  Distinguished the missing pointwise sign formula from the two
+  positive lower proportions at D=1. Made divisibility of the order
+  by 13 explicit before invoking transfer.
+
+* Reading across the two papers
+:PROPERTIES:
+:ID: org:01a2815a-8214-7546-8d40-a911758ec18a
+:ADDED: [2026-12-16 Wed 17:15]
+:END:
+
+- [X] 01a28155-8661-77a3-9d29-06f29ba82bba, literary referee.
+  Recovered the specialist audiences, fixed example, prescribed
+  field and product versus individual factor distinction. Main
+  obstacle was the late motivation for the four matrices. Explained
+  parity versus agreement immediately after the cusp formula.
+  Also stated the order of choices before the transfer proof,
+  flagged the common prime at the first fixed-field theorem and
+  supplied the version at both citations of Theorem 6.19.
