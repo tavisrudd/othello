@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1830
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis screenshot showing the closing bracket stranded on a new line.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 16:10]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 16:21]
+  Note: Verified Reader cap, coordinate wrap and neighboring page preparation in all four native bundles.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -39,11 +43,30 @@ pre-rendering across the four inspector bundles. Own papers/scripts/guide_web,
 scoped regression checks, and the corresponding local preview. Preserve
 the manuscript, private illustrated source, PDFs and PNGs.
 
-* TODO Keep the Clebsch polar coordinates together across line breaks
+* DONE Keep the Clebsch polar coordinates together across line breaks
 :PROPERTIES:
 :ID: org:01a28645-115d-7006-9f98-6ce9ac457665
 :ADDED: [2026-12-17 Thu 16:10]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 16:21] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
 
 Test coordinate cohesion, Reader sizing, navigation in both directions,
 rapid changes, expansion, zoom and the standalone layouts.
+
+Verified 310aad953 and 491c8e3d7 with the 1152px native viewer in affc34ee2.
+Reader ordinary paragraph text measured 16px. Fit and 100% cap the rendered
+body at one root em, with smaller text for dense sheets. Manual zoom can
+exceed that cap. The expanded clebsch-rigidity plate 9 paragraph measured
+15.4px. Its indexed point and three coordinates form one KaTeX run.
+
+All four standalone bundles passed papers/scripts/check_guide_html.py at
+390 and 1280px. For the inspector, serve [[file:navigation.html][navigation.html]]
+beside the generated comparison index.html over HTTP and open it in
+Chromium. With --headless --virtual-time-budget=180000 --dump-dom the
+live preview returned [15.4,24,"PASS"]. This covers all 24 plate layouts,
+neighbor preparation, PNG and document reuse, rapid changes, guide switches
+and zoom. It tests layout and reuse, not a frame-by-frame flicker count.

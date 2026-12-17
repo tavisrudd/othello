@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Native guide navigation check</title>
+<iframe width="2500" height="1700" src="index.html#clebsch-rigidity/9"></iframe>
+<script>
+const delay=()=>new Promise(r=>setTimeout(r,40));
+const check=(ok,message)=>{if(!ok)throw Error(message)};
+async function until(test,message){
+  for(let i=0;i<180;i++){
+    if(test())return;
+    // A real network turn lets PNG decodes progress under Chromium virtual time.
+    await fetch('index.html',{method:'HEAD',cache:'no-store'});
+    await delay();
+  }
+  throw Error(message);
+}
+const results=[];
+window.onload=async()=>{
+ try{
+  const w=document.querySelector('iframe').contentWindow;
+  const q=s=>w.document.querySelector(s);
+  const frame=q('iframe');
+  const doc=()=>frame.contentDocument;
+  const active=()=>doc().querySelector('article:not([hidden])');
+  const page=n=>until(()=>frame.style.visibility==='visible'&&active()?.dataset.plate==n&&
+    q('img').src.endsWith('/page-'+(n+1)+'.png')&&q('img').naturalWidth,'plate '+n);
+  await page(9);
+  const first=doc(),png=q('img');
+  q('.expand').click();
+  await delay();
+  const math=active().querySelector('.coordinates');
+  check(math?.querySelector('annotation')?.textContent==='h_{i}=[X_{i}:Y_{i}:Z_{i}]','coordinates');
+  check(math.offsetHeight<40,'coordinate wrap');
+  const size=()=>parseFloat(getComputedStyle(math.parentNode).fontSize)*
+    new DOMMatrix(getComputedStyle(first.querySelector('main')).transform).a;
+  const normal=size();
+  results.push(normal);
+  check(normal<=16.01,'Reader cap');
+  q('#larger').click();
+  check(size()>normal,'zoom');
+  q('#reset').click();
+  check(Math.abs(size()-normal)<.01,'Fit');
+  q('#prev').click();
+  await page(8);
+  for(const n of [7,9]){
+    const article=first.querySelector('[data-plate="'+n+'"]');
+    check(article.hidden&&article.offsetHeight&&getComputedStyle(article).visibility==='hidden','layout '+n);
+    await until(()=>w.performance.getEntriesByType('resource').some(e=>e.name.endsWith('/page-'+(n+1)+'.png')),'PNG '+n);
+  }
+  q('#next').click();
+  await page(9);
+  check(doc()===first&&q('img')===png,'reuse');
+  for(const n of [1,6,3,8]){w.location.hash='clebsch-rigidity/'+n;await delay()}
+  await page(8);
+  check(doc()===first,'frame remounted');
+  w.location.hash='cycle-power-cusps/1';
+  await page(1);
+  check(doc()!==first&&q('#prev').disabled,'first plate');
+  let count=0;
+  for(const slug of ['cycle-power-cusps','kuramoto-split-square-barrier','conference-noise-metastability','clebsch-rigidity']){
+    w.location.hash=slug+'/1';
+    await until(()=>doc().URL.includes('/'+slug+'/')&&frame.style.visibility==='visible','guide '+slug);
+    const plates=doc().querySelectorAll('article').length;
+    for(let i=1;i<=plates;i++){
+      w.location.hash=slug+'/'+i;
+      await page(i);
+      check(active().offsetHeight<=1018&&active().scrollWidth<=1441,slug+' layout '+i);
+      check(doc().querySelectorAll('[data-warm]').length<=3,'warm count');
+      count++;
+    }
+    check(q('#next').disabled,'last plate');
+  }
+  results.push(count,'PASS');
+ }catch(e){results.push(String(e))}
+ document.body.textContent=JSON.stringify(results);
+};
+</script>
