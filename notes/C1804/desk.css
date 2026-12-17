@@ -239,3 +239,7 @@ html:has(.book){overflow:hidden}
  #companion .tools{column-gap:.35em;padding-inline:7px}
  #companion .tools .addPane{padding-inline:.12em}
 }
+
+#connections .proofgrid>div:has(>#query){display:flex;flex-wrap:wrap;align-items:center;column-gap:.8em;min-width:0}
+#companion #reader #query{flex:1 1 11em;min-width:0}
+#connections #nodes{flex:0 0 100%;min-width:0}
