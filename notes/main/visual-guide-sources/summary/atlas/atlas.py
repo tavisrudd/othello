@@ -158,6 +158,17 @@ def parse_catalogue(by_heading):
     }
 
 
+def web_url(key, title):
+    """Relative to docs/. The PDF keeps its standalone destinations."""
+    if key == "ERG":
+        return "../ergodis/"
+    if key == "cubic_theta_notes":
+        title = title.removesuffix(" (Working Notes)")
+    if key == "clebsch_rigidity__clebsch_rigidity_computational_companion":
+        title += " (companion)"
+    return "../paper/" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + "/"
+
+
 def load_sites():
     sites = {}
     side_override = {}
@@ -1511,7 +1522,7 @@ def run_render(destination, is_site):
         papers = {
             k: {
                 "title": name[k],
-                "url": url[k],
+                "url": web_url(k, name[k]),
                 "area": a,
                 "n": n if n != "00" else "E",
                 "headline": headlines[k],
@@ -1541,7 +1552,7 @@ def run_render(destination, is_site):
         assert all(to in papers or to in links for values in links.values() for to, *box in values)
         assert {k for k, *_ in links["papers"] if k in papers} == papers.keys()
         meta = {
-            "home": home,
+            "home": "../",
             "keySprite": {
                 "height": key_crop_height,
                 "step": key_step,

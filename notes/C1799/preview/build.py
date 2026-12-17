@@ -150,6 +150,7 @@ subjects = catalogue.generate(root, out, page)
 assert not headlines, list(headlines)
 assert {v[3:] for v in atlas_routes.values()} == set(paper_titles)
 atlas_routes['ERG'] = '../ergodis/'
+assert atlas_routes == {k: p['url'] for k, p in atlas_data['papers'].items()}
 page('visual-guides', 'Visual Guides', library.index(papers))
 discover.generate(root, out, page, papers, paper_titles)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
@@ -179,6 +180,10 @@ page('',banner,f'''<section class="hero"><div>
 for asset in ['atlas.js', 'data.js', 'atlas.css']:
     (maps/asset).write_bytes((root/'docs'/asset).read_bytes())
 atlas = (root/'docs/index.html').read_text()
+for script in ('atlas.js', 'data.js'):
+    version = hashlib.sha256((maps/script).read_bytes()).hexdigest()[:12]
+    atlas = re.sub(r'src="' + re.escape(script) + r'(?:\?[^"]*)?"',
+                   f'src="{script}?v={version}"', atlas)
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../investigate/')
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
 atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
