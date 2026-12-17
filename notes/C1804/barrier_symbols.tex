@@ -425,6 +425,11 @@
 \ReaderUse{sec:pass}{sec:barrier}{u}
 \ReaderUse{sec:pass}{sec:barrier}{v}
 \ReaderUse{sec:pass}{sec:barrier}{w}
+\ReaderSymbol{sec:pass}{X}
+  {Trial soft amplitude}{Nonnegative angle}
+  {Set $|x|=|y|=X$ to estimate the escape scale. Optimizing the third rotation gains energy of order $X^4/s^2$.}
+  {Balancing that gain against $s^2\tau X^2$ suggests $X$ of order $s^2\sqrt\tau$. The proof then allows all directions.}
+  {part:lower}
 \ReaderSymbol{sec:pass}{R}
   {Residual breathing}{Vector in $\mathbb R^3$}
   {$R=a_*(r-h(\xi))/\sqrt D$ measures departure from optimal breathing.}
@@ -438,13 +443,18 @@
 \ReaderSymbol{sec:pass}{p_0}
   {Squared soft radius}{Nonnegative scalar}
   {$p_0=u^2+v^2$ measures distance squared in the two scaled soft coordinates.}
-  {The lower-bound region has $p_0\le2$ and $Q\le2$.}
-  {sec:pass}
+  {The first contact of a nearly optimal escape with the boundary $p_0=2$ or $Q=2$ approaches one of the four passes on $p_0=2$.}
+  {part:lower}
 \ReaderSymbol{sec:pass}{Q}
   {Excess over optimal adjustment}{Nonnegative scalar}
   {$Q=(w+uv)^2+\lVert R\rVert^2/2$.}
-  {It vanishes precisely when $w=-uv$ and $R=0$.}
-  {sec:pass}
+  {On $p_0=2$ the least cost requires $Q=0$, forcing $w=-uv$ and $R=0$.}
+  {part:lower}
+\ReaderSymbol{sec:pass}{o(1)}
+  {Vanishing error}{Real quantity tending to zero}
+  {The term $o(1)$ tends to zero as $s+t\to0$. In $(1+o(1))D$ it represents a relative error in the peak energy.}
+  {Such paths must approach the set of four passes in scaled coordinates. The closest pass can vary along the sequence.}
+  {part:contact}
 \ReaderSymbol{sec:pass}{\lambda}
   {Diagonal escape parameter}{Nonnegative real number}
   {Follow $u=v=\lambda$, $w=-\lambda^2$, $R=0$.}
@@ -500,8 +510,6 @@
   {Each limiting saddle gives a permutation of $(-3,1,1,1)$. The Segre calculation abbreviates $\widetilde d$ to $d$.}
   {part:passes}
 \ReaderAlias{sec:cayley}{\widetilde d}{\widetilde{d}}
-\ReaderUse{part:segre}{sec:cayley}{\widetilde d}
-\ReaderAlias{part:segre}{\widetilde d}{d,d_0,d_1,d_2,d_3,d_k}
 \ReaderSymbol{sec:cayley}{p}
   {Squared rotation radius}{Nonnegative scalar}
   {$p=u^2+v^2+w^2$ includes all three scaled rotations. It is the variance of the four rescaled differences.}
@@ -512,38 +520,6 @@
   {Multiply a saddle triple by $\lambda$ and keep $R=0$. The limiting cost is $3\lambda^2-2\lambda^3$.}
   {The maximum occurs at $\lambda=1$. Here the three coordinates grow linearly, unlike the curved path in the barrier proof.}
   {part:passes}
-\ReaderSymbol{sec:cayley}{h_0}
-  {Homogenizing coordinate}{Real projective coordinate}
-  {The cubic equation uses $h_0^3-h_0(u^2+v^2+w^2)-2uvw$.}
-  {Set $h_0=1$ and $R=0$ to recover $1-F$.}
-  {part:segre}
-\ReaderSymbol{sec:cayley}{Y}
-  {Segre coordinates}{Six homogeneous coordinates}
-  {Subtract each of the four rescaled differences from $-h_0$. Append two copies of $2h_0$.}
-  {At $h_0=1$ each pass gives a row $Y/2$ with exactly three positive signs, including the last two.}
-  {part:segre}
-\ReaderAlias{sec:cayley}{Y}{Y_i,Y_5,Y_6}
-\ReaderSymbol{sec:cayley}{J_4}
-  {All-ones matrix}{Four by four real matrix}
-  {Each entry equals one. The four sign rows have squared length six and pairwise inner product two, giving Gram matrix $4I_4+2J_4$.}
-  {On vectors whose entries sum to zero, $J_4$ acts as zero. On constant vectors it acts by multiplication by four.}
-  {part:conference}
-\ReaderSymbol{sec:cayley}{I_4}
-  {Identity on the agreement block}{Four by four real matrix}
-  {The four coordinates index the oscillators whose switched rows agree in columns five and six.}
-  {Subtracting $I_4$ from $J_4$ removes self-couplings and leaves every off-diagonal entry equal to one.}
-  {part:conference}
-\ReaderSymbol{sec:cayley}{I_{10}}
-  {Identity on the full network}{Ten by ten real matrix}
-  {The switched conference coupling squares to $9I_{10}$.}
-  {Restricting the diagonal block of this square to the four agreeing rows gives $9I_4$.}
-  {part:conference}
-\ReaderSymbol{sec:cayley}{M}
-  {Coupling across the partition}{Four by six real matrix}
-  {Its rows index the four agreeing oscillators and its columns the remaining six. The opposite block is $M^\top$.}
-  {Since $MM^\top=8I_4-2J_4$, the normalized product $MM^\top/9$ acts by $8/9$ on the three-dimensional space perpendicular to the constant vector.}
-  {part:conference}
-
 % Uniform bounds use separate constants in the two sections.
 \ReaderSymbol{sec:branch}{c}
   {Breathing lower bound}{Uniform positive constant}
@@ -661,3 +637,59 @@
   {For $i\to j$ define $d_e=\eta_i-\eta_j$. Balance gives $\sum_e f_e d_e=0$.}
   {The cubic energy term is $\tfrac16\sum_e f_e d_e^3$. With positive total flow it equals the weighted third central moment times $\sum_e f_e/6$.}
   {part:general}
+
+% On the eight-cycle the same letter now collects all eight edge changes.
+\ReaderSymbol{part:general}{d}
+  {Eight-cycle perturbation}{Vector of eight oriented edge changes}
+  {Set $d=\varepsilon v$ on the cycle with unit edge weights and a quarter turn between neighbours.}
+  {The entries sum to zero, so one can recover a phase perturbation by accumulating the successive differences around the cycle.}
+  {part:general}
+\ReaderSymbol{sec:skewness}{v}
+  {Eight-cycle direction}{Vector of eight integers}
+  {$v=(-9,-5,-1,7,8,0,0,0)$. Its entries and their cubes each sum to zero.}
+  {The fifth powers sum to $-12600$. The first nonzero energy term along $d=\varepsilon v$ is $105\varepsilon^5$.}
+  {part:general}
+\ReaderAlias{sec:skewness}{v}{v_i}
+\ReaderSymbol{sec:skewness}{\varepsilon}
+  {Signed perturbation amplitude}{Small real parameter}
+  {On the eight-cycle each oriented edge change equals $\varepsilon v_i$.}
+  {For small negative $\varepsilon$ the energy decreases even though both the quadratic and cubic terms vanish.}
+  {part:general}
+
+% sec:appendix. Here d abbreviates the rescaled differences throughout.
+\ReaderUse{sec:appendix}{sec:barrier}{u}
+\ReaderUse{sec:appendix}{sec:barrier}{v}
+\ReaderUse{sec:appendix}{sec:barrier}{w}
+\ReaderUse{sec:appendix}{sec:cayley}{\widetilde d}
+\ReaderAlias{sec:appendix}{\widetilde d}{d,d_0,d_1,d_2,d_3,d_k}
+\ReaderSymbol{sec:appendix}{h_0}
+  {Homogenizing coordinate}{Real projective coordinate}
+  {The cubic equation uses $h_0^3-h_0(u^2+v^2+w^2)-2uvw$.}
+  {Set $h_0=1$ and $R=0$ to recover $1-F$.}
+  {sec:appendix}
+\ReaderSymbol{sec:appendix}{Y}
+  {Segre coordinates}{Six homogeneous coordinates}
+  {Subtract each of the four rescaled differences from $-h_0$. Append two copies of $2h_0$.}
+  {At each pass with $h_0=1$, the $-3$ in $d_k$ gives a positive sign in slot $k+1$ of $Y/2$. The other positive signs occupy slots five and six.}
+  {sec:appendix}
+\ReaderAlias{sec:appendix}{Y}{Y_i,Y_5,Y_6}
+\ReaderSymbol{sec:appendix}{J_4}
+  {All-ones matrix}{Four by four real matrix}
+  {Every entry is one. Each row $Y/2$ describes one oscillator across six binary states. The four rows have squared length six and pairwise inner product two, giving Gram matrix $4I_4+2J_4$.}
+  {On vectors whose entries sum to zero, $J_4$ acts as zero. On constant vectors it acts by multiplication by four.}
+  {part:conference}
+\ReaderSymbol{sec:appendix}{I_4}
+  {Identity on the agreement block}{Four by four real matrix}
+  {The four coordinates index the oscillators whose switched rows agree in columns five and six.}
+  {Subtracting $I_4$ from $J_4$ removes self-couplings and leaves every off-diagonal entry equal to one.}
+  {part:conference}
+\ReaderSymbol{sec:appendix}{I_{10}}
+  {Identity on the full network}{Ten by ten real matrix}
+  {The switched conference coupling squares to $9I_{10}$.}
+  {Restricting the diagonal block of this square to the four agreeing rows gives $9I_4$.}
+  {part:conference}
+\ReaderSymbol{sec:appendix}{M}
+  {Coupling across the partition}{Four by six real matrix}
+  {Its rows index the four agreeing oscillators and its columns the remaining six. The opposite block is $M^\top$.}
+  {Since $MM^\top=8I_4-2J_4$, the normalized product $MM^\top/9$ acts by $8/9$ on the three-dimensional space perpendicular to the constant vector.}
+  {part:conference}
