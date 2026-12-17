@@ -35,6 +35,7 @@ routes = ['Discover', 'Explore', 'Visual Guides', 'Investigate', 'Ergodis']
 # Use the public atlas copy verbatim, including scope and draft qualifiers.
 atlas_data = json.loads((root/'docs/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 headlines = {}
+atlas_routes = {}
 for key, entry in atlas_data['papers'].items():
     if key == 'ERG':
         continue
@@ -43,6 +44,7 @@ for key, entry in atlas_data['papers'].items():
         name = name.removesuffix(' (Working Notes)')
     if key == 'clebsch_rigidity__clebsch_rigidity_computational_companion':
         name += ' (companion)'
+    atlas_routes[key] = "../paper/" + catalogue.slug(name) + "/"
     assert name not in headlines
     headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
 
@@ -146,6 +148,8 @@ def diagram():
 
 subjects = catalogue.generate(root, out, page)
 assert not headlines, list(headlines)
+assert {v[3:] for v in atlas_routes.values()} == set(paper_titles)
+atlas_routes['ERG'] = '../ergodis/'
 page('visual-guides', 'Visual Guides', library.index(papers))
 discover.generate(root, out, page, papers, paper_titles)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
@@ -183,6 +187,10 @@ atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the p
 atlas = re.sub(r'<!-- Portfolio style -->.*?<!-- End portfolio style -->\n?', '', atlas, flags=re.S)
 atlas = atlas.replace('</head>', """<!-- Portfolio style -->
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/package/dist/katex.min.css">
+<script defer src="../assets/package/dist/katex.min.js"></script>
+<script defer src="../assets/package/dist/contrib/auto-render.min.js"></script>
+<script type="application/json" id="paper-routes">PAPER_ROUTES</script>
 <style>
 body {font-size:21px;line-height:1.42;background:#f2eee3}
 .imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
@@ -190,5 +198,6 @@ body {font-size:21px;line-height:1.42;background:#f2eee3}
 small {font-size:17px}
 </style><!-- End portfolio style -->
 </head>""")
+atlas = atlas.replace('PAPER_ROUTES', json.dumps(atlas_routes, indent=1))
 brand_css = (here/'brand.css').read_text()
 (maps/'index.html').write_text(atlas.replace('</style>', brand_css + '</style>'))
