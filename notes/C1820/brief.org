@@ -1,0 +1,10 @@
+#+title: Abstract revision for kuramoto-split-square-barrier, 2026-12-17
+
+Tavis requested a stronger abstract and aligned copies after the
+v0.3.0 checks. Scope inherited from [[file:../C1818/brief.org][C1818]] and its
+[[file:../C1818/report.org][review]]. Baseline 53324dbdc main.pdf. For dynamics readers,
+lead with the two targets and the agreement of their path heights.
+Include the stiffer rotation, coefficient, joint scale, endpoint
+and necessity of the four passes. The cubic identification remains
+in §4 and the continuation in §3. No new theorem, public priority
+claim, diagram or protected text. Keep prior published versions intact.

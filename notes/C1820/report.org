@@ -1,0 +1,18 @@
+#+title: Abstract and release checks, 2026-12-17
+
+The public paper, README, portfolio abstract and Zenodo record 25318311
+agreed at v0.3.0. The original private deposit worksheet in C1811 is
+historical. Start from [[file:description.txt][the new description]] for this patch.
+Tavis requested stronger emphasis. See [[file:brief.org][scope]].
+Directed comparison by gpt-6.3-astra in 01a282c3-0bf4-77d3-b847-7a7636f64d2a
+(model verified in C1818, same reader, no new cold read). Adopted
+“limiting saddles” to avoid suggesting equality at finite splitting.
+
+Source db8e752c5. All four text copies match after TeX and Unicode
+normalization. Rendered page 1 inspected. Pages 2–9 and the guide were
+unchanged. Both make checks, disclosure comparisons, export verification,
+summary check, accordion check and SHA-256 checks passed. Browser
+checks at 1280 and 390 CSS pixels counted all 11 guide images and
+checked the links, excluding the unrelated DOI badge. Local paper
+4b23499 v0.3.1, summary c651b5e. Public deployment remains with Tavis.
+The local interactive reader abstract and PDF also matched the final source.

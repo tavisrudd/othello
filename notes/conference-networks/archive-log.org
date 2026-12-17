@@ -29,6 +29,7 @@
 - [2026-12-16 Wed 23:41] [[file:../C1817/index.org][C1817]] — Section 4, reciprocal README, portfolio and quantum note ready. C1818 owns citation additions before publication.
 - [2026-12-16 Wed 23:56] [[file:../C1818/index.org][C1818]] — Reviewed attribution and limits, localized near-optimal escapes. Local v0.3.0 ready for author.
 - [2026-12-16 Wed 23:59] [[file:../C1819/index.org][C1819]] — Checked all five interactive scenes and print guide. Reader findings recorded for the site owner.
+- [2026-12-17 Thu 00:07] [[file:../C1820/index.org][C1820]] — Revised abstract and opening README, matched portfolio and local v0.3.1 release.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks
