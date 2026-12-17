@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1810
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests bounded novelty audit ahead of DOI
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a2828d-9ad4-7285-a3ea-52c679cd38ca
+:ADDED: [2026-12-16 Wed 22:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 22:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1810 — Prior work on split-square escape and Cayley reduction
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2828d-9ad4-7285-a3ea-52c5315206d6
+:ADDED: [2026-12-16 Wed 22:50]
+:END:
+
+Prior work on split-square escape and Cayley reduction
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2828d-9ad4-7285-a3ea-52c4d30f6678
+:ADDED: [2026-12-16 Wed 22:50]
+:END:
+
+Owned paths limited to this card and its CLI link. Report evidence and limits with the result.
+
+* TODO Prior work on split-square escape and Cayley reduction
+:PROPERTIES:
+:ID: org:01a2828d-9ad4-7285-a3ea-52c3926499da
+:ADDED: [2026-12-16 Wed 22:50]
+:END:
+
+Bound the comparison by the logged searches and source depth.
