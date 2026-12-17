@@ -47,3 +47,10 @@ in colour and grayscale, 24 panel labels, bookmarks, page sequence,
 language, title, author and link targets. Repository identity from
 the matching local origin, DOI from the published README. No live
 deployment checked. Copy in ~/Downloads/projective-cap-game.pdf.
+
+Cover revision requested by Tavis. Both questions now appear on
+the cover alongside the two windmills. The three section links
+on every sheet target plates 1, 8 and 10. Verified all 39 targets
+and the outline. Inspected changed regions in colour and grayscale
+and compared unchanged interiors to the earlier renders. Updated
+the Downloads copy after the byte comparison passed.

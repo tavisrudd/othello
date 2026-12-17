@@ -35,13 +35,16 @@ assert len(points) == 30
 print("six five-cycles exhaust the projective line")
 pdf = pymupdf.open(sys.argv[1])
 assert len(pdf) == 13
-assert [item[2] for item in pdf.get_toc()] == list(range(1, 14))
+assert [item[2] for item in pdf.get_toc() if item[0] != 2] == list(range(1, 14))
 assert pdf.metadata["author"] == "Tavis Rudd"
-assert pdf.metadata["title"] == "The projective cap game on odd planes"
+assert pdf.metadata["title"] == "Two hard problems, one pentad: The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
+assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
+    ("I. The game",2), ("II. Bloch-Kato",9), ("III. Both problems",11)]
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
-    links = {link["uri"] for link in page.get_links()}
+    links = {link["uri"] for link in page.get_links() if "uri" in link}
+    assert {link.get("page") for link in page.get_links() if "page" in link} == {1,8,10}, page.get_links()
     expected = {"https://github.com/tavisrudd/sym5-fano-selmer"}
     if n == 8:
         expected.add("https://doi.org/10.5281/zenodo.24802771")

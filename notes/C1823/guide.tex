@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The projective cap game on odd planes},pdfauthor={Tavis Rudd},pdfsubject={The order 31 counterexample, the order 29 comparison and a quintic Selmer problem},pdflang={en}}
+\hypersetup{pdftitle={Two hard problems, one pentad: The projective cap game and the Bloch-Kato rank conjecture},pdfauthor={Tavis Rudd},pdfsubject={The order 31 counterexample, the order 29 comparison and a quintic Selmer problem},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -30,8 +30,17 @@
  \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
  \par\vspace{6pt}}
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
-\newcommand{\plate}[4]{\newpage\def\pageno{#1}\pdfbookmark[1]{#1. #2}{plate#1}%
- \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+\newcommand{\partlink}[2]{%
+ \hyperlink{section#1.1}{\ifnum\whichpart=#1\relax
+ {\color{red}\ttfamily\sizeat{9}{11}\bfseries\underline{#2}}\else\mono{#2}\fi}}
+\newcommand{\sectionnav}[1]{\def\whichpart{#1}%
+ \partlink{1}{I. THE GAME}\hspace{16pt}\partlink{2}{II. BLOCH-KATO}\hspace{16pt}\partlink{3}{III. BOTH PROBLEMS}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \ifnum#1=1 \pdfbookmark[1]{I. The game}{section1}\fi
+ \ifnum#1=8 \pdfbookmark[1]{II. Bloch-Kato}{section2}\fi
+ \ifnum#1=10 \pdfbookmark[1]{III. Both problems}{section3}\fi
+ \pdfbookmark[2]{#1. #2}{plate#1}%
+ \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\hfill\sectionnav{\ifnum#1<8 1\else\ifnum#1<10 2\else 3\fi\fi}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
@@ -56,28 +65,74 @@
 \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{\draw[blue,->,shorten >=5pt,line width=1.2pt] (a\i)--(a\j);}
 \foreach \i/\lab in {0/\infty,1/0,2/1,3/6,4/7}{\fill[blue] (a\i) circle(2.6pt);\node at (90-72*\i:2.39){$\lab$};}
 \end{scope}}
-\pdfbookmark[0]{The projective cap game on odd planes}{cover}
-\mono{VISUAL GUIDE / FINITE GEOMETRY AND ARITHMETIC}\par\vfill
+\newcommand{\mill}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]
+\draw[ink,fill=white,line width=.8pt] (-.64,0)--(-.45,2.04)--(.45,2.04)--(.64,0);
+\fill[blue] (-.58,2)--(-.41,2.3)--(0,2.57)--(.41,2.3)--(.58,2)--cycle;
+\fill[ink] (-.12,.04)--(-.12,.45) arc(180:0:.12)--(.12,.04)--cycle;
+\foreach \x in {.18,.25,.32,.39,.46}{\draw[secondary,thin] (\x,.13)--(\x-.1,{.13+2.8*(\x-.11)});}
+\fill[ink] (-.2,1.2) rectangle (-.08,1.43);
+\begin{scope}[shift={(0,2.04)},rotate=#4]
+\foreach \a in {0,90,180,270}{\begin{scope}[rotate=\a]
+\draw[ink,line width=.96pt] (0,0)--(0,1.63);
+\draw[blue,fill=blue!6] (0,.47)--(.27,.57)--(.37,1.58)--(0,1.58)--cycle;
+\foreach \n in {0,...,5}{\draw[blue,thin] (0,.59+.18*\n)--(.27+.017*\n,.59+.18*\n);}
+\end{scope}}\fill[red] (0,0) circle(.087);
+\end{scope}\end{scope}}
+\newcommand{\ride}{%
+\draw[secondary,line width=.65pt] (.15,.79) .. controls (2,.4) and (3.5,1.05) .. (5.7,.82) .. controls (8.3,.6) and (9.8,1.71) .. (11.84,1.49);
+\mill{10.28}{1.4}{.81}{-32}
+\mill{7.41}{.84}{1.1}{24}
+\begin{scope}[shift={(.05,.42)},scale=.94]
+% Rocinante, four legs and tail
+\fill[ink] (1.4,1.71) .. controls (.52,2.32) and (.69,1.11) .. (.14,1.03) .. controls (.87,.89) and (.83,1.9) .. (1.39,1.54);
+\foreach \pathdata in {{(1.51,1.46)--(1.02,.92)--(.47,.44)--(.28,.41)--(.42,.53)--(.86,1.02)--(1.22,1.65)}, {(1.66,1.43)--(1.42,1.02)--(1.93,.47)--(2.13,.4)--(1.85,.38)--(1.2,.99)--(1.37,1.55)}, {(3.06,1.55)--(3.7,1.33)--(3.96,.95)--(3.88,.82)--(3.56,1.2)--(2.82,1.33)}, {(2.87,1.38)--(3.08,.89)--(3.57,.57)--(3.76,.55)--(3.58,.66)--(3.2,1.04)--(3.18,1.55)}}{\fill[ink] \pathdata --cycle;}
+\fill[ink] (1.14,1.6) .. controls (1.3,2.28) and (2.22,1.52) .. (2.78,1.97)
+.. controls (3.23,2.15) and (3.12,2.82) .. (3.8,2.66)
+--(3.83,2.89)--(3.93,2.66)--(4.05,2.79)--(4,2.56)--(4.39,2.13)--(4.28,1.98)--(3.78,2.23)
+.. controls (3.48,2.18) and (3.51,1.11) .. (2.88,1.25)
+.. controls (2.41,1.26) and (2.14,1.13) .. (1.62,1.36)--cycle;
+\fill[white] (3.98,2.4) circle(.033);
+\draw[secondary] (4.24,2.06) .. controls (3.71,1.51) and (3.04,1.87) .. (2.97,2.43);
+% rider, shield, beard and basin
+\fill[red] (2.18,2.83) .. controls (1.35,2.91) and (1.35,2.28) .. (.55,2.4)
+.. controls (1,2) and (1.71,2.4) .. (2.12,2.15)--cycle;
+\fill[ink] (1.99,1.68)--(2.12,2.9)--(2.38,3.08)--(2.66,2.8)--(2.44,2.04)--(2.87,1.73)--(2.58,.86)--(2.79,.78)--(2.39,.8)--(2.53,1.63)--cycle;
+\fill[ink] (2.27,2.92)--(2.3,3.49)--(2.56,3.5)--(2.73,3.23)--(2.6,3.24)--(2.63,2.87)--(2.38,3.07)--cycle;
+\fill[ink] (2.16,3.46) arc(180:0:.27)--cycle;
+\draw[ink,line width=1.6pt] (1.82,3.49)--(2.98,3.49);
+\draw[ink,line width=2.5pt] (2.35,2.76)--(2.78,2.41)--(3.16,2.86);
+\draw[gold,line width=1.25pt] (.58,1.94)--(6.28,3.97);
+\fill[ink] (6.12,3.99)--(6.61,4.09)--(6.17,3.84)--cycle;
+\draw[ink,fill=white,line width=.8pt] (2.09,2.31) ellipse(.38 and .51);
+\draw[blue,line width=1.1pt] (2.09,2.31) ellipse(.3 and .42);
+\fill[blue] (2.09,2.31) circle(.085);
+\end{scope}
+}
+\pdfbookmark[0]{Two hard problems, one pentad}{cover}
+\mono{VISUAL GUIDE / TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}The projective cap game\\on odd planes\par}
-\vspace{14pt}
-{\sizeat{15}{19}The second player wins at order 29.\\At order 31 the first player wins.\par}
-\vspace{24pt}
-{\sizeat{13}{16}A working guide to the counterexample\\and its link to a symmetric fifth power\par}
-\vspace{10pt}\mono{Tavis Rudd / December 2026}\gap
-\begin{minipage}{.91\linewidth}
-Five points give the first player a winning opening at 31.
-Follow their symmetry to a different problem, where it tells us
-which prime contributions can cancel.\gap
-\captionline{The game results and the arithmetic search described here are unpublished. The linked paper gives the established Selmer results.}
-\end{minipage}
+\raggedright
+{\sizeat{36}{40}Two hard problems,\\one pentad\par}
+\vspace{13pt}
+{\sizeat{17}{21}The projective cap game and the\\Bloch--Kato rank conjecture\par}
+\vspace{22pt}
+{\sizeat{13}{16}\textcolor{blue}{The game.} Does the second player win on every $\mathrm{PG}(2,q)$ with odd $q$? At order 31 we found a winning strategy for the first player.\par}
+\vspace{12pt}
+{\sizeat{13}{16}\textcolor{blue}{Bloch--Kato.} A double zero predicts a Selmer group of rank two for a symmetric fifth power. We proved it at 7. Can we rule out a third independent class at 29?\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering
-\begin{tikzpicture}[>=Stealth]
-\cyclefive{0}{0}{1.57}
-\end{tikzpicture}\par\vspace{10pt}
-\raggedright\captionline{\argumentlabel{illustration}\quad At order 29 the map $t\mapsto7/(7-t)$ cycles these five conic parameters. The five sides and five diagonals represent the ten lines a sixth move must avoid. The drawing records incidence with the vertices only.}
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round,scale=1.08]
+\ride
+\node[secondary] at (7.36,.33){every reply};
+\node[secondary] at (10.53,.83){every prime};
+\end{tikzpicture}\par\vspace{15pt}
+\begin{minipage}{.93\linewidth}\raggedright
+{\sizeat{12}{15}\argumentlabel{illustration}\quad Don Quixote faces two windmills. The same five-point pattern gives us a winning opening in the game and a way to cancel prime contributions in the arithmetic.\par}
+\vspace{10pt}
+\captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. The linked paper establishes the rank at 7 and a lower bound at 29.}
+\end{minipage}
 \end{minipage}
 \vfill\repo\hfill\mono{A visual guide in twelve plates}
 
@@ -374,7 +429,7 @@ After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 f
 \end{panel}
 \takeaway{Can four pairs close both lines at size 14? The displayed play misses by six. The existence question is open.}
 
-\plate{8}{BLOCH--KATO}{A double zero predicts a two-dimensional Selmer group}
+\plate{8}{THE RANK PREDICTION}{A double zero predicts a two-dimensional Selmer group}
 {Change problems. Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. The new question concerns its symmetric fifth power.}
 \begin{panel}
 \sub{Count vanishing derivatives}{from the paper}
@@ -455,7 +510,7 @@ The searches shortened the norms and forced shared factors. Yet the 550 retained
 \takeaway{The pentad gives an exact cancellation test at one kind of outside prime.}
 
 \plate{10}{THE COMMON GEOMETRY}{Frobenius partitions the 30 directions into six regular pentads}
-{The same $\mathbf P^1(\F_{29})$ now parametrizes directions of torsion vectors. Each row below is a copy of the pentad on the cover.}
+{The same $\mathbf P^1(\F_{29})$ now parametrizes directions of torsion vectors. Each row below is a copy of the pentad on plate 2.}
 \begin{panel}
 \sub{From a prime to a five-cycle}{local argument}
 \begin{fig}
@@ -494,7 +549,7 @@ For a suitable generator of the cyclic subgroup we may use
 \[
  A=\begin{pmatrix}0&-6\\5&-6\end{pmatrix},\qquad A^5=I,\qquad \det A=1 .
 \]
-Its fractional linear action is exactly the cover rotation. Over the quadratic extension, in eigen-coordinates $(x,y)$, the ratio $x/y$ is multiplied by a primitive fifth root. Thus $(x/y)^5$ identifies the row.
+Its fractional linear action is exactly the rotation on plate 2. Over the quadratic extension, in eigen-coordinates $(x,y)$, the ratio $x/y$ is multiplied by a primitive fifth root. Thus $(x/y)^5$ identifies the row.
 \end{panel}
 \takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
 
@@ -538,19 +593,6 @@ Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors
 \end{panel}
 \takeaway{This is a relation at one outside prime. Neither detector, 71 or 971, has this order-five action.}
 
-\newcommand{\mill}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]
-\draw[ink,fill=white,line width=.8pt] (-.64,0)--(-.45,2.04)--(.45,2.04)--(.64,0);
-\fill[blue] (-.58,2)--(-.41,2.3)--(0,2.57)--(.41,2.3)--(.58,2)--cycle;
-\fill[ink] (-.12,.04)--(-.12,.45) arc(180:0:.12)--(.12,.04)--cycle;
-\foreach \x in {.18,.25,.32,.39,.46}{\draw[secondary,thin] (\x,.13)--(\x-.1,{.13+2.8*(\x-.11)});}
-\fill[ink] (-.2,1.2) rectangle (-.08,1.43);
-\begin{scope}[shift={(0,2.04)},rotate=#4]
-\foreach \a in {0,90,180,270}{\begin{scope}[rotate=\a]
-\draw[ink,line width=.96pt] (0,0)--(0,1.63);
-\draw[blue,fill=blue!6] (0,.47)--(.27,.57)--(.37,1.58)--(0,1.58)--cycle;
-\foreach \n in {0,...,5}{\draw[blue,thin] (0,.59+.18*\n)--(.27+.017*\n,.59+.18*\n);}
-\end{scope}}\fill[red] (0,0) circle(.087);
-\end{scope}\end{scope}}
 \plate{12}{TWO HARD SEARCHES}{One missed reply or one surviving prime can defeat a proposal}
 {The game asks for a response to every move. The arithmetic asks for one combination that satisfies every outside condition at once.}
 \begin{panel}
@@ -574,34 +616,7 @@ For the next search, seek another input touching $r$. Its other contributions mu
 \begin{panel}
 \sub{Don Quixote takes on two quantifiers}{illustration}
 \begin{fig}
-\draw[secondary,line width=.65pt] (.15,.79) .. controls (2,.4) and (3.5,1.05) .. (5.7,.82) .. controls (8.3,.6) and (9.8,1.71) .. (11.84,1.49);
-\mill{10.28}{1.4}{.81}{-32}
-\mill{7.41}{.84}{1.1}{24}
-\begin{scope}[shift={(.05,.42)},scale=.94]
-% Rocinante, four legs and tail
-\fill[ink] (1.4,1.71) .. controls (.52,2.32) and (.69,1.11) .. (.14,1.03) .. controls (.87,.89) and (.83,1.9) .. (1.39,1.54);
-\foreach \pathdata in {{(1.51,1.46)--(1.02,.92)--(.47,.44)--(.28,.41)--(.42,.53)--(.86,1.02)--(1.22,1.65)}, {(1.66,1.43)--(1.42,1.02)--(1.93,.47)--(2.13,.4)--(1.85,.38)--(1.2,.99)--(1.37,1.55)}, {(3.06,1.55)--(3.7,1.33)--(3.96,.95)--(3.88,.82)--(3.56,1.2)--(2.82,1.33)}, {(2.87,1.38)--(3.08,.89)--(3.57,.57)--(3.76,.55)--(3.58,.66)--(3.2,1.04)--(3.18,1.55)}}{\fill[ink] \pathdata --cycle;}
-\fill[ink] (1.14,1.6) .. controls (1.3,2.28) and (2.22,1.52) .. (2.78,1.97)
-.. controls (3.23,2.15) and (3.12,2.82) .. (3.8,2.66)
---(3.83,2.89)--(3.93,2.66)--(4.05,2.79)--(4,2.56)--(4.39,2.13)--(4.28,1.98)--(3.78,2.23)
-.. controls (3.48,2.18) and (3.51,1.11) .. (2.88,1.25)
-.. controls (2.41,1.26) and (2.14,1.13) .. (1.62,1.36)--cycle;
-\fill[white] (3.98,2.4) circle(.033);
-\draw[secondary] (4.24,2.06) .. controls (3.71,1.51) and (3.04,1.87) .. (2.97,2.43);
-% rider, shield, beard and basin
-\fill[red] (2.18,2.83) .. controls (1.35,2.91) and (1.35,2.28) .. (.55,2.4)
-.. controls (1,2) and (1.71,2.4) .. (2.12,2.15)--cycle;
-\fill[ink] (1.99,1.68)--(2.12,2.9)--(2.38,3.08)--(2.66,2.8)--(2.44,2.04)--(2.87,1.73)--(2.58,.86)--(2.79,.78)--(2.39,.8)--(2.53,1.63)--cycle;
-\fill[ink] (2.27,2.92)--(2.3,3.49)--(2.56,3.5)--(2.73,3.23)--(2.6,3.24)--(2.63,2.87)--(2.38,3.07)--cycle;
-\fill[ink] (2.16,3.46) arc(180:0:.27)--cycle;
-\draw[ink,line width=1.6pt] (1.82,3.49)--(2.98,3.49);
-\draw[ink,line width=2.5pt] (2.35,2.76)--(2.78,2.41)--(3.16,2.86);
-\draw[gold,line width=1.25pt] (.58,1.94)--(6.28,3.97);
-\fill[ink] (6.12,3.99)--(6.61,4.09)--(6.17,3.84)--cycle;
-\draw[ink,fill=white,line width=.8pt] (2.09,2.31) ellipse(.38 and .51);
-\draw[blue,line width=1.1pt] (2.09,2.31) ellipse(.3 and .42);
-\fill[blue] (2.09,2.31) circle(.085);
-\end{scope}
+\ride
 \node[secondary] at (7.36,.33){every reply};
 \node[secondary] at (10.53,.83){every prime};
 \end{fig}
