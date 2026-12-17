@@ -1,0 +1,48 @@
+#+title: C1829 — compositional-recovery Pages marker
+#+date: 2026-12-17
+
+* Verifier scope
+:PROPERTIES:
+:ID: org:01a28648-0b04-7130-a39c-31469fae6be8
+:ADDED: [2026-12-17 Thu 16:13]
+:END:
+Tavis approved this correction for the standalone release check. The
+paper distribution omits =.nojekyll=. The exporter supplies an empty
+regular file. The check uses =lstat= to reject links, including dangling
+ones, and directories. The standalone inventory rejects a tracked marker
+that is missing on disk. The rest of the tracked-file allowlist is unchanged.
+
+The authority =make -C papers/compositional-recovery check= was reported
+passing by the owning session before the commit. Authority revision
+=e6e3053aa9b31c7781897fa9725c1080e43e3cd0= changes only the public verifier
+and adds [[file:test_nojekyll.py][the private regression test]]. From the repository root run
+
+#+begin_src sh
+python3 notes/C1829/test_nojekyll.py
+#+end_src
+
+Eight tests passed. Each copies the manifest-listed files into a fresh
+temporary Git repository and runs the actual public-surface check.
+Omitted and tracked-empty markers passed. Nonempty file, symlink to an
+empty file, dangling symlink, directory, missing tracked marker and a
+surplus tracked file all failed with the expected diagnostics.
+
+* Local mirror
+:PROPERTIES:
+:ID: org:01a28648-0b04-7130-a39c-31457481795e
+:ADDED: [2026-12-17 Thu 16:13]
+:END:
+The prior mirror at =a3a8833= verified against its manifest. All prior
+exported source blobs matched the authority before this change. The
+disclosures in the manuscript and README matched the approved formal-proof
+form. The guide checksums matched tracked files. The scoped export plan
+and audit found no issues. Only the verifier, provenance and export
+manifest changed downstream.
+
+Clean mirror =make check= passed with 46 warning-free pages, 33 claims
+and four Lean terminals in the inventory. No Lean build was performed.
+Exporter verification covered 71 tracked files and returned the sync
+content SHA-256 =53bab4ba70e8d8cd6ee9f2b7be130ba69b8ff4dfef2485a58d0041c224247604=.
+Both PDFs and all nine guide images match the authority. The mirror
+remained clean. Local lightweight tag =v0.9.1= resolves to verified HEAD
+=16da7e6acde58c2303c49a31e8ca55361fc6239b=. No remote writes.
