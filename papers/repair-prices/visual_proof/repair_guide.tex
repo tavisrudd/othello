@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={What Can a Repair Reveal?},
+\hypersetup{pdftitle={What repair costs reveal about linear codes},
  pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the working note Repair Prices and Subspace Containment in Linear Codes}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -48,7 +48,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / LINEAR REPAIR PORTS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What can a repair\\reveal?\par}
+{\sizeat{36}{40}What repair costs\\reveal about\\linear codes\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the working note\par}
 \vspace{32pt}
@@ -87,7 +87,7 @@ of the axes from the list of all minimal repairs?}
 \draw[highlight,rounded corners=8pt] (1.53,3.08) rectangle (5.52,4.52);
 \draw[blue,line width=1.3pt] (2.35,.52)--(2.35,.28)--(2.35*#1,.28)--(2.35*#1,.52);
 \end{fig}}
-\plate{1}{MINIMAL SUPPORTS}{Exchange two axes and keep every repair}
+\plate{1}{MINIMAL SUPPORTS}{Identical minimal repairs can hide different intersections with the target}
 {A repair spans the target $T$. It is minimal if no label can be dropped. The list of all such sets of labels is the port.}
 \begin{panel}
 \sub{Keep the first two local labels}{exact example}
@@ -118,7 +118,7 @@ Adding $T$ to the selected plane now gives dimension four, up from three.
 \end{panel}
 \takeaway{Every minimal repair survived. The first two labels lost their entire intersection with the target.}
 
-\plate{2}{COEFFICIENTS}{Subtract two ways to make the same vector}
+\plate{2}{COEFFICIENTS}{Repair maps recover linear relations among visible labels}
 {Work over the binary field with basis $a,b,c,d$ and target $T=\langle a,b\rangle$. Add $x=a+c$ and $y=c+d$. Follow the coefficient of $a$.}
 \begin{panel}
 \sub{Move the target along a path}{exact example}
@@ -171,7 +171,7 @@ relation. These relations span the kernel on the visible labels.
 \end{panel}
 \takeaway{The port recovers the rank of every subset of visible labels. The repair maps recover the relations themselves.}
 
-\plate{3}{JOINT DETERMINATION}{Which records can replace one another?}
+\plate{3}{JOINT DETERMINATION}{Repairs below the ambient dimension can miss a change of rank}
 {Fix a finite field of size $q$ and an integer cutoff $\rho\ge2$. Keep labels fixed. Write $k$ for ambient dimension and $t$ for target dimension, $2\le t<k$.}
 \begin{panel}
 \sub{Follow every available arrow}{from the paper}
@@ -230,7 +230,7 @@ through size $k-1$ and all operational prices.
  \foreach \j in {0,...,6} \fill[blue] (1.2+1.2*\i,.65+.6*\j) circle(2.8pt);}
 #1
 \end{fig}}
-\plate{4}{PRICES}{How many different omissions can cost the same?}
+\plate{4}{PRICES}{Nine inequivalent placements have identical repair prices}
 {Count a helper once per block where it is used. The operational price is the minimum count when the local helpers used cannot span $T$ on their own.}
 \begin{panel}
 \sub{Choose one hole in each column}{local argument}
@@ -287,7 +287,7 @@ hole. This contradicts the higher price.
 \end{panel}
 \takeaway{The same prices allow nine inequivalent placements. No multiplier preserving the target moves a hole between columns.}
 
-\plate{5}{TAGGED TESTS}{How many yes or no answers locate the target?}
+\plate{5}{TAGGED TESTS}{One more independent coordinate saves $q^j$ tests when $j<t$}
 {Now fix a known spanning list of rank $R$. Let the target vary among $t$-spaces, $1\le t<R$. Choose each test after seeing the earlier answers.}
 \begin{panel}
 \sub{Try one more coordinate}{local argument}
@@ -343,7 +343,7 @@ subspace containment questions.
 \end{panel}
 \takeaway{The exact count is $(R-t)(q^t-1)+N_t-N_j$. One more independent coordinate saves $q^j$ tests when $j<t$.}
 
-\plate{6}{FIELD PLACEMENT}{Give the observer every tag and every price}
+\plate{6}{FIELD PLACEMENT}{Even all tags and prices leave eight placements indistinguishable}
 {Return to the nine binary lists on plate 4. Now the list can move. Carry the labels with the columns and compare the answers for the same tags.}
 \begin{panel}
 \sub{Move the hole by changing basis}{local argument}

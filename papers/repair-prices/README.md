@@ -10,7 +10,7 @@ A linear repair port lists the minimal sets of columns that span a target subspa
 
 ## Visual companion
 
-What survives when two helpers exchange places? [What can a repair reveal?](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) follows a pair of labels through the swap, recovers a hidden relation and compares the information in prices and tagged tests. This six-plate guide accompanies the expanded working note. It uses the note’s general theorems to explain why eight distinct field placements can give identical answers.
+What survives when two helpers exchange places? [What repair costs reveal about linear codes](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf) follows a pair of labels through the swap, recovers a hidden relation and compares the information in prices and tagged tests. This six-plate guide accompanies the expanded working note. It uses the note’s general theorems to explain why eight distinct field placements can give identical answers.
 
 [![Cover. One choice from each of four pairs supplies both target sums.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/repair-prices/visual_proof/repair_guide.pdf)
 
