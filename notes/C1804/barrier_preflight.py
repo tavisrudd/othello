@@ -71,6 +71,7 @@ def inspect(files):
                r"|\\begin\{(?P<env>theorem|equation|align|thebibliography)\}"
                r"|\\begin\{proof\}(?:\[(?P<proof>[^\]]+)\])?"
                r"|\\end\{proof\}|\\bibitem\{(?P<bib>[^}]+)\}")
+    appendix_start = source.find(r'\appendix')
     for match in re.finditer(pattern, source):
         kind = match["heading"] or match["env"]
         if match["bib"]:
@@ -97,8 +98,15 @@ def inspect(files):
             anchor(kind, match["title"] or "References", f'section*.{counts["star"]}', proof=proof)
         else:
             family = "equation" if kind == "align" else kind
+            if kind == "section" and 0 <= appendix_start < match.start():
+                family = "appendix"
             counts[family] += 1
             n = counts[family]
+            if family == "appendix":
+                n = chr(ord('A')+n-1)
+                # Hyperref normally uses appendix.A, but some styles retain section.A.
+                if f"appendix.{n}" not in names and f"section.{n}" in names:
+                    family = "section"
             if family == "equation":
                 end = source.index(r"\end{" + kind + "}", match.end())
                 label = re.search(r"\\label\{([^}]+)\}", source[match.end():end])
@@ -122,7 +130,7 @@ def inspect(files):
             errors.append(f"{key} links: TeX {expected[key]}, PDF {links[key]}")
     extra = set(names) - {item.get("destination") for item in landmarks}
     for key in sorted(extra):
-        if key.startswith(("section", "theorem.", "equation.", "cite.")):
+        if key.startswith(("section", "appendix.", "theorem.", "equation.", "cite.")):
             errors.append(f"Unmapped PDF destination {key}")
     return dict(pages=len(pages), labels=labels, landmarks=landmarks, bibliography=bibliography,
                 expected_links=expected, pdf_links=links, errors=errors)

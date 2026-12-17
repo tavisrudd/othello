@@ -27,10 +27,12 @@ def profile():
                 notationScopes=['part:segre'], products=['uv', 'uvw', 'Jxyz', 'yz', 'sp'],
                 sections={'paper-start': 'thm:barrier', 'sec:barrier': 'thm:barrier',
                           'sec:branch': 'sec:branch', 'sec:pass': 'sec:pass',
-                          'sec:cayley': 'sec:cayley', 'sec:skewness': 'sec:skewness'},
+                          'sec:cayley': 'sec:cayley', 'sec:skewness': 'sec:skewness',
+                          'sec:appendix': 'sec:appendix'},
                 visuals={'thm:barrier': 'pass', 'sec:branch': 'split',
                          'sec:pass': 'pass', 'part:continuation': 'sync',
-                         'sec:cayley': 'cayley', 'sec:skewness': 'orbit'})
+                         'sec:cayley': 'cayley', 'sec:skewness': 'orbit',
+                         'sec:appendix': 'cayley'})
 
 
 def claims(nodes):
@@ -55,11 +57,11 @@ SOURCES = {
     'PSW': ('Plaumann, Sinn and Wesner · the Cayley cubic', 'Example 2.8',
             'The determinant of the three-by-three matrix places the boundary of the positive definite region on the Cayley cubic.'),
     'Huy': ('Huybrechts · the Segre cubic', 'PDF pages 80 and 257',
-            'Section 4 places the four saddle points in a section of the Segre cubic.'),
-    'skew': ('Rudd · sample skewness', 'Section 4',
+            'Appendix A identifies the four passes with the nodes of the Segre cubic whose last two signs agree.'),
+    'skew': ('Rudd · sample skewness', 'Appendix A',
              'The chart with equal, nonzero fifth and sixth coordinates identifies the critical surface inside the cubic of six observations with zero skewness.'),
-    'noise': ('Rudd · binary states of ten oscillators', 'Equation (7) and Section 3',
-              'The four saddle partitions pick out the rows where columns five and six agree. Their Gram matrix determines the agreement block and recovers the factor 8/9 in the restoring rates.'),
+    'noise': ('Rudd · binary states of ten oscillators', 'Equation (7) and Theorem 3.1',
+              'After switching each row to make its fifth sign positive, four rows agree in columns five and six. Their Gram matrix determines the agreement block and recovers the factor 8/9 in the restoring rates.'),
 }
 
 # Distinguish steps in the argument from the geometric interpretation in §4.
@@ -67,13 +69,16 @@ USES = {
     'thm:barrier': ['sec:branch', 'sec:pass'],
     'sec:pass': ['part:lower', 'part:path', 'part:continuation'],
     'part:continuation': ['part:path'],
+    'part:contact': ['part:lower'],
 }
 CONTEXT = {
     'sec:barrier': ['thm:barrier', 'part:earlier'],
     'sec:branch': ['part:rotations', 'part:constants', 'part:stiffness'],
-    'sec:cayley': ['part:sign', 'part:passes', 'part:surface', 'part:segre', 'part:conference'],
+    'sec:pass': ['part:contact'],
+    'sec:cayley': ['part:sign', 'part:passes', 'part:surface', 'sec:appendix'],
+    'sec:appendix': ['part:surface', 'part:segre', 'part:conference'],
     'part:sign': ['part:rotations'],
-    'part:passes': ['part:sign', 'part:lower', 'part:path'],
+    'part:passes': ['part:sign', 'part:contact', 'part:path'],
     'part:surface': ['part:passes'],
     'part:segre': ['part:surface'],
     'part:conference': ['part:segre'],
@@ -89,14 +94,15 @@ def extract(article):
     for key, info in labels().items():
         kind = info['kind']
         if kind == 'section':
-            section = 'Section '+info['number']
+            section = 'Appendix A' if key == 'sec:appendix' else 'Section '+info['number']
             number = section
             title = info['title'].split(' ', 1)[1]
         elif kind == 'paragraph':
             number = section+' · '+{'Section 1': 'Background', 'Section 2': 'Setup',
                                     'Section 3': 'Proof step',
                                     'Section 4': 'Geometry',
-                                    'Section 5': 'Interpretation'}[section]
+                                    'Section 5': 'Interpretation',
+                                    'Appendix A': 'Application'}[section]
             title = info['title'].rstrip('.')
         elif key == 'thm:barrier':
             number = 'Theorem '+info['number']

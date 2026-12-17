@@ -1,7 +1,6 @@
 """Render the split-square manuscript and its separate proof from the local draft."""
 from html import escape
 import json
-import pymupdf
 import re
 import subprocess
 
@@ -14,6 +13,7 @@ PDF = ROOT / 'main.pdf'
 UNLABELLED = {
     'The barrier to synchrony': 'sec:barrier',
     'What skewness measures': 'sec:skewness',
+    'The four passes as nodes of the Segre cubic': 'sec:appendix',
 }
 PARTS = {
     'What earlier results tell us about the barrier.': 'part:earlier',
@@ -23,6 +23,7 @@ PARTS = {
     'Rotations and breathing.': 'part:rotations',
     'How splitting changes the stiffnesses.': 'part:stiffness',
     'A lower bound for every escape path.': 'part:lower',
+    'Where nearly optimal paths must pass.': 'part:contact',
     'A path attaining the leading cost.': 'part:path',
     'Continuation to synchrony.': 'part:continuation',
     'The sign of the energy change.': 'part:sign',
@@ -32,7 +33,7 @@ PARTS = {
 }
 
 
-# The Segre calculation redefines d midway through the critical surface discussion.
+# Retain the Segre paragraph permalink now that it opens Appendix A.
 SEGRE = 'One can see the four points inside the Segre cubic'
 snapshot = barrier_preflight.snapshot
 
@@ -63,11 +64,8 @@ def labels(files=None):
         if key in index:
             raise ValueError(f'Duplicate landmark {key}')
         index[key] = dict(item, kind=kind, number=number)
-        if key == 'part:surface':
-            with pymupdf.open(stream=files['main.pdf'], filetype='pdf') as pdf:
-                page, = (p.number+1 for p in pdf if barrier_preflight.normalized(SEGRE)
-                         in barrier_preflight.normalized(p.get_text()))
-            index['part:segre'] = dict(kind='paragraph', number='', page=page,
+        if key == 'sec:appendix':
+            index['part:segre'] = dict(kind='paragraph', number='', page=item['page'],
                                        title='The Segre cubic')
     return index
 
@@ -92,7 +90,8 @@ def article(dest):
 
     def section(m):
         key = m[2] or UNLABELLED[m[1]]
-        return mark(f'<h2 id="{key}">{index[key]["number"]} {escape(m[1])}</h2>')
+        heading = 'Appendix A' if key == 'sec:appendix' else index[key]['number']
+        return mark(f'<h2 id="{key}">{heading} {escape(m[1])}</h2>')
 
     def equation(m):
         label = re.search(r'\\label\{([^}]+)\}',m[2])
@@ -116,6 +115,7 @@ def article(dest):
         links = [f'<a href="#bib-{k}">{list(entries).index(k)+1}</a>' for k in map(str.strip,keys.split(','))]
         return mark('['+', '.join(links)+suffix+']',True)
 
+    raw = raw.replace(r'\appendix', '')
     raw = re.sub(r'\\section\{([^}]+)\}(?:\\label\{([^}]+)\})?',section,raw)
     raw = re.sub(r'\\paragraph\{([^}]+)\}',lambda m:mark(f'<h4 id="{PARTS[m[1]]}">{escape(m[1])}</h4>'),raw)
     raw = re.sub(r'\\begin\{(equation|align)\}(.*?)\\end\{\1\}',equation,raw,flags=re.S)
@@ -142,7 +142,12 @@ def article(dest):
             slug = re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
             page = dest.parents[2]/'paper'/slug/'index.html'
             doi = re.search(r'\\href\{(https://doi.org/[^}]+)\}',entry)[1]
-            if doi not in page.read_text():
+            # The landing page lists the concept and first deposit only.
+            # Keep the manuscript's version-specific DOI on the Zenodo link.
+            landing_doi = doi
+            if key == 'noise' and doi == 'https://doi.org/10.5281/zenodo.25256487':
+                landing_doi = 'https://doi.org/10.5281/zenodo.24986561'
+            if landing_doi not in page.read_text():
                 raise ValueError(f'Check citation {key} against {slug}')
             entry = entry.replace(name,mark(f'<a href="paper/{slug}/">{escape(name)}</a>',True))
         raw += mark(f'<li id="bib-{key}">')+entry+mark('</li>')
