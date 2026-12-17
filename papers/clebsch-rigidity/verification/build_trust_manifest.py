@@ -902,6 +902,10 @@ def checks() -> list[dict[str, object]]:
     return result
 
 
+def public_documents() -> list[dict[str, str]]:
+    return [file_evidence("paper", "verification/README.md")]
+
+
 def build_manifest() -> dict[str, object]:
     identity = json.loads(IDENTITY_PATH.read_text(encoding="utf-8"))
     if identity.get("claim_count") != 19:
@@ -969,10 +973,7 @@ def build_manifest() -> dict[str, object]:
             "bridge_manifest": file_evidence("bridge", "MANIFEST.json"),
             "bridge_gate": file_evidence("bridge", BRIDGE_GATE_PATH),
         },
-        "public_documents": [
-            file_evidence("paper", "README.md"),
-            file_evidence("paper", "verification/README.md"),
-        ],
+        "public_documents": public_documents(),
         "reproducibility_environment": {
             "platform": "x86_64-linux",
             "flake": file_evidence("paper", "flake.nix"),

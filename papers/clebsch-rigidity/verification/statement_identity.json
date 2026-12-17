@@ -209,8 +209,8 @@
     }
   ],
   "companion_source": "clebsch_rigidity_computational_companion.tex",
-  "companion_source_sha256": "9a37ad77460f6036cf930bb0e64e0afba5590c96dc6660b58a204df31973fe63",
+  "companion_source_sha256": "ccdea410e9d66febf6bc3afbcafda1ab2792633547be3ba7c6853c0d4c64f354",
   "schema": "clebsch-rigidity-statement-identity-v1",
   "source": "clebsch_rigidity.tex",
-  "source_sha256": "e5c70cf25dbe0d4f54761bef413637494fa08f5489f4d8c54449cd6f4d475b84"
+  "source_sha256": "98856dcc21e827c5eab485762da7970a65b1eb32c37b778e24f6d714a6b6bd84"
 }

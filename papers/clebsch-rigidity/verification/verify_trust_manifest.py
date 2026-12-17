@@ -126,6 +126,20 @@ def validate_file(
     return path
 
 
+def validate_public_documents(value: object, repositories: dict[str, Path]) -> None:
+    """Pin the verification instructions independently of the paper landing page."""
+    if not isinstance(value, list) or len(value) != 1:
+        fail("manifest.public_documents must contain only verification/README.md")
+    document = value[0]
+    if (
+        not isinstance(document, dict)
+        or document.get("repository") != "paper"
+        or document.get("path") != "verification/README.md"
+    ):
+        fail("manifest.public_documents must pin the paper's verification/README.md")
+    validate_file(document, repositories, "manifest.public_documents[0]")
+
+
 def parse_audit(path: Path) -> dict[str, list[str]]:
     text = path.read_text(encoding="utf-8")
     pattern = re.compile(
@@ -565,15 +579,7 @@ def main() -> int:
             repositories,
             f"manifest.computational_companion.evidence[{index}]",
         )
-    public_documents = manifest.get("public_documents")
-    if not isinstance(public_documents, list) or len(public_documents) != 2:
-        fail("manifest.public_documents must contain both public README files")
-    for index, document in enumerate(public_documents):
-        validate_file(
-            document,
-            repositories,
-            f"manifest.public_documents[{index}]",
-        )
+    validate_public_documents(manifest.get("public_documents"), repositories)
     identity_path = validate_file(
         manifest.get("statement_identity"),
         repositories,

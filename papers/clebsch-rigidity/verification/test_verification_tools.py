@@ -503,6 +503,27 @@ class ManifestSemanticTests(unittest.TestCase):
             (VERIFICATION / "trust_manifest.json").read_text(encoding="utf-8")
         )
 
+    def test_only_verification_instructions_are_pinned(self) -> None:
+        documents = builder.public_documents()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repositories = {"paper": root}
+            instructions = root / "verification" / "README.md"
+            instructions.parent.mkdir()
+            instructions.write_bytes((VERIFICATION / "README.md").read_bytes())
+            trust.validate_public_documents(documents, repositories)
+            (root / "README.md").write_text("Updated guide title")
+            trust.validate_public_documents(documents, repositories)
+            landing = dict(
+                documents[0], path="README.md", sha256=trust.digest(root / "README.md")
+            )
+            for invalid in ([], [landing], [*documents, landing]):
+                with self.assertRaisesRegex(ValueError, "verification/README"):
+                    trust.validate_public_documents(invalid, repositories)
+            instructions.write_text("Changed instructions")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                trust.validate_public_documents(documents, repositories)
+
     def test_computation_routes_use_structured_admitted_commands(self) -> None:
         payload = self.manifest()
         admitted = {

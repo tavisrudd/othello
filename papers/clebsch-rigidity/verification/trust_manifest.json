@@ -2003,12 +2003,12 @@
     "manuscript": {
       "path": "clebsch_rigidity_computational_companion.tex",
       "repository": "paper",
-      "sha256": "9a37ad77460f6036cf930bb0e64e0afba5590c96dc6660b58a204df31973fe63"
+      "sha256": "ccdea410e9d66febf6bc3afbcafda1ab2792633547be3ba7c6853c0d4c64f354"
     },
     "pdf": {
       "path": "clebsch_rigidity_computational_companion.pdf",
       "repository": "paper",
-      "sha256": "885acdc175a5db8aad31b5704f651193089f4fa26e0974886c533ae00a031495"
+      "sha256": "a0e7e1a5ae080a23b3b3b0ce40801c134814f90e146ddb706e8a6bafef427c0e"
     },
     "trust_ledger": {
       "path": "verification/computational_companion_trust.json",
@@ -2056,15 +2056,10 @@
   "manuscript_pdf": {
     "path": "clebsch_rigidity.pdf",
     "repository": "paper",
-    "sha256": "77b10c5e4c4e33bd636116a8b28ce908d2cdc9e45098b4bf20649b312743da40"
+    "sha256": "5612c72dd41ad9fd6c05997951b83ad7b0df070b9eb66fc4f93bae9ecc5ca532"
   },
-  "manuscript_sha256": "e5c70cf25dbe0d4f54761bef413637494fa08f5489f4d8c54449cd6f4d475b84",
+  "manuscript_sha256": "98856dcc21e827c5eab485762da7970a65b1eb32c37b778e24f6d714a6b6bd84",
   "public_documents": [
-    {
-      "path": "README.md",
-      "repository": "paper",
-      "sha256": "8cdf2cfd2765705f2c52f1d990cdb2e9d2dc0f4a21cec019385fb0c3d0c00351"
-    },
     {
       "path": "verification/README.md",
       "repository": "paper",
@@ -2098,7 +2093,7 @@
   "statement_identity": {
     "path": "verification/statement_identity.json",
     "repository": "paper",
-    "sha256": "7d622e5202de6eccae54040ea3c8066e33c981ce7e7b9252cff5d088ef02b42c"
+    "sha256": "e9dd8aedd41c20fc0a58577d7b5908386db6caed955978bc0e2e13010adfc779"
   },
   "verify_all": {
     "checker_output_certificate": {
@@ -2483,17 +2478,17 @@
       {
         "path": "verification/build_trust_manifest.py",
         "repository": "paper",
-        "sha256": "0ec1707b8ba600f0fa675243df1c150027d55268609b0bf97df78a0f3b971173"
+        "sha256": "da0215953606bc38c028aead2d986af50d7c7e10e8237f6288f135b7974372f1"
       },
       {
         "path": "verification/verify_trust_manifest.py",
         "repository": "paper",
-        "sha256": "87abd637d39fe1913143c94da78fd95acd25e20e6842b1761a80239f0bbfb857"
+        "sha256": "5f446230cfc29c698e7ddf21ca15c139f609645fbd7313e48cb10737f3aa4200"
       },
       {
         "path": "verification/test_verification_tools.py",
         "repository": "paper",
-        "sha256": "5faf34e6a8504fd61587ebd05612c6a9f086fd9708f282c1153639924e743c7e"
+        "sha256": "a716235dbb48407f9d4d0c3478b75efcac3f2ce3bca5b58984928df43f52dfd8"
       },
       {
         "path": "verification/check_manuscript_build.py",
