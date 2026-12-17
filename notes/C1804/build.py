@@ -13,7 +13,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--rigidity']:
+if flags == ['--barrier']:
+    import barrier_manuscript as manuscript
+    import barrier_network as network
+    guide = network
+    alias = 'kuramoto-split-square-barrier'
+    title = 'The Energy Barrier to Synchrony'
+    route = 'paper/the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators/proof/'
+elif flags == ['--rigidity']:
     import rigidity_manuscript as manuscript
     import rigidity_network as network
     import rigidity as guide
@@ -50,7 +57,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal
@@ -109,6 +116,8 @@ body = body.replace('Proof explorer</span>',f'<a href="{reading}#{initial}">Read
 (dest/'index.html').write_text(head + body + f'<script id="sources" type="application/json">{data}</script><script src="{route}reader.js"></script>' + tail)
 for asset in ('reader.js','reader.css'):
     prefix = (here/f'{guide.__name__}.js').read_bytes() if guide and asset=='reader.js' else b''
+    if prefix and flags == ['--barrier']:
+        prefix = (here/'barrier_saddles.js').read_bytes() + (here/'barrier.js').read_bytes() + prefix
     (dest/asset).write_bytes(prefix + (here/asset).read_bytes())
 # The document base is the portfolio root. Keep native open-in-new-tab
 # navigation pointed at the manuscript even before the reader JS runs.

@@ -135,6 +135,7 @@ def article(dest):
         if html.count(token)!=1:
             raise ValueError(f'Lost {token} for {block[:80]}')
         html = html.replace(token,block)
+    html = html.replace('<h4 id="part:continuation"', '<h4 data-for="part:continuation" id="part:continuation"')
     for key in index:
         assert html.count(f'id="{key}"')==1,key
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in

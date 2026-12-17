@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The energy barrier to synchrony · Figure study</title>
+<link rel="stylesheet" href="../math-papers-summary/assets/fonts.css">
+<link rel="stylesheet" href="../math-papers-summary/site.css">
+<link rel="stylesheet" href="barrier.css"></head>
+<body>
+<header><div class="bar"><a class="brand" href="../math-papers-summary/">Hard Problems<span>Hidden Structure</span></a>
+<nav><a href="#split">Split square</a><a href="#pass">Barrier</a><a href="#sync">Synchrony</a><a href="#cayley">Saddles</a></nav>
+<button id="theme">◐ Carbon</button></div></header>
+<main>
+<div class="eyebrow">Kuramoto oscillators · Private figure study</div>
+<h1>The energy barrier to synchrony</h1>
+<p class="lead">How high must the energy rise for seven groups of oscillators to move together? In this family, the hardest part is leaving the starting state. To leading order, the least energy rise for escape already suffices to reach synchrony.</p>
+<section id="split">
+<div class="text"><div class="tag">01 · Starting configuration</div>
+<h2>Seven groups at four corners</h2>
+<p>Start with four phases a quarter-turn apart. Split each of A, B and C into two groups. The last corner, W, stays fixed. The two groups at B separate farther than those at A and C.</p>
+<p>As the splitting <i>s</i> shrinks, two collective rotations become unusually easy. A third rotation controls how the system escapes.</p>
+<a href="main.pdf#page=@page(sec:branch)">The split square · §2 ↗</a></div>
+<figure class="plate"><div class="label">Phase angles <i>prescribed branch</i></div>
+<svg viewBox="0 0 410 276" id="phases" role="img" aria-label="Phase vectors of three split pairs and one unsplit corner"></svg>
+<label>Splitting <i>s</i> <input id="s" type="range" min="0" max="180" value="115"><output id="sval"></output></label>
+<figcaption>Angle from the centre gives phase. The second group at each corner is marked by a hollow tip. The separation at B is 2ω<i>s</i>, with ω ≈ 1.398.</figcaption></figure>
+</section>
+<section id="pass">
+<div class="text"><div class="tag">02 · The lower and upper bounds</div>
+<h2>Where can a path cross most cheaply?</h2>
+<p>Let the third rotation adjust to <i>w</i> = −<i>uv</i>. The least possible cost at each point in the plane of the other two rotations is</p>
+<p class="math"><i>F</i> = 1 − (1 − <i>u</i>²)(1 − <i>v</i>²).</p>
+<p>On the dashed circle, <i>u</i>² + <i>v</i>² = 2. One square must be at least 1 and the other at most 1. Their two factors have opposite signs or vanish, so the cost is at least 1. Only the four corners attain it.</p>
+<p>Move the path along the diagonal. Its cost is 2λ² − λ⁴. After the saddle at λ = 1, the cost falls below the starting level once λ exceeds √2.</p>
+<a href="main.pdf#page=@page(sec:pass)">Why the other directions cannot bypass the barrier · §3 ↗</a></div>
+<figure class="plate"><div class="label">Least cost in the plane <i>rescaled limit</i></div>
+<svg viewBox="0 0 410 326" id="well" role="img" aria-label="Nested contours approach the square, whose corners meet the circle of radius square root of two"></svg>
+<div class="toggle"><button id="free" aria-pressed="true">Let w adjust</button><button id="fixed" aria-pressed="false">Hold w at zero</button></div>
+<label>λ <input id="lambda" type="range" min="0" max="150" value="100"><output id="lval"></output></label>
+<svg viewBox="0 0 410 145" id="profile" role="img" aria-label="Energy on the diagonal from zero through the saddle"></svg>
+<figcaption id="cost" aria-live="polite"></figcaption></figure>
+</section>
+<section id="sync">
+<div class="text"><div class="tag">03 · Beyond the local approximation</div>
+<h2>The rest of the way to synchrony</h2>
+<p>The diagonal calculation only explains the first part of the escape. The proof continues the path below the starting energy until it reaches a direction where the four corner centres can turn together.</p>
+<p>Three successive phase differences change by θ. The fourth changes by −3θ. At a quarter-turn the four centres coincide modulo a full turn.</p>
+<a href="main.pdf#page=@page(sec:pass)">Continuation to synchrony · §3 ↗</a></div>
+<figure class="plate"><div class="label">Four corner centres <i>outer ray at s = t = 0</i></div>
+<svg viewBox="0 0 410 217" id="clocks" role="img" aria-label="Four phase arrows rotate into alignment above a descending energy curve"></svg>
+<label>Angle θ <input id="theta" type="range" min="0" max="90" value="44"><output id="tval"></output></label>
+<figcaption>The energy change in units of 8<i>a</i>∗²ρ∗ is −sin³θ. For small positive splitting, a final adjustment brings the seven groups together.</figcaption></figure>
+</section>
+<section id="cayley">
+<div class="text"><div class="tag">04 · The critical level</div>
+<h2>Four saddles, four partitions</h2>
+<p>The critical level is a Cayley cubic. Its four singular points are the corners of the square in projection. At each corner two rotations have magnitude 1 and the third equals minus their product.</p>
+<p>Read the six signs clockwise. The last two positions always agree. The same four choices occur among the binary states of the ten-oscillator paper.</p>
+<p><a href="main.pdf#page=@page(sec:cayley)">The Cayley cubic · §4 ↗</a></p>
+<a href="../math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/read/">Ten oscillators →</a> ·
+<a href="../math-papers-summary/paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/">Sample skewness →</a></div>
+<figure class="plate" id="saddles"></figure></section>
+</main>
+<script src="barrier_saddles.js"></script><script src="barrier.js"></script>
+<script src="../math-papers-summary/site.js"></script>
+<script>for(const section of document.querySelectorAll("main>section")) mountBarrier(section.querySelector("figure"),section.id)</script>
+</body></html>

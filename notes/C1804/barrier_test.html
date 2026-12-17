@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><body><script type=module>
+const base='/math-papers-summary/paper/the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators/';
+const errors=[],results=[];
+const pause=()=>new Promise(r=>setTimeout(r,180));
+const check=(v,k)=>{if(!v)errors.push(k)};
+const storageKey='paper-desk:v1:'+base+'read/';
+const prior=localStorage.getItem(storageKey);
+try{
+for(const width of [1680,1360,390]){
+  const frame=document.createElement('iframe');
+  frame.width=width; frame.height=890;
+  const ready=new Promise(r=>frame.onload=r);
+  localStorage.setItem(storageKey,JSON.stringify({panes:[{mode:'visual',weight:1}]}));
+  frame.src=base+'read/#thm:barrier'; document.body.replaceChildren(frame);await ready;await pause();
+  const d=frame.contentDocument, q=s=>d.querySelector(s);
+  check(!q('.katex-error'),'math '+width);
+  check(d.body.scrollWidth<=width,'width '+width);
+  if(width>720){
+    const fig=q('#model');results.push([width,fig.clientWidth,fig.clientHeight]);
+    check(fig.clientWidth<=400&&fig.clientWidth>250,'figure '+width);
+    q('#fixed').click();check(q('#cost').innerText.includes('2.000'),'fixed');
+    q('#free').click();const l=q('#lambda');l.value=150;l.dispatchEvent(new Event('input'));
+    check(q('#cost').innerText.includes("−0.563"),"free");
+  }
+  frame.contentWindow.location.hash='sec:branch';await pause();
+  check(!q('.katex-error'),'branch math '+width);
+  check(q('#notation').textContent.includes('Diagonalizing value'),'corrected notation');
+  const loaded=new Promise(r=>frame.onload=r);
+  frame.src=base+'proof/#sec:branch';await loaded;await pause();
+  const get=s=>frame.contentDocument.querySelector(s);
+  for(const [id,sel] of [['sec:branch','#s'],['part:continuation','#theta'],['thm:barrier','#lambda'],['sec:cayley','g[role=button]']]){
+    get('.chapters a[href$="#'+id+'"]').click();await pause();
+    const item=get(sel);check(item,id);
+    if(item.tagName==='INPUT'){item.value=item.max;item.dispatchEvent(new Event('input'));check(get('output').value,'slider')}
+    else{item.dispatchEvent(new MouseEvent('click',{bubbles:true}));check(item.getAttribute('aria-pressed')==='true','saddle')}
+    check(frame.contentDocument.body.scrollWidth<=width,'proof '+id+width);
+  }
+}
+}catch(e){errors.push(e.stack.slice(0,260))}
+finally{
+  if(prior===null)localStorage.removeItem(storageKey);
+  else localStorage.setItem(storageKey,prior);
+}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

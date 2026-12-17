@@ -1,0 +1,26 @@
+.bar,main{max-width:1120px}
+.brand{display:grid;font-size:1.14em;text-align:center;line-height:1.28;color:var(--ink)}
+.brand span{border-top:1px solid var(--rust);color:var(--blue)}
+nav a{color:var(--ink)}
+h1{font-size:clamp(2.1rem,4.6vw,3.8rem)}
+.lead{font-size:1.23rem;max-width:65ch;margin:1rem 0 2rem}
+section{display:grid;grid-template-columns: .94fr 1.06fr;gap:6%;padding:2.1rem 0;border-top:1px solid var(--rule);align-items:start}
+.text{font-size:1.1rem}
+.tag,.label{font:.82rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
+.tag{color:var(--rust)}
+h2{margin:.6em 0}
+.text p{margin:.8em 0}
+.math{text-align:center;font-size:1.27em;color:var(--blue)}
+.plate{min-width:0;padding:1rem;background:color-mix(in srgb,var(--ink) 3%,var(--paper))}
+.plate svg{font:17px 'STIX Two Text',serif;fill:var(--ink);text-anchor:middle}
+.label,label,.toggle{display:flex;gap:.6em;align-items:center;justify-content:space-between}
+.label{padding-bottom:.65em;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.label i{font:italic 1rem 'STIX Two Text',serif;text-transform:none;color:var(--muted);letter-spacing:0}
+label{font-size:1.05em}
+input{min-width:0;flex:1;accent-color:var(--rust);height:36px}
+output{font-size:.9rem;color:var(--blue);min-width:4.5em;text-align:right}
+.toggle{justify-content:center;gap:1em;margin:.4em 0}
+.toggle button{padding:.5em 0;border-bottom:2px solid transparent}
+.toggle [aria-pressed=true]{color:var(--ink);border-color:var(--rust)}
+figcaption{font-size:1rem;line-height:1.42;color:var(--muted);border-top:1px solid var(--rule);padding-top:.55em;margin-top:.5em}
+@media(max-width:800px){section{display:block}.plate{margin-top:1.2rem;padding:.7rem}.text{font-size:1.04rem}nav{gap:.85em}nav a,.toggle button{font-size:.8rem}main,.bar{width:92%}}

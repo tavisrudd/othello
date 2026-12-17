@@ -1,15 +1,29 @@
 """Reader navigation and citation context for kuramoto-split-square-barrier."""
 from html import unescape
+from pathlib import Path
 import re
 
 from barrier_manuscript import ROOT, labels
+
+
+def scenes():
+    pages = labels()
+    source = Path(__file__).with_name('barrier.html').read_text()
+    source = source.replace('../math-papers-summary/', '')
+    source = re.sub(r'main.pdf#page=@page\(([^)]+)\)',
+                    lambda m: '../kuramoto-split-square-barrier/main.pdf#page='+str(pages[m[1]]['page']), source)
+    pattern = r'<section id="([^"]+)">.*?<h2>(.*?)</h2>(.*?)</div>\s*<figure[^>]*>(.*?)</figure>'
+    result = {key: dict(title=title, text=text, figure=figure)
+              for key, title, text, figure in re.findall(pattern, source, re.S)}
+    assert set(result) == {'split', 'pass', 'sync', 'cayley'}
+    return result
 
 
 def profile():
     main = (ROOT/'main.tex').read_text()
     macros = dict(re.findall(r'^\\newcommand\{(\\\w+)\}\{(.+)\}$', main, re.M))
     return dict(directory='../kuramoto-split-square-barrier/', pdf='main.pdf',
-                macros=macros, start='thm:barrier',
+                scenes=scenes(), macros=macros, start='thm:barrier',
                 sections={'paper-start': 'thm:barrier', 'sec:barrier': 'thm:barrier',
                           'sec:branch': 'sec:branch', 'sec:pass': 'sec:pass',
                           'sec:cayley': 'sec:cayley'},
