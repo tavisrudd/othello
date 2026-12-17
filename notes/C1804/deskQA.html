@@ -39,6 +39,15 @@ onload=async()=>{
  test(w.location.hash==='#sec:six'&&glossary.dataset.scope==='sec:six','forward to six');
  q('button[data-pane=links]').click();await delay();
  test(visible(d.getElementById('sec:six'))&&q('#paperText [aria-label="Hessian at a saddle"]'),'on demand jump');
+ q('#sideSplit').click();await delay();
+ const lower=q('#lower'),choice=q('#lowerChoice');
+ test(lower.contains(glossary)&&glossary.offsetHeight&&q('#connections').offsetHeight&&lower.clientHeight>50,'stacked notation');
+ const splitPos=p.scrollTop;
+ choice.value='links';choice.dispatchEvent(new w.Event('change'));await delay();
+ test(lower.contains(q('#connections'))&&glossary.offsetHeight&&q('#connections').offsetHeight&&Math.abs(p.scrollTop-splitPos)<2,'swap stack');
+ await travel('back');
+ test(lower.contains(glossary)&&q('#connections').offsetHeight,'restore split');
+ q('#sideSplit').click();
  const remote=d.getElementById('eq:model');
  const link=d.getElementById('sec:six').nextElementSibling.nextElementSibling.querySelector('a[href$="#eq:model"]');
  link.click();await delay();
@@ -50,8 +59,15 @@ onload=async()=>{
  q('#citation button').click();
  if(w.matchMedia('(hover:hover)').matches){
    const later=d.getElementById('eq:six-field');
-   later.scrollIntoView();
-   for(let i=0;i<25&&!later.querySelector('.katex');i++)await delay();
+   // Wait for the reader's viewport observer, which runs on frame boundaries.
+   const rendered=new Promise(resolve=>{
+     const observer=new w.MutationObserver(()=>{
+       if(later.querySelector('.katex')){observer.disconnect();resolve()}
+     });
+     if(later.querySelector('.katex'))resolve();
+     else observer.observe(later,{childList:true,subtree:true});
+   });
+   later.scrollIntoView();await rendered;await delay();
    test(later.querySelector('.katex')&&visible(later),'scroll to appendix');
  }
  w.location.hash='thm:bridge';await delay();

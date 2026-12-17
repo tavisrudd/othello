@@ -25,7 +25,7 @@
 .tools{padding:.36em var(--edge);border-bottom:1px solid var(--rule);min-height:54px;overflow:auto;scrollbar-width:thin}
 
 #lock{margin-left:auto;color:var(--blue)}
-#paperText,#compScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
+#paperText,#compScroll,#lower{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain;outline-offset:-3px}
 #paperText{line-height:1.54;padding:1.45em max(clamp(18px,2vw,34px), (100% - 84ch)/2) 40vh;overflow-wrap:anywhere}
 #paperText h1{font-size:clamp(34px,6cqw,60px);margin:0 0 .5em}
 #paperText h2{font-size:clamp(30px,4.6cqw,44px);border-top:1px solid var(--rule);padding-top:.8em}
@@ -70,37 +70,37 @@
 .current button{text-align:left;font:1.1em/1.25 'STIX Two Text',serif}
 .current a{white-space:nowrap}
 .book #reader{width:100%;margin:0;padding:0}
-.book #reader :is(.trail,.chapters,#title-graph,#title-bridge,#return,#backStep,#toggleIndex){display:none}
-.book #reader .spread,.book #reader .proofgrid{width:100%;margin:1em 0;display:block}
-.book #reader section{padding:0;margin:1em 0}
-.book #reader h2{font-size:1.48em}
-.book #reader figure{padding:.6em;margin:0 auto 1.25em;max-width:700px}
-.book #reader :is(#declarations,#nodes){max-height:9em;margin-bottom:1em}
-.book #reader #signature pre{font-size:clamp(15px,2.35cqw,18px);padding:.75em}
-.book #reader .legend{flex-wrap:wrap}
-.book #reader #leanIndex label{border:none;padding:0}
-.book #reader .controls button{min-height:40px}
-.book #reader .controls{gap:.45em}
+.book :is(#reader,#lower) :is(.trail,.chapters,#title-graph,#title-bridge,#return,#backStep,#toggleIndex){display:none}
+.book :is(#reader,#lower) .spread,.book :is(#reader,#lower) .proofgrid{width:100%;margin:1em 0;display:block}
+.book :is(#reader,#lower) section{padding:0;margin:1em 0}
+.book :is(#reader,#lower) h2{font-size:1.48em}
+.book :is(#reader,#lower) figure{padding:.6em;margin:0 auto 1.25em;max-width:700px}
+.book :is(#reader,#lower) :is(#declarations,#nodes){max-height:9em;margin-bottom:1em}
+.book :is(#reader,#lower) #signature pre{font-size:clamp(15px,2.35cqw,18px);padding:.75em}
+.book :is(#reader,#lower) .legend{flex-wrap:wrap}
+.book :is(#reader,#lower) #leanIndex label{border:none;padding:0}
+.book :is(#reader,#lower) .controls button{min-height:40px}
+.book :is(#reader,#lower) .controls{gap:.45em}
 #companion:not([data-pane=visual]) .spread,#companion:not([data-pane=lean]) #formal,
-#companion:not([data-pane=links]) #connections,#companion:not([data-pane=ref]) #citation,
+#companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] #reader{display:none}
 #citation{margin-top:1em;overflow-wrap:anywhere}
 #citation h3{font-size:1.35em;margin-bottom:.6em}
 #citation .citation-copy{padding:1em 0;border-block:1px solid var(--rule);margin:1em 0}
 #citation .jumpbar{display:none}
 @container side (min-width:1000px){
- .book #reader .spread,.book #reader .proofgrid{display:grid;gap:3%}
- .book #reader .proofgrid{grid-template-columns:29% minmax(0,1fr)}
- .book #reader :is(#declarations,#nodes){max-height:22em}
+ .book :is(#reader,#lower) .spread,.book :is(#reader,#lower) .proofgrid{display:grid;gap:3%}
+ .book :is(#reader,#lower) .proofgrid{grid-template-columns:29% minmax(0,1fr)}
+ .book :is(#reader,#lower) :is(#declarations,#nodes){max-height:22em}
 }
 @container side (max-width:550px){
  #compScroll,.tools{padding-inline:14px}
  .tools{gap:.85em;font-size:16px}
  .tools button,.current a{font-size:13px}
- .book #reader .measure{font-size:1em}
- .book #reader .controls{font-size:17px}
- .book #reader .legend{font-size:14px}
- .book #reader .vertices button{width:34px;height:34px}
+ .book :is(#reader,#lower) .measure{font-size:1em}
+ .book :is(#reader,#lower) .controls{font-size:17px}
+ .book :is(#reader,#lower) .legend{font-size:14px}
+ .book :is(#reader,#lower) .vertices button{width:34px;height:34px}
 }
 @media(max-width:1230px){
  .bookbar{gap:1em;justify-content:space-between}
@@ -176,7 +176,7 @@ html:has(.book){overflow:hidden}
 .definition small:last-child{margin-top:.7em}
 
 #companion[data-pane=notation] :is(#reader,.current),
-#companion:not([data-pane=notation]) #glossary{display:none}
+#companion:not([data-pane=notation]) #compScroll #glossary{display:none}
 #glossary>small{letter-spacing:.08em;text-transform:uppercase}
 #glossary h2{margin:.3em 0 .85em;font-size:1.52em}
 #glossary details{border-top:1px solid var(--rule)}
@@ -197,3 +197,23 @@ html:has(.book){overflow:hidden}
  #companion .tools{gap:.6em;padding-inline:10px;row-gap:0}
  #companion .tools button{font-size:12px}
 }
+
+#map>a[href*="#node/"]{padding-inline-start:.85em}
+#lowerPane{display:none}
+#companion.duplex #compScroll{flex:1;min-height:0}
+#companion.duplex #lowerPane{display:flex;flex-direction:column;flex:0 0 var(--lower,44%);min-height:0}
+#sideDivider{touch-action:none;cursor:row-resize;flex:0 0 13px;background:linear-gradient(var(--muted),var(--muted)) center/44px 3px no-repeat,linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+#sideDivider:is(:hover,:focus-visible){background-color:var(--rule)}
+#lowerChoice{align-self:start;color:var(--blue);background:var(--paper);border:none;font:14px var(--mono);margin:.3em var(--edge);padding:.25em}
+#lower{padding:.35em var(--edge) 2em;min-height:0;flex:1}
+#lower #glossary>small{display:none}
+#lower #glossary h2{font-size:1.2em}
+#lower #connections{margin-top:0}
+#companion .tools{flex-wrap:wrap;row-gap:0;flex-shrink:0;column-gap:clamp(10px,2cqw,22px)}
+@container side (max-width:550px){#lower{padding-inline:14px}#lowerChoice{margin-inline:14px}}
+/* Show the active result before the searchable index in a shorter pane. */
+#companion.duplex #connections>:is(.legend,h2){display:none}
+#companion.duplex #connections .proofgrid{display:flex;flex-direction:column;margin:0;gap:1.5em}
+#companion.duplex #map{order:-1}
+#companion.duplex[data-pane=links] .current{display:none}
+#companion.duplex #connections{margin-top:0;border-top:none;padding-top:0}

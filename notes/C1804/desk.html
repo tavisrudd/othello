@@ -27,13 +27,18 @@
 <aside class="pane" id="companion" aria-label="Proof companion">
 <div class="tools">
 <button data-pane="visual">Visual</button><button data-pane="lean">Lean</button><button data-pane="notation">Notation</button><button data-pane="links">Connections</button><button data-pane="ref">Reference</button>
-<button id="lock" aria-pressed="false" title="Keep this result in view while scrolling the paper">Pin</button>
+<button id="sideSplit" aria-pressed="false" title="Stack two companion panes">Split</button><button id="lock" aria-pressed="false" title="Keep this result in view while scrolling the paper">Pin</button>
 </div>
 <div id="compScroll" tabindex="0">
 <div class="current"><button id="locate"></button><a href="@proof" id="fullProof">Explorer ↗</a></div>
 <div id="citation"></div>
 <section id="glossary" aria-label="Notation for the current section"></section>
 @companion
+</div>
+<div id="lowerPane">
+<div id="sideDivider" role="separator" aria-orientation="horizontal" aria-label="Resize companion panes" tabindex="0" aria-valuemin="25" aria-valuemax="75" aria-valuenow="44"></div>
+<select id="lowerChoice" aria-label="Lower pane"><option value="notation">Notation</option><option value="links">Connections</option></select>
+<div id="lower" tabindex="0"></div>
 </div>
 </aside>
 </div>

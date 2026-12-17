@@ -73,7 +73,59 @@ function jumpPaper(id){
   destination=id;
   follow();
 }
+// Move the live panel so its search, expanded rows and links keep their state.
+const lower=$('lower'), splitBar=$('sideDivider'), splitBtn=$('sideSplit');
+const panels={notation:$('glossary'),links:$('connections')};
+const homes={};
+for(const [key,panel] of Object.entries(panels)){
+  homes[key]=document.createComment(key);
+  panel.before(homes[key]);
+}
+let below='';
+function dock(key){
+  if(key===below)return;
+  if(below)homes[below].after(panels[below]);
+  below=key;
+  companion.classList.toggle('duplex',!!key);
+  splitBtn.setAttribute('aria-pressed',!!key);
+  splitBtn.textContent=key?'Unsplit':'Split';
+  if(!key)return;
+  lower.replaceChildren(panels[key]);
+  $('lowerChoice').value=key;
+  if(key==='notation')glossary();
+  else index();
+  lower.scrollTop=0;
+}
+splitBtn.onclick=()=>visit(()=>{
+  if(below)dock('');
+  else{
+    if(mode==='notation')pane('links');
+    dock('notation');
+  }
+});
+$('lowerChoice').onchange=e=>visit(()=>{
+  const key=e.target.value, old=below;
+  dock(key);
+  if(mode===key)pane(old);
+});
+function sizeLower(value){
+  value=Math.max(25,Math.min(75,Math.round(value)));
+  splitBar.setAttribute('aria-valuenow',value);
+  companion.style.setProperty('--lower',value+'%');
+}
+splitBar.onpointerdown=e=>splitBar.setPointerCapture(e.pointerId);
+splitBar.onpointermove=e=>{
+  if(!splitBar.hasPointerCapture(e.pointerId))return;
+  const bottom=companion.getBoundingClientRect().bottom;
+  sizeLower(100*(bottom-e.clientY)/companion.clientHeight);
+};
+splitBar.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  sizeLower(+splitBar.getAttribute('aria-valuenow')+(e.key==='ArrowUp'?5:-5));
+};
 function pane(which){
+  if(below===which)dock(which==='notation'?'links':'notation');
   mode=which;
   if(which!=='ref')restoreMode=which;
   companion.dataset.pane=which;
@@ -109,7 +161,7 @@ function follow(){
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
   activeSection(h);
-  if(mode==='notation'&&!pinned)glossary();
+  if((mode==='notation'||below==='notation')&&!pinned)glossary();
   if(pinned||mode==='ref')return;
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
@@ -118,7 +170,7 @@ function follow(){
     else if(context.id==='sec:bridge')key='thm:bridge';
     else key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
-  if(key&&key!==current)select(key,claims[key]&&mode==='links'?'visual':mode);
+  if(key&&key!==current)select(key,!below&&claims[key]&&mode==='links'?'visual':mode);
 }
 paper.onscroll=()=>{
   if(pending)return;
@@ -153,6 +205,7 @@ function showReference(id){
 }
 for(const btn of actions)btn.onclick=()=>visit(()=>{
   const which=btn.dataset.pane;
+  if(which===below){lower.focus();return}
   if(which==='ref')showReference(reference||current);
   else {pane(which);follow()}
 });
@@ -302,7 +355,8 @@ function glossary(sectionId=contents.dataset.key||'paper-start'){
   const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
   const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
   box.replaceChildren(element('small','Notation'),element('h2',label));
-  scroller.scrollTop=0;
+  const container=below==='notation'?lower:scroller;
+  container.scrollTop=0;
   if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
   for(const entry of matches){
     const row=element('details',''), heading=element('summary',''), token=element('span','');
@@ -556,7 +610,7 @@ function snapshot(){
   const block=paper.clientHeight?blocks.find(el=>el.getBoundingClientRect().bottom>edge):null;
   return {
     reader:true, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
-    mode, current, picked, pinned, restoreMode, reference, symbolRef,
+    below, lowerScroll:lower.scrollTop, mode, current, picked, pinned, restoreMode, reference, symbolRef,
     scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
     declaration:selection?.name, scroll:scroller.scrollTop,
     focus:[...passages].find(([,p])=>p.classList.contains('focused'))?.[0]
@@ -582,6 +636,7 @@ function restoreVisit(state){
     typesetAround(target);
     paper.scrollTop+=target.getBoundingClientRect().top-paper.getBoundingClientRect().top-state.delta;
   }
+  dock(state.below);
   pin(state.pinned);
   select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
   if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
@@ -589,7 +644,7 @@ function restoreVisit(state){
     $('term').value='';declaration(state.declaration);
   }
   highlight(passages.get(state.focus));
-  if(state.scope&&state.mode==='notation'){
+  if(state.scope&&(state.mode==='notation'||below==='notation')){
     glossary(state.scope);
     [...$('glossary').children].forEach((el,i)=>{
       if(el.tagName==='DETAILS')el.open=state.opened.includes(i);
@@ -599,6 +654,7 @@ function restoreVisit(state){
     if(state.symbolRef)symbolCard(...state.symbolRef);
     else showReference(state.reference);
   }
+  lower.scrollTop=state.lowerScroll;
   scroller.scrollTop=state.scroll;
   follow();
 }
