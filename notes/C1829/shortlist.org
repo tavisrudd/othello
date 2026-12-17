@@ -1,0 +1,41 @@
+#+title: Next ten guides for direct cover titles and plate headings
+#+date: 2026-12-17
+
+* Scope
+:PROPERTIES:
+:ID: org:01a28638-480f-76b1-a82b-05d0e5427b5f
+:ADDED: [2026-12-17 Thu 15:56]
+:END:
+[[file:../C1821/2026-12-17-audit.org][The first ten]] are complete in [[file:../C1822/review.org][C1822]] and [[file:../C1827/review.org][C1827]].
+At d966599da I rescreened the 54 paper covers and 363 plates other
+than kuramoto-split-square-barrier, plus the five portfolio guides.
+Rank by how hard the subject is to identify, how long the headings
+keep it hidden and what an accurate single line can give a scanner.
+Limit edits to paper guides. A question naming the mathematical
+problem can already work well, especially in the body or diagrams.
+
+* Ranked editorial brief
+:PROPERTIES:
+:ID: org:01a28638-480e-7734-a990-1c8a79a73f25
+:ADDED: [2026-12-17 Thu 15:56]
+:END:
+1. ordered-allocation-tests — Neither “one more job” nor “more room”
+   names the allocation test. Show the order and what a test buys.
+2. transvection-paths — “How much does a path cost?” gives no group,
+   generator or valuation. Connect shortcuts to the divisibility rule.
+3. transversal-leakage-cost — Name the gate and leakage tradeoff.
+   Five questions bury the roles of the peak and mean.
+4. attention-subset-cost — “The last arrival” leaves the data structure
+   implicit. Separate the known and unknown endings.
+5. odd-symmetric-nonvanishing — Name what stays nonzero when fields
+   are fixed first. Keep all quantifiers on powers and fields accurate.
+6. paired-division-fields — “Towers” and “marks” omit the field
+   intersection and the data that detect it.
+7. projective-nine-signs — Replace the disappearing sign puzzle with
+   the square-class constraint and its effect on the choices.
+8. edit-robust-summaries — Say what the grid stores and which updates
+   the summary must handle. Distinguish the bound from the example.
+9. compositional-recovery — Distinguish equations, helper coordinates
+   and repair cost. Give the reader the code setting on the cover.
+10. weighted-sphere-moments — State which density has singularities
+    and where cancellation occurs. Label the scope of each coefficient.
