@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1815
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis supplied 10.5281/zenodo.25317096 as all-versions DOI.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a282a5-eaa4-7154-bab9-9da0ba05f22b
+:ADDED: [2026-12-16 Wed 23:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 23:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1815 — Record kuramoto-split-square-barrier concept and first-release DOIs
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a282a5-eaa4-7154-bab9-9d9ffb3afe8e
+:ADDED: [2026-12-16 Wed 23:17]
+:END:
+
+Record kuramoto-split-square-barrier concept and first-release DOIs
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a282a5-eaa4-7154-bab9-9d9e145beba3
+:ADDED: [2026-12-16 Wed 23:17]
+:END:
+
+Metadata only. README, index, portfolio, private record and standard downstream mirrors. Verify Zenodo concept, v1, Pages and byte replay.
+
+* TODO Record kuramoto-split-square-barrier concept and first-release DOIs
+:PROPERTIES:
+:ID: org:01a282a5-eaa4-7154-bab9-9d9d88b475e2
+:ADDED: [2026-12-16 Wed 23:17]
+:END:
+
+Carry forward [[file:../C1811/brief.org][approved brief]] and [[file:../C1814/disposition.org][review]]. The records/25317096 API
+redirects to 25317097. Its versions endpoint with size=25 has one
+entry, v0.1.0, first public deposit 2026-12-17, concept 10.5281/zenodo.25317096.
+Metadata refresh only. No change to either PDF. Live Pages check and
+downloaded PDF byte comparisons passed.

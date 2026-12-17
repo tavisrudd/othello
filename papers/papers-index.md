@@ -309,6 +309,13 @@ JCTA's shorter-paper format or J. Geometry as secondary fits; explicitly **not**
 `../notes/handoffs/2026-07-13-clebsch-paper.md`. Lane alias `clebsch`
 (CLAUDE.md routing), same word as this directory's alias.
 
+**`kuramoto-split-square-barrier`** — *The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators*
+- *Lane:* `conference-networks`.
+- *Status:* first public deposit 2026-12-17. [Repository](https://github.com/tavisrudd/kuramoto-split-square-barrier) · [DOI](https://doi.org/10.5281/zenodo.25317096).
+- *Owns:* the leading energy barrier to escape and to synchrony on O’Keeffe’s
+  path-corrected weighted seven-cluster branch, including the eighth-order
+  limit and the four saddles of the limiting Cayley cubic.
+
 **Active unnumbered candidate · `conference-cut-spectra`** — *Balanced Cuts of Conference
 Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*
 - *Lane:* `golden`.
