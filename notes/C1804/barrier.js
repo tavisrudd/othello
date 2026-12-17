@@ -1,6 +1,6 @@
 // A scene belongs to one figure. Multiple companion panes can be open at once.
-function mountBarrier(host,scene) {
-  if(scene==='cayley') return barrierSaddles(host);
+function mountBarrier(host,scene,annotate=()=>{}) {
+  if(scene==='cayley') return barrierSaddles(host,annotate);
   const el=id=>host.querySelector('#'+id);
   const {PI,cos,sin,sqrt}=Math, blue='var(--blue)', rust='var(--rust)', muted='var(--muted)';
   const line=(x,y,X,Y,c=muted,w=1,dash='')=>
@@ -27,6 +27,7 @@ function mountBarrier(host,scene) {
       });
       el('phases').innerHTML=g+dot(135,137,blue,4)+label(336,81,'Separation',muted)
         +label(336,119,'A, C   ·   2s',blue)+label(336,151,'B   ·   2ωs',rust)+label(336,183,'W   ·   0');
+      annotate();
     };
     el('s').oninput=redraw; redraw();
   } else if(scene==='pass'){
@@ -58,6 +59,7 @@ function mountBarrier(host,scene) {
         (l<1?'The path climbs toward the dashed circle.':l===1?'The diagonal reaches the lowest crossing at the saddle.':cost(l)<0?'The path has dropped below its starting energy.':'Past the saddle, the cost falls.'):
         'Holding w fixed raises the crossing cost from 1 to 2. The diagonal keeps climbing.');
       for(const id of ['free','fixed']) el(id).setAttribute('aria-pressed',String(free===(id==='free')));
+      annotate();
     };
     el('free').onclick=()=>{free=true;redraw()};
     el('fixed').onclick=()=>{free=false;redraw()};
@@ -75,6 +77,7 @@ function mountBarrier(host,scene) {
       el('clocks').innerHTML=g+line(48,124,367,124)+line(48,124,48,186)+label(26,129,'0')
         +label(26,192,'−1')+label(60,208,'0°')+label(363,208,'90°')
         +curve(xy,blue,2.5)+dot(...xy(2*a/PI),rust,6);
+      annotate();
     };
     el('theta').oninput=redraw; redraw();
   }

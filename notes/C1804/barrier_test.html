@@ -15,12 +15,42 @@ for(const width of [1680,1360,390]){
   const d=frame.contentDocument, q=s=>d.querySelector(s);
   check(!q('.katex-error'),'math '+width);
   check(d.body.scrollWidth<=width,'width '+width);
+  const w=frame.contentWindow;
+  w.dispatchEvent(new w.Event('beforeprint'));
+  const used=new Set([...d.querySelectorAll('#paperText [data-symbol]')].map(el=>+el.dataset.symbol));
+  const notation=JSON.parse(q('#notation').textContent);
+  check(used.size===notation.length,'unmatched notation '+width);
+  check(!q('.katex-error'),'rendered notation '+width);
   if(width>720){
+    // Emulate a fine pointer in headless Chromium without changing layout queries.
+    const proto=w.MediaQueryList.prototype, original=Object.getOwnPropertyDescriptor(proto,'matches');
+    Object.defineProperty(proto,'matches',{get(){return this.media.includes('hover')||original.get.call(this)}});
+    async function hover(selector){
+      await pause();await pause();await pause();
+      const el=q('#model '+selector);
+      check(el?.hasAttribute('data-symbol'),'missing '+selector);
+      el.dispatchEvent(new w.PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));
+      await pause();await pause();
+      check(!q('#peek').hidden && !q('#peek .katex-error'),'hover '+selector);
+      el.dispatchEvent(new w.PointerEvent('pointerout',{bubbles:true,pointerType:'mouse'}));
+    }
     const fig=q('#model');results.push([width,fig.clientWidth,fig.clientHeight]);
     check(fig.clientWidth<=400&&fig.clientWidth>250,'figure '+width);
     q('#fixed').click();check(q('#cost').innerText.includes('2.000'),'fixed');
     q('#free').click();const l=q('#lambda');l.value=150;l.dispatchEvent(new Event('input'));
     check(q('#cost').innerText.includes("−0.563"),"free");
+    await pause();await pause();
+    await hover('#well tspan[data-symbol]');
+    for(const [id,selector] of [['sec:branch','#phases tspan[data-symbol]'],['part:continuation','label [data-symbol]'],['sec:cayley','[data-values] [data-symbol]']]){
+      w.location.hash=id;await pause();await pause();
+      const slider=q('#model input');
+      if(slider)slider.dispatchEvent(new w.Event('input'));
+      else q('#model [role=button]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      await hover(selector);
+    }
+    const entries=[...q('#model [data-values]').querySelectorAll('[data-symbol]')];
+    const delta=entries.find(e=>e.textContent==='d');
+    check(notation[delta.dataset.symbol].forms[0]==='\\widetilde d','rescaled diagram d');
   }
   frame.contentWindow.location.hash='sec:branch';await pause();
   check(!q('.katex-error'),'branch math '+width);

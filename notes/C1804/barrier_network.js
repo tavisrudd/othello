@@ -1,7 +1,34 @@
 'use strict';
 function createGuide($,element,jump,root){
   const model=$('model'),text=$('text');
-  let scene;
+  let scene, identify;
+  const scope={split:'sec:branch',pass:'sec:pass',sync:'sec:pass',cayley:'sec:cayley'};
+  const tex={τ:'\\tau','h₀':'h_0',ω:'\\omega',λ:'\\lambda',θ:'\\theta',ρ:'\\rho_*'};
+  // Only annotate literal labels in this illustration. SVG redraws replace
+  // the label nodes, so attach the bindings again on each slider change.
+  function annotate(){
+    if(!identify)return;
+    const walker=document.createTreeWalker(model,NodeFilter.SHOW_TEXT);
+    const labels=[];
+    for(let n; n=walker.nextNode();){
+      if(n.parentElement.closest('[data-symbol],output,[role=status]'))continue;
+      if(n.parentElement.closest('svg')&&!n.parentElement.matches('text'))continue;
+      if(/[A-Za-zωλθρτ]/.test(n.data))labels.push(n);
+    }
+    for(const n of labels){
+      const svg=n.parentElement.matches('text'), pieces=[];
+      let end=0;
+      for(const m of n.data.matchAll(/(?<![A-Za-z])(?:h₀|[ABCWstuvwxyzYdωθλρτ])(?![A-Za-z])/g)){
+        const symbol=svg?document.createElementNS(n.parentElement.namespaceURI,'tspan'):document.createElement('span');
+        const form=scene==='cayley'&&m[0]==='d'?'\\widetilde d':tex[m[0]]||m[0];
+        if(!identify(symbol,form,scope[scene]))continue;
+        symbol.textContent=m[0];
+        pieces.push(n.data.slice(end,m.index),symbol);
+        end=m.index+m[0].length;
+      }
+      if(end)n.replaceWith(...pieces,n.data.slice(end));
+    }
+  }
 
   function show(key,claim,node,renderMath){
     scene=profile.visuals[key];
@@ -26,7 +53,7 @@ function createGuide($,element,jump,root){
     if(lesson){
       // The profile contains trusted markup from the local guide templates.
       model.innerHTML=lesson.figure;
-      mountBarrier(model,scene);
+      mountBarrier(model,scene,annotate);
       text.innerHTML=lesson.text;
       text.prepend(element('h3',title));
     }else{
@@ -53,5 +80,5 @@ function createGuide($,element,jump,root){
       el.dispatchEvent(new Event('input',{bubbles:true}));
     });
   }
-  return {show,save,restore,identify(){}};
+  return {show,save,restore,identify(fn){identify=fn;annotate()}};
 }

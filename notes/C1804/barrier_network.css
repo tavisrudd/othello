@@ -17,3 +17,4 @@
 #companion .barrier-guide #connections>:is(.legend,h2){display:none}
 #companion .barrier-guide #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
 #companion .barrier-guide #map{order:-1}
+.barrier-guide #model tspan[data-symbol]:hover{fill:var(--rust);text-decoration:underline}

@@ -1,6 +1,6 @@
 // Section 4. At each corner of the projected limiting well, w = −uv.
 // Number corners by the position of −3 in d, hence of +2 among Y₁,…,Y₄.
-function barrierSaddles(host) {
+function barrierSaddles(host,annotate=()=>{}) {
   const corners = [[-1,-1],[-1,1],[1,1],[1,-1]].map(([u,v]) => {
     const w = -u*v;
     const d = [u+v+w,u-v-w,-u-v+w,-u+v-w];
@@ -37,7 +37,7 @@ function barrierSaddles(host) {
       <g data-values aria-hidden="true"></g>
     </svg>
     <div role="status" aria-atomic="true" style="text-align:center;color:var(--blue)"></div>
-    <div style="margin-top:.65em">At each limiting saddle, <i>w</i> = −<i>uv</i>. For <i>h</i>₀ = 1, the map <i>d</i> ↦ −1 − <i>d</i> sends −3 to +2 and +1 to −2. Append +2 twice. The six entries of <i>Y</i> and their cubes each sum to zero.</div>
+    <div style="margin-top:.65em">At each limiting saddle, <i>w</i> = −<i>u</i><i>v</i>. For <i>h₀</i> = 1, the map <i>d</i> ↦ −1 − <i>d</i> sends −3 to +2 and +1 to −2. Append +2 twice. The six entries of <i>Y</i> and their cubes each sum to zero.</div>
     <div style="margin-top:.65em;padding-top:.55em;border-top:1px solid var(--rule);color:var(--muted)">The 3∶1 ratio holds in the rescaled differences. At the physical saddles, |<i>z</i>| is of order √τ times |<i>x</i>| or |<i>y</i>|.</div>`;
   const buttons = [...host.querySelectorAll('g[role=button]')];
   function select(index) {
@@ -69,6 +69,7 @@ function barrierSaddles(host) {
         <text y="248">${signed(y)}</text></g>`).join('')}`;
     host.querySelector('[role=status]').textContent =
       'Positive positions '+group(1).map(i=>i+1).join(', ')+' · Negative positions '+group(-1).map(i=>i+1).join(', ');
+    annotate();
   }
   buttons.forEach((button,i) => {
     button.onclick = () => select(i);
