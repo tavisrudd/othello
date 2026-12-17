@@ -1,0 +1,70 @@
+#+title: C1805 · Fricke pairs in sym5-fano-family · 16 December 2026
+
+* Review and scope
+:PROPERTIES:
+:ID: org:01a281d2-6a6f-7651-889c-7948a1151a7f
+:ADDED: [2026-12-16 Wed 19:26]
+:END:
+
+Approved [[file:brief.org][brief]]. Tavis approved a version bump. The Zenodo
+versions/latest endpoint for record 24882644 returned v0.12.0,
+25310641. Preserve 57350a9 and prepare local v0.13.0. Theorem,
+abstract, summary, first-release metadata and concept DOI unchanged.
+
+Fresh gpt-6.3-astra journal report 01a281c9-95f8-7972-85c6-d4f455f3bd1a
+at TeX blob 0113fefd0da0199b6122f22ece3f72bb9f0e8fa7, identity
+verified via session_meta and turn_context. Accepted the disjointness,
+height, sieve, single exceptional charge and scope given the existing
+arithmetic inputs. Addressed the sole minor comment on p. 3 by saying
+that the proof uses one qualifying member of each disjoint pair.
+Directed reread accepted. Sol 01a28168-8e32-7212-8a06-756c18b549dc
+checked the endpoint and parity interfaces. Terra
+01a28168-a186-7f83-b3aa-2825c3aeed86 checked the documentation and
+graph. Both gpt-6.3-astra as verified in C1736. Specified eligibility
+outside B for parity, completed reader commands, updated graph prose
+and clarified the multiplier selection. Source reviews only.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a281d2-6a6f-7651-889c-79479a6ce2a7
+:ADDED: [2026-12-16 Wed 19:26]
+:END:
+
+The sharpened argument appears on pp. 27–28. Inspected these pages
+and pp. 3 and 26. Manuscript SHA-256
+f97e54fa38f29a4924ffd1d9a1968b6e5bf9181efdf6f3980da214b04e6348e4.
+The manuscript and release checks passed, including exact PDF
+39461f49e3c805071fb42f74ef42b22b3987247134ffae12cd6f7b3f48daec63
+and the root-number prefix of 100. Both disclosure copies and
+protected blocks checked before synchronization.
+
+The comparison uses module
+TavisRudd.Papers.Sym5FanoFamily.PaperFacing.CentralProportion,
+declaration TavisRudd.Papers.Sym5FanoFamily.CentralProportion.lower,
+and module TavisRudd.Papers.Sym5FanoFamily.PaperFacing.FrickeSample,
+declaration TavisRudd.Papers.Sym5FanoFamily.FrickeSample.apart.
+Lean sources, toolchain, manifest and 175 recorded type and axiom
+pairs match f62fcc5b2. Reused [[file:../C1758/2026-12-16-report.org][the clean captured audit]]
+20261217-014030-a5c31af4. No kernel change or new kernel build.
+Only the passage digest changed, with two prose clarifications
+in that row. Both audit modes, all five reader views and 44 tests
+passed, including new mutations of disjointness and the finite loss.
+
+Authority 8f87feddf, verified local v0.13.0 at 5093c4d. Prior tag
+v0.12.0 remains at 57350a9. Zero export findings. Clean mirror
+release-check reproduced the PDF byte for byte. All 228 manifest
+entries tracked. Both audit modes, all five views and 44 tests passed
+downstream using the same clean capture. No remote action.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a281d2-6a6f-7651-889c-79465057d06c
+:ADDED: [2026-12-16 Wed 19:26]
+:END:
+
+ej + tt. The improved coefficient comes from disjointness even if both
+endpoints vanish. The finite exception cost is additive. No factor
+of two is needed to count pairs. The smaller asymptotic constant in
+Lean absorbs exceptions. No new mystery in the count. Prescribing a
+particular zero would require another arithmetic input. No separate
+incidental discovery after reviewing the lane track.

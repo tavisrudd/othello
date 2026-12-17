@@ -228,6 +228,7 @@
 - [2026-12-16 Wed 17:41] [[file:../C1750/index.org][C1750]] — Composed the conditional basis and quotient at seven and direct order at 29. Clean replay and 219-terminal audit passed. Arithmetic comparisons remain open.
 - [2026-12-16 Wed 18:31] [[file:../C1736/index.org][C1736]] — Verify affine inertia at all four fibres including characteristic seven
 - [2026-12-16 Wed 18:51] [[file:../C1758/index.org][C1758]] — Proved the conditional quadratic count. The progression rules out reverse collisions. Clean replay and 175-terminal audit passed.
+- [2026-12-16 Wed 19:26] [[file:../C1805/index.org][C1805]] — Sharpen the Fricke count and verify sym5-fano-family v0.13.0 locally
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
