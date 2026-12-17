@@ -782,6 +782,10 @@ function binding(e){
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
+  if(link.dataset.explore){
+    visit(()=>targetPane('visual').openResult(link.dataset.explore,'visual'));
+    return;
+  }
   if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
     visit(()=>jumpPaper(id));
     return;

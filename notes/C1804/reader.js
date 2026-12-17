@@ -191,7 +191,13 @@ function inspect(key){
   if(!Object.hasOwn(nodes,key))return;
   picked=key;
   const node=nodes[key], box=$('map');
-  box.replaceChildren(element('small',node.number),element('h3',node.title));
+  const heading=element('div','','result-meta');
+  heading.append(element('small',node.number));
+  if(node.page){
+    const status=node.coverage==='absent'?'No Lean coverage':'Lean · '+node.coverage.replaceAll('_',' ');
+    heading.append(element('span',status,'coverage'));
+  }
+  box.replaceChildren(heading,element('h3',node.title));
   if(node.detail)box.append(element('p',node.detail));
   if(node.citation){
     box.append(element('p',node.citation,'citation'));
@@ -203,16 +209,23 @@ function inspect(key){
     window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
+    const links=element('div','','result-actions');
+    if(Object.hasOwn(claims,key)){
+      box.append(element('p',claims[key].scope,'result-scope'));
+      const explore=jump(chapterFor(key),'Explore proof →');
+      explore.dataset.explore=key;
+      links.append(explore);
+    }
     if(paperLink){
       const read=element('a','Read in context →','passage');
       read.href=passage(key);
-      box.append(read,' · ');
+      links.append(read);
     }
     const page=element('a','PDF · p. '+node.page+' ↗');
     page.href=pdf(node.page);page.target='_blank';page.rel='noopener';
-    box.append(page,element('span','  ·  Lean coverage — '+node.coverage.replaceAll('_',' '),'coverage'));
+    links.append(page);
+    box.append(links);
   }
-  if(Object.hasOwn(claims,key))box.append(jump(chapterFor(key),'Explore this proof →'));
   const leadsTo=type=>entries.filter(k=>nodes[k][type].includes(key));
   for(const [title,keys] of [['Uses in the proof',node.uses],['Sources & evidence',node.sources],
       ['Used in proofs',leadsTo('uses')],['Cited by',leadsTo('sources')],['Context for this statement',node.context],

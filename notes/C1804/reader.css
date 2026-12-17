@@ -131,3 +131,11 @@
 #record code a{text-decoration:underline;text-underline-offset:.16em}
 #record .katex{font-size:1.03em}
 #record p{line-height:1.66}
+#map .result-meta,#map .result-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1em}
+#map .result-meta{justify-content:space-between}
+#map .result-meta small{margin:0}
+#map .result-meta .coverage{font:.8125rem/1.4 var(--mono);margin-left:auto}
+#map .result-scope{margin:.4em 0;line-height:1.4;max-width:62ch}
+#map .result-actions{margin:.35em 0 .65em}
+#map .result-actions a{margin-top:0;white-space:nowrap}
+#map .result-actions a[target]{margin-left:auto;font-size:.92em}
