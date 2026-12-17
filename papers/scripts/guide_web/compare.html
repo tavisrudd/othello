@@ -169,12 +169,21 @@ function displayPage(doc,wrap,n){
   const main=doc.querySelector('main');
   const win=doc.defaultView;
   win.history.replaceState(null,'','#plate-'+n);
-  win.show();
-  // Measure at landscape width before fitting the page to its pane.
-  for(let size=17.25;size>=12;size-=.25){
-    main.style.fontSize=size+'px';
-    if(main.offsetHeight<=1018)break;
+  // Keep adjacent plates laid out offscreen at their final landscape size.
+  const unit=nativeWidth/main.offsetWidth;
+  const readerSize=parseFloat(win.getComputedStyle(doc.documentElement).fontSize)/unit;
+  for(const article of main.children){
+    const nearby=Math.abs(Number(article.dataset.plate)-n)<=1;
+    article.toggleAttribute('data-warm',nearby);
+    if(!nearby||article.hasAttribute('data-fitted'))continue;
+    for(let size=readerSize;size>=12;size-=.25){
+      article.style.fontSize=size+'px';
+      win.fitEquations(article);
+      if(article.offsetHeight<=1018)break;
+    }
+    article.setAttribute('data-fitted','');
   }
+  win.show();
   resize();
   frame.style.visibility='visible';
 }
@@ -182,6 +191,18 @@ guide.onchange=()=>location.hash=guide.value+'/1';
 num.onchange=()=>go(+num.value);
 el('prev').onclick=()=>go(plate-1);
 el('next').onclick=()=>go(plate+1);
+// Reuse decoded images in either direction. Keep only the current spread.
+const originals=new Map();
+function original(n){
+  if(!originals.has(n)){
+    const png=new Image();
+    png.alt=items[n-1].title;
+    png.src='../'+alias+'/visual_proof/pages/page-'+(n+1)+'.png';
+    const ready=png.decode().catch(()=>{png.alt='Original PNG unavailable'});
+    originals.set(n,{png,ready});
+  }
+  return originals.get(n);
+}
 async function show(){
   const ticket=++generation;
   const hash=location.hash,[slug,n]=hash.slice(1).split('/');
@@ -189,7 +210,8 @@ async function show(){
   if(next!==alias){
     const response=await fetch(next+'/guide.json');
     const data=await response.json();
-    if(hash!==location.hash)return;
+    if(ticket!==generation||hash!==location.hash)return;
+    originals.clear();
     alias=guide.value=next;
     items=data.plates;
     num.replaceChildren(...items.map(p=>new Option(p.number,p.number)));
@@ -200,17 +222,17 @@ async function show(){
   el('prev').disabled=plate===1;
   el('next').disabled=plate===items.length;
   document.title=items[plate-1].title+' · Compare';
-  const png=new Image();
-  png.alt=items[plate-1].title;
-  png.src='../'+alias+'/visual_proof/pages/page-'+(plate+1)+'.png';
-  const [{doc,wrap}]=await Promise.all([loadGuide(alias,plate),
-    png.decode().catch(()=>{png.alt='Original PNG unavailable'})]);
+  for(const n of originals.keys())if(Math.abs(n-plate)>1)originals.delete(n);
+  const {png,ready}=original(plate);
+  const [{doc,wrap}]=await Promise.all([loadGuide(alias,plate),ready]);
   if(ticket!==generation||hash!==location.hash)return;
   displayPage(doc,wrap,plate);
   el('label').textContent='Original PNG · p. '+(plate+1);
-  img.replaceWith(png);
+  if(img!==png)img.replaceWith(png);
   img=png;
   scale(zoom);box.scrollTo(0,0);
+  if(plate>1)original(plate-1);
+  if(plate<items.length)original(plate+1);
 }
 window.onhashchange=show;
 show();
