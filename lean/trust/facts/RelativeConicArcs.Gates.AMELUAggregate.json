@@ -47,6 +47,7 @@
     "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.StabilizerAMESupport",
     "RelativeConicArcs.AMELU.StabilizerDictionary",
+    "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
     "RelativeConicArcs.AMELU.StateMarginalCovariance",
     "RelativeConicArcs.AMELU.SubsystemConjugation",
     "RelativeConicArcs.AMELU.SubsystemWeylBasis",
@@ -294,6 +295,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.casesOn": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.ctorIdx": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen": "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.marginalWeylExpansion": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk.inj": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
@@ -302,6 +304,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk.sizeOf_spec": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.noConfusion": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.noConfusionType": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span": "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.rec": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.recOn": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
@@ -309,6 +312,8 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.reindexedMarginalArray_eq_diagonal": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.reindexedMarginalArray_eq_projector": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.state": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero": "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift": "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
     "RelativeConicArcs.AMELU.BasisLabel": "RelativeConicArcs.AMELU.Definitions",
     "RelativeConicArcs.AMELU.CliffordMatrix": "RelativeConicArcs.AMELU.ProjectiveClifford",
     "RelativeConicArcs.AMELU.CliffordMatrixGroup": "RelativeConicArcs.AMELU.AutomorphismExactSequence",
@@ -1126,6 +1131,7 @@
     "RelativeConicArcs.AMELU.genericLocallyUnitaryEquivalent_equalPhaseState_implies_genericLocallyCliffordEquivalent": "RelativeConicArcs.AMELU.GenericLURigidity",
     "RelativeConicArcs.AMELU.genericLocallyUnitaryEquivalent_three": "RelativeConicArcs.AMELU.GenericDefinitions",
     "RelativeConicArcs.AMELU.genericMarginalEntry": "RelativeConicArcs.AMELU.GenericMarginal",
+    "RelativeConicArcs.AMELU.genericMarginalEntry.eq_1": "RelativeConicArcs.AMELU.StabilizerPauliCorrection",
     "RelativeConicArcs.AMELU.genericMarginalEntry_eq_productConjugation_of_localAction_eq": "RelativeConicArcs.AMELU.GenericMarginalCovariance",
     "RelativeConicArcs.AMELU.genericMarginalEntry_localAction": "RelativeConicArcs.AMELU.GenericMarginalCovariance",
     "RelativeConicArcs.AMELU.genericMarginalEntry_smul_of_normSq_eq_one": "RelativeConicArcs.AMELU.GenericMarginalCovariance",
@@ -2176,6 +2182,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.casesOn",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.ctorIdx",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.marginalWeylExpansion",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk.inj",
@@ -2184,6 +2191,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.mk.sizeOf_spec",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.noConfusion",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.noConfusionType",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.rec",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.recOn",
@@ -2191,6 +2199,8 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.reindexedMarginalArray_eq_diagonal",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.reindexedMarginalArray_eq_projector",
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.state",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift",
     "RelativeConicArcs.AMELU.BasisLabel",
     "RelativeConicArcs.AMELU.CliffordMatrix",
     "RelativeConicArcs.AMELU.CliffordMatrixGroup",
@@ -3008,6 +3018,7 @@
     "RelativeConicArcs.AMELU.genericLocallyUnitaryEquivalent_equalPhaseState_implies_genericLocallyCliffordEquivalent",
     "RelativeConicArcs.AMELU.genericLocallyUnitaryEquivalent_three",
     "RelativeConicArcs.AMELU.genericMarginalEntry",
+    "RelativeConicArcs.AMELU.genericMarginalEntry.eq_1",
     "RelativeConicArcs.AMELU.genericMarginalEntry_eq_productConjugation_of_localAction_eq",
     "RelativeConicArcs.AMELU.genericMarginalEntry_localAction",
     "RelativeConicArcs.AMELU.genericMarginalEntry_smul_of_normSq_eq_one",
@@ -3945,7 +3956,27 @@
       "Quot.sound",
       "propext"
     ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.reindexedMarginalArray_eq_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5936,6 +5967,22 @@
       "RelativeConicArcs.AMELU.AdditiveStabilizerState",
       "RelativeConicArcs.AMELU.WeylConvention"
     ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.state",
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.WeylConvention.character",
+      "RelativeConicArcs.AMELU.extendPauliLabel",
+      "RelativeConicArcs.AMELU.extendPauliLabel.eq_1",
+      "RelativeConicArcs.AMELU.finiteProductWeylFunctional",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.marginalWeylExpansion": [
       "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.marginalWeylCoefficient",
       "RelativeConicArcs.AMELU.AdditiveStabilizerState",
@@ -6018,6 +6065,20 @@
       "RelativeConicArcs.AMELU.WeylConvention",
       "RelativeConicArcs.AMELU.genericMarginalWeylCoefficient"
     ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.state",
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.finiteProductWeylBasis",
+      "RelativeConicArcs.AMELU.finiteProductWeylCoordinateEquiv",
+      "RelativeConicArcs.AMELU.finiteProductWeylFunctional",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
     "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector": [
       "RelativeConicArcs.AMELU.AdditiveStabilizerProjector",
       "RelativeConicArcs.AMELU.AdditiveStabilizerState",
@@ -6082,6 +6143,33 @@
       "RelativeConicArcs.AMELU.AdditiveStabilizerState",
       "RelativeConicArcs.AMELU.GenericState",
       "RelativeConicArcs.AMELU.WeylConvention"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.state",
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.finiteProductWeylFunctional"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.projector",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.state",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero",
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.GenericBasisLabel",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport",
+      "RelativeConicArcs.AMELU.extendPauliLabel",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
     ],
     "RelativeConicArcs.AMELU.BasisLabel": [
       "RelativeConicArcs.AMELU.Party"
@@ -11959,6 +12047,12 @@
       "RelativeConicArcs.AMELU.GenericParty",
       "RelativeConicArcs.AMELU.GenericState",
       "RelativeConicArcs.AMELU.genericAssembleLabel"
+    ],
+    "RelativeConicArcs.AMELU.genericMarginalEntry.eq_1": [
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.GenericState",
+      "RelativeConicArcs.AMELU.genericAssembleLabel",
+      "RelativeConicArcs.AMELU.genericMarginalEntry"
     ],
     "RelativeConicArcs.AMELU.genericMarginalEntry_eq_productConjugation_of_localAction_eq": [
       "RelativeConicArcs.AMELU.FiniteProductMatrix",
