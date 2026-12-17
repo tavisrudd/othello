@@ -1,0 +1,32 @@
+#+title: C1822 · 17 December 2026 · visual guide presentation review
+
+Tavis approved the first four C1821 recommendations with “go” and explicitly
+welcomes questions and play in the text and diagrams. Preserve them verbatim.
+Use d1d26f83f as the baseline for the four PDFs identified in
+[[file:../C1821/2026-12-17-audit.org][the audit]]. Preserve all existing audiences, claims, hypotheses, plate plans,
+evidence labels, artwork, manuscript text and review dispositions. Change
+cover, PDF title, plate headings and corresponding navigation only. No new
+research claims, manuscript submission, cold read or release.
+
+- [[file:../C1478/2026-12-12-brief.org][skewness-k3-five]] · arithmetic geometers and probability readers follow
+  the central density from a chamber integral to a single allowed ratio.
+- [[file:../C1510/ordered-brief.org][ordered-reconstruction]] · statisticians and algorithms readers distinguish
+  a path certifying the bound from a distribution attaining it.
+- symplectic-graph-reconstruction · finite geometers recognize the matchings
+  from the graph. Preserve the working notes and separate Fano proof.
+- clebsch-rigidity · coding theorists recover the configuration from the
+  missed conic. Keep the separate golden ratio guide intact.
+
+* Affected checks at 71efb5988
+- [X] Four covers, 31 headings and their PDF metadata, links, numbers,
+  colour and grayscale checked. Main visual sources only. No plate count
+  changes. Kept the questions under the headings. Checked ordered-reconstruction
+  plate 03 manually for the full-width panel label flagged by check_labels.
+- [X] Guide rebuilds and image comparisons, README accordions, catalogue
+  check, disclosure comparisons for all five manuscripts and four READMEs,
+  manifest tracking and exporter plan/audit. Protected wording unchanged.
+- [X] Carry forward manuscript reviews and charters. This round covers
+  presentation only. No new named reviewer credit. No live deployment.
+- [ ] Mirror and verification records below. The clebsch-rigidity baseline
+  already differs from its manifest's README digest. The current shared
+  library checkout is newer than the required f7b974379b.
