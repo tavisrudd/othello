@@ -139,15 +139,16 @@ class Library:
         def paper_link(route):
             return f'<a class="related-paper" href="{route}">{escape(paper_titles[route])}&nbsp;→</a>'
 
-        def grid(items, field=None):
+        def grid(items, *, grouped=False):
             cards = []
             for title, pdf, manuscript in items:
                 _, src, desc = next(self.plates(title, pdf))
-                if field:
-                    label = field
+                if grouped:
+                    field_label = ""
                     related = paper_link(papers[manuscript])
                 else:
                     label, repos = themes[pdf.split('/')[1]]
+                    field_label = f'<div class="guide-field">{escape(label)}</div>'
                     links = []
                     for repo in repos.split():
                         routes = {r for path, r in papers.items() if path == f'../{repo}' or path.startswith(f'../{repo}/')}
@@ -158,7 +159,7 @@ class Library:
                     if pdf == self.series['clebsch-series'][1]:
                         related += '<a class="series-link" href="subject/the-clebsch-and-conference-matrix-series/">Series overview →</a>'
                 cards.append(f'''<article><a class="guide-cover" href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
-<span>{escape(title)}&nbsp;↗</span></a><div class="guide-field">{escape(label)}</div>{related}</article>''')
+<span>{escape(title)}&nbsp;↗</span></a>{field_label}{related}</article>''')
             return '<div class="guide-grid">' + ''.join(cards) + '</div>'
 
         jumps = ''.join(f'<a href="visual-guides/#{anchor}">{escape(field)} <small>{len(items)}</small></a>'
@@ -173,5 +174,5 @@ class Library:
 <h2 id="per-paper">Per Paper</h2>''']
         for (anchor, field), items in groups.items():
             parts.append(f'<div class="guide-topic"><h3 id="{anchor}">{escape(field)}</h3>'
-                         f'<a href="visual-guides/#fields">All fields ↑</a></div>{grid(items, field)}')
+                         f'<a href="visual-guides/#fields">All fields ↑</a></div>{grid(items, grouped=True)}')
         return ''.join(parts)
