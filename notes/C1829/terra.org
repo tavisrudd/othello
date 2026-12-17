@@ -1,0 +1,93 @@
+#+title: C1829 · Visual guide entries 4, 8 and 9
+#+date: 2026-12-17
+
+* Authority
+The approved scope on the [[file:index.org][card]] carries forward. Source
+=a644f87a6f19fe40d5f50c3db40434f41fb8d34b= against =d966599da=.
+The TeX and private HTML bodies match the baseline after excluding
+cover, title metadata, title navigation and plate headings. No change
+to the proofs, diagrams, reader questions, manuscripts or disclosures.
+
+** attention-subset-cost
+“Original pairs for softmax attention offline and in a stream”
+
+For [[file:../C1509/brief.org][streaming and approximation readers]], distinguish final reweighted support
+from peak eligibility under irreversible deletion. The seven-token example
+needs six eligible pairs in a deterministic stream. Plate 05 says at most
+one ending can work after a type is lost. Plate 06 retains both input caps
+and the case of tied values. Checked against the abstract and §§1–4.
+=make -C papers/attention-subset-cost/visual_proof update check= and
+=make -C papers/attention-subset-cost check= passed.
+
+** edit-robust-summaries
+“Space for grid queries after score updates”
+
+For [[file:../C1663/brief.org][discrete mathematics readers]], identify retained binary points, the
+one-predecessor stars and the hook length of a general cell. Five on the
+cover is an example. The last plate states the small-score condition on
+the asymptotic cost of each level. Checked against the abstract,
+Proposition 2.1 and Theorems 1.1–1.4.
+=make -C papers/edit-robust-summaries update check= passed.
+
+** compositional-recovery
+“Repair costs in concatenated codes”
+
+For [[file:../main/editorial-briefs/visual-guides-2026-12-12.md][coding theorists]], distinguish shared helper coordinates, the cost of
+an equation and the cost of an indispensable external helper. Checked the
+running example and confinement claims against the introduction and §3.
+The private Firefox builder now checks the ordered README image targets
+against absolute Pages URLs and page fragments. It had expected obsolete
+relative PDF URLs. Preserved the private HTML exclusion. The public release
+checker and its ten-file inventory are unchanged. Refreshed guide.sha256.
+Ran =python3 notes/main/visual-guide-sources/render.py= with =update=
+and then =check= for =compositional-recovery=. Both passed.
+=make -C papers/compositional-recovery check= passed, including the
+source-only formal boundary check. No Lean builds.
+
+* Checks
+- [X] Inspected all 25 pages in colour and grayscale. Single-line headings,
+  spacing, contrasts, evidence labels and bylines checked. The three
+  rebuilds reproduced all guide PDFs and 180 dpi PNGs. The labels script
+  checked 12, 16 and 20 panels respectively.
+- [X] PyMuPDF checked every page link to its repository, numbering,
+  English metadata, title and author. Checked PDF subjects, README
+  cover targets, thumbnails, fragments, page images and accordion markup.
+  All three existing README accordions passed visual_accordion.py.
+- [X] Before export compared each manuscript disclosure and README copy
+  after whitespace normalization with sym5-fano-selmer for the first two
+  and the approved q13-passant-code formal version for the third.
+  All matched. No verification SHA256SUMS in these exports.
+- [X] Verified the three previous clean mirrors and compared their 23, 22
+  and 67 source files against the baseline. No unrelated changes found
+  among those tracked paths. The edit-robust-summaries plan on main adds
+  21 files beyond the 22 in the previous mirror. Its audit flags
+  lean/README.md line 19. Stopped that mirror here and referred the
+  isolated publication revision to the owning C1829 session.
+
+* Local patch for attention-subset-cost
+Plan and audit reported zero findings. Used export-paper-repos.py sync,
+checked the exact changed paths, compared manuscript, guide and renders
+byte for byte and made an ordinary forward commit. Verified the manifest
+before and after =make check= and =make -C visual_proof check= on the
+clean mirror. Checked lightweight =v0.1.2= at
+=a953083c2066dd59bc784b82f20793c24d831992=. Tracked files 27, content
+SHA-256 =7ea7cf4827da2e401fe7efbef88f0e10896ab929c1ee6070ed72e8251c9880ef=.
+
+* Local verification of compositional-recovery
+Zero audit findings. The same export and byte checks passed at
+=a3a8833a20eecd885ddafb3426a4a8b41c0ff2f9=. Verified 71 tracked files,
+content SHA-256 =07d6aa297406f2c535a43338475a91e681f7799d93942d1537ac911362e4e0f4=.
+The standalone =make check= rejected the pre-existing empty =.nojekyll=
+as unexpected metadata. The exporter requires this marker at lines
+772–777. Both 258ea2e and a3a8833 track 71 files. Both have exactly
+67 distributed files, no missing ones and just this one discrepancy
+after accounting for the three metadata files at verification/verify_release.py
+lines 19 and 106–112. This verifier, the distribution list and the empty
+marker (Git blob e69de29) are identical in those commits.
+
+Separately archived the 67 paths listed by verification/distribution-files.txt
+from a3a8833 to a clean cache directory with git archive. Every file
+matched the mirror byte for byte. The extracted distribution passed
+=make check= (46 pages, warning-free, 33 claims and four terminal records).
+This does not clear the standalone inventory failure. No verifier change
+or tag here. Clean mirror, no remote operations.
