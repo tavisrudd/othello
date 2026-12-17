@@ -1,0 +1,17 @@
+#+TITLE: Angular skewness and the limiting barrier, 2026-12-16
+
+Tavis approved the proposed explanation and updates where appropriate.
+Carry forward [[file:../C1811/brief.org][the barrier brief]] and [[file:../C1816/review.org][the correction review]] at 411819610,
+including papers/kuramoto-split-square-barrier/main.pdf. The audience is
+a dynamical systems reader. Show how the exact sine product selects
+a sign in the unsplit square and how a sharp third-moment inequality
+selects the four limiting passes. Distinguish the physical saddle.
+Use the existing proof and add a self-contained calculation in section 4.
+No change to the theorem, abstract, figures or weighted scope.
+
+For skewness-k3 (12472fcca, main.pdf), retain the statistics audience
+and the entire manuscript. Add one related application to the README
+after the density discussion, with the node count and a link. No claim
+about its K3 period in dynamics. Both papers retain their prior author,
+disclosure, license, citation and release metadata. Record affected
+checks, readers and disposition in [[file:report.org][the report]].

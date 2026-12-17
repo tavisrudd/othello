@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1817
+:LANE:     conference-networks
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested both paper updates where appropriate and a portfolio search
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a282b1-a350-74ed-8d40-9ddac27c72d3
+:ADDED: [2026-12-16 Wed 23:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 23:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:41]
+  Note: Section 4, reciprocal README, portfolio and quantum note ready. C1818 owns citation additions before publication.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1817 — Explain angular skewness in kuramoto-split-square-barrier and trace the shared cubic
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a282b1-a350-74ed-8d40-9dd9ffc03b52
+:ADDED: [2026-12-16 Wed 23:30]
+:END:
+
+Explain angular skewness in kuramoto-split-square-barrier and trace the shared cubic
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a282b1-a350-74ed-8d40-9dd8704bea20
+:ADDED: [2026-12-16 Wed 23:30]
+:END:
+
+Prove the angular skewness interpretation, trace the shared nodes and check the paper and local exports.
+
+* DONE Explain angular skewness in kuramoto-split-square-barrier and trace the shared cubic
+:PROPERTIES:
+:ID: org:01a282b1-a350-74ed-8d40-9dd7aa9cc75c
+:ADDED: [2026-12-16 Wed 23:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+
+
+See [[file:brief.org][scope and approval]] and [[file:report.org][results and review]].

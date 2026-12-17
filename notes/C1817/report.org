@@ -1,0 +1,74 @@
+#+title: Angular skewness, conference coupling and portfolio map
+#+date: 2026-12-16
+
+* Findings
+At 3acbd463f, kuramoto-split-square-barrier §4 gives the sine identity
+and a sharp radial proof in the limiting model. Negative skewness is
+extremal for the normalized differences and tends to zero at the
+physical saddles. Confusing those coordinates would reverse the
+interpretation. The two-parameter barrier and the diagrams stand.
+skewness-k3 gets a reciprocal README application. Its proof evaluates
+a global integral and does not depend on a barrier. See [[file:brief.org][brief]].
+
+* Portfolio evidence
+These are partial reads of local sources at 3acbd463f. No external
+priority inference. The identifications below are our comparisons.
+- weighted-sphere-moments/oscillations.tex lines 3–15 gives the
+  quadratic for all critical samples. For four equal weights the
+  negative extrema are the 1+3 splits. At six the 3+3 splits have
+  Morse index two. The four-sample statistic and six-sample zero
+  level serve different roles.
+- conference-noise-metastability/body.tex lines 88–92, 126–145, 159.
+  The intrinsic Gram has diagonal 6 and off diagonal +2. After
+  subtracting the common centroid the Gram is 4I−J. Its double
+  is the cut product 8I−2J. In the K5 edge labels these four
+  rows form a star after orienting label six positive.
+- conference-cut-spectra/conference_cut_spectra.tex lines 260–266,
+  574–587. Symmetric, mixed and alternating degree-three sectors
+  share the balanced Boolean maximizers. Tying coordinates five
+  and six preserves the optima and leaves exactly eight controls.
+- golden-operator/golden_operator.tex lines 1013,1035,1104 and
+  clebsch-passages/sections/05-conference-operator.tex lines 227–235.
+  Centered squaring vanishes exactly at equal squared coordinates,
+  the ten projective balanced signs. Joubert coordinates give the
+  Segre cubic. cubic-theta-notes/segre.tex lines 3–6 and 79–81 use
+  one local smoothing coordinate per node.
+- summary/THREADS.md lines 36–55 and the skewness section identify
+  the Segre generator of the invariant pencil in
+  chordal-conference-reconstruction and icosahedral-cubic-pencil.
+  The pencil's other members are distinct. skewness-distribution
+  uses the complex section at infinity. See C1807 for the smooth
+  genus-four fixed curve, which has no real points.
+
+* Review and disposition
+Verified gpt-6.3-astra from local turn_context.model in each run.
+Sol 01a282b1-b40a-7ae1-b53e-6f5037748748 and Terra
+01a282b1-c973-7750-a210-f534fe706646 were directed comparisons.
+Corrected the initial off-diagonal sign by counting agreements.
+The cold referee 01a282b3-9ddc-7471-b37c-b2998dbc3cb0 on main.tex
+SHA-256 01f92627ccb59ca1f254dc46985c978949242f6c7c01734cd38f662b2ceb437a
+found the local-to-global argument convincing and recommended minor
+revision. The scope and separate statistical application were clear.
+No major comments. Implemented all three suggestions on pp. 5–6,
+giving positivity up to 27/4, persistence before physical scaling
+and the nonzero affine chart. The additional cut computation follows
+by squaring J−I. It was checked separately after the cold read.
+
+* Validation
+Clean make check at source and mirror, changed PDF pp. 5–7 inspected.
+Both disclosures matched, both README accordions checked, summary
+check passed. Public export audit and verify passed. Local mirrors
+52ea506 v0.2.0, 57fbd42 README only and 1970f68 portfolio.
+Downloads v0.2.0 checksums passed. [[file:release.md][Release notes]] include v0.1.1.
+No push, DOI change or publication. [[file:quantum.org][Quantum connection]].
+Further scope and literature review in [[file:../C1818/index.org][C1818]].
+
+* Mystery ledger
+The ej and tt pass settled why the same four signs determine the
+triple 8/9 and why imposing an equality preserves the optical maxima.
+The 15 equal-coordinate sections form a 2-(10,4,2) design. A node
+belongs to six sections by choosing two labels in one of its two
+triples. Two distinct nodes have intersection table with sizes
+2,1,1,2 up to reordering, hence two shared pairs. This counts
+sections, without identifying them with the fifteen planes in the
+Segre cubic. No coefficient identity with the K3 period follows.

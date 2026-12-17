@@ -1,0 +1,44 @@
+#+title: A five-mode realization of the four-node section
+#+date: 2026-12-16
+
+* The previously established link
+Local partial reads at 3acbd463f of C1439/2026-12-11-c1439-conference-unitary.md
+§§1–3 and C1439/2026-12-11-c1439-conference-segre.md §§1,3–4,
+and skewness-k3/real.tex lines 9–19 and 72–104. The five-mode matrices
+are symmetric unitaries in the pure equal-squeezing Gaussian model.
+The signed pentagons index six devices, distinct from the six binary
+ground states. No canonical physical pairing between the two is needed.
+
+* A direct consequence for the split square
+Take a real centered unit vector u on five modes, ω a primitive cube
+root of unity, and A_j=uᵀ U_j u. The hollow symmetric matrix U_j has
+entries 1/2 on pentagon j and ω/2 on its complementary edges. All six
+choices use a common phase convention. These are reduced amplitudes,
+with vacuum, squeezing and occupation normalization removed.
+For b_ik=u_i u_k the column T_j of signs gives
+A_j = (1+ω) Σ b_ik/2 + (1−ω) T_jᵀ b/2.
+Since Tᵀ annihilates the incidence image, the centered vector is
+A−mean(A) = √3 (1−ω) Y(u) in the coordinates of skewness-k3.
+Its squared norm is 3Q. Thus A₅=A₆ is the hyperplane selecting the
+Cayley section. In the chart where the common centered amplitude
+is nonzero, projectively normalizing gives the critical surface.
+No claim about surjectivity on an experimental state space is required.
+
+Use u=(e_i−e_k)/√2. Then A_j=−(U_j)_{ik}. The ten input pairs give
+the ten projective balanced signs by real.tex lines 98–104. Two distinct
+columns have T_jᵀT_l=−2 for j≠l, since TᵀT is 12
+times projection off constants. They agree on exactly four inputs.
+This realizes each saddle label using only two populated input modes.
+Equality here is of complex amplitudes. Intensities on these inputs
+are all 1/4 and cannot distinguish the labels without interference.
+
+* Where the K3 period enters
+For uniform centered unit u, the sphere area is 2π². With
+I=Σ|A_j|² the identity I=3Q+3/8 in C1439 gives exactly
+d=(3√5/8) E[1/(I−3/8)] by the density formula. This integral is
+finite despite the five exceptional projective inputs. The period
+is an average over the full ensemble. At the ten pair inputs
+Q=3/8, a single ordinary value. The nodes do not evaluate d.
+The barrier coefficient has no period in its derivation.
+The four-node certificate and the integral are algebraic consequences,
+not a laboratory protocol or an experimental measurement.
