@@ -191,7 +191,7 @@ for i,plate in enumerate(plates,1):
     thumbs += f'<a href="guides/research-programme/guide.pdf#page={i}"><img src="{src}" loading="lazy" alt="{alt}"></a>'
 page('',banner,f'''<section class="hero"><div>
 <h1>The Hidden Structure <em>of Hard Problems</em></h1>
-{markdown(lead)}<div class="actions"><a href="discover/">Try three experiments →</a>
+{markdown(lead)}<div class="actions"><a href="discover/">Explore interactive demos →</a>
 <a href="papers/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
 <section><h2>The Hidden Structure of Hard Problems</h2>
