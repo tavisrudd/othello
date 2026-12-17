@@ -240,5 +240,35 @@
       "read/index.html": "017819e6e6e7894844adcc823610b5a1fae9cacff1fe1758923661a2bd4a3c18"
     },
     "revision": "4b2349943c4207ce30a872ece8736e66189c5f9c"
+  },
+  "skewness-k3": {
+    "inputs": {
+      "README.md": "f047e7276564a62149869f363ea4fe195337846d649e0abc872b146ca775d905",
+      "bounds.tex": "09d42fbc07ac45128b06ac7864f75301f7ed3dfe716782500341bc7a985abc5f",
+      "cycle-refs.tex": "ed288a105ce5ded16498d6b53d6b0e17fc065b65737f76155cadfbd29b6b1f51",
+      "cycle.tex": "90b0e99dc2e0de9485b827aea36fdf8e504dc5b18b551e28864910ca9bbbc845",
+      "disclosure.tex": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "main.pdf": "2d5aa28e174bac85fbddbd787f4fb1bcc9d4cfbb5299cdff6a32b94b719579a2",
+      "main.tex": "23d1dfdb86fe6e95be4bf19b6bd4dcc760faeb3d4c5e78b40e935ab8e7811acb",
+      "odd-refs.tex": "2d39db3e150efc0b659784891f3ab5b9038c7f0d39f866b08d6547db28485201",
+      "odd.tex": "10105984f3781342412a0af2b915cd7a3b0ddf7dbf0b9b80964458c990d58691",
+      "real-refs.tex": "069d94fa7cbb09d432745d3b9c0037f2e76d8d02ca7ee85d3e396fcdebefa4fe",
+      "real.tex": "2f53bf0df47e5214d688897504d634c986e4b820cc99ed4d5e707c12de614cda",
+      "verification/bound.json": "179beb4212aef756c539a60914b70a32c3e07e1c39d087a0959355ce81c4e139",
+      "verification/bound.py": "46a96516542f805ead5589806b94861083afdce5064f4827b55c865a698ad0da",
+      "verification/evidence.json": "979c9b4bf0ac7729271a07ac6a2032e511ac8e0e67235e3a38091d7e8121461e",
+      "visual_proof/skewness_visual_proof.pdf": "6a207f8ff95bcc5c8290bdb021eb86e03985396f4205baf8ac716972ca65468b"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "952066fd24626fb6046b827d7fdf88924427febbdf60d903ba8ff451b8219233",
+      "proof/index.html": "702914c672ae878ebe9bbf0fe58db7e4a79c3145f412b6eca01f922029539c52",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "566722b4d697659eeb422899158721f286473a4c665403e21ddceb39370fbbb3",
+      "read/desk.css": "3fd0455ab517a54507a462e02b17fc83f71285229b0b8ef0867c4bb9171262ff",
+      "read/desk.js": "237e8d2aff43e4a72305f6251375701682f43a771dbaa7c13779a6d351593830",
+      "read/index.html": "6a01c53c8e2c5780f9fc5677f2e42264f662722933a6e2018a849a670778582c"
+    },
+    "revision": "57fbd423ba50f6bca64b8c84abebe7ed56f01045"
   }
 }
