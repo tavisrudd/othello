@@ -48,6 +48,18 @@ for key, entry in atlas_data['papers'].items():
     assert name not in headlines
     headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
 
+# The catalogue can receive a release before its town appears in the atlas.
+# Keep these explicit so an accidental title mismatch still fails the build.
+pending_atlas = {
+    'The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators': (
+        'Coupled oscillators',
+        'At the critical baseline density the barrier falls as the eighth power of the angular splitting.',
+    ),
+}
+pending_routes = {'paper/' + catalogue.slug(t) + '/' for t in pending_atlas if t not in headlines}
+for title, preview in pending_atlas.items():
+    headlines.setdefault(title, preview)
+
 previews = {}
 paper_titles = {}
 papers = {}
@@ -148,7 +160,7 @@ def diagram():
 
 subjects = catalogue.generate(root, out, page)
 assert not headlines, list(headlines)
-assert {v[3:] for v in atlas_routes.values()} == set(paper_titles)
+assert {v[3:] for v in atlas_routes.values()} | pending_routes == set(paper_titles)
 atlas_routes['ERG'] = '../ergodis/'
 assert atlas_routes == {k: p['url'] for k, p in atlas_data['papers'].items()}
 page('visual-guides', 'Visual Guides', library.index(papers))
