@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1823
+:LANE:     cap
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a visual guide to play, conjecture, methods, outcomes and transfer to C1737.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a28586-c6ef-773c-91c6-174cb1639852
+:ADDED: [2026-12-17 Thu 12:42]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 12:42]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1823 — Illustrate the odd-plane cap game and its quintic connection
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28586-c6ef-773c-91c6-174be4754d2a
+:ADDED: [2026-12-17 Thu 12:42]
+:END:
+
+Illustrate the odd-plane cap game and its quintic connection
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28586-c6ef-773c-91c6-174a963d52a8
+:ADDED: [2026-12-17 Thu 12:42]
+:END:
+
+Private guide under notes/C1823 only. See [[file:plan.org][brief and checks]]. Deliver PDF to Downloads.
+
+* TODO Illustrate the odd-plane cap game and its quintic connection
+:PROPERTIES:
+:ID: org:01a28586-c6ef-773c-91c6-17497a7a373f
+:ADDED: [2026-12-17 Thu 12:42]
+:END:
+
+Build and review [[file:projective-cap-game.pdf][the guide]] from [[file:guide.tex][source]].

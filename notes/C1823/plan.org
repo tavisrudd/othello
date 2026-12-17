@@ -1,0 +1,20 @@
+#+title: C1823 | Reader and plate plan
+Tavis requested a standalone visual guide on 17 December. The reader
+knows projective geometry and number theory, with no private access.
+Can a regular pentad determine who wins, and what does the very same
+orbit force in the quintic quotient? Show the quantifiers behind the
+counterexample and the distinction between local and global cancellation.
+Private working guide. No public game repository or guide URL. Footer
+links to the related published sym5-fano-selmer paper via its repository
+and identifies it as such. Source snapshot 890737e3d. No publication.
+
+| Plate | Input and visible operation | Result and next question | Authority |
+| 1 | triangle, remove secants and add fourth | terminal loss, what about odd q | C80 rules and elementary calculation |
+| 2 | normalize frame, complete five-cycle | count fifths, who can force a reply | C80 unrestricted opening and field invariants |
+| 3 | cover choices with targets | opposite winners, why trust leaves | C80 winning sevenths and C1298 empty plane |
+| 4 | alternate witnesses and all replies, update masks | certificate induction, what changes | C80 why certificate decides |
+| 5 | shared line, reduce 319 | different deadlines, can symmetry explain | C1297 fixed six, C1299 flip, C1300 common line |
+| 6 | follow mirror across two obstruction lines | reach versus force, what transfers | C1301 mirror, C1302 gate |
+| 7 | compare ranks and project directions | isolate an outside block, how does it vanish | sym5-fano-selmer opening, C1737 strict and generators |
+| 8 | group directions into fibres, sum three evaluations | local circuit, can it survive globally | C1737 pentads and explicit matrix calculation |
+| 9 | eliminate two rows and inspect labels | conditions still needed | C1737 pentads and strict |
