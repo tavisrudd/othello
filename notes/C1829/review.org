@@ -1,0 +1,108 @@
+#+title: Visual headings · second ten · 17 December
+#+date: 2026-12-17
+
+* Coverage
+:PROPERTIES:
+:ID: org:01a28642-31c6-7434-a0e3-ec518693a0eb
+:ADDED: [2026-12-17 Thu 16:06]
+:END:
+The [[file:shortlist.org][ranking and rationale]] use the scope approved on the card.
+The changes address ten covers and 58 numbered plates. Preserve the
+manuscripts, existing evidence and reviews, diagrams and body questions.
+The next candidates are in [[file:next-ten.org][the next shortlist]]. No new mathematical
+claim, cold read or reviewer attribution. No remote writes.
+
+* First three and weighted-sphere-moments
+:PROPERTIES:
+:ID: org:01a28642-31c6-7434-a0e3-ec5074085ef0
+:ADDED: [2026-12-17 Thu 16:06]
+:END:
+For the allocation and transvection guides, the unit of comparison
+matters. For leakage and weighted skewness, the order of the correction
+and the distinction between asymptotic and exact statements matter.
+
+- ordered-allocation-tests · The example turns after a failure because a
+  new job can change the optimal choice for an earlier job. The final
+  plate states an unbounded advantage. The family and the fixed lower
+  bound n/4 are supplied in the diagram and text. A generic subtitle
+  avoids repeating the cover title. Keep the README question.
+- transvection-paths · d660705ae. State the basis hypothesis on the
+  membership plate. A cheapest path realizes the valuation in the
+  commutator. Odd primes remove the lifting obstruction. The last
+  comparison concerns finite group orders at two. Mirror 3c4bdc5.
+- transversal-leakage-cost · fa796d96a. The gate is exact at the endpoint.
+  The mean-minimizing limit forces a peak of 2 in the chosen units,
+  against the best possible π/2, hence the factor 4/π. The grid
+  spacing first appears in the fourth-order difference from the
+  smooth bound. Without a peak cap the separate minimum-mean expansion
+  uses the correction −11w²/12. Mirror a85f5fe.
+- weighted-sphere-moments · 2931ba8b1. A leading term can cancel at a
+  shared height without removing the singularity. The smoothness and
+  differential-order conclusions on 05–06 refer to the five-lab
+  example. Plate 07 takes n as known. Mirror 7024f9d.
+
+The four guides use pinned manuscript-pdf environments. Ran the guide
+and render targets in update and compare modes for ordered-allocation-tests
+and weighted-sphere-moments, and guide-update and guide-check for
+transvection-paths and transversal-leakage-cost. Checked the four
+manuscripts with make check. Verified 24 pages in colour and grayscale,
+metadata, numbering, URLs, all 40 panel labels and README accordions.
+Compared sources outside titles, headings and the allocation subtitle.
+Existing disclosures match approved text after whitespace normalization.
+
+* Other six
+:PROPERTIES:
+:ID: org:01a28642-31c6-7434-a0e3-ec4fab79a7fc
+:ADDED: [2026-12-17 Thu 16:06]
+:END:
+See [[file:sol.org][field and sign checks]] and [[file:terra.org][attention, grids and code repair]].
+The edit-robust-summaries main tree includes private work from C1768.
+Its prior release at 5a0a01140 reproduced the previous mirror manifest
+exactly. Branch release-c1829-grid, bddafe220, applies only the 11
+guide files from a644f87a6 to that public revision. Audit clean.
+Local 44743d5 passed make check and the 26-file export verifier.
+The only additional changed files were the two exporter records.
+No change to the formal development or its release status.
+
+* Catalogue
+:PROPERTIES:
+:ID: org:01a28642-31c5-72e1-a5e3-ab30455790bc
+:ADDED: [2026-12-17 Thu 16:06]
+:END:
+The ten title links in 587d90449 match the PDF metadata. The summary
+mirror fda8afe matches GUIDES.md byte for byte. check_summary.py passed.
+No incidental mathematical findings.
+
+* Final mirror comparison
+:PROPERTIES:
+:ID: org:01a28643-43e5-73a3-8c9b-6b5da842228c
+:ADDED: [2026-12-17 Thu 16:08]
+:END:
+Compared the page count and dimensions with d966599da. All ten guide
+PDFs agree byte for byte with the local mirrors. The clean mirror
+checks for the first three and weighted-sphere-moments included
+make check and the separate leakage guide-check. Ordered-allocation-tests
+authority 1d8b5dc27 includes only the guide changes. The public base
+fddbac3d4 reproduced the existing manifest exactly. To avoid exporting
+unreleased Lean work, release-c1829-allocation at 38abafbfa applies
+only the six guide files there. Its audit and the 19-file verification
+of mirror e0db7db passed.
+
+The compositional-recovery standalone verifier rejects the exporter’s
+empty .nojekyll. This pre-existing mismatch is documented in [[file:terra.org][the checks]].
+All 67 distribution files are tracked. The other four paths are exactly
+.gitignore, PROVENANCE.md, export-manifest.json and the zero-byte regular
+.nojekyll. No local tag pending permission to adjust the verifier.
+
+| Guide | Revised cover | Plates | Local revision |
+|-------+---------------+--------+----------------|
+| =ordered-allocation-tests= | Adaptive search in two-resource allocation | 3 | =v0.2.1= |
+| =transvection-paths= | Path costs in groups generated by powers of transvections | 4 | =v0.3.1= |
+| =transversal-leakage-cost= | Mean and peak leakage of transversal logical gates | 6 | =v0.3.1= |
+| =attention-subset-cost= | Original pairs for softmax attention offline and in a stream | 6 | =v0.1.2= |
+| =odd-symmetric-nonvanishing= | One field sequence for nonzero central values of odd symmetric powers | 7 | =v0.3.1= |
+| =paired-division-fields= | Intersections of division fields for paired branch points | 4 | =v0.3.1= |
+| =projective-nine-signs= | Square classes constrain signs over projective 9-division fields | 5 | =v0.1.2= |
+| =edit-robust-summaries= | Space for grid queries after score updates | 8 | =v0.1.2= |
+| =compositional-recovery= | Repair costs in concatenated codes | 8 | =untagged= |
+| =weighted-sphere-moments= | Singularities in the density of weighted sample skewness | 7 | =v0.1.4= |

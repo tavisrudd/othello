@@ -49,3 +49,9 @@ No research changes. Keep private sources private. Baseline d966599da.
 Check mathematical scope against each plate and shorten uncertain
 claims. Validate cover and heading fit, colour and grayscale, numbering,
 metadata, links, accordions and local mirror parity. Record the results.
+
+[[file:review.org][Updated covers, checks and mirror disposition]] · [[file:sol.org][Field and sign checks]] ·
+[[file:terra.org][Attention, grids and repairs]] · [[file:next-ten.org][Next ten recommendations]].
+All guide edits complete. The compositional-recovery standalone
+inventory gate alone remains open, pending Tavis's approval to check
+the empty Pages marker as exporter metadata.
