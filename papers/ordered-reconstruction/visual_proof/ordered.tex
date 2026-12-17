@@ -86,7 +86,7 @@ How much can you promise all three?
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{THE PATH}{Each path gives a lower bound on the worst error}
+\plate{1}{THE PATH}{Each increasing path bounds the worst-case error from below}
 {A hidden setting changes the target distribution. Your observation has the same law at every setting, so you must offer one law to all.}
 \begin{panel}
 \sub{Follow a single height}{local argument}
@@ -145,7 +145,7 @@ is at most $k\lambda$.
   \fi
   \node at (2.75+2.6*\i,#1+.32){$\h$};}}
 \newcommand{\counthead}{\foreach \i in {0,1,2,3}\node at (2.75+2.6*\i,5){$\i$};\node at (1,5){$p$};}
-\plate{2}{THE LOWER BOUND}{Adding the fair bias raises the lower bound to $7/12$}
+\plate{2}{THE LOWER BOUND}{For three signs, adding $p=1/2$ raises the lower bound to $7/12$}
 {Three independent signs have the same chance $p$ of being positive. All three signs were erased. What distribution should replace them?}
 \begin{panel}
 \sub{First try the two extremes}{exact example}
