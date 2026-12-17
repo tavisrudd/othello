@@ -839,10 +839,10 @@
       "coverage": "absent",
       "declarations": [],
       "objects": "Normalized fifth symmetric power over an imaginary quadratic field M.",
-      "hypotheses": "Non-CM elliptic curve over the rationals, good at 29 with full mod-29 image, M unramified at 29, both central values nonzero.",
-      "conclusion": "The rational and integral Bloch–Kato groups over M at 29 vanish.",
+      "hypotheses": "Non-CM elliptic curve over the rationals, good at ℓ with full mod-ℓ image, ℓ ≥ 29, ℓ − 1 divisible by a prime ≥ 7, (ℓ − 1)/gcd(ℓ − 1, 10) > 7, M unramified at ℓ, both central values nonzero.",
+      "conclusion": "The rational and integral Bloch–Kato groups over M at ℓ vanish.",
       "cautions": "No vanishing claim for the torsion quotient. The cyclic extension and weight comparisons are external to Lean. See lean/verification/README.md for PrimitiveRestriction.survives and QuadraticSigns.vanish_of_two_restrictions. The scalar action, arithmetic comparisons, vanishing of both source groups and lattice injection require separate proofs.",
-      "statement_digest": "72c660742625512004391d6781901b159f540d27f68e758b6958730fd912d23a"
+      "statement_digest": "4a272e6f7e29a0baf95bb362eb3304ebb2966fdfeb8cee113ad771802837c9b1"
     }
   ],
   "machinery": [
@@ -1003,52 +1003,52 @@
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Restriction.fixed",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–75. A cocycle vanishing on a normal subgroup takes values fixed by it.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. A cocycle vanishing on a normal subgroup takes values fixed by it.",
       "terminal_digest": "e4eadd7cf39f123e4ae1d305f89b0598e3f4687d38f0452cf5ee19e54143fa45"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Restriction.correct",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–75. The same correcting vector works globally when the subgroup fixes only zero.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. The same correcting vector works globally when the subgroup fixes only zero.",
       "terminal_digest": "c3a124cacad8742272f792930f0ce0a5ddd07b230b4ec573f56cd7f0250fcbf5"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Restriction.injective",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–75. Injectivity of the abstract first cohomology restriction under the fixed vector hypothesis.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. Injectivity of the abstract first cohomology restriction under the fixed vector hypothesis.",
       "terminal_digest": "3e3d0bb6095a903c898f636fdd11d69ef83d04a3fef8e76e4ab5d530ebcae25a"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.zero",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74. A self-negative element killed by an odd integer is zero.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. A self-negative element killed by an odd integer is zero.",
       "terminal_digest": "cf62c8017cd0eada738eb8e3a18f33f65fb7ef006188c4cd826b9e57b2739410"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.injective",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–76. Restriction for modules killed by 29^n given an element acting by negation in the normal subgroup.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. Restriction for modules killed by 29^n given an element acting by negation in the normal subgroup.",
       "terminal_digest": "ecc774ad969cd9778e3ff062877d64de15a4f65c06343468669edf93409243cf"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.OddTorsion.index_kills",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–76. Multiplication by 58 kills a class annihilated by 29.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. Multiplication by 58 kills a class annihilated by 29.",
       "terminal_digest": "9b0d2fe39870ac16c613bb5031edaebf2f1ee416b18692ee766b1ccf8dec3d5f"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.TrivialRestriction.kernel",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:74–75. Counterexample for a trivial action with nonzero invariants.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. Counterexample for a trivial action with nonzero invariants.",
       "terminal_digest": "df1b593677a8f90f07742baa3e4fda88f6627e604416f0e4e41c23806e7c1c09"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrimitiveCorrection.exists_primitive",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:69–73. Compactness gives a maximal correction depth and continuous division for a nonprincipal integral cocycle.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. Compactness gives a maximal correction depth and continuous division for a nonprincipal integral cocycle.",
       "terminal_digest": "493a52340a09edb2862d2448942297542ba0d07082a35bd9ea13f5cb36a1c9ed"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.QuadraticSigns.vanish_of_two_restrictions",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:227–238. Projectors give vanishing assuming both eigenspaces are covered by zero groups and the lattice map is injective.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, Both eigenspaces. Projectors give vanishing assuming both eigenspaces are covered by zero groups and the lattice map is injective.",
       "terminal_digest": "9fb1e80f1a18ee43d966fbc8d88abaf23532d11335b3479e6f3aa5d638ef82dd"
     },
     {
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives",
-      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:67–76. A supplied integral nonprincipal cocycle yields a continuous primitive representative with nonzero restricted reduction given an equivariant quotient and scalar action.",
+      "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex, The auxiliary field at ℓ = 29. A supplied integral nonprincipal cocycle yields a continuous primitive representative with nonzero restricted reduction given an equivariant quotient and scalar action.",
       "terminal_digest": "a46cdff41b3c129627dced05f80415df6d224ef5ba5a2badac0e73ddc22b5ae7"
     },
     {

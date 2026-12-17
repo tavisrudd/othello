@@ -107,7 +107,7 @@ descent remain separate. The full proposition retains its absent status.
 
 Read `PrimitiveRestriction.survives` under
 `TavisRudd.Papers.Sym5FanoSelmer` alongside
-`sections/06f-transfer.tex`, lines 67–76. Start with a continuous
+`sections/06f-transfer.tex`, “The auxiliary field” at ℓ = 29. Start with a continuous
 integral cocycle which is not principal. Scaling a rational class
 into the lattice is an earlier arithmetic step. The integral maps
 ρ(g) are additive and continuous, with continuous orbit maps. Of the
@@ -144,7 +144,7 @@ kernel acts trivially, though that lemma needs only vanishing of the
 cocycle there. Here H has zero fixed module.
 The packages remain independent.
 
-For lines 227–238, `QuadraticSigns.vanish_of_two_restrictions` uses
+For “Both eigenspaces”, `QuadraticSigns.vanish_of_two_restrictions` uses
 the projectors (1 ± σ)/2. It suffices that each eigenspace is covered
 by the image of the corresponding vanishing group. The conclusion for
 a lattice requires an injective map. The Galois image, twisting and
@@ -361,7 +361,7 @@ factorization, holomorphy, reflection and numerical bounds also need
 independent justification for the paper's functions.
 
 The direct argument uses one class. The split pair at 29 gives no
-upper bound. The separate quadratic transfer uses degree 58, which
+upper bound. At ℓ = 29 the quadratic transfer uses degree 58, which
 is zero modulo 29. Its primitivity argument uses residual invariants
 and a corrected class. It cannot use the degree-four calculation
 by changing the multiplier.
