@@ -1,0 +1,179 @@
+#+TITLE: Mathematical referee report on kuramoto-split-square-barrier
+#+DATE: 2026-12-16
+
+* Source and coverage
+
+I read main.tex in full at 187760265a868c6971ba37af6ac40447f064c623
+and spot-checked the text of the six-page main.pdf against the source.
+This was an independent cold reading without a charter, revisions or
+other reports. Session environment CODEX_THREAD_ID was
+01a282a7-8c02-7432-971f-2d306c71d51c. Model identity unverified here.
+No model-specific review gate is claimed. My first pass missed the
+two discrepancies below and recommended acceptance. I changed the
+recommendation after the commissioning agent prompted a direct
+comparison with (A2) and (A3). The recheck is part of this report,
+not a fresh independent reading.
+
+* Summary and contribution
+
+The title and abstract address readers studying energy landscapes of
+coupled oscillators. What is the least peak energy needed to leave a
+stable split square and reach synchrony? The definition on page 1 allows
+arbitrary continuous paths of the seven phases modulo common rotation.
+Theorem thm:barrier gives a two-parameter asymptotic equivalent for both
+that cost and the cost of reaching any strictly lower energy. In
+particular the endpoint costs order s^8. The abstract identifies three
+rotations. The completed square immediately after the theorem explains
+why the third matters even though only two soften at the endpoint.
+The paragraph before Section 2 sets the limits on interpreting the result.
+
+* Significance and scope
+
+Stiffness alone gives no escape height. A third rotation can reduce
+the energy through its cubic interaction with the first two. The paper
+finds the resulting barrier constant and then proves that no additional
+leading cost intervenes on the way to synchrony. The latter is the part
+that makes this useful as a result about the full landscape. The
+specialization to one corrected weighted branch is substantial, and its identification
+needs correction as detailed below. Paths
+that break individual clusters apart in a finite graph and noisy exit
+times lie outside the theorem. The comparison with earlier local
+stiffness estimates is fair. I did not undertake a priority search.
+
+* Correctness and evidence
+
+** Branch and quadratic energy
+
+I compared the first-order entries, thinning constant, path and
+endpoint stiffness account with O'Keeffe, arXiv:2610.21271v2,
+Appendix A, especially (I1)–(I4), (A2), Lemma 3 and its remark.
+Cached PDF SHA-256
+700680b07fed00a3265812718759390572b4c6311b2540bf5367cca2f8a613cb.
+The six path columns are a tree incidence basis with nonvanishing
+weights throughout a neighbourhood. At first order the difference
+between incoming and outgoing density changes at A cancels the
+within-pair sine by the displayed ±2 terms. At B the corresponding
+difference uses g+j=2ω. Reflection and total balance give C and W.
+Thus the analytic correction starts at order two even as t goes to
+zero. No endpoint interval computation from the source is needed.
+
+The half-separation variable has unit difference between the two
+halves per unit change, giving the stated a² breathing Hessian.
+At s=0 equal neighbour totals eliminate the breathing gradient at
+fixed rotation. Uniform local convexity therefore justifies eliminating
+these three coordinates. I get the same cross term −2ζ·b in the
+scaled Hessian by summing pℓ times half differences. The AB coefficient
+of d₀² is (ω−1)g+(ω+1)j=U₀ and the WA coefficient is
+g−j+4=2(2+ω²)−U₀, differing from the printed Hessian. With
+this correction, subtracting |b|² and halving gives the three
+listed diagonal coefficients. In particular α+ρ=ω(1−q) and
+α−ρ=ω(1−q)−2ρ, consistent with both endpoint cancellations and
+the signs of the t derivatives.
+
+The second-order forcing is invariant under half exchange because
+the adjacent sine at quadrature has zero linear term. The corrected
+edge set shares this invariance. Uniqueness suffices even though p′
+breaks the symmetry. The surviving AB coefficients from g,j alone
+are [−(ω−1)g+(ω+1)j]/2 and [(ω−1)g+(ω+1)j]/2. Uniform thinning
+adds −2κ and −2ωκ. On z=0 the A,C components of b are
+(α+ρ)x ± (α−ρ)y and its B component is 2βx. This gives exactly
+A_s and B_s, including the Taylor factor. The displayed bounds
+suffice for positivity.
+
+** The minimax argument
+
+The signed cubic from the four sine terms is 8ρa²xyz.
+With τ=s+t the three rotation scales are s²√τ, s²√τ, s²τ
+up to bounded positive factors. D is comparable to s⁶τ².
+The mixed quadratic error costs O(√τ) after normalization, as
+does the cubic error. The quartic costs O(s²). Analytic Taylor
+remainders give these bounds through two scaled derivatives on
+compact sets. The transverse Taylor integral gives |R|²/2.
+The compact region really bounds w because |uv|≤1 there.
+The limiting energy separates every point except the origin from
+zero locally, and the exact origin is stationary with uniformly
+positive scaled Hessian nearby. Together these facts exclude a
+lower target inside, including one arbitrarily near the origin.
+The shrinking region embeds in the quotient chart, so winding
+around the torus cannot avoid its boundary.
+
+The upper bound does not extend compact convergence to a growing
+interval. On the diagonal |z|/|(x,y)| is O(√τ λ), bounded up to
+λ=τ^(−1/2). Substitution gives the three error orders stated at
+lines 187–191. At the end all three coordinates have magnitude
+comparable to s² and the negative margin is comparable to s⁶.
+Dilation preserves the sign after division by radius cubed, since
+the exact positive quadratic then decreases and the Taylor tail
+is uniformly O(δ). The compact octant interpolation and the
+O(s²δ²) breathing adjustment preserve a fixed negative margin
+for sufficiently small τ at fixed δ. At π/2 the four differences
+are congruent modulo 2π and exactly undo the quarter-turn offsets.
+The final small adjustment is justified by the strict limiting
+energy gap at synchrony. This proves the match uniformly, including
+t=0 and s much smaller than t.
+
+** Geometry and imported background
+
+I checked the determinant, convex component, saddle eigenvalues,
+and homogeneous sum of cubes directly. The nonsingular Hessians
+suffice for local persistence. The text correctly leaves finite-s
+height equality open. I checked the sharp threshold attribution
+against the abstract at https://arxiv.org/abs/2612.25900 only.
+I did not audit its proof, the historical citations, or the indexing
+of the external binary array. None enters the barrier estimate.
+The estimate is analytic and requires no computational certificate.
+
+* Exposition and organization
+
+The early completed square gives the reader the lower bound and
+the candidate path in one display. The move from a bounded scaled
+path to a growing interval, then to ordinary fixed radius, is
+particularly well organized. Placing the projective interpretation
+last keeps the proof accessible to the dynamics audience.
+
+* Major comments
+
+R1 (blocking as printed, lines 117–131). The coefficient of
+d₂²+d₃² is given as 4(2+ω²)−U₀. In (A2) it is E/2−u with
+E=4(2+ω²). Directly, the WA differences in σ are +1 and −1.
+Multiplying the two derivatives by ρ and subtracting gives
+g−j+4=2(2+ω²)−U₀. Reflection gives CW. The printed form adds
+P₀[(x²)+(y−z)²] to the quadratic energy after division by two.
+It cannot yield the claimed soft modes. Replace 4 by 2 locally.
+The subsequent diagonal coefficients already use the right value.
+
+R2 (blocking for the named family, lines 45, 74–85, 131). The
+first-order entries have the cited pattern, but O'Keeffe fixes
+u=u₁₃(q,ω) in Appendix A. Expanding (A3) and the printed U₀ gives
+
+  2(u₁₃−U₀) = (1+q)²ω²−q²−6q−1.
+
+This vanishes at q_* and has derivative 2(1+q_*)ω²−2q_*−6
+there, strictly negative by the quoted intervals. The difference
+changes densities even off the correction path, e.g. A_+ B_−.
+Thus the stated identification fails for small t>0. For the cited
+family take u₁₃ throughout. With the corrected R1 coefficient the
+mixed term of the reduced quadratic is
+[2(2u−P₀)−2(α²−ρ²)]yz = 4(u−U₀)yz.
+Replace the claim of exact cancellation with this O(t)yz term.
+It is covered by the τ|z||ξ| bound in eq:expand. The two diagonal
+t derivatives stay unchanged, and u₁₃ and U₀ agree where the
+s derivatives are evaluated. First-order balance is unchanged
+because g+j=2ω independently of u. This repairs the cited-family
+claim without changing D or the minimax argument.
+
+* Minor comments
+
+R3 (preference, lines 117–126). Pair the WA check above with
+the identity (ω−1)g+(ω+1)j=u for AB if space allows. This
+is routine algebra.
+
+* Editorial recommendation
+
+Substantive revision before acceptance. The printed Hessian and
+identification of the cited family both require correction. I see
+no need for a new minimax proof. The precise two-parameter
+coefficient, unrestricted local obstruction and continuation to the
+global target support a focused contribution for a specialist journal.
+The optional geometric comparison carries no mathematical dependency
+for this recommendation.

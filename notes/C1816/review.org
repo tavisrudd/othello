@@ -1,0 +1,40 @@
+#+TITLE: Post-release review of kuramoto-split-square-barrier v0.1.0
+#+DATE: 2026-12-16
+
+* Decision
+Recommend publishing v0.1.1 before further circulation. The [[file:../C1811/brief.org][approved scope]]
+remains the weighted seven-cluster barrier. No claim about the global
+connectivity threshold follows. See [[file:release.md][release text]].
+
+* Evidence and disposition
+The first passes missed two errors. Direct comparison of the edge
+calculation with [[https://arxiv.org/pdf/2610.21271v2#page=10][O'Keeffe, Appendix A, (A2) and (A3)]] led to a prompted
+recheck. The [[file:referee.org][technical report]] includes that follow-up. Both blocking
+comments and R3 are resolved in 411819610. Section 2 derives the AB
+and WA factors and separates the two parameters. Section 3 covers
+the remaining mixed term. The [[file:reader.org][editorial read]] recommended acceptance.
+README now distinguishes continuation below the initial energy from
+monotone descent. Defer optional scale motivation, plate 1 link law
+and navigation changes to a future exposition pass. The guide and
+the theorem remain unchanged.
+
+Run records verified via turn_context.model, all gpt-6.3-astra.
+- Technical cold read and subsequent directed recheck 01a282a7-8c02-7432-971f-2d306c71d51c.
+- Editorial cold read 01a282a7-a2c8-72a1-9162-a2931911e21b.
+- Directed algebra check 01a282aa-4f76-7261-9d95-1f2e5622b20a confirmed
+  the correction and derivatives. Neither directed check counts as a cold read.
+
+* Mystery ledger
+The ej and tt check asked why the parameter mismatch leaves the sharp
+coefficient unchanged. The choices agree at the endpoint and give the
+same diagonal derivatives. Eliminating the stiff coordinate costs
+O(t²) in the soft quadratic after factoring out s², smaller than its
+order s+t uniformly. Equation (2) covers the mixed term even before
+elimination. This settles the issue. No incidental lead remains.
+
+* Validation
+Both clean make check runs passed. Disclosure comparisons, summary,
+accordion, export audit and verification passed. All 15 source files
+match the mirror byte for byte. Local v0.1.1 is 46b63f1, v0.1.0 remains
+fefe8ea. The Downloads release directory passed SHA-256 checks.
+Publication remains with Tavis.

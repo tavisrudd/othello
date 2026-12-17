@@ -25,6 +25,7 @@
 - [2026-12-16 Wed 23:14] [[file:../C1814/index.org][C1814]] — Separate manuscript and guide reads, direct headings, follow-up checks and README disposition in disposition.org.
 - [2026-12-16 Wed 23:14] [[file:../C1813/index.org][C1813]] — Source 187760265, local mirror fefe8ea with v0.1.0, portfolio d41d4b4. See export.org.
 - [2026-12-16 Wed 23:20] [[file:../C1815/index.org][C1815]] — Concept 25317096 and first release 25317097 verified on Zenodo. README and summary synchronized locally.
+- [2026-12-16 Wed 23:26] [[file:../C1816/index.org][C1816]] — Two Section 2 corrections verified. Local v0.1.1 ready at 46b63f1 with release notes.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks

@@ -1,0 +1,119 @@
+#+title: C1816 independent literary referee report for kuramoto-split-square-barrier
+
+* Cold inference, summary and contribution
+The guide alone led me to expect a result for readers of coupled oscillator
+dynamics comfortable with local energy expansions. How expensive is the
+cheapest continuous route from a stable split square to synchrony? The
+two easiest collective rotations cannot exploit the cubic alone. Allowing
+a third rotation to adjust gives a negative quartic and four possible
+passes. A circle obstructs every escape, and a diagonal reaches the bound.
+The memorable consequence is that reaching synchrony costs the same at
+leading order as getting below the initial energy, even when the barrier
+shrinks as the eighth power. The guide assigns control of the other
+directions and the transition to a macroscopic path to the paper.
+
+The paper makes precise the infimum over paths, the weighted path-corrected
+branch, independent motion of the seven phases modulo rotation, the joint
+limit s > 0, t ≥ 0, s+t → 0, and the full coefficient. No general degree
+law, stochastic transition time, or finite-s equality of saddle heights
+follows. I inferred no specific target journal. Charter comparison is
+unavailable by design.
+
+* Significance and scope
+A calculation of local stiffness alone would leave both the escape height
+and the destination uncertain. The theorem resolves both for a particular
+family near the connectivity threshold. Its value to a nonlinear dynamics
+reader lies in watching a local degeneracy determine a global path cost.
+The short specialist article format suits the result. The connection to
+the Segre cubic is attractive secondary geometry.
+
+* Correctness and confidence
+I found no apparent internal proof gap requiring referral. The circle
+argument alone leaves open departures in the stiff and separation
+directions. Section 3 closes those exits with the Q face of a compact
+region and uses the positive Hessian at the stationary origin where
+uniform convergence of values alone would fail. The extension beyond
+bounded scaled variables explicitly returns to (2), obtains a negative
+margin after division by the cube of the physical radius, and uses it
+during the change of direction. Compactness away from zero is essential
+to the final sine argument. The guide correctly distinguishes the
+normalized sign table from physical displacements.
+
+This is a literary assessment of the internal reasoning. I did not audit
+external imports, priority, or each coefficient independently. Specialist
+confidence is high in the route through §3, conditional on §2. An adjacent
+reader can follow the circle and diagonal unaided, but is likely to lose
+the reason for the exponents.
+
+* Exposition and organization
+Protect the single-corner experiment, the sentence about losing the cubic
+by holding the third rotation fixed, the completed square immediately
+after the theorem, and the compact-region proof. Keep the separate
+paragraph explaining exactly why the splitting derivative matters at the
+endpoint. The diagram pair on plate 3 shows both halves of a minimax
+argument at once. Plate 4's highlighted columns make the passage from
+four exceptional entries to four partitions easy to reconstruct. Plate 5
+makes the coincidence of the centres visible despite the winding of C.
+I saw no obstructed labels or consequential clipping in the renders.
+
+Scores use 7 for good specialist writing and 9 for exceptional writing.
+
+| Dimension | Score | Evidence |
+|-----------+-------+----------|
+| Structure | 9 | Exact result on page one, optional geometry after proof |
+| Spine | 9 | Third rotation, escape, continuation stay connected |
+| Clarity | 8 | Strong compact-region argument, abrupt rescaling |
+| Elegance | 9 | One identity explains the pass and the square |
+| Precision of expression | 8 | Explicit targets, slight ambiguity about descent in README |
+| Surprise and delight | 9 | The stronger rotation enables the cheaper route |
+| Rhythm | 8 | Dense page two relieved by purposeful proof headings |
+| Economy | 9 | No repeated audit or literature detour |
+
+* Major comments
+No major revision required. The highest-value optional change is a
+motivation for the change of scale in §3, between (2) and the substitution.
+The exact substitution checks out by insertion. Plate 5 counts powers
+after the physical sizes are supplied. Neither tells a first reader how
+to guess them. At comparable soft amplitudes X, optimizing the stiff
+quadratic plus cubic gives z of order X²/s² in magnitude and a gain of
+order X⁴/s². Balancing against s²(s+t)X² yields X of order s²√(s+t).
+This would explain the endpoint exponent before the exact normalization.
+Keep this heuristic separate from the all-path lower bound. Comparable
+amplitudes are a guide to the test path, never a restriction on competitors.
+
+* Minor comments
+1. README, “continues the descent to synchrony”. The proof permits small
+   rises below the initial energy, especially while changing directions.
+   Specify continuation below the starting energy after the initial
+   descent. This preserves the distinction between a path and a trajectory.
+2. Plate 1, left. Readers unfamiliar with Kuramoto energy must infer the
+   link law from two signed increments. Identifying the per-unit energy
+   as minus cosine would make the cancellation and later sine formula
+   accessible at negligible cost. Retain the equal-weight condition.
+3. Plate 4 interrupts the route from the diagonal to synchrony. For readers
+   pursuing the barrier alone, a pointer from plate 3 to plate 5 would
+   allow the same reading order as the paper without renumbering plates.
+   The README already provides this route.
+
+* Opening and recommendation
+Keep the existing opening architecture. The experiment establishes the
+degeneracy, the split state poses the question, and the path-height
+definition makes the theorem readable on page one. Preserve the brief
+mechanism immediately following it. Moving the branch formulas ahead
+of the theorem would obscure the question.
+
+I recommend acceptance on editorial grounds. The result is focused, the
+global step earns its place, and the proof distinguishes its geometric
+model from the actual network. The few changes above are optional polish
+for a future revision. No further editorial pass is necessary for this
+version.
+
+* Coverage and provenance
+Inspected papers/kuramoto-split-square-barrier at
+f9fc07725c24ce9afa711ba6a39dc431416cb64d, clean on the inspected paths.
+Read visual_proof/guide.pdf cover and all five plates first, then main.tex,
+all six rendered pages of main.pdf, and README.md source. No live browser
+or external link validation. Cold literary role under
+notes/editorial/prompts/02-literary-referee.md. Run thread
+01a282a7-a2c8-72a1-9162-a2931911e21b, task /root/terra_reader.
+Model identity unverified. This report gives no model-specific clearance.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1816
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests another review after Zenodo release
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 23:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:26]
+  Note: Two Section 2 corrections verified. Local v0.1.1 ready at 46b63f1 with release notes.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
@@ -35,10 +39,15 @@ Independent post-release review of kuramoto-split-square-barrier v0.1.0
 
 Review the published version, record findings independently and fix confirmed transcription errors under papers/kuramoto-split-square-barrier. Standard local mirror only.
 
-* TODO Independent post-release review of kuramoto-split-square-barrier v0.1.0
+* DONE Independent post-release review of kuramoto-split-square-barrier v0.1.0
 :PROPERTIES:
 :ID: org:01a282a7-5ab4-73e1-940c-550494d6988c
 :ADDED: [2026-12-16 Wed 23:18]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:26] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
 
 See [[file:review.org][disposition]] and [[file:../C1811/brief.org][approved scope]].
