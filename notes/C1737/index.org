@@ -118,3 +118,7 @@ Next check saturation at 2 and 11 for cheaper congruences.
 [[file:saturation.org][Exact saturation at 2 and 11]]. Uniform divisibility is
 accounted for. Next test individual place constraints for
 a favorable norm saving relative to their lattice index.
+
+[[file:places.org][Individual valuations and the second leading pair at 29]].
+Next compare the two 29-adic choices on matched 71 and 13
+inputs, including private support after projection.

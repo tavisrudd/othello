@@ -192,3 +192,23 @@ further primes. The bundled replay regenerates all norms.
   untested. Compare their index cost with the norm removed
   before another height search. No strict ordinary upper
   bound or incidental discovery arose.
+
+** Mystery ledger after ej and tt on individual places
+:PROPERTIES:
+:ID: org:01a28581-31a5-708c-9a90-8e6408cbe9b4
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+- Settled. [[file:places.org][Individual valuations and a second local pair]].
+  The 616-bit case comes from one exceptional dyadic prime.
+  Its six surviving directions are shifts of 1+x+x²+x⁵.
+  A second division gives the sharp 728 ceiling. Neither
+  jump pays under the isotropic estimate. Sol identified
+  the smooth pair at 11, confirmed by the residue replay.
+- Settled (ej). Terra's two congruences at 29 preserve L₅₇
+  via the next two leading terms. The fifth logarithm term
+  cannot interfere because the chord has no linear term.
+- Open (tt). Does the predicted factor 29⁶ survive reduction
+  and selection with the mixed 71 target and cancellation at
+  13? Compare matched searches and private support. The
+  constraints alone leave the ordinary class bound open.
+  These were targeted checks. No incidental lead to log.

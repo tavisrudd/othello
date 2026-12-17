@@ -1,0 +1,177 @@
+#+title: C1737 | Individual prime constraints in the saturated trace lattice
+#+date: 2026-12-17
+
+* The exact dyadic norm exponent
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f31f050e508
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+Use the saturated coordinates b,c of [[file:saturation.org][the uniform calculation]] and
+remove the common power of 2. Put W equal to the span over F₂ of
+the first six shifts of the bit polynomial 1+x+x²+x⁵, starting
+with shift zero, in the first eleven odd coordinates. Its pivots
+are 5 through 10. Then v₂ of the absolute norm is
+
+- 0 if c is nonzero modulo 2,
+- 560 if c is even and b modulo 2 lies outside W,
+- 616 if b modulo 2 belongs to W and c is even but not in 4Z¹⁴,
+- 728 if b modulo 2 belongs to W and c belongs to 4Z¹⁴.
+
+In the last two cases primitivity requires b nonzero modulo 2.
+In particular a nonzero half class precludes both improvements.
+For an attaining example for the last row take the unshifted
+polynomial and c=0. This is a local statement without detector
+constraints.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f30a1f27381
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+By [[file:half.org][the inertia calculation]] there are five primes with e=6 and
+f=28. Indeed the square of Frobenius acts by a scalar of
+order 28 with fourteenth power −1 in inertia. The cycles in
+the quotient by sign already have length 28. Fix a primitive
+root ζ. The 840 points R label all embeddings, since the
+diagonal action on pairs acts freely on the second entry.
+On the good fibre the 420 abscissas therefore account for
+84 per prime, as sign belongs to inertia.
+
+Use the same normalized rows as in saturation.org, now summing
+with weights ζ^(d·2^(19i)) for odd and ζ^(d·2^(19i))−1 for even.
+The field F₂[ζ] has degree 28. At all 420 roots the even leading
+matrix has rank 14. The saturated odd leading matrix has rank 14
+at 336 roots. At the remaining 84 its kernel is W. These statements
+are constant on a prime because they express inequalities on
+valuations of rational linear combinations. Thus the exceptional
+roots constitute exactly one prime.
+
+At that prime adjoin halves of the six kernel combinations.
+They involve only original odd columns and have even coefficient
+sum. Consequently the constant slope correction vanishes modulo
+λ⁴ before halving, just as in saturation.org. The normalized
+unramified sums vanish modulo 2 there and can be divided by 2.
+After adjoining these six divided rows the leading rank returns
+to 14. The local enlarged lattice has index 2⁶ over the old
+one in the sense of extension, since W has dimension six.
+A primitive odd input reducing into W has valuation exactly
+1+2/3 there. Indeed its half belongs to the enlargement and
+is primitive in it since twice the enlargement lies in the
+original lattice. In a basis of the enlargement the leading
+map is injective modulo 2 by the rank test.
+
+Even valuations are integers, so they cannot cancel these
+fractional odd valuations. Multiplying the minimum at each
+place by 168 and adding proves the table. Beyond the 560 row,
+the first jump costs eight more binary equations and the next
+fourteen more. In the isotropic height estimate these cost 240
+and 420 bits against respective gains of 56 and 112. This
+estimate says nothing about individual short vectors.
+
+* Eleven
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f2fc9e770e2
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+The split node has x=8 and slopes ±1. On twisted vectors outside
+the smooth axis, inertia has orbits of size 29 indexed by the
+nonzero component. Frobenius acts on components by 11⁵ of
+order 28 modulo 29. Thus the nonsmooth test in saturation.org
+is already a test at one prime of local degree 812. Every
+primitive vector has valuation zero there.
+
+On the axis Frobenius acts by 11⁶ of order 14, giving two
+unramified primes. For ζ of order 29 in F_(11^28), take
+t=ζ^(a·2^(11i)·d^(−5)) with a=1,2 representing the two square
+classes. In the smooth parametrization write
+  X(t)=x−8=4t/(1−t)²,   y(t)=X(t)(1+t)/(1−t).
+Use the chord to t² and the ratio X(t)/(X(t)−X(t²)), summing
+with weights ζ^d and ζ^d−1 respectively. The residue ranks
+are seven odd and seven even at each prime, fourteen together
+at each and 28 for the pair. Hence the map over Z₁₁ onto the
+product of the two integer rings is an isomorphism by reduction
+modulo 11. The odd basis change has unit determinant there.
+Depth n at either prime costs exactly index 11^(14n), equal
+to the norm factor itself. A primitive vector cannot gain both.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f2e146895d8
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+The native Ergodis join and Evolve rules handle congruence
+selection but lack these torsion and unramified quotient operations.
+Use the existing python-flint fallback. [[file:places.py][The generator]] takes
+one root per irreducible factor. [[file:places.json][The certificate]] keys the
+three binary kernel bases (even, original odd, saturated odd)
+by the binary coefficient mask of the factor, constant bit first.
+[[file:places_check.py][The checker]] visits every root, lifts with a Newton step on
+the division polynomial and uses division polynomials for point
+multiples instead of iterated doubling. It checks the stated bases,
+the further divided rank and both smooth primes at 11. It shares
+the residue polynomial, FLINT and the trace definitions.
+
+#+begin_src sh
+set -eo pipefail
+sha256sum -c notes/C1737/places.sha256
+cd notes/C1737
+replay_places() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+replay_places places.py | cmp - places.json
+replay_places places_check.py
+#+end_src
+
+* A second pair of leading terms at 29
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f2d2a7219a3
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+Use the original rational coordinates in D_i,H_i here, undoing
+the half basis over Z₂₉. Write B,C for their coefficient
+polynomials, and u=2^19 modulo 29. Impose
+  B(u)=C(u²)=0,    B(u³) C(u⁴) ≠ 0.
+These are two independent linear equations of joint index 29²
+and two open conditions. The evaluations within each block
+are independent because u²≠1. For example take B=x−u and
+C=x−u². The leading depth of the input is then 113. Its L₅₇
+is nonzero.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a28581-318f-715a-9b4f-8f2cec48452a
+:ADDED: [2026-12-17 Thu 12:36]
+:END:
+Denote by D[j],H[j] the terms of cyclotomic logarithm degree j,
+distinct from the orbit indices. Truncate the logarithm and
+exponential through degree five as in [[file:paths.org][the local calculation]].
+The errors have valuation at least 179 for the slope and 180
+for the ratio. The point argument reindexes exactly, so on each
+term the scalar multiplier is u^j to this precision, taking
+account of the pole of order one. Pairing opposite indices
+kills the wrong parity. Hence the equations remove D[1],H[2]
+through the entire required range. By [[file:chord.org][the chord expansion]]
+D[3] starts at 113. For H[4] the first permitted z exponent
+is 12 since 5i≡4 modulo 28. After multiplication by z² the
+numerator and denominator of the ratio through that degree are
+  1+(1/3−19)z²+23z⁶+5z¹²,   8+3z⁶+18z¹²
+modulo 29, by the same abscissa expansion. The quotient
+coefficient at 12 is −1, so H[4] starts at 132.
+
+For D[5] only exponents −1 through 1 could contribute through
+151. The selection rule 5i≡5 allows only 1, absent in the
+zeta difference for the chord. Thus through 151 the odd part
+has weight 57, and through 170 the even part has weight 76.
+Taking even over odd gives a quotient w of depth 19 and
+weight 19 through 57. In the [[file:dlog.org][scalar eigenparameter]] the only
+possible exponents there are 19 and 47. The odd factor alone
+contributes zero to L₅₇ by sign. For 1+w only the cubic term
+contributes, giving
+  L₅₇=19(h′ C(u⁴)/B(u³))³,
+where h′ is the nonzero leading coefficient of H[4]/D[3].
+
+The extra forced norm factor is 29^66 relative to [[file:light.org][the first pair]].
+In dimension 28 the isotropic norm penalty is (29²)^(840/28),
+leaving a predicted factor 29⁶. This comparison assumes the
+same archimedean shape and ignores the open exclusions.
+It is neither an observed height saving nor a principal relation.
