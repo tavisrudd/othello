@@ -44,8 +44,8 @@ def _node(title, number, page=None):
 
 def _status(node, key, kind):
     if key in FRAGMENTS:
-        node.update(coverage='fragment', statusText='Lean · public fragment',
-                    detail=FRAGMENTS[key]['scope'])
+        relation = FRAGMENTS[key]['relation']
+        node.update(coverage=relation, statusText='Lean · ' + relation, detail=FRAGMENTS[key]['scope'])
     elif kind == 'remark':
         node.update(coverage='remark', statusText='Remark')
     elif key in CORES:
@@ -134,7 +134,8 @@ STATES = (
 # disclosure. List the exact declarations and distinguish stronger inputs.
 FRAGMENTS = {
     'thm:lu-lc-rigidity': dict(
-        scope='The public finitegeom theorem gives factorwise Cliffordness for bundled additive states, including a supplied party relabelling.',
+        relation='conditional step',
+        scope='The public theorem gives exact Cliffordness once the support ranks, Weyl expansion and relabelled state are supplied. It gives no bound for approximate transport.',
         objects='A Weyl convention, additive stabilizer states on 2m parties and a product of unitary matrices.',
         hypotheses='Assume m ≥ 2 and exact state transport up to a unit phase. For a permutation, provide a bundled state representing the permuted vector.',
         conclusion='Each local matrix is Clifford in the given Weyl convention. The fixed-party corollary reuses the same matrices and phase.',
@@ -145,6 +146,7 @@ FRAGMENTS = {
             ('StabilizerAMERigidity', 'additiveStabilizer_locallyUnitaryEquivalent_implies_locallyCliffordEquivalent'),
         ]),
     'prop:stabilizer-ame-support': dict(
+        relation='fragment',
         scope='For a bundled additive projector, every retained party reads the full supported label uniquely.',
         objects='A projector P, its supported kernel on S, and the projection to the two local field coordinates at i.',
         hypotheses='The set S has m + 1 parties and contains i. The projector supplies the label-space rank and excludes nonzero labels supported on at most m parties.',
@@ -152,6 +154,7 @@ FRAGMENTS = {
         cautions='This checks a linear-algebra step. The projector structure carries support and rank hypotheses that the paper derives for the physical AME state.',
         terminals=[('StabilizerAMERigidity', 'supportedLocalProjection_bijective')]),
     'lem:diagonal-axes': dict(
+        relation='fragment',
         scope='A diagonal flattening detects coordinate axes by purity of a nonzero contraction.',
         objects='A diagonal coefficient array and a complex coordinate vector. The flattening is a two-index array.',
         hypotheses='The coefficients are nonzero. For transport, assume an invertible linear map preserving the nonzero pure-array criterion in both directions.',
@@ -162,6 +165,7 @@ FRAGMENTS = {
             ('GenericDiagonalTensor', 'coordinateAxes_preserved_of_diagonalTensor_equivalent'),
         ]),
     'prop:marginal-axes': dict(
+        relation='related only',
         scope='This public specialization assumes transport of the entire state, a stronger hypothesis than the marginal equality in the proposition.',
         objects='Two bundled additive states, an m + 1 party set, a base party and a retained party.',
         hypotheses='Assume m ≥ 2 and a product of local unitaries carrying one full state to the other up to phase.',
@@ -172,17 +176,19 @@ FRAGMENTS = {
             ('StabilizerAMERigidity', 'additiveStabilizer_reindexedMarginalArray_intertwining'),
         ]),
     'thm:atlas-classification': dict(
-        scope='The public sources cover generation by minimum supports and a separate group-theoretic holonomy test.',
+        relation='related only',
+        scope='Two related results cover generation by minimum supports and a loop test. They do not establish the classification or exact sequence.',
         objects='A supported-subspace profile for a bundled stabilizer projector, and an abstract transition atlas with a base vertex.',
         hypotheses='Use the projector support ranks for generation. In the atlas, assume the local gauges are propagated from the base along the chosen transports.',
         conclusion='Minimum-support subspaces span the label space. For each transition, intertwining is equivalent to the base gauge commuting with the associated loop holonomy.',
-        cautions='The abstract group test is a component of the method. These declarations do not assemble the physical equivalence, phase correction or finite recognition algorithm.',
+        cautions='The paper also needs the physical equivalence, phase correction, exact sequence and prime-field identification of the automorphism group. These declarations do not establish those conclusions.',
         terminals=[
             ('StabilizerAMERigidity', 'minimumSupportSpan_univ_eq_top'),
             ('HolonomyCentralizer', 'transition_intertwines_iff_commute_holonomy'),
         ]),
     'cor:average-leakage-rounding': dict(
-        scope='The public operator-norm estimate is conditional on a scalar compressed Gram identity.',
+        relation='conditional step',
+        scope='The public operator-norm step assumes the scalar Gram identity. It does not construct a logical Clifford or establish the rounding radius.',
         objects='Real spectral coordinates, a continuous linear encoding into complex Euclidean space, and a finite list of singular values.',
         hypotheses='The encoded generator has Gram operator equal to c² times the identity with c ≥ 0. The finite-sum inequalities require singular values in [0,1].',
         conclusion='The phase residual is dominated by the generator. Its encoded operator norm is at most c. The scalar leakage and squared-defect sums agree within a factor of two after normalization.',
@@ -233,9 +239,11 @@ def claims(nodes):
     modules = {name: _module(name) for name in DIGEST}
     result = {}
     for key, entry in FRAGMENTS.items():
-        if nodes[key]['coverage'] != 'fragment':
+        if nodes[key]['coverage'] != entry['relation']:
             raise ValueError(f'Check public source status for {key}')
         record = {field: entry[field] for field in ('objects', 'hypotheses', 'conclusion', 'cautions')}
-        result[key] = dict(coverage='fragment', scope=entry['scope'], record=record,
+        record['cautions'] += (' This is a source comparison with finitegeom at ' + FORMAL_PIN[:12] +
+                               '. The reader has not replayed these proofs against the current paper.')
+        result[key] = dict(coverage=entry['relation'], scope=entry['scope'], record=record,
                            declarations=[_declaration(modules[m], n) for m, n in entry['terminals']])
     return result
