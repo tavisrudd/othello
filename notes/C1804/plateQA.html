@@ -7,7 +7,7 @@ async function exercise(path,width){
   const label=path+' '+width;
   function check(ok,message){if(!ok)errors.push(label+' '+message)}
   const frame=document.createElement('iframe');
-  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  frame.width=width;frame.height=width>2200?1900:width>1100?960:840;frame.src=base+path;
   const ready=new Promise(r=>frame.onload=r);
   document.body.replaceChildren(frame);await ready;
   const w=frame.contentWindow,d=w.document,q=s=>d.querySelector(s);
@@ -31,6 +31,11 @@ async function exercise(path,width){
     check(viewer.open&&viewer.contains(d.activeElement),'modal focus '+n);
     check(image().naturalWidth>0&&image().src.endsWith('/page-'+(n+1)+'.png'),'image '+n);
     check(button('Prev').disabled===(n===1)&&button('Next').disabled===(n===5),'bounds '+n);
+    const view=q('#plateViewport'),img=image();
+    const expected=Math.min(img.naturalWidth/w.devicePixelRatio,view.clientWidth,
+                            view.clientHeight*img.naturalWidth/img.naturalHeight);
+    check(Math.abs(size()-expected)<1.6,'opening width '+size()+' expected '+expected);
+    check(size()*w.devicePixelRatio<=img.naturalWidth+.1,'upscaled at fit');
     const box=viewer.getBoundingClientRect();
     check(box.left>=-1&&box.right<=w.innerWidth+1&&box.top>=-1&&box.bottom<=w.innerHeight+1,
       'dialog outside viewport '+n);
@@ -65,7 +70,7 @@ async function exercise(path,width){
   check(w.location.href===start,'changed paper location');
   results.push([path,width,fit,zoom]);
 }
-for(const width of [1450,390])for(const path of ['proof/#thm:cusp','read/#thm:cusp']){
+for(const width of [2600,1450,390])for(const path of ['proof/#thm:cusp','read/#thm:cusp']){
   try{await exercise(path,width)}
   catch(e){errors.push(path+' '+width+' '+String(e.stack).slice(0,220))}
 }
