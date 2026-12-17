@@ -41,3 +41,22 @@ improvements. Checked against Theorems 1.1–1.2 and the panel text.
   =notes/main/visual-guide-sources/check_labels.py= checked 27 panels.
 - [X] No release manifest in either paper directory. Mirror and deployment
   checks are separate from this local authority pass. No remote operations.
+
+* Local mirror verification · 17 December 2026
+Source =ed09a03c50adfbd7b22cbcdc2a6a71c314745647=. Compared each
+disclosure.tex and README with the sym5-fano-selmer standard after
+whitespace normalization. Both matched. Reviewed both path lists and
+confirmed neither includes a verification SHA256SUMS. Exporter plan
+and audit returned zero findings. Both starting trees were clean and
+passed manifest verification. Used export-paper-repos.py sync, checked
+main.pdf, guide sources, PDFs and every PNG against the committed tree,
+and made forward commits. Both mirrors passed exporter verification before
+and after clean builds with matching sync hashes. Checked the lightweight
+tags against HEAD. No push or live deployment check.
+
+- private-multisampling · =v0.1.2= at =c5e5f000be6e8516ec635401afb97476d93b4caf=.
+  =make check= and =make -C visual_proof check= passed. Clean, 33 files.
+  Content SHA-256 =a1760a7cd7b025147ec1b06ccd55056b473785b689681df0393d6117d7663d14=.
+- cycle-power-cusps · =v0.2.2= at =2ddd7d5c20cb547cf11b7b373025777f71d6327b=.
+  =make check= included =guide-check= and passed. Clean, 23 files.
+  Content SHA-256 =6388487ccfdbeeb4d6b6e7e6cc1b2794f5f62d55d2c71bd65e3cf2464dce9972=.
