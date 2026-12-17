@@ -30,3 +30,21 @@ research claims, manuscript submission, cold read or release.
 - [ ] Mirror and verification records below. The clebsch-rigidity baseline
   already differs from its manifest's README digest. The current shared
   library checkout is newer than the required f7b974379b.
+
+* Mirror replays and follow-up
+
+Exporter sync and verify at 71efb5988, clean mirror make check, guide PDF
+and image comparisons and exact local tags passed for the following.
+- skewness-k3-five 26fddc6 v0.1.2
+- ordered-reconstruction b244c67 v0.1.2 including make -C visual_proof check
+- symplectic-graph-reconstruction 11b1f30 v0.2.3
+
+Tavis explicitly directed removal of the root README hash from the
+clebsch-rigidity release identity. Preserve verification/README.md and
+all scholarly inputs. The export manifest still covers the landing page.
+The generator, verifier and regression tests in papers/clebsch-rigidity/verification
+(build_trust_manifest.py, verify_trust_manifest.py and test_verification_tools.py)
+pass the 30 tool tests. Keep them together with the generated trust manifest
+for commit after pinned replay. The root README was stale before these edits.
+Use a local detached validation checkout of f7b974379b and the existing
+sealed Q11 pack. No change to the shared checkout or companion pins.
