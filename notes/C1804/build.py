@@ -1,9 +1,11 @@
 # /// script
 # dependencies = ["pylatexenc==2.10", "pymupdf", "pypdf", "pygments==2.21.0"]
 # ///
-"""Build just the local reader after the C1799 preview has been built."""
+"""Add a paper reader and proof explorer to the generated portfolio."""
 from pathlib import Path
+from html import unescape
 import json
+import re
 import sys
 import highlight
 
@@ -33,6 +35,19 @@ book = dest.parent / 'read'
 book.mkdir(exist_ok=True)
 reading = route[:-6]+'read/'
 article = manuscript.article(book).replace('@route/',reading)
+# Compare the rendered attestation with the approved wording before export.
+def disclosure(alias):
+    readme = (here.parents[1]/'papers'/alias/'README.md').read_text()
+    return ' '.join(readme.split('## AI assistance\n')[1].split('## ')[0].split())
+
+
+standard = disclosure('sym5-griffiths-density')
+formal_text = standard.replace('exact computation, verification,',
+                               'symbolic and finite computation, code and formal-proof development, verification,')
+expected = disclosure('cubic-stabilization-m1' if m1 else 'conference-noise-metastability')
+rendered = article.split('id="ai-assistance-disclosure"')[1].split('<p>', 1)[1].split('</p>', 1)[0]
+if expected not in {standard, formal_text} or ' '.join(unescape(rendered).split()) != expected:
+    raise ValueError('AI assistance disclosure differs from the approved text')
 nodes = network.extract(article) if m1 else network.extract()
 claims = network.claims(nodes) if m1 else formal.extract()
 names = {d['name'] for claim in claims.values() for d in claim['declarations']}
