@@ -1,0 +1,48 @@
+#+title: Next ten visual guides to revisit after C1829
+#+date: 2026-12-17
+
+* Selection
+:PROPERTIES:
+:ID: org:01a2863e-d890-725b-a10d-06949a37df90
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+These are the next candidates from the d966599da screen after removing
+the first twenty. The proposals below are private. Each pairs a cover
+direction with one inference visible on the named plate. The body and
+diagram questions can stay. Check fit and full hypotheses before adoption.
+
+* Priority order
+:PROPERTIES:
+:ID: org:01a2863e-d890-725b-a10d-06930a4d6688
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+1. =balanced-trace-decoding= · “Recovering sign matrices from balanced fourth
+   traces”. The current title names only half the vertices. On 01,
+   “The trace determines an integer whose parity is enough”.
+2. =repair-prices= · “What repair costs reveal about linear codes”.
+   The missing subject matters more than the question form. On 01,
+   “Identical minimal repairs can hide different intersections”.
+3. =surviving-block-loss= · “The cost of spanning after one block fails”.
+   On 01, “Regrouping the same rows raises the cost from seven to ten”.
+   Keep this as the displayed rack example.
+4. =local-circuit-traversal= · “Traversal bounds for local quantum circuits”.
+   On 01, “The incoming outside probability bounds the target’s gain”.
+   Keep the source and target separation assumption adjacent.
+5. =phasor-moments= · “Exact moments and gradients of random phasors”.
+   On 02, “In this example BC is the most likely class given agreement”.
+6. =channel-information-profiles= · “Information profiles of finite channels”.
+   On 02, “Every point in the triangle mixes yes-or-no instructions”.
+   This is the geometric step before transmission through noise.
+7. =projective-block-recovery= · “Two batches recover projective line records”.
+   On 02, “A wrong answer can pass every check on the punctured plane”. Keep the puncture
+   visible. The cover should retain the decoding radius in its subtitle.
+8. =cubic-stabilization-irrationality= · “A family of cubic threefolds that
+   needs exactly two extra variables”. The last plate can say “One extra
+   variable still leaves infinitely many birational classes”.
+9. =cubic-stabilization-m1=, stabilization/guide.pdf only · “Cubic threefolds
+   after one stabilization”. On 02, “Taking the product with a line
+   doubles the cubic count”. Leave the other three companions alone.
+10. =sym5-griffiths-exceptional= · “Symmetric-fifth Griffiths groups
+    have infinite dimension for all but finitely many rational j”. On 01, “The 3-isogeny parameters above
+    each rational j have degree at most four”. Keep the restriction to
+    the parameters considered and specify the symmetric fifth power.
