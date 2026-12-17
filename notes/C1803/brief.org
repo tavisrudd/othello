@@ -1,0 +1,35 @@
+#+title: C1803 · Tavis Rudd · 16 December 2026 · coordinated revision
+
+* sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a2814f-dd4c-7037-9991-cdef89c7e15f
+:ADDED: [2026-12-16 Wed 17:03]
+:END:
+
+Tavis approved continuing with C1803 after the C1802 proposal. Retain
+the [[file:../C1748/selmer-brief.org][prior calibration]], title, specialist audience, opening example and
+venue plan. Baseline b926dddb9 / 263d985 v0.10.0, PDF SHA-256
+ab894bfbed1be8828ab26734bb51403e8f658de2a784d626c4f29f56d6459041.
+Replace the prime restriction in the [[file:../C1748/transfer-brief.org][transfer brief]] with the
+[[file:../C1802/range.org][unified range]]. Preserve the result at 29 explicitly. Use the
+[[file:../C1802/transfer.org][degree-ℓ proof]] and source checks there. An adjacent reader needs
+the separate roles of the auxiliary scalar, tame generator and moving
+ratio. Keep the fixed example and central order proof first.
+No new claims about finite quotients, novelty or formal coverage.
+
+* sym5-fano-family
+:PROPERTIES:
+:ID: org:01a2814f-dd4c-7037-9991-cdeee0311e54
+:ADDED: [2026-12-16 Wed 17:03]
+:END:
+
+Same approval. Baseline f2453be98 / ab92bf1 v0.11.0, PDF SHA-256
+243b70a5571beee700fd7d1ee6c48aa78c558912af0b92f5aae291299420f216.
+Keep the [[file:../C1748/family-brief.org][prior calibration]], audience, title, consolidation and venue plan.
+For arithmetic geometers moving from a varying to a prescribed field,
+show why quantitative Hilbert alone cannot do this. Use [[file:../C1801/family.org][the full-line
+saturation and fixed-slice arguments]] and the order-thirteen CRT.
+Keep the original full-line count independent. Separate cofinite
+product vanishing from positive lower proportion for the rational
+factor. No rational rank two for a nonsquare twist. Preserve the
+formal scope, mandatory blocks and existing theorem identifiers.

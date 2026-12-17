@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1803
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1801 and C1802 cleared the private transfer and family audits. Await Tavis approval for revisions.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a28132-f2ee-741c-bfba-7aa31b43399d
 :ADDED: [2026-12-16 Wed 16:32]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 17:03]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1803 — Integrate variable-prime transfer and the fixed-field application in the two existing papers
 #+date: 2026-12-16
@@ -46,3 +51,5 @@ slices nor cofinite untwisted vanishing follows. Avoid a separate
 paper. Require cold manuscript reads, scoped evidence and annotation
 checks, clean builds and local release checks. Reserve remote actions
 and DOI versions for Tavis.
+
+See [[file:brief.org][the two approved briefs]] and [[file:review.org][review dispositions]].
