@@ -1,0 +1,47 @@
+#+title: ame_lu v0.12.0 — correcting a prescribed lift
+#+date: 2026-12-16
+
+* Scope and adequacy
+Commit dd2496826, module RelativeConicArcs.AMELU.PauliRayCorrection.
+The following results work for finite sets of sites with a Weyl convention.
+
+- RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span takes a
+  nonzero joint eigenvector x and a nonzero target φ whose outer product
+  lies in the complex span of the labelled Weyl matrices. Some product
+  Pauli sends x to a nonzero scalar multiple of φ.
+- RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport applies this
+  to x = Uψ. For each target label it requires a source eigenrelation
+  and an intertwining identity up to scalar. It retains the target span
+  and nonvanishing hypotheses.
+- RelativeConicArcs.AMELU.pauli_transversal_spans proves that representatives
+  covering every label modulo the joint eigenlabels suffice to span the
+  state space by translates of x.
+- RelativeConicArcs.AMELU.existsUnique_half_pauli_ray gives a unique label
+  on a specified half under the first result's hypotheses and surjectivity
+  of label restriction to the complementary half.
+- RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray needs only a
+  nonzero x. Every smaller support misses some ray in its Pauli orbit.
+
+* Checks and release boundary
+Guarded single-file elaboration passed (20261216-222752).
+Queue run 20261217-052835-dab142ed built the module. Guarded audit
+20261216-223153 imported that module and ran fully qualified #print axioms
+for each declaration above. Each returned propext, Classical.choice and
+Quot.sound only. The existing release passed
+=python3 papers/ame_lu/release/verify_release.py --require-formal=
+(41 public and 84 formal artifacts). This checks the previous manifest.
+The new module is outside the released closure. Aggregate integration,
+shared trust facts and refreshed release pins remain pending. Coordinate
+the shared registry with build-sys before claiming release coverage.
+
+* Mystery ledger
+The ej + tt pass asked which parts require AME. The Weyl orbit spans
+because Weyl matrices span the full operator algebra. Applying the target
+outer product to a translate with nonzero overlap preserves its line by
+commutation and lands on the target ray. This bypasses explicit character
+reconstruction. The smaller-support obstruction also needs no AME
+hypothesis. At half support the spanning family has exactly the dimension
+of the space, hence uniqueness. The remaining C1588 gap is to supply
+the physical projector, restriction and transport data and prove that
+the two-state rounding selects the nearby correction at ε ≤ 1/4.
+Existence of a ray correction alone gives no distance estimate.
