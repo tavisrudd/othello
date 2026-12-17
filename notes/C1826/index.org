@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1826
 :LANE:     build-sys
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1588 gate integration following the finitegeom main update. Maintain the shared registry and paired facts for the next export.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 15:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 15:15]
+  Note: AME aggregate and paired facts checked. All 192 axiom sets agree. Wider unrelated findings recorded.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -37,12 +41,30 @@ Own the AMELUAggregate rows in lean/trust/areas/relconic.toml,
 the two AMELUAggregate facts and lean/trust/export/ame_lu.toml.
 C1588 owns the proof and matching aggregate and axiom gates.
 
-* TODO Register and validate the ame_lu Pauli correction in the existing aggregate
+* DONE Register and validate the ame_lu Pauli correction in the existing aggregate
 :PROPERTIES:
 :ID: org:01a28609-b391-7489-984e-48cab77c8450
 :ADDED: [2026-12-17 Thu 15:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 15:15] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
 
 Require a guarded aggregate and sibling build, exact axiom agreement,
 paired fact extraction and a scoped trust audit. Hand off to C1588 for
 adequacy and formal release verification. No public extraction here.
+
+Registration 317464bd8 and paired facts c5f6c0605. Guarded queue
+20261217-220708-a7cb7187 built the two roots and passed the aggregate
+trace check. All 192 printed axiom sets equal the registry, including
+the seven new declarations. Ran python3 lean/scripts/lean-trust-extract.py
+run --area relconic with --unit RelativeConicArcs.Gates.AMELUAggregate
+and --unit RelativeConicArcs.Gates.AMELUAggregateAxioms. Each closure
+gains only RelativeConicArcs.AMELU.PauliRayCorrection. No opaque or
+project axioms. Both extracted terminal maps match the registry.
+The wider trust-spine audit --area relconic still exits 1 with 14
+facts-missing, 62 module-unreached-by-units and five module-unreached-declared
+findings. None concerns AMELU. No changes to unrelated units.
+[[file:../C1588/2026-12-17-half-correction.org][C1588 release checks and next export]]. No incidental discovery.

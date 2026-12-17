@@ -1,0 +1,63 @@
+#+title: ame_lu — Pauli correction on a prescribed half
+#+date: 2026-12-17
+
+* Adequacy and review
+:PROPERTIES:
+:ID: org:01a28612-9c59-748c-b84e-7681cde872de
+:ADDED: [2026-12-17 Thu 15:14]
+:END:
+Follow-up to [[file:2026-12-16-pauli-ray.org][the five orbit results]]. The declaration-by-declaration
+comparison for all seven results is in [[file:../../papers/ame_lu/formal-statement-adequacy.md][the private statement review]].
+Source 44112bfe3 in RelativeConicArcs.AMELU.PauliRayCorrection adds
+
+- RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half.
+  For a set C of m parties, the kernel of restriction to its complement
+  has dimension zero by the supplied support formula. Domain and codomain
+  both have dimension m times the local label dimension. Hence every
+  assignment outside C extends.
+- RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport.
+  Given nonzero image and target, source eigenrelations, axis transport
+  up to scalars and membership of the target outer product in the target
+  Weyl span, each prescribed half admits a unique correcting label.
+  Equality is up to a nonzero scalar. This is conditional coverage of
+  lem:pauli-phase-correction. The full physical claim in Appendix D
+  remains a manuscript step. No change to the manuscript or PDFs.
+
+* Acceptance and export disposition
+:PROPERTIES:
+:ID: org:01a28612-9c59-748c-b84e-7680439a1650
+:ADDED: [2026-12-17 Thu 15:14]
+:END:
+Guarded single-file check 20261217-150410, followed by removal of an
+unused Fintype assumption on the projection lemma and guarded module build
+20261217-220522-6ae9a326. Aggregate and axiom sibling passed together
+with aggregate trace validation in 20261217-220708-a7cb7187. See
+[[file:../C1826/index.org][C1826]] for registration 317464bd8 and paired extraction c5f6c0605.
+All seven declarations match the adequacy entries and extracted module.
+
+At 3fd38c206 the release verifier with --require-formal accepts 41 public
+and 85 formal artifacts. Compared to the prior pin, only the two aggregate
+roots and the new module differ. Approved formal-proof disclosure matches
+both copies after whitespace normalization. C1586 scope and reviews carry
+forward for this metadata patch. The local ame-lu mirror v0.12.1 at
+5c12e208aee64a1023a380f918edd013b5202e64 passed the 52-file export
+check and public verifier on a clean tree. Both PDFs and manifest compare
+byte for byte. Only the authority checks the formal sources.
+
+Ready for a subsequent build-sys export of this conditional tranche.
+The HTTPS main check confirmed finitegeom 4150bab617f4889175a456b62f6b9c36636e4613
+from C1825. The registered ame_lu plan at 3fd38c206 adds one module
+(417 to 418). This sign-off leaves the published base untouched.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28612-9c59-748c-b84e-767f12598af6
+:ADDED: [2026-12-17 Thu 15:14]
+:END:
+The ej + tt pass asked whether the extra projection premise needs
+another physical argument. The two rank identities alone settle it,
+even without using the separate small-support field. Uniqueness concerns
+the label within a fixed half. Nothing here selects a nearby correction.
+C1588 still owns the physical projector span and source eigenrelations,
+axis transport from matched labels, the character construction and the
+balanced-cut selection and estimates at ε ≤ 1/4. No incidental lead.
