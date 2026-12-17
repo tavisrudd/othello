@@ -13,7 +13,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--barrier']:
+if flags == ['--skewness']:
+    import skewness_manuscript as manuscript
+    import skewness_network as network
+    import skewness as guide
+    alias = 'skewness-k3'
+    title = 'Sample Skewness at Zero'
+    route = 'paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/proof/'
+elif flags == ['--barrier']:
     import barrier_manuscript as manuscript
     import barrier_network as network
     guide = network
@@ -57,7 +64,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier | --skewness]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

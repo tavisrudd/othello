@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><title>Skewness reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+const results=[];
+try{
+for(const width of [1450,390]){
+  const [w,d,q,all]=await load('read/#thm:central-density',width);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  const data=JSON.parse(q('#sources').textContent),notation=JSON.parse(q('#notation').textContent);
+  const used=new Set(all('#paperText [data-symbol]').map(t=>+t.dataset.symbol));
+  const unused=notation.filter((e,i)=>!used.has(i)).map(e=>e.scope+'/'+e.forms[0]);
+  results.push([width,used.size,unused,all('#paperText .katex').length]);
+  check(!unused.length,'unmatched notation');
+  check(!q('.katex-error'),'math '+q('.katex-error')?.title);
+  check(!all('#paperText .katex-html').some(e=>/\\[a-zA-Z]+/.test(e.textContent)),'raw TeX');
+  check(all('.statement').length===9&&all('.written').length===9,'statements and proofs');
+  check(data.nodes['lem:intervals'].sources.includes('central-intervals'),'evidence');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'text width '+width);
+  const [win,doc,get,many]=await load('proof/',width);
+  for(const link of many('.chapters a:not(#indexLink)')){
+    link.click();await delay();
+    const key=link.hash.slice(1),scene=data.profile.visuals[key];
+    const m=get('#model'),input=get('#choices input');
+    check(m.querySelector('svg')&&doc.body.scrollWidth<=width,'layout '+key);
+    check(get('#page').hash==='#page='+data.nodes[key].page,'paper page '+key);
+    if(input){
+      const prior=m.innerHTML;
+      input.value=input.min;input.dispatchEvent(new win.Event('input'));
+      check(prior!==m.innerHTML,'slider '+key);
+      input.value=input.max;input.dispatchEvent(new win.Event('input'));
+      if(scene==='lattice')check(get('#caption').innerText.includes('½'),'lattice');
+    }else if(scene==='nodes'){
+      let count=0;
+      for(let k=0;k<10;k++){
+        get('[data-choice="'+k+'"]').dispatchEvent(new win.MouseEvent('click',{bubbles:true}));
+        if(get('#caption').innerText.includes('agree.'))count++;
+      }
+      check(count===4,'four agreement rows');
+    }else{
+      get('#choices button:last-child').click();
+      check(!m.textContent.includes('+12'),'other odd primes');
+    }
+  }
+}
+}catch(e){errors.push(e.stack.slice(0,240))}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

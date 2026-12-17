@@ -10,10 +10,11 @@ do not publish, run Lean, change existing release gates or update a pin.
 python3 notes/C1804/sync_readers.py
 python3 notes/C1804/sync_readers.py --paper clebsch-rigidity
 python3 notes/C1804/sync_readers.py --paper kuramoto-split-square-barrier
+python3 notes/C1804/sync_readers.py --paper skewness-k3
 python3 notes/C1804/sync_readers.py --rebuild --browser
 #+end_src
 
-The first command compares the seven releases with reader_sources.json,
+The first command compares the eight releases with reader_sources.json,
 their local paper repositories and the local portfolio mirror. It checks
 the printed Lean excerpts at the exact commits and lines linked in the
 reader. Differences between the pinned finitegeom files and the current
@@ -46,6 +47,10 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
   #+begin_src sh
   uv run --no-project notes/C1804/barrier_preflight.py
   #+end_src
+- [ ] For skewness-k3, check the --skewness build against the TeX sources,
+  main.pdf, README.md and visual_proof/skewness_visual_proof.pdf. Check the
+  interval lemma against verification/evidence.json and verify the files
+  from the paper root with sha256sum -c verification/SHA256SUMS.
 - [ ] Review changed labels, equation numbers, multipart and shared proof
   targets, PDF pages, citation roles and sibling paper links. Check both
   directions of every highlighted equivalence. Check that contextual

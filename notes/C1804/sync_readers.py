@@ -25,6 +25,7 @@ READERS = {
     'ame_lu': ('--ame', 'main', 'ame-lu'),
     'chordal-conference-reconstruction': ('--chordal', 'chordal_conference_reconstruction', None),
     'clebsch-rigidity': ('--rigidity', 'clebsch_rigidity', None),
+    'skewness-k3': ('--skewness', 'main', None),
     'kuramoto-split-square-barrier': ('--barrier', 'main', None),
 }
 LINK = re.compile(r'https://github.com/tavisrudd/([^/]+)/blob/([0-9a-f]{40})/(.+\.lean)#L(\d+)(?:-L(\d+))?')
@@ -41,7 +42,11 @@ def digest(data):
 def inputs(alias, root):
     flag, stem, pdf = READERS[alias]
     paths = {stem+'.tex', (pdf or stem)+'.pdf', 'visual_proof/'+(
+        'skewness_visual_proof.pdf' if flag=='--skewness' else
         'guide.pdf' if flag else 'noise_visual_proof.pdf')}
+    if flag=='--skewness':
+        paths.update(p.name for p in root.glob('*.tex'))
+        paths.update(('README.md','verification/evidence.json','verification/bound.json','verification/bound.py'))
     if flag in ('','--m1','--recovery'):
         paths.update(('lean/verification/claims.json','verification/dependency-graph.dot',
                       'verification/imported-sources.json','formal-annotations.tex'))
