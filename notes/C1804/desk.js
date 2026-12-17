@@ -613,6 +613,12 @@ function markNotation(block,section,context){
         const form=forms.find(f=>{
           if(!rest.startsWith(f)||source[i-1]==='_')return false;
           const after=rest[f.length]||'';
+          // Juxtaposed matrices such as DC are separate TeX atoms. Only
+          // split a run if every factor has a definition in this scope.
+          if(/^[A-Z]$/.test(f)&&/^[A-Z]/.test(after)){
+            const run=rest.match(/^[A-Za-z]+/)[0];
+            return [...run].every(letter=>scope.has(letter));
+          }
           return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
         });
         if(form){

@@ -8,9 +8,9 @@ def aliases(text):
     """Split spellings at top-level commas, keeping indices such as {i,j}."""
     start = depth = 0
     for i, char in enumerate(text):
-        if char == '{':
+        if char in '{([':
             depth += 1
-        elif char == '}':
+        elif char in '})]':
             depth -= 1
         elif char == ',' and depth == 0:
             yield text[start:i].strip()

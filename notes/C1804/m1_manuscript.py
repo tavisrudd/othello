@@ -45,6 +45,9 @@ def extract(source):
                 n = f'{number}.{counters[group]}'
             assert key not in labels
             labels[key] = dict(kind=kind, number=n)
+    for key, ref in list(labels.items()):
+        if ref['kind'] in ('theorem','lemma','proposition','corollary'):
+            labels['proof-'+key] = dict(kind='proof of '+ref['kind'], number=ref['number'])
     return labels
 
 
@@ -184,6 +187,6 @@ def article(dest):
         refs = len(re.findall(r'\\(?:eqref|ref)\{' + re.escape(key) + r'\}',source))
         self_link = info['kind'] in ('equation','lemma','theorem','proposition','corollary')
         assert html.count(f'href="#{key}"') == refs + self_link, key
-    symbols = json.dumps(notation.glossary(labels,files=('m1_symbols.tex',)),ensure_ascii=False).replace('</',r'<\/')
+    symbols = json.dumps(notation.glossary(labels,files=('m1_symbols.tex','m1_numeric.tex','m1_fano.tex','m1_appendices.tex','m1_shared.tex')),ensure_ascii=False).replace('</',r'<\/')
     html = re.sub(r'<li id="bib-[^"]+">.*?</li>', lambda m: link_local_paper(m,dest.parents[2]), html, flags=re.S)
     return html + f'<script id="notation" type="application/json">{symbols}</script>'

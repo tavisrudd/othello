@@ -1,0 +1,364 @@
+\ReaderSymbol{sec:general-operations}{\PP_Y(V)}
+  {Projective bundle}{Bundle over $Y$}
+  {Each fibre parametrizes projective directions in the rank-$r$ bundle $V$.}
+  {Both numerical counts are multiplied by $r$.}
+  {prop:intrinsic-count-formulas}
+\ReaderSymbol{sec:general-operations}{c}
+  {Codimension of the center}{Positive integer}
+  {Blowing up a smooth center of codimension $c$ introduces $c-1$ center contributions.}
+  {For disconnected centers, apply the formula component by component.}
+  {prop:intrinsic-count-formulas}
+\ReaderSymbol{sec:general-operations}{r}
+  {Bundle rank}{Positive integer}
+  {The comparison produces $r$ copies of the base quantum connection.}
+  {The projective fibres have dimension $r-1$.}
+  {prop:intrinsic-count-formulas}
+\ReaderSymbol{sec:general-operations}{\mathfrak s}
+  {Ramification index}{Positive integer}
+  {This index specifies the root extension in the blowup comparison.}
+  {The parity convention selects $c-1$ or $2(c-1)$.}
+  {sec:general-operations}
+\ReaderSymbol{sec:general-operations}{\mathcal T}
+  {Retained data}{Choice of block structure}
+  {These data specify which features of a block enter its regular-isomorphism class.}
+  {If grading is retained, the marker must respect the recorded suspensions in the quantum comparisons.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\mathcal L_{\mathcal T}}
+  {Block multisets}{Free commutative monoid}
+  {A finite multiset records the retained class of each block, including multiplicities.}
+  {Addition is multiset union. No cancellation is assumed in the target.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\mathcal B_{\mathcal T}}
+  {Blocks of a variety}{Element of $\mathcal L_{\mathcal T}$}
+  {The multiset records blocks for the specified variety and retained data.}
+  {For a center, the extra argument $\omega_j$ fixes the comparison used for that occurrence.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{w}
+  {Additive invariant}{Monoid homomorphism}
+  {Assign a value in $A$ to each block class and add over the multiset.}
+  {The criterion requires invariance under the allowed scalar extensions and coordinate changes.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{I_w}
+  {Value on a variety}{Element of $A$}
+  {Evaluate $w$ on the block multiset of the variety.}
+  {Birational invariance follows if all relevant center corrections vanish.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{A}
+  {Target of the invariant}{Commutative monoid}
+  {Values of $w$ can be added, with a distinguished zero.}
+  {The proof does not require subtraction.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\omega_j}
+  {Center occurrence}{Tuple attached to a blowup}
+  {This records the blowup, center, summand index, reconstruction parameter and Novikov specialization.}
+  {There is a separate tuple for each $0\le j\le c-2$.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\beta}
+  {Blowup morphism}{Map from $\Bl_ZY$ to $Y$}
+  {The morphism identifies the blowup step to which the center occurrence belongs.}
+  {The criterion treats smooth centers of codimension at least two.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\varsigma_j}
+  {Reconstruction parameter}{Data for the $j$th summand}
+  {This parameter specifies the center reconstruction for one occurrence.}
+  {Different summands can use different parameters.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{\chi_j}
+  {Novikov specialization}{Numerical specialization}
+  {It specifies how the Novikov parameters are evaluated in the $j$th center term.}
+  {It is recorded separately for each occurrence.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{c_w}
+  {Center correction}{Value in the target monoid}
+  {Apply $w$ to the center blocks with the data of this occurrence.}
+  {Equal correction values need not determine equal multisets.}
+  {thm:marker-ledger}
+\ReaderSymbol{sec:general-operations}{d}
+  {Ambient dimension}{Integer}
+  {The criterion compares smooth projective varieties of dimension $d$.}
+  {The centers to check have dimension at most $d-2$.}
+  {thm:marker-ledger}
+\ReaderUse{sec:motivic}{sec:general-operations}{\PP_Y(V)}
+\ReaderUse{sec:motivic}{sec:blowup-centers}{\Bl_ZY}
+\ReaderUse{sec:motivic}{paper-start}{\PP^1}
+\ReaderSymbol{sec:motivic}{G_{\mathrm{disc}}}
+  {Spectrum group}{Free abelian group}
+  {One basis vector records each allowed discriminant in $\mathcal D$.}
+  {Only finitely many coefficients in any one element are nonzero.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{e_\delta}
+  {Discriminant basis vector}{Generator of $G_{\mathrm{disc}}$}
+  {One counted block of discriminant $\delta$ contributes one copy of this generator.}
+  {Its augmentation is one.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{e_{4/9}}
+  {Cubic contribution}{Discriminant basis vector}
+  {The smooth cubic contributes a single counted block with discriminant $4/9$.}
+  {The coefficient of this generator records its multiplicity.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\epsilon}
+  {Augmentation}{Homomorphism to $\Z$}
+  {Send each discriminant generator to one and sum the coefficients.}
+  {The total loses the information about which discriminants occurred.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{\mathcal D_{\mathrm{lat}}}
+  {Allowed lattice discriminants}{Nonzero complex numbers}
+  {The lattice rule excludes just zero.}
+  {A nonzero integer square passes this test even though the exponent classes agree modulo integers.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{\mathfrak S_{\mathrm{lat}}}
+  {Lattice spectrum}{Formal sum of generators}
+  {Record each eligible block whose modified residue has two distinct eigenvalues.}
+  {This spectrum retains the value of the discriminant before reducing exponents modulo integers.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{G_{\mathrm{disc,lat}}}
+  {Lattice spectrum group}{Free abelian group}
+  {This is the group of finite integer combinations of generators indexed by nonzero discriminants.}
+  {It includes generators at nonzero integer squares.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{\epsilon_{\mathrm{lat}}}
+  {Lattice augmentation}{Homomorphism to $\Z$}
+  {Add the coefficients of the lattice spectrum.}
+  {For a smooth projective variety this recovers the lattice count.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{\delta_d}
+  {Discriminant at degree $d$}{Rational number}
+  {For degrees one, two and three the respective values are $16/9$, $1$ and $4/9$.}
+  {The first and third have the same unordered exponent classes modulo integers.}
+  {sec:motivic}
+\ReaderSymbol{sec:motivic}{K_0(\operatorname{Var}_{\C})}
+  {Grothendieck ring of varieties}{Ring over $\Z$}
+  {Classes of complex varieties add under decomposition into a closed subset and its complement.}
+  {The paper uses an additive map on the quotient imposing $\mathbb L=1$.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\mathbb L}
+  {Affine-line class}{Class in the Grothendieck ring}
+  {This is the class of the affine line over $\C$.}
+  {It equals the class of a point in the quotient used here.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\mathcal S}
+  {Motivic spectrum}{Additive homomorphism}
+  {Extend the discriminant spectrum from smooth projective varieties to the quotient of the Grothendieck group.}
+  {This is an additive extension. Multiplicativity is not asserted.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\mathcal I}
+  {Motivic count}{Integer-valued additive homomorphism}
+  {Apply the augmentation to the motivic spectrum.}
+  {Its value is zero on a point and one on a smooth cubic threefold.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\mathcal S_{\mathrm{lat}}}
+  {Motivic lattice spectrum}{Additive homomorphism}
+  {The extension of the lattice spectrum takes values in $G_{\mathrm{disc,lat}}$.}
+  {Its augmentation gives the extended lattice count.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\mathcal I_{\mathrm{lat}}}
+  {Motivic lattice count}{Integer-valued additive homomorphism}
+  {This is the augmentation of the extended lattice spectrum.}
+  {It agrees with the lattice count on smooth projective varieties.}
+  {thm:additive-motivic-marker}
+\ReaderSymbol{sec:motivic}{\Bl_pX}
+  {Cubic blown up at a point}{Smooth projective threefold}
+  {Blow up the smooth cubic at $p$. The point adds zero to the count.}
+  {Its Hodge diamond agrees with that of the comparison blowup, while its count is one.}
+  {prop:hodge-marker-separation}
+\ReaderSymbol{sec:motivic}{\Bl_C\PP^3}
+  {Blowup along the comparison curve}{Smooth projective threefold}
+  {The center is a smooth curve of bidegree $(2,6)$ on a quadric surface.}
+  {The curve has genus five. This blowup has count zero.}
+  {prop:hodge-marker-separation}
+\ReaderSymbol{sec:motivic}{c_Z}
+  {Codimension at a factorization step}{Integer at least two}
+  {The center $Z$ contributes $c_Z-1$ copies of its spectrum.}
+  {The signed formula takes blowdowns minus blowups in the orientation toward projective space.}
+  {cor:factorization-spectrum}
+\ReaderSymbol{sec:motivic}{m}
+  {Number of added coordinates}{Projective-space dimension}
+  {The proposed rationalization is from $X\times\PP^m$ to projective space of dimension $m+3$.}
+  {The formula constrains a factorization if it exists.}
+  {cor:factorization-spectrum}
+\ReaderSymbol{sec:motivic}{E_{ij}}
+  {Matrix unit}{Three-by-three matrix}
+  {This matrix has a single one in row $i$, column $j$.}
+  {Used in the rank-three example testing the limits of the pairing argument.}
+  {sec:motivic}
+\ReaderSymbol{sec:split-basis}{N}
+  {Nilpotent leading term}{Two-by-two matrix}
+  {This is the zero-primary block in the split cubic basis. Its upper-right entry is two.}
+  {It is nonzero and satisfies $N^2=0$.}
+  {eq:cubic-shared-block-data}
+\ReaderSymbol{sec:split-basis}{A_0}
+  {First block coefficient}{Diagonal two-by-two matrix}
+  {The coefficient of $z$ on the zero block has diagonal entries $-19/18$ and $19/18$.}
+  {The modified residue also uses information from the next coefficient.}
+  {eq:cubic-shared-block-data}
+\ReaderSymbol{sec:split-basis}{A_1}
+  {Second block coefficient}{Two-by-two matrix}
+  {This coefficient of $z^2$ includes the correction from the two complementary eigenlines.}
+  {Its lower-left entry is $-8/81$. The computation needs only the first off-diagonal gauge coefficient.}
+  {eq:cubic-shared-block-data}
+\ReaderSymbol{sec:split-basis}{\widetilde y}
+  {Transformed unknown}{Column in the split frame}
+  {The change of variables is $y=CG(z)\widetilde y$.}
+  {The first two components describe eigenlines, the last two the zero-primary block.}
+  {eq:cubic-integral-block-reduction}
+\ReaderAlias{sec:split-basis}{\widetilde y}{\widetilde y_+,\widetilde y_-,\widetilde y_3,\widetilde y_4}
+\ReaderSymbol{sec:split-basis}{C}
+  {Splitting matrix}{Four-by-four change of basis}
+  {The columns separate the two nonzero eigenlines from the zero-primary block.}
+  {Its determinant $-486r^5$ is nonzero after inverting the parameter.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{J}
+  {Leading matrix in the split frame}{Four-by-four block matrix}
+  {Conjugating $U_X$ by $C$ gives blocks of sizes one, one and two.}
+  {The scalar eigenvalues $6r,-6r,0$ are distinct.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{B}
+  {Grading in the split frame}{Four-by-four matrix}
+  {Conjugate $D_X$ by $C$. Its off-diagonal blocks enter the first Sylvester equations.}
+  {Restricting to the zero block too early would discard the cross-block correction.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{G(z)}
+  {Normalized formal gauge}{Invertible power series of matrices}
+  {A regular change of variables separates the connection at successive orders in $z$.}
+  {Its constant term is the identity. All positive coefficients are block off-diagonal.}
+  {eq:cubic-integral-block-gauge}
+\ReaderSymbol{sec:split-basis}{G_n}
+  {Gauge coefficient}{Block off-diagonal matrix}
+  {This is the coefficient of $z^n$ in the normalized gauge.}
+  {At each positive order the disjoint block spectra give a unique Sylvester solution.}
+  {eq:cubic-integral-block-gauge}
+\ReaderSymbol{sec:split-basis}{G_1}
+  {First gauge coefficient}{Block off-diagonal matrix}
+  {Solve the Sylvester equations between different primary blocks at first order.}
+  {The zero block of $BG_1$ gives the needed second-order correction.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{G_2}
+  {Second gauge coefficient}{Block off-diagonal matrix}
+  {This is the coefficient of $z^2$ in the normalized gauge.}
+  {The diagonal blocks of $[J,G_2]$ vanish. No explicit solution for $G_2$ is needed here.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{\widehat A_0}
+  {Transformed first coefficient}{Four-by-four block diagonal matrix}
+  {Its diagonal blocks are the diagonal blocks of $B$.}
+  {Its zero-primary block is $A_0$.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:split-basis}{\widehat A_1}
+  {Transformed second coefficient}{Four-by-four block diagonal matrix}
+  {This is the coefficient of $z^2$ after applying the formal gauge.}
+  {Its zero-primary block is $A_1$.}
+  {proof-prop:cubic-block-data}
+\ReaderSymbol{sec:fano-data}{t}
+  {Anticanonical-degree parameter}{Invertible formal parameter}
+  {Restoring degrees replaces $U$ by $tB(t)UB(t)^{-1}$.}
+  {For index two the integral Novikov parameter is $q=t^2$.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{B(t)}
+  {Degree rescaling}{Diagonal matrix}
+  {Its diagonal entries are $1,t^{-1},t^{-2},t^{-3}$.}
+  {The homogeneous substitution preserves primary ranks and the modified residue discriminant after inverting $t$.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{q}
+  {Integral Novikov parameter}{Degree variable}
+  {In the index-two calculation $q=t^2$.}
+  {The table itself is evaluated at parameter one.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{J}
+  {Leading matrix}{Matrix in a Jordan frame}
+  {The frame uses a Jordan chain for the repeated factor and a complementary invariant subspace.}
+  {The Sylvester equation uses the off-diagonal blocks in this frame.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{B}
+  {Grading coefficient}{Matrix in the chosen frame}
+  {This is the grading term in the frame used for the repeated factor.}
+  {Here $B$ without an argument is distinct from the degree rescaling $B(t)$.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{B_{\rm off}}
+  {Off-diagonal grading term}{Off-block part of $B$}
+  {It supplies the inhomogeneous term in the equation $[J,X]+B_{\rm off}=0$.}
+  {Only the off-diagonal gauge coefficient is solved for.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{X}
+  {First regular gauge coefficient}{Block off-diagonal matrix}
+  {This matrix solves the Sylvester equation for the chosen primary decomposition.}
+  {The next diagonal coefficient is the corresponding block of $BX$.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{\PP(1,1,1,1,3)}
+  {Weighted projective space}{Four-dimensional ambient space}
+  {The five homogeneous coordinates have weights $1,1,1,1,3$.}
+  {The paper uses this presentation for the sextic.}
+  {sec:fano-data}
+\ReaderSymbol{sec:fano-data}{\PP(1,1,1,1,1,2)}
+  {Weighted projective space}{Five-dimensional ambient space}
+  {There are five coordinates of weight one and one of weight two.}
+  {The degree-two equation is varied in this presentation.}
+  {sec:fano-data}
+\ReaderSymbol{sec:arithmetic-partners}{K}
+  {Base field}{Finitely generated subfield of $\C$}
+  {The initial smooth cubic threefold is defined over $K$.}
+  {The field has characteristic zero and stays fixed in the finiteness claim.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{\overline K}
+  {Algebraic closure}{Algebraically closed field}
+  {This is where the first stabilizations are compared birationally.}
+  {Finiteness is for geometric isomorphism classes, leaving twists over $K$ unrestricted.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{X/K}
+  {Initial cubic}{Smooth cubic threefold over $K$}
+  {The fixed variety determines the arithmetic intermediate Jacobian $A$.}
+  {Only the partner and its field of definition vary.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{Y/L}
+  {Partner cubic}{Smooth cubic threefold over $L$}
+  {The partner is defined over a finite extension of $K$ of degree at most $D$.}
+  {The birationality hypothesis is imposed after base change to the algebraic closure.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{X_{\overline K}}
+  {Geometric initial cubic}{Base change of $X$}
+  {Extend the initial cubic from $K$ to its algebraic closure.}
+  {The hypothesis compares the products with a projective line.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{sec:arithmetic-partners}{Y_{\overline K}}
+  {Geometric partner}{Base change of $Y$}
+  {View the partner over the same algebraically closed field as the initial cubic.}
+  {The conclusion counts these classes up to geometric isomorphism.}
+  {cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{A}
+  {Fixed intermediate Jacobian}{Abelian variety over $K$}
+  {This is the arithmetic intermediate Jacobian $J(X)$ of the initial cubic.}
+  {Its geometric isogeny class contains the Jacobians of the partners.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{J(Y)}
+  {Partner intermediate Jacobian}{Abelian variety over $L$}
+  {Hodge conservation gives an isogeny with $A$ after extension of scalars.}
+  {Cubic Torelli uses the principal polarization as well as the abelian variety.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{A_{\overline K}}
+  {Geometric Jacobian}{Abelian variety over the algebraic closure}
+  {This is the source of the bounded-degree isogeny to the partner Jacobian.}
+  {The isogeny need not be defined over an extension of degree at most $D$.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{c(A,K)D^\kappa}
+  {Isogeny degree bound}{Upper bound for a geometric isogeny}
+  {Orr’s theorem gives a degree bound in terms of the fixed abelian variety, base field and extension bound.}
+  {This is a bound on the degree of a map, distinct from the degree of a field extension.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{N}
+  {Integral degree cutoff}{Positive integer}
+  {Choose an integer at least as large as the isogeny degree bound.}
+  {Every possible kernel order is then at most $N$.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{M}
+  {Common torsion multiple}{Positive integer}
+  {The least common multiple of the positive integers through $N$ kills every possible kernel.}
+  {This puts all the kernels inside a single finite torsion group.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{A[M](\overline K)}
+  {Geometric torsion group}{Finite abelian group}
+  {These are the geometric points killed by multiplication by $M$.}
+  {Only finitely many subgroups can occur as kernels.}
+  {proof-cor:bounded-degree-partners}
+\ReaderSymbol{proof-cor:bounded-degree-partners}{A/H}
+  {Isogeny quotient}{Abelian variety over the algebraic closure}
+  {Quotient the fixed Jacobian by one of the possible finite kernels $H$.}
+  {For each quotient there are only finitely many principal polarizations up to automorphism.}
+  {proof-cor:bounded-degree-partners}

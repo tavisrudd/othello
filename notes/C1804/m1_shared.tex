@@ -1,0 +1,102 @@
+
+\ReaderUse{paper-start}{sec:applications}{CH_0}
+
+\ReaderSymbol{sec:introduction}{\PP^3}
+  {Projective three-space}{Rational threefold}
+  {A rational parametrization of a threefold is a birational map to this space.}
+  {The first stabilization instead has dimension four.}
+  {sec:introduction}
+
+\ReaderSymbol{sec:atomic-one-step}{\lambda}
+  {Primary eigenvalue}{Scalar over the splitting field}
+  {This is the eigenvalue of Euler multiplication on the chosen generalized eigenspace.}
+  {Centering subtracts $\lambda I$ from the leading operator.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{\lambda_i}
+  {Eigenvalue of a leading block}{Scalar in the coefficient ring}
+  {The leading block is $\lambda_i I+N_i$, with $N_i$ nilpotent.}
+  {The difference for distinct indices must be invertible for the Sylvester recursion.}
+  {prop:generic-spectral-connection-splitting}
+\ReaderAlias{sec:atomic-one-step}{\lambda_i}{\lambda_j}
+\ReaderSymbol{sec:atomic-one-step}{\partial_z}
+  {Derivative in the connection variable}{Formal derivation}
+  {Differentiate with respect to $z$ while holding the base coordinates fixed.}
+  {A change of frame depending on $z$ contributes its own derivative.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{n=\dim Y}
+  {Complex dimension}{Nonnegative integer}
+  {The dimension of the smooth projective variety enters the grading operator $\mu_Y$.}
+  {On degree $k$ the grading is $(k-n)/2$.}
+  {sec:atomic-one-step}
+
+\ReaderSymbol{sec:blowup-centers}{\im N}
+  {Nilpotent image line}{Subspace of the centered rank-two block}
+  {The nonzero square-zero operator has the same image and kernel, a line.}
+  {A section belongs to the modified lattice when its reduction modulo $z$ lies on this line.}
+  {eq:atomic-modification}
+\ReaderSymbol{sec:blowup-centers}{\varsigma_j^\circ}
+  {Initial shift}{Fixed reconstruction parameter}
+  {This is the initial value about which the independent center coordinate $s_j$ varies.}
+  {The divisor part contributes an exponential factor in the coefficient map.}
+  {lem:faithful-center-base-change}
+\ReaderSymbol{sec:blowup-centers}{\varsigma_j}
+  {Center reconstruction parameter}{Formal coordinate for one occurrence}
+  {Add the independent center coordinate to the initial shift for the $j$th occurrence.}
+  {Each occurrence uses its own target ring in the comparison.}
+  {lem:faithful-center-base-change}
+
+\ReaderUse{sec:cubic-proof}{sec:atomic-one-step}{\partial_z}
+\ReaderSymbol{sec:cubic-proof}{sq}
+  {Spectral parameter}{Nonzero scalar}
+  {This product of $s=2a+b$ and the Novikov variable $q$ determines the complementary quadratic factor $T^2-sq$.}
+  {Its nonvanishing separates the zero-primary block from the complement.}
+  {prop:universal-rank-two-residue}
+\ReaderSymbol{sec:cubic-proof}{\im U^2}
+  {Complementary primary space}{Two-dimensional invariant subspace}
+  {Squaring the leading operator kills the zero-primary block and is invertible on the complementary factor.}
+  {The calculation can use this image without splitting the two nonzero eigenlines.}
+  {prop:universal-rank-two-residue}
+\ReaderSymbol{sec:cubic-proof}{\ker U^2}
+  {Zero-primary space}{Two-dimensional invariant subspace}
+  {This kernel contains the whole size-two block at eigenvalue zero.}
+  {The kernel of $U$ alone would give just one line.}
+  {prop:universal-rank-two-residue}
+
+\ReaderUse{sec:fano-classification}{sec:introduction}{\Z}
+
+\ReaderSymbol{sec:applications}{V_{14}}
+  {Genus-eight Fano threefold}{Smooth prime Fano threefold}
+  {The subscript records the anticanonical degree $2g-2=14$.}
+  {The proof uses the associated Pfaffian cubic and a birational comparison of projective bundles.}
+  {cor:v14-one-step}
+
+\ReaderUse{sec:hodge-conservation}{sec:blowup-centers}{\im N}
+\ReaderUse{sec:hodge-conservation}{sec:atomic-one-step}{E^\sharp}
+\ReaderUse{sec:hodge-conservation}{sec:blowup-centers}{\varsigma_j^\circ}
+
+\ReaderSymbol{sec:general-operations}{H^{\mathrm{ev}}}
+  {Even cohomology}{Direct sum of even-degree groups}
+  {The numerical comparison retains the even part of the cohomology fibre.}
+  {Restricting the parameters to even directions is a separate operation.}
+  {sec:general-operations}
+\ReaderSymbol{sec:general-operations}{\overline K[[z]]}
+  {Common power series ring}{Formal series in the connection variable}
+  {The comparison uses one algebraically closed coefficient field and expands in nonnegative powers of $z$.}
+  {The graded completed rings embed coefficient by coefficient.}
+  {sec:general-operations}
+
+\ReaderUse{sec:motivic}{sec:atomic-one-step}{K_Y}
+\ReaderUse{sec:motivic}{sec:atomic-one-step}{E^\sharp}
+\ReaderUse{sec:motivic}{sec:introduction}{\Z}
+
+\ReaderSymbol{sec:split-basis}{1\mid1\mid2}
+  {Split block sizes}{Partition of dimension four}
+  {Two simple eigenlines are followed by the two-dimensional generalized eigenspace at zero.}
+  {The normalized gauge is block off-diagonal in positive orders with respect to this partition.}
+  {prop:cubic-block-data}
+
+\ReaderSymbol{sec:fano-data}{T}
+  {Characteristic polynomial variable}{Formal indeterminate}
+  {The roots describe the eigenvalues of the displayed Euler matrix at parameter one.}
+  {Because the matrix is cyclic, the multiplicity of a root gives the size of its single Jordan block.}
+  {sec:fano-data}
