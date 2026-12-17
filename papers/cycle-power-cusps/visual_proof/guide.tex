@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Which way does the pentagon bend?},
+\hypersetup{pdftitle={Lovász theta has a cusp at every rational ratio above two},
  pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Rational Cusps of Lovász Theta for Powers of Cycles}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -49,7 +49,7 @@
 \mono{VISUAL GUIDE / POWERS OF CYCLES}\par
 \vfill
 \begin{minipage}{.466\linewidth}\raggedright
-{\sizeat{36}{40}Which way does the pentagon bend?\par}
+{\sizeat{36}{40}Lovász theta has a\\cusp at every rational\\ratio above two\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
@@ -78,7 +78,7 @@ The dashed chord joins the endpoints. Including distance two adds all five chord
 \ifnum#2=1\draw[highlight,dashed] (v0)--(v2)--(v4)--(v1)--(v3)--cycle;\fi
 \foreach \i in {0,...,4}{\fill[blue] (v\i) circle(2.3pt);}
 \end{scope}}
-\plate{1}{THE BOUNDARY}{Which pentagon does a circle see?}
+\plate{1}{THE BOUNDARY}{A closed cutoff at $2/5$ keeps every regular sample below the ratio $5/2$}
 {Keep the points fixed. Change only the rule for a pair exactly two steps apart.}
 \begin{panel}
 \sub{Count along the rim}{exact example}
@@ -110,7 +110,7 @@ Hence $p/b<5/2$. For $p=5$ every pair is adjacent. For $7$ and $12$ the ratios a
 \end{panel}
 \takeaway{A closed boundary makes every regular sample approach the target ratio from below.}
 
-\plate{2}{THE ZEROS}{Find the one progression that moves}
+\plate{2}{THE ZEROS}{One progression of zeros shifts by $\pm 1/a$}
 {Take the neighbours $12/5$ and $13/5$ of $5/2$. Their cross differences $2p-5b$ are $-1$ and $+1$.}
 \newcommand{\zeros}[5]{\node[left] at (.7,#1) {#2};
 \draw[secondary] (.85,#1)--(11.3,#1);
@@ -151,7 +151,7 @@ Section 2 gives the same split for every reduced $a/c>2$ and $pc-ab=\sigma=\pm1$
 \end{panel}
 \takeaway{The numerator fixes the displacement. The side of approach fixes its sign.}
 
-\plate{3}{THE FOURIER TRANSFORM}{Slide a window and measure what falls out}
+\plate{3}{THE FOURIER TRANSFORM}{At the pentagon, integration gives the powers $3/5$ and $7/5$}
 {The two remaining progressions give a product of two factors. Fourier transformation turns that product into an overlap integral.}
 \begin{panel}
 \sub{Keep the density fixed}{from the paper}
@@ -194,7 +194,7 @@ Since $\sin(\pi u)\sim\pi u$, the leading power of the lost mass comes from
 The denominator is positive because $a>2$. The full product $L$ has transform $\widehat L(r)=P_0-2B H_*(r)$ with $P_0=T(a/c)/a$ and $B>0$ (Section 2).
 \end{panel}
 \takeaway{Integrating the displaced power adds one to its exponent. At the pentagon this gives $3/5$ and $7/5$.}
-\plate{4}{THE CUSP}{Divide by the distance to the rational}
+\plate{4}{THE CUSP}{Lovász theta has a vertical left tangent and a horizontal right tangent}
 {Let $x>0$ be the change in ratio. The same horizontal step tests two different powers of $x$.}
 \begin{panel}
 \sub{Transfer the power to the graph}{from the paper}
@@ -237,7 +237,7 @@ The powers straddle one at every such rational, even when the numerator is large
 \end{panel}
 \takeaway{Lovász theta has a vertical tangent from the left and a horizontal tangent from the right.}
 
-\plate{5}{FINITE SAMPLING}{When is another point worth adding?}
+\plate{5}{FINITE SAMPLING}{Improvements in the best theta value eventually come exactly $a$ points apart}
 {Choose up to $m$ points anywhere on a circle of circumference one. Join distinct points at distance at most $c/a$.}
 \begin{panel}
 \sub{Circle the eligible budgets}{exact example}
