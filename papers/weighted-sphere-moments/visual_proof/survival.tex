@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdflang={en},pdftitle={Can two singularities cancel?},
+\hypersetup{pdflang={en},pdftitle={Singularities in the density of weighted sample skewness},
  pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Survival of Singularities in Weighted Sample Skewness}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -49,7 +49,7 @@
 \mono{VISUAL GUIDE / WEIGHTED SKEWNESS}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Can two singularities\\cancel?\par}
+{\sizeat{36}{40}Singularities in the\\density of weighted\\sample skewness\par}
 \vspace{14pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{28pt}
@@ -85,7 +85,7 @@ critical value the leading terms cancel.}
 \vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{GAUSSIAN MEASUREMENTS}{What makes the two groups meet?}
+\plate{1}{GAUSSIAN MEASUREMENTS}{The total weight of the upper group determines the critical height}
 {Use independent normal readings of one quantity. Their variances are inversely proportional to the five precisions.}
 \begin{panel}
 \sub{Remove the mean and scale}{local argument}
@@ -149,7 +149,7 @@ $(\pm1+\lambda)/\sqrt{1-\lambda^2}$. Cubing and averaging gives
 \end{panel}
 \takeaway{The critical height remembers the mass of the upper group. It forgets how many labs are in it.}
 
-\plate{2}{THE FIRST TERM}{Count directions before adding the arrows}
+\plate{2}{THE FIRST TERM}{Two groups at the same height can cancel the leading term}
 {Near the common height, look at the Fourier transform of the density with a smooth cutoff. Take positive time and the sign $e^{itT}$.}
 \begin{panel}
 \sub{The signs of the curvature}{local argument}
@@ -200,7 +200,7 @@ We know only $K\ge1$ so far.
 \end{panel}
 \takeaway{Opposite arrows remove the leading term. To decide smoothness, compare the entire series.}
 
-\plate{3}{THE TRANSFER}{Restore two variables and the integral factors}
+\plate{3}{THE TRANSFER}{Restoring the mean and radius preserves the order of cancellation}
 {Write $y_i=m+RX_i$. Restoring the weighted mean $m$ and radius $R$ replaces a constrained integral by one with independent coordinates.}
 \begin{panel}
 \sub{Two choices in every coordinate}{local argument}
@@ -260,7 +260,7 @@ Stationary phase contributes $\pi/\rho$. Proposition 4.1 gives
 \end{panel}
 \takeaway{The baseline changes from $t^{-(n-2)/2}$ to $\rho^{-n/2}$. The first surviving index stays fixed.}
 
-\plate{4}{THREE RAYS}{Can all the product coefficients vanish?}
+\plate{4}{THREE RAYS}{Every shared critical height remains a singularity of the density}
 {A single ray distinguishes different frequencies. It leaves the singleton and the triple together. The Airy equation gives two more rays.}
 \begin{panel}
 \sub{Rotate the two lines}{local argument}
@@ -318,7 +318,7 @@ every power. The formal series at each frequency are independent.
 \end{panel}
 \takeaway{No shared height loses its whole series. Plate 3 transfers that conclusion to the sphere.}
 
-\plate{5}{THE FIRST SURVIVOR}{Turn the next arrows into a density}
+\plate{5}{THE FIRST SURVIVOR}{In the five-lab example the density is $C^1$ but not $C^2$ at $10/\sqrt{39}$}
 {Return to the five labs. The singleton and triple both have mass $3/16$. Compare their reciprocal precisions.}
 \begin{panel}
 \sub{The first odd discrepancy}{from the paper}
@@ -369,7 +369,7 @@ $(h-x)_+^{3/2}$ modulo twice continuously differentiable functions.
 \end{panel}
 \takeaway{The missing leading term buys one derivative. The density is $C^1$ but fails to be $C^2$ at $10/\sqrt{39}$.}
 
-\plate{6}{ORDER AND WIDTH}{Count the two threes twice}
+\plate{6}{ORDER AND WIDTH}{This example has differential order 14 and recurrence width 7}
 {Choose zero or one three, zero through three units and zero or one ten. This gives $D=2\cdot4\cdot2=16$ occupations.}
 \begin{panel}
 \sub{Pair the complements}{exact example}
@@ -422,7 +422,7 @@ $D-2$. The minimum shift width is $(D-q_0)/2-1$.
 \end{panel}
 \takeaway{Our five labs require order 14 and width 7. Can four even moments still recover every weight?}
 
-\plate{7}{RECOVERY}{One coefficient comes for free}
+\plate{7}{RECOVERY}{Even moments through order $2n-2$ recover the normalized weights}
 {Suppose we know the sample size and the exact even moments. Undo the centering step and recover a polynomial of the weights.}
 \begin{panel}
 \sub{Undo a triangular calculation}{from the paper}
