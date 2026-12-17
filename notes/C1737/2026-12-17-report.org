@@ -1,0 +1,40 @@
+#+title: C1737 | Ordinary relations at the two Fano detectors
+#+date: 2026-12-17
+
+* Status
+:PROPERTIES:
+:ID: org:01a282f2-7cf1-77b2-8d2c-9216283a7f87
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+[[file:strict.org][Five-coordinate test and degree-30 screening]]. A principal
+relation allowed to leave detector support can certify a
+nonzero Fano localization at 29. Only the two mixed orbit
+sums and three local residues are needed once the other
+blocks vanish. Terra independently checked the detector
+normalization and dimension argument. Sol supplied the
+formal enlargement test and class-rank discounts.
+
+This is a criterion. No qualifying relation or ordinary
+upper bound has yet been certified. All rank implications
+retain the geometric, pairing and local assumptions of
+[[file:dihedral.org][the earlier test]]. No new numerical computation.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a282f2-7cf1-77b2-8d2c-9215c9aaedd5
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+- Settled (ej). Both axes vanish on the unique invariant
+  quintic. A single mixed prime works. The degree-30
+  relative norm distinguishes total mixed multiplicities
+  zero and one. For two over the same base prime only a
+  pair exchanged by negation can cancel.
+- Settled (tt). Imposing support zero everywhere discards
+  rows that would constrain localization on the known
+  plane. Even all five columns cannot bound the strict
+  kernel invisible at the two detectors by themselves.
+- Open. Seek one ordinary relation with exactly one mixed
+  factor over 71, modulo incidence away from the detectors.
+  Test the degree-30 norm first. A separate bound on h is
+  still needed for a rank upper certificate. No incidental
+  findings outside this targeted test.

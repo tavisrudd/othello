@@ -101,3 +101,6 @@ triangle test. See [[file:2026-12-16-report.org][report]] for scope and remainin
 test alone permits rank three. A bottom residual upper bound
 of three already suffices for the finite quotient under the
 standing inputs.
+
+[[file:2026-12-17-report.org][Ordinary detector relations]] and [[file:strict.org][the five-coordinate test]].
+A single mixed factor at 71 is the smaller target.

@@ -1,0 +1,175 @@
+#+title: C1737 | Recovering 29-local information from ordinary detector relations
+#+date: 2026-12-17
+
+* A five-coordinate test
+:PROPERTIES:
+:ID: org:01a282f2-7cd0-7194-b397-11ab2481eace
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+Keep the hypotheses of [[file:dihedral.org][the residual dimension argument]]. Let
+S be the original propagated residual group over ℚ. Write
+D for the three local unit coordinates of [[file:relations.org][the relation test]],
+P for the two-dimensional space with basis the detector
+prime columns specified below, and Q=R/A R' for the ray
+quotient before imposing detectors. Thus S=Q* and the
+Fano plane W in S pairs perfectly with P by
+[[file:../C1690/specialize.org][the 71 and 971 specializations]]. Only the nonzero determinant
+is required. The normalization of each row can change by
+an independent nonzero scalar.
+
+Form the relation space
+  J₀ = ker(D ⊕ P → Q),    ℓ = dim J₀,
+and the ordinary quotient
+  H = C/(A C' + image P),    h = dim H.
+Here and below the image in C means the projected prime
+classes in the ordinary group. Then
+  dim S = 5 − ℓ + h,     ℓ ≤ 3.
+Indeed H is the cokernel by the ray exact sequence. The
+map from P is injective in Q, so projection J₀ → D is
+injective. Equivalently H* is the group strict at 29 and
+both detectors. These assertions use no generation bound.
+
+A principal element x of valuation zero at 29 supplies a
+row (u,−δ) when u is its projected local residue and its
+projected divisor equals the prime combination δ modulo
+A I'. Choose the local map by sending u to the ray class
+of a principal ideal lifting u. Conversely all rows arise
+this way by lifting the ray equivalence as in relations.org.
+This uses p-adic projected combinations, with finite ideal
+checks modulo p because pI ⊂ A I'. There is no need for x
+to be congruent to one at 29.
+
+Let b be the dimension of the projection of J₀ to P.
+It is exactly the dimension of the kernel of P → C/A C'.
+Indeed an ordinary relation lifts to a row by recording its
+principal residue. Consequently
+  a=h+2−b,     ρ=ℓ−b,
+where ρ is the local relation rank in [[file:three.org][three.org]]. For the
+second formula the rows with δ=0 are exactly the old test.
+In particular a row with δ nonzero has u nonzero, and u
+pairs on W exactly as δ does. Independent δ give independent
+u even modulo the old local relations. Hence
+  b ≤ rank(loc₂₉ W) ≤ 3−ρ.
+Here localization is evaluated against D, so the lower
+bound also holds for actual residual localization. Two such
+independent rows determine the two functionals on W up to
+the chosen detector normalizations and force ρ≤1. One
+row rules out ρ=3. This makes an ordinary relation useful
+even if it fails the earlier homogeneous support test.
+
+* The exact cost at 71 and 971
+:PROPERTIES:
+:ID: org:01a282f2-7cd0-7194-b397-11aaa4c073c9
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+Use the twisted-vector labels of [[file:relations.org][relations.org]]. For either
+prime q the residual arithmetic Frobenius has eigenvalues 1,q on
+E[29] by the rational point of order 29 in the C1690
+specialization and the determinant. In that order of coordinates it acts on the twisted
+vectors by (q^5,q^6). Write n=ord₂₉(q). At 71 we have
+q≡13, 13²≡−5 and 13⁷≡−1. At 971 we have q≡14=−1/2,
+of order 28 since 2 is primitive and 14=2^13 modulo 29.
+Thus n is 14 and 28 respectively.
+
+In M=Sym⁵ V* det³ the sole invariant monomial is X²Y³,
+since the exponent on X^(5−j)Y^j is 3−j. The geometric
+evaluation functional at a twisted vector (x,y) on this
+monomial is x²y³. Indeed changing from the first column
+of g to its twist multiplies a quintic by det(g)^25,
+equal to det(g)^(−3). This is the factor in g acting
+on the dual evaluation. A common choice of basis fixes
+the normalization at q.
+
+Both axes contribute zero. Every mixed orbit (xy≠0) has
+length n since the ratio multiplier is q, and the monomial
+is constant on it since 2·5+3·6=28. The entire local
+ideal test is therefore the single sum
+  n Σ_O v_O(x_input) x_O² y_O³
+over mixed orbits O, for one representative per orbit.
+This suffices by exactness on semisimple invariants in
+relations.org. The primes in P can be ANY one mixed prime
+at each q. Divide the sum by the value for that prime to
+get the coefficient δ_q. The ratio is independent of
+eigenbasis rescaling. To check a general relation the
+other rational prime blocks still have to vanish.
+
+There are 784/n mixed primes. The two axes supply 28/n
+and 56/n primes, of degrees n and n/2 respectively.
+In particular the lower-degree axis is useless, and degree
+n alone does not certify mixed support. The projected
+mixed orbits under scalars number 28/n since no nonidentity
+scalar can preserve a mixed Frobenius orbit. This gives
+two scalar orbits at 71 and one at 971.
+
+Any integral representative with a nonzero detector column
+must have absolute norm divisible by 71^14 or 971^28
+respectively. This concerns the actual input before scalar
+projection. For fractional inputs apply the support condition
+to numerator and denominator separately before cancellation.
+Two independent rows must encounter both costs across their
+inputs. Conversely, a sole mixed prime with valuation prime
+to 29 and no other mixed primes at that q suffices there.
+
+* What an upper certificate still has to do
+:PROPERTIES:
+:ID: org:01a282f2-7cd0-7194-b397-11a9a5f4b031
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+With an upper bound m on h and l independent rows, the
+residual dimension is at most 5−l+m. Thus l≥m+2 kills
+the finite quotient under the standing pairing and plane
+inputs, and l≥m+3 gives rank two as well. The latter
+requires m=0. If h=0 and ℓ=2, rank
+is three. Finding two rows does not prove exactness.
+
+For comparison, to bound a directly one may use either
+  a = dim(C/pC) − rank(A:C'/pC' → C/pC)
+    = dim C'[p] − rank(A:C'[p] → C[p]) + t − 3,
+with t the unit rank in three.org. The first follows from
+pC⊂A C', the second from ker A⊂C'[p] and k−a=3−t.
+These discounts require genuinely certified image ranks.
+
+The displayed identities alone admit arbitrary growth
+of h. At the level of vector spaces append equal elementary
+summands to C,C' with A zero and B identity on the added
+parts. Extend the virtual unit sequences by the same split
+summands with zero localization, and add the corresponding
+ordinary quotient to Q, leaving the five columns unchanged.
+Then k and a increase equally, AB=BA=p still holds there
+and ℓ is unchanged. One can add an even number of dimensions
+to preserve parity. This is a model of the dimension and
+incidence identities only. It does not produce number fields.
+
+* Screening in degree 30
+:PROPERTIES:
+:ID: org:01a282f2-7cd0-7194-b397-11a862779715
+:ADDED: [2026-12-17 Thu 00:40]
+:END:
+One can often decide whether an individual integral input
+contributes at q without labelling a single prime of U.
+In K the axes are the two degree-one primes. The remaining
+28 lines break into 28/n primes of degree n, since their
+slopes are multiplied by q. Each of those primes splits
+completely in U/K since the vector returns after n steps.
+Thus one can discard the two degree-one factors of the
+relative norm N_{U/K}(x_input) and sum its valuations at
+the remaining primes, without residue-degree weights.
+Call the result m_q. It is the total multiplicity of the
+mixed primes. For integral input m_q=0 excludes a contribution,
+and m_q=1 guarantees one. If axes are already known absent,
+the rational norm valuation divided by n does the same job.
+
+For m_q=2 there is just one way to cancel. Two terms
+must have opposite monomial values. Over the same prime
+of K this means the two primes of U are interchanged by
+the scalar −1, since z ↦ z^5 is bijective on κ×, κ=𝔽₂₉.
+At 971 there is only one mixed prime of K, so this last
+test uses just the quadratic extension U/U₁₄. Explicitly,
+a prime occurring twice cannot cancel. Two distinct primes
+cancel precisely if they contract to the same prime of
+U₁₄. In the latter case the relative norm to U₁₄ alone
+cannot distinguish the repeated-prime case. Equivalently
+test whether the mixed divisor and its negative-scalar
+translate have a common prime. At 71 the two distinct
+mixed primes of K require matching the monomial values
+if both occur.
