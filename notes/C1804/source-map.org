@@ -1,0 +1,63 @@
+#+TITLE: Imported results in the Interactive Reader
+
+* Rollout
+Reader conversion can proceed independently of source annotation. A paper
+can adopt the existing paper-owned verification/imported-sources.json
+format later. Follow notes/formal-annotation-conventions.md for adoption
+and validation. The private inventory below consumes existing metadata.
+It never edits a paper, changes its release checks or fetches literature.
+
+* Offline checks from the workspace root
+#+begin_src sh
+python3 notes/C1804/source_map.py
+python3 notes/C1804/source_map.py --paper cubic-stabilization-m1 --source AKMW:weak-factorization
+python3 notes/C1804/source_map.py --paper cubic-stabilization-m1 --claim cor:threefold-marker
+python3 notes/C1804/source_map.py --citation RuddSelmer --json
+python3 notes/C1804/source_map.py --unlinked
+python3 -B notes/C1804/test_source_map.py
+#+end_src
+
+The catalogue is papers/summary/paper/*/index.html. The default input
+root is ~/src/math-papers. Supply --root for a local tree with the same
+repository aliases. The snapshot describes local files. Remote revisions
+may differ.
+
+Each PDF directory owns its registry. Companion directories have separate
+scopes. Multiple PDFs beside one registry share a scope and receive no
+individual coverage credit. The JSON key for a result is (scope, id).
+The record retains citation, pinpoint, the precise assertion used and each
+requirement paired with the paper's explanation of how it is met. The
+claims object maps each direct user to the files supporting that link.
+A claim filter returns matching results with all their other uses intact.
+Source and link counts follow the filters. Status and error counts cover
+all selected scopes.
+
+Use citation or source searches to compare candidates across papers.
+Local keys can collide and different keys can denote the same work.
+Before identifying two imports, compare the bibliography, edition,
+pinpoint, hypotheses and exact assertion used. Never propagate a match
+from one paper into another solely on the strength of a key.
+
+* Coverage limits
+The tool reads flat and wrapped registries, explicit claim-map imports
+and the current generated DOT formats. It recognizes labeled import
+arrows and unlabeled dotted edges with one registered source endpoint.
+For older claim maps lacking both imports and a graph it recognizes
+adjacent label and import annotations in the PDF's sibling TeX file.
+It does not expand macros, follow includes or infer dependencies from
+citations. It combines duplicate edges and retains each origin.
+
+Missing directories, absent registries, explained empty registries and
+unlinked records remain visible and do not block conversion. Malformed
+records, duplicate JSON keys and unresolved explicit references give a
+nonzero diagnostic exit. An unlinked result may have a real use outside
+these formats. The inventory does not establish completeness, check the
+truth of a convention match or replace the paper's own checker.
+
+* Initial snapshot
+83 manuscripts in 79 repositories and 81 directory scopes. 15 populated
+registries, one explicitly empty and 65 absent. 202 of 228 results had
+at least one recorded claim use, with 375 distinct direct links.
+The remaining records were in clebsch-cubic-phase (22) and
+sym5-fano-heights (4). The citation key RuddSelmer retrieved two results
+in sym5-griffiths-density and six in sym5-griffiths-tower.

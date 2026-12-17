@@ -132,3 +132,11 @@ deskQA.html tests initial scope, jump, remote preview, scrolling,
 and the beforeprint fallback. All 2904 expressions render, with
 31 scoped definitions at 118 locations. Slow devices and public network
 conditions have not been measured.
+
+** Optional imported-result inventory
+:PROPERTIES:
+:ID: org:01a285f2-0a78-73b3-9e6c-44622cbc7b43
+:ADDED: [2026-12-17 Thu 14:39]
+:END:
+[[file:source-map.org][Offline usage, source matching and coverage limits]] · [[file:source_map.py][CLI]] · [[file:test_source_map.py][Tests]].
+Reader rollout proceeds independently of paper-by-paper adoption.
