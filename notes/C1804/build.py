@@ -52,10 +52,22 @@ html = html.replace('</head>',f'<link rel="stylesheet" href="{reading}desk.css">
                                f'<script src="{route}reader.js"></script><script src="{reading}desk.js"></script></body></html>')
 for asset in ('desk.js','desk.css'):
     (book/asset).write_bytes((here/asset).read_bytes())
-if f'href="{reading}"' not in page:
-    page = page.replace('</h1><p>',f'</h1><p><a href="{reading}">Read with companion →</a> · ')
-    paper.write_text(page)
-if f'href="{route}"' not in page:
-    assert page.count('</h1><p>') == 1
-    paper.write_text(page.replace('</h1><p>',f'</h1><p><a href="{route}">Explore the proof →</a> · '))
+# Keep the publication record separate from the reading actions. A second
+# build may start from a page that already contains the companion links.
+if 'class="paper-actions"' not in page:
+    before, marker, rest = page.partition('</h1><p>')
+    links, end, after = rest.partition('</p>')
+    resources, doi, record = links.partition(' · <a href="https://doi.org/')
+    assert marker and end and doi
+    resources = ' · '.join(link for link in resources.split(' · ')
+                           if not link.startswith((f'<a href="{reading}"', f'<a href="{route}"')))
+    concept, separator, deposit = record.partition(' · First public deposit ')
+    assert separator
+    actions = (f'<a href="{reading}">Read Interactively&nbsp;→</a>'
+               f'<a href="{route}">Explore Proof&nbsp;→</a>')
+    paper.write_text(
+        before + '</h1><p class="paper-actions" style="display:flex;flex-wrap:wrap;gap:.15em .85em;margin-bottom:.3em;font-size:clamp(18px,5vw,1em)">'
+        + f'{actions}<span>{resources}</span></p>'
+        + '<p style="display:flex;flex-wrap:wrap;gap:0 1em;margin-top:0;color:var(--muted);font-size:.8em">'
+        + f'<a href="https://doi.org/{concept}<span>First public deposit {deposit}</span></p>' + after)
 print(route)
