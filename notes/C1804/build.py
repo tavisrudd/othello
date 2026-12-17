@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["pymupdf", "pypdf", "pygments==2.21.0"]
+# dependencies = ["pylatexenc==2.10", "pymupdf", "pypdf", "pygments==2.21.0"]
 # ///
 """Build just the local reader after the C1799 preview has been built."""
 from pathlib import Path

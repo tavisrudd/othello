@@ -7,6 +7,22 @@ onload=async()=>{
  try{
  await d.fonts.ready;await delay();
  const p=q('#paperText'),c=q('#compScroll'),bar=q('#divider');
+ const definitions=JSON.parse(q('#notation').textContent);
+ const symbols=all('#paperText [data-symbol]');
+ result.notation=[definitions.length,symbols.length];
+ const find=(scope,form)=>symbols.find(el=>{
+   const r=definitions[el.dataset.symbol];
+   return r.scope===scope&&r.forms[el.dataset.form]===form;
+ });
+ test(new Set(symbols.map(el=>el.dataset.symbol)).size===definitions.length,'unused symbol entry');
+ test(!all('#paperText annotation').some(el=>el.textContent.includes('htmlData')),'original TeX');
+ test(find('thm:bridge','\\tau')?.closest('.statement')?.id==='thm:bridge'&&find('sec:bridge','\\tau'),'local override');
+ for(const [scope,form,expected] of [['sec:six','U','E+6'],['sec:geometry','U','E+15'],['sec:six','H_s','saddle']]){
+   const el=find(scope,form);
+   el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+   test(q('#citation').textContent.includes(expected),'definition '+scope+' '+form);
+   q('#citation button').click();
+ }
  result.math=all('#paperText .katex').length;
  result.bad=all('.katex-error').length;
  result.badtex=all('.katex-error').slice(0,3).map(x=>x.title.slice(0,145));
@@ -51,6 +67,11 @@ onload=async()=>{
     test(!q('#peek').hidden&&q('#peek .katex')&&q('#peek').textContent.includes('Equation (3)'),'eq preview');
     mouse(ref,'pointerout');await pause(300);
     test(q('#peek').hidden,'close preview');
+    const hs=find('sec:six','H_s');
+    hs.scrollIntoView({block:'center'});await pause(300);
+    mouse(hs,'pointerover');await pause(400);
+    test(!q('#peek').hidden&&q('#peek').textContent.includes('Hessian at a saddle'),'symbol hover');
+    mouse(hs,'pointerout');await pause(300);
     result.hover=true;
   }
   const jump=k=>{q('#contents').click();test(q('#sectionList').offsetHeight>0,'toc');all('#sectionList a').find(a=>a.hash==='#'+k).click();test(q('#sectionList').hidden,'toc close')};

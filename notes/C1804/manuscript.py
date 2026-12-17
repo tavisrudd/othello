@@ -5,6 +5,8 @@ from html import escape
 
 import illustrations
 import numbering
+import notation
+import json
 
 ROOT = numbering.ROOT
 
@@ -129,4 +131,5 @@ def article(dest):
         sum(v['kind'] in ('equation','lemma','theorem','proposition') for v in labels.values()))
     assert html.count('<li><p><strong>(') == source.count(r'\item[')
     assert escape(disclosure.strip(), quote=False) in html
-    return html
+    symbols = json.dumps(notation.glossary(labels),ensure_ascii=False).replace('</',r'<\/')
+    return html + f'<script id="notation" type="application/json">{symbols}</script>'

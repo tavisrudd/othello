@@ -162,3 +162,15 @@ html:has(.book){overflow:hidden}
  #desk{--split:50%}
  #sectionList a{padding-block:.65em}
 }
+
+#paperText [data-symbol]{cursor:help;border-radius:.12em}
+#paperText [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
+.definition{font-size:1em;max-width:32em}
+#peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
+.definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}
+.definition h3 .katex{color:var(--blue)}
+.definition .kind{color:var(--muted);font-style:italic}
+.definition p+p{margin-top:.55em}
+.definition .limits{border-top:1px solid var(--rule);padding-top:.5em}
+.definition small{display:block;font-size:.76em;letter-spacing:.035em}
+.definition small:last-child{margin-top:.7em}

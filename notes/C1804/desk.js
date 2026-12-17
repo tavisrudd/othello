@@ -242,7 +242,94 @@ function hidePreview(){
   previewLink=null;
   peek.hidden=true;
 }
+// Match authored spellings only in math, with the innermost scope winning.
+const symbols=JSON.parse($('notation').textContent);
+const definitions=new Map();
+symbols.forEach((entry,i)=>{
+  if(!definitions.has(entry.scope))definitions.set(entry.scope,new Map());
+  for(const form of entry.forms)definitions.get(entry.scope).set(form,i);
+});
+const symbolSelector='[data-symbol]';
+const rawMath=new Map();
+function markNotation(){
+  let section;
+  for(const block of paper.children){
+    if(block.matches('h2'))section=block.id;
+    if(block.matches('script'))continue;
+    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
+    for(let node;node=walker.nextNode();){
+      if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
+      const scope=new Map(definitions.get(section));
+      const ancestors=[];
+      for(let el=node.parentElement;el!==paper;el=el.parentElement)ancestors.unshift(el);
+      for(const el of ancestors){
+        for(const [form,i] of definitions.get(el.id)||[])scope.set(form,i);
+      }
+      if(!scope.size)continue;
+      const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
+      function decorate(source){
+        let tex='';
+        for(let i=0;i<source.length;){
+          const rest=source.slice(i);
+          const form=forms.find(f=>{
+            if(!rest.startsWith(f)||source[i-1]==='_')return false;
+            const after=rest[f.length]||'';
+            return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
+          });
+          if(form){
+            const id=scope.get(form);
+            tex+='\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}';
+            i+=form.length;
+          }else{
+            // Skip whole control words and prose, including TeX operator names.
+            const token=rest.match(/^\\(?:text|operatorname|mathrm)\{[^{}]*\}|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
+            tex+=token;i+=token.length;
+          }
+        }
+        if(tex!==source)rawMath.set(tex,source);
+        return tex;
+      }
+      node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
+        (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
+    }
+  }
+}
+function definitionBox(target){
+  const entry=symbols[target.dataset.symbol];
+  const box=element('div','','definition');
+  const title=element('h3',entry.title);
+  const notation=element('span','');
+  const spelling=entry.forms[target.dataset.form];
+  katex.render(spelling,notation,{macros});
+  title.prepend(notation,' ');
+  box.append(element('small',entry.frame+' · Notation'),title,element('p',entry.kind,'kind'),
+    element('p',entry.meaning),element('p',entry.limits,'limits'));
+  const footer=element('small','See '+entry.origin);
+  box.append(footer);
+  renderMathInElement(box,{macros,delimiters:[{left:'$',right:'$',display:false}]});
+  return box;
+}
+function symbolCard(target){
+  hidePreview();
+  const entry=symbols[target.dataset.symbol];
+  reference=entry.source;
+  const back=element('button','← Back to companion');
+  back.onclick=()=>{pane(restoreMode);follow()};
+  const go=element('button','Go to '+entry.origin+' →');
+  go.onclick=()=>{pane(restoreMode);jumpPaper(entry.source)};
+  $('citation').replaceChildren(back,definitionBox(target),go);
+  if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+  pane('ref');
+}
+
 function preview(link){
+  if(!menu.hidden)return;
+  if(link.matches(symbolSelector)){
+    hidePreview();
+    peek.replaceChildren(definitionBox(link));
+    positionPreview(link);
+    return;
+  }
   const target=$(link.hash.slice(1));
   if(!target||!paper.contains(target)||target.contains(link)||!menu.hidden)return;
   hidePreview();
@@ -250,6 +337,9 @@ function preview(link){
   copy.inert=true;
   const label=target.classList.contains('equation')?'Equation '+target.lastElementChild.textContent:heading;
   peek.replaceChildren(element('small',label),copy);
+  positionPreview(link);
+}
+function positionPreview(link){
   peek.hidden=false;peek.scrollTop=0;
   const r=link.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
   peek.style.left=Math.max(10,Math.min(r.left-22,innerWidth-w-10))+'px';
@@ -259,7 +349,7 @@ function preview(link){
 }
 paper.addEventListener('pointerover',e=>{
   if(!mouse.matches||e.pointerType!=='mouse')return;
-  const link=e.target.closest('a[data-ref]');
+  const link=e.target.closest('a[data-ref],[data-symbol]');
   if(!link||link===previewLink)return;
   clearTimeout(previewTimer);
   previewTimer=setTimeout(()=>preview(link),170);
@@ -268,7 +358,10 @@ function leavePreview(){
   clearTimeout(previewTimer);
   previewTimer=setTimeout(hidePreview,240);
 }
-paper.addEventListener('pointerout',e=>{if(e.target.closest('a[data-ref]'))leavePreview()});
+paper.addEventListener('pointerout',e=>{
+  const old=e.target.closest('a[data-ref],[data-symbol]');
+  if(old&&!old.contains(e.relatedTarget))leavePreview();
+});
 peek.onpointerenter=()=>clearTimeout(previewTimer);
 peek.onpointerleave=leavePreview;
 paper.addEventListener('focusin',e=>{
@@ -278,6 +371,11 @@ paper.addEventListener('focusout',hidePreview);
 paper.addEventListener('scroll',hidePreview,true);
 window.addEventListener('resize',hidePreview);
 function binding(e){
+  const symbol=e.target.closest(symbolSelector);
+  if(symbol&&paper.contains(symbol)&&!window.getSelection().toString()){
+    symbolCard(symbol);
+    return;
+  }
   const link=e.target.closest('a');
   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   hidePreview();
@@ -339,7 +437,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     const lead=heading.nextElementSibling;
     if(lead?.tagName==='P')lead.prepend(heading,' ');
   }
-  renderMathInElement(paper,{macros,throwOnError:false,strict:false});
+  markNotation();
+  renderMathInElement(paper,{macros,throwOnError:false,strict:false,
+    trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
+      /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
+      !!symbols[ctx.attributes['data-symbol']]?.forms[ctx.attributes['data-form']]});
+  // Preserve the author's TeX when readers copy a formula.
+  for(const el of paper.querySelectorAll('annotation[encoding="application/x-tex"]')){
+    const original=rawMath.get(el.textContent);
+    if(original)el.textContent=original;
+  }
+  rawMath.clear();
+  for(const el of paper.querySelectorAll(symbolSelector)){
+    el.setAttribute('aria-label',symbols[el.dataset.symbol].title);
+  }
   renderMathInElement($('text'),{throwOnError:false});
   start();
   document.fonts.ready.then(()=>{
