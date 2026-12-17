@@ -9,11 +9,19 @@ rigidity, topological symmetry, and transversal terminals; and the six-party
 dictionary, admitted-pencil classification, marginal-moment separator,
 fixed-party logical phase, extension-field pencil-sector algebra, four-copy
 separator, and transport-divisor terminals. The audit also covers the
-singular-value leakage and encoded phase displacement inequalities.
+Pauli ray correction, singular-value leakage and encoded phase displacement results.
 All listed declarations have kernel-checked proofs.
 -/
 
 open RelativeConicArcs.AMELU
+
+#print axioms exists_pauli_ray_of_projector_span
+#print axioms pauli_transversal_spans
+#print axioms existsUnique_half_pauli_ray
+#print axioms smaller_support_misses_pauli_ray
+#print axioms exists_pauli_ray_of_axis_transport
+#print axioms AdditiveStabilizerProjector.projects_off_half
+#print axioms existsUnique_half_pauli_ray_of_axis_transport
 
 #print axioms singularValue_leakage_sandwich
 #print axioms norm_phaseResidual_le_generator

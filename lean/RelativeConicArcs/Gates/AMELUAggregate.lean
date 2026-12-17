@@ -3,6 +3,7 @@ import RelativeConicArcs.AMELU.GenericMDS
 import RelativeConicArcs.AMELU.GenericDiagonalTensor
 import RelativeConicArcs.AMELU.StabilizerAMESupport
 import RelativeConicArcs.AMELU.StabilizerAMERigidity
+import RelativeConicArcs.AMELU.PauliRayCorrection
 import RelativeConicArcs.AMELU.HolonomyCentralizer
 import RelativeConicArcs.AMELU.GenericLURigidity
 import RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup
@@ -70,4 +71,9 @@ The arbitrary-additive physical terminal also takes the
 stabilizer-projector marginal expansion as an explicit structure field.
 Lean kernel-checks the support, covariance, axis-recovery, and rigidity
 deductions from that realization.
+
+For a specified lift, Pauli ray correction assumes axis transport with
+source eigenrelations and a target outer product in the target Weyl span.
+The AME support ranks give uniqueness of the label on a chosen half.
+No estimate on the size of the correction is assumed or deduced.
 -/

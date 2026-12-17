@@ -583,6 +583,13 @@ coverage_rule = "closure"
 [[gate]]
 module = "RelativeConicArcs.Gates.AMELUAggregate"
 terminals = [
+  "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span",
+  "RelativeConicArcs.AMELU.pauli_transversal_spans",
+  "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray",
+  "RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray",
+  "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport",
+  "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half",
+  "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport",
   "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
   "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
   "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
@@ -1837,6 +1844,41 @@ coverage_rule = "closure"
 module = "RelativeConicArcs.Gates.AMELUTwoUniformRigidityAxioms"
 terminals = []
 coverage_rule = "closure"
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.pauli_transversal_spans"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.singularValue_leakage_sandwich"

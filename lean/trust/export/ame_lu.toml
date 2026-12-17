@@ -54,6 +54,12 @@ equal-phase MDS--CSS specialization is unconditional.  The holonomy reductions
 treat normal and arbitrary subgroups separately, and the finiteness of the
 projective Clifford group is proved rather than assumed.
 
+For a nonzero image and target, a product Pauli aligns the rays if the
+lift transports the axes with source eigenrelations and the target outer
+product belongs to their Weyl span. AME support ranks give a unique
+correcting label on each prescribed half. Every smaller prescribed set
+misses some ray of the full Pauli orbit of any nonzero vector.
+
 For contraction singular values, the sum of squared-singular-value defects
 lies between one and two times the sum of singular-value defects. In an
 orthonormal generator eigenbasis, the pointwise phase displacement is bounded
@@ -70,6 +76,9 @@ classical reasoning or quotients are used, `Classical.choice` and `Quot.sound`.
 The closure uses no project axiom, no unsafe declaration, no admitted proof, and
 no native evaluation, and it imports no external certificate data.
 
+The ray correction assumes the transport and span data. Deriving them
+from physical states and selecting a nearby lift remain separate steps.
+
 The three finite counts the rigidity separator consumes — the unordered marginal
 triples, the three-edge stars among them, and the perfect matchings — are
 discharged exhaustively by kernel reduction at a raised recursion and heartbeat
@@ -84,7 +93,7 @@ This audit prints the axioms of every terminal exported with this boundary: the
 stabilizer dictionary and shortening statements, the diagonal-axis theorem, the
 transition and atlas structure, the intertwining criterion, the local-unitary to
 local-Clifford rigidity terminal, the equal-phase MDS--CSS specialization, the
-holonomy reductions, projective Clifford finiteness, and the leakage and
+holonomy reductions, Pauli ray correction, projective Clifford finiteness, and the leakage and
 encoded phase displacement estimates.
 """
 
