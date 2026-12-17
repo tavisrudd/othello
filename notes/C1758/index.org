@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1758
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 review of C1748 and C1705. Product zero does not choose the vanishing factor.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 17:55]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 18:51]
+  Note: Proved the conditional quadratic count. The progression rules out reverse collisions. Clean replay and 175-terminal audit passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -35,10 +39,15 @@ Count the two orientations in the central proportion argument for sym5-fano-fami
 
 Own notes/C1758 and papers/sym5-fano-family/lean/. Coordinate with C1748 before touching shared files. No release, manuscript, policy or mirror edits.
 
-* TODO Count the two orientations in the central proportion argument for sym5-fano-family
+* DONE Count the two orientations in the central proportion argument for sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27ff8-2b35-722b-8ab9-a8f9d9338adc
 :ADDED: [2026-12-16 Wed 10:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 18:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 From [[file:../C1747/index.org][C1747]], [[file:../C1748/family-brief.org][C1748]] and [[file:../C1705/z-density.org][the counting argument]].
@@ -46,14 +55,14 @@ Use the revised argument in eba21536d, sym5_fano_family.tex:180–188,
 1952–2000, thm:central-proportion. The older square in C1705
 is background only. The actual domain need not be swap-stable.
 
-- [ ] Take r = p₁p₂ < p₃ < 2r and the prescribed coprime t,y
+- [X] Take r = p₁p₂ < p₃ < 2r and the prescribed coprime t,y
   with t,y ≡ 1 modulo h r p₃. From eq:paired-signs show exactly
   one choice x = rt or p₃t gives two positive signs. Treat the
   sign at 27 as unknown. Check 1/2 ≤ x/y ≤ 4.
-- [ ] Recover the multiplier by divisibility in the reduced fraction.
+- [X] Recover the multiplier by divisibility in the reduced fraction.
   Deduce injectivity of (t,y) ↦ 27x/y and height ≤ 108rX in
   both orientations. Account for exclusions at either parameter.
-- [ ] For each remaining input choose a successful endpoint among
+- [X] For each remaining input choose a successful endpoint among
   z and 729/z using the product zero and parity. Prove every output
   has at most two preimages, including fixed points and ties. Obtain
   the lower count with X = H/(108r), preserving the nonzero rational
@@ -62,25 +71,27 @@ is background only. The actual domain need not be swap-stable.
   Keep the squarefree sieve, Hilbert estimates, sign law, class,
   quadratic transfer and functional equation explicit where unproved.
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.Sym5FanoFamily use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.Sym5FanoFamily use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Fricke orientations, sharper count and replay]].

@@ -1,0 +1,139 @@
+#+title: C1758 · Counting both Fricke orientations in sym5-fano-family
+#+date: 2026-12-16
+
+* Result
+
+At f62fcc5b2, =CentralProportion.lower= gives a conditional quadratic
+lower bound for distinct rational parameters on the open z-line.
+The proof takes C = c/(2(108r)²) given a sieve lower bound cX².
+The finite estimate is stronger than the requested two-to-one bound.
+
+The paper's =thm:central-proportion= is a fragment. The current
+statement is sym5_fano_family.tex lines 188–196 and the selected
+passage runs from 1962 through 2009. The proof context includes
+=eq:paired-signs= at 1912. See [[file:../../papers/sym5-fano-family/lean/verification/README.md][the reader guide]]. The
+earlier square in [[file:../C1705/z-density.org][C1705]] is unnecessary. No manuscript, release,
+mirror or validation policy changes.
+
+* Proof
+
+1. =FrickeSign= takes distinct primes giving r = p₁p₂ and
+   r < p₃ < 2r. Both multipliers and the sample entries have the
+   required congruences. The sample is squarefree and coprime.
+   Consequently μ(rt) = μ(t) and μ(p₃t) = −μ(t). The paired local
+   rule selects one multiplier for which both signs are positive
+   without evaluating W(27).
+2. For t in [X,2X] and y in [rX,2rX], either numerator x gives
+   1/2 ≤ x/y ≤ 4. Both z = 27x/y and 729/z = 27y/x have reduced
+   height at most 108rX. The law on x/y supplies both signs.
+3. Cancel 27 first. Uniqueness of the coprime positive fraction
+   recovers x and y. The prime p₃ divides x exactly in the second
+   case, recovering t. This proves forward injectivity on the sample.
+4. =FrickeCount.fiber= works for any endpoint selection, including
+   ties and fixed points. A preimage has forward endpoint z or 729/z.
+   =FrickeCount.count= therefore charges at most two inputs for each
+   excluded or successful parameter. No swap of the box is needed.
+5. =FrickeSample.apart= strengthens the argument on this progression.
+   If one forward parameter were another's reverse, uniqueness
+   would equate the first numerator with the second denominator.
+   The former has a multiplier greater than one dividing it. The
+   latter is coprime to that multiplier. This also rules out fixed
+   points. =FrickeCount.separated= injects the sample into the union
+   of the bad and successful endpoints. It filters both orientations
+   before collecting successes.
+6. For a good pair use the nonzero rational class of the first
+   endpoint in the transfer implication. A vanishing central product
+   supplies a zero at one endpoint. Both carry nonzero rational
+   classes and both have positive sign, so parity works in either
+   case. There is no global choice of which factor vanishes.
+7. Write D = 108r. When X = H/D ≥ max(X₀,1,2|B|/c), the exceptional
+   set B costs at most half the available count. Thus
+   |out| ≥ cX² − |B| ≥ cH²/(2D²). The exported statement quantifies
+   a positive constant. Its proof gives this particular witness.
+
+* Assumptions and limits
+
+The prime choices and suitable local modulus, the squarefree sieve
+and the paired sign calculation are assumed. The conditional count
+uses a fixed finite exception set covering both the complement of
+the open set and failed specializations. This uses the cofinite
+form of the specialization input at 29 in z-specialization.tex,
+not a deduction from an arbitrary little-o estimate. The Hilbert
+and specialization arguments, image comparisons, nonzero rational
+classes, good reduction and field conditions, quadratic transfer,
+Fricke twist identification and functional equation remain external.
+The analytic order and class conditions are predicates. The theorem
+asserts no density limit, exact order or count on the double cover.
+
+* Review
+
+Fresh directed journal-style source review at 3ae170859 by verified
+gpt-6.3-astra thread 01a281a3-4832-7753-b8bc-39955bfed08c, turn
+01a281a3-4b97-7880-9c43-bcf0107ab182. Accepted the conditional
+two-to-one bound. The reviewer identified the stronger disjointness
+argument and observed that the first filter could count extra valid
+successes from exceptional pairs. The stronger proof filters both
+endpoints first. Same reviewer rechecked the improved results and
+the guide and map at f62fcc5b2 in turn
+01a281a8-4b62-7b40-aace-280e67d4d707. Accepted without outstanding
+comments. These are source reads, with no reviewer compilation or
+whole-paper review. API searches were separate.
+
+* Validation
+
+Coordinated with the owner of C1748 and C1736. The shared baseline
+was f4125de70. The four prior claim entries, 141 elaborated types
+and their exact axiom lists are preserved. Added 34 declarations
+to the same namespace and a fifth statement, passage, context and
+terminal digest set. Rebuilt the dependency graph. Drift tests
+include the scale, multiplier, reverse collision, exceptional set,
+class, output exponent, local signs and proof boundaries.
+
+| proof | commit | guarded run suffix |
+|-------+--------+--------------------|
+| FrickeCount | ab249c235 | 20261217-013031-5548e007 |
+| FrickeRatio | c8db63deb | 20261217-013220-84a7b475 |
+| FrickeSign | 85b1d46c9 | 20261217-013256-1a0fe6b3 |
+| FrickeBox | d84369dc9 | 20261217-013312-1cad5c7f |
+| FrickeSample | 612817be4 | 20261217-013326-0c347730 |
+| CentralProportion | 3ae170859 | 20261217-013404-e72fd5e9 |
+| first aggregate | before strengthening | 20261217-013412-074536af |
+| separated | 3ebd433e2 | 20261217-013629-7d1e1330 |
+| apart | 3ebd433e2 | 20261217-013651-f8994846 |
+| stronger bound | 3ebd433e2 | 20261217-013733-be075d05 |
+| final aggregate | f62fcc5b2 | 20261217-013809-77121de5 |
+
+Audit totals for 175 declarations are two with no axioms, two with
+propext only, three with propext and Quot.sound and 168 also using
+Classical.choice. No additional axiom was needed.
+
+Clean run 20261217-014030-a5c31af4 used a fresh paper archive of
+f62fcc5b2. Cloned nine local dependency sources with no hardlinks
+or build directories after verifying identical manifest package
+entries and pinned commits. Used lean/scripts/lean-build-queue.py
+build with --lean-root on the extracted lean directory, --cores 20-23
+--profile single --threads 1 --foreground 45 --quiet-wait 2800
+--error-lines 8 --cache-mode require and targets PaperInterface and
+Verification.AxiomAudit under TavisRudd.Papers.Sym5FanoFamily.
+The aggregate gate passed. From the lean directory,
+=make formal formal-audit AXIOM_LOG=<audit stdout.log>= passed both
+in the workspace and in the archive, including 44 tests. The reader
+view =python3 -B verification/review_claim.py thm:central-proportion --types=
+reports the selected passage and its fragment status.
+
+* Mystery ledger
+
+Post-gate ej + tt pass.
+
+- Is the loss of two intrinsic? The general involution allows it.
+  The progression rules out every such collision. The improved
+  finite bound captures this gain before any asymptotic estimate.
+- Is the remaining factor two in C intrinsic? No. It is a budget
+  for the finite exceptions. The finite estimate permits any
+  smaller positive constant than c/(108r)² at a suitable threshold.
+- Which factor vanishes? Only a product is supplied. Neither the
+  sign choice nor disjointness identifies one predetermined factor.
+  An assertion about a specified factor would require a new input.
+  No unexplained issue remains in the counting deduction.
+- All observations concern the requested multiplicity and lower
+  count. No incidental discovery-track entry arose.

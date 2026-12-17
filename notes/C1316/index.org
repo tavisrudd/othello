@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1316
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   User direction 2026-12-02: plan the paper-local Lean companion (papers/elliptic-integral-hodge/lean/, scaffolded under C1315) before formalizing. Inventory each claim in the paper's claim-proof-novelty ledger (C1314) and classify: formalize fully / formalize finite certificate check only / cite / out of scope. Candidates: class formula with covolume, balancing lemma, free-row lemma, six-slot separation, correspondence-closure lemma, Catalan selector injection, depth-gap order. Identify Mathlib gaps (exterior algebra over Z, Smith/Hermite normal form, Hodge-theoretic inputs to be axiomatized as stated hypotheses), the trust boundary between geometry and lattice algebra, the annotation-layer mapping per notes/formal-annotation-conventions.md, effort estimates, and an ordered milestone list. Read lean/AGENTS.md before any Lean edit; planning only, no builds.
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 7be10e92-d4c2-4682-b9a8-2dc2db2a74d4
 :ID: org:01a239b1-28c6-7188-a555-0dabaf993567
 :ADDED: [2026-12-02 Wed 19:17]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-16 Wed 18:51]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 #+title: C1316 — Plan Lean formalization for the elliptic integral Hodge paper
 #+date: 2026-12-02
