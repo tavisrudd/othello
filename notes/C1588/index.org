@@ -65,3 +65,18 @@ belongs to build-sys. Keep [[file:../C1246/index.org][C1246]] and [[file:../C158
 4. Close with a dated report mapping the current results to checked proofs.
    Record each unresolved hypothesis and its owner. Keep this card open
    for outstanding work unless an explicit successor takes it over.
+
+* Export notification
+:PROPERTIES:
+:ID: org:01a2827f-956c-76c5-903a-79a12f91e9e0
+:ADDED: [2026-12-16 Wed 22:35]
+:END:
+Tavis requested a notification once the updated =ame_lu= Lean companion
+is ready for export. After the existing proof, adequacy, aggregate,
+axiom and refreshed release checks pass, record the export disposition
+in the dated report. For a ready revision, append a standalone line to
+this card with the literal prefix =Lean export ready SHA256 = followed by
+the lowercase SHA-256 of =papers/ame_lu/release/RELEASE-MANIFEST.json=
+and commit it. The local user timer =ame-lu-export-watch.timer= checks
+that sign-off and reruns the formal release verifier before notifying.
+This is a notification convention only. No publication is requested.
