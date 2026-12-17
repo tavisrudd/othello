@@ -1,0 +1,137 @@
+#+title: Review of the five Visual panels and the print guide
+#+date: 2026-12-16
+
+* Decision
+Keep all five illustrations. Fix the fixed-w mode, the link targets and
+the interpretation of the six signs before sharing the reader. The most
+valuable addition is a live display of w, which the reader currently has
+to infer. Avoid adding another panel. Review only. The website is being
+edited independently.
+
+* 1. Theorem 1
+** Fix before sharing
+The visible text, figure title and SVG descriptions continue to describe
+the minimizing choice when “Hold w at zero” is active. At λ=1 the
+cost rises from 1 to 2 but the dot on the lower plot falls from 73 to 34
+SVG units above zero. The code uses 73 units per energy unit in free
+mode and 17 in fixed mode. A switch at exactly the point of interest
+visually reverses the result. Use one vertical scale, ideally with the
+inactive curve thin and dashed. Label both values at λ=1 and label
+the zero crossing √2 on the adjusted curve. A narrow pane can use
+a shared vertical scale on a taller plot. Keep the numeric readout
+next to the control. At 390×840 the stacked view shows the contour
+first and requires scrolling past it to reach the controls.
+
+Suggested heading for both modes — “Adjusting the third rotation halves
+the crossing cost”. Label the dashed circle u²+v²=2. Explain what
+the red point represents. “Move the point along u=v=λ.” The slider
+selects a point, not a different path. Put the current λ, w and cost
+together. At λ=1 this gives (1,−1,1) or (1,0,2), respectively.
+
+- Adjusted — “With w=−uv the least cost is f=u²+v²−u²v².
+  On the dashed circle f=1+(u²−1)². Only the four corners cost 1.”
+  Include one sentence on necessity from PDF plate 3. “Inside the
+  circle f≥(u²+v²)/2, so reaching negative energy requires crossing it.”
+  In the seven-phase proof every nearly optimal path comes close to
+  one of the four passes after rescaling. Use §3, p. 5.
+- Fixed — “With w=0 the cost is u²+v². Every point of the dashed
+  circle costs 2. Along the diagonal the cost 2λ² keeps increasing.”
+  The blue level-one curve is a circle in this mode. No saddle.
+  Update accessible descriptions on #well and #profile at the same time.
+  Distinguish the static (1,1) tick from the moving point after λ=1.
+
+* 2. Seven groups at four corners
+Keep the phase clock. Its split pairs and hollow tips are readable.
+The colour key to the right groups A,C in blue and B in red, while
+each of the three pairs uses both colours. W has a blue tip and a
+black key. Use neutral ink for the separation values and reserve
+colour and fill for minus and plus. Show arcs between the tips and
+give a numerical comparison. At s=0.115 rad A,C separate by 0.230
+rad and B by about 0.322 rad. At zero explain why only four tips
+remain. The point at the centre can look like an eighth group.
+Use a small cross for the pivot. The full slider illustrates angles
+and supplies no stability guarantee at its upper end.
+Heading — “The middle pair separates about 40% farther”.
+
+* 3. Continuation to synchrony
+The four clocks and normalized −sin³θ trace agree. Replace “turn
+together” and the ambiguous “fourth” with “Keep W fixed. Turn A,
+B and C by −θ, −2θ and −3θ. The C-to-W difference changes by −3θ.
+At 90° all four centres coincide.” Label the vertical axis ΔE/(8a_*²ρ_*),
+using proper subscript stars. At 45° the value is −√2/4. At 90°
+it is −1. The zero-splitting outer ray is only the last stage of
+the argument. Name the intervening step — “The curved path w=−λ²
+brings the three physical rotations to comparable sizes while the
+energy stays below its starting value.” This statement concerns
+the continuation after the first drop below zero.
+Heading — “The four centres meet below the starting energy”.
+
+* 4. Four passes and four partitions
+Strongest direct interaction. All four corner clicks moved the −3
+and selected positive positions {j,5,6}, j=1,…,4. Keep the solid
+and dashed encodings. Explain the corner numbers before the click.
+“Corner j puts −3 in slot j of the rescaled differences. The same
+slot joins 5 and 6 in the positive triple.” Use d with a tilde for
+this row, or label it “rescaled differences”. Slot j is one-based,
+while the paper calls the entries d₀ through d₃. The convention
+needs to be visible. Keep the warning that physical skewness tends
+to zero near the saddles. In the ten-oscillator comparison these
+are four oscillator rows across six binary states, not four states.
+“States 5 and 6 agree on exactly four oscillators. The four rows
+of signs shown here identify those oscillators.” Link Appendix A.
+Heading — “Each pass singles out one of four differences”.
+
+* 5. The orbit and the straight path
+Keep the ratio plot and the paired clocks. This is the most useful
+panel to show a dynamics specialist. Give the conclusion up front.
+“The orbit leaves in a different direction.” Identify the blue
+curve as one orbit on the unsplit 8m-oscillator network, with W
+used as phase reference. The red line is a geometric comparison
+x=y=b, z=−b. It is not the complete split-state escape path.
+Use “As b approaches zero, z/b approaches −√2 on this orbit and
+equals −1 on the straight path.” Zero is a limit, not a defined
+ratio or a spontaneous departure from equilibrium. Label 90° as
+the infinite-time limit for the orbit. Say “Both paths approach
+the same configuration. The orbit takes infinite time to reach it.”
+A and C separate visibly. At B and W the hollow red tip completely
+hides blue. Use a small blue centre in the red ring on coincidence.
+Retain the caveat on random starts and cite TSS Figure 3.
+
+* Version and links
+The served PDF matched the local nine-page v0.3.0 by SHA-256
+cbeae064483cba4129a129f6974f337396c5f7013f6e685efdd68bc2b43e4ee2.
+The reader still placed the conference calculation in §4, before
+the orbit and lacked the
+near-optimal first-contact paragraph. Regenerate from 53324dbdc.
+Check both the header and the bottom explainer links.
+- Theorem 1 p. 2, circle and forced passes p. 5 (bottom link uses 4).
+- Split p. 2, rotation coordinates p. 3.
+- Continuation begins p. 5, formula and endpoint p. 6 (bottom link uses 4).
+- Cayley §4 p. 6 (both links use 5), partitions Appendix A p. 8.
+- Orbit §5 p. 7. The counterexample on the eight-cycle is here too.
+
+* Print guide
+Inspected cover and all five White Atlas plates in colour and grayscale,
+v0.3.0 guide SHA-256 d0fa51513086d907e37d79657a15402c732d315852505eec862c4d148afcca1f.
+No blocking mathematical error. Keep the plate order and the lower
+bound argument on plate 3. The two square diagrams in plates 1 and 3
+live in different spaces. A helpful label on plate 3 is “Rescaled
+rotations u,v”. Plate 2 calls the gain u²v². State the baseline w=0.
+Plate 3 can add that near equality forces first contact near a corner.
+Plate 4 should point to Appendix A for the six signs, retaining §4 for
+the Hessian. On plate 5 give the continuation step above and retain
+the s-power tiles. The existing plate 5 drawing is of the outer path,
+not an orbit. The orbit comparison belongs in the reader.
+No guide edits or new export were requested in this review.
+
+* Evidence
+Reviewed the five supplied screenshots and served pages in Firefox
+at 1440×1000 and 2080×1260 window sizes plus a 390×840 embedded
+viewport. Tested λ=1 in both modes, fixed endpoints 0 and 1.50,
+split endpoints 0 and 0.180 rad, both angular controls at 0 and 90
+degrees, all four corner selections with pointer actions. Checked
+the rendering formulas in the served JavaScript. No physical device
+or screen reader test. The other agent may change the served files.
+Route http://127.0.0.1:42965/math-papers-summary/paper/the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators/read/
+HTML 1ed2fe5293ab7264f60a8781101159a318d46b050ad145df1254f38162236622
+reader.js f06771b0bb2e980d086076fce19fa96fb9242c043e564fdb55c4625217700965

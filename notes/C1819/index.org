@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1819
+:LANE:     conference-networks
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested read-only review while another agent edits the reader
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a282c7-5825-747e-98f4-588280f261a0
+:ADDED: [2026-12-16 Wed 23:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 23:54]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:59]
+  Note: Checked all five interactive scenes and print guide. Reader findings recorded for the site owner.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1819 — Compare visual guide with local interactive split-square reader
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a282c7-5825-747e-98f4-588160d71d90
+:ADDED: [2026-12-16 Wed 23:53]
+:END:
+
+Compare visual guide with local interactive split-square reader
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a282c7-5825-747e-98f4-5880d3122c25
+:ADDED: [2026-12-16 Wed 23:53]
+:END:
+
+Review only. Check all five Visual scenes, their interaction states and the print PDF. Leave the active site work untouched.
+
+* DONE Compare visual guide with local interactive split-square reader
+:PROPERTIES:
+:ID: org:01a282c7-5825-747e-98f4-587f170e113c
+:ADDED: [2026-12-16 Wed 23:53]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:59] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+
+See [[file:review.org][panel findings and proposed copy]].
