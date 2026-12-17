@@ -77,3 +77,5 @@ divide counts by a hypothetical billion tests per second, with
 Checked the three opening sheets in colour and grayscale and
 verified the other fifteen match the reviewed renders. Navigation,
 independent build comparison and Downloads copy passed.
+
+Tavis confirmed the game originated here. Updated the opening and game reply labels. Checked the five affected sheets in colour and grayscale, the other thirteen by render comparison, and the Downloads copy by bytes.
