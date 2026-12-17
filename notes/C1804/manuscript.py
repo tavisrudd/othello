@@ -117,7 +117,12 @@ def article(dest):
     raw = re.sub(r'\\begin\{align\}(.*?)\\end\{align\}',align,raw,flags=re.S)
     raw = re.sub(r'\\item\[([^]]+)\]',r'\\item \\textbf{\1} ',raw)
     raw = re.sub(r'\\paragraph\{([^}]+)\}',r'\\textbf{\1} ',raw)
-    raw = mark(f'<h1 id="paper-start">{escape(title)}</h1><p class="byline">{author} · {date}</p><h4>Abstract</h4>')+abstract+raw
+    raw = mark(
+        f'<h1 id="paper-start">{escape(title)}</h1><p class="byline">{author} · {date}</p>'
+        '<div class="reader-feedback">Experimental reader · '
+        '<a href="mailto:tavis@damnsimple.com?subject=Reader%20feedback%20%E2%80%94%20Noise%20Chooses%20Six%20States">'
+        'Email feedback</a></div><h4>Abstract</h4>'
+    )+abstract+raw
     raw += mark('<h2 id="references">References</h2><ol class="bibliography">')
     for key, entry in re.findall(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})',source,re.S):
         raw += mark(f'<li id="bib-{key}">')+entry+mark('</li>')

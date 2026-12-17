@@ -32,6 +32,8 @@
 #paperText h3{font-size:1.32em;line-height:1.25;margin-bottom:.55em}
 #paperText h4,.byline{color:var(--blue);font:16px/1.5 var(--mono);margin:1.3em 0 .55em}
 #paperText h4{text-transform:uppercase;letter-spacing:.06em}
+.reader-feedback{color:var(--muted);font:15px/1.5 var(--mono)}
+.reader-feedback a{white-space:nowrap}
 .book{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
 .book figcaption span{margin-right:0}
 :is(#paperText,.citation-copy) .katex{font-size:1.02em;color:var(--math-ink)}
