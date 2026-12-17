@@ -541,3 +541,44 @@ Conditional prime generation and dihedral parity both need
 extra arithmetic. No ordinary bound or passing witness was
 established. The observations arose in the planned alternative
 attacks; no separate discovery entry.
+
+* Triangle obstruction and moving shifts
+:PROPERTIES:
+:ID: org:01a2826c-a8b9-7701-acbf-987fffd1f15b
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+[[file:tri.org][Exact elimination and double replay]] supersede the proposed
+sixth Taylor computation for c=1,2,3. The independent referee
+read accepted the proof with minor clarifications. Incorporated
+the intercept formula and the norm of the torsion ambiguity.
+The computations share the division polynomial routine.
+[[file:thin.org][Moving shifts]] gives the qualitative theorem. A directed
+second check covered the Möbius argument, including avoidance
+of the other denominators. The general elimination criterion
+is a further deduction, with a separate pole hypothesis.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2826c-a8b9-7701-acbf-987e3caa1165
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+- Settled (ej). A unique prime at one triangle controls every
+  basis and line by translation. Orbit multiplicities divide
+  six. All 462 norm columns are independent modulo powers in
+  the divisor group, but only three projected lines survive
+  and each has its own detectable obstruction.
+- Settled (tt). Moving a fixed pattern cannot usually force
+  shared support. The cyclic permutation centralizer leaves
+  only output sign as a rational Möbius symmetry. Divisibility
+  of the orbit size by 29 removes denominator valuations in
+  the twist argument. Even coupling a shift to a single fixed
+  nonlinear rational function gives only finitely many possible
+  exceptions. No effective search bound follows.
+- Open. Exceptional parameters and families without successive
+  separation might fail the prime test. That would still require
+  complete ideal cancellation and a nonzero label. No ordinary
+  bound or rank gain. Prefer revisiting the dihedral rank-growth
+  test of [[file:../C1690/lower.org][C1690]] under the hypotheses of [[file:three.org][three.org]] over
+  extending the shift table. Identify which of those hypotheses
+  can actually be supplied before inferring an upper bound.
+All findings arose in the targeted obstruction test.

@@ -1,0 +1,32 @@
+[
+  {
+    "c": 1,
+    "independent": 165771,
+    "intercept": "0a6cb6fd066392f3fcb6ba55891befdac9aac91ba5a50e91fd5c08fba4b6a9d5",
+    "modulus": "7275611f8ad6717558008c991632a1ef336fc0bb7f77ff3f348a69b35f809669",
+    "pre": 170672,
+    "private": 165771,
+    "r": "3d1b138d5613662230e5ac6db1dedb2cf7be7dfd907c488b473edc81659ea06b",
+    "start": 170690
+  },
+  {
+    "c": 2,
+    "independent": 153023,
+    "intercept": "716cceec465185a74c47bba06d57c6638731e93019ac3ff52e998da802350784",
+    "modulus": "e4c23ec72861e341d808b92b26ad6ef8858a83a370d45bd4844c97ed81c7fbf5",
+    "pre": 157531,
+    "private": 153023,
+    "r": "962ca67cf5d8b770544d2d7b23d7552c905cf6abd59425350342a7d878145e3d",
+    "start": 157550
+  },
+  {
+    "c": 3,
+    "independent": 225969,
+    "intercept": "aaa602303f778274b10f9861af6c33a621788fb6a052687d246ebafce3628891",
+    "modulus": "52edec7489dde784cf5e0d90d868dc8399ad10b563886e8c3223970f120e3e64",
+    "pre": 232605,
+    "private": 225969,
+    "r": "acdd0502449ba26a813f4a1b2c666886fcb581eab906cf8f89637945be34ecb9",
+    "start": 232617
+  }
+]

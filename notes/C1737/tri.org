@@ -1,0 +1,215 @@
+#+title: C1737 | Factor-free obstruction for the first three triangle shifts
+#+date: 2026-12-16
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a2826c-a8fb-73ca-99c6-d983eedef72a
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Use [[file:triangle.org][the shifted triangle construction]] with positive shifts 1,2,3.
+For each shift there is a good prime with a unique independent
+triangle in reduction, valuation prime to 29, and no triangle
+for either other shift. We certify existence without identifying
+or factoring the prime. In particular:
+
+- All 341040 individual shifted triangle values have independent
+  divisors modulo 29 in L. The corresponding 462 norm columns
+  have independent divisors modulo 29 in U.
+- After faithful projection and reduction modulo incidence the
+  norm columns have rank exactly three. Every mixed product
+  passing the ideal condition has zero local label. This includes
+  arbitrary choices of lines and bases and negative shifts up to
+  rational signs.
+- Extracting global 29-power roots of products before projection
+  cannot rescue a label from this family.
+
+The result is negative for this specific multiplicative family.
+The three label coordinates need not be independent. There is
+no claim about other shifts, sums of elements, the ordinary
+class group or the full Selmer rank.
+
+* Eliminate the intercept before the discriminant
+:PROPERTIES:
+:ID: org:01a2826c-a8fb-73ca-99c6-d98247e58040
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Fix c, write T for the intercept and take
+\[
+ F_T(X)=X^3-X^2-77X+289-(cX+T)^2,\qquad H(X)=\psi_{29}(X).
+\]
+In the notation here X is unshifted. Compute
+\(H\bmod F_T=a(T)+b(T)X+d(T)X^2\)
+by monic division. The degrees of a,b,d are 280,279,278.
+At a good prime q away from 29 an independent triangle on
+the line has three distinct abscissas. Its intercept is thus
+a common root of a,b,d, also over the algebraic closure.
+Conversely for a common root with separable cubic all three
+points are nonzero 29-torsion points. They sum to zero by
+the chord law. We must still exclude dependence.
+
+Set \(R_c=|\operatorname{Res}(b,d)|\),
+\(S_c=|\operatorname{Res}(a,d)|\). We produce an integer W>1
+and a residue l modulo W satisfying the following tests.
+
+1. W divides R_c, is coprime to R_c/W, 2·3·11·29 and the
+   other two R values, and is not a 29th power.
+2. The three remainder polynomials vanish at l modulo W.
+   The modular Euclidean division of b,d has unit divisors'
+   leading coefficients down to a linear polynomial of unit
+   leading coefficient. Hence modulo every q dividing W the
+   only possible common root is l. A linear last constraint
+   suffices; no factorization into residue fields is used.
+3. The discriminant of F_l is a unit modulo W. On its three
+   roots, the following expressions have unit norms modulo W:
+   \[
+       c^2+1-X-x_i-x_{i+1},\qquad i=2,3,4,8,
+   \]
+   where x_i=x([i]P) for P=(X,cX+l).
+
+For the last test, a dependent triangle is proportional to
+(1,j,−1−j) with j among 2 through 26 except 14. Permutation
+and rescaling partition these ratios into the four sets
+\[
+ (2,9,13,15,19,26),\ (3,7,10,18,21,25),\
+ (4,5,6,22,23,24),\ (8,11,12,16,17,20).
+\]
+For each set one choice of first vertex and orientation
+realizes the first ratio. The chord identity gives the
+displayed necessary vanishing there. All division denominators
+are units at the primes being tested by exact order 29.
+The squared slope condition may discard extra primes harmlessly.
+
+** Why the valuation is exact
+:PROPERTIES:
+:ID: org:01a2826c-a8fb-73ca-99c6-d98121f97108
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Choose q dividing W with e=v_q(W) not divisible by 29.
+Only one independent triangle survives over the algebraic
+closure at a fixed prime above q, by the first two steps and
+the cubic. Work over the maximal unramified local extension:
+the good torsion lifts uniquely. The simple roots of F_l lift
+modulo q^e, and H vanishes on them by the remainder test.
+Since H has simple roots modulo q, these are the actual
+abscissas modulo q^e. The ordinates agree too, since they
+agree in residue and none is zero in odd characteristic.
+Thus the actual slope differs from c by a multiple of q^e.
+
+If it agreed modulo q^(e+1), the actual intercept for that
+slope, computed as y_i−c x_i at any vertex modulo q^(e+1),
+would give a common zero of a,b,d modulo q^(e+1) since
+the three abscissas still have pairwise unit differences.
+By the integral resultant identity q^(e+1) would divide R_c.
+As its valuation is exactly e this is impossible. No other
+shift in the test can have a vanishing triangle at q since
+its R is a unit. This replaces computing the norm and its
+sixth Taylor coefficient. No equality between R_c and the
+triangle norm is needed.
+
+* All choices of basis and line
+:PROPERTIES:
+:ID: org:01a2826c-a8fb-73ca-99c6-d980d8a7f2e1
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Let G=GL₂(𝔽₂₉), H₀=Gal(L/U) and S the permutation group
+of the reference triangle, of order six. The geometric
+inputs are indexed by G/S. At a chosen prime of L over q
+only one of them has positive valuation, equal to e. Moving
+the prime by G isolates every input separately, giving an
+injective divisor map modulo 29 on all three sets of |G|/6
+columns. In particular the 29-saturation inside L× of their
+multiplicative span produces nothing new: divisibility of a
+product divisor forces every exponent divisible by 29, and
+L has no effect on this conclusion except for possible roots
+of unity. More precisely a root differs from the obvious
+product by torsion. In U the 29-primary ambiguity is trivial.
+Any such 29-primary ambiguity in L therefore dies under N_{L/U}.
+
+Norming to U groups these columns by H₀-orbits with multiplicity
+the stabilizer order dividing six. These orbits are disjoint.
+By inversion of double cosets their number is the number of
+S-orbits on G/H₀. In the twisted vector action a transposition
+fixes 28 nonzero vectors and a three-cycle fixes none.
+Thus there are (840+3·28)/6=154 per shift. Extension of
+a principal divisor to L preserves the valuation at q,
+so the same independence holds for the 462 norm columns.
+In U taking roots of products of these columns gives only
+the corresponding products. The opposite shift is obtained
+by negating all three points and removing a rational sign.
+
+For clarity, after projection the obstruction and local label
+do not just both vanish on the formal incidence relations.
+For a fixed input, evaluation of the formal module at that
+element factors through M* for both maps, by [[file:formal.org][formal.org]]
+and the ideal version of its norm identity. One can first
+divide by the τ-translate, doubling both projected outputs
+and removing the valuations over 29. Both maps are unchanged
+by S on the source since S fixes the input. They therefore
+factor through the S-coinvariants of M*, of dimension one
+by the alternating quintic in triangle.org. On this line
+the q-obstruction is nonzero by the pairing with the quintic
+there, giving −36e up to translation and convention. Other
+shifts have zero obstruction at that q. Consequently the
+three projected lines inject independently into the full
+incidence quotient, and killing them also kills the labels.
+
+* Computation and replay
+:PROPERTIES:
+:ID: org:01a2826c-a8fb-73ca-99c6-d97fa7823b76
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+The exact search set is c=1,2,3 with no prime cutoff in the
+certificate. The following are bit lengths of integers, not
+prime counts. The last column is the modulus W after removing
+all common support with the other two R values.
+
+| c | initial | common lift | independent | private |
+|---+---------+-------------+-------------+---------|
+| 1 | 170690 | 170672 | 165771 | 165771 |
+| 2 | 157550 | 157531 | 153023 | 153023 |
+| 3 | 232617 | 232605 | 225969 | 225969 |
+
+[[file:tri.py][Generator]]. Start with gcd(R,S), strip 2,3,11,29 and
+strip any prime whose full R-valuation was not obtained.
+Stripping means iterated gcd and division until coprime.
+At each nonunit pivot strip its prime support and restart.
+Recover the linear root l. Intersect the modulus with the
+three evaluations by gcd and reimpose full R-valuations.
+This gives the common lift column. Filter by the cubic norms
+from the derivative and four squared slope tests. Compute
+the x_i using division polynomials cleared of denominators.
+The final test uses the exact integer 29th root.
+
+[[file:tri_check.py][Separate replay]]. Form the cubic remainder directly from
+the shifted polynomial by Horner steps in X−19. Recover the
+linear equation by a fraction-free polynomial remainder
+sequence over the integers, removing all pivot primes.
+At a step from degrees j+1 and j, cancel the two highest
+terms after multiplying the dividend by the squared leading
+coefficient of the divisor. Divide out the previous squared
+pivot (first step 1). Only invertible scalings at retained
+primes are needed. Verify the three evaluations again.
+Compute the points by the curve addition law in the cubic
+algebra and the slope norms by multiplication matrices.
+The two runs share the point polynomial recurrence in
+[[file:even.py][even.py]], FLINT resultants and integer arithmetic. Both
+computations gave identical records. The generator emitted
+[[file:tri.json][the record]] and the second run checked it. Each internal
+digest uses SHA-256 of the ASCII lowercase Python hex integer
+including 0x, no trailing newline. The three hashed integers
+are R, W and the least nonnegative residue l modulo W.
+See [[file:tri.sha256][the manifest]] for source and certificate hashes.
+
+As for the lattice replay, native Ergodis and Evolve lack
+the requisite division-polynomial and large exact resultant
+operations. Use python-flint 0.9.0 with assertions enabled.
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c tri.sha256
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B tri.py --check
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B tri_check.py
+#+end_src
+
+Omit --check on the first run to regenerate the record.
+No preliminary small-prime scan is needed for this result.

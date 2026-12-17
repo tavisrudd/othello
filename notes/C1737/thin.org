@@ -1,0 +1,130 @@
+#+title: C1737 | Moving the shifts together
+#+date: 2026-12-16
+
+* Fixed patterns
+:PROPERTIES:
+:ID: org:01a2826c-a909-73d1-9804-841efc14afc5
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Fix finitely many rational Möbius maps h_i, distinct up to
+output sign. Allow an arbitrary fixed finite exclusion set of
+rational primes. For all but finitely many u in ℙ¹(ℚ), every
+shift h_i(u) has a prime outside that set where just one
+geometric triangle for that shift vanishes at a chosen place,
+with multiplicity prime to 29, and all other shifts are units.
+Exclude poles throughout.
+
+Consequently the argument of [[file:tri.org][tri.org]] applies with r shifts,
+154r norm columns and projected incidence rank r. In particular
+no mixed product passing the ideal test retains a nonzero label.
+The exclusion set may include all support of any fixed finite
+collection of older inputs. In that case the new projected
+lines cannot help cancel the older obstructions. This last
+observation concerns products modulo powers, without assuming
+saturation of the older family.
+
+* Why even reciprocal patterns separate
+:PROPERTIES:
+:ID: org:01a2826c-a909-73d1-9804-841ddeea33ee
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Let B be the roots of Δ from [[file:triangle.org][triangle.org]]. These are the
+D=113680 distinct slopes, one G-orbit with stabilizer S≅S₃.
+Negating a triangle negates its slope. The only rational
+projectivities preserving B are x ↦ ±x.
+
+Indeed any such projectivity permutes B faithfully as a
+G-set automorphism. The image of the base coset determines
+a G-set automorphism of G/S and is a coset in N_G(S)/S.
+This quotient is cyclic of order 28. Every automorphism of S
+is inner by its action on the three transpositions, and the
+centralizer in G consists of scalars. A commuting matrix
+preserves each of the three vertex lines since each is the
+fixed line of a transposition, hence acts projectively as
+the identity. The center of S is trivial.
+
+In particular a symmetry commutes with negation and preserves
+its fixed pair {0,∞}. It has form ax or a/x. The former has
+finite order only for a=±1 over ℚ. The latter would be a
+second involution in a cyclic group.
+
+Thus the sets h_i⁻¹(B) are disjoint. Any intersection, by
+transitivity, would give equality and h_j ∘ h_i⁻¹ would be
+a symmetry. Clearing denominators gives pairwise coprime
+polynomials P_i(X)=B_i(X)^D Δ(A_i(X)/B_i(X)) for h_i=A_i/B_i.
+They have degree D since infinity cannot map into B.
+
+* Finitely many exceptional parameters
+:PROPERTIES:
+:ID: org:01a2826c-a909-73d1-9804-841c134965ac
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Enlarge the excluded set Σ to include 2,3,11,29, ramification
+of L, coefficient denominators, primes of bad reduction of the
+maps, leading coefficients, discriminants and pairwise
+resultants (exclude nonunit values). Include the corresponding
+bad primes for Δ itself. At q outside Σ a nonintegral u gives
+v_q(P_i(u))=D v_q(u), divisible by 29. At integral u a positive
+valuation forces B_i(u) a unit, since Δ is monic and the two
+linear forms do not vanish together. All other P_j(u) are
+units. Also exclude primes of the resultants of P_i with
+every nonconstant B_j to ensure all other shifts are integral
+there, and primes dividing any constant denominator.
+
+The distinct reductions of the slopes in L then isolate one
+triangle at each place over q. Its difference from h_i(u) has
+exactly the valuation of P_i(u), by the product formula for
+the polynomial and lack of ramification. If there is no such
+prime with valuation prime to 29, then
+  P_i(u) = s y^29,   y in ℚ×,
+where s ranges over finitely many representatives supported
+on Σ. This follows by reducing exponents modulo 29 in ℚ×.
+
+Each smooth projective normalization is geometrically integral
+by a simple zero. The degree-29 cover of the line is totally
+ramified over the D simple roots and unramified at infinity
+since 29 divides D. Riemann–Hurwitz gives genus
+14(D−2)=1591492. Faltings gives finitely many rational points.
+Take the finite union over twists and indices.
+
+This gives no effective list, no uniformity as the maps vary,
+and no assertion for arbitrary unrelated rational tuples.
+In particular it does not replace the exact three-shift check.
+
+* A test for more general rational functions
+:PROPERTIES:
+:ID: org:01a2826c-a909-73d1-9804-841be2294c6e
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+For a finite list of nonconstant rational maps one can remove
+a map whenever it has a simple preimage α of B absent from
+the preimages for all remaining maps and not a pole of any
+remaining map. Indeed the minimal
+polynomial of α has degree divisible by D by the field tower
+through its image. Apply the preceding twist argument to this
+polynomial alone, excluding also its resultants with the
+remaining factors of the cleared pullback, other pullbacks
+and all denominators. These are nonzero by simplicity,
+disjointness at α and the pole condition. This isolates the
+removed map against all later ones. Successive elimination
+therefore gives the same independence and label conclusions
+if the list empties. The primes obtained this way need only
+separate each map from the later ones.
+
+For example add one degree n≥2 map to r Möbius shifts.
+Its poles avoid its own preimages of B, and Möbius poles are
+rational. It has at least nD−4(n−1) simple preimages of B, since each
+ramified point of index e costs e≤2(e−1) and total ramification
+is 2n−2. If (n−r)D>4(n−1) it can be removed first. In
+particular coupling u with any fixed rational function of
+degree ≥2 still fails away from finitely many parameters.
+
+* Imported result
+:PROPERTIES:
+:ID: org:01a2826c-a909-73d1-9804-841a216b3f04
+:ADDED: [2026-12-16 Wed 22:14]
+:END:
+Faltings's finiteness theorem for smooth projective geometrically
+integral curves over ℚ of genus ≥2. Secondary statement checked
+in the opening search excerpt for [[https://epubs.siam.org/doi/full/10.1137/25M1804650][SIAM 10.1137/25M1804650]]
+only, no PDF retrieved. No novelty assessment.

@@ -92,3 +92,7 @@ jets for complete support control via the norm derivative.
 [[file:aa.org][Alternative attacks and the analytic barrier]] ·
 [[file:triangle.org][nonlinear test]]. Next test the slope norm through
 Taylor order six for simple prime obstructions.
+
+[[file:tri.org][Exact obstruction for the first three shifts]] and
+[[file:thin.org][finiteness for fixed moving patterns]] settle the planned
+triangle test. See [[file:2026-12-16-report.org][report]] for scope and remaining rank gates.
