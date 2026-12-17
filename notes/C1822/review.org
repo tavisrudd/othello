@@ -48,3 +48,26 @@ pass the 30 tool tests. Keep them together with the generated trust manifest
 for commit after pinned replay. The root README was stale before these edits.
 Use a local detached validation checkout of f7b974379b and the existing
 sealed Q11 pack. No change to the shared checkout or companion pins.
+
+* Scan for scope and standalone meaning
+
+At f7f7478d0, all four title sequences were checked against plate text.
+- ordered-reconstruction names increasing paths, three signs, the added
+  bias p = 1/2 and the fairness of the outputs. The 7/12 bound belongs
+  to that example. The construction need not be unique.
+- skewness-k3-five identifies the torus period and the discrete grid
+  needed to deduce equality. R is the squared ratio. The cover setup on
+  01 retains independence and the common nondegenerate normal law.
+- symplectic-graph-reconstruction identifies the double perpendicular,
+  line, count and graph types. The rank assumption remains at 02 and 07.
+- clebsch-rigidity separates the six-point code from the introductory
+  repetition code and specifies any two unused matchings. The cover
+  retains the plane over eleven elements and projective equivalence.
+- Rebuilt the changed plates and checked their colour and grayscale
+  appearance. No changes to body prompts or diagrams. The existing
+  clebsch-rigidity build check now expects the current Pages URL.
+- Catalogue check passed. Summary mirror 7e4975b matches GUIDES.md.
+  The revised headings supersede the first three local tags. New clean
+  make checks, export verification, page comparisons and tag checks passed.
+  skewness-k3-five 09caeb7 v0.1.3, ordered-reconstruction 6cc30c9 v0.1.3,
+  symplectic-graph-reconstruction 05282e0 v0.2.4.
