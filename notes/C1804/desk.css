@@ -65,18 +65,18 @@
 #paperText li:has(>p:first-child>strong:first-child){list-style:none}
 #paperText .bibliography{font-size:.9em}
 #paperText a:hover{text-decoration:underline}
-#compScroll{padding:1.2em var(--edge) 3em}
+#compScroll{padding:.55em var(--edge) 1em}
 .current{justify-content:space-between;align-items:baseline}
-.current button{text-align:left;font:1.1em/1.25 'STIX Two Text',serif}
+.current button{text-align:left;font:1.02em/1.25 'STIX Two Text',serif}
 .current a{white-space:nowrap}
 .book #reader{width:100%;margin:0;padding:0}
 .book :is(#reader,#lower) :is(.trail,.chapters,#title-graph,#title-bridge,#return,#backStep,#toggleIndex){display:none}
-.book :is(#reader,#lower) .spread,.book :is(#reader,#lower) .proofgrid{width:100%;margin:1em 0;display:block}
-.book :is(#reader,#lower) section{padding:0;margin:1em 0}
-.book :is(#reader,#lower) h2{font-size:1.48em}
-.book :is(#reader,#lower) figure{padding:.6em;margin:0 auto 1.25em;max-width:700px}
-.book :is(#reader,#lower) :is(#declarations,#nodes){max-height:9em;margin-bottom:1em}
-.book :is(#reader,#lower) #signature pre{font-size:clamp(15px,2.35cqw,18px);padding:.75em}
+.book :is(#reader,#lower) .spread,.book :is(#reader,#lower) .proofgrid{width:100%;margin:.5em 0;display:block}
+.book :is(#reader,#lower) section{padding:0;margin:.5em 0}
+.book :is(#reader,#lower) h2{font-size:1.25em}
+.book :is(#reader,#lower) figure{padding:.25em;margin:0 auto .5em;max-width:700px}
+.book :is(#reader,#lower) :is(#declarations,#nodes){max-height:9em;margin-bottom:.45em}
+.book :is(#reader,#lower) #signature pre{font-size:clamp(15px,2.35cqw,18px);padding:.55em;line-height:1.4;margin:.4em 0}
 .book :is(#reader,#lower) .legend{flex-wrap:wrap}
 .book :is(#reader,#lower) #leanIndex label{border:none;padding:0}
 .book :is(#reader,#lower) .controls button{min-height:40px}
@@ -84,9 +84,9 @@
 #companion:not([data-pane=visual]) .spread,#companion:not([data-pane=lean]) #formal,
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] #reader{display:none}
-#citation{margin-top:1em;overflow-wrap:anywhere}
-#citation h3{font-size:1.35em;margin-bottom:.6em}
-#citation .citation-copy{padding:1em 0;border-block:1px solid var(--rule);margin:1em 0}
+#citation{margin-top:.45em;overflow-wrap:anywhere}
+#citation h3{font-size:1.2em;margin:.25em 0}
+#citation .citation-copy{padding:.5em 0;border-block:1px solid var(--rule);margin:.5em 0}
 #citation .jumpbar{display:none}
 @container side (min-width:1000px){
  .book :is(#reader,#lower) .spread,.book :is(#reader,#lower) .proofgrid{display:grid;gap:3%}
@@ -178,14 +178,14 @@ html:has(.book){overflow:hidden}
 #companion[data-pane=notation] :is(#reader,.current),
 #companion:not([data-pane=notation]) #compScroll #glossary{display:none}
 #glossary>small{letter-spacing:.08em;text-transform:uppercase}
-#glossary h2{margin:.3em 0 .85em;font-size:1.52em}
+#glossary h2{margin:.12em 0 .35em;font-size:1.2em;line-height:1.15}
 #glossary details{border-top:1px solid var(--rule)}
-#glossary summary{display:grid;grid-template-columns:minmax(20%,max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.7em 0}
+#glossary summary{display:grid;grid-template-columns:minmax(min(5em,22%),max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.21em 0;line-height:1.2}
 #glossary summary::-webkit-details-marker{display:none}
 #glossary summary::after{content:'+';color:var(--blue)}
 #glossary details[open] summary::after{content:'−';color:var(--rust)}
 #glossary summary .katex{color:var(--blue);font-size:1.06em}
-#glossary .definition{font-size:.95em;padding:0 0 1em;max-width:62ch}
+#glossary .definition{font-size:.95em;padding:0 0 .45em;max-width:62ch}
 #glossary .definition button{padding:.6em 0 0}
 #glossary .definition small{margin-bottom:.35em}
 #glossary .definition .limits{border:none;padding:0}
@@ -204,16 +204,33 @@ html:has(.book){overflow:hidden}
 #companion.duplex #lowerPane{display:flex;flex-direction:column;flex:0 0 var(--lower,44%);min-height:0}
 #sideDivider{touch-action:none;cursor:row-resize;flex:0 0 13px;background:linear-gradient(var(--muted),var(--muted)) center/44px 3px no-repeat,linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
 #sideDivider:is(:hover,:focus-visible){background-color:var(--rule)}
-#lowerChoice{align-self:start;color:var(--blue);background:var(--paper);border:none;font:14px var(--mono);margin:.3em var(--edge);padding:.25em}
-#lower{padding:.35em var(--edge) 2em;min-height:0;flex:1}
+#lowerChoice{align-self:start;color:var(--blue);background:var(--paper);border:none;font:14px var(--mono);margin:.05em var(--edge);padding:.25em}
+#lower{padding:.15em var(--edge) .7em;min-height:0;flex:1}
 #lower #glossary>small{display:none}
-#lower #glossary h2{font-size:1.2em}
+#lower #glossary h2{font-size:1.03em}
 #lower #connections{margin-top:0}
 #companion .tools{flex-wrap:wrap;row-gap:0;flex-shrink:0;column-gap:clamp(10px,2cqw,22px)}
 @container side (max-width:550px){#lower{padding-inline:14px}#lowerChoice{margin-inline:14px}}
 /* Show the active result before the searchable index in a shorter pane. */
 #companion.duplex #connections>:is(.legend,h2){display:none}
-#companion.duplex #connections .proofgrid{display:flex;flex-direction:column;margin:0;gap:1.5em}
+#companion.duplex #connections .proofgrid{display:flex;flex-direction:column;margin:0;gap:.8em}
 #companion.duplex #map{order:-1}
 #companion.duplex[data-pane=links] .current{display:none}
 #companion.duplex #connections{margin-top:0;border-top:none;padding-top:0}
+
+#companion{--heading:color-mix(in srgb,var(--rust) 80%,var(--ink));font-size:clamp(18px,1.32vw,21px);line-height:1.38}
+#companion :is(small,.legend,label:not(.track)),#companion .legend span{color:var(--heading)}
+#companion .tools{min-height:40px;padding-block:.1em}
+#companion :is(#reader,#lower) section>.legend{padding-top:.4em}
+#companion :is(#reader,#lower) h2{margin:.2em 0}
+#companion :is(#reader,#lower) input[type=search]{display:block;width:100%;border:1px solid var(--muted);background:transparent;color:var(--ink);font:inherit;margin:.25em 0;padding:.15em .4em}
+#companion :is(#declarations,#nodes) a{padding:.33em .4em;line-height:1.32}
+#companion #map h3{font-size:1.22em;margin:.1em 0}
+#companion #map small:not(:first-child){padding-top:.42em;margin-top:.65em}
+#companion #map a{margin-top:.22em}
+#companion :is(#map,#citation,.definition,#signature) p{margin-block:.35em}
+#companion #reader figcaption{margin-top:.3em;padding-top:.35em}
+#companion #lower #glossary{margin:0}
+@media(pointer:coarse){
+ #companion :is(#glossary summary,#nodes a,#declarations a,.controls button){min-height:44px;align-content:center}
+}
