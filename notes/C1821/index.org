@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1821
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a portfolio audit after kuramoto-split-square-barrier.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:ID: org:01a2857b-156f-738c-b783-f971892968b4
+:ADDED: [2026-12-17 Thu 12:29]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 12:29]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
+#+title: C1821 — Rank ten visual guides for clearer covers and plate headings
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2857b-156f-738c-b783-f970aa8d15d2
+:ADDED: [2026-12-17 Thu 12:29]
+:END:
+
+Rank ten visual guides for clearer covers and plate headings
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2857b-156f-738c-b783-f96fc255ea2f
+:ADDED: [2026-12-17 Thu 12:29]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Rank ten visual guides for clearer covers and plate headings
+:PROPERTIES:
+:ID: org:01a2857b-156f-738c-b783-f96e789891f0
+:ADDED: [2026-12-17 Thu 12:29]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
