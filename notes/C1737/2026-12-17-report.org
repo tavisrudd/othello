@@ -38,3 +38,42 @@ retain the geometric, pairing and local assumptions of
   Test the degree-30 norm first. A separate bound on h is
   still needed for a rank upper certificate. No incidental
   findings outside this targeted test.
+
+* First 71 detector construction
+:PROPERTIES:
+:ID: org:01a2848b-68e2-77f9-abeb-99d18cd2303f
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+[[file:detector.org][Exact minimal lifts and obstruction]]. Reconstructed the
+hashed binary norm from paths.py. Degree 14 suffices and
+is necessary for a homogeneous mixed factor at 71. Every
+one of the 56 balanced monic lifts works there with valuation
+one and has a nonzero degree-57 label. All fail away from
+the detectors. The combined projected rank after removing
+both detector blocks is 382 including the 354 old probes.
+
+Primary replay and the separate determinant and Frobenius
+check passed. Terra checked the orientation, signs, rank
+argument and exclusions. Sol checked the pencil argument.
+This is a negative result on the
+specified family only. No qualifying global relation.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2848b-68e2-77f9-abeb-99d03465964b
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+- Settled (ej). The two degree-14 factors that do not work
+  are identified by negation alone. The axis and mixed
+  Frobenius orbits account for the full factorization.
+- Settled (tt). Even arbitrary rational movement of one
+  coefficient only admits finitely many possible exceptions
+  per fixed pencil. Three conjugates give a genus-378 curve
+  over L and avoid any assumption on denominator valuations
+  of the rational norm. This does not enumerate exceptions.
+- Open. A private prime at each new endpoint prevents
+  cancellation. The ordinary relation still needs control
+  of every other block and a rank bound needs control of
+  the detector-invisible kernel. Prefer a construction with
+  simultaneous support constraints to widening the lift box.
+  No incidental discovery outside the requested test.

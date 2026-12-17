@@ -104,3 +104,6 @@ standing inputs.
 
 [[file:2026-12-17-report.org][Ordinary detector relations]] and [[file:strict.org][the five-coordinate test]].
 A single mixed factor at 71 is the smaller target.
+
+[[file:detector.org][Minimal homogeneous 71 lifts]]. Mixed support and local
+labels attained. Independent outside obstructions remain.

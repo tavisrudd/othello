@@ -1,0 +1,230 @@
+#+title: C1737 | Minimal homogeneous detector lifts and the remaining prime support
+#+date: 2026-12-17
+
+* Result
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b5008af321
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+Use D,E from [[file:paths.org][the two chord traces]], with D odd and E even
+under the scalar involution τ. For primitive integer binary
+homogeneous forms evaluated on D,E, the first possible degree
+for a mixed prime of [[file:strict.org][the detector test]] is exactly 14 at 71
+and 28 at 971. This lower bound has no height restriction.
+Removing rational content does not affect the projection.
+
+At 71 the 56 monic balanced lifts described below each
+isolate one mixed prime with valuation one. Each also has a
+nonzero local coordinate at 29. Nevertheless all fail the
+ordinary relation test away from the detectors, even after
+mixing with each other and the 354 inputs of paths.org by
+arbitrary products, inverses and scalar conjugation. No
+conclusion about other lifts or added inputs is intended.
+
+* Degree and the two axes
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b4f90b8bb7
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+Take F(T)=N(D+TE)=P(T²) from paths.org. The exact binary
+norm reconstructed there gives these factorizations modulo q.
+The entries count distinct irreducible factors by degree.
+
+| q   | degree 7 | degree 14 | degree 28 |
+|  71 |        4 |        58 |         0 |
+| 971 |        0 |         2 |        29 |
+
+In each case F has degree 840 and is squarefree. Thus E is
+a unit there and the 840 values of −D/E on geometric points
+are distinct. Their Frobenius orbits identify the primes.
+In particular a primitive form of degree below n=ord₂₉(q)
+cannot vanish on a mixed orbit. Degree n suffices by lifting
+the minimal polynomial g of any one such value and taking
+  X_g = E^n g(−D/E).
+Adding q times an integer to g can ensure valuation one,
+since E is a unit. This is a support assertion at q only.
+
+The axis with multiplier q^6 has degree n/2. The other axis
+has degree n and Frobenius to power n/2 acts as negation
+there. A mixed orbit never contains its negative, since the
+coordinate ratio forces any such power to be divisible by n.
+Thus among degree n factors exactly the even ones come from
+the axis, as τ negates −D/E. There is no need to construct
+the splitting field or orient a mixed orbit.
+
+* Actual lifts and the local test
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b353b598c0
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+For q=71 take every non-even monic degree-14 factor with
+each coefficient lifted to [−35,35]. Pair g(T) with g(−T),
+using the lexicographically first coefficient list in ascending
+degree. This gives 28 representatives. For example the first is
+  [−33,−32,−31,−29,14,28,10,15,13,−4,10,5,−28,2,1].
+All 28 absolute norms have 71-valuation exactly 14, proving
+multiplicity one at the selected prime. None can meet a
+mixed prime over 971 by degree.
+
+With w=E/D write X_g/D^14=1+a w+b w²+c w³+⋯ where
+(a,b,c)=(−g₁₃,g₁₂,−g₁₁). By paths.org w begins with
+h t^19 and can only use exponents 19 and 47 through 57.
+The cubic logarithm coefficient c−ab+a³/3 therefore gives
+L₅₇(X_g)=57 h³(c−ab+a³/3) over the residue field. D has
+zero label by parity. The parenthesis is nonzero for every
+representative. For the first it is 4. For a genuine unit at
+29 take X_g/τX_g, doubling the label and the projected
+divisor. The unnormalized X_g itself has valuation 14·47
+at the prime over 29.
+
+* Why changing exponents cannot help
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b25e4397ef
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+Write N_g=Res(g,F)=N(X_g) by the product over embeddings.
+Let m_g be a 13-row principal minor of multiplication by F
+modulo g in the power basis of ℤ[T]/g. From |N_g| remove
+all prime powers supported on
+  2·11·29·71·971·lc(F)·m_g·Res(g,F′),
+all other representative norms and all 354 earlier norms.
+Each remaining W has between 209300 and 212775 bits and
+is not a 29th power. The exclusions do not need factoring.
+
+Choose a prime of W with multiplicity prime to 29.
+The matrix has corank exactly one there, so gcd(g,F)
+has degree one by the kernel of multiplication in the
+polynomial quotient. The derivative resultant makes that
+root simple in F. Since the leading coefficient is a unit,
+exactly one geometric embedding contributes, hence one
+degree-one prime with the indicated multiplicity. The
+[[file:mixed.org][private-prime argument]] then detects this column after
+incidence and faithful projection, even with both detectors
+removed. Scalar conjugation only rescales the projected
+column. Thus every new coefficient must vanish modulo 29
+before the older columns could cancel. The old inputs
+have no mixed detector support by degree. This proves
+failure for the combined family. In fact the 354 older
+columns remain independent among themselves by paths.org,
+so the combined rank away from the detectors is 382.
+
+* Evidence and replay
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b146ad0cd5
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+The exact search is one centered monic lift per mixed
+degree-14 factor at 71, up to τ. The degree-28 assertion
+uses the factorization only. The existing paths.org kernel
+is reused because native Ergodis and Evolve lack its
+exact polynomial resultants and division-polynomial CRT.
+The JSON stores ascending coefficients, cubic logarithm
+coefficient, signed resultant digest, W bit length and W
+digest. Digests use decimal ASCII and SHA-256. The independent
+check shares the hashed norm form. It tests factor degrees by
+Frobenius gcds, recomputes norms by multiplication determinants,
+uses the opposite minor and evaluates old norms directly.
+It checks the obstruction again, without requiring identical
+surviving integers. The source and output hashes are in
+detector.sha256 and the earlier form inputs in paths.sha256.
+
+#+begin_src sh
+sha256sum -c notes/C1737/{paths,detector}.sha256
+cd notes/C1737
+tmp=$(mktemp)
+run_detector() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+run_detector -c 'from paths import build; print("\n".join(map(str,build())))' >"$tmp"
+run_detector detector.py "$tmp" --check
+run_detector detector_check.py "$tmp"
+#+end_src
+
+Omit --check to print the primary certificate to stdout.
+
+* Varying a lift over all rational numbers
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9b041ed692e
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+Fix any A in U with exactly one mixed prime above 71 in its
+support there, and B in U a unit at every prime above 71.
+For example take A=X_g and B any monomial of total degree
+14 in D,E. Both traces are units above 71 by the factor
+table. Consider A+uB for rational u. For the X_g example this includes moving
+one coefficient by any multiple of 71², keeping the exact
+detector valuation. Fix also any finite family of older
+inputs.
+
+Except for finitely many u, the moving column has a private
+degree-one obstruction outside the detectors and the support
+of the older inputs. This is ineffective. It does not assert
+that the exceptions work. The following argument handles
+denominators even though 29 does not divide 840.
+
+** A single orbit
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9afae2bc829
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+Put α=−A/B. Its field is all of U. Indeed any proper
+intermediate field other than ℚ contains K by [[file:ordinary.org][ordinary.org]],
+so α would be fixed by a nontrivial scalar subgroup. But
+the unique mixed prime in its support has trivial scalar
+stabilizer by [[file:strict.org][the ratio argument]]. The same reasoning
+excludes ℚ. Thus the 840 conjugates α_i in L are distinct.
+
+Exclude finitely many rational primes including bad primes,
+ramification, 29, both detectors, older support, nonunits
+of the conjugates of B and α, and nonunits of differences
+α_i−α_j for i≠j. Write u=x/y in coprime integers. Outside
+this set, at most one x−α_i y can vanish at any one place
+of L, and if it does, y is a unit there. A positive valuation
+prime to 29 therefore isolates exactly one embedding at that
+place. As above this gives a degree-one obstruction in U.
+
+** Three conjugates suffice
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9aef8afcc8a
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+If this fails, each x−α_i y has all valuations outside the
+excluded places divisible by 29. In L× modulo 29th powers
+these elements occupy only finitely many classes. Indeed
+in the ring of S-integers their ideals are 29th powers.
+The possible root ideals modulo principal ideals lie in the
+finite class group's 29-torsion and the S-units modulo powers
+are finite by the unit theorem.
+
+For three distinct conjugates write x−α_i y=s_i z_i^29,
+using those finitely many representatives and z_i in L×.
+Eliminating x,y gives
+  (α₂−α₃)s₁ z₁^29 + (α₃−α₁)s₂ z₂^29 + (α₁−α₂)s₃ z₃^29 = 0.
+Each projective plane curve is smooth of degree 29 over L,
+hence geometrically integral of genus 378. By the number-field
+form of Faltings's theorem (see [[file:thin.org][the earlier use]]), it has
+finitely many L-points. The ratio of the first two original
+linear forms recovers u by a projectivity. This proves
+finiteness without assuming an effective height bound.
+
+** Several pencils moving together
+:PROPERTIES:
+:ID: org:01a2848b-68cf-703c-89ff-b9ad2b3faab8
+:ADDED: [2026-12-17 Thu 08:07]
+:END:
+For finitely many such pairs (A,B) with common rational
+parameter u, group their α by G-orbit. Distinct orbits
+separate simultaneously by excluding nonunits of all
+cross-orbit differences and taking a finite union of
+exceptional sets. Equal orbits give scalar conjugates
+because all α generate U and Aut(U/ℚ) is the scalar group
+(the normalizer of H preserves its unique Sylow-29 line,
+so is the Borel). Write each input as B(u−α). Outside
+the finite exceptions, vanishing of the projected divisor
+away from the detectors forces the scalar-character-weighted coefficient
+of every moving orbit to vanish modulo 29. Only the fixed
+B factors and older inputs can remain after projection.
+For the monomial choices these fixed factors have zero
+faithful projection by τ parity. The conclusion concerns
+one common parameter, not simultaneous independent choices
+or unrestricted products of different parameter values.
