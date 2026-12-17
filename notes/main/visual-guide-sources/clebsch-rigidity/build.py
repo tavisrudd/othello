@@ -14,7 +14,7 @@ from selenium.webdriver.common.print_page_options import PrintOptions
 from selenium.webdriver.firefox.service import Service
 
 HERE = Path(__file__).resolve().parent
-TITLE = "Geometry from absence"
+TITLE = "A conic of missed points determines the six-point configuration"
 URL = "https://github.com/tavisrudd/clebsch-rigidity"
 COUNT = 10  # Includes the cover
 
@@ -63,7 +63,7 @@ def build(tmp):
     subprocess.run(["pdftoppm", "-png", "-r", "180", pdf, tmp / "plate"], check=True)
     images = [f"page-{n}.png" for n in range(1, COUNT + 1)]
     readme = (HERE.parent / "README.md").read_text()
-    embeds = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]\(visual_proof/guide.pdf\)", readme)
+    embeds = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]\(https://tavisrudd\.github\.io/clebsch-rigidity/visual_proof/guide\.pdf(?:#page=\d+)?\)", readme)
     if embeds != images or "visual_proof/interactive.html" in readme:
         raise ValueError("Check for a private HTML link or incorrect README page order")
     pages = HERE / "pages"

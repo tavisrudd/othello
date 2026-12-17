@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
-[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Computational companion (PDF)](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Geometry from absence (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf) · [Golden ratio proof (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf)
+[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Computational companion (PDF)](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [A conic of missed points determines the six-point configuration (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf) · [Golden ratio proof (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf)
 
 ## Summary
 
@@ -24,7 +24,7 @@ problem to finitely many fields.
 
 ## Visual companions
 
-### Geometry from absence
+### A conic of missed points determines the six-point configuration
 
 Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf).
 
