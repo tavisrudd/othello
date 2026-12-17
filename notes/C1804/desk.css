@@ -174,3 +174,26 @@ html:has(.book){overflow:hidden}
 .definition .limits{border-top:1px solid var(--rule);padding-top:.5em}
 .definition small{display:block;font-size:.76em;letter-spacing:.035em}
 .definition small:last-child{margin-top:.7em}
+
+#companion[data-pane=notation] :is(#reader,.current),
+#companion:not([data-pane=notation]) #glossary{display:none}
+#glossary>small{letter-spacing:.08em;text-transform:uppercase}
+#glossary h2{margin:.3em 0 .85em;font-size:1.52em}
+#glossary details{border-top:1px solid var(--rule)}
+#glossary summary{display:grid;grid-template-columns:minmax(20%,max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.7em 0}
+#glossary summary::-webkit-details-marker{display:none}
+#glossary summary::after{content:'+';color:var(--blue)}
+#glossary details[open] summary::after{content:'−';color:var(--rust)}
+#glossary summary .katex{color:var(--blue);font-size:1.06em}
+#glossary .definition{font-size:.95em;padding:0 0 1em;max-width:62ch}
+#glossary .definition button{padding:.6em 0 0}
+#glossary .definition small{margin-bottom:.35em}
+#glossary .definition .limits{border:none;padding:0}
+@container side (max-width:650px){
+ #companion .tools{font-size:15px;gap:1em;padding-inline:14px;flex-wrap:wrap;row-gap:.1em}
+ #companion .tools button{font-size:14px}
+}
+@container side (max-width:460px){
+ #companion .tools{gap:.6em;padding-inline:10px;row-gap:0}
+ #companion .tools button{font-size:12px}
+}

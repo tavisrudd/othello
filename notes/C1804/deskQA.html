@@ -13,16 +13,45 @@ onload=async()=>{
  const bridge=d.getElementById('thm:bridge');
  test(visible(bridge)&&bridge.querySelector('.katex'),'initial destination');
  const visit=id=>{q('#contents').click();all('#sectionList a').find(a=>a.hash==='#'+id).click()};
+ const travel=async direction=>{
+   const change=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
+   w.history[direction]();await change;await delay();
+ };
+ q('button[data-pane=notation]').click();await delay();
+ const glossary=q('#glossary');
+ test(glossary.dataset.scope==='sec:bridge'&&glossary.querySelector('details'),'bridge notation');
+ const first=glossary.querySelector('details');
+ if(w.matchMedia('(hover:hover) and (pointer:fine)').matches){
+   const point=type=>first.dispatchEvent(new w.PointerEvent(type,{pointerType:'mouse'}));
+   point('pointerenter');await new Promise(r=>setTimeout(r,250));
+   test(first.open&&first.querySelector('.definition'),'hover expansion');
+   point('pointerleave');test(!first.open,'hover collapse');
+   point('pointerenter');await new Promise(r=>setTimeout(r,250));
+   first.querySelector('summary').click();point('pointerleave');
+   test(first.open,'retain on click');
+ }else first.querySelector('summary').click();
+ await delay();
  visit('sec:six');await delay();
+ test(glossary.dataset.scope==='sec:six'&&glossary.textContent.includes('Hessian at a saddle'),'six notation');
+ await travel('back');
+ test(visible(bridge)&&w.location.hash==='#thm:bridge'&&glossary.dataset.scope==='sec:bridge'&&glossary.querySelector('details[open]'),'back to bridge');
+ await travel('forward');
+ test(w.location.hash==='#sec:six'&&glossary.dataset.scope==='sec:six','forward to six');
+ q('button[data-pane=links]').click();await delay();
  test(visible(d.getElementById('sec:six'))&&q('#paperText [aria-label="Hessian at a saddle"]'),'on demand jump');
  const remote=d.getElementById('eq:model');
  const link=d.getElementById('sec:six').nextElementSibling.nextElementSibling.querySelector('a[href$="#eq:model"]');
  link.click();await delay();
  test(q('#citation .katex')&&remote.querySelector('.katex')&&visible(d.getElementById('sec:six')),'remote equation');
+ await travel('back');
+ test(q('#companion').dataset.pane==='links'&&visible(d.getElementById('sec:six')),'back from equation');
+ await travel('forward');
+ test(q('#companion').dataset.pane==='ref'&&q('#citation .katex'),'forward to equation');
  q('#citation button').click();
  if(w.matchMedia('(hover:hover)').matches){
    const later=d.getElementById('eq:six-field');
-   later.scrollIntoView();await delay();await delay();
+   later.scrollIntoView();
+   for(let i=0;i<25&&!later.querySelector('.katex');i++)await delay();
    test(later.querySelector('.katex')&&visible(later),'scroll to appendix');
  }
  w.location.hash='thm:bridge';await delay();
@@ -89,7 +118,9 @@ onload=async()=>{
     mouse(ref,'pointerout');await pause(300);
     test(q('#peek').hidden,'close preview');
     const hs=find('sec:six','H_s');
-    hs.scrollIntoView({block:'center'});await pause(300);
+    // Wait for the scroll handler that dismisses the previous preview.
+    const settled=new Promise(resolve=>p.addEventListener('scroll',resolve,{once:true}));
+    hs.scrollIntoView({block:'center'});await settled;await pause(100);
     mouse(hs,'pointerover');await pause(400);
     test(!q('#peek').hidden&&q('#peek').textContent.includes('Hessian at a saddle'),'symbol hover');
     mouse(hs,'pointerout');await pause(300);

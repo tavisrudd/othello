@@ -70,9 +70,7 @@ function jumpPaper(id){
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
   typesetAround(target);
   scrollToElement(paper,target);
-  const address=new URL(location.href);
-  address.hash=id;
-  history.replaceState(null,'',address);
+  destination=id;
   follow();
 }
 function pane(which){
@@ -81,6 +79,7 @@ function pane(which){
   companion.dataset.pane=which;
   for(const btn of actions)btn.setAttribute('aria-pressed',btn.dataset.pane===which);
   scroller.scrollTop=0;
+  if(which==='notation')glossary();
   if(which==='lean')terms();
   if(which==='links')index();
 }
@@ -100,15 +99,17 @@ function select(id,which){
   $('fullProof').hidden=!featured;
   if(featured)$('fullProof').hash=chapter;
   for(const btn of actions)btn.hidden=!featured&&['visual','lean'].includes(btn.dataset.pane);
-  pane(featured?which:'links');
+  if(which==='notation'&&mode==='notation')return;
+  pane(featured||which==='notation'?which:'links');
 }
-$('locate').onclick=()=>jumpPaper(current);
+$('locate').onclick=()=>visit(()=>jumpPaper(current));
 function follow(){
   if(!paper.clientHeight)return;
   const top=paper.getBoundingClientRect().top+Math.min(125,paper.clientHeight*.29);
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
   activeSection(h);
+  if(mode==='notation'&&!pinned)glossary();
   if(pinned||mode==='ref')return;
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
@@ -135,25 +136,26 @@ function excerpt(target){
 function showReference(id){
   const target=$(id);
   if(!target||!paper.contains(target))return;
+  symbolRef=null;
   reference=id;
   const box=$('citation'), {copy,heading}=excerpt(target);
   const go=element('button','Go to passage →');
-  go.onclick=()=>{pane(restoreMode);jumpPaper(id)};
+  go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(id)});
   const back=element('button','← Back to companion');
   back.onclick=()=>{pane(restoreMode);follow()};
   box.replaceChildren(back,element('h3',heading),copy,go);
   if(nodes[id]){
     const links=element('button','See connections →');
-    links.onclick=()=>select(id,'links');
+    links.onclick=()=>visit(()=>select(id,'links'));
     box.append(links);
   }
   pane('ref');
 }
-for(const btn of actions)btn.onclick=()=>{
+for(const btn of actions)btn.onclick=()=>visit(()=>{
   const which=btn.dataset.pane;
   if(which==='ref')showReference(reference||current);
   else {pane(which);follow()}
-};
+});
 function openResult(id,which){
   if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
   pin(false);
@@ -167,11 +169,11 @@ for(const el of paper.querySelectorAll('.statement')){
   for(const type of opts){
     const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage,links:'Connections'}[type];
     const btn=element('button',title);
-    btn.onclick=()=>openResult(key,type);
+    btn.onclick=()=>visit(()=>openResult(key,type));
     row.append(btn);
   }
   const proof=element('button','Proof ↓');
-  proof.onclick=()=>jumpPaper('proof-'+key);
+  proof.onclick=()=>visit(()=>jumpPaper('proof-'+key));
   row.append(proof);
   el.append(row);
 }
@@ -195,9 +197,11 @@ for(const heading of headings){
   link.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();e.stopPropagation();closeMenu();
-    if(mode==='ref')pane(restoreMode);
     contents.focus({preventScroll:true});
-    jumpPaper(heading.id);
+    visit(()=>{
+      if(mode==='ref')pane(restoreMode);
+      jumpPaper(heading.id);
+    });
   };
   menu.append(link);
 }
@@ -276,7 +280,7 @@ function markNotation(block,section){
         });
         if(form){
           const id=scope.get(form);
-          tex+='\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}';
+          tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}}';
           i+=form.length;
         }else{
           // Skip whole control words and prose, including TeX operator names.
@@ -291,30 +295,79 @@ function markNotation(block,section){
       (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
   }
 }
-function definitionBox(target){
-  const entry=symbols[target.dataset.symbol];
+function glossary(sectionId=contents.dataset.key||'paper-start'){
+  const box=$('glossary');
+  if(box.dataset.scope===sectionId)return;
+  box.dataset.scope=sectionId;
+  const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
+  const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
+  box.replaceChildren(element('small','Notation'),element('h2',label));
+  scroller.scrollTop=0;
+  if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
+  for(const entry of matches){
+    const row=element('details',''), heading=element('summary',''), token=element('span','');
+    katex.render(entry.forms[0],token,{macros});
+    heading.append(token,element('span',entry.title));
+    row.append(heading);
+    let timer;
+    row.onpointerenter=e=>{
+      if(!mouse.matches||e.pointerType!=='mouse'||row.open)return;
+      timer=setTimeout(()=>{
+        if(row.open||!row.isConnected)return;
+        row.dataset.preview='';
+        row.open=true;
+      },160);
+    };
+    row.onpointerleave=()=>{
+      clearTimeout(timer);
+      if(row.hasAttribute('data-preview')){
+        delete row.dataset.preview;
+        if(!row.contains(document.activeElement))row.open=false;
+      }
+    };
+    heading.onclick=e=>{
+      clearTimeout(timer);
+      if(row.hasAttribute('data-preview')){
+        e.preventDefault();
+        delete row.dataset.preview;
+      }
+    };
+    row.ontoggle=()=>{
+      if(!row.open||row.children.length>1)return;
+      const body=definitionBox(entry);
+      const go=element('button','Go to '+entry.origin+' →');
+      go.onclick=()=>visit(()=>{pin(false);jumpPaper(entry.source)});
+      body.replaceChild(go,body.lastElementChild);
+      row.append(body);
+    };
+    box.append(row);
+  }
+}
+function definitionBox(entry,spelling){
   const box=element('div','','definition');
   const title=element('h3',entry.title);
   const notation=element('span','');
-  const spelling=entry.forms[target.dataset.form];
-  katex.render(spelling,notation,{macros});
+  if(spelling)katex.render(spelling,notation,{macros});
   title.prepend(notation,' ');
-  box.append(element('small',entry.frame+' · Notation'),title,element('p',entry.kind,'kind'),
+  box.append(element('small',entry.frame+(spelling?' · Notation':'')));
+  if(spelling)box.append(title);
+  box.append(element('p',entry.kind,'kind'),
     element('p',entry.meaning),element('p',entry.limits,'limits'));
   const footer=element('small','See '+entry.origin);
   box.append(footer);
   renderMathInElement(box,{macros,delimiters:[{left:'$',right:'$',display:false}]});
   return box;
 }
-function symbolCard(target){
+function symbolCard(id,form){
   hidePreview();
-  const entry=symbols[target.dataset.symbol];
+  symbolRef=[id,form];
+  const entry=symbols[id];
   reference=entry.source;
   const back=element('button','← Back to companion');
   back.onclick=()=>{pane(restoreMode);follow()};
   const go=element('button','Go to '+entry.origin+' →');
-  go.onclick=()=>{pane(restoreMode);jumpPaper(entry.source)};
-  $('citation').replaceChildren(back,definitionBox(target),go);
+  go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(entry.source)});
+  $('citation').replaceChildren(back,definitionBox(entry,entry.forms[form]),go);
   if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
   pane('ref');
 }
@@ -323,7 +376,8 @@ function preview(link){
   if(!menu.hidden)return;
   if(link.matches(symbolSelector)){
     hidePreview();
-    peek.replaceChildren(definitionBox(link));
+    const entry=symbols[link.dataset.symbol];
+    peek.replaceChildren(definitionBox(entry,entry.forms[link.dataset.form]));
     positionPreview(link);
     return;
   }
@@ -370,7 +424,7 @@ window.addEventListener('resize',hidePreview);
 function binding(e){
   const symbol=e.target.closest(symbolSelector);
   if(symbol&&paper.contains(symbol)&&!window.getSelection().toString()){
-    symbolCard(symbol);
+    visit(()=>symbolCard(symbol.dataset.symbol,symbol.dataset.form));
     return;
   }
   const link=e.target.closest('a');
@@ -378,6 +432,9 @@ function binding(e){
   hidePreview();
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
+  visit(()=>navigateLink(link));
+}
+function navigateLink(link){
   const id=link.hash.slice(1);
   if($(id)&&paper.contains($(id))){
     if(link.closest('.statement h3')&&paper.contains(link))openResult(id,claims[id]?'visual':'links');
@@ -413,11 +470,11 @@ function connect(key,position,title,name){
   const button=element('button',title+' · Lean ↗','lean-step');
   paragraph.after(button);
   passages.set(name,paragraph);
-  button.onclick=()=>{
+  button.onclick=()=>visit(()=>{
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
     pin(false);select(key,'lean');declaration(name);scrollToElement(scroller,$('signature'));
     highlight(paragraph);
-  };
+  });
 }
 function highlight(p){
   paper.querySelector('.focused')?.classList.remove('focused');
@@ -432,7 +489,7 @@ const blocks=[...paper.children].filter(el=>!el.matches('script'));
 const sections=new Map();
 let section,observer;
 for(const block of blocks){
-  if(block.matches('h2'))section=block.id;
+  if(block.matches('h1,h2'))section=block.id;
   sections.set(block,section);
 }
 const ready=new WeakSet(), runs=[];
@@ -490,8 +547,65 @@ function typesetAround(target){
   const idx=blocks.indexOf(paragraphBlock(target));
   if(idx>=0)typeset(blocks.slice(Math.max(0,idx-2),idx+8));
 }
+// Store a paragraph and its distance from the viewport edge. Pixel offsets
+// from the start of the paper change as earlier equations are typeset.
+history.scrollRestoration='manual';
+let symbolRef, destination;
+function snapshot(){
+  const edge=paper.getBoundingClientRect().top;
+  const block=paper.clientHeight?blocks.find(el=>el.getBoundingClientRect().bottom>edge):null;
+  return {
+    reader:true, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
+    mode, current, picked, pinned, restoreMode, reference, symbolRef,
+    scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
+    declaration:selection?.name, scroll:scroller.scrollTop,
+    focus:[...passages].find(([,p])=>p.classList.contains('focused'))?.[0]
+  };
+}
+function visit(action){
+  const previous=snapshot();
+  destination=null;
+  action();
+  const address=new URL(location.href);
+  if(destination)address.hash=destination;
+  const state=snapshot();
+  if(address.href===location.href&&JSON.stringify(previous)===JSON.stringify(state))return;
+  history.replaceState(previous,'',location.href);
+  history.pushState(state,'',address);
+}
+function restoreVisit(state){
+  closeMenu();hidePreview();
+  if(!state?.reader)return;
+  const target=blocks[state.block];
+  if(target){
+    if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
+    typesetAround(target);
+    paper.scrollTop+=target.getBoundingClientRect().top-paper.getBoundingClientRect().top-state.delta;
+  }
+  pin(state.pinned);
+  select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
+  if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
+  if(claims[state.current]&&state.declaration){
+    $('term').value='';declaration(state.declaration);
+  }
+  highlight(passages.get(state.focus));
+  if(state.scope&&state.mode==='notation'){
+    glossary(state.scope);
+    [...$('glossary').children].forEach((el,i)=>{
+      if(el.tagName==='DETAILS')el.open=state.opened.includes(i);
+    });
+  }
+  if(state.mode==='ref'){
+    if(state.symbolRef)symbolCard(...state.symbolRef);
+    else showReference(state.reference);
+  }
+  scroller.scrollTop=state.scroll;
+  follow();
+}
 const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
-window.addEventListener('hashchange',start);
+window.addEventListener('popstate',e=>restoreVisit(e.state));
+// Native fragment navigation scrolls after popstate. Align it once that finishes.
+window.addEventListener('hashchange',()=>{if(!history.state?.reader)start()});
 select('thm:graph','visual');
 document.addEventListener('DOMContentLoaded',()=>{
   for(const heading of paper.querySelectorAll('.written h4')){

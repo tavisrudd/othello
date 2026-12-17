@@ -5,7 +5,9 @@ import re
 
 
 def glossary(labels):
-    text = Path(__file__).with_name('symbols.tex').read_text()
+    labels = {**labels, 'paper-start': dict(kind='abstract',number='')}
+    text = '\n'.join(Path(__file__).with_name(name).read_text()
+                     for name in ('opening.tex', 'symbols.tex', 'later.tex'))
     walker = LatexWalker(text, tolerant_parsing=False)
     records = {}
     spellings = set()
@@ -35,7 +37,7 @@ def glossary(labels):
                 raise ValueError(f'Unknown notation source {source}')
             def label(key):
                 ref = labels[key]
-                return ref['kind'].title()+' '+ref['number']
+                return (ref['kind'].title()+' '+ref['number']).strip()
             record = dict(scope=scope, frame=label(scope), forms=[], title=title,
                           kind=kind, meaning=meaning, limits=limits, source=source,
                           origin=label(source))
