@@ -80,4 +80,43 @@ theorem count (s : Finset I) (f : I → ℚ) (inj : Set.InjOn f s)
   have d : both.card ≤ bad.card + out.card := Finset.card_union_le _ _
   omega
 
+/-- If the sample misses its reverse, an endpoint can be charged only
+once. Exclude both bad orientations before selecting successes. -/
+theorem separated (s : Finset I) (f : I → ℚ) (inj : Set.InjOn f s)
+    (apart : ∀ i ∈ s, ∀ j ∈ s, f i ≠ reverse (f j))
+    (bad : Finset ℚ) (good : ℚ → Prop)
+    (hit : ∀ i ∈ s, f i ∉ bad → reverse (f i) ∉ bad →
+      good (f i) ∨ good (reverse (f i))) :
+    ∃ out : Finset ℚ, (∀ z ∈ out, good z) ∧ s.card ≤ bad.card + out.card := by
+  classical
+  let keep := s.filter fun i => f i ∉ bad ∧ reverse (f i) ∉ bad
+  let out := (keep.image f ∪ keep.image (fun i => reverse (f i))).filter good
+  let both := bad ∪ out
+  let charge := fun i => if f i ∈ both then f i else reverse (f i)
+  have maps : Set.MapsTo charge s (both : Set ℚ) := by
+    intro i hi
+    change charge i ∈ both
+    by_cases h : f i ∈ both
+    · simpa only [charge, if_pos h] using h
+    rw [show charge i = reverse (f i) from if_neg h]
+    by_cases k : reverse (f i) ∈ bad
+    · exact Finset.mem_union_left _ k
+    have a : f i ∉ bad := fun e => h (Finset.mem_union_left _ e)
+    have m : i ∈ keep := Finset.mem_filter.mpr ⟨hi,a,k⟩
+    rcases hit i hi a k with g | g
+    · exact (h (Finset.mem_union_right _ (Finset.mem_filter.mpr
+        ⟨Finset.mem_union_left _ (Finset.mem_image_of_mem f m),g⟩))).elim
+    · exact Finset.mem_union_right _ (Finset.mem_filter.mpr
+        ⟨Finset.mem_union_right _ (Finset.mem_image.mpr ⟨i,m,rfl⟩),g⟩)
+  have unique : Set.InjOn charge s := by
+    intro i hi j hj e
+    unfold charge at e
+    split at e <;> split at e
+    · exact inj hi hj e
+    · exact (apart i hi j hj e).elim
+    · exact (apart j hj i hi e.symm).elim
+    · exact inj hi hj (by simpa only [twice] using congrArg reverse e)
+  exact ⟨out, fun z hz => (Finset.mem_filter.mp hz).2,
+    (Finset.card_le_card_of_injOn charge maps unique).trans (Finset.card_union_le _ _)⟩
+
 end TavisRudd.Papers.Sym5FanoFamily.FrickeCount

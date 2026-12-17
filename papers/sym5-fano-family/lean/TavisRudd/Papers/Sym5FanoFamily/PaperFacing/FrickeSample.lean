@@ -71,4 +71,34 @@ theorem endpoints (pr : primes h r p) (law : paired h W)
   rw [exchange hx hy]
   exact ⟨a.trans sign,b.trans sign,hf,hr⟩
 
+/-- A forward reduced numerator contains a multiplier greater than one.
+Every sampled denominator is coprime to both multipliers. Consequently
+two forward parameters can never be reciprocal partners. -/
+theorem apart (pr : primes h r p) (W : ℚ → ℤ) (pos : 0 < X)
+    (hs : sample h r p X s) (i : ℕ × ℕ) (hi : i ∈ s) (j : ℕ × ℕ) (hj : j ∈ s) :
+    parameter W r p i ≠ reverse (parameter W r p j) := by
+  have hr := (product pr).1
+  have hl := pr.2.2.2.1
+  have hu := pr.2.2.2.2.1
+  let m := multiplier (W 27) r p i.1 i.2
+  have ci : m = r ∨ m = p := choice _ _ _ _ _
+  have cj := choice (W 27) r p j.1 j.2
+  have a := valid pr (hs i hi).1 ci
+  have b := valid pr (hs j hj).1 cj
+  have yi := (bounds hr hl hu ci pos (hs i hi).2).2.1
+  have bj := bounds hr hl hu cj pos (hs j hj).2
+  intro eq
+  unfold parameter at eq
+  rw [exchange bj.1 bj.2.1] at eq
+  have e := (reduced yi bj.1 a.2.1 b.2.1.symm eq).1
+  have divides : m ∣ j.2 := ⟨i.1, e.symm⟩
+  have cop := coprime (hs j hj).1.2.2.2.2
+  have cm : Nat.Coprime m j.2 := ci.elim (fun h => h.symm ▸ cop.1) (fun h => h.symm ▸ cop.2)
+  have d : m ∣ 1 := cm.gcd_eq_one ▸ Nat.dvd_gcd (dvd_refl m) divides
+  have le := Nat.le_of_dvd Nat.one_pos d
+  obtain ⟨_,hp,_,_,_,u,v,h₁,h₂,_,_,_,er⟩ := pr
+  have h₃ := Nat.le_of_dvd hr (show u ∣ r by rw [er]; exact dvd_mul_right _ _)
+  have h₄ := h₁.one_lt
+  omega
+
 end TavisRudd.Papers.Sym5FanoFamily.FrickeSample

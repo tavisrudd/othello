@@ -38,8 +38,8 @@ theorem finite_bound (pr : primes h r p) (law : paired h W)
     (transfer : ∀ i ∈ s, let z := parameter W r p i
       z ∉ bad → reverse z ∉ bad → nonzero z → L z * L (reverse z) = 0) :
     ∃ out : Finset ℚ, (∀ z ∈ out, success U W double nonzero (108*r*X) z) ∧
-      s.card ≤ 2 * bad.card + 2 * out.card := by
-  apply FrickeCount.count s _ (injective pr W pos hs) bad
+      s.card ≤ bad.card + out.card := by
+  apply FrickeCount.separated s _ (injective pr W pos hs) (apart pr W pos hs) bad
   intro i hi a b
   obtain ⟨uf,cf⟩ := classes _ a
   obtain ⟨ur,cr⟩ := classes _ b
@@ -66,14 +66,14 @@ theorem lower (pr : primes h r p) (law : paired h W)
   have hr := (FrickeSign.product pr).1
   let D : ℝ := 108*r
   have hd : 0 < D := by unfold D; positivity
-  refine ⟨c / (4*D^2), max X₀ (max 1 (4*bad.card/c)) * D, by positivity, ?_⟩
+  refine ⟨c / (2*D^2), max X₀ (max 1 (2*bad.card/c)) * D, by positivity, ?_⟩
   intro H big
   let X := H / D
   obtain ⟨hx, rest⟩ := max_le_iff.mp ((le_div_iff₀ hd).mpr big)
   obtain ⟨one,cost⟩ := max_le_iff.mp rest
   have pos : 0 < X := h₀.trans_le hx
-  have budget : 4*(bad.card : ℝ) ≤ c*X^2 := by
-    have h : 4*(bad.card : ℝ) ≤ X*c := (div_le_iff₀ hc).mp cost
+  have budget : 2*(bad.card : ℝ) ≤ c*X^2 := by
+    have h : 2*(bad.card : ℝ) ≤ X*c := (div_le_iff₀ hc).mp cost
     have g : X ≤ X^2 := by nlinarith [show 1 ≤ X from one]
     exact h.trans (by rw [mul_comm]; exact mul_le_mul_of_nonneg_left g hc.le)
   obtain ⟨s,hs,sz⟩ := large X hx
@@ -83,9 +83,9 @@ theorem lower (pr : primes h r p) (law : paired h W)
   change ∀ z ∈ out, success U W double nonzero (D * X) z at good
   rw [scale] at good
   refine ⟨out,good,?_⟩
-  have cnt : (s.card : ℝ) ≤ 2*bad.card + 2*out.card := by exact_mod_cast hout
+  have cnt : (s.card : ℝ) ≤ bad.card + out.card := by exact_mod_cast hout
   rw [← scale, mul_pow D X]
-  have e : c / (4 * D^2) * (D^2 * X^2) = c*X^2/4 := by field_simp
+  have e : c / (2 * D^2) * (D^2 * X^2) = c*X^2/2 := by field_simp
   rw [e]
   linarith
 
