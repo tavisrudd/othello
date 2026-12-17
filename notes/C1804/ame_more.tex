@@ -1,0 +1,663 @@
+% Local endomorphisms, quantitative rounding and mathematical appendices.
+\ReaderSymbol{sec:endomorphism-algebra}{\mathcal E_L}
+  {Local endomorphism algebra}{Prime-field algebra}
+  {Tuples of local linear maps whose direct sum sends the stabilizer labels into themselves.}
+  {A single base-party component specifies the entire tuple.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{L}
+  {Stabilizer labels}{Prime-field subspace}
+  {The labels form a subspace of the direct sum of the local phase spaces.}
+  {Their projection to either half is bijective.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{P_i}
+  {Local phase space}{Vector space}
+  {The label space at party $i$ has dimension $2e$ over the prime field.}
+  {For prime local dimension each such space is a plane.}
+  {sec:endomorphism-algebra}
+\ReaderAlias{sec:endomorphism-algebra}{P_i}{P_b}
+\ReaderSymbol{sec:endomorphism-algebra}{T_i}
+  {One-party component}{Linear endomorphism}
+  {The map acting on the labels at party $i$.}
+  {The components must preserve the joint label space together.}
+  {sec:endomorphism-algebra}
+\ReaderAlias{sec:endomorphism-algebra}{T_i}{T_b}
+\ReaderSymbol{sec:endomorphism-algebra}{K_B}
+  {Systematic graph map}{Block matrix}
+  {The labels on the complementary half determine the labels on $B$ by this map.}
+  {Every individual block is invertible.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{G}
+  {Systematic matrix}{Graph map}
+  {The chosen matrix of the half-set map $K_B$.}
+  {The fundamental cycles use its entries and their inverses.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{G_{ij}}
+  {Transport block}{Invertible linear map}
+  {Maps a label at complementary party $j$ into the contribution at party $i$.}
+  {A product around a cycle returns to the starting space.}
+  {sec:endomorphism-algebra}
+\ReaderAlias{sec:endomorphism-algebra}{G_{ij}}{G_{bj},G_{ic},G_{bc}}
+\ReaderSymbol{sec:endomorphism-algebra}{Q_{ij}}
+  {Fundamental cycle}{Base-party automorphism}
+  {Travel from the base party through the base column, row $i$ and column $j$, then back.}
+  {Commutation with every such cycle is exactly the remaining compatibility condition.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\operatorname{Cent}}
+  {Common centralizer}{Subalgebra}
+  {Base-party endomorphisms commuting with all the displayed cycles.}
+  {These extend uniquely to the other parties.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\operatorname{Aut}_{\mathrm{tr}}(\psi)}
+  {Compatible symplectic maps}{Group}
+  {Invertible label transformations preserving the transition maps and local symplectic forms.}
+  {In prime dimension the base component must have determinant one.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\Gamma_\psi}
+  {Projective symmetry group}{Finite group}
+  {Product-unitary symmetries with fixed parties, modulo global phase.}
+  {The kernel of the label action contributes a factor of $q^{2m}$ to its order.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{A_i}
+  {Row action}{Endomorphism}
+  {Local map on the $B$ side of the graph.}
+  {The base row and column determine its conjugation formula.}
+  {sec:endomorphism-algebra}
+\ReaderAlias{sec:endomorphism-algebra}{A_i}{A_b}
+\ReaderSymbol{sec:endomorphism-algebra}{D_j}
+  {Column action}{Endomorphism}
+  {Local map on the complementary side of the graph.}
+  {Transporting the base action through the corresponding block determines it.}
+  {sec:endomorphism-algebra}
+\ReaderAlias{sec:endomorphism-algebra}{D_j}{D_c}
+\ReaderSymbol{sec:endomorphism-algebra}{d}
+  {Central order}{Integer}
+  {The greatest common divisor of two and $q-1$.}
+  {This counts the determinant-one scalar matrices in dimension two.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{M_2(\F_q)}
+  {Full matrix algebra}{Four-dimensional algebra}
+  {Every linear map of the base plane extends compatibly.}
+  {The determinant-one elements form the special linear group.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\F_q I}
+  {Scalar algebra}{One-dimensional algebra}
+  {Only scalar multiples of the identity commute with every cycle.}
+  {The compatible symplectic subgroup is the center.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\F_q\times\F_q}
+  {Split algebra}{Product of fields}
+  {Two complementary idempotents separate the local axes.}
+  {They induce a pair of weighted-dual codes.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\F_{q^2}}
+  {Quadratic algebra}{Extension field}
+  {Each local plane becomes a line over the quadratic field.}
+  {The symplectic units have field norm one.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:endomorphism-algebra}{\F_q[\epsilon]/(\epsilon^2)}
+  {Dual numbers}{Local ring}
+  {The nonzero nilpotent generator has square zero.}
+  {The label space is free of rank $m$ over this ring.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{N}
+  {Normalized block matrix}{Matrix}
+  {Independent changes of basis make the first block row and column identity blocks.}
+  {Rescaling the alternating forms retains the original compatibility equations.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{P_i}
+  {Row basis change}{Invertible matrix}
+  {Block of the left basis change in the normalization.}
+  {Its inverse determinant rescales the local alternating form.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{Q_j}
+  {Column basis change}{Invertible matrix}
+  {Block of the right basis change in the normalization.}
+  {Its determinant gives the column weight.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{r_i}
+  {Row weight}{Nonzero scalar}
+  {Inverse determinant of the row basis change.}
+  {Weighted column orthogonality uses these coefficients.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderAlias{proof-thm:low-party-endomorphisms}{r_i}{r_0,r_1,r_2}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{s_j}
+  {Column weight}{Nonzero scalar}
+  {Determinant of the column basis change.}
+  {Its reciprocal enters the row orthogonality equations.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderAlias{proof-thm:low-party-endomorphisms}{s_j}{s_0,s_1,s_2}
+\ReaderSymbol{proof-thm:low-party-endomorphisms}{t_j}
+  {Inverse column weight}{Nonzero scalar}
+  {Reciprocal of the corresponding column weight.}
+  {Applying the form identity to the inverse matrix gives the row equations.}
+  {proof-thm:low-party-endomorphisms}
+\ReaderAlias{proof-thm:low-party-endomorphisms}{t_j}{t_0,t_1,t_2}
+\ReaderSymbol{sec:quantitative}{E(T,L)}
+  {Implementation error}{Normalized Hilbert–Schmidt distance}
+  {Compare a physical operation after encoding with a logical operation before encoding.}
+  {Division by the square root of the input dimension gives an average over input basis states.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{E(T,L)}{E(T_i,L_i),E(S,M)}
+\ReaderSymbol{sec:quantitative}{\widetilde P}
+  {Physical representative}{Pauli operator}
+  {On encoded states it implements the input Weyl operation.}
+  {Cleaning moves the representative off a correctable region.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{\widetilde P}{\widetilde Q}
+\ReaderSymbol{sec:quantitative}{[[L,P],Q]}
+  {Nested logical commutator}{Unitary}
+  {Take the group commutator with $P$ and then with $Q$.}
+  {Localization forces this unitary close to a scalar.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{[[L,P],Q]}{[[L,W_v],W_w]}
+\ReaderSymbol{proof-lem:quantitative-cleaning-commutator}{C}
+  {Localized commutator}{Physical unitary}
+  {The cleaned physical representatives confine the double commutator to the third region.}
+  {Correction on that region makes its compression scalar.}
+  {proof-lem:quantitative-cleaning-commutator}
+\ReaderSymbol{proof-lem:quantitative-cleaning-commutator}{R_3}
+  {Remaining region}{Correctable subset}
+  {The first two commutators remove the other two regions from the support.}
+  {The three regions partition the physical parties.}
+  {proof-lem:quantitative-cleaning-commutator}
+\ReaderSymbol{sec:quantitative}{\eta}
+  {Commutator tolerance}{Error bound}
+  {Uniform phase-optimized distance of the nested Weyl commutators from scalars.}
+  {A tolerance below one third gives a Clifford approximation within the same tolerance.}
+  {sec:quantitative}
+\ReaderSymbol{proof-lem:nested-weyl-rounding}{A_v}
+  {Conjugated Weyl}{Unitary}
+  {Conjugate the Weyl with label $v$ by the logical unitary.}
+  {Its commutators with all Weyls are close to scalar operators.}
+  {proof-lem:nested-weyl-rounding}
+\ReaderAlias{proof-lem:nested-weyl-rounding}{A_v}{A_u,A_{v+u}}
+\ReaderSymbol{proof-lem:nested-weyl-rounding}{p_a}
+  {Weyl mass}{Probability}
+  {Squared modulus of the expansion coefficient at Weyl label $a$.}
+  {Unitarity makes the masses sum to one.}
+  {proof-lem:nested-weyl-rounding}
+\ReaderSymbol{proof-lem:nested-weyl-rounding}{\chi_w(a)}
+  {Commutation character}{Phase}
+  {Phase character on labels from commuting with the Weyl indexed by $w$.}
+  {Character orthogonality measures concentration of the Weyl masses.}
+  {proof-lem:nested-weyl-rounding}
+\ReaderSymbol{proof-lem:nested-weyl-rounding}{F(v)}
+  {Rounded label}{Weyl label}
+  {Label of the unique nearby Weyl axis for the conjugated operator.}
+  {Separation between distinct axes forces the label map to be additive.}
+  {proof-lem:nested-weyl-rounding}
+\ReaderAlias{proof-lem:nested-weyl-rounding}{F(v)}{F(u),F(v+u)}
+\ReaderSymbol{sec:quantitative}{L_\psi}
+  {State labels}{Stabilizer label group}
+  {All Weyl labels of the stabilizer of the indicated state.}
+  {The intersection of two such groups controls their possible overlap.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{L_\psi}{L_\phi}
+\ReaderSymbol{sec:quantitative}{\chi_\psi}
+  {Stabilizer character}{Phase assignment}
+  {Specifies the phase attached to each stabilizer label.}
+  {A disagreement on a shared label forces orthogonality.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{\chi_\psi}{\chi_\phi}
+\ReaderSymbol{sec:quantitative}{d_p}
+  {Overlap gap}{Positive distance}
+  {Minimum guaranteed ray separation when a product Clifford fails to preserve the stabilizer state.}
+  {It depends on the underlying prime.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{d_p}{d_2}
+\ReaderSymbol{sec:quantitative}{a_j(v)}
+  {Weyl amplitude}{Complex coefficient}
+  {Normalized trace pairing of the local unitary with the Weyl labelled $v$.}
+  {The squared magnitudes form a probability distribution.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{a_j(v)}{a_j(0),a_j(\ell_j)}
+\ReaderSymbol{sec:quantitative}{u_A}
+  {First half amplitudes}{Unit vector}
+  {For each stabilizer label multiply the local coefficient magnitudes on the chosen half.}
+  {Bijective projection onto the half gives unit norm.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{u_A}{u_A(\ell)}
+\ReaderSymbol{sec:quantitative}{v_A}
+  {Complementary amplitudes}{Unit vector}
+  {Multiply the coefficient magnitudes over the other half for each stabilizer label.}
+  {The squared distance between the two vectors bounds the squared defect from below.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{v_A}{v_A(\ell)}
+\ReaderSymbol{sec:quantitative}{\varepsilon(U)}
+  {Ray defect}{Distance}
+  {Minimize the distance between the transformed state and the original state over a global phase.}
+  {The defect vanishes precisely for a product symmetry.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\eta_j}
+  {Local weight away from identity}{Probability}
+  {Subtract the squared magnitude of the normalized local trace from one.}
+  {The result is insensitive to local phase.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{\eta_j}{\eta_i,\eta_k}
+\ReaderSymbol{sec:quantitative}{H}
+  {Total nonidentity weight}{Nonnegative sum}
+  {Sum the local weights away from the identity Weyl.}
+  {Up to one quarter this sum bounds the squared defect from below after division by four.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{D}
+  {Collective logarithm size}{Nonnegative length}
+  {Combine the Frobenius norms of the centered local logarithms in quadrature.}
+  {The stability estimate controls this length by the ray defect.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{h_j}
+  {Centered local generator}{Traceless Hermitian matrix}
+  {Exponentiating this generator gives the local residual up to a scalar phase.}
+  {Centering preserves spectral spread.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{h_j}{h_i}
+\ReaderSymbol{sec:quantitative}{c(s)}
+  {Spread coefficient}{Positive real number}
+  {Use the larger of the quadratic cosine bound and the uniform bound for spread up to pi.}
+  {It controls the conversion of trace loss to squared logarithm size.}
+  {sec:quantitative}
+\ReaderSymbol{proof-prop:main-residual-stability}{\ell^{j,w}}
+  {Minimum-support witness}{Stabilizer label}
+  {Unique label supported on the chosen half together with site $j$ and equal to $w$ there.}
+  {For nonzero $w$ all those sites must occur.}
+  {proof-prop:main-residual-stability}
+\ReaderSymbol{proof-prop:main-residual-stability}{\mu_i(v)}
+  {Local Weyl distribution}{Probability}
+  {Squared magnitude of the Weyl amplitude at site $i$ and label $v$.}
+  {Summing over nonzero labels gives the local nonidentity weight.}
+  {proof-prop:main-residual-stability}
+\ReaderSymbol{lem:chord-centered-logarithm}{\delta}
+  {Distance to scalar}{Normalized distance}
+  {Minimize the normalized Hilbert–Schmidt distance from the unitary to a scalar phase.}
+  {Below the stated threshold its phase-adjusted spectrum lies in an open semicircle.}
+  {lem:chord-centered-logarithm}
+\ReaderSymbol{lem:chord-centered-logarithm}{h}
+  {Centered logarithm}{Hermitian matrix}
+  {Subtract the mean eigenvalue from the principal Hermitian logarithm.}
+  {This makes the trace vanish and preserves spectral spread.}
+  {lem:chord-centered-logarithm}
+\ReaderSymbol{sec:quantitative}{R^{\mathrm{clean}}_{n,q}}
+  {Certified rounding radius}{Defect threshold}
+  {Take the smaller of the local logarithm bound and the collective error bound in the theorem.}
+  {The theorem assumes strict inequality. This radius is sufficient.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{R^{\mathrm{clean}}_{n,q}}{R^{\mathrm{clean}}_{2m,q}}
+\ReaderSymbol{sec:quantitative}{G(\psi)}
+  {Exact symmetries}{Product-unitary group}
+  {Products of local unitaries mapping the state to its own ray.}
+  {The rounded product belongs to this group under the stated defect bound.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{K_i}
+  {Rounded factor}{One-party Clifford}
+  {A local Clifford approximating the original factor up to a phase.}
+  {The local error is at most eight times the defect under the rounding hypotheses.}
+  {sec:quantitative}
+\ReaderSymbol{proof-thm:cleaning-global-rounding}{V_i}
+  {Choi encoder}{Isometry}
+  {Take party $i$ as the input leg and all other parties as the output.}
+  {The input has dimension $q$.}
+  {proof-thm:cleaning-global-rounding}
+\ReaderSymbol{proof-thm:cleaning-global-rounding}{T_i}
+  {Physical product}{Transversal unitary}
+  {The factors away from the input leg act on the encoded system.}
+  {Vectorization converts the ray defect into implementation error.}
+  {proof-thm:cleaning-global-rounding}
+\ReaderSymbol{proof-thm:cleaning-global-rounding}{\bar a_i}
+  {Mean phase angle}{Real scalar}
+  {Average eigenvalue of the phase-adjusted principal logarithm.}
+  {Absorb it into the phase of the Clifford factor.}
+  {proof-thm:cleaning-global-rounding}
+\ReaderSymbol{sec:quantitative}{L_i}
+  {Associated logical action}{Unitary}
+  {Use the inverse transpose of the input-leg factor with a phase chosen from the ray defect.}
+  {The other factors approximately implement it on the encoded space.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{L_i'}
+  {Realizable logical action}{Clifford}
+  {Logical Clifford that admits an exact transversal implementation.}
+  {The local approximation estimate controls its distance to the associated logical action.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\varepsilon_{\psi\to\phi}(U)}
+  {Intertwining defect}{Distance}
+  {Minimize the distance from the transformed source to the target over scalar phases.}
+  {The relative result assumes a known exact product intertwiner.}
+  {sec:quantitative}
+\ReaderSymbol{cor:relative-intertwiner-rounding}{B}
+  {Reference intertwiner}{Product unitary}
+  {A given exact operation carrying the source ray to the target ray.}
+  {Composing with its inverse reduces the problem to rounding a symmetry.}
+  {cor:relative-intertwiner-rounding}
+\ReaderSymbol{cor:relative-intertwiner-rounding}{H}
+  {Exact rounded intertwiner}{Product unitary}
+  {The exact part of the relative decomposition sends the source state to the target ray.}
+  {The remaining factors are controlled local exponentials.}
+  {cor:relative-intertwiner-rounding}
+\ReaderSymbol{sec:quantitative}{R^{\mathrm{trans}}}
+  {Transition threshold}{Defect bound}
+  {Below this radius the rounded local symplectic maps obey every transition identity.}
+  {This statement concerns compatibility of the label actions.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{F_i}
+  {Rounded label action}{Symplectic map}
+  {Action of the local Clifford on its Weyl labels.}
+  {The transition identity transports the action between parties.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{F_i}{F_j}
+\ReaderSymbol{sec:quantitative}{M_A(i,j)}
+  {Label transport}{Linear isomorphism}
+  {On a minimal support $A$, the label at party $i$ determines the label at party $j$.}
+  {Rounded actions must commute with this transport.}
+  {sec:quantitative}
+\ReaderAlias{sec:quantitative}{M_A(i,j)}{M_B(i,j)}
+\ReaderSymbol{cor:average-leakage-rounding}{A}
+  {Code compression}{Matrix}
+  {Compress the physical product unitary to the encoded subspace using the encoding isometry.}
+  {Its singular values determine the average leakage and best unitary fit.}
+  {cor:average-leakage-rounding}
+\ReaderSymbol{cor:average-leakage-rounding}{\ell}
+  {Average leakage}{Probability}
+  {Average probability of leaving the encoded subspace on a uniformly mixed logical input.}
+  {The squared implementation error lies between this quantity and twice it.}
+  {cor:average-leakage-rounding}
+\ReaderSymbol{cor:average-leakage-rounding}{\varepsilon}
+  {Best logical fit}{Distance}
+  {Minimum normalized Frobenius implementation error over logical unitaries.}
+  {It can be computed from the sum of singular values of the compression.}
+  {cor:average-leakage-rounding}
+\ReaderSymbol{cor:average-leakage-rounding}{G}
+  {Certified logical operation}{Clifford}
+  {A logical Clifford admitting an exact transversal realization by local Cliffords.}
+  {The displayed bound controls the worst-case implementation error.}
+  {cor:average-leakage-rounding}
+\ReaderSymbol{proof-prop:spectral-chart-obstruction}{\omega}
+  {Third root}{Complex phase}
+  {The two exceptional eigenvalues are this primitive cube root and its square.}
+  {Together with one they cannot fit in a closed semicircle.}
+  {proof-prop:spectral-chart-obstruction}
+\ReaderSymbol{proof-prop:spectral-chart-obstruction}{V}
+  {One-party perturbation}{Diagonal unitary}
+  {Replace two identity eigenvalues by the two nontrivial cube roots of unity.}
+  {The resulting squared ray defect is six divided by the local dimension.}
+  {proof-prop:spectral-chart-obstruction}
+\ReaderSymbol{sec:quantitative}{R_{\mathrm{opt}}(\psi)}
+  {Optimal chart radius}{Supremum}
+  {Largest limiting defect radius guaranteeing the exact decomposition with both stated logarithm bounds.}
+  {The upper obstruction applies in the specified range of local dimensions.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\nu_*}
+  {Uniform verification gap}{Probability bound}
+  {The complementary library has gap $(m+1)/(2m)$ under uniform sampling.}
+  {The gap converts rejection bounds to fidelity guarantees.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\eta(\gamma)}
+  {Certified defect}{Upper bound}
+  {Convert an upper bound on rejection into a ray-distance guarantee using the verification gap.}
+  {Clifford rounding requires the product-unitary preparation promise.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\gamma_N}
+  {All-pass confidence bound}{Probability}
+  {After all independent tests pass, use the one-sided upper bound on rejection for the same fixed preparation.}
+  {The confidence level is one minus the chosen tail probability.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\gamma_*}
+  {Rejection threshold}{Probability}
+  {Largest limiting rejection bound obtained from the certified radius and the verification gap.}
+  {The confidence bound must be strictly smaller.}
+  {sec:quantitative}
+\ReaderSymbol{app:endomorphism-code-structures}{E}
+  {Local algebra}{Algebra over the prime field}
+  {The endomorphisms preserving the labels act on every local plane and on the full label space.}
+  {Each half-set projection respects this action.}
+  {app:endomorphism-code-structures}
+\ReaderAlias{app:endomorphism-code-structures}{E}{\mathcal E_L}
+\ReaderSymbol{app:endomorphism-code-structures}{L}
+  {Label module}{Direct sum}
+  {The stabilizer label space is a direct sum of $m$ copies of the local module.}
+  {Projection onto any half gives an explicit isomorphism.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{P_i}
+  {Local module}{Plane}
+  {The algebra acts on the two label coordinates of site $i$.}
+  {Its possible module structures correspond to rows of the algebra classification.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{L_X}
+  {First axis code}{Classical MDS code}
+  {One primitive idempotent of the split algebra selects a local axis at every site.}
+  {The opposite summand is its dual for the weighted pairing.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{L_Z}
+  {Second axis code}{Classical MDS code}
+  {The complementary idempotent selects the other local axes.}
+  {The two axis codes together reconstruct the label space.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{[2m,m,m+1]_q}
+  {Classical code parameters}{Integer triple}
+  {Length twice the half size, dimension equal to the half size and minimum distance one greater.}
+  {Any half of the coordinates determines the codeword.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{\kappa_i}
+  {Local trace parameter}{Field element}
+  {Nonzero trace-zero scalar specifying the alternating form in quadratic-field coordinates.}
+  {All such parameters lie on one base-field line.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{w_i}
+  {Pairing weight}{Nonzero scalar}
+  {In the field case it relates the local trace parameter to a fixed common one.}
+  {In the matrix case it scales the local alternating form.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{\F_q[\epsilon]/(\epsilon^2)}
+  {Dual-number case}{Ring}
+  {The nilpotent generator acts by a nonzero map whose square vanishes.}
+  {The assertion concerns module freeness and half-set projection.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{app:endomorphism-code-structures}{C}
+  {Multiplicity code}{Classical MDS code}
+  {After aligning full matrix actions the label module is the tensor product of a plane with this code.}
+  {Isotropy forces self-duality under the weighted coordinate pairing.}
+  {app:endomorphism-code-structures}
+\ReaderSymbol{sec:two-uniform}{\rho^\psi_{\{j,k\}}}
+  {Two-party marginal}{Density matrix}
+  {Trace out every site except $j$ and $k$.}
+  {Two-uniformity requires each such matrix to be maximally mixed.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{G(\psi)}
+  {Product stabilizer}{Compact Lie group}
+  {Products of local unitaries preserving the ray of the given state.}
+  {For two-uniform pure states the quotient by global phases is finite.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{\varepsilon(U)}
+  {Ray defect}{Distance}
+  {Minimize the norm of the state displacement over the arbitrary phase of the reference state.}
+  {Only the absolute value of the overlap enters.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{H^{(j)}}
+  {Site embedding}{Operator}
+  {Apply the indicated operator to site $j$ and identities elsewhere.}
+  {Operators on different sites commute.}
+  {sec:two-uniform}
+\ReaderAlias{sec:two-uniform}{H^{(j)}}{H_j^{(j)},h_j^{(j)}}
+\ReaderSymbol{sec:two-uniform}{h_j}
+  {Traceless generator}{Hermitian matrix}
+  {Subtract the scalar part of the one-site generator.}
+  {This removes only a global phase from the product evolution.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{L}
+  {Product generator}{Hermitian operator}
+  {Sum of the embedded one-site generators, including their scalar parts.}
+  {The scalar part of the sum changes only the overall phase.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{M}
+  {Centered product generator}{Hermitian operator}
+  {Sum of the embedded traceless generators.}
+  {Two-uniformity makes the different site contributions orthogonal on the state.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{P}
+  {Physical product group}{Lie group}
+  {Image of the tensor product map from tuples of one-site unitaries.}
+  {The image is compact and contains the product stabilizer.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{\operatorname{Lie}(P)}
+  {Infinitesimal products}{Lie algebra}
+  {Generators of one-parameter product subgroups are imaginary multiples of sums of embedded Hermitian matrices.}
+  {A generator preserving the two-uniform state ray must be scalar.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{t}
+  {Perturbation size}{Norm sum}
+  {Add the operator norms of the traceless local generators.}
+  {This bounds the Taylor remainder in the local stability estimate.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{D}
+  {Quadratic generator size}{Length}
+  {Combine the Frobenius norms of local generators in quadrature.}
+  {Dividing its square by $q$ gives the second moment on the state.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{\mu_2}
+  {Second moment}{Real number}
+  {Expectation of the squared centered product generator in the reference state.}
+  {Mixed-site terms vanish by two-uniformity.}
+  {sec:two-uniform}
+\ReaderSymbol{sec:two-uniform}{F_Q}
+  {Quantum Fisher information}{Real number}
+  {Four times the generator variance for the pure-state orbit.}
+  {The local Frobenius coordinates give the same quadratic coefficient in every traceless direction.}
+  {sec:two-uniform}
+\ReaderSymbol{app:marginal-verification}{\Omega}
+  {Verification operator}{Positive contraction}
+  {Average acceptance effect of the randomized test.}
+  {Perfect completeness fixes the target state with eigenvalue one.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{\nu(\Omega)}
+  {Verification gap}{Minimum rejection probability}
+  {Least rejection probability on a unit vector orthogonal to the target.}
+  {A larger value gives stronger fidelity control.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{E_S}
+  {Local acceptance effect}{Positive contraction}
+  {An effect supported on a chosen subset and accepting the target with certainty.}
+  {Full rank on at most half the parties forces this local effect to be identity.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{\Pi_S}
+  {Marginal support test}{Orthogonal projector}
+  {Project onto the support of the chosen marginal and act trivially on its complement.}
+  {It is the smallest perfectly complete effect on that support.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{\mathcal S}
+  {Complementary test library}{Family of subsets}
+  {Use either half together with one extra party from the other half.}
+  {Each half contributes $m$ supports.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{w_S}
+  {Sampling weight}{Probability}
+  {Probability of testing this support in the complementary library.}
+  {Zero weight omits a test.}
+  {app:marginal-verification}
+\ReaderSymbol{app:marginal-verification}{w_{(a)}}
+  {Ordered probability}{Order statistic}
+  {Sort the library probabilities from smallest to largest, including zeros.}
+  {The sum of the smallest $m+1$ gives the exact stabilizer gap.}
+  {app:marginal-verification}
+\ReaderAlias{app:marginal-verification}{w_{(a)}}{w_{(1)},w_{(2m)}}
+\ReaderSymbol{app:marginal-verification}{\nu_{\max}(s)}
+  {Best gap with a test budget}{Optimal rejection guarantee}
+  {Largest verification gap using at most $s$ allowed binary tests for a stabilizer target.}
+  {Fewer than $m$ tests give zero gap. The full library reaches the plateau.}
+  {app:marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{W_B}
+  {Half-system error}{Basis operator}
+  {Take an operator from the product of local orthonormal unitary bases on the chosen half.}
+  {Applying these errors to the state gives an orthonormal basis.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{\Pi_{C\cup\{i\}}}
+  {One star test}{Projector}
+  {Check the marginal on the second half together with party $i$ of the first half.}
+  {Its range is spanned by first-half errors acting trivially at that site.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{A}
+  {First rejection sum}{Positive operator}
+  {Sum of rejection projectors among the selected tests in the first star on the orthogonal complement of the target.}
+  {Within this star the projectors commute.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{D}
+  {Second rejection sum}{Positive operator}
+  {Sum the rejection projectors of the selected tests from the other star.}
+  {The two rejection sums need not commute.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{d}
+  {Excess tests}{Nonnegative integer}
+  {Subtract the half size from the total number of selected tests.}
+  {It determines how low the combined rejection counts can be before the two spaces become orthogonal.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{E_k}
+  {First low-rejection space}{Spectral projector}
+  {Select eigenvectors of the first rejection sum with eigenvalue at most $k$.}
+  {An error in this space has at most $k$ nonidentity factors on tested coordinates in the error basis.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:universal-marginal-verification}{F_l}
+  {Second low-rejection space}{Spectral projector}
+  {Select eigenvectors where the second rejection sum is at most the indicated cutoff.}
+  {The two low-rejection projectors have zero product when their cutoffs sum to at most the excess test count.}
+  {proof-prop:universal-marginal-verification}
+\ReaderSymbol{proof-prop:main-residual-stability}{\eta}
+  {Largest local loss}{Probability}
+  {Maximum nonidentity weight over all parties.}
+  {This maximum bounds products of the local losses.}
+  {proof-prop:main-residual-stability}
+\ReaderSymbol{proof-cor:average-leakage-rounding}{H}
+  {Physical residual generator}{Hermitian operator}
+  {Sum the centered one-site generators on the physical parties, leaving the reference out.}
+  {Compression of its square controls the worst-case implementation error.}
+  {proof-cor:average-leakage-rounding}
+\ReaderSymbol{proof-cor:average-leakage-rounding}{Q}
+  {Optimal logical fit}{Unitary}
+  {A unitary polar factor of the compressed operation maximizes the real trace pairing.}
+  {Its complex conjugate acts on the reference leg of the Choi state.}
+  {proof-cor:average-leakage-rounding}
+\ReaderSymbol{proof-prop:robust-linear-atlas}{\delta_s}
+  {Local replacement cost}{Normalized distance}
+  {Distance of the local factor from the chosen phase of its approximating Clifford.}
+  {The commutator replacement costs at most four times this error.}
+  {proof-prop:robust-linear-atlas}
+\ReaderAlias{proof-prop:robust-linear-atlas}{\delta_s}{\delta_i,\delta_j}
+\ReaderSymbol{proof-prop:robust-linear-atlas}{C_K}
+  {Rounded commutator}{Unitary}
+  {Form the commutator after replacing the original operation by the product Clifford.}
+  {It is supported on the two common sites of the chosen supports.}
+  {proof-prop:robust-linear-atlas}
+\ReaderSymbol{proof-prop:robust-linear-atlas}{\rho_S}
+  {Two-party marginal}{Density matrix}
+  {Reduced state on the shared pair of sites.}
+  {Maximal mixing converts a displacement on the state to normalized Hilbert–Schmidt distance.}
+  {proof-prop:robust-linear-atlas}
+\ReaderSymbol{sec:endomorphism-algebra}{[A,Q_{ij}]}
+  {Cycle commutator}{Matrix difference}
+  {Subtract the product in reverse order from the product of the candidate action and the cycle.}
+  {Setting these differences to zero gives a linear system for the algebra.}
+  {sec:endomorphism-algebra}
+\ReaderSymbol{sec:quantitative}{\varepsilon(K)}
+  {Clifford defect}{Ray distance}
+  {Measure how far the product Clifford moves the state after optimizing the phase.}
+  {A defect below the stabilizer overlap gap must vanish.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\gamma}
+  {Rejection bound}{Probability}
+  {An upper bound on rejection under the specified preparation and sampling assumptions.}
+  {An observed failure frequency alone does not provide that bound.}
+  {sec:quantitative}
+\ReaderSymbol{sec:quantitative}{\alpha}
+  {Tail probability}{Real number}
+  {With the independent all-pass sampling rule this is the allowed one-sided error probability.}
+  {The confidence level is one minus this number.}
+  {sec:quantitative}
+\ReaderSymbol{proof-lem:nested-weyl-rounding}{\alpha}
+  {First optimizing phase}{Unit complex number}
+  {Choose a phase aligning the first conjugated Weyl with its nearest axis.}
+  {The phases cancel from the group commutator.}
+  {proof-lem:nested-weyl-rounding}
+\ReaderSymbol{sec:two-uniform}{\operatorname{Lie}(G(\psi))}
+  {Infinitesimal symmetries}{Lie algebra}
+  {Generators of continuous product symmetries preserving the ray.}
+  {For a two-uniform pure state only scalar generators remain.}
+  {sec:two-uniform}
+\ReaderUse{proof-cor:relative-intertwiner-rounding}{cor:relative-intertwiner-rounding}{H}
+\ReaderUse{proof-cor:average-leakage-rounding}{cor:average-leakage-rounding}{A}
+\ReaderUse{proof-cor:average-leakage-rounding}{cor:average-leakage-rounding}{G}
+\ReaderUse{proof-cor:average-leakage-rounding}{cor:average-leakage-rounding}{\varepsilon}
