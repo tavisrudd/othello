@@ -117,3 +117,18 @@ Site checker passed 101 pages and 719 paths. No physical device test
 or line-by-line proofread. First rendering costs and local equation
 scrolling merit attention before release. Three direct passage links
 are editorial mappings. No automated claim of sentence alignment.
+
+Reader startup experiment. Serve bench1804.html beside math-papers-summary/
+and visit #start and #thm:graph with Chromium --headless --disable-gpu
+--window-size=1440,960 --dump-dom and a new user-data-dir per run. The
+iframe reports navigation start to its load event after a layout read,
+not first paint. Local milliseconds, three runs per target, no virtual
+time. At be0a4fca4 title 3031/3009/2831, theorem 2812/2809/2945.
+At d4109acd4 title 812/818/855, theorem 602/786/914. The original
+title probe queried the slider's start label for its forced layout
+read. The retained probe queries the title. Both measured the same
+load event. Typeset counts at load were 2904 before and 15/76 after.
+deskQA.html tests initial scope, jump, remote preview, scrolling,
+and the beforeprint fallback. All 2904 expressions render, with
+31 scoped definitions at 118 locations. Slow devices and public network
+conditions have not been measured.
