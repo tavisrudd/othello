@@ -18,3 +18,32 @@ and identifies it as such. Source snapshot 890737e3d. No publication.
 | 7 | compare ranks and project directions | isolate an outside block, how does it vanish | sym5-fano-selmer opening, C1737 strict and generators |
 | 8 | group directions into fibres, sum three evaluations | local circuit, can it survive globally | C1737 pentads and explicit matrix calculation |
 | 9 | eliminate two rows and inspect labels | conditions still needed | C1737 pentads and strict |
+
+* Review and delivery
+:PROPERTIES:
+:ID: org:01a2858f-cff1-732f-84d2-16f592b2b656
+:ADDED: [2026-12-17 Thu 12:52]
+:END:
+The requested expansion separates target data (04) from strategy
+verification (05), puts the shared optimal line at 06 and the mirror
+at 07. The rank comparison is 08, residual search 09, orbit table
+10, explicit lift calculation 11 and the obstruction plus Don Quixote
+12. All figures are native TikZ. The private print guide includes
+all 23 pairs and does not require a private link. No public release.
+
+Sol checked the coverage versus terminal distinction. Added the
+fixed-point argument at 61. Terra checked all six rows and the
+three lifts. Added valuation weights and distinguished outside
+projection from passage to principal relations. The group counts
+and full strategy proofs are cited as reported results. No rerun
+of the full terminal searches is claimed. No incidental lead.
+
+Use TeX Live 2025 full (Nix texlive.combined.scheme-full) and uv.
+Run bash build.sh --write in this directory to update and bash
+build.sh --check to verify. Both run the existing C80 geometry
+replay on the table and the editorial label and link checks.
+The independent build matched bytes. Inspected all thirteen sheets
+in colour and grayscale, 24 panel labels, bookmarks, page sequence,
+language, title, author and link targets. Repository identity from
+the matching local origin, DOI from the published README. No live
+deployment checked. Copy in ~/Downloads/projective-cap-game.pdf.

@@ -1,0 +1,615 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The projective cap game on odd planes},pdfauthor={Tavis Rudd},pdfsubject={The order 31 counterexample, the order 29 comparison and a quintic Selmer problem},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}\pdfbookmark[1]{#1. #2}{plate#1}%
+ \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/12}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/sym5-fano-selmer}{\mono{RELATED PAPER / github.com/tavisrudd/sym5-fano-selmer}}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\dotat}[2]{\fill[blue] (#1,#2) circle(3pt);}
+\newcommand{\ringat}[2]{\draw[red,line width=1.2pt,fill=white] (#1,#2) circle(3.6pt);}
+\newcommand{\crossat}[2]{\draw[secondary,line width=.85pt] (#1-.085,#2-.085)--(#1+.085,#2+.085) (#1-.085,#2+.085)--(#1+.085,#2-.085);}
+\newcommand{\cyclefive}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+\foreach \i in {0,...,4}{\coordinate (a\i) at (90-72*\i:2);}
+\foreach \i/\j in {0/2,2/4,4/1,1/3,3/0}{\draw[gold,dashed,line width=.8pt] (a\i)--(a\j);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{\draw[blue,->,shorten >=5pt,line width=1.2pt] (a\i)--(a\j);}
+\foreach \i/\lab in {0/\infty,1/0,2/1,3/6,4/7}{\fill[blue] (a\i) circle(2.6pt);\node at (90-72*\i:2.39){$\lab$};}
+\end{scope}}
+\pdfbookmark[0]{The projective cap game on odd planes}{cover}
+\mono{VISUAL GUIDE / FINITE GEOMETRY AND ARITHMETIC}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}The projective cap game\\on odd planes\par}
+\vspace{14pt}
+{\sizeat{15}{19}The second player wins at order 29.\\At order 31 the first player wins.\par}
+\vspace{24pt}
+{\sizeat{13}{16}A working guide to the counterexample\\and its link to a symmetric fifth power\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}\gap
+\begin{minipage}{.91\linewidth}
+Five points give the first player a winning opening at 31.
+Follow their symmetry to a different problem, where it tells us
+which prime contributions can cancel.\gap
+\captionline{The game results and the arithmetic search described here are unpublished. The linked paper gives the established Selmer results.}
+\end{minipage}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\cyclefive{0}{0}{1.57}
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{illustration}\quad At order 29 the map $t\mapsto7/(7-t)$ cycles these five conic parameters. The five sides and five diagonals represent the ten lines a sixth move must avoid. The drawing records incidence with the vertices only.}
+\end{minipage}
+\vfill\repo\hfill\mono{A visual guide in twelve plates}
+
+\plate{1}{NORMAL PLAY}{Two selected points close their entire line}
+{Take turns adding one point of $\mathrm{PG}(2,q)$ to a common set. Keep every triple noncollinear. The player who makes the last move wins.}
+\newcommand{\gridbase}{
+\foreach \i in {0,1,2}{
+\draw[quiet!60!secondary,thin] (1,1+1.5*\i)--(4,1+1.5*\i) (1+1.5*\i,1)--(1+1.5*\i,4);
+\node[secondary] at (1+1.5*\i,.5){$\i$};\node[secondary] at (.52,1+1.5*\i){$\i$};}
+\draw[secondary] (6,2.45)--(11.4,2.45);
+\node at (8.7,4){points at infinity};
+\foreach \i/\lab in {0/0,1/\infty,2/-1,3/+1}{\node at (6.45+1.5*\i,1.85){$\lab$};}
+\node[secondary] at (8.7,1.06){slope};
+\foreach \x/\y in {1/1,1/2.5,2.5/1}{\dotat{\x}{\y}}
+\foreach \x/\y in {1/4,4/1,4/4,6.45/2.45,7.95/2.45,9.45/2.45}{\crossat{\x}{\y}}}
+\begin{panel}
+\sub{Try move four over $\F_3$}{exact example}
+\begin{fig}
+\gridbase
+\foreach \x/\y in {2.5/2.5,4/2.5,2.5/4,10.95/2.45}{\ringat{\x}{\y}}
+\end{fig}
+\captionline{Solid dots are selected. Crosses lie on occupied secants. Rings are legal moves. The four points at infinity are labelled by direction.}
+\gap
+Start with $(0,0),(1,0),(0,1)$. Their lines are $y=0$, $x=0$ and $x+y=1$. Each also blocks its direction at infinity.
+\gap
+Check the crossed point $(2,2)$. In this plane $2+2=1$, so it lies on the third line. Four rings remain. Choose $(1,1)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{The square ends the game}{visual proof}
+\begin{fig}
+\gridbase
+\draw[highlight] (1,1)--(4,4) (1,2.5)--(4,2.5) (2.5,1)--(2.5,4);
+\dotat{1}{1}\dotat{1}{2.5}\dotat{2.5}{1}
+\fill[red] (2.5,2.5) rectangle ++(.01,.01);
+\node[fill=red,inner sep=3pt] at (2.5,2.5){};
+\foreach \x/\y in {2.5/4,4/2.5,10.95/2.45}{\crossat{\x}{\y}}
+\end{fig}
+\captionline{The new square marker closes row 1, column 1 and the diagonal $y=x$. That diagonal takes the last free direction at infinity.}
+\gap
+No legal fifth remains. This is a \emph{losing position} for the player to move. A position wins if one move leaves a loss. It loses if every move leaves a win, including the case of no moves.
+\gap
+Any three legal opening points form a triangle, and all triangles are projectively equivalent. The second player can always copy this finish.
+\end{panel}
+\takeaway{The odd-plane conjecture asked whether the second player wins from the empty board for every odd prime power $q$.}
+
+\plate{2}{THE OPENING}{Every legal opening of length four gives the same choice}
+{An arc is a set with no three collinear. Projectivities preserve arcs and legal continuations, so a strategy can be transported with its frame.}
+\begin{panel}
+\sub{Count the legal fifth points}{visual proof}
+\begin{fig}
+\foreach \i in {0,...,6}{
+\draw[secondary!30] (1+.72*\i,.5)--(1+.72*\i,4.82) (1,.5+.72*\i)--(5.32,.5+.72*\i);}
+\foreach \i in {0,...,6}{\foreach \j in {0,...,6}{
+\ifnum\i<2\crossat{1+.72*\i}{.5+.72*\j}\else
+\ifnum\j<2\crossat{1+.72*\i}{.5+.72*\j}\else
+\ifnum\i=\j\crossat{1+.72*\i}{.5+.72*\j}\else
+\ringat{1+.72*\i}{.5+.72*\j}\fi\fi\fi}}
+\foreach \i in {0,1}{\fill[white] (1+.72*\i,.5+.72*\i) circle(4pt);\dotat{1+.72*\i}{.5+.72*\i}}
+\node at (8.8,4.25){$q=7$};
+\node at (8.8,3.25){$5\cdot4=20$ rings};
+\node at (8.8,2.1){$q=29\quad 27\cdot26=702$};
+\node at (8.8,1.2){$q=31\quad 29\cdot28=812$};
+\end{fig}
+\captionline{Affine chart. Two more selected points are the horizontal and vertical directions. Together they block the entire line at infinity.}
+\gap
+Map the ordered frame to those two directions, $(0,0)$ and $(1,1)$. The fifth point must avoid rows and columns 0 and 1, and the diagonal. That leaves $(q-2)(q-3)$ cells.
+\gap
+The first player chooses the fifth. Which five-point set would be hardest to hand back?
+\end{panel}\hfill
+\begin{panel}
+\sub{Complete a regular pentad}{local argument}
+\begin{fig}
+\cyclefive{2.75}{2.62}{.97}
+\node at (8.8,4.45){$\lambda^2=\lambda+1$};
+\node at (8.8,3.35){$t\longmapsto\displaystyle\frac{\lambda^2}{\lambda^2-t}$};
+\node at (8.8,2.05){$29:\ \lambda=6,\ \lambda^2=7$};
+\node at (8.8,1.15){$31:\ \lambda=13,\ \lambda^2=14$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The rotation is drawn for 29. In both fields the cycle is $\infty,0,1,\lambda,\lambda^2$. The spacing carries no metric information.}
+\gap
+In a fresh chart put $P(t)=[t^2:1:t]$ and $P(\infty)=[1:0:0]$. Five distinct points on $XY=Z^2$ form an arc. The displayed rotation permutes these five, making a \emph{regular pentad}.
+\gap
+Match its first four points to the actual opening in order. Play the image of its fifth. This works against any fourth move.
+\end{panel}
+\takeaway{To refute the conjecture it suffices to find one five-point arc that loses for the player about to play sixth.}
+
+\plate{3}{THE COUNTEREXAMPLE}{At 31 one pentad wins the opening. At 29 every fifth has a reply.}
+{Read each column from the top. A target is an arc already certified losing for the next player. One target stands for all its projective copies.}
+\begin{panel}
+\sub{Order 31. The first player chooses}{local argument}
+\begin{fig}
+\node at (6,4.95){Move 5 \quad the regular pentad};
+\draw[solidline] (6,4.52)--(6,4.05) (2.3,3.64)--(2.3,4.05)--(9.7,4.05)--(9.7,3.64);
+\node at (2.3,3.24){27 on the conic};
+\node at (9.7,3.24){676 off it};
+\draw[solidline,->] (2.3,2.88)--(2.3,2.35)--(5,1.92);
+\draw[solidline,->] (9.7,2.88)--(9.7,2.35)--(7,1.92);
+\node at (6,1.55){All 703 sixth moves};
+\foreach \i in {0,...,22}{\fill[red] (1.05+.45*\i,.65) rectangle ++(.17,.17);}
+\node at (6,.15){23 losing seven-point targets};
+\end{fig}
+\captionline{The squares count target types. The computer certificate supplies a seventh move reaching one of them for every legal sixth.}
+\gap
+The conic has 32 points, five already taken. A conic-only argument would leave 676 ways for the second player to escape.
+\gap
+The full cover includes them all. Each sixth therefore gives the first player a winning move. The pentad loses for the second player.
+\end{panel}\hfill
+\begin{panel}
+\sub{Order 29. The second player answers}{local argument}
+\begin{fig}
+\node at (6,4.95){All 702 fifth moves};
+\draw[solidline,->] (6,4.55)--(6,3.95);
+\node at (6,3.57){10 projective types};
+\foreach \i in {0,...,5}{\dotat{1.2+.72*\i}{2.8}}
+\foreach \i in {0,...,3}{\ringat{7.95+.72*\i}{2.8}}
+\draw[solidline,->] (1.2,2.43)--(4.8,2.43) (3,2.43)--(3,1.67);
+\draw[highlight,->] (7.95,2.43)--(10.11,2.43) (9.03,2.43)--(9.03,1.67);
+\node at (3,1.25){Target $A$};
+\node at (9,1.25){Target $B$};
+\node at (3,.49){$(10,20),\ (2,24)$};
+\node at (9,.49){$(22,8),\ (4,26)$};
+\end{fig}
+\captionline{Append each displayed pair to the standard frame of plate 2. These two six-point arcs are certified losses for the player about to play seventh.}
+\gap
+Choose any ordered four points of a target and map them to the frame. Either remaining point can be the fifth. Its partner gives the reply. Repeat over both targets to recover all 702 fifths.
+\gap
+For instance, answer $(10,20)$ with $(2,24)$. A different frame just changes the coordinates of the reply.
+\end{panel}
+\takeaway{The first player wins on the empty plane of order 31. This single odd order disproves the universal conjecture.}
+
+
+\plate{4}{RECONSTRUCT THE COVER}{The 23 targets fit in a table of 23 pairs}
+{Here are the data for the order-31 opening cover. They let you recover the reply to a sixth move without the search program.}
+\begin{panel}
+\sub{Decode a seven-point arc}{exact example}
+\begin{fig}
+\node at (6,5.04){Common frame and fifth point};
+\node at (6,4.36){$\infty_x,\ \infty_y,\ (0,0),\ (1,1),\ (20,19)$};
+\draw[solidline] (.4,3.9)--(11.6,3.9);
+\foreach \i/\a/\b in {0/421/687,1/232/452,2/424/607,3/117/382,4/179/359,5/142/836,6/829/855,7/656/910,8/84/110,9/173/305,10/129/452,11/390/500,12/377/731,13/204/654,14/344/824,15/557/669,16/793/895,17/667/886,18/483/681,19/297/783,20/119/148,21/607/792,22/107/415}{
+\pgfmathsetmacro{\xx}{1.5+3*mod(\i,4)}
+\pgfmathsetmacro{\yy}{3.44-.59*int(\i/4)}
+\node at (\xx,\yy){$\a,\ \b$};}
+\draw[highlight] (.45,3.17) rectangle (2.55,3.71);
+\end{fig}
+\captionline{Each entry appends two cells to the common five. Decode $n=31x+y$ with $0\le y<31$. Here $\infty_x$ is horizontal and $\infty_y$ vertical.}
+\gap
+For example, $421=31\cdot13+18$ and $687=31\cdot22+5$. Against $(13,18)$ in this chart play $(22,5)$. The same target also works with the order reversed.
+\gap
+To obtain the common five, map $P(1),P(2),P(4),P(8)$ to the standard frame in order. Then $P(16)$ maps to $(20,19)$. Doubling cycles the five parameters modulo 31.
+\end{panel}\hfill
+\begin{panel}
+\sub{Transport each target in all ways}{local argument}
+\begin{fig}
+\foreach \x/\lab in {1/1,2.65/2,4.3/3,5.95/4,7.6/5,9.25/6,10.9/7}{
+\dotat{\x}{4.52}\node at (\x,5.05){$\lab$};}
+\foreach \x/\y in {1/4.3,2.65/1,4.3/5.95,5.95/2.65}{
+\draw[solidline,->] (\x,4.3)--(\y,1.48);\dotat{\y}{1.26}}
+\draw[other,->] (7.6,4.3)--(7.6,1.48);\dotat{7.6}{1.26}
+\foreach \x/\y in {9.25/10.9,10.9/9.25}{\draw[highlight,->] (\x,4.3)--(\y,1.48);\ringat{\y}{1.26}}
+\node at (3.47,.55){match the frame};
+\node at (7.6,.55){test 5};
+\node at (10.1,.55){reply pair};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The arrows show roles in a trial matching. The four frame images determine the map. The other images must be computed.}
+\gap
+Order four points of a target in all $7\cdot6\cdot5\cdot4=840$ ways. Send them to the standard frame. Keep the map if one remaining point lands on $(20,19)$. Record both orders of the last two images.
+\gap
+Across all targets, 667 sixth points occur under one target and 36 under two. Their sum is 703. A reply exists everywhere.
+\end{panel}
+\takeaway{The table certifies coverage once the target values are known. Why does each target lose for the next player?}
+\plate{5}{THE COMPUTER PROOF}{A winning strategy needs one reply to every opposing move}
+{The counts on plate 3 come from finite computer proofs. Here is the logic a verifier uses, with a small example of its most frequent operation.}
+\begin{panel}
+\sub{Check the quantifiers backwards}{local argument}
+\begin{fig}
+\foreach \y/\n/\what in {4.95/7/target,3.85/8/every legal move,2.75/9/one reply,1.65/10/every legal move,.55/11/one reply}{
+\node[anchor=east] at (.95,\y){$\n$};\node[anchor=west] at (7.7,\y){\what};}
+\foreach \x in {2.5,5.9}{
+\draw[solidline] (4.2,4.95)--(\x,3.85);
+\draw[highlight,->,shorten >=4pt] (\x,3.85)--(\x,2.75);
+\foreach \s in {-1,1}{
+\draw[solidline] (\x,2.75)--(\x+.87*\s,1.65);
+\draw[highlight,->,shorten >=4pt] (\x+.87*\s,1.65)--(\x+.87*\s,.55);
+\dotat{\x+.87*\s}{1.65}\ringat{\x+.87*\s}{.55}}
+\dotat{\x}{3.85}\ringat{\x}{2.75}}
+\ringat{4.2}{4.95}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The tree shows two branches per universal step. Actual branching varies. Each ring must be a loss for the player now on turn.}
+\gap
+At 31 the verifier checks 1,837,579 eleven-point positions with multiplicity, evaluating the game from each to terminal play. Then every tenth has a winning response. Hence every recorded ninth leaves a loss. Repeat up to the seventh.
+\gap
+An arc symmetry can transport an entire continuation. The verifier must still account for every legal opposing move.
+\end{panel}\hfill
+\begin{panel}
+\sub{Delete the line through the new pair}{visual proof}
+\begin{fig}
+\foreach \y/\lab in {4.65/{E(x)},3.55/{E(y)},2.45/{\text{on }xy},.94/{\text{legal}}}{\node[anchor=east] at (2.05,\y){$\lab$};}
+\foreach \i/\a/\b/\c/\d in {1/1/0/0/0,2/1/1/0/1,3/0/1/0/0,4/1/1/1/0,5/1/1/0/1,6/0/0/0/0,7/1/0/0/0,8/1/1/1/0}{
+\foreach \y/\v in {4.65/\a,3.55/\b,2.45/\c,.94/\d}{
+\node[draw=secondary!30,minimum size=.74cm] at (1.6+1.15*\i,\y){$\v$};}
+\ifnum\c=1\draw[highlight] (1.6+1.15*\i-.31,2.14)--(1.6+1.15*\i+.31,2.76);\fi
+\ifnum\d=1\draw[solidline] (1.6+1.15*\i,.94) circle(.36);\fi}
+\draw[secondary] (2.3,1.72)--(11.25,1.72);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Eight sample candidate bits. Keep a column when both top entries are 1 and the third is 0. Only columns 2 and 5 survive.}
+\gap
+Fix the old arc. Let $E(x)$ be the legal points after adding $x$ alone. For a jointly legal pair $x,y$, the new legal set is
+\[
+                 (E(x)\cap E(y))\setminus\overline{xy}.
+\]
+The first two tests reject triples involving old points. The only remaining forbidden triple uses both newcomers.
+\end{panel}
+\takeaway{Independent replay checks legality and terminal values. The full search records are unpublished.}
+
+\plate{6}{THE FIELD CHANGES}{The same ten moves leave zero choices at 29 and four at 31}
+{To compare the two fields, start with the regular pentad on plate 2 and add the distinguished sixth $E=(2,2/\lambda^2)$ in the affine chart $Z=1$.}
+\begin{panel}
+\sub{Follow a shared optimal line}{exact example}
+\begin{fig}
+\foreach \x/\num/\pt in {1.4/7/{0,7},3.7/8/{-6,8},6/9/{3,-27},8.3/10/{-3,-2},10.6/11/{-13,-5},1.4/12/{10,-7},3.7/13/{20,-14},6/14/{15,-20},8.3/15/{-36,3},10.6/16/{9,-29}}{
+\pgfmathsetmacro{\yy}{\num<12?4.86:2.9}
+\node[blue] at (\x,\yy){$\num$};\node at (\x,\yy-.7){$(\pt)$};}
+\draw[highlight] (.68,3.74)--(2.12,3.74) (9.65,3.74)--(11.55,3.74);
+\draw[secondary!40] (.3,1.58)--(11.7,1.58);
+\node at (2.4,.88){$29$\quad no move};
+\node at (8.3,.88){$31$\quad four moves};
+\foreach \x in {7.25,7.95,8.65,9.35}{\ringat{\x}{.26}}
+\end{fig}
+\captionline{Reduce the integer coordinates in the field of play. The four remaining points at 31 are $(6,19),(11,21),(16,14),(17,19)$. Each ends play.}
+\gap
+The difference is already strategic at move seven. After this sixth, none of 480 sevenths wins at 29. All 572 win at 31.
+\gap
+The displayed play attains the optimal finish in both games. The computer proofs separately certify the winning deadlines and the opponent's ability to prevent an earlier win.
+\end{panel}\hfill
+\begin{panel}
+\sub{Test one potential seventeenth}{exact example}
+\begin{fig}
+\node at (6,4.87){Moves 7 and 11 determine a line};
+\node at (6,3.95){$\displaystyle 12x-13y+91=0$};
+\node at (6,3.03){$(6,-12)\quad\longmapsto\quad 72+156+91=319$};
+\draw[solidline,->] (5.65,2.61)--(3,1.59);
+\draw[other,->] (6.35,2.61)--(9,1.59);
+\node at (3,1.15){$0\bmod 29$};
+\node at (9,1.15){$9\bmod 31$};
+\node[red] at (3,.43){blocked};
+\node[blue] at (9,.43){passes this test};
+\end{fig}
+\captionline{Both underlined points satisfy the equation over the integers. The candidate lies on their line in just one of the two fields, since $319=11\cdot29$.}
+\gap
+At 31 the candidate is $(6,19)$. To show it is legal one checks all $\binom{16}{2}=120$ secants. This calculation exhibits just one of the differences between the two boards.
+\gap
+A line of optimal play illustrates the outcome. A strategy must also handle deviations from that line.
+\end{panel}
+\takeaway{With the winner hurrying and the loser delaying, the second player finishes on move 16 at 29 and the first on move 17 at 31.}
+
+\plate{7}{SYMMETRY AND ITS LIMITS}{A half-turn gives a strategy only after two lines close}
+{At order 61 take both coordinate directions and the affine points $(1,1),(18,17),(19,45),(2,29)$. The half-turn about $D=(10,23)$ preserves this six.}
+\begin{panel}
+\sub{Locate every possible failure}{visual proof}
+\begin{fig}
+\draw[highlight,dashed] (.5,2.7)--(11.5,2.7) (6,.25)--(6,5.17);
+\draw[solidline] (1.4,.9)--(10.6,4.5);
+\draw[other] (2.8,4.77)--(9.2,.63);
+\dotat{2.8}{4.77}\dotat{9.2}{.63}
+\ringat{1.4}{.9}\ringat{10.6}{4.5}
+\node[above] at (1.4,1.05){$P$};\node[below] at (10.6,4.35){$2D-P$};
+\fill[ink] (6,2.7) circle(2pt);\node[above right,fill=white,inner sep=1pt] at (6.1,2.86){$D$};
+\node[red,above] at (1.95,2.74){central row};
+\node[red,right] at (6.12,4.98){central column};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad An old swapped pair and a proposed pair lie on lines through $D$. The two selected points at infinity are omitted.}
+\gap
+The center lies on an old secant and the line at infinity is closed. Thus a legal point $P$ has a distinct, legal image before play. The reply fails only when their line contains an old point. A swapped old point brings along its partner, so that line was already blocked.
+\gap
+Only the two fixed directions remain. They obstruct the row and column through $D$. Once those lines have no legal points, every future reply restores symmetry.
+\end{panel}\hfill
+\begin{panel}
+\sub{Watch the exceptions disappear}{exact example}
+\begin{fig}
+\node at (1.2,5){add pair at};\node at (6,5){legal exceptions};\node at (10.8,5){all legal};
+\foreach \i/\p/\n/\m in {0/{start}/104/2912,1/{(0,4)}/84/2286,2/{(3,40)}/56/1624,3/{(29,9)}/28/1040,4/{(23,12)}/6/592,5/{(5,5)}/0/292}{
+\pgfmathsetmacro{\yy}{4.28-.74*\i}
+\node at (1.2,\yy){$\p$};
+\fill[red] (3,\yy-.082) rectangle (3+.052*\n,\yy+.082);
+\node[anchor=west] at (3.1+.052*\n,\yy){$\n$};
+\node at (10.8,\yy){$\m$};}
+\end{fig}
+\captionline{Add each point and its half-turn image, reducing coordinates modulo 61. The red length counts legal points on the two exceptional lines together.}
+\gap
+At size 16, all 292 remaining moves have a playable partner. Both players cooperated to reach this arc. Forcing entry is a separate problem.
+\gap
+After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 free points. Each new pair joins five relevant old vertices. Two new pairs give four cross joins. A pair's own chord meets both lines only at $D$. Three pairs leave at least ten points per line.
+\end{panel}
+\takeaway{Can four pairs close both lines at size 14? The displayed play misses by six. The existence question is open.}
+
+\plate{8}{BLOCH--KATO}{A double zero predicts a two-dimensional Selmer group}
+{Change problems. Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. The new question concerns its symmetric fifth power.}
+\begin{panel}
+\sub{Count vanishing derivatives}{from the paper}
+\begin{fig}
+\draw[axis] (1,1.05)--(11.25,1.05) node[right]{$s$};
+\draw[solidline,domain=-1.85:1.85,samples=80] plot ({6+2.1*\x},{1.05+.98*\x*\x});
+\dotat{6}{1.05}
+\node[below] at (6,.94){$3$};
+\node at (6,4.25){$s\longleftrightarrow 6-s$};
+\node at (6,3.43){$L(3)=L'(3)=0$};
+\node at (6,2.64){$L''(3)>0$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A quadratic model of the central zero. The curve is schematic. The completed function has the indicated reflection symmetry.}
+\gap
+Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The published proof establishes central vanishing and bounds $L''(3)$ between $40.146611$ and $40.146971$. Symmetry makes the vanishing order even. Thus it is exactly two.
+\gap
+The rank prediction of Bloch--Kato identifies this order with a dimension in Galois cohomology, for each coefficient prime $\ell$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count independent global classes}{from the paper}
+\begin{fig}
+\node at (6,4.94){Two Fano surfaces of lines on cubic threefolds};
+\draw[solidline,->] (3.3,4.54)--(3.3,3.83);\draw[solidline,->] (8.7,4.54)--(8.7,3.83);
+\node at (3.3,3.4){cycle $A$ on $E^5$};\node at (8.7,3.4){cycle $B$ on $E^5$};
+\node at (6,2.56){$\ell$-adic Abel--Jacobi map};
+\foreach \y/\lab in {1.6/7,.58/29}{
+\node[anchor=east] at (2.75,\y){$\ell=\lab$};
+\dotat{3.55}{\y}\dotat{4.3}{\y}}
+\node[anchor=west] at (5.1,1.6){a basis};
+\node[anchor=west] at (5.1,.58){independent, possibly more};
+\end{fig}
+\captionline{Each dot is a class in the Selmer space for $V_\ell=\mathrm{Sym}^5(T_\ell E\otimes\mathbf Q_\ell)(-2)$. The twist puts the central value in the Bloch--Kato normalization.}
+\gap
+The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes satisfying local conditions at every place, including unramifiedness away from $\ell$ at good primes and the crystalline condition at $\ell$ here. Two independent classes prove a lower bound. Ruling out a third requires controlling \emph{all} classes.
+\gap
+\href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Tavis Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}.}}
+\end{panel}
+\takeaway{The equality is proved at 7. At 29 we have a rank-two summand. The missing step is the upper bound.}
+
+\plate{9}{THE ARITHMETIC SEARCH}{Two detections leave room for an invisible class}
+{Here is one research route to the upper bound. Reduce modulo 29 with the local conditions inherited from the 29-adic problem.}
+\begin{panel}
+\sub{Measure the missing dimension}{local argument}
+\begin{fig}
+\node at (6,5){Five visible coordinates};
+\foreach \x/\lab in {1.9/u_1,3.5/u_2,5.1/u_3,7.6/\delta_{71},9.9/\delta_{971}}{
+\node at (\x,3.98){$\lab$};}
+\draw[solidline] (1.1,3.5)--(5.9,3.5);
+\draw[other] (6.65,3.5)--(10.85,3.5);
+\node at (3.5,3.02){local units at 29};
+\node at (8.75,3.02){detector primes};
+\node at (6,1.94){$\displaystyle\dim S=\underbrace{5-r}_{\text{visible quotient}}+\underbrace{h}_{\text{unseen}}$};
+\node at (6,.45){$r=3,\ h=0\ \Longrightarrow\ \dim S=2$};
+\end{fig}
+\captionline{Working reduction. $S$ is the residual Selmer group. In a ray class presentation of its dual, $r$ is the rank of the relations among the five displayed columns.}
+\gap
+A ray class group remembers ideal classes together with prescribed local congruences. Here a quotient of it encodes the residual conditions. The five columns span an image of dimension $5-r$. Its cokernel has dimension $h$.
+\gap
+The two known classes pair independently with the detectors at 71 and 971. Their existence forces $r\le3$. A bound of two on $\dim S$ would suffice for the rational rank bound.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why a short input can still fail}{exact example}
+\begin{fig}
+\node at (6,5.03){Median bit length of a certified unwanted divisor};
+\foreach \y/\n/\w/\lab in {4.05/{212\,046}/7.1/{first lifts},2.93/{14\,803}/.496/{joint search},1.81/{6\,530.5}/.219/{refined lattice}}{
+\node[anchor=east] at (2.48,\y){\lab};
+\fill[red] (2.65,\y-.13) rectangle (2.65+\w,\y+.13);
+\node[anchor=west] at (2.7+\w,\y){$\n$};}
+\node at (6,.64){$\operatorname{rank}(\text{outside columns})=550\ \text{out of }550$};
+\end{fig}
+\captionline{Unpublished finite searches. Each bar summarizes 28 inputs with the same linear scale. The divisor measures an obstruction to these inputs, not a count of distinct primes.}
+\gap
+Take a field element that is a unit at 29. Record its prime valuations in blocks, one per rational prime, before imposing principal relations. Project each block by the quintic test on plates 10--11 where applicable. Stack the outside blocks into one column per input.\gap
+If all outside blocks cancel, the resulting principal relation equates the local unit coordinates with the two detector terms. A nonzero row then counts toward $r$.
+\gap
+The searches shortened the norms and forced shared factors. Yet the 550 retained columns were independent away from the detectors. No nonzero combination of that sample survives.
+\end{panel}
+\takeaway{The pentad gives an exact cancellation test at one kind of outside prime.}
+
+\plate{10}{THE COMMON GEOMETRY}{Frobenius partitions the 30 directions into six regular pentads}
+{The same $\mathbf P^1(\F_{29})$ now parametrizes directions of torsion vectors. Each row below is a copy of the pentad on the cover.}
+\begin{panel}
+\sub{From a prime to a five-cycle}{local argument}
+\begin{fig}
+\node at (6,4.96){$E[29]\simeq\F_{29}^2$};
+\foreach \a in {16,38,60,82,104,126,148,170}{
+\draw[blue!55] (3,2.54)++(\a:1.65)--++(\a+180:3.3);}
+\draw[highlight] (3,2.54)++(38:1.65)--++(218:3.3);
+\fill[ink] (3,2.54) circle(2pt);
+\foreach \x in {.55,.97,1.44}{\fill[red] (3,2.54)++(38:\x) circle(2.3pt);}
+\node at (3,.41){840 nonzero vectors};
+\draw[solidline,->] (5.15,2.54)--(6.38,2.54);
+\node at (9.05,3.51){$840/28=30$ directions};
+\node at (9.05,2.54){$30/5=6$ orbits};
+\node at (9.05,1.57){$t=X/Y$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Only a few lines are shown. The quotient by nonzero scalars forgets the vector lift, which we will need again for cancellation.}
+\gap
+Inside $\mathbf Q(E[29])$ use the field fixed by the stabilizer of one nonzero vector in the action $g\mapsto(\det g)^5g$ on the torsion plane. The full $\mathrm{GL}_2(\F_{29})$ image acts transitively, giving degree 840. At an unramified prime the primes above it correspond to Frobenius orbits of vectors.
+\gap
+Consider Frobenius of determinant 1 and order five. Its eigenvalues lie in $\F_{29^2}$ and are inverse primitive fifth roots. It has no rational eigenline. Each projective orbit has size five.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compute every orbit by division}{exact example}
+\begin{fig}
+\foreach \i/\a/\b/\c/\d/\e in {0/\infty/0/1/6/7,1/25/27/4/12/16,2/11/20/24/3/9,3/2/13/23/5/18,4/8/22/15/10/17,5/14/28/19/26/21}{
+\pgfmathsetmacro{\yy}{4.92-.86*\i}
+\node[blue] at (.58,\yy){$S_{\i}$};
+\foreach \j/\val in {0/\a,1/\b,2/\c,3/\d,4/\e}{
+\node at (2.07+2*\j,\yy){$\val$};}
+\foreach \j in {0,...,3}{\draw[blue,->] (2.55+2*\j,\yy)--(3.59+2*\j,\yy);}
+\ifnum\i<3\draw[red,line width=1.2pt] (11.14,\yy-.22)--(11.14,\yy+.22);\fi}
+\end{fig}
+\captionline{Read across a row and wrap to the start. Each arrow applies $t\mapsto7/(7-t)$ modulo 29. The three marked rows will cancel on the next plate.}
+\gap
+For a suitable generator of the cyclic subgroup we may use
+\[
+ A=\begin{pmatrix}0&-6\\5&-6\end{pmatrix},\qquad A^5=I,\qquad \det A=1 .
+\]
+Its fractional linear action is exactly the cover rotation. Over the quadratic extension, in eigen-coordinates $(x,y)$, the ratio $x/y$ is multiplied by a primitive fifth root. Thus $(x/y)^5$ identifies the row.
+\end{panel}
+\takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
+
+\plate{11}{A LOCAL CANCELLATION}{Any two pentads are independent. Three can cancel.}
+{At this order-five prime the local test evaluates binary quintics. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
+\begin{panel}
+\sub{Keep the invariant monomials}{visual proof}
+\begin{fig}
+\node at (6,4.97){$A(x,y)=(a x,a^{-1}y),\quad a^5=1,\quad a\ne1$};
+\foreach \i/\mon/\pow/\val in {0/x^5/5/5,1/{x^4 y}/3/0,2/{x^3 y^2}/1/0,3/{x^2 y^3}/{-1}/0,4/{x y^4}/{-3}/0,5/y^5/{-5}/5}{
+\pgfmathsetmacro{\xx}{1+2*\i}
+\node at (\xx,3.79){$\mon$};\node at (\xx,2.72){$a^{\pow}$};
+\draw[secondary,->] (\xx,2.28)--(\xx,1.57);
+\node at (\xx,1.11){$\val$};
+\ifnum\val=5\draw[highlight] (\xx,1.11) circle(.36);\fi}
+\node at (6,.27){sum of the five powers of each multiplier};
+\end{fig}
+\captionline{For a multiplier $b\ne1$ the sum $1+b+\cdots+b^4$ vanishes. The two circled sums come from multiplier 1.}
+\gap
+In the residual fifth power, testing a vector means evaluating homogeneous polynomials of degree five on it. At this prime, weight each orbit sum by the valuation at the corresponding prime of the degree-840 field and add.\gap
+In the six monomial coordinates the only surviving entries of $\Phi(v)$ are $5(x^5,y^5)$. Their ratio separates the six rows of plate 10. Two different rows therefore give independent columns, even after extending scalars.
+\gap
+Scaling $v$ by $s$ scales its column by $s^5$. First combine contributions within each row with these weights. A cancellation with any nonzero row left needs at least three rows.
+\end{panel}\hfill
+\begin{panel}
+\sub{Choose three compatible lifts}{exact example}
+\begin{fig}
+\node at (6,4.85){$W=21I+12A=\begin{pmatrix}21&15\\2&7\end{pmatrix}$};
+\foreach \x/\lab/\vec/\pt in {1.75/0/{(1,0)}/\infty,6/1/{(21,2)}/25,10.25/2/{(7,-2)}/11}{
+\node at (\x,3.65){$S_{\lab}$};\node at (\x,2.86){$t=\pt$};
+\node[blue] at (\x,1.93){$\vec$};}
+\draw[solidline,->] (2.66,1.93)--node[above]{$W$}(4.9,1.93);
+\draw[solidline,->] (7.13,1.93)--node[above]{$W$}(9.14,1.93);
+\node at (6,.65){$\Phi(v)+\Phi(Wv)+\Phi(W^2v)=0$};
+\end{fig}
+\captionline{Start with $v=(1,0)$. Keep the indicated vectors. Normalizing their second coordinates independently would change the relation.}
+\gap
+Check $W^2+W+I=0$. Since $W$ commutes with $A$, the two eigenlines are common. On either one $W$ acts by a primitive cube root $\omega$. Its action on fifth powers multiplies by $\omega^5$.
+\gap
+Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors are rational over $\F_{29}$, so the relation descends.
+\end{panel}
+\takeaway{This is a relation at one outside prime. Neither detector, 71 or 971, has this order-five action.}
+
+\newcommand{\mill}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]
+\draw[ink,fill=white,line width=.8pt] (-.64,0)--(-.45,2.04)--(.45,2.04)--(.64,0);
+\fill[blue] (-.58,2)--(-.41,2.3)--(0,2.57)--(.41,2.3)--(.58,2)--cycle;
+\fill[ink] (-.12,.04)--(-.12,.45) arc(180:0:.12)--(.12,.04)--cycle;
+\foreach \x in {.18,.25,.32,.39,.46}{\draw[secondary,thin] (\x,.13)--(\x-.1,{.13+2.8*(\x-.11)});}
+\fill[ink] (-.2,1.2) rectangle (-.08,1.43);
+\begin{scope}[shift={(0,2.04)},rotate=#4]
+\foreach \a in {0,90,180,270}{\begin{scope}[rotate=\a]
+\draw[ink,line width=.96pt] (0,0)--(0,1.63);
+\draw[blue,fill=blue!6] (0,.47)--(.27,.57)--(.37,1.58)--(0,1.58)--cycle;
+\foreach \n in {0,...,5}{\draw[blue,thin] (0,.59+.18*\n)--(.27+.017*\n,.59+.18*\n);}
+\end{scope}}\fill[red] (0,0) circle(.087);
+\end{scope}\end{scope}}
+\plate{12}{TWO HARD SEARCHES}{One missed reply or one surviving prime can defeat a proposal}
+{The game asks for a response to every move. The arithmetic asks for one combination that satisfies every outside condition at once.}
+\begin{panel}
+\sub{Check the last surviving row}{exact example}
+\begin{fig}
+\foreach \x/\lab in {4.85/a,6.64/b,8.43/c,10.76/{a+b+c}}{\node at (\x,4.99){$\lab$};}
+\draw[secondary!55] (3.94,4.58)--(11.72,4.58);
+\foreach \y/\lab/\a/\b/\c/\s in {4/{outside $p$}/1/{-1}/0/0,3.11/{outside $q$}/0/1/{-1}/0,2.22/{outside $r$}/0/0/1/1,.75/{detector}/1/0/0/1}{
+\node[anchor=east] at (3.48,\y){\lab};
+\foreach \x/\v in {4.85/\a,6.64/\b,8.43/\c,10.76/\s}{\node at (\x,\y){$\v$};}}
+\draw[secondary!55] (1,1.48)--(11.72,1.48) (9.35,.2)--(9.35,5.23);
+\draw[highlight] (10.76,2.22) circle(.34);
+\draw[solidline] (10.41,.46) rectangle (11.11,1.04);
+\end{fig}
+\captionline{Toy matrix over $\F_{29}$. Each column represents a principal divisor after projection. The desired combination kills all three outside rows and keeps a detector value.}
+\gap
+Rows $p$ and $q$ force the three coefficients to be equal. The boxed 1 looks promising. But row $r$ forces the last coefficient to vanish, and the other two go with it.
+\gap
+For the next search, seek another input touching $r$. Its other contributions must also cancel. And even a useful relation still leaves the unseen quotient on plate 9 to control.
+\end{panel}\hfill
+\begin{panel}
+\sub{Don Quixote takes on two quantifiers}{illustration}
+\begin{fig}
+\draw[secondary,line width=.65pt] (.15,.79) .. controls (2,.4) and (3.5,1.05) .. (5.7,.82) .. controls (8.3,.6) and (9.8,1.71) .. (11.84,1.49);
+\mill{10.28}{1.4}{.81}{-32}
+\mill{7.41}{.84}{1.1}{24}
+\begin{scope}[shift={(.05,.42)},scale=.94]
+% Rocinante, four legs and tail
+\fill[ink] (1.4,1.71) .. controls (.52,2.32) and (.69,1.11) .. (.14,1.03) .. controls (.87,.89) and (.83,1.9) .. (1.39,1.54);
+\foreach \pathdata in {{(1.51,1.46)--(1.02,.92)--(.47,.44)--(.28,.41)--(.42,.53)--(.86,1.02)--(1.22,1.65)}, {(1.66,1.43)--(1.42,1.02)--(1.93,.47)--(2.13,.4)--(1.85,.38)--(1.2,.99)--(1.37,1.55)}, {(3.06,1.55)--(3.7,1.33)--(3.96,.95)--(3.88,.82)--(3.56,1.2)--(2.82,1.33)}, {(2.87,1.38)--(3.08,.89)--(3.57,.57)--(3.76,.55)--(3.58,.66)--(3.2,1.04)--(3.18,1.55)}}{\fill[ink] \pathdata --cycle;}
+\fill[ink] (1.14,1.6) .. controls (1.3,2.28) and (2.22,1.52) .. (2.78,1.97)
+.. controls (3.23,2.15) and (3.12,2.82) .. (3.8,2.66)
+--(3.83,2.89)--(3.93,2.66)--(4.05,2.79)--(4,2.56)--(4.39,2.13)--(4.28,1.98)--(3.78,2.23)
+.. controls (3.48,2.18) and (3.51,1.11) .. (2.88,1.25)
+.. controls (2.41,1.26) and (2.14,1.13) .. (1.62,1.36)--cycle;
+\fill[white] (3.98,2.4) circle(.033);
+\draw[secondary] (4.24,2.06) .. controls (3.71,1.51) and (3.04,1.87) .. (2.97,2.43);
+% rider, shield, beard and basin
+\fill[red] (2.18,2.83) .. controls (1.35,2.91) and (1.35,2.28) .. (.55,2.4)
+.. controls (1,2) and (1.71,2.4) .. (2.12,2.15)--cycle;
+\fill[ink] (1.99,1.68)--(2.12,2.9)--(2.38,3.08)--(2.66,2.8)--(2.44,2.04)--(2.87,1.73)--(2.58,.86)--(2.79,.78)--(2.39,.8)--(2.53,1.63)--cycle;
+\fill[ink] (2.27,2.92)--(2.3,3.49)--(2.56,3.5)--(2.73,3.23)--(2.6,3.24)--(2.63,2.87)--(2.38,3.07)--cycle;
+\fill[ink] (2.16,3.46) arc(180:0:.27)--cycle;
+\draw[ink,line width=1.6pt] (1.82,3.49)--(2.98,3.49);
+\draw[ink,line width=2.5pt] (2.35,2.76)--(2.78,2.41)--(3.16,2.86);
+\draw[gold,line width=1.25pt] (.58,1.94)--(6.28,3.97);
+\fill[ink] (6.12,3.99)--(6.61,4.09)--(6.17,3.84)--cycle;
+\draw[ink,fill=white,line width=.8pt] (2.09,2.31) ellipse(.38 and .51);
+\draw[blue,line width=1.1pt] (2.09,2.31) ellipse(.3 and .42);
+\fill[blue] (2.09,2.31) circle(.085);
+\end{scope}
+\node[secondary] at (7.36,.33){every reply};
+\node[secondary] at (10.53,.83){every prime};
+\end{fig}
+\captionline{The knight has requested a smaller windmill. His squire has found one with only 703 sails.}
+\gap
+The universal game conjecture fell because \emph{one} order sufficed. Within that order, the proof had to cover \emph{every} sixth move. Twenty-three target types did the job.
+\gap
+At 29 the arithmetic question is still open. The pentad explains exactly how to cancel one type of prime contribution. A global relation has to do it everywhere with the same coefficients.
+\end{panel}
+\takeaway{The counterexample is complete. The arithmetic gain is a local cancellation rule and a sharper test for the next search.}
+\end{document}
