@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>Cycle reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/rational-cusps-of-lov-sz-theta-for-powers-of-cycles/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+const results=[];
+try{
+for(const width of [1450,390]){
+  const [w,d,q,all]=await load('read/#thm:cusp',width);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  const data=JSON.parse(q('#sources').textContent),notation=JSON.parse(q('#notation').textContent);
+  const used=new Set(all('#paperText [data-symbol]').map(t=>+t.dataset.symbol));
+  const unused=notation.filter((e,i)=>!used.has(i)).map(e=>e.scope+'/'+e.forms[0]);
+  results.push([width,used.size,unused,all('#paperText .katex').length]);
+  check(all('.statement').length===5&&all('.written').length===5,'proof count');
+  const h0=all('#paperText [data-symbol]').filter(el=>{
+    const e=notation[+el.dataset.symbol];
+    return e.forms[+el.dataset.form]==='h_0';
+  });
+  const scopes=[...new Set(h0.map(el=>notation[+el.dataset.symbol].scope))];
+  check(scopes.join(',')==='sec:progressions,sec:periodic','local h_0 '+scopes);
+  check(!unused.length,'unmatched notation');
+  check(!q('.katex-error'),'math '+q('.katex-error')?.title);
+  check(!all('#paperText .katex-html').some(e=>/\\[a-zA-Z]+/.test(e.textContent)),'raw TeX');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'text width '+width);
+  for(const key of ['thm:cusp','thm:farey','lem:sample','thm:sample','thm:profile']){
+    check(d.getElementById('proof-'+key).dataset.for===key,'target '+key);
+    const btn=[...d.getElementById(key).querySelectorAll('button')].find(b=>b.textContent==='Proof ↓');
+    btn.click();await delay();
+    check(w.location.hash==='#proof-'+key,'proof jump '+key+' '+w.location.hash);
+  }
+  const [win,doc,get,many]=await load('proof/',width);
+  const pages=[5,3,4,2,6];
+  check(many('.chapters a:not(#indexLink)').length===5,'chapters');
+  for(const [i,link] of many('.chapters a:not(#indexLink)').entries()){
+    link.click();await delay();
+    const key=link.hash.slice(1),img=get('#model img');
+    check(img.naturalWidth>0&&img.src.endsWith('/page-'+pages[i]+'.png'),'image '+key);
+    check(get('#plate').hash==='#page='+pages[i],'plate '+key);
+    check(get('#page').hash==='#page='+data.nodes[key].page,'paper page '+key);
+    check(doc.body.scrollWidth<=width,'layout '+width+' '+key);
+  }
+  const slider=get('#choices input');
+  check(get('#caption').textContent.includes('12/5'),'budget 16');
+  slider.value=17;slider.dispatchEvent(new win.Event('input'));
+  check(get('#caption').textContent.includes('17/7'),'budget 17');
+}
+}catch(e){errors.push(e.stack.slice(0,240))}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

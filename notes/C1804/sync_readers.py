@@ -19,6 +19,7 @@ PORTFOLIO = MIRRORS / 'math-papers-summary'
 BASELINE = HERE / 'reader_sources.json'
 # Authority alias, reader flag, main TeX stem, published PDF stem (if different).
 READERS = {
+    'cycle-power-cusps': ('--cycle', 'main', None),
     'conference-noise-metastability': ('', 'main', None),
     'cubic-stabilization-m1': ('--m1', 'cubic_stabilization_m1', 'irrationality_after_one_stabilization'),
     'compositional-recovery': ('--recovery', 'compositional_recovery', None),
@@ -55,6 +56,9 @@ def inputs(alias, root):
         paths.add('body.tex')
     if flag=='--rigidity':
         paths.add('FORMAL_COMPANION.json')
+    if flag=='--cycle':
+        paths.update(('disclosure.tex','README.md'))
+        paths.update(f'visual_proof/pages/page-{n}.png' for n in range(2,7))
     if flag=='--barrier':
         # The manuscript includes the disclosure. The build compares it with the README.
         paths.update(('disclosure.tex', 'README.md'))

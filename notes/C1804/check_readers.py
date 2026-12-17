@@ -148,15 +148,15 @@ def browser(site):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / BASE.strip('/')).symlink_to(site, target_is_directory=True)
-        # The M1 reader embeds figures from the sibling paper's guide.
-        guide = Path('cubic-stabilization-m1/visual_proof/pages')
-        for parent in (site.parent, Path.home()/'src/math-papers'):
-            if (parent/guide).is_dir():
-                (root/guide).parent.mkdir(parents=True)
-                (root/guide).symlink_to(parent/guide, target_is_directory=True)
-                break
-        else:
-            raise ValueError(f'Missing local {guide} beside SITE or under ~/src/math-papers')
+        for alias in ('cubic-stabilization-m1', 'cycle-power-cusps'):
+            guide = Path(alias) / 'visual_proof/pages'
+            for parent in (site.parent, Path.home()/'src/math-papers'):
+                if (parent/guide).is_dir():
+                    (root/guide).parent.mkdir(parents=True)
+                    (root/guide).symlink_to(parent/guide, target_is_directory=True)
+                    break
+            else:
+                raise ValueError(f'Missing local {guide} beside SITE or under ~/src/math-papers')
         tests = sorted(HERE.glob('*QA.html'))
         for test in tests:
             (root/test.name).symlink_to(test)

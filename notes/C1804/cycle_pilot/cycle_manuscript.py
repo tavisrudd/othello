@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["pymupdf>=1.25"]
+# dependencies = ["pymupdf>=1.25", "pylatexenc==2.10"]
 # ///
 """Private cycle-power-cusps reader adapter. Run with uv and Pandoc >= 3.
 
@@ -20,6 +20,8 @@ import pymupdf
 SCRIPTS = Path(__file__).resolve().parents[3] / "papers/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import reader_batch as batch
+import reader_notation
+import json
 
 ALIAS = "cycle-power-cusps"
 ROOT = Path.home() / "src/math-papers" / ALIAS
@@ -248,7 +250,9 @@ def article(dest=None, *, files=None):
     require(Counter(re.findall(r'\\href\{([^}]+)\}', refs)) ==
             Counter(re.findall(r'href="(https://[^"]+)"', html)), "Changed bibliography URL")
     require(html.count('class="qed"') == main.count(r"\end{proof}"), "Check proof endings")
-    return html + '<script id="notation" type="application/json">[]</script>'
+    symbols = reader_notation.glossary(index, [SCRIPTS.parent / ALIAS / "notation/symbols.tex"])
+    data = json.dumps(symbols, ensure_ascii=False).replace("</", r"<\/")
+    return html + f'<script id="notation" type="application/json">{data}</script>'
 
 
 def main():

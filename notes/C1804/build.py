@@ -14,7 +14,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--skewness']:
+if flags == ['--cycle']:
+    from cycle_pilot import cycle_manuscript as manuscript
+    import cycle_network as network
+    guide = network
+    alias = 'cycle-power-cusps'
+    title = 'Rational Cusps of Lovász Theta'
+    route = 'paper/rational-cusps-of-lov-sz-theta-for-powers-of-cycles/proof/'
+elif flags == ['--skewness']:
     import skewness_manuscript as manuscript
     import skewness_network as network
     import skewness as guide
@@ -65,7 +72,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier | --skewness]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier | --skewness | --cycle]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal
@@ -114,16 +121,22 @@ if profile:
 data = json.dumps(dict(claims=claims, nodes=nodes, profile=profile), ensure_ascii=False).replace('</', r'<\/')
 template = (here/'reader.html').read_text()
 if guide:
-    template = (here/f'{guide.__name__}.html').read_text() + '<section id="formal">' + template.split('<section id="formal">')[1]
+    assets = getattr(guide, 'ASSETS', guide.__name__)
+    template = (here/f'{assets}.html').read_text() + '<section id="formal">' + template.split('<section id="formal">')[1]
+    if '@chapters' in template:
+        from html import escape
+        chapters = ''.join(f'<a href="@route#{key}"><small>{n:02}</small>{escape(step["tab"])}</a>'
+                           for n,(key,step) in enumerate(profile["visuals"].items(),1))
+        template = template.replace('@chapters', chapters).replace('@title', escape(title))
     template = template.replace('@route#graph', '@route#'+profile['start'])
     head = head.replace('</head>', f'<link rel="stylesheet" href="{route}guide.css"></head>')
-    (dest/'guide.css').write_bytes((here/f'{guide.__name__}.css').read_bytes())
+    (dest/'guide.css').write_bytes((here/f'{assets}.css').read_bytes())
 body = template.replace('@paper',route[:-6]).replace('@route',route)
 initial = profile['start'] if guide else 'thm:graph'
 body = body.replace('Proof explorer</span>',f'<a href="{reading}#{initial}">Read alongside the paper →</a></span>')
 (dest/'index.html').write_text(head + body + f'<script id="sources" type="application/json">{data}</script><script src="{route}reader.js"></script>' + tail)
 for asset in ('reader.js','reader.css'):
-    prefix = (here/f'{guide.__name__}.js').read_bytes() if guide and asset=='reader.js' else b''
+    prefix = (here/f'{assets}.js').read_bytes() if guide and asset=='reader.js' else b''
     if prefix and flags == ['--barrier']:
         prefix = (here/'barrier_saddles.js').read_bytes() + (here/'barrier.js').read_bytes() + prefix
     (dest/asset).write_bytes(prefix + (here/asset).read_bytes())
