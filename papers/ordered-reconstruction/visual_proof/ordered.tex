@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc,patterns}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={What Can One Law Cover?},
+\hypersetup{pdftitle={The best approximation to an ordered family by one distribution},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Minimax Reconstruction of Ordered Families in Total Variation},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -53,7 +53,7 @@
  bracket/.style={red,line width=1pt,|-|}}
 \hypertarget{cover}{}\mono{VISUAL GUIDE / ORDERED RECONSTRUCTION}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What can one\\law cover?\par}
+{\sizeat{36}{40}The best approximation\\to an ordered family\\by one distribution\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{30pt}
@@ -86,7 +86,7 @@ How much can you promise all three?
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{THE PATH}{How much is new?}
+\plate{1}{THE PATH}{Each path gives a lower bound on the worst error}
 {A hidden setting changes the target distribution. Your observation has the same law at every setting, so you must offer one law to all.}
 \begin{panel}
 \sub{Follow a single height}{local argument}
@@ -145,7 +145,7 @@ is at most $k\lambda$.
   \fi
   \node at (2.75+2.6*\i,#1+.32){$\h$};}}
 \newcommand{\counthead}{\foreach \i in {0,1,2,3}\node at (2.75+2.6*\i,5){$\i$};\node at (1,5){$p$};}
-\plate{2}{THE LOWER BOUND}{Insert the fair row}
+\plate{2}{THE LOWER BOUND}{Adding the fair bias raises the lower bound to $7/12$}
 {Three independent signs have the same chance $p$ of being positive. All three signs were erased. What distribution should replace them?}
 \begin{panel}
 \sub{First try the two extremes}{exact example}
@@ -191,7 +191,7 @@ $42/3=14$ units, an error of $14/24=7/12$.
 \end{panel}
 \takeaway{To attain this bound we must cover at least ten units in each row. Where should the first ten go?}
 
-\plate{3}{THE MATCHING LAW}{Buy the strips that last}
+\plate{3}{THE MATCHING LAW}{Choosing strips that last longest attains the bound}
 {Move down the list. Whenever coverage falls short of ten, buy the available strips that survive the longest.}
 \begin{panel}
 \sub{Let one unit cover two rows}{exact example}
