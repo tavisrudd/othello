@@ -139,6 +139,23 @@ onload=async()=>{
  for(const width of [375,1330]){
   frame.width=width;await delay();
   q(width<700?"button[data-layout=stack]":"button[data-layout=side]").click();
+  if(width===375){
+   // Synthetic events cannot acquire native pointer capture.
+   bar.setPointerCapture=()=>{};
+   const touch=(type,y)=>bar.dispatchEvent(new w.PointerEvent(type,{pointerType:'touch',isPrimary:true,pointerId:1,clientY:y}));
+   for(const target of [65,35,50,25,75,50]){
+    const y=bar.getBoundingClientRect().top+12;
+    touch('pointerdown',y);
+    if(target===25||target===75)touch('pointermove',y+(target===25?-500:500));
+    touch('pointerup',y);
+    const r=bar.getBoundingClientRect();
+    test(+bar.getAttribute('aria-valuenow')===target,'touch split '+target);
+    test(r.height>=32&&p.getBoundingClientRect().bottom<=r.top+1&&
+     d.elementFromPoint(r.width/2,r.top+2)===bar,'divider hit area '+target);
+   }
+   delete bar.setPointerCapture;
+   for(const tools of all('.tools'))test(w.getComputedStyle(tools).backgroundColor!=='rgba(0, 0, 0, 0)','opaque toolbar');
+  }
   test(d.documentElement.scrollWidth<=width,'width '+width);
   result['width'+width]=[p.clientWidth,p.scrollWidth,c.clientWidth,c.scrollWidth];
   test(p.clientWidth===p.scrollWidth&&c.clientWidth===c.scrollWidth,'pane overflow');
