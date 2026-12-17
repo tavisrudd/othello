@@ -101,3 +101,16 @@ a single choice of arithmetic weights. A new closing sheet reprises the
 cover drawing and asks “One Fool?”. The published Selmer DOI now appears
 in part II and on plate 8. Checked all 19 pages in colour and grayscale,
 the destinations, repeat build and Downloads copy.
+
+Generalist review. Sol checked the game and Terra checked the arithmetic.
+Added the board construction and counts, strategy transport, and the
+link from quintic orbit sums to unwanted rows. The comparison concerns
+the search for a detector relation at 29. The same weights must kill all
+outside rows and leave a detector reading. The 28 inputs enter the
+cumulative rank in C1737/join.org, with the final 550 in saturation.org.
+The comparison with RH concerns questions about zeros only.
+
+The story ends on page 19. Pages 20 and 21 link twelve concept DOIs
+from the paper READMEs. Seventeen Wikipedia links include the special
+values article for Bloch–Kato. Verified the embedded links, all pages
+in colour and grayscale, repeat build and Downloads copy.

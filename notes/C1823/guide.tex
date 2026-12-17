@@ -19,7 +19,7 @@
 \setlength{\belowdisplayskip}{6pt}
 \newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
-\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\wiki}[2]{\href{https://en.wikipedia.org/wiki/#1}{\textcolor{blue}{#2}}}
 \newsavebox{\panelheading}
 \newcommand{\sub}[1]{%
  \sbox{\panelheading}{{\sizeat{16}{18}#1}}%
@@ -119,16 +119,16 @@
 \node[secondary] at (7.35,.33){every game reply};
 \node[secondary] at (10.43,.83){every prime};}
 \pdfbookmark[0]{Two Hard Problems, One Fool?}{cover}
-\mono{TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\par\vfill
+\mono{TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\hspace{16pt}\hyperlink{reading.1}{\mono{Papers}}\par\vfill
 \begin{minipage}{.466\linewidth}
 \raggedright
 {\sizeat{36}{40}Two Hard Problems,\\One Fool?\par}
 \vspace{13pt}
 {\sizeat{17}{21}The projective cap game and the\\Bloch--Kato rank conjecture\par}
 \vspace{22pt}
-{\sizeat{13}{16}In June we made up a game. Start with an empty finite projective plane. We take turns adding one point at a time to the same set. No three points may lie on a line. \textbf{Whoever makes the last legal move wins.}\par}
+{\sizeat{13}{16}In June we made up a game. Start with an empty \wiki{Projective_plane}{finite projective plane}. We take turns adding one point at a time to the same set. No three points may lie on a line. \textbf{Whoever makes the last legal move wins.}\par}
 \vspace{10pt}
-{\sizeat{13}{16}Which of us can force a win, no matter how well the other plays? That's the kind of question combinatorial game theory tackles. We thought the second player could always win on odd board sizes. We spent months trying to prove it.\par}
+{\sizeat{13}{16}Which of us can force a win, no matter how well the other plays? That's the kind of question \wiki{Combinatorial_game_theory}{combinatorial game theory} tackles. We thought the second player could always win on odd board sizes. We spent months trying to prove it.\par}
 \vspace{10pt}
 {\sizeat{13}{16}In November we found a way for the first player to win on a board of size 31. We'd settled our conjecture, and we'd been wrong. After all those months of work and computer time, predicting who wins on the next board still feels impossible.\par}
 \vspace{11pt}\mono{Tavis Rudd / December 2026}
@@ -139,7 +139,7 @@
 \windmills
 \end{tikzpicture}\par\vspace{15pt}
 \begin{minipage}{.93\linewidth}\raggedright
-{\sizeat{13}{16}A few weeks ago we took on a case of the Bloch--Kato conjecture in number theory. It predicts that two very different ways of studying an elliptic curve should give us the same number. For our curve one way gives us two. The other gives us \emph{at least} two. We've been working hard for weeks on those two words, ``at least''.\par}
+{\sizeat{13}{16}A few weeks ago we took on a case of the \wiki{Special_values_of_L-functions}{Bloch--Kato conjecture} in \wiki{Arithmetic_geometry}{arithmetic geometry}. It predicts that two very different ways of studying an \wiki{Elliptic_curve}{elliptic curve} should give us the same number. For our curve one way gives us two. The other gives us \emph{at least} two. We've been working hard for weeks on those two words, ``at least''.\par}
 \vspace{10pt}
 {\sizeat{13}{16}It's starting to feel like the game. We find a way to skip almost the entire search. We work out how much is left. It still feels infinite. Then, in the middle of this second search, we spotted a pattern we knew from the game.\par}
 \end{minipage}
@@ -154,8 +154,8 @@
 \resultrow{1}{Your turn}{Let's replay the game that changed our minds in November. I'm the first player. You're the second. I've just put the fifth point on the board. You have 703 legal moves. If even one lets you force a win, our attempt to beat you with this opening fails.}
 \resultrow{3}{Our answer}{We could beat you on 27 of those moves. That still left 676. Then we found a way to answer all 703 using just 23 positions. To check that those 23 really worked, our computer had to follow the game to the end from nearly two million positions further down the tree, counting repeats.}
 \resultrow{8}{At least two}{Where does that ``at least'' come from? The second way of studying our curve asks for the dimension of a vector space. We've found two independent elements in it. Could there be a third? To rule that out, we've been looking for equations that put a ceiling on the dimension.}
-\resultrow{9}{One more prime}{We can arrange for the numbers in an equation to behave just as we want at one prime. Then another prime spoils it.}
-\roadend{0}{In the game we could tailor our answer to each move you made. Here we have to choose the coefficients once and live with what they do at every prime. How big are the searches we've been trying to avoid?}
+\resultrow{9}{Where we're stuck}{When we use the prime 29 for coefficients, we get stuck trying to build one useful equation. Each number we try brings in unwanted terms at other primes. Can we cancel them all and still keep the information we need? Linear algebra ruled out every combination of our 550 numbers.}
+\roadend{0}{That's the search that reminds us of the game. We could tailor our answer to each move you made. Now the same coefficients have to work at every prime at once.}
 
 \newpage
 \pdfbookmark[1]{What a billion tests a second buys}{scale}
@@ -163,8 +163,7 @@
 {\sizeat{25}{29}Imagine checking a billion possibilities every second\par}
 \vspace{7pt}
 {\sizeat{13}{16}Let the machine run day and night. Give it a whole game history or a whole arithmetic candidate to check in one nanosecond.\par}
-\vspace{12pt}\hr\vspace{12pt}
-{\color{blue}\sizeat{17}{20}Time to check every possibility}\par
+\vspace{12pt}\hr\vspace{25pt}
 \begin{center}
 \begin{tikzpicture}[x=.94cm,y=1cm,line cap=round,>=Stealth]
 \draw[secondary,<->] (6,3.89)--node[fill=white,inner sep=2pt]{$\times 1{,}000$}(9,3.89);
@@ -186,15 +185,15 @@
 \vspace{14pt}
 \begin{panel}
 \sub{The game. Almost a trillion to one}
-We name a board by its field size $q$. A board of size 31 has $31^2+31+1=993$ points. The first four moves can happen in
+We name a board by its field size $q$. Start with a $q\times q$ grid. Add one point for each of the $q+1$ directions. These form the line at infinity. At size 31 we have 993 points and
 \[
   993\times992\times961\times900=851{,}974{,}934{,}400.
 \]
-ways. At a billion checks a second we could get through those openings in about 14 minutes.
+ways to play four moves. That takes about 14 minutes at our imaginary rate.
 \gap
-Give us just three more turns. We have 812 fifth moves, 703 sixths and at least 537 sevenths. Now it would take \textbf{over 8,200 years}. We would still be ten moves short of the finish under best play.
+Give us three more turns. There are 812 fifths, 703 sixths and at least 537 sevenths. Six points close 15 lines, each blocking at most 30 more points, so at least $993-6-15\cdot30=537$ remain.
 \gap
-A change of coordinates turned all 852 billion four-move openings into \textbf{one}.
+Now we need \textbf{over 8,200 years}. Yet one change of coordinates reduces those 852 billion four-move openings to \textbf{one}.
 \end{panel}\hfill
 \begin{panel}
 \sub{One prime. A longer wait}
@@ -210,8 +209,8 @@ We still had to turn those residues into integers. Every choice we kept introduc
 
 \sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}
 \roadtitle{What are we trying to force?}
-\resultrow{1}{A related question}{You may know the cap-set problem. It asks how large a subset of $\F_3^n$ can be if no three points lie on a line. Our game uses the same restriction in the projective plane $\mathrm{PG}(2,q)$. We wanted to know who gets the last move.}
-\resultrow{2}{When play ends}{A set we can play is called an arc. Play stops when the arc is \emph{maximal}, meaning there is nowhere left to play. A much bigger arc might exist.}
+\resultrow{1}{A related question}{You may know the \wiki{Cap_set}{cap-set problem}. It asks how large a subset of $\F_3^n$ can be if no three points lie on a line. Our game uses the same restriction in the projective plane $\mathrm{PG}(2,q)$. We wanted to know who gets the last move.}
+\resultrow{2}{When play ends}{A set we can play is called an \wiki{Arc_(projective_geometry)}{arc}. Play stops when the arc is \emph{maximal}, meaning there is nowhere left to play. A much bigger arc might exist.}
 \resultrow{3}{How big?}{At size 31 we could fit 32 points on a conic. Yet a winner trying to finish quickly against a delaying opponent finishes on move 17.}
 \resultrow{6}{Who wins?}{The first player takes the odd turns. The second takes the even ones. On the board of size 29 the game ends one move earlier under best play. That changes the winner.}
 \roadend{1}{So counting how many points will fit won't tell us who wins. How could you steer the game to a finish on your turn?}
@@ -257,12 +256,12 @@ Try $(1,1)$. You close row 1, column 1 and the diagonal $y=x$. The diagonal take
 \gap
 I'm stuck. You win. But why does one game settle the whole board?
 \gap
-Every legal opening of three moves is a triangle. You can carry any such triangle to ours by a projectivity, read off your fourth move and carry it back.
+Every legal opening of three moves is a triangle. A projectivity carries any such triangle to ours. This invertible change of homogeneous coordinates preserves lines, so you can carry the winning move back.
 \end{panel}
 \takeaway{We wanted a trick like that for every odd board size.}
 
 \plate{2}{THE OPENING}{Which move actually matters?}
-{Every legal sequence of four points is an ordered projective frame. Whatever you played on move four, I now face the same board.}
+{Every legal sequence of four points is an ordered \wiki{Projective_frame}{projective frame}. Whatever you played on move four, I now face the same board.}
 \begin{panel}
 \sub{Count the legal fifth points}
 \begin{fig}
@@ -293,7 +292,7 @@ To prove our conjecture you'd need a winning sixth move against every one. To be
 \node at (8.8,2.05){$29:\ \lambda=6,\ \lambda^2=7$};
 \node at (8.8,1.15){$31:\ \lambda=13,\ \lambda^2=14$};
 \end{fig}
-In a fresh chart put $P(t)=[t^2:1:t]$ and $P(\infty)=[1:0:0]$. Five distinct points on $XY=Z^2$ form an arc. The rotation cycles $\infty,0,1,\lambda,\lambda^2$ in order, making a \emph{regular pentad}.
+In a fresh chart put $P(t)=[t^2:1:t]$ and $P(\infty)=[1:0:0]$. Five distinct points on $XY=Z^2$ form an arc. The fractional linear map above extends to a projectivity of the plane. It cycles $\infty,0,1,\lambda,\lambda^2$ in order, making a \emph{regular pentad}.
 \gap
 I can match its first four points to our moves and play the fifth. We hoped symmetry would help you. Unless the rotation fixes your winning reply, it gives you five for the price of one.
 \end{panel}
@@ -314,7 +313,7 @@ I can match its first four points to our moves and play the fifth. We hoped symm
 \foreach \i in {0,...,22}{\fill[red] (1.05+.45*\i,.65) rectangle ++(.17,.17);}
 \node at (6,.15){23 losing seven-point targets};
 \end{fig}
-Imagine a seven-point arc that leaves you lost when it's your turn to play eighth. If our five points and your sixth lie in a copy of that arc, I can play the missing point. One such \emph{target} can answer many different moves.
+The five points close ten lines. Each blocks 30 more points. Disjoint pairs of edges give $3\binom{5}{4}=15$ double counts, so $993-5-300+15=703$ moves remain.\gap Imagine a seven-point arc that leaves you lost when it's your turn to play eighth. If our five points and your sixth lie in a copy of that arc, I can play the missing point. One such \emph{target} can answer many different moves.
 \gap
 We found 23 targets that together answer all 703 moves. So I can win as the first player.
 \end{panel}\hfill
@@ -492,18 +491,18 @@ Only the two fixed directions remain. They obstruct the row and column through $
 \node[anchor=west] at (3.1+.052*\n,\yy){$\n$};
 \node at (10.8,\yy){$\m$};}
 \end{fig}
-By move 16 all 292 remaining moves had a safe partner. But I helped you get there. Would I have to let you?
+Follow each listed $P$ with $2D-P$. By move 16 all 292 remaining moves had a safe partner. But I helped you get there. Would I have to let you?
 \gap
-After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 free points. Each new pair joins five relevant old vertices. Two new pairs give four cross joins. A pair's own chord meets both lines only at $D$. Three pairs leave at least ten points per line.
+After $k$ pairs each danger line loses at most $10k+4\binom{k}{2}$ of its 52 free points. Each newcomer joins five relevant old points. The sixth join runs parallel to the danger line. Two pairs give four cross joins. Each pair itself meets the line at $D$. Three pairs leave at least ten holes per line.
 \end{panel}
 \takeaway{Even with both players helping, can four pairs close both lines by move 14? Our example leaves six holes.}
 
 \sectionheading{2}{II. Bloch-Kato}{II / THE BLOCH--KATO RANK CONJECTURE}
 \roadtitle{Could there be a third?}
-\resultrow{8}{One curve}{Leave the board behind for a moment. We can study an elliptic curve by counting points over finite fields. We can also study how Galois acts on its torsion points. Bloch--Kato predicts a remarkable agreement between the two accounts.}
-\resultrow{8}{Two counts}{We're looking at the fifth symmetric power of the curve. Point counts help build its $L$-function. The action on torsion points gives us a vector space called a Selmer group. The order of vanishing at the centre should equal the dimension of that space.}
+\resultrow{8}{Two questions}{Bloch--Kato is a sibling of the \wiki{Riemann_hypothesis}{Riemann hypothesis} in spirit. Riemann asks where the nontrivial zeros of the zeta function lie. Here we know where to look. What does the multiplicity of a zero at the centre tell us about our curve?}
+\resultrow{8}{Two counts}{We're studying the fifth \wiki{Symmetric_algebra}{symmetric power} of an elliptic curve. Point counts over finite fields help build its \wiki{L-function}{$L$-function}. The Galois action on torsion points gives us a vector space called a \wiki{Selmer_group}{Selmer group}. Bloch--Kato predicts that the order of vanishing at the centre equals the dimension of that space.}
 \resultrow{8}{At least two}{The first number is two. The dimension should be two whichever prime we use for coefficients. In our published \href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Selmer paper}} we proved it at 7. At 29 we found two independent classes too.}
-\resultrow{9}{The obstacle}{Those classes span a plane. However well we understand that plane, it could still be sitting inside a larger space.}
+\resultrow{9}{The obstacle}{The two classes span a plane. To prove it fills the space at 29 we need an upper bound. Our route to that bound needs relations among prime ideals. This is where we keep running into one more prime.}
 \roadend{2}{Here 29 is the coefficient prime. In the game it was the board size. What would it take to rule out a third independent class?}
 
 \plate{8}{THE RANK PREDICTION}{Why finding two isn't enough}
@@ -522,7 +521,7 @@ After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 f
 \end{fig}
 The completed function is symmetric about $s=3$. Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The published proof establishes central vanishing and bounds $L''(3)$ between $40.146611$ and $40.146971$. Symmetry makes the vanishing order even. Thus it is exactly two.
 \gap
-The rank prediction of Bloch--Kato identifies this order with a dimension in Galois cohomology, for each coefficient prime $\ell$.
+The rank prediction of Bloch--Kato identifies this order with a dimension in \wiki{Galois_cohomology}{Galois cohomology}, for each coefficient prime $\ell$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Count independent global classes}
@@ -537,16 +536,16 @@ The rank prediction of Bloch--Kato identifies this order with a dimension in Gal
 \node[anchor=west] at (5.1,1.6){a basis};
 \node[anchor=west] at (5.1,.58){independent, possibly more};
 \end{fig}
-For our symmetric fifth power take $V_\ell=\mathrm{Sym}^5(T_\ell E\otimes\mathbf Q_\ell)(-2)$. The twist puts the central value in the Bloch--Kato normalization.
+The \wiki{Tate_module}{Tate module} $T_\ell E$ packages the $\ell$-power torsion points. Take $V_\ell=\mathrm{Sym}^5(T_\ell E\otimes\mathbf Q_\ell)(-2)$. The twist $(-2)$ puts the centre in the Bloch--Kato normalization.
 \gap
-The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes satisfying local conditions at every place, including unramifiedness away from $\ell$ at good primes and the crystalline condition at $\ell$ here. Two independent classes prove a lower bound. Ruling out a third requires controlling \emph{all} classes.
+A Selmer class is a global cohomology class passing a local test at every place. The two geometric classes in the diagram span a plane inside $H^1_f(\mathbf Q,V_\ell)$. We need an upper bound to show that the plane fills the space.
 \gap
 \href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Tavis Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}.}}
 \end{panel}
 \takeaway{The equality is proved at 7. At 29 we have a rank-two summand. The missing step is the upper bound.}
 
-\plate{9}{THE ARITHMETIC SEARCH}{Where the extra primes come from}
-{The dimension of the residual Selmer group $S$ modulo 29 bounds the 29-adic dimension from above. If we can get that bound down to two, we are done.}
+\plate{9}{THE ARITHMETIC SEARCH}{Why we still need one useful cancellation at 29}
+{Our route to an upper bound uses a finite vector space $S$ over $\F_{29}$, the residual Selmer group. Its dimension bounds the 29-adic dimension from above.}
 \begin{panel}
 \sub{Measure the missing dimension}
 \begin{fig}
@@ -562,9 +561,9 @@ The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes
 \end{fig}
 In the dual of $S$ we see five elements. Three come from local units at 29. Two come from 71 and 971, primes where we can distinguish the two classes we already know. We call those primes our detectors.
 \gap
-Each independent relation among the five removes one dimension. There may be a part they do not reach. If $r$ counts independent relations and $h$ measures that unseen part, we need three relations and a proof that $h=0$.
+With $r$ independent relations, the five span $5-r$ dimensions. The detectors are independent, so at least two remain. We need $r=3$ and $h=0$, where $h$ is the dimension of the quotient by this span.
 \gap
-Where could a relation come from? In our ray class group a principal ideal ties the local residues of its generator to its prime factorization. We can prescribe residues. We must cancel the contributions from unwanted primes.
+An input is a number in the degree-840 field on plate 10. In our \wiki{Ray_class_field}{ray class group} its principal ideal relates local residues to prime factors. We prescribe residues and try to cancel every unwanted prime contribution.
 \end{panel}\hfill
 \begin{panel}
 \sub{Why all 550 inputs failed}
@@ -574,22 +573,22 @@ Where could a relation come from? In our ray class group a principal ideal ties 
 \node[anchor=east] at (2.48,\y){\lab};
 \fill[red] (2.65,\y-.13) rectangle (2.65+\w,\y+.13);
 \node[anchor=west] at (2.7+\w,\y){$\n$};}
-\node at (6,.64){$\operatorname{rank}(\text{outside columns})=550\ \text{out of }550$};
+\node at (6,.64){$\operatorname{rank}(M)=550\quad\text{for 550 inputs}$};
 \end{fig}
-Remember the 14 equations at 71? We had two integer representatives for each coefficient. Across 28 targets we screened 458,752 choices and needed only 28 expensive norm calculations. All 28 still had unwanted terms.\gap
-We even arranged for the same prime ideal above 13 to occur once in each of 28 inputs. Taking ratios made that factor disappear. Could we make every unwanted contribution vanish?
+At 71 we solved for residues. Trying two integer lifts per coefficient gave $28\cdot2^{14}=458{,}752$ choices. We screened them down to 28 exact norms. Ratios cancelled a common prime above 13. Others survived.
+\gap For each of 550 inputs, including those 28, put its unwanted contributions in a column of $M$, grouped by prime. Put its detector readings in a column of $D$.
 \gap
-We put each input's unwanted contributions in a column, grouped by rational prime. The 550 columns had rank 550. The only way to get zero modulo 29 was to use none of them.
+We want weights $w$ with \textbf{$Mw=0$ and $Dw\ne0$}. But $M$ had rank 550. So $Mw=0$ forced $w=0$, erasing both detector readings.
 \end{panel}
-\takeaway{We needed a better way to choose the inputs. That took us back to the game.}
+\takeaway{That rules out every combination of these 550 inputs. How should we choose the next ones?}
 
 \sectionheading{3}{III. Both problems}{III / BOTH PROBLEMS}
 \roadtitle{Why we went back to the game}
-\resultrow{2}{Work backwards}{In the game we'd stopped asking which move to try next and asked what position we wanted to land in. What would the prime factors have to look like for their contributions to cancel at just one prime?}
+\resultrow{2}{Work backwards}{Instead of trying moves one at a time we looked for positions that would win against many replies. We tried the same reversal at 29. Before choosing numbers, could we design a pattern of prime factors that would cancel at one unwanted prime?}
 \resultrow{10}{A familiar line}{Consider $E[29]$, the points killed by multiplication by 29 on our elliptic curve. They form a two-dimensional vector space over $\F_{29}$. Its 30 directions form a projective line. We'd seen that line before. It parametrized the conic on our board of size 29.}
-\resultrow{11}{The rotation}{At certain primes Frobenius permutes those directions in cycles of five. Choose coordinates and a generator of its cyclic group and there it is again, the rotation $\infty\to0\to1\to6\to7\to\infty$.}
+\resultrow{11}{The rotation}{At certain primes \wiki{Frobenius_endomorphism}{Frobenius} permutes those directions in cycles of five. Choose coordinates and a generator of its cyclic group and there it is again, the rotation $\infty\to0\to1\to6\to7\to\infty$.}
 \resultrow{12}{The catch}{In the game we could reuse a move by rotating it. In the arithmetic we also need the scale of a vector. Changing that scale changes its contribution by a fifth power.}
-\roadend{3}{Could the symmetry that let us reuse a reply also help us cancel a prime?}
+\roadend{3}{This is the part of our search where the game helps. The pentad tells us which contributions can cancel at a single prime.}
 
 \plate{10}{THE COMMON GEOMETRY}{Six copies of the pentad}
 {Why should directions tell us about prime factors? We work in a number field whose 840 embeddings are labelled by the nonzero vectors in $E[29]$.}
@@ -633,7 +632,7 @@ Its fractional linear action is the rotation on plate 2. Over the quadratic exte
 \takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
 
 \plate{11}{A LOCAL CANCELLATION}{Two surviving pentads cannot cancel. Can three?}
-{For Frobenius of order five we test homogeneous polynomials $f$ of degree five in two variables. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
+{The dual of the fifth symmetric power consists of homogeneous quintics $f$. Each prime ideal contributes a column given by summing over its orbit, $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$.}
 \begin{panel}
 \sub{Keep the invariant monomials}
 \begin{fig}
@@ -648,7 +647,7 @@ Its fractional linear action is the rotation on plate 2. Over the quadratic exte
 \end{fig}
 For a multiplier $b\ne1$ with $b^5=1$, the sum $1+b+\cdots+b^4$ vanishes.
 \gap
-For each prime in the degree-840 field above this one, multiply its orbit sum by its valuation in the divisor. Add the results.\gap
+Multiply each column by the exponent of its prime ideal in the factorization. Add the columns over the same rational prime. This is the contribution that must vanish on plate 9.\gap
 The surviving entries of $\Phi(v)$ are $5(x^5,y^5)$. Their ratio separates the six rows of plate 10. Distinct rows give independent columns in pairs.
 \gap
 Scaling $v$ by $s$ scales its column by $s^5$. Combine terms in each row with these weights. If any rows survive, at least three must participate in a cancellation.
@@ -673,9 +672,9 @@ Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors
 \takeaway{This is a relation at one outside prime. Neither detector, 71 or 971, has this order-five action.}
 
 \plate{12}{TWO HARD SEARCHES}{The last surviving prime}
-{The game asks for a response to every move. The arithmetic asks for one combination that satisfies every outside condition at once.}
+{Try a small example over $\F_{29}$. The three outside rows form $M$, the detector row is $D$. Can we make $Mw=0$ and $Dw\ne0$ with $w=(x,y,z)^t$?}
 \begin{panel}
-\sub{Check the last surviving row}
+\sub{Test the choice $x=y=z=1$}
 \begin{fig}
 \foreach \x/\lab in {4.85/a,6.64/b,8.43/c,10.76/{a+b+c}}{\node at (\x,4.99){$\lab$};}
 \draw[secondary!55] (3.94,4.58)--(11.72,4.58);
@@ -686,7 +685,7 @@ Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors
 \draw[highlight] (10.76,2.22) circle(.34);
 \draw[solidline] (10.41,.46) rectangle (11.11,1.04);
 \end{fig}
-Give inputs $a,b,c$ weights $x,y,z$. The first two unwanted primes require $x-y=0$ and $y-z=0$. Our detector reads $x$.
+Rows $p$ and $q$ require $x-y=0$ and $y-z=0$. The detector reads $x$.
 \gap
 Taking all three weights equal to 1 works and leaves a signal. Then a third prime requires $z=0$. That forces all three weights to vanish. We lose the signal too.
 \gap
@@ -712,9 +711,9 @@ We could try another input touching $r$. What other primes would it bring along?
 \end{fig}
 In the game I had to prepare an answer for every one of your 703 moves. Once you played, I could forget the other 702. In the arithmetic, changing one weight to fix the last prime can undo every cancellation we made.
 \gap
-Can we build inputs whose prime factors fit together from the start? Even then we need three independent relations and control of the unseen part to rule out a third class at 29.
+The pentad helps us design a cancellation at one prime. Can we arrange those patterns across primes without creating a new unwanted row? Even one useful relation would be progress. We still need three independent relations and $h=0$.
 \end{panel}
-\takeaway{One pentad proved us wrong about the game. Can we predict the next winner? Can we rule out a third class at 29?}
+\takeaway{One pentad settled our game conjecture. Can it help us find one useful relation at 29?}
 \newpage
 \pdfbookmark[1]{One Fool?}{closing}
 \vspace*{\fill}
@@ -725,4 +724,34 @@ Can we build inputs whose prime factors fit together from the start? Even then w
 {\sizeat{46}{52}One Fool?\par}
 \end{center}
 \vfill\null
+
+\newcommand{\bookrow}[4]{\noindent
+\begin{minipage}[t]{.06\linewidth}\mono{#1}\end{minipage}%
+\begin{minipage}[t]{.94\linewidth}\raggedright
+{\sizeat{14}{17}\href{https://doi.org/10.5281/zenodo.#2}{\textcolor{blue}{#3}}\par}
+\vspace{3pt}{\sizeat{12.5}{15}#4\par}\end{minipage}\par\vfill}
+\newpage
+\pdfbookmark[1]{Reading further: Selmer groups and L-functions}{reading}
+\mono{APPENDIX / 1 OF 2}\hfill\hyperlink{plate8.2}{\mono{Back to Bloch--Kato}}\hspace{18pt}\hyperlink{cycles.1}{\mono{Griffiths groups}}\par\vspace{18pt}
+\roadtitle{Our papers on Selmer groups and $L$-functions}
+{\sizeat{14}{17}Start with the first paper for the curve in this story. Each blue title opens the paper's Zenodo record.\par}
+\vspace{15pt}\hr\vspace{19pt}
+\bookrow{01}{24802771}{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}{For 176c2 we establish the double zero and the dimension at 7. At 29 the two classes give a lower bound.}
+\bookrow{02}{24852205}{Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve}{What more can we learn from the two cycles? We compute the finite contributions to their height pairing.}
+\bookrow{03}{24886283}{A Second Leading-Term Comparison for a Symmetric Fifth Power}{A second elliptic curve lets us compare the leading term at another double zero with geometric data.}
+\bookrow{04}{24882643}{Selmer Rank in a Symmetric Fifth-Power Family}{Follow the two cycles as the curve varies. How often do we see central vanishing of order at least two?}
+\bookrow{05}{25248139}{Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology}{Why do these two classes keep appearing? Study what they generate over the parameter space.}
+\bookrow{06}{25253629}{Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions}{For a complementary question, follow nonvanishing for odd symmetric powers through cyclic field extensions.}
+\newpage
+\pdfbookmark[1]{Reading further: Griffiths groups}{cycles}
+\mono{APPENDIX / 2 OF 2}\hfill\hyperlink{reading.1}{\mono{Selmer groups}}\hspace{18pt}\hyperlink{cover.0}{\mono{Back to the cover}}\par\vspace{18pt}
+\roadtitle{Our papers on Griffiths groups}
+{\sizeat{14}{17}The \wiki{Griffiths_group}{Griffiths group} records cycles that vanish in cohomology, modulo algebraic equivalence. The two cycles in our story suggest a new question. How many independent classes can we build by moving between isogenous curves?\par}
+\vspace{15pt}\hr\vspace{19pt}
+\bookrow{07}{24886193}{Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve}{Start with 176c2. Follow Fano cycles along chains of 3-isogenies and organize their Galois conjugates.}
+\bookrow{08}{24990695}{All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power}{Under the companion hypotheses, the construction reaches every depth and gives growth in 17-adic Selmer groups.}
+\bookrow{09}{24909205}{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\mathbf Q$}{Move from one curve to a density-one result for curves over the rationals.}
+\bookrow{10}{24942644}{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational $j$-Invariants}{What can still go wrong? Over the rationals the possible exceptional $j$-invariants form a finite set.}
+\bookrow{11}{24955034}{Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem}{Look inside the exceptional set. A level-three obstruction leads to eight auxiliary curves, then three.}
+\bookrow{12}{25144270}{Symmetric-Fifth Griffiths Groups for Algebraic $j$-Invariants}{Working notes on extending the question to algebraic $j$-invariants and number fields.}
 \end{document}

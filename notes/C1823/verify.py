@@ -34,23 +34,27 @@ for row in rows.split(","):
 assert len(points) == 30
 print("six five-cycles exhaust the projective line")
 pdf = pymupdf.open(sys.argv[1])
-assert len(pdf) == 19
-assert [item[2] for item in pdf.get_toc() ] == list(range(1, 20))
+assert len(pdf) == 21
+assert [item[2] for item in pdf.get_toc() ] == list(range(1, 22))
 assert pdf.metadata["author"] == "Tavis Rudd"
 assert pdf.metadata["title"] == "Two Hard Problems, One Fool? The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
 assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
-    ("Why the second search feels familiar",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",12), ("III. Both problems",15), ("One Fool?",19)]
+    ("Why the second search feels familiar",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",12), ("III. Both problems",15), ("One Fool?",19),
+    ("Reading further: Selmer groups and L-functions",20), ("Reading further: Griffiths groups",21)]
 plates = [4,5,6,7,8,9,10,12,13,15,16,17]
 sections = {1:[1,3,8,9], 3:[1,2,3,6], 11:[8,8,8,9], 14:[2,10,11,12]}
+wiki = {0: ['Projective_plane', 'Combinatorial_game_theory', 'Special_values_of_L-functions', 'Arithmetic_geometry', 'Elliptic_curve'], 3: ['Cap_set', 'Arc_(projective_geometry)'], 5: ['Projective_frame'], 11: ['Riemann_hypothesis', 'Symmetric_algebra', 'L-function', 'Selmer_group'], 12: ['Galois_cohomology', 'Tate_module'], 13: ['Ray_class_field'], 14: ['Frobenius_endomorphism'], 20: ['Griffiths_group']}
+papers = {19: ['24802771', '24852205', '24886283', '24882643', '25248139', '25253629'], 20: ['24886193', '24990695', '24909205', '24942644', '24955034', '25144270']}
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
-    assert {link.get("page") for link in page.get_links() if "page" in link} == (set() if n == 18 else {3,11,14}) | {plates[i-1] for i in sections.get(n, [])}, n
-    expected = set()
+    assert {link.get("page") for link in page.get_links() if "page" in link} == {0:{3,11,14,19}, 18:set(), 19:{12,20}, 20:{19,0}}.get(n, {3,11,14}) | {plates[i-1] for i in sections.get(n, [])}, n
+    expected = {"https://en.wikipedia.org/wiki/" + slug for slug in wiki.get(n, [])}
+    expected.update("https://doi.org/10.5281/zenodo." + doi for doi in papers.get(n, []))
     if n in (11, 12):
         expected.add("https://doi.org/10.5281/zenodo.24802771")
-    assert links == expected
+    assert links == expected, (n, links ^ expected)
     text = page.get_text()
     assert "VISUAL GUIDE /" not in text and "twelve plates" not in text
     assert "github.com" not in text and "RELATED PAPER" not in text
