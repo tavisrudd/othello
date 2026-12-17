@@ -142,9 +142,10 @@ function key(e){
     return;
   }
   if(e.key==='Escape')document.querySelector('.only .expand')?.click();
-  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const direction={ArrowLeft:-1,ArrowRight:1,j:1,k:-1,' ':e.shiftKey?-1:1};
+  if(!Object.hasOwn(direction,e.key))return;
   e.stopImmediatePropagation();e.preventDefault();
-  go(plate+(e.key==='ArrowRight'?1:-1));
+  go(plate+direction[e.key]);
 }
 document.addEventListener('keydown',key);
 function loadGuide(name,n){

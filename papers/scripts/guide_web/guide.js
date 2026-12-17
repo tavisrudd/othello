@@ -95,8 +95,10 @@ window.addEventListener('keydown',e=>{
     }
     return;
   }
-  if(e.key==='ArrowRight')go(+select.value+1);
-  if(e.key==='ArrowLeft')go(+select.value-1);
+  const direction={ArrowLeft:-1,ArrowRight:1,j:1,k:-1,' ':e.shiftKey?-1:1};
+  if(!Object.hasOwn(direction,e.key))return;
+  e.preventDefault();
+  go(+select.value+direction[e.key]);
 });
 let origin,scale;
 function zoom(n){

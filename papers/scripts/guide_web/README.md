@@ -27,8 +27,8 @@ python3 papers/scripts/check_guide_html.py "$out"/*/
 cp papers/scripts/guide_web/compare.html "$out/index.html"
 ```
 
-Open /native-guides/#clebsch-rigidity/9 over HTTP. The arrows change both
-panes. Plate 1 matches PNG page 2 because the cover occupies page 1.
+Open /native-guides/#clebsch-rigidity/9 over HTTP. Space, j or → advances one plate in both panes.
+Shift+Space, k or ← goes back. Plate 1 matches PNG page 2 because the cover occupies page 1.
 Click the PNG to zoom about a point. Click a native diagram to inspect it.
 At 100% the HTML plate is 1152 CSS pixels wide. Fit shrinks it only
 when needed. Click the percentage for 100%. Both panes zoom in steps
