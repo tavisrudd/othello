@@ -164,3 +164,13 @@ the 82-paper atlas shown in the preview ([[file:../C1597/2026-12-16-report.org][
 - [ ] Tavis owns the push. The public root still showed the old Visual
   guides page at handoff. After deployment check the live homepage,
   Discover, atlas and guide routes against this snapshot before iterating.
+
+Atlas navigation update, 2026-12-16. Authority =ed9aed15b= and local
+mirror =f0fca93= share tree =5466425c66c81ca515dbbc12a5904e702b213bcd=
+for the public portfolio. Presentation only, README and disclosure
+byte-identical. Summary check, isolated rebuild, local link probes and
+mirror checks passed. Chromium with simulated desktop pointer capability
+checked 82 paper dialogs, map markers, journey links and map position.
+At 375px, 32 picker changes retained their native elements without
+refocusing and paper links navigated directly. Physical phone picker
+behaviour remains unverified. Local main is one commit ahead of origin.
