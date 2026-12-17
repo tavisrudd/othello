@@ -7,7 +7,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Where did the eighth sign go?},
+\hypersetup{pdftitle={Square classes constrain signs over projective 9-division fields},
  pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={When Do Square Roots over Projective 9-Division Fields Retain Full Degree?}}
 \newcommand{\repo}{\href{https://github.com/tavisrudd/projective-nine-signs}{\mono{github.com/tavisrudd/projective-nine-signs}}}
 \definecolor{ink}{HTML}{282820}
@@ -62,7 +62,7 @@
 \mono{VISUAL GUIDE / PROJECTIVE NINE-DIVISION}\par
 \vfill
 \begin{minipage}[c]{.45\linewidth}
- {\sz{33}{38}Where did the\\eighth sign go?\par}
+ {\sz{33}{38}Square classes\\constrain signs over\\projective\\9-division fields\par}
  \vspace{15pt}
  {\sz{15}{19}A visual guide to the proof\par}
  \vspace{29pt}
@@ -88,7 +88,7 @@
 \vfill
 \ruleline\vspace{14pt}\repo\hfill\mono{A visual guide in five plates}
 
-\plate{1}{THE TRIPLES}{Twelve square roots, eight choices at most}
+\plate{1}{THE TRIPLES}{These twelve square roots allow at most eight independent signs}
 {A field symmetry can change a square root's sign. It must respect every product we already know.}
 \begin{panel}
 \sub{Where the triples come from}{local argument}
@@ -134,7 +134,7 @@ Four triples give at most $4^4=256$ patterns. Each symmetry is determined by its
 Could some of these patterns be impossible even though all four products stay fixed?
 \end{panel}
 \takeaway{The four triples leave room for eight independent signs. We still have to find out how many occur.}
-\plate{2}{ONE VISIBLE RELATION}{A square hiding in plain sight}
+\plate{2}{ONE VISIBLE RELATION}{One rational square root cuts the degree bound from 256 to 128}
 {Try two marks, $1$ and $2$. We can choose a root first and let it tell us which $j$ to take.}
 \begin{panel}
 \sub{Pin down one sign}{exact example}
@@ -179,7 +179,7 @@ For $b=2$ we have our answer. For $b=-1$, a search for rational roots misses a w
 \end{panel}
 \takeaway{At our chosen $j$ the degree is at most $2\cdot4^3=128$. A hidden relation could lower it further.}
 
-\plate{3}{MINIMUM DISTANCE}{How small can a hidden relation be?}
+\plate{3}{MINIMUM DISTANCE}{Minimum distance at least three leaves only finitely many degree drops}
 {Allow several products at once. Mark the factors in each product with dots. Multiplying two rows cancels any factor they share.}
 \begin{panel}
 \sub{Test every combination}{exact example}
@@ -221,7 +221,7 @@ There is no branching at infinity. Riemann--Hurwitz gives $2g-2=-4+2\delta$, hen
 Theorem 2.3 proves the reverse bound for \emph{every} quotient detecting a loss, including relations spread across roots.
 \end{panel}
 \takeaway{At distance three or more, every detecting curve has genus at least two. Faltings gives finiteness.}
-\plate{4}{THE GENUS-ONE CASE}{Four choices leave a trace on one curve}
+\plate{4}{THE GENUS-ONE CASE}{The curve recording three signs maps finitely to the quartic}
 {For a pair of marks $Y$ has equation $y^2=q_a(x)q_b(x)$. Proposition 4.1 also allows a curve $X$ recording three signs at once. Can it give infinitely many new exceptions?}
 \begin{panel}
 \sub{Choose one point from each pair}{visual proof}
@@ -267,7 +267,7 @@ Thus the round trip doubles divisor classes of degree zero. It cannot be constan
 \end{panel}
 \takeaway{Infinitely many rational points on $X$ force infinitely many on $Y$. Their $j$-values need not agree.}
 
-\plate{5}{THE RATIONAL TEST}{Only three ratios let a pair survive}
+\plate{5}{THE RATIONAL TEST}{Only three ratios give finitely many degree drops for a pair of marks}
 {Return to rational marks and the exclusions on plate 1. For $r$ independent products modulo squares the largest possible relative degree is $2^{8r}$.}
 \begin{panel}
 \sub{Which pairs pass?}{from the paper}

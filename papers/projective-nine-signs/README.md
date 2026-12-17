@@ -30,7 +30,7 @@ among radicals at roots that need never be rational individually.
 
 ## Visual companion
 
-[**Where did the eighth sign go?**](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf)
+[**Square classes constrain signs over projective 9-division fields**](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf)
 
 One rational square can cut the degree in half. But a relation among
 several roots could do the same thing, even if none of them is rational.
