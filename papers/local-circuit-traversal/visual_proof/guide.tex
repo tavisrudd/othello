@@ -47,7 +47,7 @@
 \newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
 \newcommand{\finish}[1]{\end{panel}\takeaway{#1}}
 \newcommand{\coverend}{\end{minipage}\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}}
-\hypersetup{pdftitle={The bit a gate leaves alone},pdfauthor={Tavis Rudd},pdflang=en,
+\hypersetup{pdftitle={Traversal bounds for local quantum circuits},pdfauthor={Tavis Rudd},pdflang=en,
  pdfsubject={A visual guide to Sharp Traversal Bounds for Local Quantum Circuits}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\steps}{%
@@ -66,7 +66,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / LOCAL QUANTUM CIRCUITS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}The bit a gate\\leaves alone\par}
+{\sizeat{36}{40}Traversal bounds for\\local quantum circuits\par}
 \vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}{\sizeat{13}{16}Sharp Traversal Bounds for Local Quantum Circuits\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
@@ -78,7 +78,7 @@
 \captionline{\argumentlabel{exact example} Take $000$ to $111$ in five two-qubit gates. Follow the four steps of the staircase. Can we spend less than a quarter of the probability on the other six strings at every intermediate step?}
 \coverend
 
-\plate{1}{ONE GATE}{How much can the target gain?}
+\plate{1}{ONE GATE}{Without direct transitions, outside probability bounds the target’s gain}
 {Start with a unit state in a source space $S$ orthogonal to the target $T$. Record probabilities after gates without measuring the circuit.}
 \begin{panel}
 \sub{Pull the target back}{visual proof}
@@ -107,7 +107,7 @@ Sum the inequalities. All interior target terms cancel, and $t_0=r_0=0$. Thus $\
 There are $m-1$ places to supply the final target probability. For $m\ge2$, at least one has $r_i\ge t_m/(m-1)$. At equality every intermediate column must supply the full amount. Can one gate perform the two jobs of filling the target and replenishing the outside?
 \finish{Interference cannot increase the target by more than the incoming outside probability.}
 
-\plate{2}{ATTAINMENT}{One gate has to work on both branches}
+\plate{2}{ATTAINMENT}{Two-qubit gates on a three-qubit path attain peak leakage $1/(m-1)$}
 {Aim for exact transfer in $m\ge2$ gates. Put $p=1/(m-1)$. Alternate the untouched bit $b_i$ between the first and second bits.}
 \begin{panel}
 \sub{Place the outside component}{local argument}
@@ -141,7 +141,7 @@ Normalize the two branch vectors on the acted-on pair. Their Gram matrices agree
 Choose $\ell_i=ip/(1+p)$. Both formulas give $p/(1+p)$ for any $m$, so the isometry extends to a unitary. The first gate has only a zero branch to prepare and the last only a one branch to send to $111$.\gap For a prescribed strict superposition $\sqrt{1-\tau}\ket{000}+\sqrt\tau\ket{111}$ with $0<\tau<1$, the peak $\tau/(m-1)$ is attainable precisely when $2(m-2)\tau\le m-1$ (Three-qubit transfer).
 \finish{Two-qubit gates on a three-qubit path attain the peak $1/(m-1)$ at every length $m\ge2$.}
 
-\plate{3}{TWO CHANGES OF SETTING}{What else can reach the target?}
+\plate{3}{TWO CHANGES OF SETTING}{Direct transitions can boost transfer, while flags govern energy}
 {First allow direct transitions in an abstract space. Then restore the two-qubit restriction and add a second register.}
 \begin{panel}
 \sub{Give a gate a small angle}{from the paper}
@@ -177,7 +177,7 @@ In the Gosset--Mehta--Vidick construction transfer $X$ from $000$ to $111$ while
 Peak energy $E$ is the largest expectation after any gate. The last column charges one for leaving the two distinguished strings of $Y$. Within their span, interference chooses how much of each data layer is tested.
 \finish{A low-energy transfer must control both the occupation of the other six strings and the interference of the flags.}
 
-\plate{4}{SIGNED PROBABILITY}{How can we add bounds for different untouched bits?}
+\plate{4}{SIGNED PROBABILITY}{At $\beta=1$, signed probability bounds peak energy below by $c m^{-3/2}$}
 {For a set of $X$ strings, let $D$ be its probability with $Y=000$ minus its probability with $Y=111$. Let $g$ be the probability of $Y$ outside both.}
 \begin{panel}
 \sub{Subtract three strings}{local argument}
@@ -212,7 +212,7 @@ Restrict to $W$. Write $u,v$ for the data and $X$ amplitudes with $Y=000,111$ re
 At $\beta=1$, expand $I=A+B-(A+B-I)$. Cauchy--Schwarz bounds the first two cross terms by $2\sqrt{Ew}$ together. Positivity and contraction bound the last by $E$. The signed probability section gives $w\le9mE$, hence $M\le(6\sqrt m+1)E$.
 \finish{For exact transfer $1\le2m(E+M)$. At $\beta=1$ this forces peak energy at least a constant times $m^{-3/2}$.}
 
-\plate{5}{THE TRANSITION}{Why does the power change at one?}
+\plate{5}{THE TRANSITION}{The exponent of $m$ in the optimal peak energy changes at $\beta=1$}
 {Minimize peak energy over exact transfers and allowed data layers, with data initially and finally all zero. Call the infimum $F$, or $F_{\rm c}$ if $AB=BA$.}
 \begin{panel}
 \sub{Move more on the outward trip}{from the paper}
