@@ -1,5 +1,6 @@
 import RelativeConicArcs.AMELU.GenericSubsystemWeyl
 import RelativeConicArcs.AMELU.ProjectiveClifford
+import RelativeConicArcs.AMELU.StabilizerAMERigidity
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
@@ -266,6 +267,51 @@ theorem exists_pauli_ray_of_axis_transport (w : WeylConvention 𝔽)
     ∃ (v : ι → 𝔽 × 𝔽) (c : ℂ), c ≠ 0 ∧
       finiteProductWeylMatrix w v *ᵥ (U *ᵥ ψ) = c • φ := by
   apply exists_pauli_ray_of_projector_span w L hx hφ _ hp
+  intro s hs
+  obtain ⟨t,a,b,ht,h⟩ := transport s hs
+  exact ⟨b * a, by rw [mulVec_mulVec, h, smul_mulVec, ← mulVec_mulVec, ht,
+    mulVec_smul, smul_smul]⟩
+
+variable {m : ℕ} {𝕜 : Type*} [Field 𝕜] [Algebra 𝕜 𝔽] [FiniteDimensional 𝕜 𝔽]
+
+omit [Fintype 𝔽] in
+/-- The AME support ranks force every assignment on the complementary
+half to extend to a stabilizer label. -/
+theorem AdditiveStabilizerProjector.projects_off_half
+    (P : AdditiveStabilizerProjector m 𝕜 𝔽) (C : Finset (GenericParty m))
+    (half : C.card = m) (v : GenericParty m → 𝔽 × 𝔽) :
+    ∃ s ∈ P.labelSpace, ∀ i ∉ C, s i = v i := by
+  let D := Finset.univ \ C
+  let f := stabilizerCoordinateRestriction P.labelSpace D
+  have hd : D.card = m := by
+    simp [D, Finset.card_sdiff_of_subset, half, GenericParty, two_mul]
+  have hk : finrank 𝕜 (LinearMap.ker f) = 0 := by
+    simpa [half] using P.supportedKernel_finrank C
+  have eq : finrank 𝕜 P.labelSpace = finrank 𝕜 (D → 𝔽 × 𝔽) := by
+    rw [P.labelSpace_finrank, Module.finrank_pi_fintype]
+    simp [hd]
+  have onto : Function.Surjective f :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank eq).mp
+      (LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp hk))
+  obtain ⟨s, hs⟩ := onto (fun i => v i)
+  exact ⟨s, s.property, fun i hi => congrFun hs ⟨i, Finset.mem_sdiff.mpr
+    ⟨Finset.mem_univ i, hi⟩⟩⟩
+
+/-- With target AME support ranks, a prescribed lift transporting the
+axes admits a unique correcting label on any chosen half. -/
+theorem existsUnique_half_pauli_ray_of_axis_transport (w : WeylConvention 𝔽)
+    (P : AdditiveStabilizerProjector m 𝕜 𝔽) (U : FiniteProductMatrix 𝔽 (GenericParty m))
+    {ψ φ : (GenericParty m → 𝔽) → ℂ} (hx : U *ᵥ ψ ≠ 0) (hφ : φ ≠ 0)
+    (transport : ∀ s ∈ P.labelSpace, ∃ (t : GenericParty m → 𝔽 × 𝔽) (a b : ℂ),
+      finiteProductWeylMatrix w t *ᵥ ψ = a • ψ ∧
+      finiteProductWeylMatrix w s * U = b • (U * finiteProductWeylMatrix w t))
+    (hp : vecMulVec φ (star φ) ∈ Submodule.span ℂ
+      (finiteProductWeylMatrix w '' (P.labelSpace : Set _)))
+    (C : Finset (GenericParty m)) (half : C.card = m) :
+    ∃! u : C → 𝔽 × 𝔽, ∃ c : ℂ, c ≠ 0 ∧
+      finiteProductWeylMatrix w (extendPauliLabel C u) *ᵥ (U *ᵥ ψ) = c • φ := by
+  refine existsUnique_half_pauli_ray w _ hx hφ ?_ hp C
+    (by simp [GenericParty, half]) (P.projects_off_half C half)
   intro s hs
   obtain ⟨t,a,b,ht,h⟩ := transport s hs
   exact ⟨b * a, by rw [mulVec_mulVec, h, smul_mulVec, ← mulVec_mulVec, ht,
