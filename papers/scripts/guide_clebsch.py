@@ -37,7 +37,24 @@ COLLECT = r"""
     let column=0;
     function add(kind,value,element){
       const evidence=element?.querySelector('.argument')?.textContent;
-      blocks.push({kind,value,evidence,column});
+      const row=element?.closest('.det-row');
+      blocks.push({kind,value,evidence,column,
+        row:row ? all(p,'.det-row').indexOf(row)+1 : undefined});
+    }
+    function paragraph(e){
+      const kind=e.matches('.eq')?'equation':'prose';
+      add(kind,text(e),e);
+      // Retain only text, line breaks and emphasis, never arbitrary source HTML.
+      const runs=[];
+      function visit(node,bold){
+        if(node.nodeType===3)runs.push({text:node.data,bold});
+        else if(node.nodeName==='BR')runs.push({break:true});
+        else for(const part of node.childNodes)visit(part,bold||node.matches('b,strong'));
+      }
+      if(e.querySelector('br,b,strong')){
+        visit(e,false);
+        blocks.at(-1).runs=runs;
+      }
     }
     function walk(e){
       if(e.matches('.control,.screenonly'))return;
@@ -45,7 +62,7 @@ COLLECT = r"""
         const copy=e.cloneNode(true);
         if(!copy.hasAttribute('aria-label'))
           copy.setAttribute('aria-label',all(copy,'text').map(text).join(' · '));
-        add('diagram',new XMLSerializer().serializeToString(copy));
+        add('diagram',new XMLSerializer().serializeToString(copy),e);
       }else if(e.matches('h2'))add('heading',text(e),e);
       else if(e.matches('.cap,.cp-status'))add('caption',text(e),e);
       else if(e.matches('.cp-legend'))add('legend',all(e,'span').map(text));
@@ -53,7 +70,7 @@ COLLECT = r"""
       else if(e.querySelector(':scope > .cp-matrix')){
         const rows=all(e,'.cp-matrix > span').map(r=>text(r).split(' '));
         add('matrix',[text(e).split('=')[0].trim(),rows]);
-      }else if(e.matches('p,.eq'))add('prose',text(e));
+      }else if(e.matches('p,.eq'))paragraph(e);
       else if(e.matches('div')&&e.childElementCount)
         [...e.children].forEach(walk);
       else throw Error('Unrecognized block '+e.localName);
@@ -141,16 +158,9 @@ def _tex(cell):
 
 
 def _display(block):
-    if block['kind'] == 'matrix':
-        name, rows = block['value']
-        prefix = _tex(name)+'='
-        begin, end = r'\begin{pmatrix}', r'\end{pmatrix}'
-    else:
-        rows = block['value']
-        prefix = ''
-        begin, end = r'\begin{array}{'+'c'*len(rows[0])+'}', r'\end{array}'
-        if rows[0] == ['Concurrence', 'Surviving equation']:
-            rows[0] = [r'\text{'+s+'}' for s in rows[0]]
+    name, rows = block['value']
+    prefix = _tex(name)+'='
+    begin, end = r'\begin{pmatrix}', r'\end{pmatrix}'
     if any(len(r) != len(rows[0]) for r in rows):
         raise ValueError('Ragged matrix')
     body = r' \\ '.join(' & '.join(map(_tex, row)) for row in rows)
@@ -163,7 +173,7 @@ def _format(blocks, number, count):
     for b in blocks:
         if b['kind'] == 'diagram':
             b['value'] = _diagram(b['value'])
-        elif b['kind'] in ('matrix', 'table'):
+        elif b['kind'] == 'matrix':
             b['value'] = _display(b)
             b['kind'] = 'prose'
         elif b['kind'] == 'legend':

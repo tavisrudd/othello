@@ -65,10 +65,18 @@ def render(page, folder, tex):
         lead.append(fmt(page['deck']))
     figures=[]
     label=title
+    previous_row=None
     for block in page['blocks']:
         kind=block['kind']
         value=block['value']
         col=block['column']
+        row=block.get('row')
+        if row!=previous_row:
+            if previous_row:
+                columns[previous_column].append('</div>')
+            if row:
+                columns[col].append('<div class="det-row">')
+            previous_row,previous_column=row,col
         evidence=block.get('evidence')
         tag=f'<i>{fmt(evidence)}</i>' if evidence else ''
         if kind=='closing':
@@ -89,8 +97,24 @@ def render(page, folder, tex):
             columns[col].append(f'<h2><span>{fmt(value)}</span>{tag}</h2>')
         elif kind=='caption':
             columns[col].append(f'<p class="caption">{tag} {fmt(value)}</p>')
-        elif kind=='prose':
-            columns[col].append(f'<p>{fmt(value)}</p>')
+        elif kind in ('prose','equation'):
+            content=fmt(value)
+            if 'runs' in block:
+                content=''.join('<br>' if run.get('break') else
+                                '<strong>'+escape(run['text'])+'</strong>' if run['bold']
+                                else escape(run['text']) for run in block['runs'])
+            style=' class="equation"' if kind=='equation' else ''
+            columns[col].append(f'<p{style}>{content}</p>')
+        elif kind=='table':
+            body=[]
+            for i,cells in enumerate(value):
+                content=''
+                for j,cell in enumerate(cells):
+                    tag='td' if i and j else 'th'
+                    color={'+1':'positive','−1':'negative','-1':'negative'}.get(cell,'')
+                    content+=f'<{tag} class="{color}">{fmt(cell)}</{tag}>'
+                body.append('<tr>'+content+'</tr>')
+            columns[col].append('<table>'+''.join(body)+'</table>')
         else:
             raise ValueError(f'unknown block {kind}')
     if not all(columns.values()) or len(closing)!=1:

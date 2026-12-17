@@ -20,6 +20,12 @@ addEventListener('load',async()=>{
  for(const use of all('use'))check(document.getElementById(use.href.baseVal.slice(1)),'SVG reference');
  for(const f of all('.formula'))check(f.querySelector('.katex')&&!f.querySelector('.katex-error'),'math '+f.textContent.slice(0,64));
  check(!q('.katex-html [style*="rgb(204, 0, 0)"]'),'unknown math command');
+ if(q('.det-row')){
+   check(all('.det-row').length===3&&all('.det-row').every(r=>r.querySelectorAll('.drawing').length===2),'determinant rows');
+   for(const result of ['22 − c','B² = 5I'])
+     check(all('.equation strong').some(s=>s.textContent===result&&+getComputedStyle(s).fontWeight>=600),'emphasis '+result);
+ }
+ for(const eq of all('.equation'))check(getComputedStyle(eq).textAlign==='center','equation alignment');
  for(const theme of ['atlas','carbon']){
    setTheme(theme);
    for(const [i,article] of plates.entries()){
