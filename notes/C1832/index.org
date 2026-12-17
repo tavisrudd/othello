@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1832
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued from the C1831 ranked shortlist.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:ID: org:01a2866f-7604-70cc-b87d-87f1ccf67f3c
+:ADDED: [2026-12-17 Thu 16:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 16:56]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
+#+title: C1832 — Revise the fourth ten visual guide covers and plate headings
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2866f-7604-70cc-b87d-87f01059abfb
+:ADDED: [2026-12-17 Thu 16:56]
+:END:
+
+Continue [[file:../C1831/next-ten.org][the ranked shortlist]]. Preserve body questions, diagrams, manuscript text and disclosures.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2866f-7604-70cc-b87d-87efba807554
+:ADDED: [2026-12-17 Thu 16:56]
+:END:
+
+Only these ten guides and matching catalogue links, including just the main guide for cubic-stabilization-m1. Check titles, scope, legibility, rendering, links and local mirror parity.
+
+* TODO Revise the fourth ten visual guide covers and plate headings
+:PROPERTIES:
+:ID: org:01a2866f-7604-70cc-b87d-87eed6b9e4a6
+:ADDED: [2026-12-17 Thu 16:56]
+:END:
+
+Check each heading against the plate. Prefer simple accurate titles.
