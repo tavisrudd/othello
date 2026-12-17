@@ -52,7 +52,27 @@
 #declarations a,#nodes a{display:block;padding:.75em .4em;border-bottom:1px solid var(--rule);font:16px/1.55 var(--mono)}
 #nodes a{font:inherit;font-size:.92em}
 #reader .proofgrid a[aria-current]{border-left:3px solid var(--rust);background:var(--wash);text-decoration:none;color:var(--ink)}
-#signature pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(15px,1.35vw,19px)/1.7 var(--mono);padding:1em;background:var(--wash)}
+/* Hash navigation transfers focus to the section for keyboard readers. */
+#formal:focus{outline:none}
+#formal:focus-visible>.legend{border-top-color:var(--rust)}
+#toggleIndex{display:none}
+@media(min-width:941px){
+  #formal .proofgrid{
+    width:min(94vw,1660px);
+    margin-inline:calc((100% - min(94vw,1660px))/2);
+    grid-template-columns:clamp(270px,23vw,360px) minmax(0,1fr);
+    gap:clamp(22px,2.1vw,38px);
+  }
+  #formal.wide-code .proofgrid{grid-template-columns:minmax(0,1fr)}
+  .wide-code #leanIndex{display:none}
+  #toggleIndex{display:block;font:inherit;order:-1;margin-right:.85em}
+  #source{margin-left:auto}
+  #leanIndex label{display:block;padding-bottom:.72em;border-bottom:1px solid var(--rule)}
+  #reader #term{font-size:clamp(18px,1.4vw,21px);margin-top:.9em}
+  #declarations a{font-size:clamp(14px,1.08vw,16px);padding:.63em .4em}
+  #declarations{max-height:clamp(16em,55vh,28em);scrollbar-width:thin}
+}
+#signature pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(15px,1.24vw,19px)/1.62 var(--mono);padding:1em;background:var(--wash)}
 #signature code{font:inherit}
 #focusNote,.coverage{color:var(--muted)}
 #map h3{font-size:1.46em;margin-bottom:.3em}

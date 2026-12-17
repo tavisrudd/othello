@@ -132,10 +132,22 @@ function renderLean(box,tokens){
     return element('span',text,'lean-'+kind);
   }));
 }
+const toggleIndex=$('toggleIndex');
+function setIndex(open){
+  toggleIndex.setAttribute('aria-expanded',String(open));
+  toggleIndex.textContent=open?'‹ Hide list':'Show declarations ›';
+  $('formal').classList.toggle('wide-code',!open);
+  if(open)terms();
+}
+toggleIndex.onclick=()=>setIndex(toggleIndex.getAttribute('aria-expanded')!=='true');
 function terms(){
   const q=$('term').value.trim().toLowerCase();
   list('declarations',claim.declarations.filter(d=>sourceText(d.signature).toLowerCase().includes(q)||d.name.toLowerCase().includes(q)),selection,
-       d=>jump('lean/'+chapter+'/'+d.name,d.name));
+       d=>{
+         const link=jump('lean/'+chapter+'/'+d.name,'');
+         for(const part of d.name.split(/(?<=_)/))link.append(part,document.createElement('wbr'));
+         return link;
+       });
 }
 function declaration(name){
   selection=claim.declarations.find(d=>d.name===name)||claim.declarations[0];

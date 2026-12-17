@@ -35,6 +35,13 @@ onload=async()=>{
     test(q('#scene').textContent.includes('0.00'),'junction');
    }
    q('#proofSource').open=true;
+   if(width>940){
+    const before=q('#signature').clientWidth;
+    q('#toggleIndex').click();
+    test(q('#signature').clientWidth>before&&!q('#leanIndex').getClientRects().length,'expand');
+    q('#toggleIndex').click();
+    test(q('#signature').clientWidth===before,'restore');
+   }else test(!q('#toggleIndex').getClientRects().length,'mobile controls');
    for(const decl of c.declarations){
     await goto('lean/'+chapter+'/'+decl.name);
     const active=q('#declarations [aria-current]'), box=q('#declarations');
