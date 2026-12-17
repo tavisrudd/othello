@@ -15,7 +15,7 @@ def scenes():
     pattern = r'<section id="([^"]+)">.*?<h2>(.*?)</h2>(.*?)</div>\s*<figure[^>]*>(.*?)</figure>'
     result = {key: dict(title=title, text=text, figure=figure)
               for key, title, text, figure in re.findall(pattern, source, re.S)}
-    assert set(result) == {'split', 'pass', 'sync', 'cayley'}
+    assert set(result) == {'split', 'pass', 'sync', 'cayley', 'orbit'}
     return result
 
 
@@ -27,10 +27,10 @@ def profile():
                 notationScopes=['part:segre'], products=['uv', 'uvw', 'Jxyz', 'yz', 'sp'],
                 sections={'paper-start': 'thm:barrier', 'sec:barrier': 'thm:barrier',
                           'sec:branch': 'sec:branch', 'sec:pass': 'sec:pass',
-                          'sec:cayley': 'sec:cayley'},
+                          'sec:cayley': 'sec:cayley', 'sec:skewness': 'sec:skewness'},
                 visuals={'thm:barrier': 'pass', 'sec:branch': 'split',
                          'sec:pass': 'pass', 'part:continuation': 'sync',
-                         'sec:cayley': 'cayley'})
+                         'sec:cayley': 'cayley', 'sec:skewness': 'orbit'})
 
 
 def claims(nodes):
@@ -38,16 +38,24 @@ def claims(nodes):
 
 
 SOURCES = {
-    'TSS': ('Townsend, Stillman and Strogatz · the unsplit square', 'Section 1',
-            'The four equal groups give the degenerate starting configuration.'),
+    'TSS': ('Townsend, Stillman and Strogatz · the unsplit square', 'Section III.A, Equation (2) and Figure 3',
+            'Section 5 obtains an inverse-displacement escape time for one orbit of this unsplit example. The random-start statistic is a separate question.'),
     'OK': ('O’Keeffe · splitting the square', 'Table II and Appendix A',
            'The theorem takes the corrected branch from this construction. Section 2 uses the balance equations and the Hessian on that branch.'),
-    'sharp': ('O’Keeffe · critical connectivity', 'Section 1',
-              'The limiting connectivity of the split family reaches the sharp threshold.'),
+    'sharp': ('O’Keeffe · critical connectivity', 'Equation (B1) and Appendix G',
+              'The split family approaches the sharp connectivity threshold. The continuation to synchrony follows O’Keeffe’s descent ray after reversing the parameter and cyclically relabelling the groups.'),
+    'WSG': ('Wiley, Strogatz and Girvan · basins of twisted states', 'Section 1',
+            'Their study asks which starting conditions approach a twisted state on a ring. Here the barrier measures the least energy needed to leave a state.'),
+    'BMS': ('Berglund, Medvedev and Simpson · barriers between twists', 'Proposition 4.12 and Section 5.1',
+            'Their nearest-neighbour ring calculation identifies saddles between twists. The strict bound on twist excludes a quarter turn on four sites.'),
+    'LZ': ('Lepsveridze and Zhang · decreasing the energy', 'Lemma 11',
+           'On the unsplit square, opposite rotations of two adjacent groups lower the energy.'),
+    'product': ('O’Keeffe · the three-sine product', 'Equations (6)–(8), Figure 4 and Section IV',
+                'O’Keeffe gives the exact product and its four cubic minimizing directions on the sphere. Section 4 relates these directions to the four passes in the limiting split model.'),
     'PSW': ('Plaumann, Sinn and Wesner · the Cayley cubic', 'Example 2.8',
             'The determinant of the three-by-three matrix places the boundary of the positive definite region on the Cayley cubic.'),
     'Huy': ('Huybrechts · the Segre cubic', 'PDF pages 80 and 257',
-            'The closing section places the four saddle points in a section of the Segre cubic.'),
+            'Section 4 places the four saddle points in a section of the Segre cubic.'),
     'skew': ('Rudd · sample skewness', 'Section 4',
              'The chart with equal, nonzero fifth and sixth coordinates identifies the critical surface inside the cubic of six observations with zero skewness.'),
     'noise': ('Rudd · binary states of ten oscillators', 'Equation (7) and Section 3',
@@ -61,7 +69,7 @@ USES = {
     'part:continuation': ['part:path'],
 }
 CONTEXT = {
-    'sec:barrier': ['thm:barrier'],
+    'sec:barrier': ['thm:barrier', 'part:earlier'],
     'sec:branch': ['part:constants', 'part:rotations', 'part:stiffness'],
     'sec:cayley': ['part:sign', 'part:passes', 'part:surface', 'part:segre', 'part:conference'],
     'part:sign': ['part:rotations'],
@@ -69,6 +77,9 @@ CONTEXT = {
     'part:surface': ['part:passes'],
     'part:segre': ['part:surface'],
     'part:conference': ['part:segre'],
+    'sec:skewness': ['part:orbit', 'part:general'],
+    'part:orbit': ['part:rotations', 'part:path', 'part:passes'],
+    'part:general': ['part:sign'],
 }
 
 
@@ -82,8 +93,10 @@ def extract(article):
             number = section
             title = info['title'].split(' ', 1)[1]
         elif kind == 'paragraph':
-            number = section+' · '+{'Section 2': 'Setup', 'Section 3': 'Proof step',
-                                    'Section 4': 'Geometry'}[section]
+            number = section+' · '+{'Section 1': 'Background', 'Section 2': 'Setup',
+                                    'Section 3': 'Proof step',
+                                    'Section 4': 'Geometry',
+                                    'Section 5': 'Interpretation'}[section]
             title = info['title'].rstrip('.')
         elif key == 'thm:barrier':
             number = 'Theorem '+info['number']
@@ -106,8 +119,7 @@ def extract(article):
                              detail=where+'\n\n'+use, citation=text, urls=urls,
                              uses=[], context=[], sources=[])
 
-    # Assign each citation to its enclosing section or theorem. The proof has
-    # its own section and no independent bibliography.
+    # Keep the statement and its proof connected to their respective sections.
     for block in re.split(r'(?=<h2 id=")', article):
         heading = re.match(r'<h2 id="(sec:[^"]+)"', block)
         if not heading:
@@ -117,12 +129,15 @@ def extract(article):
             key = 'thm:barrier' if theorem and theorem.start() < cite.start() < theorem.end() else heading[1]
             if cite[1] not in nodes[key]['sources']:
                 nodes[key]['sources'].append(cite[1])
-    # The critical surface, Segre chart and conference block draw on distinct
-    # references. Show the relevant subset when a reader selects a passage.
-    geometry = article.split('id="sec:cayley"', 1)[1].split('<h2', 1)[0]
-    for key, body in re.findall(r'<(?:h4|p) id="(part:[^"]+)">(.*?)(?=<(?:h4|p) id=|$)', geometry, re.S):
-        nodes[key]['sources'] = list(dict.fromkeys(re.findall(r'href="#(bib-[^"]+)"', body)))
+        # Include only the citations within each passage, even when the next
+        # section begins without a paragraph heading.
+        passages = re.split(r'<(?:h4|p) [^>]*id="(part:[^"]+)">', block)
+        for key, body in zip(passages[1::2], passages[2::2]):
+            nodes[key]['sources'] = list(dict.fromkeys(re.findall(r'href="#(bib-[^"]+)"', body)))
     assert nodes['thm:barrier']['sources'] == ['bib-OK']
+    assert nodes['part:continuation']['sources'] == ['bib-sharp']
+    assert nodes['part:orbit']['sources'] == ['bib-TSS']
+    assert nodes['part:sign']['sources'] == nodes['part:passes']['sources'] == ['bib-product']
     assert {k for n in nodes.values() for k in n['sources']} == set(entries)
     assert all(k in nodes for n in nodes.values() for k in n['uses']+n['context'])
     return nodes

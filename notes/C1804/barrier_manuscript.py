@@ -11,7 +11,14 @@ import notation
 ROOT = barrier_preflight.ROOT
 PDF = ROOT / 'main.pdf'
 
+UNLABELLED = {
+    'The barrier to synchrony': 'sec:barrier',
+    'What skewness measures': 'sec:skewness',
+}
 PARTS = {
+    'What earlier results tell us about the barrier.': 'part:earlier',
+    'An escape path and an orbit.': 'part:orbit',
+    'The cubic term on a general network.': 'part:general',
     'Constants.': 'part:constants',
     'Rotations and breathing.': 'part:rotations',
     'How splitting changes the stiffnesses.': 'part:stiffness',
@@ -45,7 +52,8 @@ def labels(files=None):
             if kind == 'align':
                 kind = 'equation'
         elif kind == 'section':
-            key, number = 'sec:barrier', '1'
+            number, heading = title.split(' ', 1)
+            key = UNLABELLED[heading]
         elif kind == 'paragraph':
             key, number = PARTS[title], ''
         elif kind == 'proof':
@@ -83,7 +91,7 @@ def article(dest):
         return token if inline else '\n\n'+token+'\n\n'
 
     def section(m):
-        key = m[2] or 'sec:barrier'
+        key = m[2] or UNLABELLED[m[1]]
         return mark(f'<h2 id="{key}">{index[key]["number"]} {escape(m[1])}</h2>')
 
     def equation(m):
