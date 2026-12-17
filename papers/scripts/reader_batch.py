@@ -268,6 +268,35 @@ references and disclosure against the PDF before reuse.</p><h1>{name}</h1>
         out.write(text)
 
 
+def preview_index(folder, reports):
+    """Group the review queue by structural readiness, never by publication status."""
+    groups = {"Ready for manual comparison": [], "Check conversion warnings and anchors": [],
+              "Check statement alignment and inputs": [], "Existing Readers": []}
+    for row in reports:
+        if not (folder / (row["slug"] + ".html")).exists():
+            continue
+        rank = 3 if row["reader"] else 0 if row["shortlist"] else 1 if row["candidate"] else 2
+        groups[list(groups)[rank]].append(row)
+    parts = ['<!doctype html><html lang="en"><meta charset="utf-8">',
+             '<meta name="viewport" content="width=device-width, initial-scale=1">',
+             '<title>Reader conversion drafts</title><style>body{font:18px/1.6 Georgia,serif;'
+             'max-width:48em;margin:2em auto;padding:0 1em}a{color:#164f93}</style>',
+             '<h1>Reader conversion drafts</h1><p>Private previews. Compare each draft with '
+             'the PDF before using it. Statement checks alone cannot establish fidelity.</p>']
+    for title, rows in groups.items():
+        if not rows:
+            continue
+        parts.append(f'<h2>{title} ({len(rows)})</h2><ol>')
+        for row in sorted(rows, key=lambda r: (not r["guide"], r["pages"], r["slug"])):
+            label = escape(row["slug"].replace("-", " "))
+            guide = " · guide available" if row["guide"] else ""
+            parts.append(f'<li><a href="{escape(row["slug"])}.html">{label}</a>'
+                         f' · {row["pages"]} pp.{guide}</li>')
+        parts.append("</ol>")
+    with (folder / "index.html").open("x") as out:
+        out.write("\n".join(parts) + "</html>")
+
+
 def private_dir(path):
     path = path.resolve()
     if Path("/tmp") not in path.parents or Path(__file__).resolve().parents[2] in path.parents:
@@ -303,6 +332,8 @@ def main():
         if output and html:
             preview(output, report, html)
         reports.append(report)
+    if output:
+        preview_index(output, reports)
     if args.json:
         print(json.dumps(reports, ensure_ascii=False, indent=2))
     else:

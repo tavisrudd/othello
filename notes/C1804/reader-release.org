@@ -134,3 +134,26 @@ The first scan found four component symbols in compositional-recovery
 covered by longer expressions such as M_t(D_P,K_P). In ame_lu the
 centralizer has a subscript and the bare operator does not match. Review
 that indexed spelling when migrating ame_lu.
+
+* Bulk preview and review queue
+#+begin_src sh
+work=$(mktemp -d)
+uv run papers/scripts/reader_batch.py --preview "$work/drafts" --json > "$work/inventory.json"
+uv run papers/scripts/reader_batch.py --paper cycle-power-cusps
+uv run papers/scripts/test_reader_batch.py
+#+end_src
+
+Open drafts/index.html locally. Previews use Pandoc and native MathML.
+The index prioritizes papers with visual guides, then shorter PDFs.
+The inventory includes input hashes. Check theorem numbering, proof
+boundaries, references, mathematics, images and the exact disclosure
+against the same PDF before promoting any draft. Missing symbol or source
+maps do not exclude a paper from this queue. These previews omit the
+interactive panels and are never installed by the batch command.
+
+On 2026-12-17 all eight production Readers rebuilt identically. Compared
+with the previous manifest, every proof/index.html changed only inside
+the navigation element. The new kuramoto-split-square-barrier input
+matched the local paper release c6f578b (v0.3.2). Export verification,
+both make checks and the disclosure comparison passed. The independent
+clebsch-rigidity guide change remains outside this baseline update.
