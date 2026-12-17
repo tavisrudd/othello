@@ -1,47 +1,83 @@
-# Formalization ledger
+# Formalization ledger for ame_lu v0.12.0
 
-The shared mathematical namespace remains `RelativeConicArcs.AMELU`. This
-ledger records Paper I's theorem boundary; it does not create or validate the
-future paper-specific semantic gate.
+This private record compares the statements at revision `3b2366c33` with the
+existing formal sources in the 14 December 2026 release manifest.
+`formal-statement-adequacy.md` gives the module and declaration names,
+hypotheses and limits of the correspondences below. These records describe
+the same release baseline. No new elaboration or coverage is claimed.
 
-| Manuscript result | Formal status | Unformalized boundary |
+## Uniform conversion and path results
+
+The introduction's `thm:quantitative-rounding` is the conclusion proved by
+`thm:uniform-transport`. It asks for an exact product Clifford between two
+stabilizer AME states given a product unitary with defect ε ≤ 1/4. For
+m ≥ 2 and any prime power q, the largest local chord must be at most ε
+and the squared chords must sum to at most 4ε²/3. The exact intertwiner
+is an output. The existing relative decomposition takes one as input.
+The uniform theorem, its orbit gap and the sharp chart in `thm:sharp-chart`
+have manuscript proofs only.
+
+The same boundary applies to the following consequences and extensions.
+
+- `cor:uniform-encoder` permits distinct codes and leakage ℓ ≤ 1/32. It
+  produces an exact physical and logical Clifford conversion with error
+  at most π√(2ℓ/3) for m ≥ 3 and π√(2ℓ) for m = 2. The scalar inequalities
+  in the older cleaning argument do not supply this conversion.
+- The marginal deductions and `prop:output-tests` have manuscript proofs.
+- `prop:endpoint-separation` and `thm:path-barrier` concern a fixed code
+  with an AME Choi state. The endpoints of a continuous product path are
+  exact and their relative physical unitary is nonscalar. Their logical
+  actions may agree. The lower bound max{1/4, 1 − (55/24)(16/25)ᵐ}
+  on peak leakage and the separate stabilizer criterion in
+  `cor:leakage-components` have manuscript proofs only.
+
+## Exact rigidity and recognition
+
+| Manuscript statements | Existing formal argument | Manuscript contribution |
 |---|---|---|
-| `prop:stabilizer-ame-support`; `prop:full-weyl-marginal`; `cor:full-weyl-cover`; `thm:lu-lc-rigidity` | `StabilizerAMESupport` checks coordinate restriction, support-bounded injectivity, the half-party kernel-to-local bijection, and unique local labels. `AMESupportedSubspaceProfile` checks minimum-support generation. The abstract complete Weyl-basis local criterion is kernel checked. | Lean does not construct the concrete support profile from an arbitrary additive stabilizer state and AME reductions, derive the phased Weyl marginal, or compose the complete arbitrary-additive theorem. |
-| `thm:atlas-classification`; `lem:pauli-phase-correction` | `HolonomyCentralizer` checks the abstract transition-centralizer mechanism. `StabilizerDictionary` checks the symplectic character algebra behind Pauli correction. | The concrete state transition system, state-ray phase correction, and full theorem composition are manuscript proofs. |
-| `cor:transversal-clifford` | `EncoderTransversal` checks the inverse-transpose Choi orientation and Clifford closure operations. | The mixed module also contains Paper II carrier material; a narrow Paper I gate must review its recursive imports. The complete arbitrary-additive encoder theorem is a manuscript composition. |
-| `lem:local-generator-isometry`; continuous-symmetry core | `Multipartite` checks generator splitting, the single-exponential identity, the polarized second-moment identity, and the absence of a nonscalar continuous product symmetry. | Topological finiteness, all quantitative growth bounds, inverse estimates, and thresholds remain manuscript only. |
-| `lem:quantitative-cleaning-commutator`; `lem:nested-weyl-rounding`; `thm:cleaning-global-rounding`; `cor:relative-intertwiner-rounding` | `RelativeIntertwinerDecomposition.relative_approximate_decomposition` checks that an exact product base transports a supplied one-state threshold and generator-norm coefficient without loss; its supporting defect and torsor lemmas are kernel checked through `AMELUTwoUniformRigidity`. | The cleaning/Fourier theorem, exact branch selection, and numerical `8ε`, `R_clean`, and `π√q ε` inputs remain manuscript proofs. |
-| `prop:robust-linear-atlas`; `cor:logical-clifford-rounding` | Input-plane surjectivity follows from `StabilizerAMESupport`; `EncoderTransversal` checks the inverse-transpose Choi orientation. | Robust compatibility, stabilizer cancellation on the chosen input leg, and the quantitative logical corollary are manuscript compositions. |
-| `cor:average-leakage-rounding` | `EncodedPhaseResidual` checks `norm_phaseResidual_le_generator` and `opNorm_encodedPhaseResidual_le_of_scalar_gram`, giving an encoded operator-norm estimate from a supplied scalar Gram identity; `singularValue_leakage_sandwich` checks the sum inequalities for values in `[0,1]`. | The manuscript supplies the polar optimization, Choi lift, exact branch, AME derivation of the scalar Gram identity, and four-party estimate. |
-| Section 6 overlap gap and residual stability; Appendix B local stability | only the multipartite core named above | Overlap quantization, balanced-cut residual stability, and Appendix B's local quadratic constants are not formalized. |
+| `prop:stabilizer-ame-support`, `lem:diagonal-axes`, `prop:full-weyl-marginal`, `cor:full-weyl-cover` | The support calculation gives local bijectivity under rank and support assumptions. The diagonal tensor calculation detects coordinate axes. | Derive the physical support data from stabilizer lifts and AME reductions. Apply the axis criterion to the full marginal and cover. |
+| `prop:marginal-axes`, `thm:lu-lc-rigidity` | Given projector data and the marginal Weyl expansion, the formal argument diagonalizes the reindexed marginal, transports it under a global product action and obtains Clifford factors. It includes fixed parties and a supplied relabelled state. | Establish those data for the concrete states and relabelling. The standalone marginal proposition assumes only marginal transport. |
+| `thm:atlas-classification`, `lem:pauli-phase-correction` | The profile gives minimum-support generation and transition maps. Separate arguments give the abstract holonomy centralizer and realization of linear functionals by symplectic pairing. | Relate atlas equivalence to global labels, turn the character correction into equality of state rays, and derive the symmetry exact sequence and prime-field identification. |
+| `cor:transversal-clifford` | For the specified linear MDS code inputs and Choi conversion, the inverse-transpose orientation leads to Cliffordness on both logical and physical legs. | The encoder statement for general additive stabilizer Choi states requires the broader physical argument. |
 
-The C1137 statements `prop:complementary-marginal-tests`,
-`cor:marginal-certified-rounding`, `prop:weighted-marginal-tests`, and
-`prop:universal-marginal-verification` have **no formal coverage**. Their
-character, spectral and error-filtration arguments are complete manuscript
-proofs and introduce no computational premise.
+The systematic half-set description, finite recognition and its fast
+prime-field arithmetic and bit bounds in `cor:fast-prime-recognition`
+remain manuscript results. Exhaustive
+oracles test finite implementation domains. They cannot certify recognition
+in general, determinant normalization or the AME promise. The local
+endomorphism algebra, five types, `thm:low-party-endomorphisms` and
+module applications also have manuscript proofs only. The abstract centralizer
+does not establish these identifications.
 
-## Current audit boundary
+## Cleaning, stability and marginal tests
 
-The relevant declarations have been checked under Lean `v4.32.0-rc1`. In the
-pre-split aggregate, their audited axiom sets contain only `propext`,
-`Classical.choice`, and `Quot.sound`. No Paper I-specific root contract exists
-yet, so this statement is a declaration-level record rather than a release
-closure claim.
+- The two-uniform calculation covers generator splitting, a single
+  exponential, the polarized second moment and the exclusion of nonscalar
+  continuous product symmetries. Topological finiteness and quantitative
+  local stability, including the quadratic constants, are manuscript results.
+- For `cor:relative-intertwiner-rounding` the exact base and the one-state
+  estimate are supplied. Transport preserves the supplied threshold and
+  coefficient. The paper proves `lem:quantitative-cleaning-commutator`,
+  `lem:nested-weyl-rounding`, the overlap gap, balanced-cut estimate,
+  branch selection and residual stability. It also supplies the constants
+  in `thm:cleaning-global-rounding`, the compatibility argument in
+  `prop:robust-linear-atlas` and `cor:logical-clifford-rounding`.
+- For `cor:average-leakage-rounding` the formal steps compare finite sums
+  and bound the encoded residual given a scalar compressed Gram identity.
+  The manuscript derives the identity from AME marginals and supplies
+  the polar optimization, Choi lift, exact branch and four-party estimate.
+- The spectral-chart obstruction `prop:spectral-chart-obstruction`,
+  length bound, independent sampling prescription, marginal certification
+  and stochastic conversion have manuscript proofs only. The same applies
+  to `prop:complementary-marginal-tests`, `cor:marginal-certified-rounding`,
+  `prop:weighted-marginal-tests` and `prop:universal-marginal-verification`.
 
-The future semantic roots are planned as
-`RelativeConicArcs.Gates.AMEStabilizerRigidity` and
-`RelativeConicArcs.Gates.AMEStabilizerRigidityAxioms`. Creating them,
-refactoring mixed modules if needed, validating the recursive closure, and
-updating the public formal repository belong to the formal-split phase.
+## Release boundary
 
-## C1138 scope boundary
-
-The strengthened four-party conclusion in `thm:low-party-endomorphisms`, the spectral-chart obstruction `prop:spectral-chart-obstruction`, the length-bound support deduction, and the independent all-pass sampling prescription have no Lean coverage. Their proofs are in the manuscript. The existing formal artifacts are unchanged. The universal selected-family proof has only an expository expansion, with no change to its formal status.
-
-## C1139 algorithm
-
-`cor:fast-prime-recognition` and its arithmetic/bit analysis are manuscript
-proofs, not Lean theorems. The independent Python exhaustive oracles check
-finite implementation domains only; they do not change the formal coverage
-of recognition, determinant normalization or the AME promise.
+`release/verify_release.py` selects both the mixed exact-rigidity aggregate
+and the two-uniform quantitative gate, each with its axiom root. The
+former also covers `mds_css_transversal_groups`. The manifest pins the
+shared source closure. Appendix D describes the mathematical scope and
+the lack of a self-contained replay in the paper distribution. The exact
+roots and the distinction between source identity and checking are in
+`formal-statement-adequacy.md`.
