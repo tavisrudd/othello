@@ -251,6 +251,10 @@ def article(alias):
 
     def math(m):
         tex = expand(m[m.lastindex].strip())
+        # KaTeX rejects the explicit intercolumn glue in the two-list example.
+        # Retain both alignments and all cells with default array spacing.
+        if alias == LISTS:
+            tex = tex.replace(r'\begin{array}{c@{\quad}l}', r'\begin{array}{cl}')
         if m.lastindex == 4:
             tex = r'\begin{aligned}'+tex+r'\end{aligned}'
         return (r'\('+tex+r'\)') if m.lastindex <= 2 else (r'\['+tex+r'\]')
