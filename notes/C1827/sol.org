@@ -59,3 +59,19 @@ files. No private source entered the cubic export.
 Both mirror trees were clean before and after validation. All tracked
 PDFs and affected page images matched the authority byte for byte.
 Both lightweight tags resolve to their verified local commits. No push.
+
+* Plate 01 clarification for transversal-survival
+The first heading now limits its claim to subsets of a shortest logical
+Pauli. This avoids implying that no other logical Pauli preserves the code.
+At =d48e745a1596c2d05451c5eb0be740957080b1b4= the authority update
+and byte check passed. The heading fits on one line in colour and grayscale.
+Only =page-2.png= changed among the six images. All other extracted text,
+links, metadata, labels and the accordion passed reinspection.
+
+Rechecked both disclosures and the three-path authority delta. The scoped
+plan and audit passed. Local v0.4.2 at =fc794813e41396cc84c97e73c9a08fd82352460d=
+supersedes v0.4.1. Clean =make check guide-check= and exporter verification
+passed for 29 paths, content SHA-256
+=c0ff9d1988f5df256341b0ee75dcd353405f45c0c648a306d6b9612d5e1e0ced=.
+Both PDFs, guide source and page set match the authority. Verified tag at
+clean mirror HEAD. No push.
