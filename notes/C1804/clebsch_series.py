@@ -143,7 +143,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
         number = labels[key]['number']
         content = programme(body) if key=='fig:programme-map' else diagrams[key](body)
-        return (mark(f'<figure id="{key}">{content}<figcaption>Figure {number}. ')
+        return (mark(f'<figure id="{key}">{content}<figcaption>Figure {number}.')
                 +caption+mark('</figcaption></figure>'))
 
     def listing(m):
