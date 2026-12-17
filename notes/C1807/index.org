@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1807
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a subagent to look for other connections while C1806 follow-up continues.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a28289-cca5-7632-b3d1-2a521ed97417
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 22:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1807 — Search other research connections to the split-square barrier
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28289-cca5-7632-b3d1-2a517c6d2fb3
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Search other research connections to the split-square barrier
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28289-cca5-7632-b3d1-2a5091ffbdec
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Restrict edits to this card and its CLI link. Record evidence, limitations and closeout in the dated report.
+
+* TODO Search other research connections to the split-square barrier
+:PROPERTIES:
+:ID: org:01a28289-cca5-7632-b3d1-2a4ff15a3339
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Rank additional connections by exact transferable content. See [[file:2026-12-16-connections.org][report]].

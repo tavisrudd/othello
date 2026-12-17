@@ -1,0 +1,80 @@
+#+title: C1807 — The split-square escape surface inside the Segre cubic
+#+date: 2026-12-16
+
+* Three modes before eliminating the third
+
+Take the limiting potential in [[file:../C1806/2026-12-16-barrier.org][C1806]], R=0, including the
+positive limiting A,B of [[file:../C1808/2026-12-16-uniform.org][C1808]] when applicable. Put
+u=X√(A/H), v=Y√(B/H), w=Z√(C/H). Since H=4ABC/J² and J>0,
+
+  F/H = u²+v²+w²+2uvw = 1−det M,
+  M = ((1,u,v),(u,1,−w),(v,−w,1)).
+
+The component below the pass containing zero is exactly the open
+three-variable correlation body. Positive definiteness cannot change
+without a zero eigenvalue and the positive definite set is convex.
+The boundary of this component is only the positive semidefinite
+part of the real level. Completing the square gives
+det M=(1−u²)(1−v²)−(w+uv)², so the slow square is its projection.
+The four rank-one points have signs ±1 with uvw=−1.
+
+* Exact section of the six-observation cubic
+
+Use d=(u+v+w,u−v−w,−u−v+w,−u+v−w). Then Σd=0,
+Σd²=4(u²+v²+w²), Σd³=24uvw. Introduce h and put
+
+  y=(−h−d₁,−h−d₂,−h−d₃,−h−d₄,2h,2h).
+
+This is a linear isomorphism onto Σy=0, y₅=y₆ since h=y₅/2
+and the d columns are orthogonal of squared norm four. Expansion gives
+
+  Σy³=12(h³−h(u²+v²+w²)−2uvw).
+
+Thus the projective closure of the critical level is precisely a
+Cayley cubic section of the Segre cubic in =skewness-k3=. The affine
+chart is h=1. The four saddle signs give permutations of (−3,1,1,1)
+for d, hence three plus and three minus entries of magnitude 2 in y.
+They are exactly the four nodes keeping positions 5 and 6 together.
+There are no other singularities: in the affine chart the critical
+equations u=−vw and cyclic leave only those signs on the level. At
+infinity pair products and the sum of squares cannot all vanish
+projectively. The Hessian at (−1,−1,−1) has eigenvalues −2,4,4,
+and even sign changes give the rest.
+
+* What it picks out in conference-noise-metastability
+
+See =papers/summary/THREADS.md= lines 68–89 and the paragraph
+“Fix two binary states” following (7) in the
+[[https://tavisrudd.github.io/math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/read/][conference-noise-metastability reader]].
+With its column sign convention the four nodes label exactly those
+oscillators where states 5 and 6 agree. Switching by state 5 makes
+their principal block J₄−I₄. Its −1 eigenspace is precisely the
+sum-zero d space after identifying the four agreement rows by their
+third plus position. The four rays are −4 times the projections of
+the coordinate vectors. All 15 choices of the equal pair work,
+with six sections per node. No pair is distinguished by the dynamics.
+This identifies the normalized modes, not the raw angle metric.
+
+* Further links to skewness-distribution
+
+On the unit sphere in u,v,w the centered four-sample direction d/2
+has skewness 2Σ(d_i/2)³=6uvw. Thus the angular cubic in F/H is
+exactly one third of that statistic. The most negative values occur
+at the four radial saddle directions by AM–GM.
+
+The K3 model cited in =papers/summary/THREADS.md= lines 104–109
+adds Σy²=0 to the Segre cubic over the complex numbers. The above
+hyperplane cuts it in the curve
+
+  u²+v²+w²=−3h²,   uvw=2h³.
+
+Indeed Σy²=12h²+4Σu² where the last sum runs over u,v,w.
+This is the transposition's fixed locus on that model: the other
+projective eigenspace is the single point [0,0,0,0,1,−1], off the
+quadric. The curve is smooth. In h=1 dependent gradients would
+require the three squares equal to −1, contradicting (uvw)²=4.
+At h=0 precisely one coordinate among u,v,w vanishes and the two
+gradients are independent. On the smooth quadric this divisor has
+type (3,3), hence is connected (disjoint effective components would
+all have to be parallel rulings), and adjunction gives genus four.
+There are no real points. No period identity is implied.
