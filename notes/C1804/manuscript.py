@@ -14,7 +14,7 @@ ROOT = numbering.ROOT
 def link_local_paper(match, site):
     """Link our bibliography titles only when both page title and DOI agree."""
     entry = match[0]
-    title = re.search(r'T\. Rudd, <em>([^<]+)</em>', entry)
+    title = re.search(r'T\.\sRudd, <em>([^<]+)</em>', entry)
     doi = re.search(r'href="(https://doi.org/[^"]+)"', entry)
     if title and doi:
         slug = re.sub('[^a-z0-9]+', '-', title[1].lower()).strip('-')

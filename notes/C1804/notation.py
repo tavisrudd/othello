@@ -18,11 +18,11 @@ def aliases(text):
     yield text[start:].strip()
 
 
-def glossary(labels):
+def glossary(labels, files=('opening.tex', 'symbols.tex', 'later.tex', 'geometry.tex',
+                            'middle-extra.tex', 'six-extra.tex', 'estimates.tex')):
     labels = {**labels, 'paper-start': dict(kind='abstract',number='')}
     text = '\n'.join(Path(__file__).with_name(name).read_text()
-                     for name in ('opening.tex', 'symbols.tex', 'later.tex',
-                                  'geometry.tex', 'middle-extra.tex', 'six-extra.tex', 'estimates.tex'))
+                     for name in files)
     walker = LatexWalker(text, tolerant_parsing=False)
     records = {}
     spellings = set()

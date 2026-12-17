@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><title>M1 reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+for(const width of [375,1440]){
+  const [w,d,q,all]=await load('read/#thm:every-cubic',width);
+  const {claims,nodes}=JSON.parse(q('#sources').textContent);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===36&&all('#paperText .written').length===36,'paper blocks');
+  check(!q('.katex-error'),'paper math');
+  check(new Set(all('#paperText [data-symbol]').map(el=>el.dataset.symbol)).size===JSON.parse(q('#notation').textContent).length,'notation');
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  for(const [i,count] of [1,2,0].entries()){
+    all('#choices button')[i].click();
+    check(all('#model .counted').length===count,'block count '+count);
+  }
+  let n=0;
+  for(const [key,c] of Object.entries(claims)){
+    const statement=d.getElementById(key);
+    statement.querySelector('.jumpbar button').click();
+    check(q('#number').textContent===nodes[key].number,'visual '+key);
+    check(!q('#model img')||q('#model img').src.endsWith('.png'),'plate '+key);
+    statement.querySelector('.jumpbar button:nth-child(2)').click();
+    check(q('#status').textContent.includes(c.coverage.replaceAll('_',' ')),'coverage '+key);
+    q('#record').open=true;
+    check(!q('.katex-error'),'claim math '+key);
+    for(const decl of c.declarations){
+      const item=all('#declarations a').find(a=>a.textContent===decl.name);
+      check(item,'missing '+decl.name);item?.click();
+      check(q('#source').href===decl.url&&q('#signature code').textContent.includes(decl.name),'declaration '+key);
+      n++;
+    }
+    check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'Lean width '+key);
+  }
+  check(n===37,'declaration count');
+  for(const bib of new Set(Object.values(nodes).map(n=>n.bib).filter(Boolean))){
+    const link=all('#paperText [data-ref]').find(a=>a.hash==='#'+bib);
+    if(link){
+      link.click();
+      check(all('#citation .source-context').length===Object.values(nodes).filter(n=>n.bib===bib).length,bib);
+    }
+  }
+  q('button[data-pane=notation]').click();
+  for(const a of all('#sectionList a')){
+    a.click();
+    for(const row of all('#glossary details'))row.open=true;
+    await delay();
+    check(!q('.katex-error'),'glossary '+a.hash);
+  }
+  console.log('READER',width,JSON.stringify(errors.slice(0,6)));
+}
+const [w,d,q,all]=await load('proof/#prop:atomic-lowdim',1200);
+check(q('#model img')?.naturalWidth>0,'guide image');
+check(q('#map .passage')?.hash==='#prop:atomic-lowdim','reader link');
+q('#choices button:last-child').click();
+check(q('#kind').textContent.startsWith('9 '),'guide navigation');
+q('.chapters a').click();await delay();
+check(q('#model .counted'),'return to main proof');
+console.log('M1RESULT',errors.length,JSON.stringify(errors.slice(0,10)));
+document.body.textContent=JSON.stringify(errors);
+</script>

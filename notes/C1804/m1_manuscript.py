@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 import notation
+from manuscript import link_local_paper
 
 ROOT = Path.home() / 'src/math-papers/cubic-stabilization-m1'
 KINDS = {'lem':'lemma', 'thm':'theorem', 'prop':'proposition', 'cor':'corollary',
@@ -184,4 +185,5 @@ def article(dest):
         self_link = info['kind'] in ('equation','lemma','theorem','proposition','corollary')
         assert html.count(f'href="#{key}"') == refs + self_link, key
     symbols = json.dumps(notation.glossary(labels,files=('m1_symbols.tex',)),ensure_ascii=False).replace('</',r'<\/')
+    html = re.sub(r'<li id="bib-[^"]+">.*?</li>', lambda m: link_local_paper(m,dest.parents[2]), html, flags=re.S)
     return html + f'<script id="notation" type="application/json">{symbols}</script>'

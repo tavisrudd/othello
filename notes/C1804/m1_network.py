@@ -1,11 +1,12 @@
 """Published main-paper dependency and declaration indexes. No Lean execution."""
 import json
+from html import unescape
 from pathlib import Path
 import re
 
 from pypdf import PdfReader
 
-ROOT = Path(__file__).resolve().parents[2] / 'papers/cubic-stabilization-m1'
+ROOT = Path.home() / 'src/math-papers/cubic-stabilization-m1'
 VERIFY = ROOT / 'verification'
 PIN = 'eb11f52fdb7a410cdf31eaaf74179f9b0850867f'
 SOURCE = f'https://github.com/tavisrudd/cubic-stabilization-m1/blob/{PIN}/lean/'
@@ -49,7 +50,8 @@ def _node(title, number, page=None, coverage='', detail=''):
                 detail=detail, uses=[], context=[], sources=[])
 
 
-def extract():
+def extract(article):
+    citations = dict(re.findall(r'<li id="bib-([^"]+)">(.*?)</li>',article,re.S))
     graph = _read(VERIFY / 'dependency-graph.dot')
     strengths = dict(re.findall(r'^  "([^"]+)" \[fillcolor="[^"]+", tooltip="([^"]+)"\];$', graph, re.M))
     imports = json.loads(_read(VERIFY / 'imported-sources.json'))['sources']
@@ -76,6 +78,10 @@ def extract():
                 topic = src.split(':')[-1].replace('-', ' ')
                 nodes[src] = _node(f'{ref["citation"]} · {topic}', 'Source',
                                    detail=ref['pinpoint'] + '\n\n' + ref['used'])
+                entry = citations[ref['citation']]
+                nodes[src].update(bib='bib-'+ref['citation'], conventions=ref['conventions'],
+                                  citation=unescape(re.sub('<[^>]+>', '', entry)).strip(),
+                                  urls=re.findall(r'href="(https://[^"]+)"', entry))
             elif src in bundles:
                 nodes[src] = _node('Fano matrices', 'Evidence', detail=bundles[src]['role'])
             else:
@@ -118,11 +124,11 @@ SCOPES = {
 }
 
 
-def claims():
+def claims(nodes):
     manifest = json.loads(_read(ROOT / 'lean/verification/claims.json'))
     rows = {r['manuscript_label']: r for r in manifest['claims']}
     selected = {}
-    for label, node in extract().items():
+    for label, node in nodes.items():
         if not node['coverage']:
             continue
         row = rows[label]
