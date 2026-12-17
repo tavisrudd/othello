@@ -112,3 +112,124 @@ Continue to θ=π/2. At s=t=0 the increment is exactly
 this closed segment persists. Collapse the remaining O(s) offsets
 inside the strictly lower neighbourhood of synchrony. This proves
 both upper bounds in the full weighted phase space.
+
+* Finite simple graphs — controlling individual excursions
+
+There exist sequences of unweighted simple graphs with this same
+asymptotic for E_n=−n⁻² Σ_edges cos(θ_i−θ_j), even for paths that
+move every vertex independently. Here n is allowed to grow as fast
+as necessary. The claim is existential, without a uniform size bound.
+
+For each fixed sufficiently small s,t approximate the masses rationally
+(keep all positive) and construct seven cliques of those proportions.
+Use biregular links between adjacent corners, none between opposites,
+with block densities tending to P and centered block operator norms
+o(n). Concretely split each clique into rings of equal size g according
+to the common denominator. Between each pair of rings in different
+cliques use all shifts in the same subset of Z/g for that clique pair.
+Independent Bernoulli(P_ij) membership of shifts gives a choice with
+all Fourier sums after centering O(√(g log g)), by Hoeffding on real
+and imaginary parts and a union bound over frequencies and pairs.
+Frequency zero controls the density error. The other eigenvalues of
+the circulant give the singular values in modulus. Replication across
+rings multiplies the norm by the geometric mean of the two ring counts,
+so the norm divided by n tends to zero. The normalized minimum degree
+therefore approaches the macro degree and hence tends to μ0 diagonally.
+
+Biregularity lifts every macro equilibrium exactly. For fixed s,t the
+starting minimum continues by invertibility modulo rotation. Choose
+approximations diagonally so the energy on the whole macro torus changes
+by o(D), the continued start stays strictly inside the cylinder and its
+straight connection to the old start costs o(D). Require also C² error
+o(1) after the cylinder scaling and recentering at the continued start.
+These are finitely many open tolerances at each fixed pair of parameters.
+The preceding upper path lifts. The closed cylinder argument in the
+macro variables persists, including positivity near its new minimum.
+
+For arbitrary vertex phases let each clique mean phasor be l_i exp(iψ_i),
+v_i=1−l_i². As long as ψ lies in the macro cylinder and l_i≥1/2,
+the excess above the graph's coherent energy at ψ is bounded below by
+
+  Σ_i m_i² v_i/2 − O(s) Σ_i v_i − o(1) Σ_i v_i ≥ c Σ_i v_i.
+
+Indeed the first term is the exact clique loss. Constant link blocks
+cost at worst O(s) times the variances because adjacent mean angles
+are within O(s) of quadrature and 1−l_i l_j≤v_i+v_j. For the centered
+blocks both sums vanish along rows and columns, so only products of
+centered phasors survive. Their norms are √(n_i v_i), giving the last
+error by the operator bound. Thus if any l_i reaches 1/2 first the
+path has already paid a fixed cost. Otherwise the mean angles supply
+a continuous projection until cylinder exit. This excludes even
+incoherent shortcuts. No claim here about noisy graph dynamics.
+
+* Weak noise — a local exit law in the crossover window
+
+There is a dynamical consequence on the weighted model. Use the coordinates
+(v,r) above and the reversible diffusion with drift −G∇E and covariance
+2εG per unit time for a constant positive definite symmetric mobility G.
+The argument permits G tending to a positive definite limit G0, including
+the quotient of constant mass-weighted mobility. Set ε=κD for fixed κ>0
+(here κ denotes temperature ratio, unrelated to Appendix A's link parameter).
+
+Fix a smooth bounded slow domain Ω containing zero, for example P<3H.
+Kill on exit from (X,Y) in Ω, |z|<s², |r−h|<δ for small fixed δ.
+Start in the Gibbs law conditioned on this tube. Then the exit time
+divided by L²/D = 1/(a*² s² t) converges in distribution to the exit
+time from Ω of the two-dimensional reversible diffusion with
+
+  potential V=A X²+B Y²−K X²Y², temperature κ,
+  mobility S=G0_ss−G0_sf G0_ff⁻¹ G0_fs,
+
+started with density proportional to exp(−V/κ) on Ω. Blocks s,f denote
+the first two and remaining four coordinates. This concerns first exit
+from a specified shrinking neighbourhood. It does not identify the
+subsequent synchronization time or a mean-time prefactor.
+
+Proof. In scaled coordinates the Jacobian is constant. The weights
+exp(−increment/(κD)) converge locally to exp(−F/κ), dominated on the
+tube by a constant times exp(−c(|Z|²+|R|²)). Indeed |v|=O(s²),
+the x,y quadratic terms stay bounded after scaling, the mixed z
+quadratics are O((√t+s/√t)|Z|), and xyz contributes O(|Z|).
+For terms with at least two z factors the extra cubic and quartic
+are absorbed in the positive z² coefficient since |v|≤const s².
+For the rest use |x|+|y|=O(L) in the Taylor error bounds.
+Breathing convexity supplies the R estimate. Integrating out Z,R
+leaves a constant times exp(−V/κ).
+
+For λ>0 the discounted expected occupation of 1 before scaled exit
+minimizes the zero-boundary Dirichlet functional with integrand
+
+  κ (L∇phys u)ᵀG(L∇phys u) + λu² − 2u
+
+against those weights (the killed generator in divergence form).
+It lies in [0,1/λ] by truncation. Comparison with zero bounds the
+gradient integral. In scaled variables, writing Bv=Dh, the last three
+components of L∇phys are (L/N)∇_R u, and the first three are
+
+  (u_X,u_Y,(L/M)u_Z) − Bvᵀ (L/N)∇_R u.
+
+On each bounded fast box the weights are uniformly positive, Bv=O(s),
+and L/N,L/M diverge. Weak H¹ compactness and a diagonal subsequence
+therefore give a limit depending only on X,Y, with zero slow trace.
+The slow physical components after multiplication by L converge weakly
+to its gradient. Minimizing over all other components gives the lower
+bound with S by weak lower semicontinuity on boxes then exhaustion.
+The bounded zeroth order terms pass by local compactness and the
+Gaussian bound.
+
+For the reverse inequality take a smooth compactly supported slow test
+function u and add the corrector
+
+  − ((z,r)/L)ᵀ G0_ff⁻¹ G0_fs ∇u.
+
+On compact scaled sets this vanishes in value since h=O(s|v|).
+Its scaled physical fast derivatives attain the minimizing components.
+Cut off the corrected test smoothly in the outer halves of the fast
+radii. At the z cutoff |Z|≥1/(2t), so the scaled cutoff derivative
+O(1/√t) costs vanishing energy. At the breathing cutoff |R|≥δ/(2N)
+the derivative is O(L). The corrector and its slow derivative are
+bounded by const·(1+|Z|+|R|) throughout. Gaussian domination thus
+gives the matching functional, extended by density to H¹₀(Ω).
+Uniqueness identifies the limiting minimizer. Averaging it under
+the normalized weights gives convergence of (1−E exp(−λτ))/λ
+for each λ>0, with τ the scaled exit time, proving the law.
