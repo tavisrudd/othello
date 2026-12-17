@@ -92,3 +92,7 @@
 #map .citation{font-style:italic;color:var(--muted);font-size:.93em}
 #map summary{cursor:pointer;color:var(--blue);margin-top:.8em}
 #map details{font-size:.92em}
+#record{margin-top:.55em;max-width:76ch}
+#record summary{cursor:pointer;color:var(--blue)}
+#record small{margin-top:1.2em}
+#record p{font-size:.92em}

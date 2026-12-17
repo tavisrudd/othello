@@ -64,6 +64,7 @@ def extract():
         ordered = dict.fromkeys([prefix + name for name in first] + row['declarations'])
         if ordered.keys() != set(row['declarations']):
             raise ValueError(f'Review featured declarations for {label}')
-        result[label] = dict(coverage=coverage, scope=scope,
+        record = {k: row[k] for k in ('objects', 'hypotheses', 'conclusion', 'cautions')}
+        result[label] = dict(coverage=coverage, scope=scope, record=record,
                              declarations=[found[n] for n in ordered])
     return result

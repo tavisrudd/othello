@@ -200,6 +200,11 @@ function show(which){
   $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
   $('status').textContent=node.number+' · '+claim.coverage;
   $('scope').textContent=claim.scope;
+  const record=$('record').querySelector('div');
+  record.replaceChildren();
+  for(const [heading,text] of Object.entries(claim.record)){
+    record.append(element('small',heading),element('p',text));
+  }
   $('return').href=url(chapter);
   $('indexLink').href=url('node/'+key);
   $('text').replaceChildren();
