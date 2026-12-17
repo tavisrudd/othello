@@ -1,0 +1,134 @@
+#+title: C1804 | Independent source oracle for cycle-power-cusps
+#+date: 2026-12-17
+
+* Baseline
+:PROPERTIES:
+:ID: org:01a28616-ee57-73f4-9fe9-ba8a00907bf9
+:ADDED: [2026-12-17 Thu 15:19]
+:END:
+
+Directed source check, prepared before seeing the pilot output.
+Use one-based lines of =papers/cycle-power-cusps/main.tex= and
+=visual_proof/guide.tex= and physical PDF pages. The paper has
+nine pages. The guide has a cover and five plates. Check the
+files offline with =sha256sum main.{tex,pdf} visual_proof/guide.{tex,pdf}=
+from the paper directory, in that order.
+
+#+begin_example
+b8150612d3bf0624225de487c9dbf28c198b098c5fc45e68462617e82cafb177
+1064fbdc876be676aacabea6687d6867149f345a2f36ea890745a6556bd46de8
+6333a8f33f1e233380ac352aaaaa236dbf460fb75fb1646ad9c3656194989ba8
+c697e06c34b6f47a98a8a80df8fcd3afe9a9d29004334cf810394ed0f7d2c564
+#+end_example
+
+* Navigation and proof ownership
+:PROPERTIES:
+:ID: org:01a28616-ee57-73f4-9fe9-ba8947bfcc1b
+:ADDED: [2026-12-17 Thu 15:19]
+:END:
+
+For each row follow the statement link, then the proof link if
+applicable. Compare both ends of the text with the listed spans.
+An equation jump should reach its display. Page numbers below
+are from the PDF. Section headings have no authored labels.
+
+| Label | Display | Statement lines | Page | Argument lines | Pages |
+|-------+---------+-----------------+------+----------------+-------|
+| thm:cusp | Theorem 1.1 | 38–55 | 1 | 143–149 | 3 |
+| thm:sample | Theorem 1.2 | 61–69 | 1 | 384–394 | 7 |
+| eq:grid | (1) | 93–95 | 2 | | |
+| eq:reciprocal | (2) | 112–114 | 2 | | |
+| thm:farey | Theorem 2.1 | 132–142 | 3 | 151–367 | 3–6 |
+| lem:sample | Lemma 3.1 | 372–377 | 6 | 378–383 | 6–7 |
+| thm:profile | Theorem 4.1 | 418–425 | 7 | 426–461 | 8 |
+
+- There are five numbered results and four explicit proof
+  environments. The Farey argument opens with “Apply (1)”,
+  includes §§2.1, 2.2, 2.3 and closes with “This proves
+  Theorem 2.1.” The intervening deduction just after its
+  statement belongs to 1.1. The sign and explicit constant
+  for 1.1 are justified during the argument for 2.1 (339).
+  The use of 1.1's notation in 2.1 is not a circular proof.
+- For 1.1 keep both signs, the factor \(c^2\), the
+  \(O_{a,c}(x^{s+1})\) remainder and the definitions of P, B,
+  \(M_z,C_\delta\). For 2.1 require \(pc-ab=\sigma\) and
+  all \(N\ge0\), including the coefficient ratio. The even
+  expansion along neighbours is stronger than the squeezed
+  statement for all x.
+- Lemma 3.1 concerns every monotone parameter, \(r>2,m\ge2\)
+  and a *greatest* element of a preorder. Its closing tag is
+  on the last prose line. Theorem 1.2 uses that lemma and 2.1.
+  The optimal grid and strict improvement claims are eventual.
+  Preserve \(cp\equiv-1\bmod a\) and relative \(O(p^{-2})\).
+  The minimum-budget and open-circle comments at 395–399 are
+  outside both proofs.
+- Lines 401–412 concern the reciprocal and Dini derivatives.
+  They precede §4.1 “Small support”, which shares its number
+  with Theorem 4.1. Distinguish their destinations. The uniform
+  large-q theorem is separate from the fixed-base cusp expansion.
+  Lines 462–465 are a consequence and a limitation. Neither
+  the AI disclosure on p.8 nor the references on p.9 are proofs.
+- Check internal reference targets by source line, including
+  repeated references on one line.
+
+| Target | Lines |
+|--------+-------|
+| thm:cusp | 62, 133, 143, 339 |
+| thm:sample | 384 |
+| thm:farey | 367, 386 |
+| eq:grid | 151, 442 twice |
+| eq:reciprocal | 402 |
+
+Theorem 1.2 at line 92 refers to the *external* BPT theorem.
+Theorem 2 at 115 is external GM. Bibliography order is BPT,
+DBBZ, GM, I, II (469–481). Citation occurrence lines by key
+are BPT 92/122, DBBZ 128/371, GM 115/415, I 124, II 106/125/415/431.
+Test that a single I does not jump to II. Preserve locators.
+
+* Semantic probes for notation
+:PROPERTIES:
+:ID: org:01a28616-ee57-73f4-9fe9-ba8841d783ce
+:ADDED: [2026-12-17 Thu 15:19]
+:END:
+
+Apply these probes where tokens are interactive. Missing coverage
+and wrong resolution should be reported separately. Check a
+preview from a different section as well as the inline token.
+
+| Location | Expected interpretation | Confusion to reject |
+|----------+-------------------------+---------------------|
+| 29–32, 57–60, 373 | discrete cutoff strictly below b, closed circle at most c/a or 1/r | a single shared strictness |
+| 40, 64, 402 | signed cusp exponent, sampling fixes left sign, reciprocal uses \(\delta=-\tau/a\) | one sign throughout |
+| 49–53, 266–270 | P periodic polynomial, \(P_j\) Fourier coefficient, B positive integral, \(M_z\) sine integral | graph numerator p or Bernoulli polynomial |
+| 134, 153, 173, 419 | D Farey scale, \(L_D\) finite product, L limiting product, \(D_0\) periodic series | \(D_0\) as D at index zero |
+| 155–169, 375 | \(z_j,z'_j\) two ends, \(u_j,v_j\) offsets, \(u_m(r)\) extremal fraction | extending the moving floors indefinitely |
+| 179–185, 270 | H logarithmic function, \(H_y\) centered difference, \(H_*\) normalized lost mass | one H throughout |
+| 197, 246 | \(\mathcal B_m\) Bernoulli polynomial, \(E_j\) endpoint expansion coefficient | B or fraction graph |
+| 270, 291, 373 | r transform argument then circle ratio | r as ratio in the convolution |
+| 296, 327, 402 | \(h_0\) leading series coefficient, then \(h_0=c/a\) | carrying the coefficient into §4 |
+| 311–319, 422 | \(T_\lambda,T_\nu\) continued integral functionals, T graph theta | matching bare T in these subscripts |
+| 112–114 | The theta in (2) uses the complement of E | losing the overbar during rendering |
+| 106, 434, 442 | R inverse modulo a, \(R_n\) shifted product | same R for both |
+| 411, 419 | \(G_\delta\) topological class, braces in \(V(t)\) denote fractional part | cusp sign in the Dini paragraph |
+
+* Plate links
+:PROPERTIES:
+:ID: org:01a28616-ee56-717d-a58b-8b112a6cb215
+:ADDED: [2026-12-17 Thu 15:19]
+:END:
+
+The following are content anchors for navigation inferred from
+the guide, not new proof dependencies. Accept equivalent links to
+the relevant argument. The cover is physical page 1.
+
+| Plate | PDF page | Guide lines | Main paper destinations and checks |
+|-------+----------+-------------+------------------------------------|
+| 1 Boundary | 2 | 81–111 | 29–32, 57–60, 373–383 and 395–399. Closed radius 2/5 on five points gives the complete graph. Contrast strict pentagon. |
+| 2 Zeros | 3 | 113–152 | (1), Theorem 2.1, 151–176. Left 12/5, right 13/5. Paired 2/5 and 3/5, unpaired 1 and 4/5 or 6/5. |
+| 3 Fourier transform | 4 | 154–196 | §2.2, especially 266–303. \(H_*\) gives lost mass for the shifted window, \(\widehat L\) uses \(\lvert r\rvert\) near zero. |
+| 4 Cusp | 5 | 197–238 | 2.1 then 143–149 then 1.1. The divided differences diverge from the left and vanish from the right. |
+| 5 Finite sampling | 6 | 240–278 | Lemma 3.1, 384–394 and 1.2. At m=16 the grid uses 12 points and b=5. |
+
+No dedicated plate proves the all-orders cancellations, the
+coefficient ratio, the Dini claim or the small-support profile.
+A related illustration should not be advertised as their proof.
