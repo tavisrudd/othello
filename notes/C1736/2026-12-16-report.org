@@ -1,0 +1,124 @@
+#+title: sym5-fano-family · Four affine inertia actions · 16 December 2026
+
+* Exact comparison
+:PROPERTIES:
+:ID: org:01a281a0-a668-75e2-9430-9e5396909485
+:ADDED: [2026-12-16 Wed 18:31]
+:END:
+
+Theorem 1.1, thm:cofinite/inertia, sym5_fano_family.tex:1257–1261
+at f4125de70, TeX SHA-256
+c9d8fd42f324985ab937f1f5bdb9186e033a19bacf690e70f541819ede272d13.
+No manuscript, mirror or release changes.
+
+- Module TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.QuinticInertia,
+  declaration TavisRudd.Papers.Sym5FanoFamily.QuinticInertia.linear.
+  For a transvection on the underlying plane choose e₂ off its fixed
+  line and e₁ its displacement. The displacement operator squares
+  to zero, so this gives the upper unit matrix. Its determinant is
+  one. Supply this action on fivefold products with nonzero pure
+  e₁ product in a six-dimensional space over the prime field.
+  The fifth difference at the pure e₂ product is 120 times that
+  nonzero product. The sixth vanishes there. The full chain proves
+  global sixth-power vanishing, nonidentity and kernel size p.
+- Module TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.AffineInertia,
+  declarations TavisRudd.Papers.Sym5FanoFamily.AffineInertia.order
+  and TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed.
+  The augmented difference sends (x,t) to (Nx+tb,0). The seventh
+  power is zero, including when p=7. The p-th power of identity plus
+  the difference is identity. Evaluating a putative affine identity
+  at zero eliminates b and contradicts nonidentity of the linear part.
+  A fixed point identifies the entire fixed set with the kernel by
+  translation. These arguments do not require generation by products.
+- Module TavisRudd.Papers.Sym5FanoFamily.PaperFacing.FourInertia,
+  declaration TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds.
+  Separate inputs at each of four indices, common target of size p⁶.
+  For arbitrary translations each map has exact order p and fixes
+  zero or p points. This is a fragment. The geometric identifications,
+  connected cover, ramification, genus and Faltings argument are external.
+
+* Review and evidence
+:PROPERTIES:
+:ID: org:01a281a0-a668-75e2-9430-9e52220f4a8e
+:ADDED: [2026-12-16 Wed 18:31]
+:END:
+
+Proof commit cfd6ed75e. Verified gpt-6.3-astra in turn_context
+and the three paths in session_meta. Reviews were source reads.
+- Sol 01a28168-8e32-7212-8a06-756c18b549dc wrote the linear lemma,
+  checked the affine lift, terminal and eight-module closure prose.
+  Terra 01a28168-a186-7f83-b3aa-2825c3aeed86 prepared the comparison
+  and independently checked all three proofs. Both accepted the
+  frozen sources with SHA prefixes 101e3ca3, 620b0e4e, 050df05b.
+  Removed one unused simp argument in the affine proof (3c98d501)
+  and rebuilt before the cold read.
+- Fresh cold journal review 01a28173-306c-78e2-901f-578de5c61a3f
+  found the local input significant at seven, confirmed the hypotheses,
+  proof and scope, and recommended acceptance with one minor repair.
+  Added the nonzero pure product hypothesis to the opening README
+  comparison. Directed recheck accepted f4125de70.
+- Guarded runs under 20261217 UTC. The quintic built in 003313-282bc204.
+  The attempted exponent rewrite also changed the field. Replaced
+  it with monotonicity of power vanishing. Runs 003931-c7c94575 and
+  004058-20c8ca4f passed. Interface and audit 004211-2c5c6b8d passed
+  including aggregate trace. The 137 old types and individual axiom
+  lists compare identically. The four added declarations use only
+  propext, Classical.choice and Quot.sound. Earlier three rows retain
+  all four digests. Both comparison modes, 42 tests and all four
+  reviewer views passed.
+
+* Clean replay
+:PROPERTIES:
+:ID: org:01a281a0-a668-75e2-9430-9e5184a8c92c
+:ADDED: [2026-12-16 Wed 18:31]
+:END:
+
+The direct Mathlib clone in 004337-f927ce6d was slow enough to block
+other work. Interrupted that owned queue during the dependency fetch.
+Used a separate git archive of f4125de7065e5d24b1d0f914ebed1ab7e2b3af0a
+with just papers/sym5-fano-family/{lean,sym5_fano_family.tex}. For each
+of the nine manifest URLs, used git clone --local --no-hardlinks
+--no-checkout with a command-local URL rewrite to the pinned source
+repository, then git switch --detach at the manifest revision. Verified
+the URLs, exact HEADs, clean source trees and absence of build outputs.
+No project or dependency build artifact copied. Run 012108-26fce102
+passed cache restoration, both builds, aggregate trace and both audit
+modes with 141 declarations, four fragments, all 42 tests and all four
+reviewer views. From the repository root with paper set to the extracted
+paper directory and run to the reported queue directory, the commands are
+
+#+begin_src bash
+ns=TavisRudd.Papers.Sym5FanoFamily
+lean/scripts/lean-build-queue.py build --lean-root "$paper/lean" \
+  --cores 20-23 --profile single --threads 1 --foreground 3600 \
+  --error-lines 8 --cache-mode require "$ns.PaperInterface" "$ns.Verification.AxiomAudit"
+logs=("$run"/logs/"$ns.Verification.AxiomAudit.quiet"/*/*/stdout.log)
+test "${#logs[@]}" -eq 1 && make -C "$paper/lean" formal formal-audit AXIOM_LOG="${logs[0]}"
+for key in thm:cofinite thm:division-degree thm:cofinite/saturation thm:cofinite/inertia
+do python3 -B "$paper/lean/verification/review_claim.py" "$key" --types
+done
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a281a0-a668-75e2-9430-9e50c9b641b5
+:ADDED: [2026-12-16 Wed 18:31]
+:END:
+
+- ej. The fixed-point alternative above determines the exact
+  permutation index without a ramification assumption. Order p implies
+  every moving cycle has length p. With f fixed points the index is
+  (p⁶−f)(p−1)/p. Losing the entire fixed line increases the index
+  by exactly p−1. This deduction and the next inequality are on paper
+  only. The Lean coverage stops before counting cycles.
+- tt. How many such fibres does the genus argument really need?
+  Even three contributions give
+  3(p⁵−1)(p−1)−2p⁶ = (p−3)p⁵−3(p−1) > 0 for p ≥ 7.
+  Two cannot suffice by this estimate, even with f=0 at both.
+  Thus the fourth is surplus for this lower bound, although the
+  formal statement independently handles all four. At p=7 the
+  seventh power already vanishes, resolving the endpoint.
+- No further mystery within the selected fragment. The passage to
+  cycles, the geometric comparisons and global finiteness remain
+  outside its scope. Discovery track reviewed. These are direct
+  consequences of the requested index calculation.
