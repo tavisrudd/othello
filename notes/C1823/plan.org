@@ -65,3 +65,15 @@ count and generic header prefix. Verified the 16-sheet outline,
 links, table, rebuild, headers and changed regions in colour and
 grayscale. Pixel comparison against the reviewed copy checked
 unchanged regions. Updated Downloads.
+
+Opening revision. Tavis supplied the June and weeks-long timelines.
+A prologue and clock comparison precede the technical sections.
+For seven ordered moves multiply 993·992·961·900·812·703·537.
+The last bound subtracts six vertices and at most 15·30 blocked
+points from 993. The 71-residue comparison uses C1737/join.org,
+including 28 minima selected from 458752 choices. All clock times
+divide counts by a hypothetical billion tests per second, with
+365.25 days per year. These are not measured speedups.
+Checked the three opening sheets in colour and grayscale and
+verified the other fifteen match the reviewed renders. Navigation,
+independent build comparison and Downloads copy passed.

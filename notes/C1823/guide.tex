@@ -120,9 +120,9 @@
 \vspace{13pt}
 {\sizeat{17}{21}The projective cap game and the\\Bloch--Kato rank conjecture\par}
 \vspace{22pt}
-{\sizeat{13}{16}\textcolor{blue}{The game.} Does the second player win on every $\mathrm{PG}(2,q)$ with odd $q$? At order 31 we found a winning strategy for the first player.\par}
+{\sizeat{13}{16}We've been working hard on the cap game since June. We finally disproved the odd-plane conjecture. Finding a rule that tells us who wins on the next board still feels impossible.\par}
 \vspace{12pt}
-{\sizeat{13}{16}\textcolor{blue}{Bloch--Kato.} A double zero predicts a Selmer group of rank two for a symmetric fifth power. We proved it at 7. Can we rule out a third independent class at 29?\par}
+{\sizeat{13}{16}After weeks of hard work on a case of Bloch--Kato, we're getting the same feeling. We keep cutting the search down by enormous factors. What remains still feels infinite.\par}
 \vspace{11pt}\mono{Tavis Rudd / December 2026}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
@@ -133,12 +133,74 @@
 \node[secondary] at (10.53,.83){every prime};
 \end{tikzpicture}\par\vspace{15pt}
 \begin{minipage}{.93\linewidth}\raggedright
-{\sizeat{12}{15}\argumentlabel{illustration}\quad Don Quixote faces two windmills. The same five-point pattern gives us a winning opening in the game and a way to cancel prime contributions in the arithmetic.\par}
+{\sizeat{12}{15}\argumentlabel{illustration}\quad Don Quixote and the two windmills. One demands an answer to every move. The other demands an answer that works at every prime.\par}
 \vspace{10pt}
 \captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. The linked paper establishes the rank at 7 and a lower bound at 29.}
 \end{minipage}
 \end{minipage}
 \vfill\repo
+
+\newpage
+\pdfbookmark[1]{Why the second search feels familiar}{prologue}
+\vspace*{\fill}
+{\color{blue}\ttfamily\sizeat{16}{20}WHY THESE TWO PROBLEMS BELONG TOGETHER}\hfill\argumentlabel{local argument}\par\vspace{12pt}
+\roadtitle{Why does Bloch--Kato feel like the cap game?}
+\resultrow{1}{Since June}{In the cap game we take turns choosing points, with no three on a line. Whoever moves last wins. We were trying to prove that on every odd-order plane the second player could always find an answer.}
+\resultrow{3}{In November}{On the board of order 31 we found five points that made the second player's job look hopeless. We ruled out 27 replies. That left 676. Just one good reply would have saved the second player against that opening. We had to beat them all.}
+\resultrow{9}{Weeks later}{In a different corner of mathematics, an $L$-function has a double zero. Bloch--Kato predicts that a space of arithmetic classes has dimension two. We found two. To rule out a third in the 29-adic space, we tried building relations among prime ideals. Again and again, one more prime spoiled the answer.}
+\resultrow{10}{The surprise}{We went back to the game looking for a way to organize the search. We found something more specific. The very rotation that permutes five points on a conic also permutes directions on an elliptic curve's torsion plane.}
+\roadend{0}{The game let us choose a different reply to each move. In the arithmetic, the same answer must work everywhere. To see why we needed a new idea, put both searches on a clock.}
+
+\newpage
+\pdfbookmark[1]{What a billion tests a second buys}{scale}
+\mono{THE SCALE OF THE TWO SEARCHES}\hfill\sectionnav{0}\par\vspace{12pt}
+{\sizeat{25}{29}Imagine checking a billion possibilities every second\par}
+\vspace{7pt}
+{\sizeat{13}{16}Let the machine run day and night. Give it a whole game history or a whole arithmetic candidate to check in one nanosecond.\par}
+\vspace{12pt}\hr\vspace{12pt}
+{\color{blue}\sizeat{17}{20}How long would a literal enumeration take?}\hfill\argumentlabel{local argument}\par
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=1cm,line cap=round,>=Stealth]
+\foreach \x/\lab in {0/{1 second},3/{17 minutes},6/{12 days},9/{32 years},12/{32,000 years},15/{32 million years},18/{32 billion years}}{
+\draw[secondary!32] (\x,.4)--(\x,3.76);
+\node[secondary,font=\sizeat{9.5}{11.5}] at (\x,.03){\lab};}
+\foreach \y/\what/\last/\time in {3.34/{Four moves}/2.9304/{14 minutes},2.14/{Seven moves}/11.4169/{over 8,200 years},.94/{One prime}/16.9176/{2.6 billion years}}{
+\node[anchor=east] at (-.42,\y){\what};
+\ifdim\y pt>1pt
+\draw[blue,line width=2.6pt] (0,\y)--(\last,\y);
+\fill[blue] (\last,\y) circle(3.3pt);
+\else
+\draw[red,line width=2.6pt] (0,\y)--(\last,\y);
+\fill[red] (\last-.105,\y-.095) rectangle (\last+.105,\y+.095);
+\fi
+\node[anchor=west] at (\last+.18,\y){\time};}
+\end{tikzpicture}
+\end{center}
+\captionline{Logarithmic scale. Each step to the right multiplies time by 1,000. These are counts divided by an imagined rate, not measured runtimes or lower bounds on the best algorithms.}
+\vspace{14pt}
+\begin{panel}
+\sub{The game. Almost a trillion to one}{local argument}
+The board of order 31 has $31^2+31+1=993$ points. Count the choices on each of the first four turns and multiply.
+\[
+  993\times992\times961\times900=851{,}974{,}934{,}400.
+\]
+ Every one of those ordered openings can be mapped to \emph{one} standard frame.
+\gap
+Even the first seven moves give more than $2.6\cdot10^{20}$ histories. Multiply the four-move count by 812 fifths, 703 sixths and at least 537 sevenths. A six-point arc has only 15 secants, each blocking at most 30 further points.
+\gap
+For our chosen fifth, \textbf{23 target positions} supplied replies to \textbf{all 703 sixths}. We still had to prove those targets lose.
+\end{panel}\hfill
+\begin{panel}
+\sub{The arithmetic. One linear solve}{local argument}
+In one search, each of 14 coefficients could take 71 residues. Just to impose the condition at one chosen place over 71, a full scan would test $71^{14}$ vectors. The condition gives 14 linear equations. We proved their matrix invertible. \textbf{One linear solve} gives the unique vector.
+\gap
+We then had two integer choices for each coefficient. For each of 28 targets we screened $2^{14}$ possibilities before the costly norm calculation. That left \textbf{28 exact norms} for \textbf{458,752 choices}.
+\gap
+We got the local conditions we wanted. Every one of those 28 inputs still had an obstruction elsewhere.
+\end{panel}
+\vfill\hr\vspace{10pt}
+{\centering\sizeat{13}{16}\bfseries We could skip almost the entire search and still be one bad move or one bad prime away from failure.\par}
+\vspace{15pt}\repo\hfill\hyperlink{section1.1}{\mono{BEGIN WITH THE GAME}}
 
 \sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}{local argument}
 \roadtitle{We tried to find a reply for the second player.\\At order 31 we found a way to beat every reply.}
