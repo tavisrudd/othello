@@ -7,6 +7,7 @@ The source uses Unicode mathematics. Matrices and tables become TeX displays.
 """
 from hashlib import sha256
 from html import unescape
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -16,6 +17,7 @@ from xml.etree import ElementTree as ET
 
 SOURCE = '3586c86b31a5d14bf763534a8016237c02320aa9b9b6b19ef9e97d0583661d82'
 COUNTS = [2, 2, 3, 2, 3, 6, 3, 3, 2]
+PAIRS = [''.join(p) for p in combinations('01234', 2)]
 
 # Walk only the printed columns. Preserve the determinant comparisons, which
 # the source displays instead of the two user-selectable figures in print.
@@ -29,7 +31,7 @@ COLLECT = r"""
     all(copy,'br').forEach(br=>br.replaceWith(' '));
     return copy.textContent.replace(/\s+/gu,' ').trim();
   }
-  const result=all(document,'.atlas .plate').map(p=>{
+  function plate(p){
     const number=Number(text(p.querySelector('.label')).split('/')[1]);
     const title=text(p.querySelector('h1')),blocks=[];
     let column=0;
@@ -61,7 +63,17 @@ COLLECT = r"""
     column=0;
     add('closing',text(p.querySelector('.take')));
     return {number,title,blocks};
-  });
+  }
+  const pages=all(document,'.atlas .plate'),result=pages.map(plate);
+  const eighth=pages[7],states={};
+  // Each click replaces the graph. Look up the live vertex for every state.
+  const vertices=()=>all(eighth,'#cp-petersen g[data-pair]');
+  for(const pair of vertices().map(g=>g.dataset.pair).sort()){
+    const vertex=vertices().find(g=>g.dataset.pair===pair);
+    vertex.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    states[pair]=plate(eighth).blocks;
+  }
+  result[7].states=states;
   document.body.replaceChildren(document.createTextNode(JSON.stringify(result)));
 })();
 </script>
@@ -118,7 +130,7 @@ def _diagram(svg):
             raise ValueError('Nonlocal or interactive SVG')
         if 'style' in node.attrib and node.get('style') != 'fill:'+node.get('fill', ''):
             raise ValueError('Unexpected SVG style')
-    svg = re.sub(r' (?:style|data-point|data-pair|class)="[^"]*"', '', svg)
+    svg = re.sub(r' (?:style|data-point|class)="[^"]*"', '', svg)
     svg = re.sub(r' (stroke|fill)="([^"]+)"',
                  lambda m: f' {m[1]}="{PAINT[m[2].lower()]}"', svg)
     return svg.replace('<svg ', '<svg font-family="STIX Two Text, serif" ', 1)
@@ -145,8 +157,40 @@ def _display(block):
     return r'\['+prefix+begin+body+end+r'\]'
 
 
+def _format(blocks, number, count):
+    if sum(b['kind'] == 'diagram' for b in blocks) != count:
+        raise ValueError(f'Diagram count on plate {number}')
+    for b in blocks:
+        if b['kind'] == 'diagram':
+            b['value'] = _diagram(b['value'])
+        elif b['kind'] in ('matrix', 'table'):
+            b['value'] = _display(b)
+            b['kind'] = 'prose'
+        elif b['kind'] == 'legend':
+            marks = ['■', '◯', 'small dot', 'large dot', '◆']
+            b['value'] = ' · '.join(f'{m} {s}' for m, s in zip(marks, b['value'], strict=True))
+            b['kind'] = 'caption'
+        if not b['value'] or (b['kind'] == 'heading' and not b.get('evidence')):
+            raise ValueError(f'Missing block content on plate {number}')
+
+
+def _check_states(page):
+    # JSON.stringify puts integer-like keys ahead of pairs starting with zero.
+    states = page['states'] = dict(sorted(page['states'].items()))
+    if list(states) != PAIRS or states['01'] != page['blocks']:
+        raise ValueError('Check matching pairs and initial selection')
+    for pair, blocks in states.items():
+        graph = [b['value'] for b in blocks if b['kind'] == 'diagram'][2]
+        vertices = sorted(e.get('data-pair') for e in ET.fromstring(graph).iter()
+                          if 'data-pair' in e.attrib)
+        neighbors = ', '.join(k for k in PAIRS if set(k).isdisjoint(pair))
+        prefix = f'Pair {pair} meets {neighbors}.'
+        if vertices != PAIRS or not any(b['value'].startswith(prefix) for b in blocks):
+            raise ValueError(f'Check Petersen graph for pair {pair}')
+
+
 def extract(source: Path) -> list[dict]:
-    """Use the initial printed state, excluding the unnumbered cover."""
+    """Return the print state and, on plate 8, states[pair] for each graph vertex."""
     path = source if source.is_dir() else source.parent
     data = (path / 'interactive.html').read_bytes()
     if sha256(data).hexdigest() != SOURCE:
@@ -155,19 +199,8 @@ def extract(source: Path) -> list[dict]:
     if [p['number'] for p in plates] != list(range(1, 10)):
         raise ValueError('Check Clebsch plate order')
     for p, count in zip(plates, COUNTS):
-        blocks = p['blocks']
-        if sum(b['kind'] == 'diagram' for b in blocks) != count:
-            raise ValueError(f"Diagram count on plate {p['number']}")
-        for b in blocks:
-            if b['kind'] == 'diagram':
-                b['value'] = _diagram(b['value'])
-            elif b['kind'] in ('matrix', 'table'):
-                b['value'] = _display(b)
-                b['kind'] = 'prose'
-            elif b['kind'] == 'legend':
-                marks = ['■', '◯', 'small dot', 'large dot', '◆']
-                b['value'] = ' · '.join(f'{m} {s}' for m, s in zip(marks, b['value'], strict=True))
-                b['kind'] = 'caption'
-            if not b['value'] or (b['kind'] == 'heading' and not b.get('evidence')):
-                raise ValueError(f"Missing block content on plate {p['number']}")
+        _format(p['blocks'], p['number'], count)
+        for blocks in p.get('states', {}).values():
+            _format(blocks, p['number'], count)
+    _check_states(plates[7])
     return plates
