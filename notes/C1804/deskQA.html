@@ -150,6 +150,17 @@ onload=async()=>{
   test(!all('#paperText .katex-display').some(x=>w.getComputedStyle(x).overflowY==='auto'),'vertical scrollbars');
   test(w.getComputedStyle(q('figcaption .katex')).marginRight==='0px','caption spacing');
   if(width>1000&&w.matchMedia('(pointer:fine) and (hover:hover)').matches){
+    const diagram=d.getElementById('fig:model');
+    test(all('#paperText figure .diagram-symbol[data-symbol]').length>=35,'figure symbols');
+    diagram.scrollIntoView();await pause(350);
+    await checkPreview(diagram.querySelector('.diagram'),'diagram');
+    diagram.querySelector('.enlarge').click();await pause(200);
+    const viewer=q('#figureViewer'),initialWidth=q('#figureViewport img').offsetWidth;
+    await checkPreview(viewer,'enlarged diagram');
+    q('#zoomIn').click();
+    test(q('#figureViewport img').offsetWidth>=initialWidth*1.9,'figure zoom');
+    q('#zoomFit').click();viewer.close();await pause(100);
+    test(!q('#peek').closest('dialog'),'preview restored');
     mouse(toc,'pointerenter');await pause(180);
     test(menu.offsetHeight>0&&menu.scrollWidth<=menu.clientWidth,'hover toc');
     mouse(toc,'pointerleave');await pause(250);test(!menu.hidden,'grace period');

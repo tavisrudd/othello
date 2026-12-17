@@ -79,9 +79,14 @@ def extract(dest):
                 if len(doc) != 1:
                     raise ValueError(f'Expected a single page for {stem}')
                 page = doc[0]
-                width, height = figure_svg.render(page, letters, dest/f'{stem}.svg')
-            content = (f'<img src="@route/{stem}.svg" alt="{alt}" loading="lazy" '
-                       f'width="{width}" height="{height}">')
+                width, height, boxes = figure_svg.render(page, letters, dest/f'{stem}.svg')
+            targets = ''.join(
+                f'<button class="diagram-symbol" data-scope="{scope}" data-spelling="{escape(form)}" '
+                f'style="left:{x:.4%};top:{y:.4%};width:{w:.4%};height:{h:.4%}"></button>'
+                for scope,form,(x,y,w,h) in boxes)
+            content = (f'<span class="diagram"><button class="enlarge" data-figure="Figure {counts[kind]}" title="Enlarge figure">'
+                       f'<img src="@route/{stem}.svg" alt="{alt}" loading="lazy" '
+                       f'width="{width}" height="{height}"></button>{targets}</span>')
         result.append(f'<figure id="{escape(label)}">{content}'
                       f'<figcaption>{kind.title()} {counts[kind]}. {_inline(caption)}</figcaption></figure>')
     if counts != {'figure': 5, 'table': 1}:

@@ -38,6 +38,7 @@ function sign(i,j) {
   const reverse = j>0 && (i<3 ? Math.floor((j-1)/3)===i : (j-1)%3===i-3);
   return (reverse?-1:1)*(i<3?1:-1);
 }
+let afterDraw;
 function draw() {
   const bridge=chapter==='bridge', deg=+$('travel').value, t=deg/180, tau=side*t*Math.PI/2;
   let svg='';
@@ -47,7 +48,7 @@ function draw() {
     for(const s of [-side,side]) svg+='<path class="chosen '+(s===side?'active':'')+'" d="'+arc(a,b,s).path+'"/>';
     const [x,y]=arc(a,b,side).at(t);
     points.forEach(([u,v],i)=>{
-      const tx=148+136*Math.cos(angles[i])+(i>3?7:0),ty=150+136*Math.sin(angles[i])+7;
+      const tx=148+136*Math.cos(angles[i]),ty=150+136*Math.sin(angles[i])+7+(i===5?-7:i===4?7:0);
       svg+='<circle cx="'+u+'" cy="'+v+'" r="9" fill="var(--blue)"/><text x="'+tx+'" y="'+ty+'">'+names[i]+'</text>';
     });
     svg+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="var(--rust)" stroke="var(--paper)" stroke-width="2"/>';
@@ -74,6 +75,7 @@ function draw() {
   $('travel').setAttribute('aria-valuetext',fmt(side*deg/2)+' degrees');
   $('caption').innerHTML=bridge ? (t===0||t===1?'At the junction, three rates reach zero. These bars show the limits from the open arc.':'The eight bars share a scale from 0 to 6. Move toward either end to see the three slow rates fall together.') :
     'Choose two vertices in turn. The <b>four blue hands</b> agree in the two sign vectors. The <strong>six red hands</strong> disagree and turn the other way. Crossings in the drawing are not junctions.';
+  afterDraw?.(bridge);
 }
 function choose(i) {
   if(!next){
@@ -294,6 +296,7 @@ if(!paneTemplate){
 }
 
 return {element,jump,terms,index,show,inspect,declaration,
+  onDraw(callback){afterDraw=callback},
   visualState(){return {a,b,side,next,angle:$('travel').value}},
   restoreVisual(state){
     ({a,b,side,next}=state);

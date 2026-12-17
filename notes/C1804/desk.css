@@ -39,7 +39,7 @@
 .expressions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.25em}
 .expressions>div{min-width:0;max-width:100%}
 :is(#paperText,.citation-copy) .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:.48em 0}
-#paperText .katex-display>.katex,.citation-copy .katex-display>.katex{width:max-content;min-width:100%}
+#paperText .katex-display>.katex,.citation-copy .katex-display>.katex{width:auto;min-width:min-content;white-space:normal;line-height:1.65}
 .equation{display:flex;align-items:center;gap:.8em;margin:.7em 0}
 .equation>div{flex:1;min-width:0}
 .equation>a{font-size:.92em}
@@ -84,7 +84,7 @@
 .book #reader .controls{gap:.45em}
 #companion:not([data-pane=visual]) #reader .spread,#companion:not([data-pane=lean]) #formal,
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
-#companion[data-pane=ref] #reader{display:none}
+#companion[data-pane=ref] :is(#reader,.current){display:none}
 #citation{margin-top:.45em;overflow-wrap:anywhere}
 #citation h3{font-size:1.2em;margin:.25em 0}
 #citation .citation-copy{padding:.5em 0;border-block:1px solid var(--rule);margin:.5em 0}
@@ -178,7 +178,6 @@ html:has(.book){overflow:hidden}
 
 #companion[data-pane=notation] :is(#reader,.current),
 #companion:not([data-pane=notation]) #compScroll #glossary{display:none}
-#glossary>small{letter-spacing:.08em;text-transform:uppercase}
 #glossary h2{margin:.12em 0 .35em;font-size:1.2em;line-height:1.15}
 #glossary details{border-top:1px solid var(--rule)}
 #glossary summary{display:grid;grid-template-columns:minmax(min(5em,22%),max-content) 1fr auto;gap:.75em;align-items:baseline;cursor:pointer;padding:.21em 0;line-height:1.2}
@@ -250,3 +249,24 @@ html:has(.book){overflow:hidden}
 #paperText .permalink svg{width:78%;max-width:22px}
 #paperText :is(h1,h2):hover .permalink,#paperText .permalink:focus-visible{opacity:1}
 @media(hover:none){#paperText .permalink{opacity:.65}}
+
+.enlarge{cursor:zoom-in;display:block;width:100%;padding:0}
+.enlarge img{width:100%}
+#figureViewer{width:96vw;max-width:none;max-height:95dvh;padding:0;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+#figureViewer::backdrop{background:#111b}
+#figureViewer form{display:flex;align-items:center;padding:0 .6em;border-bottom:1px solid var(--rule);font:16px var(--mono)}
+#figureLabel{margin-right:auto}
+#figureViewer form button{min-width:44px;min-height:46px;color:var(--blue)}
+#figureViewer form button:disabled{color:var(--muted);opacity:.6}
+#figureViewport{overflow:auto;max-height:calc(95dvh - 50px);overscroll-behavior:contain}
+#figureViewport img{display:block;max-width:none;height:auto;cursor:zoom-in}
+.diagram{display:block;position:relative}
+.diagram-symbol{position:absolute;border:0;padding:0;min-width:0;min-height:0;background:none}
+.diagram-symbol:is(:hover,:focus-visible,[aria-describedby]){outline:1px solid var(--rust);outline-offset:1px}
+#figureViewport .diagram{max-width:none}
+#figureViewport .enlarge{display:block}
+.definition p .katex{font-size:1.06em}
+
+#companion .vertices{pointer-events:none}
+#companion .vertices button{pointer-events:auto}
+#companion #scene text[data-symbol]:hover{fill:var(--rust)}

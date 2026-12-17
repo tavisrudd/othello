@@ -154,6 +154,21 @@ function createPane(root,api,host){
   }
   if(root!==document)root.addEventListener('click',binding);
   bindPreviews(companion,symbolSelector);
+  api.onDraw(bridge=>{
+    const labels=[...$('scene').querySelectorAll('text')];
+    if(bridge){
+      for(const label of labels.filter(n=>n.textContent.startsWith('λ')))
+        identify(label,'sec:bridge','\\lambda^\\pm');
+    }else{
+      for(const label of labels)identify(label,'sec:intro','s_i');
+    }
+    identify($('energy'),'sec:geometry','E');
+    const pair=$('pair'),[names,angle]=pair.textContent.split('τ');
+    const tau=element('span','τ'+angle);
+    identify(tau,'sec:bridge','\\tau');
+    pair.replaceChildren(names,tau);
+  });
+
   function pin(on){
     pinned=on;
     $('lock').setAttribute('aria-pressed',on);
@@ -237,7 +252,7 @@ function createPane(root,api,host){
     box.dataset.scope=sectionId;
     const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
     const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
-    box.replaceChildren(element('small','Notation'),element('h2',label));
+    box.replaceChildren(element('h2',label));
     scroller.scrollTop=0;
     if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
     for(const entry of matches){
@@ -413,7 +428,7 @@ function excerpt(target){
   typeset([paragraphBlock(group)]);
   copy.append(...[...group.childNodes].map(el=>el.cloneNode(true)));
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
-  const heading=target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
+  const heading=target.matches('.equation')?'Equation '+target.lastElementChild.textContent:target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
   return {copy,heading};
 }
 for(const el of paper.querySelectorAll('.statement')){
@@ -514,6 +529,18 @@ symbols.forEach((entry,i)=>{
   if(!definitions.has(entry.scope))definitions.set(entry.scope,new Map());
   for(const form of entry.forms)definitions.get(entry.scope).set(form,i);
 });
+function identify(target,scope,spelling){
+  const id=definitions.get(scope)?.get(spelling);
+  if(id===undefined)return false;
+  const entry=symbols[id];
+  target.dataset.symbol=id;
+  target.dataset.form=entry.forms.indexOf(spelling);
+  target.setAttribute('aria-label',entry.title);
+  return true;
+}
+for(const target of paper.querySelectorAll('.diagram-symbol')){
+  if(!identify(target,target.dataset.scope,target.dataset.spelling))target.remove();
+}
 const symbolSelector='[data-symbol]';
 const rawMath=new Map();
 function markNotation(block,section,context){
@@ -539,8 +566,11 @@ function markNotation(block,section,context){
         });
         if(form){
           const id=scope.get(form);
-          tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}}';
-          i+=form.length;
+          // Attach both scripts to the same base in expressions like C_6^2.
+          const power=form.includes('_')?rest.slice(form.length).match(/^\^(?:\{[^{}]*\}|[0-9])/)?.[0]:'';
+          const token=form+(power||'');
+          tex+='{\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+token+'}}';
+          i+=token.length;
         }else{
           // Skip whole control words and prose, including TeX operator names.
           const token=rest.match(/^\\(?:text|operatorname|mathrm)\{[^{}]*\}|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
@@ -584,8 +614,7 @@ function preview(link){
   hidePreview();
   const {copy,heading}=excerpt(target);
   copy.inert=true;
-  const label=target.classList.contains('equation')?'Equation '+target.lastElementChild.textContent:heading;
-  peek.replaceChildren(element('small',label),copy);
+  peek.replaceChildren(element('small',heading),copy);
   positionPreview(link);
 }
 function positionPreview(link){
@@ -623,7 +652,63 @@ paper.addEventListener('focusin',e=>{
 paper.addEventListener('focusout',hidePreview);
 sidebar.addEventListener('scroll',hidePreview);
 window.addEventListener('resize',hidePreview);
+const viewer=$('figureViewer'), viewport=$('figureViewport');
+let scale=1;
+function zoomFigure(factor,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
+  const image=viewport.querySelector('.diagram');
+  const rect=image.getBoundingClientRect(),frame=viewport.getBoundingClientRect();
+  const fx=(frame.left+x-rect.left)/rect.width,fy=(frame.top+y-rect.top)/rect.height;
+  scale=Math.max(1,Math.min(8,factor));
+  image.style.width=scale*100+'%';
+  $('zoomOut').disabled=scale===1;
+  $('zoomIn').disabled=scale===8;
+  viewport.scrollLeft=fx*image.offsetWidth-x;
+  viewport.scrollTop=fy*image.offsetHeight-y;
+}
+$('zoomIn').onclick=()=>zoomFigure(scale*2);
+$('zoomOut').onclick=()=>zoomFigure(scale/2);
+$('zoomFit').onclick=()=>zoomFigure(1);
+viewport.onclick=e=>{
+  if(e.target.closest('.diagram-symbol'))return;
+  if(e.target.tagName!=='IMG')return;
+  const rect=viewport.getBoundingClientRect();
+  zoomFigure(scale===8?1:scale*2,e.clientX-rect.left,e.clientY-rect.top);
+};
+function enlarge(button){
+  hidePreview();
+  const diagram=button.closest('.diagram').cloneNode(true);
+  const image=diagram.querySelector('img');
+  diagram.querySelector('.enlarge').replaceWith(image);
+  image.style.width='100%';
+  image.loading='eager';
+  image.removeAttribute('width');image.removeAttribute('height');
+  $('figureLabel').textContent=button.dataset.figure;
+  viewport.replaceChildren(diagram);
+  viewer.append(peek);
+  viewer.showModal();
+  zoomFigure(1);
+  if(viewport.clientWidth<800){
+    zoomFigure(viewport.clientWidth<500?4:2);
+    viewport.scrollTo(0,0);
+  }
+}
+bindPreviews(viewport,symbolSelector);
+viewer.onclose=()=>{hidePreview();desk.before(peek);viewport.replaceChildren()};
+function diagramPreview(e){
+  const token=e.target.closest('.diagram-symbol');
+  if(token)preview(token);
+}
+for(const container of [desk,viewer]){
+  container.addEventListener('focusin',e=>{
+    if(e.target.matches('.diagram-symbol:focus-visible'))diagramPreview(e);
+  });
+  container.addEventListener('focusout',e=>{if(e.target.matches('.diagram-symbol'))hidePreview()});
+}
+viewer.addEventListener('click',diagramPreview);
 function binding(e){
+  if(e.target.closest('.diagram-symbol')){diagramPreview(e);return}
+  const figure=e.target.closest('.enlarge');
+  if(figure){enlarge(figure);return}
   const symbol=e.target.closest(symbolSelector);
   if(symbol&&paper.contains(symbol)&&!window.getSelection().toString()){
     visit(()=>{
@@ -823,13 +908,21 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Capture committed choices, including drags and keyboard resizing.
   for(const type of ['click','pointerup','keyup'])document.addEventListener(type,saveLayout);
   window.addEventListener('popstate',saveLayout);
-  const landing=paper.scrollTop;
+  // Native fragment scrolling can precede the math fonts and change scrollTop.
+  let navigated=false;
+  const input=new AbortController();
+  for(const type of ['wheel','touchstart','keydown','pointerdown','popstate'])
+    window.addEventListener(type,()=>{navigated=true;input.abort()},{capture:true,signal:input.signal});
   document.fonts.ready.then(()=>{
     fit();
-    if(desk.dataset.layout!=='notes'&&Math.abs(paper.scrollTop-landing)<2)start();
+    if(!navigated&&desk.dataset.layout!=='notes')start();
     let width=paper.clientWidth;
     new ResizeObserver(()=>{
-      if(width!==paper.clientWidth){width=paper.clientWidth;fit()}
+      if(width!==paper.clientWidth){
+        width=paper.clientWidth;
+        fit();
+        if(width&&!navigated&&location.hash)start();
+      }
     }).observe(paper);
     observer=new IntersectionObserver(entries=>{
       typeset(entries.filter(e=>e.isIntersecting).map(e=>e.target));
