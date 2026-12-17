@@ -75,3 +75,8 @@ condition. The ordinary bound is still required.
 [[file:jets.org][Dyadic image and projected volume obstruction]] · [[file:jets.sha256][replay manifest]].
 Next exploit the relative square class over the line field.
 Keep the ordinary character bound separate.
+
+[[file:seven.org][Exact seven-conjugate test and at most four completions]].
+Next implement the local quartic and inverse-pair product test
+on controlled inputs. Still need an actual witness and the
+ordinary bound.

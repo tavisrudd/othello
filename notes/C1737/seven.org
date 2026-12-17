@@ -1,0 +1,395 @@
+#+title: C1737 | Seven conjugates and a line-field square test
+#+date: 2026-12-16
+
+* Scope
+:PROPERTIES:
+:ID: org:01a28223-748e-72c5-9396-5603d7fc9a9b
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Use the standing hypotheses of [[file:ordinary.org][ordinary.org]] and the notation of
+[[file:half.org][half.org]]. Put K=U₁, D=U₂, F=U₁₄, γ=σ⁴, J=⟨γ⟩ of order 7.
+The fields K,D,F,U have degrees 30,60,420,840 over ℚ.
+Then F^J=D, U^J=U₄, τ=σ¹⁴ and U=F·U₄.
+Choose a nonzero τ-odd w in U, for example from [[file:chord.org][chord.org]].
+Set W=N_{U/U₄}w, δ=W²=N_{F/D}(w²). Then W is τ-odd
+because seven is odd, so U₄=D(W).
+
+We give an exact criterion on an integral z∈F, z≠0,±1,
+for a lift
+\[
+ Y\in\mathcal O_U^\times,\qquad \tau Y=Y^{-1},\qquad
+ N_{U/U_4}Y=1,\qquad 2z=Y+Y^{-1}.
+\]
+It uses a polynomial identity and a square test descending to K.
+Arithmetic with z and its conjugates still takes place in F.
+The test also recovers both lifts. It neither finds an input z
+nor bounds the ordinary class contribution.
+
+The extra norm condition is free for existence of unit labels:
+send any unit x to \(Y=(x/\tau x)/\gamma(x/\tau x)\).
+Then \(L(Y)=2(1-16)L(x)=-L(x)\) over the residue field,
+by [[file:dlog.org][dlog.org]]. Thus the entire unit label image is preserved.
+The half-trace is integral by half.org. Multiplicative height
+can rise to H(x)^4. This gives no restriction at the original
+height and no substitute for nonunit ideal relations. At 29,
+Y≡1 since τ acts trivially on residues. At two all local branches
+are even in [[file:jets.org][jets.org]] since γ fixes each prime and x/γx is a unit.
+
+* The line class
+:PROPERTIES:
+:ID: org:01a28223-748e-72c5-9396-5602818e7331
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+For a fixed line ℓ let pℓ be the monic degree-14 polynomial of
+the x-coordinates of its nonzero points modulo sign. Then
+\[
+ \kappa=29\operatorname{disc}(p_\ell),\qquad D=K(\sqrt\kappa).
+\]
+Indeed the Vandermonde transforms by the quadratic character
+χ(a) of the multiplier on ℓ: a generator acts by a 14-cycle.
+The cyclotomic quadratic Gauss sum with square 29 transforms
+by χ(ab) by the Weil pairing. The product character χ(b) is
+χ(θ) in ordinary.org, proving the assertion. Equivalently
+\(N_{D/K}\delta\) has class κ, since \(W\,\sigma W\)
+satisfies σ(W·σW)=−W·σW since σ² acts as τ on U₄.
+Thus σ² fixes the product. In particular for any actual
+nonconstant half-trace
+\(N_{F/K}(z^2-1)\in\kappa K^{\times2}\).
+Indeed \(z^2-1\in\delta F^{\times2}\) and [F:D]=7.
+
+* Seven unordered inverse pairs
+:PROPERTIES:
+:ID: org:01a28223-748e-72c5-9396-5601a584234b
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+For independent variables X_i (0≤i≤6) introduce formal roots
+\(r_i+r_i^{-1}=X_i\). Define
+\[
+ P(X)=\prod_{\epsilon\in\{\pm1\}^6/\pm}
+ \left(X_6-\prod_{i<6}r_i^{\epsilon_i}-
+                 \prod_{i<6}r_i^{-\epsilon_i}\right).
+\]
+These are 32 factors, each using an opposite pair of sign vectors.
+The product is in ℤ[X] by invariance under each inversion
+(use the recurrence for r^m+r^(−m) one variable at a time).
+Moreover
+\[
+ P(X)^2=\prod_{\epsilon\in\{\pm1\}^7}
+                  (1-\prod_{i=0}^6r_i^{\epsilon_i}).
+\]
+Pair the last two choices and then opposite first-six choices.
+Thus permutations preserve P up to sign. Specialization with
+all r_i equal to 2 is nonzero since seven is odd, proving
+symmetry. P is monic of degree 32 in each variable.
+
+Set \(X_i=2\gamma^i z\). Then P lies in D. Its vanishing
+means some choice of inverse pairs has product one.
+
+** Why the signs must agree
+:PROPERTIES:
+:ID: org:01a28223-748e-72c5-9396-560054092bec
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Let M over F split the seven quadratics with these traces and
+constant term one. It is Galois over D and its group over F is
+an elementary abelian 2-group. An order-seven lift g of γ|F
+exists: square any lift and raise to the fourth power.
+Choose one root r at i=0. It has infinite order. Otherwise
+all conjugates of z are bounded by 1, and the integral norm
+of nonzero z forces them all to have modulus 1. They are real
+in this case, forcing z=±1.
+
+If P vanishes then \(\prod_i (g^i r)^{\epsilon_i}=1\)
+for some seven signs. A sign polynomial whose coefficients are not all equal,
+\(f(T)=\sum_i\epsilon_i T^i\), is coprime to T⁷−1:
+f(1) is odd and Φ₇ is irreducible of degree six with equal
+coefficients. Clearing denominators in Bézout would then
+force a nonzero power of r to be 1. Hence all signs agree.
+There is exactly one inverse pair of solutions. In particular
+exactly one of the 32 factors vanishes, so ∂₆P≠0 there,
+and the same holds at every index by symmetry.
+
+** The gradient supplies the quadratic extension
+:PROPERTIES:
+:ID: org:01a28223-748e-72c5-9396-55ff43df4bbb
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Let \(G_i=(\partial_i P)(X)\), so \(G_i=\gamma^i G_0\).
+On the product-one solution \(r_i=g^i r\) write
+\(s_i=r_i-r_i^{-1}\). Vary one root by a factor t and
+a second by its inverse, leaving the product one.
+Differentiating P=0 at t=1 gives
+\[
+ G_i s_i=G_j s_j,\qquad H=G_0^2(X_0^2-4)\in D^\times .
+\]
+Indeed all conjugates of H agree. This argument requires
+no assumed coherent choice in U. It proves the residual
+quadratic class already descends to D.
+
+* Exact algorithm and reconstruction
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b9a2849cfb3e
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+1. Check P=0. Otherwise reject.
+2. Put \(C=H/\delta\). Require \(C=c^2\) in D.
+3. Return both inverse roots
+   \[
+          Y=(X_0\pm cW/G_0)/2 .
+   \]
+
+Necessity follows since a lift in U has τ-odd difference
+Y−Y⁻¹, making C a square in F and therefore in D by odd
+degree. Conversely the displayed roots have product one,
+are τ-conjugate, and are units by their monic equation.
+All γ-translates use the same cW. The gradient identity says
+that cW equals the common G_i s_i up to a single overall sign.
+Thus their J-product is exactly one.
+
+To implement step 2 using only square roots in K, first reject a nonsquare norm. Otherwise take
+\(n^2=N_{D/K}C\). Choose its sign with
+\(T=\operatorname{Tr}_{D/K} C+2n\ne0\). Then
+\((C+n)^2=TC\). It remains to test whether T or T/κ
+is a square in K, since these are exactly the two K-classes
+becoming square in D. With the resulting square root t of T
+in D take c=(C+n)/t. This covers C∈K too. Alternatively the
+same test uses \(N_{F/D}(z^2-1)/\delta\) in place of C,
+since their ratio is square in D by the gradient identity
+and odd degree. Use the gradient version for reconstruction.
+
+A particularly cheap necessary test uses the normalized product:
+\[
+ N_{F/D}(2(z+1))\in D^{\times2},\qquad
+ N_{F/D}(2(z-1))\in\delta D^{\times2}.
+\]
+Indeed \(2(z\pm1)=(Y\pm1)^2/Y\). The J-products of Y+1
+and Y−1 are respectively τ-even and τ-odd, by N_J Y=1.
+After lifting, use the local logarithm of either root. The
+sign only negates its column.
+
+* Eliminate a whole subfield
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b9a1203340c2
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Use the orthogonal projector \(Q=1-\frac17\sum_{j=0}^6\gamma^j\)
+in the Euclidean embedding metric. Its kernel on F is D and
+\(\Lambda=Q\mathcal O_F\) is a lattice of rank 360.
+For any projected vector choose an integral representative h.
+Every integral lift has the form h+d with \(d\in\mathcal O_D\).
+Thus the missing part satisfies the single equation
+\[
+       P(2h+T,2\gamma h+T,\ldots,2\gamma^6 h+T)=0,\qquad T=2d .
+\]
+This polynomial belongs to D[T] and is monic of degree 70
+up to sign. Indeed over Laurent series at infinity choose
+the large roots \(r_i=T+O(1)\). In the squared identity each
+positive sign sum contributes that sum to the degree, with
+leading coefficient −1. Negative sums give constant 1.
+There are no zero sums. The total degree of the square is
+\(7+7\cdot5+21\cdot3+35=140\), with leading coefficient 1.
+So at most 70 choices for the entire degree-60 component remain,
+independently of the search radius. Test the roots for T/2
+integral, reject z=0,±1 and run the exact reconstruction on each surviving z.
+Using Qz itself in place of h gives the corresponding polynomial
+for the D-valued trace average with T=2 Tr_{F/D}(z)/7, with the same degree bound.
+
+A small evaluation circuit avoids expanding the multivariate P.
+For a list of traces start with the polynomial Z−X₀. To append
+X replace a monic polynomial f by
+\[
+ \operatorname{Res}_V(f(V), Z^2-VXZ+V^2+X^2-4).
+\]
+For V=u+1/u and X=v+1/v the two new roots are the traces of
+uv and u/v. After the first six inputs this gives degree 32;
+evaluate at X₆. Symmetry allows X₀ to go last to compute G₀
+by ordinary differentiation in Z. This circuit works at repeated
+roots too. A vanishing test modulo a prime needs no division.
+
+* Normalized dyadic image
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b9a01cfa6583
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+In fact N_J Y=1 itself forces the even branch, locally at each
+dyadic prime. Write Y=x/τx as before. Since J fixes each prime,
+\(N_J x\) is τ-fixed of valuation \(7v_U(x)\), hence the latter
+is even. Scale x locally by a τ-fixed element to make it a unit.
+The local action of J on U is unramified of degree seven since
+inertia has order six. Choose a uniformizer π₀ fixed by J.
+Use the proof of jets.org with this uniformizer. In particular
+T₀=Tr_τ π₀ has v_F=2 by the exact break, A₀=N_τ π₀ has v_F=1,
+and \(C₀=T₀^2/2-2A₀\) has v_F=1. Normalize x to 1+rπ₀
+with r integral in the local F. This is possible because
+1,π₀ are an integral basis over the base and x is a unit.
+
+Let k/k₀ be the residue extension of degree 7 with |k₀|=16.
+Reduction of \(N_J x\) modulo π₀² shows
+\(\operatorname{Tr}_{k/k₀}\bar r=0\): a τ-fixed unit has
+no linear term in π₀ with respect to unramified digits.
+Conversely any residue with this trace condition is attained
+locally. Start with Y=x/τx from that r, and replace Y by
+\(Y^7/N_JY\). This normalizes both norms and replaces x by
+\(x^7/N_Jx\), preserving its linear coefficient modulo π₀².
+
+Consequently the exact normalized local image modulo two is
+\[
+ z=1+C₀(\bar r^2+A₀\bar r^4),\qquad
+ \bar r\in\ker\operatorname{Tr}_{k/k₀}.
+\]
+The formula uses coefficient-field lifts modulo two.
+It follows by expanding the unit denominator as in jets.org.
+It is injective by the first nonconstant coefficient. The
+nonconstant part has zero J-sum since the coefficients are
+J-fixed and the residue trace commutes with squaring.
+Thus \(\operatorname{Tr}_{F/D}z\equiv1\bmod2\), and Qz
+modulo 2 is precisely z−1. As 7 is odd the projection splits
+integrally at 2, so the 5·24=120 independent bits give a
+linear subspace of dimension 120 inside \(\Lambda/2\Lambda\).
+The projected condition has index 2^240. No local lifting
+ambiguity modulo two remains after projection. This is
+a necessary global test with exact local image only.
+
+* Scale
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b99f08a7574f
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+The covolume after these 240 conditions is
+\[
+ 2^{240}\frac{\sqrt{2^{240}11^{336}29^{360}}}{7^{30}}.
+\]
+Indeed the D sublattice has 60 embedding lengths scaled by √7.
+Its discriminant has exponents 40,56,59: the tame order-three
+inertia at two on D has no fixed points, the order-29 unipotent
+at eleven fixes the two points above its eigenline, and 29 is
+totally tamely ramified. There is no other ramification. Divide
+the full volume from jets.org by this embedded volume.
+The index and degree bound improve the formulation of the
+search. They give no practical bound on its cost.
+
+* Limits of norm tests
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b99efb695513
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+The line norm alone loses information. Even testing all proper
+intermediate norms cannot generally detect a twist. Put B=U₇
+and take \(b=f/\sigma f\) in B, so \(N_{B/K}b=1\).
+Then b has square norms to D and B from F, hence also to K.
+At a completely split prime prescribe valuation one for f at
+one B-place and zero on its six companions. Then b remains
+nonsquare in F. Such primes exist, for example by taking
+rational primes splitting completely in L. Weak approximation
+also lets f be positive at real places and sufficiently close
+to 1 at any fixed finite set away from the new prime, so b is
+locally square there. Repeating with all previous primes added
+gives independent classes.
+
+This defect occurs even with integral z. In the quadratic
+extension \(F(\sqrt{\delta b})/F\) the relative unit group has
+positive rank by Dirichlet (each complex place contributes,
+and complex conjugation exchanges some lines already on K).
+Take a nontorsion norm-one unit, powered to be 1 modulo 2.
+Its half-trace is integral, and z²−1 has precisely class δb.
+It passes all the indicated proper norm and selected local
+square tests but cannot lift to U. No label condition or
+seven-fold product identity is asserted for these examples.
+
+* At most four completions at 29
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b99d1d6868fb
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+The tame action sharpens the degree bound for every nonconstant
+integral lift with both norms one. Work at the unique prime over
+29 using the normalized valuations of half.org. For such a lift
+Y≡1 (use
+that the residue is ±1 by τ and has seventh power 1 by J).
+Put \(n=v_U(Y-1)=v_F(z-1)\). It is odd by τ. It is prime to
+7: otherwise the seven leading terms of γ^i(Y−1) agree, since
+γ acts on a uniformizer to first order by 16 of order seven.
+Their sum would not vanish, contradicting N_J Y=1.
+In particular the average \(m=\operatorname{Tr}_{F/D}(z)/7\)
+has \(v_F(m-1)>n\) since the valuation of a nonzero D-element
+is a multiple of seven. Thus n is read directly from p=Qz,
+as \(v_F(p)\). Reject p=0, any nonpositive, even or seven-divisible
+depth, and for a single nonzero label also n>85 by half.org.
+
+Fix p and use any U-uniformizer π. Put λ=π^n,
+\(a_i=2\gamma^i p/\lambda^2\). Their residues are
+\(b^2 \xi^{2i}\), with ξ=16^n of order seven and b nonzero
+in the residue field: use \(2(z-1)=(Y-1)^2/Y\).
+Reject a nonsquare leading residue. Every admissible m yields
+a zero in the open unit disk of
+\[
+ B(V)=P(2+\lambda^2(a_i+V):0\le i\le6),\qquad
+ V=2(m-1)/\lambda^2 .
+\]
+To count zeros take roots in the integral power series ring
+\[
+ r_i=1+\lambda^2(a_i+V)/2+
+ \lambda\sqrt{a_i+V+\lambda^2(a_i+V)^2/4}.
+\]
+Choose the residual roots b·ξ^i at V=0 with the same b throughout. The derivative
+of the square equation there is a unit. By the squared identity,
+\(B^2/\lambda^{128}\) is integral and its reduction is
+\[
+ \prod_{\epsilon\in\{\pm1\}^7}
+       \left(-\sum_i\epsilon_i\sqrt{b^2\xi^{2i}+V}\right).
+\]
+All factors except the two constant sign patterns have nonzero
+constant term. Indeed a proper nonempty zero-sum subset of the
+seventh roots, after complementation and scaling, has size at most
+three and contains 1. In
+\(\{1,7,16,20,23,24,25\}\bmod29\) there is no −1 and no
+pair summing to −1. For either exceptional factor the coefficient
+of degree j through j=4 is, up to sign,
+\[
+ \binom{1/2}{j} b^{1-2j}\sum_i\xi^{i(1-2j)}.
+\]
+The first nonzero coefficient is at j=4 (the binomial factor
+is −5/128). Hence the reduction has order eight at zero.
+Equivalently \(B/\lambda^{64}\) is integral by the Gauss
+valuation and its reduction has order four. A polynomial with
+integral coefficients and nonzero reduction having order four
+at zero has at most four roots reducing to zero, counted with
+multiplicity: divide out each such monic linear factor over a
+splitting field and reduce. Therefore for fixed p there are at
+most four possible m, and at most four unordered inverse pairs
+of genuine lifts. This bound applies even if arithmetic outside
+29 rejects all of them.
+
+** A five-evaluation rejection test before factorization
+:PROPERTIES:
+:ID: org:01a28223-748d-72a0-8cf2-b99cf9996187
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Let d be the least positive integer such that 7 divides n+d.
+Choose β in the local D with v_F(β)=n+d. Write m=1+βu,
+u integral in D, so V=αu with α=2β/λ² of U-valuation 2d.
+Use the coherent roots above and form
+\[
+ S(V)=(\prod_i r_i(V)-1)/\lambda .
+\]
+At V=αu these are γ-translates of the chosen root: the leading
+coefficients of their differences from 1 transform by ξ,
+distinguishing the two choices. Thus a lift requires S(αu)=0.
+The reduction of S(V) has order four as just proved. Hence
+in S(αu) the quartic coefficient has valuation exactly 8d,
+and all later coefficients have valuation at least 10d.
+
+Evaluate S(αu) at u=0,1,2,3,4 modulo the U-prime to power
+8d+1. Interpolation is invertible integrally because every
+difference of nodes is a unit. Divide the five coefficients
+by the common power of π given by their minimum valuation,
+which is ≤8d. Reduction gives a nonzero polynomial of degree
+at most four over the residue field. Reject if it has no
+root. Otherwise its roots are exactly the remaining first
+digits to test, without any sufficiency assertion. Equivalently
+test all 29 digits directly. Before division by λ the product
+needs precision n+8d+1, at most 134 for a single nonzero
+label. To compute each square root inside the formula the
+scaled radicand needs precision 8d+1, so the unscaled trace
+inputs should be supplied through modulus π^(2n+8d+1).
+This stays below the absolute ramification index 840.

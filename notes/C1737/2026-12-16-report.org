@@ -385,3 +385,52 @@ Open: obtain a global generator, or an ordinary character bound.
 Next use the quadratic square class at the degree-30 line level
 to constrain global candidates before lifting. Retain integer
 completion conditions. No new incidental discovery to record.
+
+* Seven conjugates and exact unit reconstruction
+:PROPERTIES:
+:ID: org:01a28223-747f-730d-a93b-819b28ad363b
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+[[file:seven.org][Criterion, projection and local quartic]]. The relative norm
+tests alone have infinitely many false square classes even on
+integral inputs with prescribed finite local square tests. Sol
+provided the Vandermonde character and quadratic descent, Terra
+the twisted relative-unit counterexamples. Normalizing to J-norm
+one preserves the entire unit label image at a possible height
+cost. A single inverse-pair product polynomial and its gradient
+then recover the missing extension class over D=U₂ and reduce
+the square extractions to K. This is an exact recognition and
+reconstruction theorem for a supplied half-trace.
+
+** Review
+:PROPERTIES:
+:ID: org:01a28223-747f-730d-a93b-819aa5ea9f80
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+A fresh cold referee accepted the technical result with minor
+clarifications. We placed the norm counterexamples later,
+clarified the sign polynomial and quadratic character, and made
+the rejection conditions explicit. Directed rechecks approved
+the degree-70 elimination, normalized dyadic count, covolume
+and subsequent four-completion proof. We specified coherent
+residue signs as requested. The last five-evaluation corollary
+is a derivation after that review. No search run is claimed.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28223-747f-730d-a93b-819996f90933
+:ADDED: [2026-12-16 Wed 20:54]
+:END:
+Settled: the apparent freedom to invert seven roots separately
+collapses to a single sign by irreducibility of Φ₇. The gradient
+recovers their common quadratic scale. Translation by a whole
+degree-60 field has degree 70, yet only four completions can
+survive at 29, from the first exponent j with 7 dividing 1−2j.
+The normalized dyadic projection preserves 240 parity tests
+on the 360-dimensional quotient. No incidental lead arose.
+Open: construct a short projected vector passing these coupled
+constraints and measure its label. Next implement the local
+quartic and exact product test on controlled inputs before a
+global search. The ordinary character bound is independent and
+still missing. The unit result alone does not cover nonunit
+relations or give a Bloch–Kato upper bound.
