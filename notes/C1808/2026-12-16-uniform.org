@@ -1,0 +1,97 @@
+#+title: C1808 — The split-square barrier throughout the positive quadrant
+#+date: 2026-12-16
+
+* What changes
+
+Use the notation, exact path lift and normalization of
+[[file:../C1806/2026-12-16-barrier.org][C1806]] (commit 014c60be8 for the weighted proof).
+[[https://arxiv.org/pdf/2610.21271v2#page=11][O’Keeffe, Appendix A, remark after Lemma 3]] already reports
+positive first-order stiffness in s on the two dipoles and a gap of
+order t+s. The earlier report left this coefficient open. Below is an
+analytic calculation of it and its effect on the barrier. No reliance
+on the separate interval calculation in that remark.
+
+Let s>0, t≥0 and τ=s+t→0. For the same branch, including t=0,
+
+  ΔE ~ (a*²/K) s⁶ (A t + A₁ s)(B t + B₁ s).
+
+This holds to any lower energy and to synchrony. In particular at the
+critical link parameter q=q*, the barrier is of order s⁸. This refers
+to q, not the actual minimum degree, which still loses order s.
+
+* A derivative without solving for the path correction
+
+Freeze q=q*, w=w*, u=u13, κ=19/10. Use α,β,ρ from (A2).
+Write p+s p'+s²p''+O(s³) for link densities, so p'' denotes a
+Taylor coefficient. Orient the four blocks cyclically A→B→C→W→A.
+On edge ij in block k put l=σ_i−σ_j, kappa_ij=k_i−k_j with
+k_i=±ζ_group/2 on the halves and zero on W, and weight m_i m_j/a².
+Use the Hessian form (twice the quadratic Taylor term) divided by a²s²,
+with breathing displacement sζ. At s=0 minimize with ζ=b(d) from
+(I4). Its derivative in s after minimization is the partial derivative
+there, since the ζ gradient vanishes.
+
+Within corners cosines are even. Across corners the cosine is sin(sl).
+Thus the derivative is the weighted sum of
+
+  (p'' l − p l³/6) d_k² + 2p' l d_k kappa_ij + p l kappa_ij².
+
+The odd p terms cancel by simultaneous half exchange in each block.
+For either pure unit dipole d_k²=1. The remaining p'' sum vanishes
+even without knowing p'': second-order balance says the weighted
+edge flow p''−p l²/2 is divergence free (within-corner sine has no
+quadratic term). Pair it with the vertex difference l and use the same
+odd cancellation. There is no mixed dipole entry by reflection.
+Indeed A↔C with half reversal and phase negation preserves the path
+support, hence its unique correction, and sends (x,y,z) to (x,−y,−z).
+
+For transparency the weighted sums of p' l kappa_ij on successive
+blocks, using the printed first-order links in Appendix A, are
+
+  U ζ_A + V ζ_B, V ζ_B + U ζ_C, W ζ_C, W ζ_A,
+  U=−w(w²−1)+wu/2−2κ, V=u/2−2wκ, W=w−2κ.
+
+For example the two extra entries over uniform −κ on AB are
+w(w+1)−u/2 and u/2−w(w−1), both in column Bm. Their contributions
+to ζ_A have factors −(w−1)/2 and (w+1)/2, and to ζ_B the same
+factors with the first sign reversed. The W blocks include mass ρ.
+
+Insert d=(1,1,−1,−1) and (1,−1,−1,1) respectively in (I4).
+After dividing the Hessian by two, the energy coefficients are
+
+  A₁=2(U−W)(α+ρ)+4Vβ,    B₁=2(U+W)(α−ρ).
+
+Both are strictly positive. Direct interval substitution in (A3) with
+.650<q<.651, 1.398<w<1.399 gives 3.2<u<3.4. Thus
+−1<U−W<0, U+W<−4, V<−3, β<−1, 0<α+ρ<1 and α−ρ<−2.
+The starting enclosures follow from (C1) and (10). No numerical
+eigenvalue estimate or externally run certificate enters this derivative.
+
+* Uniformity check
+
+Analytic Schur reduction now gives the two pure quadratic coefficients
+inside U/(a²s²) as At+A₁s and Bt+B₁s up to O(τ²) (here U again
+means reduced energy). The z² coefficient is C+O(τ), mixed z entries
+are O(τ). Use C1806 with t in its scales replaced by τ and A,B replaced
+by (At+A₁s)/τ,(Bt+B₁s)/τ. These range in a compact positive interval.
+The scaled quadratic errors are O(√τ), the extra cubic O(s/√τ)
+and quartic O(s²). The omitted Hessian is now O(s²τ²) in physical
+coordinates. In the extended-ray estimate the old s/(t T²) error
+therefore becomes O(τ/T²). The rest is uniform, or take subsequences
+on which s/τ converges. For the noise result fix such a limiting ratio
+and use its two limiting coefficients with D=a*²s⁶τ². The fast tube,
+corrector and Gaussian bounds are unchanged with the new scales.
+
+* Directed proof checks
+
+- In the graph construction center circulants at their realized link
+  densities. Biregularity lifts the equilibria of the approximating
+  macro problem. Require o(s) angle error in the diagonal approximation
+  as well as the scaled C² tolerances. The nonzero Fourier modes are
+  unchanged by recentering, and the zero mode disappears. Hence the
+  transverse variance bound still excludes individual bypasses.
+- In the exit law the corrector uses physical z and r. Differentiating
+  in physical variables holds them fixed, and the O(s) tilt of the
+  fast minimizer vanishes in the lower bound. The statement remains
+  for local conditioned Gibbs starts only. No finite-graph noise claim.
+- Analytic check only. No formal proof, cold referee or novelty clearance.

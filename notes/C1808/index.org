@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1808
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continue after C1806. Check proof and s comparable to t.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a28289-ccea-74d2-ba11-4c3ddef82eff
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 22:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1808 — Audit C1806 and resolve the comparable-splitting Hessian
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28289-ccea-74d2-ba11-4c3c2097c485
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Audit C1806 and resolve the comparable-splitting Hessian
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28289-ccea-74d2-ba11-4c3bb089a8c5
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Restrict edits to this card and its CLI link. Record evidence, limitations and closeout in the dated report.
+
+* TODO Audit C1806 and resolve the comparable-splitting Hessian
+:PROPERTIES:
+:ID: org:01a28289-ccea-74d2-ba11-4c3ae8ff7de4
+:ADDED: [2026-12-16 Wed 22:46]
+:END:
+
+Check the comparable and splitting-dominated regimes, graph and diffusion arguments. See [[file:2026-12-16-uniform.org][report]].
