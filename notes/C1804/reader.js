@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const {claims,nodes,profile} = JSON.parse($('sources').textContent);
+const {claims,nodes,profile,plateCaptions} = JSON.parse($('sources').textContent);
 // A paper can illustrate more results than its formal companion covers.
 const hasVisual = id => Object.hasOwn(profile?.visuals ?? claims,id);
 const hasGuide = id => Object.hasOwn(claims,id) || hasVisual(id);
@@ -290,7 +290,7 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
     selectors.hidden=bridge;
     $('figtitle').textContent=bridge?'Normal rates & phases':'The graph & the ten phases';
     $('plate').href=doc+'visual_proof/noise_visual_proof.pdf#page='+(bridge?3:2);
-    $('plate').textContent='Visual guide · plate '+(bridge?'2':'1')+' ↗';
+    $('plate').textContent='Visual guide · plate '+(bridge?'2':'1');
     $('seeLean').href=url('lean/'+chapter);
     $('seeLean').textContent=bridge?'Lean fragment ↓':'Lean proof ↓';
     $('text').replaceChildren();

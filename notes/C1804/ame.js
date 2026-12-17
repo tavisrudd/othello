@@ -209,7 +209,7 @@ function createGuide($,element,jump,root){
     const [page,title,figtitle,kind,intro,lesson]=lessons[scene];
     $('guideTitle').textContent=title;$('figtitle').textContent=figtitle;$('kind').textContent=kind;
     plate.href=doc+'visual_proof/guide.pdf#page='+(page+1);
-    plate.textContent='Visual guide · plate '+page+' ↗';
+    plate.textContent='Visual guide · plate '+page;
     const next=keys[(keys.indexOf(key)+1)%keys.length];
     text.append(element('h3',title),element('p',intro),element('p',lesson),jump(next,lessons[profile.visuals[next]][1]+' →'));
     ({round,cut,match,encoder,path,components})[scene]();update();

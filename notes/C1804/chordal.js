@@ -156,7 +156,7 @@ function createGuide($,element,jump,root){
     $('guideTitle').textContent=title;$('figtitle').textContent=heading;$('kind').textContent=kind;
     $('seeLean').hidden=true;
     $('plate').href=doc+'visual_proof/guide.pdf#page='+(plate+1);
-    $('plate').textContent='Visual guide · plate '+plate+' ↗';
+    $('plate').textContent='Visual guide · plate '+plate;
     for(const a of root.querySelectorAll('.chapters a:not(#indexLink)')){
       if(profile.visuals[a.hash.slice(1)]===scene)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');

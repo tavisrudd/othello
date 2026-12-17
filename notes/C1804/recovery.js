@@ -155,7 +155,7 @@ function createGuide($,element,jump,root){
     $('figtitle').textContent=heading;
     $('kind').textContent='exact example';
     $('plate').href=doc+'visual_proof/guide.pdf#page='+(page+1);
-    $('plate').textContent='Visual guide · plate '+page+' ↗';
+    $('plate').textContent='Visual guide · plate '+page;
     $('seeLean').hidden=!claim;
     if(claim){
       $('seeLean').href=url('lean/'+key);

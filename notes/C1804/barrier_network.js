@@ -33,6 +33,12 @@ function createGuide($,element,jump,root){
   function show(key,claim,node,renderMath){
     scene=profile.visuals[key];
     const lesson=profile.scenes[scene];
+    const plate={split:1,pass:key==='sec:pass'?3:2,sync:5,cayley:4}[scene];
+    $('plate').hidden=!plate;
+    if(plate){
+      $('plate').href=doc+'visual_proof/guide.pdf#page='+(plate+1);
+      $('plate').textContent='Visual guide · plate '+plate;
+    }
     $('number').textContent=node.number;
     $('page').href=pdf(node.page);
     $('page').textContent='Paper · p. '+node.page+' ↗';

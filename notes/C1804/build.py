@@ -118,7 +118,17 @@ profile = guide.profile() if guide else None
 if profile:
     assert set(profile.get('visuals', {})) <= nodes.keys()
     assert profile['start'] in nodes
-data = json.dumps(dict(claims=claims, nodes=nodes, profile=profile), ensure_ascii=False).replace('</', r'<\/')
+# The cover is physical page one. Keep the printed plate numbers in the reader.
+paper_root = here.parents[1]/'papers'/alias
+captions = re.findall(r'!\[([^\]]+)\]\(visual_proof/pages/page-(\d+)\.png\)',
+                      (paper_root/'README.md').read_text())
+if len(captions)<2 or [int(n) for _,n in captions] != list(range(1,len(captions)+1)):
+    raise ValueError(f'Check visual guide order for {alias}')
+for _,n in captions:
+    if not (paper_root/f'visual_proof/pages/page-{n}.png').is_file():
+        raise ValueError(f'Missing guide page {n} for {alias}')
+data = json.dumps(dict(claims=claims, nodes=nodes, profile=profile,
+                       plateCaptions=[text for text,_ in captions[1:]]), ensure_ascii=False).replace('</', r'<\/')
 template = (here/'reader.html').read_text()
 if guide:
     assets = getattr(guide, 'ASSETS', guide.__name__)
@@ -139,7 +149,8 @@ for asset in ('reader.js','reader.css'):
     prefix = (here/f'{assets}.js').read_bytes() if guide and asset=='reader.js' else b''
     if prefix and flags == ['--barrier']:
         prefix = (here/'barrier_saddles.js').read_bytes() + (here/'barrier.js').read_bytes() + prefix
-    (dest/asset).write_bytes(prefix + (here/asset).read_bytes())
+    viewer = here/asset.replace('reader.', 'plate_viewer.')
+    (dest/asset).write_bytes(prefix + (here/asset).read_bytes() + b'\n' + viewer.read_bytes())
 # The document base is the portfolio root. Keep native open-in-new-tab
 # navigation pointed at the manuscript even before the reader JS runs.
 article = article.replace('<a href="#',f'<a data-ref href="{reading}#')

@@ -224,7 +224,7 @@ function createGuide($,element,jump,root){
       else a.removeAttribute('aria-current');
     }
     $('plate').href=doc+'visual_proof/skewness_visual_proof.pdf#page='+(plate+1);
-    $('plate').textContent='Visual guide · plate '+plate+' ↗';
+    $('plate').textContent='Visual guide · plate '+plate;
     $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson));
     if(scene==='nodes'){
       const link=element('a','See the four sign rows in the split square →');

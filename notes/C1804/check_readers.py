@@ -148,7 +148,11 @@ def browser(site):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / BASE.strip('/')).symlink_to(site, target_is_directory=True)
-        for alias in ('cubic-stabilization-m1', 'cycle-power-cusps'):
+        for entry in sorted((site/'paper').glob('*/read/index.html')):
+            profile = Page(entry).data['sources']['profile'] or {}
+            alias = profile.get('directory','conference-noise-metastability').strip('./')
+            if not re.fullmatch(r'[\w-]+',alias):
+                raise ValueError(f'Invalid guide directory {alias}')
             guide = Path(alias) / 'visual_proof/pages'
             for parent in (site.parent, Path.home()/'src/math-papers'):
                 if (parent/guide).is_dir():

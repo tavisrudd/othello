@@ -308,7 +308,7 @@ function createGuide($,element,jump,root){
     const [plate,title,heading,intro,lesson,next]=lessons[scene];
     $('guideTitle').textContent=title;$('figtitle').textContent=heading;$('kind').textContent=scene==='triples'?'incidence sketch':'exact example';
     $('plate').href=doc+'visual_proof/guide.pdf#page='+(plate+1);
-    $('plate').textContent='Visual guide · plate '+plate+' ↗';
+    $('plate').textContent='Visual guide · plate '+plate;
     $('text').replaceChildren(element('h3',title),element('p',intro),element('p',lesson),
       jump(next,lessons[profile.visuals[next]][1]+' →'));
     draw();

@@ -18,18 +18,18 @@ function createGuide($,element,jump,root){
     $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
     $('guideTitle').textContent=step.title;
     $('figtitle').textContent='Plate '+step.plate;
-    $('kind').textContent='Open full size ↗';
+    $('kind').textContent='Enlarge plate';
     for(const a of root.querySelectorAll('.chapters a:not(#indexLink)')){
       if(a.hash.slice(1)===key)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
     const link=element('a',''),img=element('img','');
     link.href=doc+'visual_proof/pages/page-'+page+'.png';
-    link.target='_blank';link.rel='noopener';
+    link.setAttribute('aria-haspopup','dialog');
     img.alt=step.alt;img.src=link.href;link.append(img);
     $('model').replaceChildren(link);
     $('plate').href=doc+'visual_proof/guide.pdf#page='+page;
-    $('plate').textContent='Visual guide · plate '+step.plate+' ↗';
+    $('plate').textContent='Visual guide · plate '+step.plate;
     $('choices').replaceChildren();$('caption').replaceChildren();
     if(step.budget){
       const label=element('label','Point budget '),slider=element('input','');

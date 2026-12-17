@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><title>Cycle plate viewer checks</title>
+<script type="module">
+const base='math-papers-summary/paper/rational-cusps-of-lov-sz-theta-for-powers-of-cycles/';
+const errors=[],results=[];
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function exercise(path,width){
+  const label=path+' '+width;
+  function check(ok,message){if(!ok)errors.push(label+' '+message)}
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document,q=s=>d.querySelector(s);
+  w.addEventListener('error',e=>errors.push(label+' '+e.message));
+  await d.fonts.ready;await delay();
+  const thumb=path.startsWith('proof/');
+  const target=q(thumb?'#model img':'#plate');
+  const opener=target.closest('button,a,[tabindex]');
+  const start=w.location.href;
+  opener.focus();target.click();await delay();
+  const viewer=q('dialog#plateViewer');
+  if(!viewer?.open)throw Error('viewer did not open');
+  const button=id=>q('#plate'+id);
+  const image=()=>q('#plateViewport img');
+  const size=()=>image().getBoundingClientRect().width;
+  const key=k=>d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',
+    {key:k,bubbles:true,cancelable:true}));
+  async function plate(n){
+    await delay();
+    for(let i=0;i<10&&!image().complete;i++)await delay();
+    check(viewer.open&&viewer.contains(d.activeElement),'modal focus '+n);
+    check(image().naturalWidth>0&&image().src.endsWith('/page-'+(n+1)+'.png'),'image '+n);
+    check(button('Prev').disabled===(n===1)&&button('Next').disabled===(n===5),'bounds '+n);
+    const box=viewer.getBoundingClientRect();
+    check(box.left>=-1&&box.right<=w.innerWidth+1&&box.top>=-1&&box.bottom<=w.innerHeight+1,
+      'dialog outside viewport '+n);
+  }
+  await plate(4);
+  button('Fit').click();await delay();
+  const fit=size();
+  check(fit>0&&fit<=q('#plateViewport').clientWidth+1,'fit');
+  button('ZoomIn').click();await delay();
+  const zoom=size();
+  check(zoom>fit,'zoom in');
+  button('ZoomOut').click();await delay();
+  check(size()<zoom,'zoom out');
+  button('ZoomIn').click();await delay();
+  button('Fit').click();await delay();
+  check(Math.abs(size()-fit)<=1,'reset fit');
+  key('ArrowRight');await plate(5);
+  key('ArrowRight');await plate(5);
+  key('ArrowLeft');await plate(4);
+  for(const n of [3,2,1]){button('Prev').click();await plate(n)}
+  key('ArrowLeft');await plate(1);
+  button('Next').click();await plate(2);
+  button('Close').click();await delay();
+  check(!viewer.open&&d.activeElement===opener,'close and restore focus');
+  target.click();await plate(4);
+  // Synthetic Escape does not invoke the browser's default dialog dismissal.
+  // Exercise the native close request if the viewer leaves Escape to the UA.
+  const native=key('Escape');
+  if(native&&viewer.open&&viewer.requestClose)viewer.requestClose();
+  await delay();
+  check(!viewer.open&&d.activeElement===opener,'dismiss and restore focus');
+  check(w.location.href===start,'changed paper location');
+  results.push([path,width,fit,zoom]);
+}
+for(const width of [1450,390])for(const path of ['proof/#thm:cusp','read/#thm:cusp']){
+  try{await exercise(path,width)}
+  catch(e){errors.push(path+' '+width+' '+String(e.stack).slice(0,220))}
+}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

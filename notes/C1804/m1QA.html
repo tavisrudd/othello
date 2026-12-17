@@ -83,6 +83,22 @@ check(q('#model img')?.naturalWidth>0,'guide image');
 check(q('#map .passage')?.hash==='#prop:atomic-lowdim','reader link');
 q('#choices button:last-child').click();
 check(q('#kind').textContent.startsWith('9 '),'guide navigation');
+for(const trigger of ['#model img','#plateExpand']){
+  const el=q(trigger);
+  check(!el.hidden,'visible zoom trigger');
+  el.click();await delay();
+  const viewport=q('#plateViewport'),viewer=q('#plateViewer');
+  check(viewer.open&&viewport.querySelector('img').src.endsWith('page-10.png'),'plate 9 inside viewer');
+  const fit=viewport.querySelector('img').offsetWidth;
+  q('#plateZoomIn').click();
+  check(viewport.querySelector('img').offsetWidth>=fit*1.9,'plate zoom');
+  q('#plateNext').click();await delay();
+  check(viewport.querySelector('img').src.endsWith('page-11.png'),'next enlarged plate');
+  q('#plateClose').click();await delay();
+  check(!viewer.open&&q('#kind').textContent.startsWith('9 '),'preserve inline position');
+}
+q('#choices button:nth-child(2)').click();
+check(q('#kind').textContent.startsWith('8 '),'return to related plate');
 q('.chapters a').click();await delay();
 check(q('#model .counted'),'return to main proof');
 console.log('M1RESULT',errors.length,JSON.stringify(errors.slice(0,10)));

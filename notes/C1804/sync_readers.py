@@ -58,7 +58,6 @@ def inputs(alias, root):
         paths.add('FORMAL_COMPANION.json')
     if flag=='--cycle':
         paths.update(('disclosure.tex','README.md'))
-        paths.update(f'visual_proof/pages/page-{n}.png' for n in range(2,7))
     if flag=='--barrier':
         # The manuscript includes the disclosure. The build compares it with the README.
         paths.update(('disclosure.tex', 'README.md'))
@@ -66,8 +65,7 @@ def inputs(alias, root):
         paths.add('refs.bib')
     for pattern in ('notation/*.tex','sections/*.tex','frontmatter/*.tex','figures/*.tex','figures/*.pdf'):
         paths.update(str(p.relative_to(root)) for p in root.glob(pattern))
-    if flag=='--m1':
-        paths.update(str(p.relative_to(root)) for p in root.glob('visual_proof/pages/page-*.png'))
+    paths.update(str(p.relative_to(root)) for p in root.glob('visual_proof/pages/page-*.png'))
     return paths
 
 

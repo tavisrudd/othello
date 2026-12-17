@@ -22,16 +22,17 @@ function createGuide($,element,jump,root){
   function plate(n){
     page=n;
     $('plate').href=guide+'guide.pdf#page='+(n+1);
-    $('plate').textContent='Guide · plate '+n+' ↗';
+    $('plate').textContent='Guide · plate '+n;
   }
   function browse(n){
     plate(n);
+    $('plateExpand').href=$('plate').href;
     const caption=profile.plates[n-1];
     const img=element('img','');
     img.src=guide+'pages/page-'+(n+1)+'.png';
     img.alt=caption;
     const link=element('a','');
-    link.href=$('plate').href;link.target='_blank';link.rel='noopener';
+    link.href=$('plate').href;link.setAttribute('aria-haspopup','dialog');
     link.append(img);
     model.replaceChildren(link);
     $('caption').textContent=caption;
@@ -103,6 +104,7 @@ function createGuide($,element,jump,root){
     for(const key of ['symbol','form'])delete $('kind').dataset[key];
     $('kind').removeAttribute('aria-label');
     step=null;
+    $('plateExpand').hidden=key===firstKey;
     if(key===firstKey){
       $('figtitle').textContent='Rank-two blocks';
       stages.forEach(([label,title,,caption,body,ref],i)=>{
