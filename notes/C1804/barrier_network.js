@@ -2,7 +2,7 @@
 function createGuide($,element,jump,root){
   const model=$('model'),text=$('text');
   let scene, identify;
-  const scope={split:'sec:branch',pass:'sec:pass',sync:'sec:pass',orbit:'sec:skewness',cayley:'sec:cayley'};
+  const scope={split:'sec:branch',pass:'sec:pass',sync:'sec:pass',orbit:'sec:skewness',cayley:'sec:appendix'};
   const tex={τ:'\\tau','h₀':'h_0',ω:'\\omega',λ:'\\lambda',θ:'\\theta',ρ:'\\rho_*'};
   // Only annotate literal labels in this illustration. SVG redraws replace
   // the label nodes, so attach the bindings again on each slider change.
@@ -53,8 +53,8 @@ function createGuide($,element,jump,root){
     if(lesson){
       // The profile contains trusted markup from the local guide templates.
       model.innerHTML=lesson.figure;
-      mountBarrier(model,scene,annotate);
       text.innerHTML=lesson.text;
+      mountBarrier(model,scene,annotate,text);
       text.prepend(element('h3',title));
     }else{
       text.replaceChildren(element('h3',title),element('p',claim?.scope || ''));

@@ -24,7 +24,7 @@ def profile():
     macros = dict(re.findall(r'^\\newcommand\{(\\\w+)\}\{(.+)\}$', main, re.M))
     return dict(directory='../kuramoto-split-square-barrier/', pdf='main.pdf',
                 scenes=scenes(), macros=macros, start='thm:barrier',
-                notationScopes=['part:segre'], products=['uv', 'uvw', 'Jxyz', 'yz', 'sp'],
+                notationScopes=['part:general'], products=['uv', 'uvw', 'Jxyz', 'yz', 'sp'],
                 sections={'paper-start': 'thm:barrier', 'sec:barrier': 'thm:barrier',
                           'sec:branch': 'sec:branch', 'sec:pass': 'sec:pass',
                           'sec:cayley': 'sec:cayley', 'sec:skewness': 'sec:skewness',

@@ -11,7 +11,7 @@ function barrierSaddles(host,annotate=()=>{}) {
   const signed = x => x < 0 ? '−'+(-x) : '+'+x;
   const tuple = values => '('+values.map(signed).join(', ')+')';
   host.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1em">
+    <p>Corner <i>j</i> puts −3 in slot <i>j</i> of the rescaled differences. That slot joins 5 and 6 in the positive triple. Slots 1–4 correspond to d₀–d₃ in the paper.</p><div style="display:flex;justify-content:space-between;align-items:baseline;gap:1em">
       <span>Select a corner.</span>
       <i style="color:var(--muted);white-space:nowrap">local argument</i>
     </div>
@@ -38,7 +38,7 @@ function barrierSaddles(host,annotate=()=>{}) {
     </svg>
     <div role="status" aria-atomic="true" style="text-align:center;color:var(--blue)"></div>
     <div style="margin-top:.65em">At each limiting saddle, <i>w</i> = −<i>u</i><i>v</i>. For <i>h₀</i> = 1, the map <i>d</i> ↦ −1 − <i>d</i> sends −3 to +2 and +1 to −2. Append +2 twice. The six entries of <i>Y</i> and their cubes each sum to zero.</div>
-    <div style="margin-top:.65em;padding-top:.55em;border-top:1px solid var(--rule);color:var(--muted)">The 3∶1 ratio holds in the rescaled differences. At the physical saddles, |<i>z</i>| is of order √τ times |<i>x</i>| or |<i>y</i>|.</div>`;
+    <div style="margin-top:.65em;padding-top:.55em;border-top:1px solid var(--rule);color:var(--muted)">Physical skewness tends to zero near the saddles. The 3∶1 ratio holds in the rescaled differences. At the physical saddles, |<i>z</i>| is of order √τ times |<i>x</i>| or |<i>y</i>|.</div>`;
   const buttons = [...host.querySelectorAll('g[role=button]')];
   function select(index) {
     const {u,v,w,d,Y} = corners[index];
@@ -62,7 +62,7 @@ function barrierSaddles(host,annotate=()=>{}) {
       <text x="10" y="192" style="text-anchor:start">(u, v, w) = ${tuple([u,v,w])}</text>
       <text x="350" y="192" style="text-anchor:end">+ solid · − dashed</text>
       <path d="M8 203H352" stroke="var(--rule)"/>
-      <text x="20" y="224" font-style="italic">d</text>
+      <text x="20" y="224" font-style="italic">d̃</text>
       <text x="20" y="248" font-style="italic">Y</text>
       ${Y.map((y,i) => `<g fill="${y>0?rust:blue}" transform="translate(${62+52*i} 0)">
         ${i<4?`<text y="224">${signed(d[i])}</text>`:''}

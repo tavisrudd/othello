@@ -27,18 +27,30 @@ for(const width of [1680,1360,390]){
     Object.defineProperty(proto,'matches',{get(){return this.media.includes('hover')||original.get.call(this)}});
     async function hover(selector){
       await pause();await pause();await pause();
-      const el=q('#model '+selector);
-      check(el?.hasAttribute('data-symbol'),'missing '+selector);
-      el.scrollIntoView({block:'center',behavior:'instant'});
-      await pause();
-      el.dispatchEvent(new w.PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));
-      await pause();await pause();
-      check(!q('#peek').hidden && !q('#peek .katex-error'),'hover '+selector);
-      el.dispatchEvent(new w.PointerEvent('pointerout',{bubbles:true,pointerType:'mouse'}));
+      q('#model '+selector).scrollIntoView({block:'center',behavior:'instant'});
+      // Scrolling dismisses the preview. Re-enter after a late layout or
+      // scene redraw, always requiring a visible card for this exact label.
+      for(let attempt=0;attempt<3;attempt++){
+        await pause();
+        const el=q('#model '+selector);
+        check(el?.hasAttribute('data-symbol'),'missing '+selector);
+        el.dispatchEvent(new w.PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));
+        await pause();await pause();
+        const shown=el.isConnected && el.getAttribute('aria-describedby')==='peek' &&
+                    !q('#peek').hidden && !q('#peek .katex-error');
+        el.dispatchEvent(new w.PointerEvent('pointerout',{bubbles:true,pointerType:'mouse'}));
+        if(shown)return;
+      }
+      errors.push('hover '+selector+' at '+width);
     }
     const fig=q('#model');results.push([width,fig.clientWidth,fig.clientHeight]);
     check(fig.clientWidth<=400&&fig.clientWidth>250,'figure '+width);
+    const marker=()=>+q('#profile circle:last-child').getAttribute('cy');
+    const adjusted=marker();
+    check(q('#cost').textContent.includes('−1.000'),'adjusted w');
     q('#fixed').click();check(q('#cost').innerText.includes('2.000'),'fixed');
+    check(marker()<adjusted && !q('[data-fixed]').hidden && q('[data-adjusted]').hidden,'fixed scale and prose');
+    check(q('#well').getAttribute('aria-label').startsWith('Fixed'),'fixed description');
     q('#free').click();const l=q('#lambda');l.value=150;l.dispatchEvent(new Event('input'));
     check(q('#cost').innerText.includes("−0.563"),"free");
     await pause();await pause();
@@ -63,6 +75,9 @@ for(const width of [1680,1360,390]){
   for(const [id,sel] of [['sec:branch','#s'],['part:continuation','#theta'],['thm:barrier','#lambda'],['sec:skewness','#angle'],['sec:cayley','g[role=button]']]){
     get('.chapters a[href$="#'+id+'"]').click();await pause();
     const item=get(sel);check(item,id);
+    const pages={'sec:branch':[2,3],'thm:barrier':[5],'part:continuation':[5,6],'sec:cayley':[6,8],'sec:skewness':[7]};
+    const actual=[...frame.contentDocument.querySelectorAll('#text a[href*="main.pdf#page="]')].map(a=>Number(a.hash.slice(6)));
+    check(actual.join()===pages[id].join(),'figure links '+id);
     if(item.tagName==='INPUT'){item.value=item.max;item.dispatchEvent(new Event('input'));check(get('output').value,'slider')}
     else{
       const svg=item.ownerSVGElement;
