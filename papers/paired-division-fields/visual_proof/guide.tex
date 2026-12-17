@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Far Do the Towers Overlap?},
+\hypersetup{pdftitle={Intersections of division fields for paired branch points},
  pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -59,7 +59,7 @@
  \node[fill=white,text=blue,inner sep=4pt] at (\s) {\large$\s$};}
 \mono{VISUAL GUIDE / PAIRED BRANCH POINTS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How far do the\\towers overlap?\par}
+{\sizeat{36}{40}Intersections of\\division fields for\\paired branch points\par}
 \vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}{\sizeat{13}{16}Intersections of Division Towers for Hyperelliptic\\Jacobians with Paired Branch Points\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
@@ -73,7 +73,7 @@
 \end{minipage}\vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in four plates}
 
-\plate{1}{THE COMMON FIELD}{Two fields of degree eight. Are they the same?}
+\plate{1}{THE COMMON FIELD}{The two degree-eight fields in this example meet in degree four}
 {Work over $K=\mathbf C(a_1,\ldots,a_n)$ with independent scales. Mark $i$ gives two branch points $a_i,\lambda_i a_i$ with fixed $\lambda_i\in\mathbf C\setminus\{0,1,-1\}$.}
 \begin{panel}
 \sub{Compare two towers}{from the paper}
@@ -118,7 +118,7 @@ Here $b_R=(a_1-a_2)(\lambda_1a_1-a_2)$ and $b_B$ exchanges the indices. The six 
 \end{panel}
 \takeaway{The common field and the four-division field on the shared marks each have degree eight. They meet in degree four.}
 
-\plate{2}{FIX THE TORSION ORDER}{How many marks must we keep?}
+\plate{2}{FIX THE TORSION ORDER}{At $2^m$-torsion, sets of at most $m+1$ pairs generate the compositum}
 {Fix $m\ge2$. To recover all $2^m$-division fields by compositum, test whether an action trivial on small sets is trivial everywhere.}
 \begin{panel}
 \sub{Every variable costs a factor of two}{local argument}
@@ -157,7 +157,7 @@ This vanishes on $T$ and survives on every strict enlargement, since the two vec
 \end{panel}
 \takeaway{Sets of at most $m+1$ marks suffice at exponent $m$. Whenever $m+1$ marks are available, $m$ do not suffice.}
 
-\plate{3}{FIX THE NUMBER OF MARKS}{Correct the small sets first}
+\plate{3}{FIX THE NUMBER OF MARKS}{With $n\ge 3$ branch pairs, reduction modulo $2^{n+1}$ determines the joint image}
 {For $n\ge3$, let $G$ be the joint Galois image on the two-adic Tate modules. At what depth can we choose their actions independently?}
 \begin{panel}
 \sub{Break a path}{local argument}
@@ -190,7 +190,7 @@ Squaring raises the depth by one while preserving the layer at these depths. Sta
 \end{panel}
 \takeaway{The joint image contains the product of all kernels of reduction modulo $2^{n+1}$. Can we start one digit earlier?}
 
-\plate{4}{THE LAST RELATIVE CHARACTERS}{What the other ten towers detect}
+\plate{4}{THE LAST RELATIVE CHARACTERS}{For four branch pairs, the last intersection layer has degree sixteen}
 {Put $N=\{1,\ldots,n\}$ and let $E$ be the compositum of all proper towers. Compare depth $n$ on $N$ alone with depth $n$ while fixing $E$.}
 \begin{panel}
 \sub{Read the diagonal}{from the paper}
