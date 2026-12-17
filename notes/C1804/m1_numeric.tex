@@ -1,0 +1,325 @@
+% Sections 1–4 of cubic-stabilization-m1. Whole expressions distinguish
+% the local uses of X, Z, Q, c, P and the several connection matrices.
+\ReaderSymbol{thm:every-cubic}{X}
+  {Smooth cubic threefold}{Complex projective hypersurface}
+  {A nonsingular variety cut out by one homogeneous cubic in projective four-space.}
+  {The theorem covers every such threefold, including special members of the family.}
+  {thm:every-cubic}
+\ReaderSymbol{thm:fano-one-step-classification}{X}
+  {Fano threefold}{Smooth complex projective variety of dimension three}
+  {The anticanonical class is ample and the Picard rank is one.}
+  {The theorem compares rationality before and after adding one projective line.}
+  {thm:fano-one-step-classification}
+\ReaderSymbol{sec:introduction}{\PP^4}
+  {Rational comparison space}{Complex projective four-space}
+  {A rational fourfold is birational to this space. The proof compares its numerical invariant with that of the stabilized cubic.}
+  {Five distinct eigenvalues give five rank-one factors, so the rank-two count vanishes.}
+  {eq:atomic-projective-value}
+\ReaderSymbol{sec:introduction}{H^3(S)(-1)}
+  {Surface contribution}{Tate twist of third cohomology}
+  {Blowing up a surface $S$ inside a fourfold adds this summand in degree five. The twist raises both Hodge indices by one.}
+  {The stabilized threefold has a summand of the same form. This is why surface centres matter.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{H^3(X)(-1)}
+  {Stabilized cohomology summand}{Tate twist of third cohomology}
+  {Taking the product with the degree-two cohomology of the projective line places the third cohomology of $X$ in degree five.}
+  {A surface blowup can contribute in the same degree.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{z}
+  {Connection variable}{Formal parameter}
+  {The quantum connection has a differential equation in this variable. Its leading operator is quantum multiplication by the Euler field.}
+  {The calculation is local at $z=0$. The Novikov and bulk variables are separate parameters.}
+  {sec:atomic-one-step}
+\ReaderUse{sec:introduction}{sec:atomic-one-step}{N}
+\ReaderSymbol{sec:introduction}{\Z}
+  {Integer shifts}{Additive group of integers}
+  {Two exponents define the same class modulo integers when their difference is an integer.}
+  {The two cubic exponents differ by $2/3$, so their classes are distinct.}
+  {prop:residue-discriminant-exponents}
+\ReaderSymbol{sec:introduction}{-1/6}
+  {First cubic exponent}{Rational representative}
+  {One eigenvalue of the modified cubic residue. Its partner is $-5/6$.}
+  {The count uses their classes modulo integers.}
+  {eq:RX}
+\ReaderSymbol{sec:introduction}{-5/6}
+  {Second cubic exponent}{Rational representative}
+  {One eigenvalue of the modified cubic residue. Its partner is $-1/6$.}
+  {The squared difference of this pair is $4/9$.}
+  {eq:cubic-delta}
+
+% Whole primary factors, the modified lattice and its residue.
+\ReaderUse{sec:atomic-one-step}{sec:introduction}{z}
+\ReaderUse{sec:atomic-one-step}{sec:introduction}{\Z}
+\ReaderSymbol{sec:atomic-one-step}{H^{\mathrm{ev}}(Y)}
+  {Even cohomology}{Graded vector space}
+  {The direct sum of the cohomology groups of $Y$ in even degrees.}
+  {The numerical calculation also sets the odd bulk coordinates to zero. Both restrictions are needed.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{\phi_\alpha}
+  {Basis class}{Homogeneous even cohomology class}
+  {A basis vector for the even fibre. Its degree determines the coefficient of the corresponding bulk term in the Euler field.}
+  {The bulk coordinate associated with this vector is $t^\alpha$.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{t^\alpha}
+  {Bulk coordinate}{Formal parameter}
+  {The coordinate along the homogeneous cohomology class $\phi_\alpha$.}
+  {Only even bulk directions enter the numerical connection.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{\star_t}
+  {Quantum product}{Multiplication on cohomology}
+  {The quantum product at the bulk parameter $t$. Multiplication by the Euler field defines the leading operator.}
+  {The numerical construction works over the generic coefficient field with only even directions.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{U}
+  {Euler multiplication}{Endomorphism of even cohomology}
+  {Quantum multiplication by the Euler field. A primary block contains the whole generalized eigenspace for one eigenvalue.}
+  {On a block with eigenvalue $\lambda$, subtracting $\lambda I$ gives its centred operator.}
+  {sec:atomic-one-step}
+\ReaderSymbol{sec:atomic-one-step}{e^{-\lambda/z}}
+  {Scalar exponential}{Formal exponential factor}
+  {The exponential attached to the eigenvalue $\lambda$ of Euler multiplication. Removing it centres the equation.}
+  {The same scalar is removed from the entire primary block.}
+  {sec:atomic-one-step}
+\ReaderSymbol{prop:generic-spectral-connection-splitting}{U_i}
+  {Leading block}{Endomorphism}
+  {The restriction of the leading operator to block $i$, written as a scalar plus a nilpotent part.}
+  {Differences between distinct block eigenvalues must be units.}
+  {prop:generic-spectral-connection-splitting}
+\ReaderSymbol{prop:generic-spectral-connection-splitting}{N_i}
+  {Nilpotent part}{Endomorphism of block $i$}
+  {Subtract the scalar eigenvalue from the leading block $U_i$. A sufficiently high power of the result vanishes.}
+  {Here the blocks can have arbitrary rank. The later square-zero condition belongs to the rank-two test.}
+  {prop:generic-spectral-connection-splitting}
+\ReaderSymbol{prop:generic-spectral-connection-splitting}{G}
+  {Splitting gauge}{Formal change of frame}
+  {This gauge makes the connection block diagonal and has constant coefficient equal to the identity.}
+  {Requiring its positive coefficients to be block off-diagonal fixes the gauge uniquely.}
+  {prop:generic-spectral-connection-splitting}
+\ReaderSymbol{sec:atomic-one-step}{A(z)}
+  {Centred connection matrix}{Matrix Laurent series}
+  {The coefficient in $z\partial_z y=A(z)y$ after the scalar exponential has been removed.}
+  {Its only possible pole is the term $z^{-1}N$.}
+  {eq:atomic-block-expansion}
+\ReaderSymbol{sec:atomic-one-step}{A_0}
+  {Constant coefficient}{Linear endomorphism}
+  {The degree-zero coefficient following the simple pole in the centred equation.}
+  {For an eligible block, horizontality of the pairing forces this coefficient to preserve the image of $N$.}
+  {lem:A0preserve}
+\ReaderSymbol{sec:atomic-one-step}{L}
+  {Nilpotent line}{One-dimensional subspace}
+  {On an eligible rank-two block the image and kernel of $N$ coincide. This common line selects the allowed reductions modulo $z$.}
+  {The construction requires a nonzero square-zero operator.}
+  {eq:atomic-modification}
+\ReaderSymbol{sec:atomic-one-step}{E^\sharp}
+  {Modified lattice}{Module of formal sections}
+  {Keep those sections of the original lattice whose values modulo $z$ lie on the nilpotent line.}
+  {In an adapted frame this replaces the second basis vector by $z$ times that vector.}
+  {eq:atomic-modification}
+\ReaderSymbol{sec:atomic-one-step}{A^\sharp}
+  {Modified connection matrix}{Regular matrix power series}
+  {The change to the modified frame includes the derivative of the frame itself. The result has constant term $R$.}
+  {Preservation of the nilpotent line prevents a new pole in the lower-left entry.}
+  {eq:Asharp}
+\ReaderSymbol{eq:Asharp}{S}
+  {Lattice change of frame}{Diagonal matrix}
+  {The matrix $\mathrm{diag}(1,z)$ leaves the first basis vector unchanged and multiplies the second by $z$.}
+  {The frame is adapted to the image of the centred operator.}
+  {eq:Asharp}
+\ReaderSymbol{sec:atomic-one-step}{G_\partial}
+  {Base connection matrix}{Regular matrix in the modified frame}
+  {Its commutator with the modified residue gives the derivative of that residue along a bulk direction.}
+  {This evolution preserves the residue discriminant.}
+  {eq:atomic-lax}
+\ReaderSymbol{sec:atomic-one-step}{\rho_1}
+  {Modified residue eigenvalue}{Scalar over the splitting field}
+  {One of the two eigenvalues of $R$. Together they determine the formal exponent classes modulo integers.}
+  {The squared difference is independent of the order chosen for the pair.}
+  {prop:residue-discriminant-exponents}
+\ReaderAlias{sec:atomic-one-step}{\rho_1}{\rho_2}
+\ReaderSymbol{sec:atomic-one-step}{w_{\mathrm{exp}}}
+  {Contribution to the exponent count}{Zero or one}
+  {An eligible block contributes one if its two residue eigenvalues have different classes modulo integers.}
+  {Every other block contributes zero.}
+  {eq:atomic-fold}
+\ReaderSymbol{proof-lem:cyclic-primary-persistence}{C_\partial}
+  {Base pole coefficient}{Endomorphism of a centred cluster}
+  {In the rank-two persistence argument this is the coefficient of $z^{-1}$ in the equation for a base derivative.}
+  {Flatness forces it to commute with the centred leading operator and to have trace zero.}
+  {lem:cyclic-primary-persistence}
+\ReaderSymbol{proof-lem:triple-primary-persistence}{p_j}
+  {Power trace}{Scalar in the formal base ring}
+  {Take the trace of the $j$th power of the centred operator on the rank-three cluster.}
+  {Centring gives $p_1=0$. The proof follows the next two traces to control nilpotence.}
+  {lem:triple-primary-persistence}
+\ReaderAlias{proof-lem:triple-primary-persistence}{p_j}{p_1,p_2,p_3}
+\ReaderSymbol{proof-lem:triple-primary-persistence}{C}
+  {Commuting pole coefficient}{Endomorphism of a cyclic rank-three cluster}
+  {A cyclic frame lets the proof write the base pole as $a_0 I+a_1N+a_2N^2$.}
+  {The trace constraint fixes the scalar term as $a_0=-a_2p_2/3$.}
+  {lem:triple-primary-persistence}
+\ReaderSymbol{prop:residue-discriminant-exponents}{R}
+  {Modified residue}{Two-by-two matrix}
+  {The constant term of the connection matrix in the modified frame.}
+  {The classes of its eigenvalues modulo integers recover the formal exponent classes of the original centred block.}
+  {prop:residue-discriminant-exponents}
+\ReaderUse{prop:rank2-rigidity}{prop:residue-discriminant-exponents}{R}
+\ReaderUse{eq:res-disc}{prop:residue-discriminant-exponents}{R}
+
+% The reduced coefficient map and low-dimensional centres.
+\ReaderUse{sec:blowup-centers}{sec:introduction}{z}
+\ReaderUse{sec:blowup-centers}{paper-start}{\PP^1}
+\ReaderSymbol{sec:blowup-centers}{Q_Z^d}
+  {Centre Novikov monomial}{Formal curve-class symbol}
+  {This monomial records the numerical class $d$ of curves in the centre $Z$.}
+  {The coefficient comparison uses the combined divisor-equation generator, which also records the pairing with divisor variables.}
+  {eq:center-novikov-map-atomic}
+\ReaderSymbol{sec:blowup-centers}{Q^{i_*d}}
+  {Pushed-forward Novikov monomial}{Formal curve-class symbol}
+  {The inclusion of the centre in the ambient variety sends the curve class $d$ to $i_*d$.}
+  {Distinct centre classes can have the same image. Independent divisor coordinates keep them distinguishable.}
+  {eq:faithful-center-map}
+\ReaderSymbol{sec:blowup-centers}{\rho_Z}
+  {Normal first Chern class}{Divisor class on the centre}
+  {The first Chern class of the normal bundle of $Z$ in $Y$.}
+  {Pairing it with a curve class determines the exponent of the exceptional variable in the centre map.}
+  {eq:center-novikov-map-atomic}
+\ReaderSymbol{sec:blowup-centers}{q_{\mathrm{exc}}}
+  {Exceptional variable}{Novikov parameter}
+  {The variable in the exceptional direction of the blowup. Its exponent on the image of a centre class $d$ is $-\rho_Z\cdot d/(c-1)$.}
+  {Here $c$ is the codimension of the centre.}
+  {eq:center-novikov-map-atomic}
+\ReaderSymbol{sec:blowup-centers}{X_d}
+  {Combined generator}{Element of the reduced coefficient ring}
+  {The product $Q_Z^d\exp(\sigma^{(2)}\cdot d)$ combines the curve monomial with its divisor exponential.}
+  {The reduced source does not contain the divisor coordinates as independent variables.}
+  {eq:faithful-center-map}
+\ReaderSymbol{sec:blowup-centers}{\sigma^{(2)}}
+  {Divisor coordinates}{Degree-two part of the centre bulk parameter}
+  {Pair these coordinates with each numerical curve class $d$ to form the exponential in $X_d$.}
+  {Keeping the full exponential distinguishes classes that a truncated expression could lose.}
+  {lem:faithful-center-base-change}
+\ReaderSymbol{sec:blowup-centers}{A_j}
+  {Comparison domain}{Numerical coefficient domain}
+  {The target ring for the centre copy indexed by $j$, with independent bulk variables for the ambient space and the centre copies.}
+  {The connection variable $z$ is omitted from this coefficient domain.}
+  {lem:faithful-center-base-change}
+\ReaderSymbol{sec:blowup-centers}{\iota_j}
+  {Centre coefficient embedding}{Injective ring homomorphism}
+  {Pull back combined centre generators to the comparison domain for copy $j$.}
+  {The proof obtains injectivity on the reduced source and hence an embedding of fraction fields.}
+  {lem:faithful-center-base-change}
+\ReaderSymbol{sec:blowup-centers}{s_j}
+  {Independent shift}{Bulk coordinate on the comparison target}
+  {Adding this variable to the fixed shift gives the centre coordinate for copy $j$.}
+  {The divisor part supplies the independent exponentials used to establish injectivity.}
+  {eq:faithful-center-map}
+\ReaderSymbol{prop:numerical-blowup}{c}
+  {Centre codimension}{Integer at least two}
+  {The difference of the dimensions of the ambient variety and the centre.}
+  {There are $c-1$ centre contributions to either numerical count.}
+  {eq:numerical-blowup}
+\ReaderSymbol{sec:blowup-centers}{g(C)}
+  {Curve genus}{Nonnegative integer}
+  {The genus of the smooth projective curve in the ruled product.}
+  {At genus one the centred operator vanishes. At higher genus the rank-two residue discriminant vanishes.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{h}
+  {Curve point class}{Degree-two cohomology class}
+  {Pull the class of a point back from the curve factor.}
+  {The product with the point class of the projective line integrates to one.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{p}
+  {Fibre point class}{Degree-two cohomology class}
+  {Pull the class of a point back from the projective line factor.}
+  {In the even bulk potential its coordinate is $b$.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{c}
+  {Top-degree bulk coordinate}{Formal parameter}
+  {The coefficient of $hp$ in the even bulk class of the ruled product.}
+  {It enters the fibre product relation $p\star p=Q(1+ch)$.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{Q}
+  {Shifted fibre variable}{Novikov monomial times a divisor exponential}
+  {The fibre Novikov variable is multiplied by $e^b$, with $b$ the bulk coordinate of the fibre point class.}
+  {Adjoining its square root separates the two projectors.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{\kappa}
+  {Curve coefficient}{Integer}
+  {The coefficient $2-2g$ multiplies the curve point class in the centred operator of each rank-two factor.}
+  {It vanishes at genus one.}
+  {lem:ruled-product}
+\ReaderSymbol{proof-lem:ruled-product}{F}
+  {Even quantum potential}{Formal function modulo quadratic terms}
+  {The cubic terms and the fibre contribution give $v^2c/2+vab+cQ$. Third derivatives determine the product.}
+  {Terms of degree at most two have zero third derivatives.}
+  {lem:ruled-product}
+
+% The two-parameter matrix and the cubic calculation.
+\ReaderUse{sec:cubic-proof}{sec:introduction}{z}
+\ReaderUse{sec:cubic-proof}{sec:introduction}{\Z}
+\ReaderUse{sec:cubic-proof}{sec:introduction}{\mathcal F}
+\ReaderSymbol{sec:cubic-proof}{U_{a,b}}
+  {Two-parameter leading matrix}{Four-by-four matrix}
+  {The model operator has characteristic polynomial $T^2(T^2-sq)$ with $s=2a+b$.}
+  {The assumption $sq\ne0$ separates the rank-two zero-primary block from the other two eigenvalues.}
+  {prop:universal-rank-two-residue}
+\ReaderAlias{sec:cubic-proof}{U_{a,b}}{U_{6,15}}
+\ReaderSymbol{prop:universal-rank-two-residue}{s}
+  {Parameter combination}{Scalar}
+  {The combination $2a+b$ determines the quadratic factor of the characteristic polynomial and the denominators in the residue.}
+  {The calculation assumes $s$ and $q$ are both nonzero.}
+  {prop:universal-rank-two-residue}
+\ReaderUse{proof-prop:universal-rank-two-residue}{prop:universal-rank-two-residue}{s}
+\ReaderSymbol{prop:universal-rank-two-residue}{D}
+  {Model grading term}{Diagonal matrix}
+  {The coefficient of $z$ in the horizontal equation has entries $3/2,1/2,-1/2,-3/2$.}
+  {The model varies the leading matrix while keeping this grading fixed.}
+  {prop:universal-rank-two-residue}
+\ReaderUse{proof-prop:universal-rank-two-residue}{prop:universal-rank-two-residue}{D}
+\ReaderSymbol{proof-prop:universal-rank-two-residue}{C}
+  {Splitting frame}{Invertible four-by-four matrix}
+  {Its columns give bases of the image and kernel of $U^2$, splitting off the zero-primary block.}
+  {The determinant is $-s^2q^2$, nonzero under the model assumptions.}
+  {prop:universal-rank-two-residue}
+\ReaderSymbol{proof-prop:universal-rank-two-residue}{J}
+  {Split leading operator}{Block diagonal matrix}
+  {Conjugating the model operator by the splitting frame gives a nonsingular block and a nilpotent block.}
+  {Both blocks have size two.}
+  {prop:universal-rank-two-residue}
+\ReaderSymbol{proof-prop:universal-rank-two-residue}{B}
+  {Grading in the split frame}{Four-by-four matrix}
+  {The matrix $C^{-1}DC$ expresses the grading term in the new basis.}
+  {Its off-diagonal blocks determine the first correction to the gauge.}
+  {prop:universal-rank-two-residue}
+\ReaderUse{proof-prop:universal-rank-two-residue}{sec:atomic-one-step}{N}
+\ReaderUse{proof-prop:universal-rank-two-residue}{prop:generic-spectral-connection-splitting}{G}
+\ReaderSymbol{sec:cubic-proof}{P}
+  {Cubic hyperplane class}{Degree-two cohomology class}
+  {Restrict the hyperplane class of projective four-space to the smooth cubic threefold.}
+  {The powers $1,P,P^2,P^3$ form the even basis used in the small quantum calculation.}
+  {eq:beauville-cubic-products}
+\ReaderSymbol{sec:cubic-proof}{Q^\ell}
+  {Line class monomial}{Novikov parameter}
+  {The small cubic calculation writes $q$ for the monomial attached to the class of a line on the cubic.}
+  {The projective line added in stabilization has its own independent parameter.}
+  {subsec:shared-cubic-packet}
+\ReaderSymbol{sec:cubic-proof}{\delta^\sharp(X)}
+  {Cubic discriminant}{Rational number}
+  {The square of the difference of the two residue eigenvalues is $4/9$.}
+  {This is not an integer square, so the two exponent classes differ.}
+  {eq:cubic-delta}
+\ReaderSymbol{sec:cubic-proof}{q_f}
+  {New fibre variable}{Independent Novikov parameter}
+  {The two Euler eigenvalues of the added projective line are $\pm2\sqrt{q_f}$.}
+  {Independence from the threefold parameters keeps the oppositely shifted clusters separate.}
+  {lem:special-projective-line}
+\ReaderSymbol{sec:cubic-proof}{\Lambda}
+  {Generic Novikov field}{Fraction field}
+  {The projective-space comparison uses the fraction field of the formal power series ring over the complex numbers in $Q$.}
+  {The parameter $Q$ is nonzero in this field.}
+  {eq:atomic-projective-value}
+\ReaderSymbol{sec:cubic-proof}{QH^\bullet(\PP^4)}
+  {Quantum cohomology of projective four-space}{Algebra over the generic Novikov field}
+  {The hyperplane generator satisfies $H^5=Q$. Multiplication by $5H$ therefore has five distinct eigenvalues over an algebraic closure.}
+  {All primary factors have rank one and the exponent count is zero.}
+  {eq:atomic-projective-value}
