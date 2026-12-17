@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Two hard problems, one pentad: The projective cap game and the Bloch-Kato rank conjecture},pdfauthor={Tavis Rudd},pdfsubject={The order 31 counterexample, the order 29 comparison and a quintic Selmer problem},pdflang={en}}
+\hypersetup{pdftitle={Two Hard Problems, One Fool? The projective cap game and the Bloch-Kato rank conjecture},pdfauthor={Tavis Rudd},pdfsubject={The boards of sizes 31 and 29 and a quintic Selmer problem},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -114,32 +114,34 @@
 \fill[blue] (2.09,2.31) circle(.085);
 \end{scope}
 }
-\pdfbookmark[0]{Two hard problems, one pentad}{cover}
+\newcommand{\windmills}{%
+\ride
+\node[secondary] at (7.35,.33){every game reply};
+\node[secondary] at (10.43,.83){every prime};}
+\pdfbookmark[0]{Two Hard Problems, One Fool?}{cover}
 \mono{TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\par\vfill
 \begin{minipage}{.466\linewidth}
 \raggedright
-{\sizeat{36}{40}Two hard problems,\\one pentad\par}
+{\sizeat{36}{40}Two Hard Problems,\\One Fool?\par}
 \vspace{13pt}
 {\sizeat{17}{21}The projective cap game and the\\Bloch--Kato rank conjecture\par}
 \vspace{22pt}
-{\sizeat{13}{16}We made up a game. Start with an empty finite projective plane. Two players take turns adding one point to the same set. No three may lie on a line. \textbf{Whoever makes the last legal move wins.}\par}
+{\sizeat{13}{16}In June we made up a game. Start with an empty finite projective plane. We take turns adding one point at a time to the same set. No three points may lie on a line. \textbf{Whoever makes the last legal move wins.}\par}
 \vspace{10pt}
-{\sizeat{13}{16}We've worked on it since June. We thought the second player always won at odd orders. We found a counterexample. Predicting the winner on the next board still feels impossible.\par}
+{\sizeat{13}{16}Which of us can force a win, no matter how well the other plays? That's the kind of question combinatorial game theory tackles. We thought the second player could always win on odd board sizes. We spent months trying to prove it.\par}
 \vspace{10pt}
-{\sizeat{13}{16}After weeks of hard work on Bloch--Kato, we're getting the same feeling. We keep cutting the search down by enormous factors. What remains still feels infinite.\par}
+{\sizeat{13}{16}In November we found a way for the first player to win on a board of size 31. We'd settled our conjecture, and we'd been wrong. After all those months of work and computer time, predicting who wins on the next board still feels impossible.\par}
 \vspace{11pt}\mono{Tavis Rudd / December 2026}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth,line cap=round,line join=round,scale=1.08]
-\ride
-\node[secondary] at (7.35,.33){every game reply};
-\node[secondary] at (10.43,.83){every prime};
+\windmills
 \end{tikzpicture}\par\vspace{15pt}
 \begin{minipage}{.93\linewidth}\raggedright
-{\sizeat{12}{15}\textcolor{blue}{A related question.} The classical cap-set problem asks how large a set with no three collinear points can be in $\F_3^n$. Our conjecture asks who can force the last move in $\mathrm{PG}(2,q)$.\par}
+{\sizeat{13}{16}A few weeks ago we took on a case of the Bloch--Kato conjecture in number theory. It predicts that two very different ways of studying an elliptic curve should give us the same number. For our curve one way gives us two. The other gives us \emph{at least} two. We've been working hard for weeks on those two words, ``at least''.\par}
 \vspace{10pt}
-\captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. Our \href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Selmer paper}} establishes the rank at 7 and a lower bound at 29.}
+{\sizeat{13}{16}It's starting to feel like the game. We find a way to skip almost the entire search. We work out how much is left. It still feels infinite. Then, in the middle of this second search, we spotted a pattern we knew from the game.\par}
 \end{minipage}
 \end{minipage}
 \vfill\null
@@ -148,12 +150,12 @@
 \pdfbookmark[1]{Why the second search feels familiar}{prologue}
 \vspace*{\fill}
 {\color{blue}\ttfamily\sizeat{16}{20}WHY THESE TWO PROBLEMS BELONG TOGETHER}\par\vspace{12pt}
-\roadtitle{Why does Bloch--Kato feel like the cap game?}
-\resultrow{1}{Since June}{Suppose you and I have picked one point each. The entire line through them is now closed. The third move closes two more lines, one through each old point. We wanted to know whether the second player could always keep one move in reserve on an odd-order board.}
-\resultrow{3}{In November}{On the board of order 31 we found five points that made the second player's job look hopeless. We ruled out 27 replies. That left 676. Just one good reply would have saved the second player against that opening. We had to beat them all.}
-\resultrow{9}{Weeks later}{In a different corner of mathematics, an $L$-function has a double zero. Bloch--Kato predicts that a space of arithmetic classes has dimension two. We found two. To rule out a third in the 29-adic space, we tried building relations among prime ideals. Again and again, one more prime spoiled the answer.}
-\resultrow{10}{The surprise}{We went back to the game looking for a way to organize the search. We found something more specific. The very rotation that permutes five points on a conic also permutes directions on an elliptic curve's torsion plane.}
-\roadend{0}{The game let us choose a different reply to each move. In the arithmetic, the same answer must work everywhere. To see why we needed a new idea, put both searches on a clock.}
+\roadtitle{How much can one last possibility matter?}
+\resultrow{1}{Your turn}{Let's replay the game that changed our minds in November. I'm the first player. You're the second. I've just put the fifth point on the board. You have 703 legal moves. If even one lets you force a win, our attempt to beat you with this opening fails.}
+\resultrow{3}{Our answer}{We could beat you on 27 of those moves. That still left 676. Then we found a way to answer all 703 using just 23 positions. To check that those 23 really worked, our computer had to follow the game to the end from nearly two million positions further down the tree, counting repeats.}
+\resultrow{8}{At least two}{Where does that ``at least'' come from? The second way of studying our curve asks for the dimension of a vector space. We've found two independent elements in it. Could there be a third? To rule that out, we've been looking for equations that put a ceiling on the dimension.}
+\resultrow{9}{One more prime}{We can arrange for the numbers in an equation to behave just as we want at one prime. Then another prime spoils it.}
+\roadend{0}{In the game we could tailor our answer to each move you made. Here we have to choose the coefficients once and live with what they do at every prime. How big are the searches we've been trying to avoid?}
 
 \newpage
 \pdfbookmark[1]{What a billion tests a second buys}{scale}
@@ -184,38 +186,38 @@
 \vspace{14pt}
 \begin{panel}
 \sub{The game. Almost a trillion to one}
-The board of order 31 has $31^2+31+1=993$ points. Count the choices on each of the first four turns and multiply.
+We name a board by its field size $q$. A board of size 31 has $31^2+31+1=993$ points. The first four moves can happen in
 \[
   993\times992\times961\times900=851{,}974{,}934{,}400.
 \]
- Every one of those ordered openings can be mapped to \emph{one} standard frame.
+ways. At a billion checks a second we could get through those openings in about 14 minutes.
 \gap
-Even the first seven moves give more than $2.6\cdot10^{20}$ histories. Multiply the four-move count by 812 fifths, 703 sixths and at least 537 sevenths. A six-point arc has only 15 secants, each blocking at most 30 further points.
+Give us just three more turns. We have 812 fifth moves, 703 sixths and at least 537 sevenths. Now it would take \textbf{over 8,200 years}. We would still be ten moves short of the finish under best play.
 \gap
-For our chosen fifth, \textbf{23 target positions} supplied replies to \textbf{all 703 sixths}. We still had to prove those targets lose.
+A change of coordinates turned all 852 billion four-move openings into \textbf{one}.
 \end{panel}\hfill
 \begin{panel}
-\sub{The arithmetic. One linear solve}
-In one search, each of 14 coefficients could take 71 residues. Just to impose the condition at one chosen place over 71, a full scan would test $71^{14}$ vectors. The condition gives 14 linear equations. We proved their matrix invertible. \textbf{One linear solve} gives the unique vector.
+\sub{One prime. A longer wait}
+At one place above 71 we had 14 coefficients to choose, each with 71 possible residues. Trying all $71^{14}$ choices at the same pace would take about \textbf{2.6 billion years}.
 \gap
-We then had two integer choices for each coefficient. For each of 28 targets we screened $2^{14}$ possibilities before the costly norm calculation. That left \textbf{28 exact norms} for \textbf{458,752 choices}.
+We skipped that entire enumeration. The condition we wanted gave us 14 linear equations. We proved the matrix invertible, so \textbf{one linear solve} picked out the unique answer.
 \gap
-We got the local conditions we wanted. Every one of those 28 inputs still had an obstruction elsewhere.
+We still had to turn those residues into integers. Every choice we kept introduced an obstruction at another prime.
 \end{panel}
 \vfill\hr\vspace{10pt}
-{\centering\sizeat{13}{16}\bfseries We could skip almost the entire search and still be one bad move or one bad prime away from failure.\par}
+{\centering\sizeat{13}{16}\bfseries Let's play a few moves to see why a shortcut helps and where the difficulty comes back.\par}
 \vspace{15pt}\hfill\hyperlink{section1.1}{\mono{BEGIN WITH THE GAME}}
 
 \sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}
-\roadtitle{We tried to find a reply for the second player.\\At order 31 we found a way to beat every game reply.}
-\resultrow{1}{The goal}{The game ends with a \emph{maximal} arc. We cannot add another point. It need not be a \emph{maximum} arc. At order 31 a conic gives 32 points, yet with optimal resistance the winner finishes on move 17.}
-\resultrow{2}{The escape}{After four moves we can always use the same coordinates. So the conjecture asks for a winning sixth move against \emph{every} fifth. We looked for a rule that would supply it.}
-\resultrow{3}{The reversal}{At 31 we tried a symmetric set of five points. All 27 replies on its conic failed. The second player could still leave the conic. We had to check 676 more replies before we knew we had a counterexample.}
-\resultrow{6}{The puzzle}{At 29 the second player really does win. We played the two games side by side to see where the same moves run into different lines.}
-\roadend{1}{The question changed. Once the conjecture fell, we wanted to know what makes a strategy work in one field and fail in another.}
+\roadtitle{What are we trying to force?}
+\resultrow{1}{A related question}{You may know the cap-set problem. It asks how large a subset of $\F_3^n$ can be if no three points lie on a line. Our game uses the same restriction in the projective plane $\mathrm{PG}(2,q)$. We wanted to know who gets the last move.}
+\resultrow{2}{When play ends}{A set we can play is called an arc. Play stops when the arc is \emph{maximal}, meaning there is nowhere left to play. A much bigger arc might exist.}
+\resultrow{3}{How big?}{At size 31 we could fit 32 points on a conic. Yet a winner trying to finish quickly against a delaying opponent finishes on move 17.}
+\resultrow{6}{Who wins?}{The first player takes the odd turns. The second takes the even ones. On the board of size 29 the game ends one move earlier under best play. That changes the winner.}
+\roadend{1}{So counting how many points will fit won't tell us who wins. How could you steer the game to a finish on your turn?}
 
-\plate{1}{NORMAL PLAY}{Two selected points close their entire line}
-{Take turns adding one point of $\mathrm{PG}(2,q)$ to a common set. Keep every triple noncollinear. The player who makes the last move wins.}
+\plate{1}{NORMAL PLAY}{Try to leave me no move}
+{Take the board of size 3. I start at $(0,0)$, you play $(1,0)$, and I play $(0,1)$. Where can you play now?}
 \newcommand{\gridbase}{
 \foreach \i in {0,1,2}{
 \draw[quiet!60!secondary,thin] (1,1+1.5*\i)--(4,1+1.5*\i) (1+1.5*\i,1)--(1+1.5*\i,4);
@@ -235,9 +237,9 @@ We got the local conditions we wanted. Every one of those 28 inputs still had an
 \ringat{10.56}{.32}\node[anchor=west] at (10.73,.32){legal};
 \foreach \x/\y in {2.5/2.5,4/2.5,2.5/4,10.95/2.45}{\ringat{\x}{\y}}
 \end{fig}
-Start with $(0,0),(1,0),(0,1)$. Their lines are $y=0$, $x=0$ and $x+y=1$. Each also blocks its direction at infinity.
+Each pair closes a whole line, including its point at infinity. Our three lines are $y=0$, $x=0$ and $x+y=1$.
 \gap
-Check the crossed point $(2,2)$. In this plane $2+2=1$, so it lies on the third line. Four rings remain. Choose $(1,1)$.
+Check the crossed point $(2,2)$. In this plane $2+2=1$, so it lies on the third line. Four legal moves remain. Which one would you pick?
 \end{panel}\hfill
 \begin{panel}
 \sub{The square ends the game}
@@ -251,16 +253,16 @@ Check the crossed point $(2,2)$. In this plane $2+2=1$, so it lies on the third 
 \node[fill=red,inner sep=3pt] at (2.5,2.5){};
 \foreach \x/\y in {2.5/4,4/2.5,10.95/2.45}{\crossat{\x}{\y}}
 \end{fig}
-Playing $(1,1)$ closes row 1, column 1 and $y=x$. The diagonal takes the last free direction at infinity.
+Try $(1,1)$. You close row 1, column 1 and the diagonal $y=x$. The diagonal takes away the last free point at infinity.
 \gap
-No legal fifth remains. This is a \emph{losing position} for the player to move. A position wins if one move leaves a loss. It loses if every move leaves a win, including the case of no moves.
+I'm stuck. You win. But why does one game settle the whole board?
 \gap
-Any three legal opening points form a triangle, and all triangles are projectively equivalent. The second player can always copy this finish.
+Every legal opening of three moves is a triangle. You can carry any such triangle to ours by a projectivity, read off your fourth move and carry it back.
 \end{panel}
-\takeaway{Our odd-plane conjecture asked whether the second player wins from the empty board for every odd prime power $q$.}
+\takeaway{We wanted a trick like that for every odd board size.}
 
-\plate{2}{THE OPENING}{Every legal opening of length four gives the same choice}
-{An arc is a set with no three collinear. Projectivities preserve arcs and legal continuations, so a strategy can be transported with its frame.}
+\plate{2}{THE OPENING}{Which move actually matters?}
+{Every legal sequence of four points is an ordered projective frame. Whatever you played on move four, I now face the same board.}
 \begin{panel}
 \sub{Count the legal fifth points}
 \begin{fig}
@@ -279,7 +281,7 @@ Any three legal opening points form a triangle, and all triangles are projective
 \end{fig}
 Map the ordered frame to the horizontal and vertical points at infinity, $(0,0)$ and $(1,1)$. Those directions close the line at infinity. The fifth point must avoid rows and columns 0 and 1, and the diagonal. That leaves $(q-2)(q-3)$ cells.
 \gap
-We wanted one rule for answering every fifth. To test it, we chose a five-point arc with many symmetries. A winning sixth would bring its whole orbit of winning replies with it.
+To prove our conjecture you'd need a winning sixth move against every one. To beat you I need just one fifth move you can't answer.
 \end{panel}\hfill
 \begin{panel}
 \sub{Complete a regular pentad}
@@ -293,14 +295,14 @@ We wanted one rule for answering every fifth. To test it, we chose a five-point 
 \end{fig}
 In a fresh chart put $P(t)=[t^2:1:t]$ and $P(\infty)=[1:0:0]$. Five distinct points on $XY=Z^2$ form an arc. The rotation cycles $\infty,0,1,\lambda,\lambda^2$ in order, making a \emph{regular pentad}.
 \gap
-Match its first four points to the actual opening in order. Play the image of its fifth. This works against any fourth move.
+I can match its first four points to our moves and play the fifth. We hoped symmetry would help you. Unless the rotation fixes your winning reply, it gives you five for the price of one.
 \end{panel}
-\takeaway{To refute the conjecture it suffices to find one five-point arc that loses for the player about to play sixth.}
+\takeaway{Could we find a winning sixth move for you against this pentad?}
 
-\plate{3}{THE COUNTEREXAMPLE}{At 31 one pentad wins the opening. At 29 every fifth has a reply.}
-{Read each column from the top. A target is an arc already certified losing for the next player. One target stands for all its projective copies.}
+\plate{3}{THE COUNTEREXAMPLE}{The conjecture breaks}
+{At size 31 we could beat you on all 27 moves on the conic. That left 676 ways to step off it. We turned the search around.}
 \begin{panel}
-\sub{Order 31. The first player chooses}
+\sub{Size 31. I choose the fifth point}
 \begin{fig}
 \node at (6,4.95){Move 5 \quad the regular pentad};
 \draw[solidline] (6,4.52)--(6,4.05) (2.3,3.64)--(2.3,4.05)--(9.7,4.05)--(9.7,3.64);
@@ -312,12 +314,12 @@ Match its first four points to the actual opening in order. Play the image of it
 \foreach \i in {0,...,22}{\fill[red] (1.05+.45*\i,.65) rectangle ++(.17,.17);}
 \node at (6,.15){23 losing seven-point targets};
 \end{fig}
-The conic has 32 points, five already taken. Our first calculation ruled out the other 27. We still needed to answer every move off the conic. We reversed the search and looked for losing seven-point arcs that covered many sixths at once.
+Imagine a seven-point arc that leaves you lost when it's your turn to play eighth. If our five points and your sixth lie in a copy of that arc, I can play the missing point. One such \emph{target} can answer many different moves.
 \gap
-The 23 targets together cover all 703 sixths. Each sixth therefore gives the first player a winning move. The pentad loses for the second player.
+We found 23 targets that together answer all 703 moves. So I can win as the first player.
 \end{panel}\hfill
 \begin{panel}
-\sub{Order 29. The second player answers}
+\sub{Size 29. You answer my fifth move}
 \begin{fig}
 \node at (6,4.95){All 702 fifth moves};
 \draw[solidline,->] (6,4.55)--(6,3.95);
@@ -331,17 +333,17 @@ The 23 targets together cover all 703 sixths. Each sixth therefore gives the fir
 \node at (3,.49){$(10,20),\ (2,24)$};
 \node at (9,.49){$(22,8),\ (4,26)$};
 \end{fig}
-For each target, add its pair to the frame on plate 2. The computer proof certifies both six-point arcs as losses for the player to move.
+Here the trick works for you instead. Add either pair to the frame on plate 2. Both six-point targets leave me lost when I have to play seventh.
 \gap
 Choose any ordered four points of a target and map them to the frame. Either remaining point can be the fifth. Its partner gives the reply. Repeat over both targets to recover all 702 fifths.
 \gap
 For instance, answer $(10,20)$ with $(2,24)$. A different frame just changes the coordinates of the reply.
 \end{panel}
-\takeaway{The first player wins on the empty plane of order 31. This single odd order disproves the universal conjecture.}
+\takeaway{One odd board size disproved our conjecture. How can so few targets settle so many games?}
 
 
-\plate{4}{RECONSTRUCT THE COVER}{The 23 targets fit in a table of 23 pairs}
-{Here are the data for the order-31 opening cover. They let you recover the reply to a sixth move without the search program.}
+\plate{4}{THE TABLE}{Read the little table as a strategy}
+{At size 31 reorder the pentad as $\infty,1,14,0,13$. Send the first four points to the frame on plate 2. The fifth lands at $(20,19)$.}
 \begin{panel}
 \sub{Decode a seven-point arc}
 \begin{fig}
@@ -358,7 +360,7 @@ Decode a cell by $n=31x+y$ with $0\le y<31$. Append the two cells in any entry t
 \gap
 For example, $421=31\cdot13+18$ and $687=31\cdot22+5$. Against $(13,18)$ in this chart play $(22,5)$. The same target also works with the order reversed.
 \gap
-To obtain the common five, map $P(1),P(2),P(4),P(8)$ to the standard frame in order. Then $P(16)$ maps to $(20,19)$. Doubling cycles the five parameters modulo 31.
+That's two moves covered. How do we get from 23 pairs to 703 replies?
 \end{panel}\hfill
 \begin{panel}
 \sub{Transport each target in all ways}
@@ -377,9 +379,9 @@ Four images determine the whole projectivity. Order four points of a target in a
 \gap
 Across all targets, 667 sixth points occur under one target and 36 under two. Their sum is 703. A reply exists everywhere.
 \end{panel}
-\takeaway{The table certifies coverage once the target values are known. Why does each target lose for the next player?}
-\plate{5}{THE COMPUTER PROOF}{A winning strategy needs one reply to every opposing move}
-{The counts on plate 3 come from finite computer proofs. Here is the logic a verifier uses, with a small example of its most frequent operation.}
+\takeaway{That checks the reach of the table. Why are you lost in each of those 23 positions?}
+\plate{5}{THE COMPUTER PROOF}{What the computer had to prove}
+{If you can't move, you lose. One move that leaves me lost is enough for you to win. To prove you lose, we must answer every move.}
 \begin{panel}
 \sub{Read the strategy tree from the bottom up}
 \begin{fig}
@@ -395,9 +397,9 @@ Across all targets, 667 sixth points occur under one target and 36 under two. Th
 \dotat{\x}{3.85}\ringat{\x}{2.75}}
 \ringat{4.2}{4.95}
 \end{fig}
-We used a C++ search to choose replies and a separate Rust program to check them. At 31 the verifier checks 1,837,579 eleven-point positions with multiplicity, evaluating the game from each to terminal play. Then every tenth has a winning response. Hence every recorded ninth leaves a loss. Repeat up to the seventh.
+We wrote one program to find replies and another to check them. At size 31 the checker followed play to the end from 1,837,579 eleven-point positions, counting repeats.
 \gap
-An arc symmetry can transport an entire continuation. The verifier must still account for every legal opposing move.
+Working backwards, it checked a winning eleventh move for each possible tenth, and so on back to the seventh. That's the work behind the little table.
 \end{panel}\hfill
 \begin{panel}
 \sub{Delete the line through the new pair}
@@ -417,10 +419,10 @@ Fix the old arc. Let $E(x)$ be the legal points after adding $x$ alone. For a jo
 \]
 The first two tests reject triples involving old points. The only remaining forbidden triple uses both newcomers.
 \end{panel}
-\takeaway{Independent replay checks legality and terminal values. The full search records are unpublished.}
+\takeaway{The search records are unpublished. Can we see why the winner changes between 29 and 31?}
 
-\plate{6}{THE FIELD CHANGES}{The same ten moves leave zero choices at 29 and four at 31}
-{To compare the two fields, start with the regular pentad on plate 2 and add the distinguished sixth $E=(2,2/\lambda^2)$ in the affine chart $Z=1$.}
+\plate{6}{THE FIELD CHANGES}{Watch the boards part company}
+{Start with the pentads on plate 2. In the chart $Z=1$ play $(2,2/7)$ at size 29 and $(2,2/14)$ at size 31. Now try the same ten moves on both boards.}
 \begin{panel}
 \sub{Play these moves modulo 29 and 31}
 \begin{fig}
@@ -433,7 +435,7 @@ The first two tests reject triples involving old points. The only remaining forb
 \node at (8.3,.88){$31$\quad four moves};
 \foreach \x in {7.25,7.95,8.65,9.35}{\ringat{\x}{.26}}
 \end{fig}
-At 31, the last four choices are $(6,19),(11,21),(16,14),(17,19)$. Each ends play.
+You've won on move 16 at size 29. At size 31 I still have four moves, $(6,19),(11,21),(16,14),(17,19)$. Each ends play.
 \gap
 The difference is already strategic at move seven. After this sixth, none of 480 sevenths wins at 29. All 572 win at 31.
 \gap
@@ -454,12 +456,12 @@ The displayed play attains the optimal finish in both games. The computer proofs
 \end{fig}
 Since $319=11\cdot29$, the line blocks the candidate at 29. At 31 the candidate is $(6,19)$. To show it is legal one checks all $\binom{16}{2}=120$ secants. This calculation exhibits just one of the differences between the two boards.
 \gap
-A line of optimal play illustrates the outcome. A strategy must also handle deviations from that line.
+Could symmetry tell us what to do on a bigger board without searching all the way to the end?
 \end{panel}
 \takeaway{With the winner hurrying and the loser delaying, the second player finishes on move 16 at 29 and the first on move 17 at 31.}
 
-\plate{7}{SYMMETRY AND ITS LIMITS}{A half-turn gives a strategy only after two lines close}
-{We wanted a rule we could use on a larger board. Take the same six as on plate 6, now at order 61 with $\lambda=18$. Try answering every move by a half-turn about $D=(10,23)$.}
+\plate{7}{SYMMETRY AND ITS LIMITS}{A strategy we can see but don't know how to force}
+{At size 61 take the pentad with $\lambda=18$ and add $(2,2/\lambda^2)$. Whenever I play $P$, you try to play $2D-P$ with $D=(10,23)$. If you always can, I run out of moves first.}
 \begin{panel}
 \sub{Locate every possible failure}
 \begin{fig}
@@ -490,21 +492,21 @@ Only the two fixed directions remain. They obstruct the row and column through $
 \node[anchor=west] at (3.1+.052*\n,\yy){$\n$};
 \node at (10.8,\yy){$\m$};}
 \end{fig}
-Add each $P$ and $2D-P$ together. At size 16, all 292 remaining moves have a playable partner. Both players cooperated to reach this arc. Forcing entry is a separate problem.
+By move 16 all 292 remaining moves had a safe partner. But I helped you get there. Would I have to let you?
 \gap
 After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 free points. Each new pair joins five relevant old vertices. Two new pairs give four cross joins. A pair's own chord meets both lines only at $D$. Three pairs leave at least ten points per line.
 \end{panel}
-\takeaway{Can four pairs close both lines at size 14? The displayed play misses by six. The existence question is open.}
+\takeaway{Even with both players helping, can four pairs close both lines by move 14? Our example leaves six holes.}
 
 \sectionheading{2}{II. Bloch-Kato}{II / THE BLOCH--KATO RANK CONJECTURE}
-\roadtitle{We found the two classes the conjecture predicts.\\How could we know we had found them all?}
-\resultrow{8}{The prediction}{For one elliptic curve, a zero of order two in an $L$-function predicts a space of dimension two. The prediction should hold whichever prime we use to measure the dimension.}
-\resultrow{8}{The evidence}{Two geometric constructions gave us independent classes. With 7-adic coefficients we could also exclude a third. With 29-adic coefficients the same two classes survived, but our argument excluding a third did not carry over.}
-\resultrow{9}{The obstacle}{We tried to bound the space by finding relations among prime ideals. We could arrange the behaviour we wanted at a chosen prime. The same construction introduced unwanted factors elsewhere.}
-\resultrow{9}{The turn}{We made those factors much smaller. Still, no nonzero combination of the 550 inputs we retained cancelled them all. We began asking which factors could cancel each other by symmetry.}
-\roadend{2}{Here 29 is the coefficient prime. In the game it was the size of a field of play. The reason to connect the two problems is a specific action on five points.}
+\roadtitle{Could there be a third?}
+\resultrow{8}{One curve}{Leave the board behind for a moment. We can study an elliptic curve by counting points over finite fields. We can also study how Galois acts on its torsion points. Bloch--Kato predicts a remarkable agreement between the two accounts.}
+\resultrow{8}{Two counts}{We're looking at the fifth symmetric power of the curve. Point counts help build its $L$-function. The action on torsion points gives us a vector space called a Selmer group. The order of vanishing at the centre should equal the dimension of that space.}
+\resultrow{8}{At least two}{The first number is two. The dimension should be two whichever prime we use for coefficients. In our published \href{https://doi.org/10.5281/zenodo.24802771}{\textcolor{blue}{Selmer paper}} we proved it at 7. At 29 we found two independent classes too.}
+\resultrow{9}{The obstacle}{Those classes span a plane. However well we understand that plane, it could still be sitting inside a larger space.}
+\roadend{2}{Here 29 is the coefficient prime. In the game it was the board size. What would it take to rule out a third independent class?}
 
-\plate{8}{THE RANK PREDICTION}{A double zero predicts a two-dimensional Selmer group}
+\plate{8}{THE RANK PREDICTION}{Why finding two isn't enough}
 {Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. The new question concerns its symmetric fifth power.}
 \begin{panel}
 \sub{A double zero at the centre}
@@ -543,8 +545,8 @@ The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes
 \end{panel}
 \takeaway{The equality is proved at 7. At 29 we have a rank-two summand. The missing step is the upper bound.}
 
-\plate{9}{THE ARITHMETIC SEARCH}{The two known classes give a lower bound. We need an upper bound.}
-{Here is one research route to the upper bound. The dimension after reduction modulo 29 bounds the 29-adic dimension from above.}
+\plate{9}{THE ARITHMETIC SEARCH}{Where the extra primes come from}
+{The dimension of the residual Selmer group $S$ modulo 29 bounds the 29-adic dimension from above. If we can get that bound down to two, we are done.}
 \begin{panel}
 \sub{Measure the missing dimension}
 \begin{fig}
@@ -558,14 +560,14 @@ The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes
 \node at (6,1.94){$\displaystyle\dim S=\underbrace{5-r}_{\text{visible quotient}}+\underbrace{h}_{\text{unseen}}$};
 \node at (6,.45){$r=3,\ h=0\ \Longrightarrow\ \dim S=2$};
 \end{fig}
-Write $S$ for the residual Selmer group. In our ray class description of its dual, $r$ counts independent relations among the five columns.
+In the dual of $S$ we see five elements. Three come from local units at 29. Two come from 71 and 971, primes where we can distinguish the two classes we already know. We call those primes our detectors.
 \gap
-A ray class group remembers ideal classes together with prescribed local congruences. Here a quotient of it encodes the residual conditions. The five columns span an image of dimension $5-r$. Its cokernel has dimension $h$.
+Each independent relation among the five removes one dimension. There may be a part they do not reach. If $r$ counts independent relations and $h$ measures that unseen part, we need three relations and a proof that $h=0$.
 \gap
-At 71 and 971 we can measure the two known classes independently. These two tests, our \emph{detectors}, already account for two dimensions. To finish by this route we must remove the other three visible dimensions and rule out any unseen ones.
+Where could a relation come from? In our ray class group a principal ideal ties the local residues of its generator to its prime factorization. We can prescribe residues. We must cancel the contributions from unwanted primes.
 \end{panel}\hfill
 \begin{panel}
-\sub{Why a short input can still fail}
+\sub{Why all 550 inputs failed}
 \begin{fig}
 \node at (6,5.03){Unwanted divisor, median bits per batch of 28};
 \foreach \y/\n/\w/\lab in {4.05/{212\,046}/7.1/{first lifts},2.93/{14\,803}/.496/{joint search},1.81/{6\,530.5}/.219/{refined lattice}}{
@@ -574,23 +576,23 @@ At 71 and 971 we can measure the two known classes independently. These two test
 \node[anchor=west] at (2.7+\w,\y){$\n$};}
 \node at (6,.64){$\operatorname{rank}(\text{outside columns})=550\ \text{out of }550$};
 \end{fig}
-Take a field element that is a unit at 29. Record its prime valuations in blocks, one per rational prime, before imposing principal relations. Project each block by the quintic test on plates 10--11 where applicable. Stack the outside blocks into one column per input.\gap
-If all outside blocks cancel, the resulting principal relation equates the local unit coordinates with the two detector terms. Each independent relation raises $r$ by one.
+Remember the 14 equations at 71? We had two integer representatives for each coefficient. Across 28 targets we screened 458,752 choices and needed only 28 expensive norm calculations. All 28 still had unwanted terms.\gap
+We even arranged for the same prime ideal above 13 to occur once in each of 28 inputs. Taking ratios made that factor disappear. Could we make every unwanted contribution vanish?
 \gap
-We made 28 inputs share a prime above 13 with valuation one. Taking ratios cancelled that prime. Others survived. The 550 outside columns remained independent, so their kernel was zero.
+We put each input's unwanted contributions in a column, grouped by rational prime. The 550 columns had rank 550. The only way to get zero modulo 29 was to use none of them.
 \end{panel}
-\takeaway{The pentad gives an exact cancellation test at one kind of outside prime.}
+\takeaway{We needed a better way to choose the inputs. That took us back to the game.}
 
-\sectionheading{3}{III. Both problems}{III / BOTH PROBLEMS, ONE PENTAD}
-\roadtitle{We recognized the same five-cycle in the prime data.\\Could we use it to make unwanted terms disappear?}
-\resultrow{2}{Recall the game}{At order 29 we labelled five points on a conic by $\infty,0,1,6,7$. The map $t\mapsto7/(7-t)$ cycles through them. It lets us transport a reply along the orbit.}
-\resultrow{10}{Change objects}{Now take the 30 directions in the elliptic curve's 29-torsion plane. At certain primes Frobenius generates that same rotation in suitable coordinates. The 30 directions fall into six pentads.}
-\resultrow{11}{Keep the scale}{In the game a direction is enough. In the arithmetic, rescaling a vector changes its contribution by a fifth power. We exhibit three vectors whose contributions cancel exactly.}
-\resultrow{12}{Test the limit}{That calculation settles one prime at a time. The global problem asks for a single combination that works simultaneously at all unwanted primes and still registers where we need it.}
-\roadend{3}{In the game we could choose a different answer for each move. In the arithmetic we must use the same coefficients everywhere.}
+\sectionheading{3}{III. Both problems}{III / BOTH PROBLEMS}
+\roadtitle{Why we went back to the game}
+\resultrow{2}{Work backwards}{In the game we'd stopped asking which move to try next and asked what position we wanted to land in. What would the prime factors have to look like for their contributions to cancel at just one prime?}
+\resultrow{10}{A familiar line}{Consider $E[29]$, the points killed by multiplication by 29 on our elliptic curve. They form a two-dimensional vector space over $\F_{29}$. Its 30 directions form a projective line. We'd seen that line before. It parametrized the conic on our board of size 29.}
+\resultrow{11}{The rotation}{At certain primes Frobenius permutes those directions in cycles of five. Choose coordinates and a generator of its cyclic group and there it is again, the rotation $\infty\to0\to1\to6\to7\to\infty$.}
+\resultrow{12}{The catch}{In the game we could reuse a move by rotating it. In the arithmetic we also need the scale of a vector. Changing that scale changes its contribution by a fifth power.}
+\roadend{3}{Could the symmetry that let us reuse a reply also help us cancel a prime?}
 
-\plate{10}{THE COMMON GEOMETRY}{Frobenius partitions the 30 directions into six regular pentads}
-{The conic parameters on plate 2 now label directions in $E[29]$. Each direction contains 28 nonzero vectors.}
+\plate{10}{THE COMMON GEOMETRY}{Six copies of the pentad}
+{Why should directions tell us about prime factors? We work in a number field whose 840 embeddings are labelled by the nonzero vectors in $E[29]$.}
 \begin{panel}
 \sub{From a prime to a five-cycle}
 \begin{fig}
@@ -609,7 +611,7 @@ We made 28 inputs share a prime above 13 with valuation one. Taking ratios cance
 \end{fig}
 Inside $\mathbf Q(E[29])$ use the field fixed by the stabilizer of one nonzero vector in the action $g\mapsto(\det g)^5g$ on the torsion plane. The full $\mathrm{GL}_2(\F_{29})$ image acts transitively, giving degree 840. At an unramified prime the primes above it correspond to Frobenius orbits of vectors.
 \gap
-Consider Frobenius of determinant 1 and order five. Its eigenvalues lie in $\F_{29^2}$ and are inverse primitive fifth roots. It has no rational eigenline. Each projective orbit has size five.
+Take a Frobenius of determinant one and order five. The determinant factor drops out. Its eigenvalues are inverse primitive fifth roots of unity. Neither lies in $\F_{29}$, so no direction is fixed. The 30 directions split into six cycles of five.
 \end{panel}\hfill
 \begin{panel}
 \sub{Cycle each row by $t\mapsto 7/(7-t)$ modulo 29}
@@ -630,7 +632,7 @@ Its fractional linear action is the rotation on plate 2. Over the quadratic exte
 \end{panel}
 \takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
 
-\plate{11}{A LOCAL CANCELLATION}{Any two pentads are independent. Three can cancel.}
+\plate{11}{A LOCAL CANCELLATION}{Two surviving pentads cannot cancel. Can three?}
 {For Frobenius of order five we test homogeneous polynomials $f$ of degree five in two variables. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
 \begin{panel}
 \sub{Keep the invariant monomials}
@@ -652,7 +654,7 @@ The surviving entries of $\Phi(v)$ are $5(x^5,y^5)$. Their ratio separates the s
 Scaling $v$ by $s$ scales its column by $s^5$. Combine terms in each row with these weights. If any rows survive, at least three must participate in a cancellation.
 \end{panel}\hfill
 \begin{panel}
-\sub{Choose three compatible lifts}
+\sub{Three vectors that work}
 \begin{fig}
 \node at (6,4.85){$W=21I+12A=\begin{pmatrix}21&15\\2&7\end{pmatrix}$};
 \foreach \x/\lab/\vec/\pt in {1.75/0/{(1,0)}/\infty,6/1/{(21,2)}/25,10.25/2/{(7,-2)}/11}{
@@ -670,7 +672,7 @@ Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors
 \end{panel}
 \takeaway{This is a relation at one outside prime. Neither detector, 71 or 971, has this order-five action.}
 
-\plate{12}{TWO HARD SEARCHES}{One missed reply or one surviving prime can defeat a proposal}
+\plate{12}{TWO HARD SEARCHES}{The last surviving prime}
 {The game asks for a response to every move. The arithmetic asks for one combination that satisfies every outside condition at once.}
 \begin{panel}
 \sub{Check the last surviving row}
@@ -684,24 +686,43 @@ Now $1+\omega^5+\omega^{10}=0$. Both surviving entries cancel. The three vectors
 \draw[highlight] (10.76,2.22) circle(.34);
 \draw[solidline] (10.41,.46) rectangle (11.11,1.04);
 \end{fig}
-Suppose three principal divisors give columns $a,b,c$ over $\F_{29}$. Can we kill all three outside rows and keep a nonzero detector value?
+Give inputs $a,b,c$ weights $x,y,z$. The first two unwanted primes require $x-y=0$ and $y-z=0$. Our detector reads $x$.
 \gap
-Rows $p$ and $q$ force the three coefficients to be equal. The boxed 1 looks promising. But row $r$ forces the last coefficient to vanish, and the other two go with it.
+Taking all three weights equal to 1 works and leaves a signal. Then a third prime requires $z=0$. That forces all three weights to vanish. We lose the signal too.
 \gap
-For the next search, seek another input touching $r$. Its other contributions must also cancel. And even a useful relation still leaves the unseen quotient on plate 9 to control.
+We could try another input touching $r$. What other primes would it bring along?
 \end{panel}\hfill
 \begin{panel}
-\sub{Don Quixote takes on two quantifiers}
+\sub{What we still have to do}
 \begin{fig}
-\ride
-\node[secondary] at (7.35,.33){every game reply};
-\node[secondary] at (10.43,.83){every prime};
+\node[blue] at (6,4.96){The game. Choose separately};
+\foreach \i/\t in {0/1,1/2,2/3,3/703}{
+ \pgfmathsetmacro{\xx}{1.5+2.92*\i}
+ \node at (\xx,4.17){move $\t$};
+ \draw[solidline,->] (\xx,3.82)--(\xx,3.37);
+ \node at (\xx,3.06){reply $\t$};}
+\node at (8.81,4.17){$\cdots$};
+\draw[quiet,line width=1pt] (.3,2.58)--(11.7,2.58);
+\node[blue] at (6,2.11){The arithmetic. Choose once};
+\node at (6,1.46){one vector of weights};
+\foreach \i/\t in {0/p,1/q,2/r,3/{\cdots}}{
+ \pgfmathsetmacro{\xx}{1.5+2.92*\i}
+ \draw[highlight,->] (6,1.13)--(\xx,.55);
+ \node at (\xx,.22){$\t$};}
 \end{fig}
-\emph{The knight has requested a smaller windmill. His squire has found one with only 703 sails.}
+In the game I had to prepare an answer for every one of your 703 moves. Once you played, I could forget the other 702. In the arithmetic, changing one weight to fix the last prime can undo every cancellation we made.
 \gap
-The universal game conjecture fell because \emph{one} order sufficed. Within that order, the proof had to cover \emph{every} sixth move. Twenty-three target types did the job.
-\gap
-We came back to the pentad because smaller inputs alone had failed. Now we can ask for three specific contributions that cancel at a chosen prime. Can we arrange that cancellation without introducing another surviving row?
+Can we build inputs whose prime factors fit together from the start? Even then we need three independent relations and control of the unseen part to rule out a third class at 29.
 \end{panel}
-\takeaway{One pentad settled the game conjecture. It gives us a way to attack the rank question, which remains open at 29.}
+\takeaway{One pentad proved us wrong about the game. Can we predict the next winner? Can we rule out a third class at 29?}
+\newpage
+\pdfbookmark[1]{One Fool?}{closing}
+\vspace*{\fill}
+\begin{center}
+\scalebox{1.82}{\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\windmills
+\end{tikzpicture}}\par\vspace{33pt}
+{\sizeat{46}{52}One Fool?\par}
+\end{center}
+\vfill\null
 \end{document}

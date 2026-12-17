@@ -34,21 +34,21 @@ for row in rows.split(","):
 assert len(points) == 30
 print("six five-cycles exhaust the projective line")
 pdf = pymupdf.open(sys.argv[1])
-assert len(pdf) == 18
-assert [item[2] for item in pdf.get_toc() ] == list(range(1, 19))
+assert len(pdf) == 19
+assert [item[2] for item in pdf.get_toc() ] == list(range(1, 20))
 assert pdf.metadata["author"] == "Tavis Rudd"
-assert pdf.metadata["title"] == "Two hard problems, one pentad: The projective cap game and the Bloch-Kato rank conjecture"
+assert pdf.metadata["title"] == "Two Hard Problems, One Fool? The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
 assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
-    ("Why the second search feels familiar",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",12), ("III. Both problems",15)]
+    ("Why the second search feels familiar",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",12), ("III. Both problems",15), ("One Fool?",19)]
 plates = [4,5,6,7,8,9,10,12,13,15,16,17]
-sections = {1:[1,3,9,10], 3:[1,2,3,6], 11:[8,8,9,9], 14:[2,10,11,12]}
+sections = {1:[1,3,8,9], 3:[1,2,3,6], 11:[8,8,8,9], 14:[2,10,11,12]}
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
-    assert {link.get("page") for link in page.get_links() if "page" in link} == {3,11,14} | {plates[i-1] for i in sections.get(n, [])}, n
+    assert {link.get("page") for link in page.get_links() if "page" in link} == (set() if n == 18 else {3,11,14}) | {plates[i-1] for i in sections.get(n, [])}, n
     expected = set()
-    if n in (0, 12):
+    if n in (11, 12):
         expected.add("https://doi.org/10.5281/zenodo.24802771")
     assert links == expected
     text = page.get_text()
@@ -66,9 +66,12 @@ for n, page in enumerate(pdf):
         assert " ".join(" ".join(s["text"] for s in byline).split()) == "Tavis Rudd / December 2026"
         assert abs(author["size"] - 9) < .18 and "mono" in author["font"].lower()
         assert author["color"] == 0x254C87 and abs(author["origin"][0] - 15*page.rect.width/297) < 1
-    if n in (0, 17):
+    if n in (0, 18):
+        assert "One Fool?" in text
         assert "Cap game" in text and "Bloch–Kato" in text
         assert "every game reply" in text and "every prime" in text
+    if n == 18:
+        assert " ".join(text.split()).endswith("One Fool?")
     if n in plates:
         i = plates.index(n)+1
         left = next(link for link in page.get_links() if link["from"].x0 < 50)

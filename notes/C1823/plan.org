@@ -94,3 +94,10 @@ Increased spacing under the rule to 32 pt. Removed repository URLs
 from every footer and linked the Selmer DOI on the cover and plate 8.
 Reviewed the render in both modes, checked destinations and section
 placement, rebuilt independently and compared the Downloads copy.
+
+Script revision. Adapted the revised narrative and title to the twelve
+plates and opening pages. Plate 12 contrasts separate game replies with
+a single choice of arithmetic weights. A new closing sheet reprises the
+cover drawing and asks “One Fool?”. The published Selmer DOI now appears
+in part II and on plate 8. Checked all 19 pages in colour and grayscale,
+the destinations, repeat build and Downloads copy.
