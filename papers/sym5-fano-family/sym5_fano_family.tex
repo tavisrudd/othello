@@ -37,7 +37,13 @@ rational \(u\). On \(X_0(3)\) itself we prove that a positive lower
 proportion of rational parameters by height have symmetric fifth
 root number \(+1\) and central vanishing order at least two. The
 Fricke involution pairs the two central values in a quadratic
-base change.
+base change. For each fixed prime \(\ell\ge7\) the normalized
+classes span a saturated plane over \(\Q(\sqrt{\delta(z)})\)
+for all but finitely many rational \(z\), where \(\delta\) defines
+the double cover. In each fixed negative square class of \(\delta(z)\)
+the product of the two central values vanishes with finitely many
+exceptions. A positive lower proportion within each such class
+have sign \(+1\) and vanishing order at least two over \(\Q\).
 \end{abstract}
 
 \section{Two classes across the family}
@@ -158,9 +164,11 @@ give the same curve, with the same cycle \(A\) and opposite cycles
 \(B\).
 Section~\ref{sec:zline} descends to \(X_0(3)\) itself, where only one of
 the two cycles lives on \(E^5\) and the other lives on the quadratic twist
-by \(\delta(z)=(5z-729)/(z-5)\). For density one of the rational points
-\(z\) both classes are nonzero, so the Selmer rank over
-\(\Q(\sqrt{\delta(z)})\) is at least two (Theorem~\ref{thm:zline}).
+by \(\delta(z)=(5z-729)/(z-5)\). We first give a quantitative
+estimate (Theorem~\ref{thm:zline}). For each fixed \(\ell\ge7\)
+the normalized classes in fact span a saturated plane over
+\(\Q(\sqrt{\delta(z)})\) for all but finitely many \(z\)
+(Theorem~\ref{thm:z-cofinite}).
 Over \(\Q\) this is rank at least one in each of the two Selmer groups,
 of \(\Sym^5E_z\) and of its twist by \(\delta(z)\), equivalently of
 \(\Sym^5E_z\) and \(\Sym^5E_{729/z}\). On
@@ -197,6 +205,26 @@ local and image hypotheses there. We arrange that both signs are
 positive, so either choice of vanishing factor suffices. The count
 takes place entirely outside the image of the rational \(u\)-line,
 where \(\delta(z)=u^2\).
+
+We can also prescribe the imaginary quadratic field. This requires
+both a different specialization argument and a way to control signs
+when the two cusp coordinates are quadratic forms.
+
+\begin{theorem}\label{thm:fixed-field}
+Fix a squarefree integer \(D<0\). Among the \(z\in U'(\Q)\) with
+\(\delta(z)\in D\Q^{\times2}\), all but finitely many satisfy
+\[
+             L(\Sym^5 E_z,3)L(\Sym^5 E_{729/z},3)=0 .
+\]
+For all sufficiently large \(H\), \(\gg_D H\) distinct
+such \(z\) of height at most \(H\) have symmetric fifth root number
+\(+1\) and vanishing order at least two at \(3\) over \(\Q\).
+\end{theorem}
+
+We choose one coefficient prime for the entire slice.
+The count gives a positive lower proportion there
+(Proposition~\ref{prop:z-slice-count}). The product alone does
+not determine which factor vanishes.
 
 The Selmer independence also controls the cycles modulo algebraic
 equivalence. Write \(\operatorname{Griff}^3\) for codimension-three cycles
@@ -304,7 +332,8 @@ comparing its localizations at two primes above \(23\).
 Table~\ref{tab:dependencies} separates what is proved here from what is
 imported. Theorem, lemma and equation numbers of \cite{Rudd} refer to
 version 0.9.0 of December 2026. We cite the quadratic transfer
-theorem by name from version 0.10.0.
+theorem at 29 from version 0.10.0 and at varying primes
+from version 0.11.0.
 
 \begin{table}[!ht]
 \centering
@@ -320,7 +349,7 @@ Integral specialization and sharp degrees
 (Lemma~\ref{lem:persistence}); the density argument
 (Section~\ref{sec:density}); Fricke transport and descent to \(X_0(3)\);
 passage to algebraic equivalence (Section~\ref{sec:griffiths});
-paired signs and central zeros (Section~\ref{sec:central}).\\
+paired signs and central zeros (Sections~\ref{sec:central} and~\ref{sec:fixed}).\\
 Imported from \cite{Rudd} &
 The marked cubics, edge maps and projector (\S2, Lemma~2.2,
 Definition~2.3, Proposition~2.4); the graph functional (Theorem~3.2,
@@ -328,7 +357,7 @@ restated as Theorem~\ref{thm:graph}); at \(u=7\), the smooth marked
 reductions at 23 and 97 (Lemma~3.7), the seed graph rows at 23 and 97
 (Proposition~3.9), and \(\det(1-F_5\mid M)\) (check following
 Lemma~4.3). The last three are computer-assisted there.
-Section~\ref{sec:central} uses the quadratic transfer theorem at 29.\\
+Sections~\ref{sec:central} and~\ref{sec:fixed} use quadratic transfer.\\
 Imported classical results &
 Nizio{\l}'s and Nekov\'a\v{r}--Nizio{\l}'s theorems on \(p\)-adic
 regulators, Faltings's finiteness theorem, the Bloch--Kato dimension formula, the Cohen--Serre bound
@@ -1558,6 +1587,8 @@ In this form, Theorem~\ref{thm:zline} says that both fibres of a Fricke
 pair carry a nonzero class: \(H^1_f(\Q,V_z)\) and \(H^1_f(\Q,V_{729/z})\)
 are both nonzero for density one of \(z\).
 
+\input{z-specialization}
+
 \section{A fibre outside the progression}\label{sec:example}
 The parameter \(3/2\) lies outside the disk about seven at 23.
 One can test this fibre directly by changing the graph primes.
@@ -1773,8 +1804,10 @@ checks in the accompanying files.
 
 The archimedean sign is \(+1\), by the computation from Hodge types in
 \cite[proof of Lemma~6.1]{Rudd}. The local signs at \(2\), \(3\) and
-\(11\) are not determined here, so this calculation leaves the global sign
-open on the rational \(u\)-line.
+\(11\) are not determined here, so this calculation gives no pointwise
+formula for the global sign on the rational \(u\)-line.
+Proposition~\ref{prop:fixed-signs} with \(D=1\) will show that
+each sign occurs with positive lower proportion.
 
 \paragraph{Observation.}
 For each \(u=\pm a/b\) with \(\max(a,b)\le4000\), PARI/GP computes the
@@ -1861,32 +1894,9 @@ that both members of a Fricke pair have positive sign.
 
 \begin{proof}[Proof of Theorem~\ref{thm:central-proportion}]
 \emph{Specialization at 29.}
-On \(U'\) put \(\mathcal T=\Sym^5T_{29}(E)(-2)\) and
-\(\mathcal M=\mathcal T/29\). The direct cycle gives an integral
-family class \(a\in H^1_{\et}(U',\mathcal T)\) as in
-Lemma~\ref{lem:content}. Its pullback to the double cover \(U\)
-equals \(m b\), where \(b\) has nonzero geometric reduction modulo 29.
-Since the cover is finite \'etale of degree two,
-\(a_0=\frac12\operatorname{cor}(b)\) satisfies \(m a_0=a\).
-It pulls back to \(b\), since the integral group on \(U\) is
-torsion-free by the absence of residual invariants
-(Lemma~\ref{lem:four-inertia}). Hence \(a_0\) has nonzero reduction
-even if \(29\mid m\).
-
-Take the finite image of \(\pi_1(U')\) given by the action on
-\(E[29]\) together with a cocycle for \(a_0\bmod29\). The action on
-\(\mathcal M\) uses the determinant for the twist. The linear image
-on \(E[29]\) is \(\mathrm{GL}_2(\F_{29})\) by
-Lemma~\ref{lem:four-inertia} and the cyclotomic determinant.
-As in Theorem~\ref{thm:zline}, all but \(O(H^{3/2}\log H)\)
-parameters of height at most \(H\) retain the whole finite image
-\cite[Theorem~1.2]{Zywina}. Inflation then preserves the nonzero
-residual class. Since \(-I\) acts by \(-1\) on \(\mathcal M\),
-the specialized integral cohomology has no torsion either. Thus
-\(\AJ_{29}(A_z)\), the specialization of \(m a_0\), is nonzero
-over \(\Q_{29}\). It satisfies the finite conditions by
-Lemma~\ref{lem:away} away from 29 and the good reduction argument
-of Lemma~\ref{lem:local} at 29 on the fibres used below.
+By Theorem~\ref{thm:z-cofinite} at 29, outside a finite set
+we have full residual image and a nonzero direct class over
+\(\Q_{29}\) in the rational Selmer group.
 Full image excludes complex multiplication, since over a field
 of degree at most two all CM endomorphisms would be defined and
 the image would be abelian.
@@ -1986,7 +1996,7 @@ nonsquare. Thus \(K=\Q(\sqrt{\delta(z)})\) is imaginary quadratic
 and inert at 29. Restriction of the nonzero rational class to
 \(K\) stays nonzero by corestriction and preserves the finite
 conditions. The quadratic transfer theorem at 29
-\cite[Theorem~6.19, Quadratic transfer]{Rudd} says that for a non-CM rational
+\cite[version 0.10.0, Theorem~6.19]{Rudd} says that for a non-CM rational
 elliptic curve with good reduction and full residual image at 29,
 a nonzero central value after base change to any imaginary quadratic
 field unramified at 29 forces the Bloch--Kato Selmer group over that
@@ -1997,6 +2007,73 @@ field with coefficients in \(\Sym^5 V_{29}(E)(-2)\) to vanish. Hence
 by oddness of the power and Proposition~\ref{prop:zline-fricke}.
 At least one member of each pair therefore has order at least two.
 Each carries a nonzero rational Selmer class at 29.
+\end{proof}
+
+\section{Central zeros over a prescribed field}\label{sec:fixed}
+
+Fix a squarefree integer \(D<0\). The slice \(\delta(z)=Dt^2\)
+has only order \(H\) parameters of height at most \(H\), by
+Proposition~\ref{prop:z-slice-count}. Neither a count of order
+\(H^2\) on the line nor the exceptional estimate in
+Theorem~\ref{thm:zline} would force a single example on this slice.
+We use cofiniteness twice, first for a class and then for the
+image at a prime chosen to work on the entire slice.
+
+\subsection{One coefficient prime for the slice}
+For \(t=a/b\ne0\) in lowest terms put
+\[
+ A=729b^2-5Da^2,\quad B=5b^2-Da^2,\quad z(t)=A/B,\quad
+ g(t)=27/(Dt).
+\]
+Then \(z(gt)=729/z(t)\). These identities also apply for any
+squarefree \(D\ne0\) where the expressions are defined.
+
+Choose a prime \(\ell>29\) such that
+\[
+ \ell\equiv1\pmod {13},\qquad \ell\equiv-1\pmod N,
+ \qquad N=120\prod_{\substack{p\mid D\\p\ne13}}p .
+\]
+Dirichlet's theorem allows this choice since \(13\nmid N\).
+Both \(3D\) and \(5D\) are nonsquares modulo \(\ell\).
+Indeed after removing any factor 13 each defines an imaginary
+quadratic character of conductor dividing \(N\), hence with value
+\(-1\) at \(\ell\). Restoring 13 has no effect by reciprocity.
+One may take the least common multiple of the moduli \(N\)
+for any finite list of such fields.
+
+It follows that \(A,B,A+27B=32(27b^2-Da^2)\) are units at
+\(\ell\), since the corresponding binary quadratics have no
+nontrivial zero modulo \(\ell\). In the invariant formulas of
+Section~\ref{sec:central} substitute \(A,B\) for the two coordinates.
+The remaining factor \(A-5B=704b^2\) may vanish modulo \(\ell\).
+Divide \(c_4,c_6,\Delta\) by \(b^4,b^6,b^{12}\), respectively.
+This change of scale gives integral short coefficients and unit
+discriminant even when \(\ell\mid b\).
+
+By Theorem~\ref{thm:z-cofinite}, away from finitely many parameters
+we have full residual image, hence no CM, and a nonzero Selmer
+class over \(K=\Q(\sqrt D)\). The prime \(\ell\) is unramified in \(K\).
+Since \(13\mid(\ell-1)/\gcd(\ell-1,10)\), both numerical
+conditions for transfer hold. Thus quadratic transfer \cite[version 0.11.0, Theorem~6.19]{Rudd}
+and Proposition~\ref{prop:zline-fricke} give
+\[
+               L_{z(t)}(3)L_{z(gt)}(3)=0 .
+\]
+The coefficient prime used here is independent of any fixed primes
+at which we wish to retain the saturated plane.
+
+\input{fixed-signs}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:fixed-field}]
+Take the pair \((+1,+1)\) in Proposition~\ref{prop:fixed-signs}.
+Discard the finitely many exceptions for both orientations.
+At least one member has a zero, necessarily of order at least two.
+The map \(g\) increases height by at most a constant depending on
+\(D\), and \(z(t)\) has at most two preimages. Thus from
+\(\gg_D X^2\) parameters of height at most \(X\) we obtain
+\(\gg_D X^2\) distinct such members of height at most \(c_D X^2\)
+for a fixed \(c_D>0\), by Proposition~\ref{prop:z-slice-count}.
+Taking \(X=\sqrt{H/c_D}\) proves the assertion.
 \end{proof}
 
 \appendix

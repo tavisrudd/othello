@@ -1,0 +1,268 @@
+\subsection{The two signs on a fixed quadratic slice}
+
+\begin{proposition}\label{prop:fixed-signs}
+For every fixed nonzero squarefree integer \(D\ne1\), each of the
+four ordered pairs
+\[
+                 \bigl(W(z(t)),W(z(gt))\bigr)\in\{+1,-1\}^2
+\]
+occurs on a positive lower proportion of rational \(t\) ordered by
+height. For \(D=1\) the two equal pairs occur with positive lower
+proportion and the two unequal pairs never occur.
+\end{proposition}
+
+The two cusps contribute a parity of the number of distinct prime
+divisors. On this slice the cusp forms are quadratic, so the choice
+of squarefree numerators and denominators in Section~\ref{sec:central}
+is no longer free. We multiply the signs at four parameters chosen
+so that the prime divisors cancel outside a fixed finite set.
+One prime in that set controls the parity of the product. To control
+agreement with the reciprocal signs we use quadratic reciprocity
+and a squarefree sieve, choosing the required primes by Dirichlet's
+theorem.
+
+\begin{proof}
+Take a primitive vector \(v=(a,b)^{\mathsf T}\).
+Write \(z(v)=A(v)/B(v)\). Matrices act on the left,
+projectively. We omit
+the finitely many parameters where any curve used below is undefined
+or singular. Let \(S\) consist of \(2,3,5,11\) and the prime divisors
+of \(D\). Put \(k=27/D\) and represent \(g\) by
+\(\left(\begin{smallmatrix}0&k\\1&0\end{smallmatrix}\right)\).
+Then \(g^2\) is scalar and \(A(v)=-D B(gv)\) before making \(gv\)
+primitive. The matrix is invertible over \(\Z_p\) outside \(S\).
+
+\emph{Prime divisors of the two cusps.}
+For \(p\notin S\) put \(f_p(v)=-1\) if \(p\mid B(v)\) and
+\(f_p(v)=1\) otherwise. Define
+\[
+ f(v)=\prod_{p\notin S}f_p(v),\qquad
+ h(v)=\prod_{\substack{p\notin S\\p\mid B(v)}}(5/p).
+\]
+The calculation in Section~\ref{sec:central} gives signs
+\(-(5/p)\) at \(p\mid A\) and \(-1\) at \(p\mid B\), whatever
+the multiplicities. Indeed \(A,B\) are coprime outside \(S\),
+and the split tests there involve only sixth powers of the
+other coordinate besides the indicated square class.
+The twist factor \(A-5B=704b^2\) has even valuation outside \(S\).
+The remaining factor \(A+27B=32(27b^2-Da^2)\) contributes
+\((-1/n)\), where \(n\) is the positive part of \(|27b^2-Da^2|\)
+left after removing the primes in \(S\). Include this Jacobi
+symbol in the product \(s(v)\) of the local signs at \(S\) and
+infinity. Thus
+\begin{equation}\label{eq:fixed-cusp-signs}
+ W(z(v))=s(v) f(v) f(gv) h(gv).
+\end{equation}
+
+Multiplying the two reciprocal signs cancels both \(f\)-factors
+since \(g^2\) is scalar. For \(D\ne1\) we prescribe agreement by controlling the
+\(h\)-factors at four primes \(p_i\). To determine which signs occur
+we multiply the four direct signs around a cycle. This leaves a
+parity that we can change at a single prime \(p_*\) without
+disturbing agreement.
+
+The factor \(s(v)\) is locally constant in the projective coordinates
+at these places away from the excluded points. For the Jacobi
+symbol fix the real sign, the valuations at \(S\) and the odd
+part modulo four at 2. A change of primitive local representative
+multiplies the quadratic form by a unit square. For integral \(j\)
+use the good reduction argument after finite extension in
+Section~\ref{sec:central}. For nonintegral \(j\) the splitting
+square class of \(-c_6\) is locally constant. Tate uniformization
+after this twist gives the same Weil--Deligne representation up to
+a change of basis scaling the nonzero monodromy.
+
+\emph{Four parameters.}
+The matrices
+\[
+ T(u)=\begin{pmatrix}u&5\\D&u\end{pmatrix},\qquad
+ K_i=T(u_i)g,\qquad u_1u_2=-377D/27
+\]
+satisfy \(B(T(u)v)=(u^2-5D)B(v)\) and
+\(\operatorname{tr}(K_2K_1)=25+729+2ku_1u_2=0\).
+Choose \(u_1\in\Q^\times\) below with both matrices invertible.
+Cayley--Hamilton closes the cycle
+\[
+ v_0=v,\quad v_1=K_1v_0,\quad v_2=K_2v_1,\quad
+ v_3=K_1v_2,\quad v_4=K_2v_3=v_0
+\]
+projectively. Indices on the \(v_i\) are taken modulo four.
+
+At the places in \(S\) and at infinity take \(|u_1|\) sufficiently
+large in the respective absolute values. Then \(K_1\) approaches
+\(g\) projectively and \(K_2\) approaches \(\operatorname{diag}(5,27)\).
+Choose a starting point avoiding the excluded points in all the
+limiting maps. In the limit \(v_1=gv_0\) and \(v_3=gv_2\).
+By local constancy we can therefore fix open sets for \(u_1,v\)
+on which all the small factors are fixed and
+\begin{equation}\label{eq:fixed-small-product}
+                \prod_{i=0}^3 s(v_i)s(gv_i)=1 .
+\end{equation}
+
+Outside \(S\), a step \(T(u)\) preserves \(f_p\) unless
+\(u\in\Z_p\) and \(p\mid u^2-5D\). Indeed if \(u\) has negative
+valuation divide the matrix by \(u\) first. At an exceptional
+prime the form \(B\) splits, and only one of the two steps can
+be exceptional since \(377^2-135^2=242\cdot512\). Write \(J\)
+for the finite set of exceptional primes. Cancelling around the
+cycle gives
+\begin{equation}\label{eq:fixed-parity-product}
+ \prod_{i=0}^3 f(v_i)f(gv_i)
+   =\prod_{p\in J}\prod_{i=0}^3 \frac{f_p(v_{i+1})}{f_p(gv_i)}.
+\end{equation}
+
+\emph{Changing the product at one prime.}
+Suppose \(T(u_1)\) is exceptional at \(p\), rotating the cycle by
+one step if necessary. Take \(r^2=5/D\) in \(\Z_p\) with
+\(Dr\equiv-u_1\bmod p\). In coordinates \(X+rY,X-rY\) this
+step is projectively \(\operatorname{diag}(\lambda,1)\), where
+\[
+       \lambda=(u_1+Dr)/(u_1-Dr),\qquad e=v_p(\lambda)>0 .
+\]
+Let \(x\) be the ratio of these coordinates on \(gv_0\).
+The sign \(f_p(gv_0)\) is positive exactly when \(x\) is a unit.
+The quotient after the step is therefore \(-1\) just when
+\(v_p(x)\in\{0,-e\}\). Denote this quotient by \(\epsilon(x)\).
+
+In these coordinates \(gT(u_2)g\) has an invertible integral
+representative
+\[
+ \begin{pmatrix}\alpha&\beta\\ \gamma&-\alpha\lambda\end{pmatrix}.
+\]
+The last entry follows from the trace condition, and both
+off-diagonal entries are units by the determinant. The ratio on
+\(gv_2\) is
+\[
+              x'=\frac{\alpha\lambda x+\beta}
+                            {\lambda(\gamma x-\alpha)} .
+\]
+The local product in \eqref{eq:fixed-parity-product} is
+\(\epsilon(x)\epsilon(x')\). Choose \(x\) a unit with \(\gamma x-\alpha\)
+a unit. Then \(v_p(x')=-e\), giving product \(+1\).
+If \(\alpha\) is a unit we can instead make
+\(\gamma x-\alpha\) nonzero of positive valuation, giving
+\(v_p(x')<-e\) and product \(-1\). Each choice gives an open
+set of starting points, also after rotating the cycle.
+
+Choose a large prime \(p_*\equiv1\pmod{40|D|}\) avoiding \(754\).
+Both \(5,D\) are squares there. Require
+\(v_{p_*}(u_1^2-5D)=1\), possible by simple lifting.
+Here \(u_2\) is integral and in the unscaled matrix
+\[
+ \alpha=ku_2+\tfrac12(Dk^2/r+5r)
+               \equiv-754/u_1\pmod {p_*}.
+\]
+Thus both choices are available. Weak approximation imposes this
+condition on \(u_1\) together with the earlier ones, still allowing
+finitely many exclusions specified below. Use the positive product
+at every other exceptional prime.
+
+\emph{Agreement with the reciprocal signs.}
+Put \(c_i=h(gv_i)/h(v_{i+1})\). Each quotient depends only on primes in \(J\),
+since at every other prime outside \(S\) the corresponding step
+preserves divisibility. At primes in \(J\) with \((5/p)=-1\)
+the local quotients are precisely those in
+\eqref{eq:fixed-parity-product}. The prime \(p_*\) has
+\((5/p_*)=1\). Thus the \(c_i\) are fixed on sufficiently small
+open sets, the same for both choices at \(p_*\), and
+\(\prod_i c_i=1\).
+
+Suppose \(D\ne1\). We will show that \(h_i=h(v_i)\) can be
+prescribed independently, with positive lower proportion for
+either choice at \(p_*\). To see why this suffices, multiply
+\eqref{eq:fixed-cusp-signs} for \(v_i\) and \(gv_i\). The two
+signs agree exactly when
+\[
+                h_i h_{i+1}=s(v_i)s(gv_i)c_i .
+\]
+The four equations are consistent by \eqref{eq:fixed-small-product}
+and the product of the \(c_i\). Fix a solution. In the product of
+the four direct signs the factors \(h(gv_i)=c_i h_{i+1}\) are
+now fixed. Choose the local condition at \(p_*\) making that
+product \(-1\) by \eqref{eq:fixed-parity-product}. Some pair is
+then positive in both entries and some pair negative in both.
+Instead negating one \(h_i\) gives unequal signs on the two
+incident pairs. Applying \(g\) reverses their order.
+
+For \(D=1\), any prime outside \(S\) dividing \(B(v)\) has
+\((5/p)=1\), so \(h\) is identically one. The partners are
+isogenous by Proposition~\ref{prop:zline-fricke}. Choosing the
+product of the four direct signs to be \(-1\) therefore gives both
+equal pairs using only the finitely many local conditions.
+
+\emph{Prescribing the four characters for \(D\ne1\).}
+Choose integral matrices \(M_i\) representing \(v\mapsto v_i\)
+and put \(Q_i=B\circ M_i\). We first ensure that the four forms
+have disjoint projective root sets. Over an algebraic closure
+the roots of \(B\) have slopes \(\pm r\), \(r^2=5/D\).
+The matrices \(T(u)\) preserve each of them, whereas \(g\)
+takes them to \(\pm k/r\), disjoint from them. This rules out
+adjacent overlaps. An opposite overlap would require
+\[
+              gT(u_j)g=\begin{pmatrix}ku_j&Dk^2\\5&ku_j\end{pmatrix}
+\]
+to take a root to a root. For equal slopes this requires
+\(Dk^2=5r^2\), impossible. For opposite slopes it gives a
+linear equation in \(u_j\) with nonzero leading coefficient.
+Exclude these finitely many choices of \(u_1\) when applying
+weak approximation above.
+
+Let \(R\) be a finite set containing \(S\cup J\), all primes through 13, the primes
+dividing any matrix determinant, and those dividing any
+discriminant or pairwise resultant of the \(Q_i\). At \(R\)
+refine the open sets for \(v\) to primitive congruence classes
+avoiding actual zeros and fixing the valuations of the \(Q_i\)
+and the common factors removed from \(M_i v\). Use the same
+classes for both choices except at \(p_*\). Outside \(R\) the
+valuations of \(Q_i(v)\) are those of the primitive \(B(v_i)\).
+The product with multiplicities
+\[
+             \prod_{p\notin R}(5/p)^{v_p(Q_i(v))}
+\]
+is fixed. Indeed by reciprocity it is the character modulo five
+of \(Q_i(v)\) after removing the primes in \(R\). The unit part
+at five is fixed modulo five by further refinement, the sign
+is immaterial, and the varying power of \(p_*\) has character
+one. The contributions to \(h_i\) from \(R\) are fixed as well.
+
+Choose four distinct primes \(p_i\notin R\) with
+\((5/p_i)=(D/p_i)=-1\). The quadratic characters are nontrivial
+and either independent or equal, so Dirichlet's theorem applies
+in a common residue class. At \(p_i\) all four forms split with
+distinct simple roots. Either avoid all their roots or prescribe
+valuation exactly two on \(Q_i\) and zero on the others, by
+lifting one root modulo \(p_i^2\) but not modulo \(p_i^3\).
+Require squarefreeness of every \(Q_i\) at the remaining primes
+outside \(R\). The valuation-two choice then reverses exactly
+the \(i\)-th character relative to the product with multiplicities.
+This proves independence once we justify the sieve.
+
+\emph{Counting.}
+Fit a box of area \(\gg X^2\) in the prescribed real cone with
+\(\max(|a|,|b|)\le X\), omitting the origin. For each remaining
+prime \(p\), exclude nonprimitive inputs and at most eight
+projective roots modulo \(p^2\). The forbidden fraction is
+\(O(p^{-2})\) and less than one. The finite Chinese remainder
+densities thus have positive limiting product. Nonprimitive
+inputs at primes \(p>Y\) cost \(O(X^2/Y)\).
+
+For \(D\ne5\) the forms are irreducible. Each root modulo \(p^2\)
+defines a lattice whose nonzero vectors \(w\) satisfy
+\(p^2\le |Q_i(w)|\ll\|w\|^2\). Thus only \(p\ll X\) matter
+and packing gives \(O(X^2/p^2)\) vectors per root, hence
+\(O(X^2/Y)\) in the tail. For \(D=5\) write each form as a
+constant times two integral linear factors, enlarging \(R\)
+beforehand to absorb constant factors. On primitive inputs at
+most one factor vanishes modulo \(p\). Exclude the zero directions.
+Then \(p^2\) divides a nonzero linear value only for \(p\ll\sqrt X\),
+with \(O(X^2/p^2+X)\) possibilities by solving for one coordinate.
+The tail is \(O(X^2/Y+X^{3/2})\). Taking \(Y\) large and then
+\(X\) large gives \(\gg X^2\) primitive inputs in either case.
+For \(D=1\) the same count requires only primitivity.
+
+Finally each input gives the required pattern at one of the
+\(v_i\) or \(gv_i\). These fixed projective automorphisms send
+height \(X\) to height \(O(X)\), and each output has boundedly
+many preimages among the primitive inputs. Rescaling \(X\)
+proves the positive lower proportions.
+\end{proof}
