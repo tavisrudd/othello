@@ -1,10 +1,10 @@
 # Formalization ledger for ame_lu v0.12.0
 
 This private record compares the statements at revision `3b2366c33` with the
-existing formal sources in the 14 December 2026 release manifest.
+formal sources in the refreshed release manifest.
 `formal-statement-adequacy.md` gives the module and declaration names,
-hypotheses and limits of the correspondences below. These records describe
-the same release baseline. No new elaboration or coverage is claimed.
+hypotheses and limits of the correspondences below. The new ray correction results
+concern exact conversion under explicit assumptions.
 
 ## Uniform conversion and path results
 
@@ -37,7 +37,7 @@ The same boundary applies to the following consequences and extensions.
 |---|---|---|
 | `prop:stabilizer-ame-support`, `lem:diagonal-axes`, `prop:full-weyl-marginal`, `cor:full-weyl-cover` | The support calculation gives local bijectivity under rank and support assumptions. The diagonal tensor calculation detects coordinate axes. | Derive the physical support data from stabilizer lifts and AME reductions. Apply the axis criterion to the full marginal and cover. |
 | `prop:marginal-axes`, `thm:lu-lc-rigidity` | Given projector data and the marginal Weyl expansion, the formal argument diagonalizes the reindexed marginal, transports it under a global product action and obtains Clifford factors. It includes fixed parties and a supplied relabelled state. | Establish those data for the concrete states and relabelling. The standalone marginal proposition assumes only marginal transport. |
-| `thm:atlas-classification`, `lem:pauli-phase-correction` | The profile gives minimum-support generation and transition maps. Separate arguments give the abstract holonomy centralizer and realization of linear functionals by symplectic pairing. | Relate atlas equivalence to global labels, turn the character correction into equality of state rays, and derive the symmetry exact sequence and prime-field identification. |
+| `thm:atlas-classification`, `lem:pauli-phase-correction` | The profile gives minimum-support generation and transition maps. Separate arguments give the abstract holonomy centralizer and realize linear functionals by symplectic pairing. For a nonzero image and target, source eigenrelations, axis transport and the target Weyl span condition give ray correction. AME ranks give a unique label on each prescribed half. Every smaller prescribed set misses some orbit ray. | Relate atlas equivalence to global labels, derive the input relations and span from the physical states, justify the character algorithm, and derive the symmetry exact sequence and prime-field identification. |
 | `cor:transversal-clifford` | For the specified linear MDS code inputs and Choi conversion, the inverse-transpose orientation leads to Cliffordness on both logical and physical legs. | The encoder statement for general additive stabilizer Choi states requires the broader physical argument. |
 
 The systematic half-set description, finite recognition and its fast

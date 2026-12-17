@@ -416,6 +416,11 @@
         "sha256": "c13bbaad506499b1aaeb63ee1b8954d3d62c8c7282b35575ecc9a609fc2c1eb0"
       },
       {
+        "bytes": 15891,
+        "path": "lean/RelativeConicArcs/AMELU/PauliRayCorrection.lean",
+        "sha256": "de4536267b7fdaf3546b3b0f7b5a1c7e76136f48b5ffa08c7215ca30bc93b859"
+      },
+      {
         "bytes": 13812,
         "path": "lean/RelativeConicArcs/AMELU/PencilClassification.lean",
         "sha256": "5644d034eaa11f3092bf314abea1626dc0f7d20300d900a0fa028b74aeb45ae2"
@@ -536,14 +541,14 @@
         "sha256": "ab613792d038a60765c7dae7be8749e71564179b7667776a138101617e2bd53e"
       },
       {
-        "bytes": 4078,
+        "bytes": 4408,
         "path": "lean/RelativeConicArcs/Gates/AMELUAggregate.lean",
-        "sha256": "6302feee6b85b0f487de3361b2e2f3bc796cb6b29240cfd9e905e6872a0584d1"
+        "sha256": "72ab7946ee8b6ee6e5051b5b9efaf19189c44a220a5a82c22eb6857a98596252"
       },
       {
-        "bytes": 11972,
+        "bytes": 12335,
         "path": "lean/RelativeConicArcs/Gates/AMELUAggregateAxioms.lean",
-        "sha256": "6956087f210678c2c09c581c6e73e03f62a627f537077e6cd3874247cb33170b"
+        "sha256": "a126c3e0e07b293beda47172191cabf170ccb2f0742a64eccc0706ad175fe55e"
       },
       {
         "bytes": 391,
@@ -636,6 +641,6 @@
         "sha256": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed"
       }
     ],
-    "tree_sha256": "ebcccd8e4e9522dc6a0fb7d5b3aa7fafc044cff46436a10e54be072e7ac9e6f1"
+    "tree_sha256": "5ae00f909cfc2bec508ab8d7383711832a53cdbd2e8cfc3c62e65edb654ce365"
   }
 }

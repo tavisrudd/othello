@@ -1,7 +1,7 @@
 # Formal statement adequacy for ame_lu v0.12.0
 
-This private comparison uses the manuscript and formal sources recorded at
-`3b2366c33`. `formalization-ledger.md` summarizes the manuscript results.
+This private comparison uses the manuscript at `3b2366c33` and the formal
+companion recorded in the refreshed release manifest. `formalization-ledger.md` summarizes the manuscript results.
 The entries below identify existing declarations and their hypotheses.
 None certifies the strengthened quantitative theorem.
 
@@ -79,9 +79,30 @@ implications concern exact transport.
   `RelativeConicArcs.AMELU.pauliSymplecticToDual_injective` and
   `RelativeConicArcs.AMELU.exists_pauliLabel_pairing_eq_dual` realize a
   linear functional on a label subspace by pairing with an ambient label.
-  The remaining step in `lem:pauli-phase-correction` identifies the
-  corrected state ray for a prescribed lift. Selecting a nearby correction
-  is a separate quantitative problem.
+- In `RelativeConicArcs.AMELU.PauliRayCorrection`, a separate orbit
+  argument handles the ray conclusion of `lem:pauli-phase-correction`.
+  For a nonzero joint eigenvector and a nonzero target whose outer
+  product belongs to the span of those Weyl operators,
+  `RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span`
+  gives a product Pauli carrying the vector to a nonzero scalar
+  multiple of the target.
+  `RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport`
+  obtains the eigenrelations for a nonzero image under a specified
+  lift from source eigenrelations and axis transport up to scalars.
+  `RelativeConicArcs.AMELU.pauli_transversal_spans` gives spanning
+  for representatives modulo joint eigenlabels.
+  `RelativeConicArcs.AMELU.existsUnique_half_pauli_ray` gives a
+  unique correcting label on a prescribed half when the eigenlabels
+  project onto the complementary half.
+  `RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half`
+  derives this projection from the AME rank data.
+  `RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport`
+  combines these results for the specified lift.
+  `RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray` shows
+  that every smaller prescribed set misses some ray in the Pauli orbit
+  of any nonzero vector. The physical derivation of the transport,
+  eigenrelations and span, the character algorithm and the choice of a
+  nearby correction remain separate.
 - In `RelativeConicArcs.AMELU.EncoderTransversal`,
   `RelativeConicArcs.AMELU.EncoderConversionInputs` assumes two linear
   MDS codes, unitary factors and a normalized Choi conversion.
@@ -135,12 +156,12 @@ inputs do not establish `cor:uniform-encoder` or `thm:path-barrier`.
 
 ## Release and audit scope
 
-`release/verify_release.py` names four roots for the 84-file formal
+`release/verify_release.py` names four roots for the 85-file formal
 companion in `release/RELEASE-MANIFEST.json`.
 
 - `RelativeConicArcs.Gates.AMELUAggregate` and
   `RelativeConicArcs.Gates.AMELUAggregateAxioms` include the exact
-  rigidity and atlas results alongside results for
+  rigidity, conditional Pauli correction and atlas results alongside results for
   `mds_css_transversal_groups`.
 - `RelativeConicArcs.Gates.AMELUTwoUniformRigidity` and
   `RelativeConicArcs.Gates.AMELUTwoUniformRigidityAxioms` cover the
@@ -150,5 +171,7 @@ The existing declaration audit under Lean `v4.32.0-rc1` reported only
 `propext`, `Classical.choice` and `Quot.sound`. The supplied structures
 and estimates are hypotheses in the types. Axiom lists cannot establish
 that these hypotheses follow from the manuscript assumptions. The
-manifest identifies the source files. This comparison adds no new
-elaboration, axiom audit or independent replay.
+manifest identifies the source files. The refreshed aggregate audit
+matched all 192 registered declarations. The separate two-uniform
+roots are unchanged. The physical ray step described in Appendix D
+remains open at the manuscript’s level of generality.
