@@ -221,6 +221,32 @@
     },
     "revision": "eb11f52fdb7a410cdf31eaaf74179f9b0850867f"
   },
+  "cycle-power-cusps": {
+    "inputs": {
+      "README.md": "d584b168e7269d108b21c7b20e6ae8c608c59a226031adebded906c40884c105",
+      "disclosure.tex": "4228a0cb1a85cb8cdc77bec5c30e731d1207fb0926cd69f17f55ad2af7829c8d",
+      "main.pdf": "1064fbdc876be676aacabea6687d6867149f345a2f36ea890745a6556bd46de8",
+      "main.tex": "b8150612d3bf0624225de487c9dbf28c198b098c5fc45e68462617e82cafb177",
+      "notation/symbols.tex": "317c639a5ad5dc4f5ade5887136f2d869c772594971b8002ae6688eb4c9b07fd",
+      "visual_proof/guide.pdf": "c697e06c34b6f47a98a8a80df8fcd3afe9a9d29004334cf810394ed0f7d2c564",
+      "visual_proof/pages/page-2.png": "b04b478f6b165dfabc7b74111e100b5f8e84382a975035a7a02aa24973450d8f",
+      "visual_proof/pages/page-3.png": "7741998b5dad7d44c33ca1905ac9cb645d0695e088a24bc6e447f57d4b470c75",
+      "visual_proof/pages/page-4.png": "211ac6a87312e7c2846b6d76c56997c077f90fd53b2c95efa11d4a36ca9cbd9b",
+      "visual_proof/pages/page-5.png": "ffd099e643930a9920b274ae9ec2208f193673333cb7b4f7bf5bf41055cb1624",
+      "visual_proof/pages/page-6.png": "cb4090b93915fa22a563fef9f0e93e86cef86a2a2501babf3e5619ec7ff6daef"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
+      "proof/index.html": "89affa17a6e54a780ea187db10ca164797e3eb60cc11820df6b4154896cc2498",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "015ebe249cfb42e5b84dbf644fcea68b18ecdecada4954e2db2252801b2102c1",
+      "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
+      "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
+      "read/index.html": "ad96f8c73e8189ebf049ccb67c2be182c51a7ce66ef5e08374ebb736b750cd76"
+    },
+    "revision": "9f87b4340fbdacbacb0148a18b3e46b058ca2dd7"
+  },
   "kuramoto-split-square-barrier": {
     "inputs": {
       "README.md": "6ab6fbb65a7060b307d55e2e90ffb1543c4dbd0979b202bd6967d7bbda573bbc",

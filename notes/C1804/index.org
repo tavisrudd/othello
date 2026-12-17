@@ -140,3 +140,13 @@ conditions have not been measured.
 :END:
 [[file:source-map.org][Offline usage, source matching and coverage limits]] · [[file:../../papers/scripts/source_map.py][CLI]] · [[file:../../papers/scripts/test_source_map.py][Tests]].
 Reader rollout proceeds independently of paper-by-paper adoption.
+
+** Reader rollout, 2026-12-17
+:PROPERTIES:
+:ID: org:01a2861d-7619-75ee-a7af-f83ae3f5c018
+:ADDED: [2026-12-17 Thu 15:26]
+:END:
+Tavis expanded the initial private pilot to include portfolio integration,
+paper-owned notation, offline checks and local mirror synchronization.
+See [[file:reader-release.org][replay and release record]], [[file:cycle_review/oracle.org][cycle-power-cusps independent check]]
+and [[file:batch_review/sol-oracle.org][first batch acceptance cases]]. Imported-result mapping remains optional.

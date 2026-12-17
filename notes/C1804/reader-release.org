@@ -157,3 +157,35 @@ the navigation element. The new kuramoto-split-square-barrier input
 matched the local paper release c6f578b (v0.3.2). Export verification,
 both make checks and the disclosure comparison passed. The independent
 clebsch-rigidity guide change remains outside this baseline update.
+
+* cycle-power-cusps pilot, 2026-12-17
+Author approved promotion and paper-owned scoped notation. Carry forward
+the [[file:../C1627/release.org][paper review]] and the existing visual guide. The only addition to the
+paper is notation/symbols.tex. The manuscript, disclosure, bibliography
+and guide are unchanged. The standard disclosure matches both copies.
+
+Terra built the adapter and authored the map. Sol checked the source
+independently against [[file:cycle_review/oracle.org][this oracle]] and compared the generated text,
+proof boundaries and guide links. The first comparison covered the first
+48 definitions. The completed map passed mechanical checks for 101
+definitions and 138 spellings, including both meanings of h_0.
+All 347 ordered formula payloads, five proof targets and 29 internal
+links passed. Browser checks at 390 and 1450 CSS pixels exercise five
+proof jumps, plate offsets, the 16/17 budget transition and scoped h_0.
+The budget control compares rational ratios by cross multiplication.
+The five plates accompany specific arguments. Section 4's periodic
+correction is accessible through Connections and its written proof.
+
+The clean paper mirror 9f87b43 is tagged v0.2.1. Both make checks and
+export verification passed. Authority e482c5114 and summary mirror
+5621ba5 agree byte for byte. The full generated site, catalogue and all
+nine Reader browser fixtures passed. Only this Reader's manifest entry
+was adopted. Separate revision drift in ame_lu and a changed guide in
+clebsch-rigidity remain for their owners. Local preview files on 42965
+match the eight generated files. Remote deployment remains with Tavis.
+
+#+begin_src sh
+uv run notes/C1804/cycle_pilot/cycle_manuscript.py
+uv run papers/scripts/reader_audit.py --paper cycle-power-cusps
+python3 notes/C1804/sync_readers.py --paper cycle-power-cusps --rebuild
+#+end_src
