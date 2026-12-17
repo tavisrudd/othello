@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc,patterns}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Why Does One Ball Break into Shells?},
+\hypersetup{pdftitle={Extra observations change the optimal noise for private simulation},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Private Simulation of Product Laws from a Known Law or an Observed Sample},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -53,7 +53,7 @@
  bracket/.style={red,line width=1pt,|-|}}
 \hypertarget{cover}{}\mono{VISUAL GUIDE / PRIVATE SIMULATION}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Why does one ball\\break into shells?\par}
+{\sizeat{36}{40}Extra observations\\change the optimal\\noise for private\\simulation\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{30pt}
@@ -81,7 +81,7 @@ more observations and no last shell can exist.
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{THE PRIVACY BAND}{Where can probability go?}
+\plate{1}{THE PRIVACY BAND}{Privacy gives each output a common floor and cap}
 {Release $N$ letters that look like independent draws from $p$. The simulator sees either the law $p$ or one block of $n$ independent draws.}
 \begin{panel}
 \sub{Protect the whole input}{local argument}
@@ -140,7 +140,7 @@ each input row has to serve many possible laws.
 \end{panel}
 \takeaway{A higher floor leaves less to spend, yet raises every cap. Where should the balance lie for long releases?}
 
-\plate{2}{THE GAUSSIAN LIMIT}{Pay for the height before smoothing}
+\plate{2}{THE GAUSSIAN LIMIT}{Privacy limits the density before Gaussian smoothing}
 {Fix $k=d+1$ categories. Let $N$ grow with $a/(VN^{d/2})\to\lambda\in(0,\infty)$, where $V=\pi^{k/2}/\Gamma(k/2)$ is the simplex's Fisher volume.}
 \begin{panel}
 \sub{When the law is known}{from the paper}
@@ -200,7 +200,7 @@ A taller input costs more, even if it blurs to a low peak.
 
 \input{shells}
 \input{corner}
-\plate{7}{FINITE CERTIFICATES}{Test every ball in one pass}
+\plate{7}{FINITE CERTIFICATES}{Finite bounds rule out every single ball for fixed $C>1$}
 {For fixed $C>1$ the shells extend arbitrarily far. Can we certify a gain over every constant density on a ball without locating their boundaries?}
 \begin{panel}
 \sub{Tabulate the blur once}{local argument}

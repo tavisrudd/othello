@@ -1,4 +1,4 @@
-\plate{5}{SMOOTHING}{Three strips across a corner}
+\plate{5}{SMOOTHING}{Sampling reduces limiting overlap by at least $c/C$}
 {At fixed $\lambda$, how much overlap $e=B_\infty(\lambda)-B_C(\lambda)$ must we lose by observing a sample?}
 \begin{panel}
 \sub{Subtract the clipped target from its cap}{local argument}
@@ -80,7 +80,7 @@ the square root and using Cauchy--Schwarz gives, for $c_1>0$,
 \end{panel}
 \takeaway{Divide by $s^2$. The left side stays positive if $e/s^2$ tends to zero, while the right vanishes. Thus $e\ge c/C$ for some $c>0$.}
 
-\plate{6}{PRIVACY BUDGET}{Turn the loss into a budget}
+\plate{6}{PRIVACY BUDGET}{The extra privacy budget is of order $1/C$ for large $C$}
 {Plate 5 forces $e\ge c/C$. To match this order, use the clipped target itself as the local component.}
 \begin{panel}
 \sub{Pair opposite displacements}{local argument}
