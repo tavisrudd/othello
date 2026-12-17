@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1824
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a retrospective publication and source record for the C1823 narrative guide.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a285d0-d50d-700e-9182-41f9d5086eb9
+:ADDED: [2026-12-17 Thu 14:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 14:03]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1824 — Add Two Hard Problems, One Fool? to the visual guide collection
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a285d0-d50d-700e-9182-41f8efc9c4df
+:ADDED: [2026-12-17 Thu 14:03]
+:END:
+
+Follow-up to [[file:../C1823/index.org][C1823]] and its [[file:../C1823/plan.org][mathematical and layout notes]]. Tavis approved the guide for the portfolio and requested the public summary paper routes.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a285d0-d50d-700e-9182-41f7df7ff67a
+:ADDED: [2026-12-17 Thu 14:03]
+:END:
+
+Keep source, script, review and brief in notes/main/visual-guide-sources/summary/two-hard-problems-one-fool. Move the finished guide to papers/summary/guides/two-hard-problems-one-fool. Preserve C1823 links. Update summary navigation, validate PDF, thumbnails and links, and sync the local summary mirror only.
+
+* TODO Add Two Hard Problems, One Fool? to the visual guide collection
+:PROPERTIES:
+:ID: org:01a285d0-d50d-700e-9182-41f63efbf64c
+:ADDED: [2026-12-17 Thu 14:03]
+:END:
+
+Record the delivered paths, checks and revision here.
