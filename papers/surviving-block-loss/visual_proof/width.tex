@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Much Must Cross the Cut?},
+\hypersetup{pdftitle={The cost of spanning after one block fails},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Minimum-Cost Spanning Families Resilient to One Subspace Loss},pdflang={en-US}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -88,7 +88,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / ONE SUBSPACE LOSS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How much must\\cross the cut?\par}
+{\sizeat{36}{40}The cost of spanning\\after one block fails\par}
 \vspace{14pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{28pt}
@@ -123,7 +123,7 @@ The pairs reveal how much a projection must forget.}
  \node at (\x,.81) {cost $\p$};}
 \draw[other] (.97,1.78) rectangle (3.03,2.68) (4.97,3.23) rectangle (7.03,4.13);
 \draw[highlight] (.48,1.29)--(3.52,4.61) (.48,4.61)--(3.52,1.29);}
-\plate{1}{THE CHECKPOINT}{Swap two fragments between racks}
+\plate{1}{THE CHECKPOINT}{Regrouping the same rows raises the cost from seven to ten}
 {A checkpoint has four equal-length binary strings. Each rack supplies the indicated strings or their bitwise sums. Pay once per rack. Cover rack A.}
 \begin{panel}
 \sub{Recover both missing strings}{exact example}
@@ -170,7 +170,7 @@ cost ten and survive any one loss.
 \end{panel}
 \takeaway{The same rows at the same prices now cost ten to protect instead of seven. Which equations certify a whole purchase?}
 
-\plate{2}{THE REQUIREMENT}{Pay for a group and lose it all at once}
+\plate{2}{THE REQUIREMENT}{The selected rows must span after any one block is removed}
 {Each block supplies known rows over $\F_q$ at a nonnegative integer price. A robust selection spans before and after any one block loss.}
 \begin{panel}
 \sub{Three measurements modulo seven}{exact example}
@@ -218,7 +218,7 @@ first two rows.
 \end{panel}
 \takeaway{A relation can protect every row at once. Will one running sum always be enough?}
 
-\plate{3}{THE LOCAL RULE}{Any two spaces must absorb the third}
+\plate{3}{THE LOCAL RULE}{Three local inclusions at each step certify redundancy}
 {For the chosen list $W_1,\ldots,W_l$ of row spaces in $V=\F_q^r$, $r>0$, put a cut space $U_i$ after step $i$. Start and finish at zero.}
 \begin{panel}
 \sub{Check a path from both ends}{visual proof}
@@ -265,7 +265,7 @@ All three inclusions hold, including at the ends.
 \end{panel}
 \takeaway{A path certifies redundancy exactly. The chosen rows must still span $V$.}
 
-\plate{4}{TWO RECORDS}{Keep the cut and the chance to finish a basis}
+\plate{4}{TWO RECORDS}{Cut spaces test redundancy and exterior products test rank}
 {Skip a candidate without changing the cut, or pay once and take a legal step. Only paths with last cut zero and full rank can win.}
 \begin{panel}
 \sub{Why the cheapest prefix can fail}{local argument}
@@ -321,7 +321,7 @@ $\tau$, whatever the order.
 \end{panel}
 \takeaway{The cut tests the loss. The exterior product tests the rank. How many relations cover every block?}
 
-\plate{5}{COVERING WHOLE BLOCKS}{How many coordinates must a projection remember?}
+\plate{5}{COVERING WHOLE BLOCKS}{Covering each block requires injectivity on its dual image}
 {Let $R$ be the space of all relations on a robust selection. Each block projection $R\to W_i$ is onto. Look at its dual inside $E=R^*$.}
 \begin{panel}
 \sub{Look at the dual image}{local argument}
@@ -383,7 +383,7 @@ are $q^{b_i-1}$ such vectors. No extension can work, so
 \end{panel}
 \takeaway{Give each nonzero $T_i$ weight $q^{b_i-1}$. After deleting weight below $q^{\tau-1}$ the rest span $H$, or some $f\ne0$ vanishes on them.}
 
-\plate{6}{THE GROUPED BOUND}{Stop just before the weight reaches the threshold}
+\plate{6}{THE GROUPED BOUND}{Bounded block dimension gives a logarithmic width bound in the rank}
 {Write $b$ for the largest offered dimension. Suppose $\tau>b$. Ignore zero intersections $T_i$ and give each remaining one weight $q^{b_i-1}$.}
 \begin{panel}
 \sub{Keep the crossing block}{visual proof}
@@ -446,7 +446,7 @@ without giving a lower bound on all search algorithms.
 \end{panel}
 \takeaway{Every robust spanning family admits a path of width at most $K=\min\{r,b+\lfloor\log_q(1+r/b)\rfloor\}$ in every order.}
 
-\plate{7}{MINIMAL PURCHASES}{Share the charge for a point in several blocks}
+\plate{7}{MINIMAL PURCHASES}{Minimality improves the width bound by counting shared points}
 {Now drop dispensable purchases from an optimum. Prices are nonnegative. Let $\tau\ge b$ and count projective points by $N_j=(q^j-1)/(q-1)$.}
 \begin{panel}
 \sub{Keep the points outside a span}{local argument}
@@ -509,7 +509,7 @@ dimension at most $r+d$ by plate 6. Hence
 \end{panel}
 \takeaway{For $q=b=2$, $\tau=4$ requires rank at least $2\cdot15/(3-1/2)-4=8$. Three cut dimensions suffice at rank six for minimal lists.}
 
-\plate{8}{THE SEARCH}{How much work does one cut leave?}
+\plate{8}{THE SEARCH}{At fixed field and rank, the search cost is linear in the number of offers}
 {The deterministic search takes $m$ nonzero offers in order. Start with zero cut, rows and price. A skip stays put. A purchase must satisfy plate 3.}
 \begin{panel}
 \sub{Generate the next cut}{local argument}
@@ -580,7 +580,7 @@ the bound below.
 \end{panel}
 \takeaway{For fixed $q,b$ the rank factor is $2^{O(r\log(r+1))}$ with linear dependence on $m$. Can single rows use narrower cuts?}
 
-\plate{9}{SIX BINARY ROWS}{A row can have a partner without being a copy}
+\plate{9}{SIX BINARY ROWS}{No single binary relation covers these six rows}
 {From here on each block is one nonzero row. Use a binary basis $a,b,c,z$ and pair each of $a,b,c$ with its translate by $z$.}
 \begin{panel}
 \sub{Read the two relations downwards}{exact example}
@@ -631,7 +631,7 @@ running sum.
 \end{panel}
 \takeaway{No single binary relation covers all six rows. Does that rule out width one?}
 
-\plate{10}{STITCHING THE STEPS}{When does a narrow path give a small family?}
+\plate{10}{STITCHING THE STEPS}{Only binary width one can beat the minimum relation count}
 {Let $w$ be the least width for this order. Start with a path attaining $w$. Each step has spaces $A,W,C$ with $W=\spn{v}$.}
 \begin{panel}
 \sub{Hide one degree of freedom}{visual proof}
@@ -686,7 +686,7 @@ case the same argument always works with two relations.
 \end{panel}
 \takeaway{Usually $w=\tau$. The only possible loss is $w=1$, $\tau=2$ over the binary field, since $\dim E\le2$ there.}
 
-\plate{11}{THE DUAL POINTS}{Why must every direction occur twice?}
+\plate{11}{THE DUAL POINTS}{In a minimal robust list, each dual point occurs at least twice}
 {Take a robust spanning list of $l$ single rows $v_i$. Its relation space $R=\{f:\sum_i f_i v_i=0\}$ has dimension $s=l-r$.}
 \begin{panel}
 \sub{A coordinate becomes a point}{visual proof}
@@ -739,7 +739,7 @@ They give the same projective point.
 \end{panel}
 \takeaway{If there are $L$ distinct dual points, minimality gives $l\ge2L$. How small can $L$ be?}
 
-\plate{12}{PROJECTION}{Forget a missing point}
+\plate{12}{PROJECTION}{Projection from a missing point bounds the number of dual points}
 {If a line joining two marked points has an unmarked point $X$, project the entire configuration to the quotient by $X$.}
 \begin{panel}
 \sub{Six points collapse to three}{exact example}
@@ -785,7 +785,7 @@ Thus $L-s\ge N_j-j\ge N_\tau-\tau$.
 \end{panel}
 \takeaway{For an inclusion-minimal purchase, $s\ge\tau$ gives $r=l-s\ge2L-s\ge2N_\tau-\tau$.}
 
-\plate{13}{THE REVERSE CONSTRUCTION}{Can every point have exactly one partner?}
+\plate{13}{THE REVERSE CONSTRUCTION}{Doubling each projective direction attains the rank bound}
 {For any $d\ge1$, write down every projective direction in $\F_q^d$ twice. Use one representative $p_i$ twice for each pair.}
 \begin{panel}
 \sub{Make the relations first}{visual proof}
@@ -841,7 +841,7 @@ sums and drops the new steps, since a zero block forces equal cuts.
 \end{panel}
 \takeaway{Projection cannot raise width. It remains to rule out a width-one path on the six binary rows.}
 
-\plate{14}{THE BINARY EXCEPTION}{Where could the first pause be?}
+\plate{14}{THE BINARY EXCEPTION}{These six binary rows require width two in every order}
 {Assume width one. Write $u_i$ for the unique nonzero vector of the cut, or zero for an empty cut. Let $v_i$ be row $i$, from cut $i-1$ to $i$.}
 \begin{panel}
 \sub{There are only two moves}{visual proof}

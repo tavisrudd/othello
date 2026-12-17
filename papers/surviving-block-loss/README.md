@@ -21,7 +21,7 @@ dimension.
 
 ## Visual companion
 
-[How Much Must Cross the Cut?](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) opens with two layouts
+[The cost of spanning after one block fails](https://tavisrudd.github.io/surviving-block-loss/visual_proof/width.pdf) opens with two layouts
 of the same checkpoint. Swapping two fragments between racks raises the
 least cost of surviving one rack loss from seven units to ten. Follow the
 partial sums to see why a small cut can certify recovery and why even the
