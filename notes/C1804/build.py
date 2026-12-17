@@ -13,7 +13,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--chordal']:
+if flags == ['--rigidity']:
+    import rigidity_manuscript as manuscript
+    import rigidity_network as network
+    import rigidity as guide
+    alias = 'clebsch-rigidity'
+    title = 'The Clebsch Code'
+    route = 'paper/reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus/proof/'
+elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
     import chordal as guide
@@ -43,7 +50,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

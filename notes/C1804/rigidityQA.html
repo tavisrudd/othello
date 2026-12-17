@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><title>Clebsch reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+const results=[];
+window.onunhandledrejection=e=>document.body.textContent=e.reason.stack;
+for(const width of [1440,375]){
+  const [w,d,q,all]=await load('read/#thm:rigidity',width);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===26&&all('#paperText .written').length===17,'blocks');
+  check(!q('.katex-error'),'math '+q('.katex-error')?.title);
+  const raw=all('#paperText .katex-html').filter(el=>/\\[a-zA-Z]+/.test(el.textContent));
+  check(!raw.length,'unrendered '+raw.slice(0,4).map(e=>e.textContent.slice(0,90)));
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  const used=all('#paperText [data-symbol]').map(el=>+el.dataset.symbol);
+  results.push([width,used.length,new Set(used).size]);
+  check(new Set(used).size===JSON.parse(q('#notation').textContent).length,'notation coverage');
+  check(all('.bibliography a[href^="paper/"]').length===3,'series references');
+  q('button[data-pane=visual]').click();
+  const {claims,nodes}=JSON.parse(q('#sources').textContent);
+  check(Object.keys(claims).length===11,'formal anchors');
+  check(Object.values(claims).flatMap(x=>x.declarations).length===40,'formal passages');
+  check(all('#model [data-point]').length===133,'all directions');
+  all('#choices button').find(b=>b.textContent==='15').click();
+  check(q('#model').textContent.includes('12 missed directions'),'conic');
+  check(q('#model [data-symbol]'),'diagram symbol');
+  q('button[data-pane=lean]').click();await delay();
+  check(q('#signature code').textContent.includes('theorem'),'formal statement');
+  q('button[data-pane=links]').click();
+  q('#theme').click();
+  check(!q('.katex-error'),'alternate theme');
+  const parts=all('.jumpbar button').filter(b=>b.textContent.startsWith('Proof'));
+  check(parts.length===17,'proof navigation '+parts.length);
+  all('.jumpbar button').find(b=>b.textContent.startsWith('Joint proof'))?.click();await delay();
+  check(w.location.hash==='#proof-thm:conference-two-graphs','proof part '+w.location.hash);
+  w.history.back();await delay();
+  check(w.location.hash==='#thm:rigidity','back '+w.location.hash);
+  q('button[data-pane=notation]').click();await delay();
+  check(q('#companion [data-entry]'),'notation');
+  const [v,doc,get,many]=await load('proof/#thm:rigidity',width);
+  for(const a of many('.chapters a').slice(0,4)){
+    a.click();await delay();
+    check(get('#choices button'),'visual '+a.hash);
+    get('#choices button')?.click();
+    check(!get('.katex-error'),'guide math');
+    check(doc.body.scrollWidth<=width,'guide width '+width);
+  }
+}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

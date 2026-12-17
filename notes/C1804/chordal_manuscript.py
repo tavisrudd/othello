@@ -1,19 +1,11 @@
-"""Read the published icosahedral pencil paper, including its multipart proofs."""
-import json
-import re
-import subprocess
-from html import escape
+"""Published icosahedral pencil paper, including its multipart proofs."""
 from pathlib import Path
 
-import pymupdf
-import notation
-
+import clebsch_series as series
+from clebsch_series import KINDS
 
 ROOT = Path.home() / 'src/math-papers/chordal-conference-reconstruction'
 PDF = ROOT / 'chordal_conference_reconstruction.pdf'
-KINDS = 'theorem|lemma|proposition|corollary|remark'
-STATEMENT = (r'\\begin\{('+KINDS+r')\}(?:\[([^]]+)\])?\s*\\label\{([^}]+)\}')
-SECTION = r'\\(section|subsection)\*?\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?'
 
 
 def source_text():
@@ -23,199 +15,10 @@ def source_text():
 
 
 def extract(source):
-    labels = {}
-    with pymupdf.open(PDF) as pdf:
-        anchors = pdf.resolve_names()
-    section = subsection = theorem = 0
-    for m in re.finditer(SECTION+'|'+STATEMENT,source):
-        kind, name, key = m.groups()[:3] if m[1] else m.groups()[3:]
-        if kind == 'section':
-            if not key:
-                continue
-            section += 1
-            subsection = theorem = 0
-            n = str(section) if section < 8 else 'A'
-            anchor = 'section.'+n if section < 8 else 'appendix.A'
-        elif kind == 'subsection':
-            subsection += 1
-            n = f'{section}.{subsection}'
-            key = key or 'subsec-'+n
-            anchor = 'subsection.'+n
-        else:
-            theorem += 1
-            n = f'{section}.{theorem}'
-            anchor = 'theorem.'+n
-        labels[key] = dict(kind=kind, number=n, title=name or 'The triangle cubic',
-                           page=anchors[anchor]['page']+1)
-    labels['fig:programme-map'] = dict(kind='figure',number='1')
-    assert set(re.findall(r'\\label\{([^}]+)\}',source)) <= labels.keys()
-    return labels
-
-
-def programme(body):
-    """Reflow the six spokes in source order and link each to its paper."""
-    routes = (
-        'reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus',
-        'quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients',
-        'the-clebsch-cubic-hitchin-s-icosahedral-double-cover-and-conference-matrix-rigidity',
-        'reconstructing-pg-2-13-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code',
-        'chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil',
-        'equivariant-pfaffian-presentations-of-the-icosahedral-cubic-pencil')
-    boxes = re.findall(r'\\node\[(?:paper|active)\] \(p(\d)\).*?\{\\textbf\{(\w+)\}\\\\(.*?)\};',body)
-    spokes = re.findall(r'node\[spoke\]\{(.*?)\}\(p(\d)\);',body)
-    assert len(boxes)==len(spokes)==6
-    rows = []
-    for i, ((number,roman,name),(spoke,tip),route) in enumerate(zip(boxes,spokes,routes),1):
-        assert number == tip == str(i)
-        title = name.replace(r'\\',' ')
-        detail = spoke.replace(r'\\',' ').replace(r'\ ',' ')
-        style = ' style="background:var(--rule)"' if i==5 else ''
-        rows.append(f'<tr{style}><th>{roman}</th><td><a href="paper/{route}/">{title}</a></td><td>{detail}</td></tr>')
-    return (r'<table><caption>Six points \(\Omega\), \(A_5\)</caption><tbody>'+
-            ''.join(rows)+'</tbody></table>')
+    return series.extract(source, PDF)
 
 
 def article(dest):
     main, source = source_text()
-    labels = extract(source)
-    title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
-    author = re.search(r'\\author\{(.*?)\}', main)[1]
-    date = re.search(r'\\date\{(.*?)\}', main)[1]
-    abstract = main.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
-    bib = re.findall(r'^\\bibitem\{([^}]+)\}', source, re.M)
-    markup = []
-
-    def mark(html, block=True):
-        markup.append(html)
-        tag = f'READERTAG{len(markup)}END'
-        return '\n\n'+tag+'\n\n' if block else tag
-
-    def ref(m):
-        kind, key = m.groups()
-        n = labels[key]['number']
-        text = f'({n})' if kind == 'eqref' else n
-        return mark(f'<a href="#{key}">{text}</a>', False)
-
-    def cite(m):
-        note, keys = m.groups()
-        tail = ', '+note.replace(r'\S','§').replace('~',' ').replace('--','–') if note else ''
-        links = [f'<a href="#bib-{k}">{bib.index(k)+1}</a>' for k in map(str.strip,keys.split(','))]
-        return mark('['+', '.join(links)+escape(tail)+']', False)
-
-    def section(m):
-        kind, name, key = m.groups()
-        if kind == 'subsection':
-            key = key or next(subsections)
-        if key:
-            name = labels[key]['number']+' '+name
-        else:
-            key = name.lower().replace(':','').replace(' ','-')
-        level = 4 if kind=='subsection' else 2
-        return mark(f'<h{level} id="{key}">{name}</h{level}>')
-
-    subsections = iter(k for k in labels if k.startswith('subsec-'))
-    previous = None
-    proofs = {}
-
-    def statement(m):
-        nonlocal previous
-        kind, name, key, body = m.groups()
-        if kind == 'proof':
-            target = re.match(r'Proof of Theorem~\\ref\{([^}]+)\}', name or '')
-            key = target[1] if target else previous
-            assert key in labels
-            part = re.search(r'\\textup\{(\(\w\))\}',name or '')
-            suffix = '-'+part[1][1] if key in proofs else ''
-            proofs.setdefault(key,[]).append(part[1] if part else '')
-            heading = (name or 'Proof').replace('~',' ')
-            heading = re.sub(r'\\textup\{([^}]+)\}',r'\1',heading)
-            heading = re.sub(r'\\(ref)\{([^}]+)\}',ref,heading)
-            part_tag = f' data-part="{part[1]}"' if part else ''
-            opening = f'<div class="written"{part_tag} id="proof-{key}{suffix}" data-for="{key}"><h4>{heading}.</h4>'
-            closing = '<span class="qed" aria-label="End of proof">□</span></div>'
-        else:
-            previous = key
-            head = f'{kind.title()} {labels[key]["number"]}'
-            opening = (f'<div class="statement" id="{key}" data-for="{key}"><h3>'
-                       f'<a href="#{key}">{head}</a> {escape(name or "")}</h3>')
-            closing = '</div>'
-        return mark(opening)+body+mark(closing)
-
-    def figure(m):
-        body, caption = m[1].split(r'\caption{')
-        caption = caption.split(r'\label')[0].strip().removesuffix('}')
-        return (mark('<figure id="fig:programme-map">'+programme(body)+'<figcaption>Figure 1. ')
-                +caption+mark('</figcaption></figure>'))
-
-    def listing(m):
-        fmt = m[1] or 'arabic'
-        style = dict(roman='i',arabic='1',alph='a')[fmt]
-        items = m[2].split(r'\item')[1:]
-        return mark(f'<ol type="{style}">')+''.join(mark('<li>')+s+mark('</li>') for s in items)+mark('</ol>')
-
-    raw = source.split(r'\begin{thebibliography}')[0].replace(r'\appendix','')
-    raw = re.sub(r'\\begin\{figure\}\[H\](.*?)\\end\{figure\}',figure,raw,flags=re.S)
-    # TeX ignores spaces in these products. Separate adjacent matrix symbols
-    # so the reader can identify the diagonal matrix independently.
-    raw = raw.replace('PD_x','P D_x').replace("VD_xV'", "V D_x V'")
-    raw = re.sub(SECTION,section,raw)
-    raw = re.sub(r'\\begin\{('+KINDS+r'|proof)\}(?:\[([^]]+)\])?'
-                 r'(?:\s*\\label\{([^}]+)\})?(.*?)\\end\{\1\}',statement,raw,flags=re.S)
-    raw = re.sub(r'\\(ref)\{([^}]+)\}',ref,raw)
-    raw = re.sub(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}',cite,raw)
-    raw = re.sub(r'\\begin\{enumerate\}\[(?:label=\\textup\{\(\\(\w+)\*\)\},)?leftmargin=2.4em\]'
-                 r'(.*?)\\end\{enumerate\}',listing,raw,flags=re.S)
-    raw = raw.replace(r'\small\ttfamily','').replace(r'@{\hskip 1.4em}','').replace('@{}','')
-    assert raw.count(r'\begin{enumerate}') == 0
-    raw = mark(
-        f'<h1 id="paper-start">{escape(title)}</h1><p class="byline">{author} · {date}</p>'
-        '<div class="reader-feedback">Experimental reader · '
-        '<a href="mailto:tavis@damnsimple.com?subject=Reader%20feedback%20%E2%80%94%20Chordal-Conference">'
-        'Email feedback</a></div><h4>Abstract</h4>'
-    )+abstract+raw
-    source = re.sub(r'\\(?:begingroup|raggedright|endgroup)\b','',source)
-    raw += mark('<h2 id="references">References</h2><ol class="bibliography">')
-    for key, entry in re.findall(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})',source,re.S):
-        raw += mark(f'<li id="bib-{key}">')+entry.replace(r"\newblock"," ")+mark('</li>')
-    raw += mark('</ol>')
-    converted = subprocess.run(['pandoc','-f','latex','-t','html','--mathjax','--wrap=none','--fail-if-warnings'],
-                               input=raw, text=True, capture_output=True)
-    if converted.returncode:
-        raise ValueError(converted.stderr[:500])
-    html = re.sub(r'<p>(READERTAG\d+END)</p>', r'\1', converted.stdout)
-    # Some headings contain a cross-reference, so expand in reverse order.
-    for i, block in reversed(list(enumerate(markup,1))):
-        token = f'READERTAG{i}END'
-        if html.count(token)!=1:
-            raise ValueError(f'Lost marker {token} for {block[:90]}')
-        html = html.replace(token,block)
-    assert html.count('class="statement"') == 18
-    assert html.count('class="written"') == 23
-    assert all(html.count(f'id="{key}"')==1 for key in labels)
-    disclosure = source.split(r'\section*{AI assistance disclosure}')[1].split(r'\begin{thebibliography}')[0].strip()
-    html = re.sub(r'(<h2 id="ai-assistance-disclosure">.*?</h2>\s*)<p>.*?</p>',
-                  lambda m: m[1]+'<p>'+escape(disclosure,quote=False)+'</p>', html, flags=re.S)
-    assert escape(disclosure,quote=False) in html
-    assert html.count('<table') == source.count(r'\begin{tabular}') + 1
-    assert html.count('<li id="bib-') == len(bib)
-    assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in
-        re.findall(r'\\cite(?:\[[^]]+\])?\{([^}]+)\}',source))
-    for key, info in labels.items():
-        refs = len(re.findall(r'\\(?:eqref|ref)\{' + re.escape(key) + r'\}',source))
-        self_link = info['kind'] in KINDS.split('|')
-        assert html.count(f'href="#{key}"') == refs + self_link, key
-    symbols = json.dumps(notation.glossary(labels,files=('chordal_symbols.tex',)),ensure_ascii=False).replace('</',r'<\/')
-    html = re.sub(r'doi:(10\.[^\s<>]+)\.(?=</p>)',r'<a href="https://doi.org/\1">doi:\1</a>.',html)
-    html = re.sub(r'arXiv:(\d{4}\.\d+(?:v\d+)?)',r'<a href="https://arxiv.org/abs/\1">arXiv:\1</a>',html)
-    routes = re.findall(r'<td><a href="(paper/[^"]+/)">',html)
-    pages = {route:(dest.parents[2]/route/'index.html').read_text() for route in routes}
-    assert len(pages)==6
-
-    def local_title(m):
-        route, = [path for path, page in pages.items() if m[2] in page]
-        return m[0].replace(m[1],f'<a href="{route}">{m[1]}</a>',1)
-
-    html, count = re.subn(r'T\. Rudd, (.*?), preprint \(2026\), <a href="(https://doi.org/[^"]+)"',
-                          local_title,html)
-    assert count==5
-    return html + f'<script id="notation" type="application/json">{symbols}</script>'
+    return series.article(dest, main, source, extract(source), feedback='Chordal-Conference',
+                          symbol_file='chordal_symbols.tex', counts=(18,23), own_papers=5)

@@ -19,3 +19,8 @@
 .rigidity-guide #model .matrix{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5;font:1.13em/1.45 var(--mono);max-width:12em;margin:auto}
 .rigidity-guide .matrix .selected{background:var(--rule);color:var(--rust);font-weight:600}
 .rigidity-guide [data-point]:hover{cursor:pointer;stroke:var(--ink);stroke-width:1}
+#companion[data-pane=links]:has(.rigidity-guide) .current{display:none}
+#paperText #fig\:programme-map table{width:100%}
+#paperText #fig\:programme-map caption{padding-bottom:.5em}
+#paperText figure figcaption p{display:inline}
+#paperText code{font: .87em var(--mono);overflow-wrap:anywhere}
