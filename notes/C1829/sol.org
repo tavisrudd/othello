@@ -1,0 +1,76 @@
+#+title: C1829 — Guide checks for entries 5–7
+#+date: 2026-12-17
+
+Presentation approval, audiences and review dispositions carry forward
+from [[file:index.org][C1829]]. Compared with d966599da. No change to mathematical scope,
+manuscripts, body questions, diagrams or plate counts.
+
+* odd-symmetric-nonvanishing
+:PROPERTIES:
+:ID: org:01a2863e-c0c3-71c7-b7dd-bc709f233002
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+One field sequence for nonzero central values of odd symmetric powers
+
+The sequence is common to a fixed finite family of curves. The tail
+depends on the seed. Plate 06 limits the exponent calculation to the
+untwisted first power. The fixed-tail obstruction on plate 07 concerns
+local cyclicity. It leaves the question for nonvanishing alone open.
+
+Authority f7c9a89cd, =make guide release-check=. Clean mirror
+=make release-check=, v0.3.1 at a9aade86c2a7ab3a5401a54e7a1d3ab94852ba79.
+Verified 30 tracked files with export content SHA-256
+=4eeacac8d0a7378d17c7a5c3046319592cafb82d1180fe5190ab1741e8255b78=.
+
+* paired-division-fields
+:PROPERTIES:
+:ID: org:01a2863e-c0c3-71c7-b7dd-bc6ff69cc96c
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+Intersections of division fields for paired branch points
+
+Plate 01 restricts the degree comparison to the example. Plate 02 fixes
+torsion order, while plate 03 fixes the number of branch pairs. Plate 04
+gives the degree of the final layer alone for four branch pairs.
+
+Authority 20b56cbf9, =make visual-update visual-check check= and repeated
+the first two targets after refining 02 and 03. Clean mirror
+=make check visual-check=, v0.3.1 at 4517c3e32b890051fa82eb15bc4a642bb8925610.
+Verified 27 tracked files with export content SHA-256
+=1138a2c982ca05fe1b815894d7ec0a1e7de83ba48deafc311502993e185d47b7=.
+
+* projective-nine-signs
+:PROPERTIES:
+:ID: org:01a2863e-c0c3-71c7-b7dd-bc6eea46e57b
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+Square classes constrain signs over projective 9-division fields
+
+The eight-sign limit comes from these four triples. The example bounds
+the degree above by 128. The finite map on plate 04 need not preserve
+j-values. Plate 05 concerns a single pair under the stated rationality
+and exclusion hypotheses. The README link now names the guide.
+
+Authority 7e59e0495, =make update check=. Clean mirror =make check=,
+v0.1.2 at 881400a309caf90f8b08a1f9fd226ded9fd3a02f.
+Verified 22 tracked files with export content SHA-256
+=33e0eda9313532475ea87f2bc817ae39c6ed7b23e5876b152c7a513b08a60743=.
+
+* Rechecks
+:PROPERTIES:
+:ID: org:01a2863e-c0c3-71c7-b7dd-bc6d5d163fe9
+:ADDED: [2026-12-17 Thu 16:03]
+:END:
+All 19 pages inspected in colour and grayscale. Cover and metadata titles
+agree. Extracted text after each title or heading matches the original,
+including the questions inside the plates. Verified numbering and the
+repository link on each page. Ran =visual_accordion.py= on each README
+and =check_labels.py= on the PDFs (32 labelled panels).
+
+Before export, the previous manifests verified and all their source
+blobs matched d966599da. Checked each committed source delta and compared
+both disclosures to the standard with whitespace normalized. Each scoped
+export plan and audit returned zero findings. No verification SHA256SUMS
+lists in these three exports. After sync, all PDF, guide source and page
+bytes matched the authorities. Verified the clean mirror release checks,
+manifest hashes and lightweight tags at HEAD. No remote writes.
