@@ -51,22 +51,30 @@ def extract():
     imports = json.loads((VERIFY / "imported-sources.json").read_text())["sources"]
     evidence = json.loads((VERIFY / "evidence.json").read_text())["evidence"]
     graph = (VERIFY / "dependency-graph.dot").read_text()
+    bibliography = dict(re.findall(r'^\\bibitem\{([^}]+)\} (.*)$',
+                                   (ROOT/'body.tex').read_text(), re.M))
     nodes = {}
     for key, attrs in re.findall(r'^  "([^"]+)" \[([^\]]+)\];$', graph, re.M):
         coverage = detail = ""
         page = None
+        extra = {}
         if key in statements:
             title, number, page = statements[key]
             coverage = re.search(r'tooltip="([^"]+)"', attrs)[1]
         elif key in imports:
             record = imports[key]
             title, number = TITLES[record["citation"]], "Source"
+            citation = bibliography[record["citation"]]
+            urls = re.findall(r'\{(https://[^}]+)\}', citation)
+            citation = re.sub(r'\\emph\{([^}]+)\}', r'\1', citation.split(r', \href')[0])
+            extra = dict(citation=citation.replace('--', '–').rstrip('.')+'.',
+                         urls=urls, conventions=record['conventions'])
             detail = record["pinpoint"] + "\n\n" + record["used"]
         else:
             title, number = TITLES[key], "Evidence"
             detail = evidence[key]["role"]
         nodes[key] = dict(title=title, number=number, coverage=coverage, uses=[],
-                          context=[], sources=[], detail=detail, page=page)
+                          context=[], sources=[], detail=detail, page=page, **extra)
     if nodes.keys() != statements.keys() | imports.keys() | evidence.keys():
         raise ValueError("Graph nodes disagree with the published manuscript and source lists")
 
@@ -78,4 +86,4 @@ def extract():
             if not edge or edge[1] not in nodes:
                 raise ValueError(f"Unknown graph edge {line}")
             nodes[edge[2]][roles[edge[3]]].append(edge[1])
-    return nodes
+    return {key: nodes[key] for key in [*statements, *imports, *evidence]}

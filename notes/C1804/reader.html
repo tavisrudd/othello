@@ -1,0 +1,55 @@
+<main id="reader">
+<div class="trail"><a href="@paper">← Noise Chooses Six States</a><span>Proof explorer</span></div>
+<div class="chapters">
+  <a href="@route#graph" data-step="graph"><small>Theorem 2.1</small>Ground-state graph</a>
+  <a href="@route#bridge" data-step="bridge"><small>Theorem 3.1</small>Restoring rates</a>
+  <a href="@route#connections" id="indexLink">Theorem index ↓</a>
+</div>
+<div id="title-graph">
+<h1>Thirty paths at minimum energy</h1>
+<p>Ten oscillators have six binary ground states. Two arcs join each pair. <strong>The energy stays at its minimum along both.</strong></p>
+</div>
+<div id="title-bridge" hidden>
+<h1>Where the restoring force fades</h1>
+<p>Along the same path the energy stays flat. Approach either end and <strong>three more directions lose their linear restoring force.</strong></p>
+</div>
+<div class="spread">
+<figure>
+<div class="legend"><span id="figtitle">Choose two states</span><i id="kind">exact example</i></div>
+<div class="picture"><svg id="scene" viewBox="0 0 600 310" aria-label="Six states with two arcs per pair and the ten oscillator phases"></svg></div>
+<div class="measure"><span id="pair"></span><output id="energy"></output></div>
+<label class="track"><span id="start"></span><input id="travel" type="range" min="0" max="180" value="64" aria-label="Position along the chosen arc"><span id="end"></span></label>
+<div class="controls"><button id="flip">Other arc</button><button id="middle">Midpoint</button><button id="reset">Reset</button></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div id="argument">
+<div class="legend"><span id="number"></span><a id="page"></a></div>
+<div id="text"></div>
+<div class="more"><a id="seeLean" href="@route#formal"></a><a id="plate" target="_blank" rel="noopener"></a></div>
+</div>
+</div>
+<section id="formal">
+<div class="legend"><span>Paper &amp; Lean</span><span id="status"></span></div>
+<h2>What does Lean establish?</h2>
+<p id="scope"></p>
+<div class="proofgrid">
+<div><label for="term">Lean declarations</label><input type="search" id="term" placeholder="Filter by name or symbol">
+<div id="declarations"></div></div>
+<div id="signature"><div class="legend"><span>Formal statement</span><a id="source" target="_blank" rel="noopener">Proof source ↗</a></div>
+<pre><code></code></pre>
+<p id="focusNote"></p>
+<details id="proofSource"><summary>Read the Lean proof</summary>
+<pre><code id="proofCode"></code></pre></details>
+<a id="backStep">↑ Back to the argument</a></div>
+</div>
+</section>
+<section id="connections">
+<div class="legend"><span>Proof dependencies</span><a id="return" href="@route#graph">Return to the proof ↑</a></div>
+<h2>Where is this used?</h2>
+<div class="proofgrid">
+<div><label for="query">Theorems, sources &amp; evidence</label><input id="query" type="search" placeholder="Search the paper’s index">
+<div id="nodes"></div></div>
+<div id="map"></div>
+</div>
+</section>
+</main>

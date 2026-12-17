@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parents[2] / 'papers/conference-noise-metastability/lean'
-SOURCE = 'https://github.com/tavisrudd/conference-noise-metastability/blob/main/lean/'
+SOURCE = 'https://github.com/tavisrudd/conference-noise-metastability/blob/10e8735525316909377218b90db103b51f65d2e5/lean/'
 SECTIONS = {
     'thm:graph': (
         'complete',
@@ -44,11 +44,15 @@ def extract():
             full = prefix + name
             if full not in names:
                 continue
-            signature, sep, _ = match[0].partition(':=')
+            # These modules use column-zero doc comments and commands between
+            # proofs. Preserve indented proof lines including blank lines.
+            end = re.search(r'^\S', text[match.end():], re.M)
+            stop = match.end() + end.start() if end else len(text)
+            signature, sep, proof = text[match.start():stop].partition(':=')
             if not sep or full in found:
                 raise ValueError(f'Cannot uniquely extract signature for {full}')
             line = text.count('\n', 0, match.start()) + 1
-            found[full] = dict(name=name, signature=signature.rstrip(),
+            found[full] = dict(name=name, signature=signature.rstrip(), proof=proof.strip(),
                                url=f'{SOURCE}{path}#L{line}')
     if names - found.keys():
         raise ValueError(f'Missing source declarations: {sorted(names - found.keys())}')

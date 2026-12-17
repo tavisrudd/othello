@@ -1,0 +1,61 @@
+<meta charset="utf-8"><iframe width="1260" height="890" src="math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/proof/"></iframe>
+<script>
+onload=async()=>{
+ const frame=document.querySelector('iframe'), w=frame.contentWindow,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
+ const errors=[],delay=()=>new Promise(resolve=>setTimeout(resolve,25)),test=(ok,msg)=>{if(!ok)errors.push(msg)};
+ const data=JSON.parse(q('#sources').textContent);
+ const goto=async hash=>{w.location.hash=hash;await delay()};
+ try {
+ for(const width of [+location.search.slice(1)||375]){
+  frame.width=width;await delay();
+  q('#theme').click();
+  for(const [k,c] of Object.entries(data.claims)){
+   const chapter=k.slice(4);
+   await goto(chapter);
+   test(!q('#title-'+chapter).hidden,'chapter');
+   test(!q('.katex-error')&&all('#text .katex').length>=2,'math');
+   test(d.documentElement.scrollWidth<=width,'width '+width);
+   if(chapter==='graph'){
+    q('#reset').click();
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+     all('.vertices button')[i].click(); all('.vertices button')[j].click();
+     test(w.eval('a')===i&&w.eval('b')===j,'pair '+i+j);
+     for(let side=0;side<2;side++){
+      q('#flip').click();
+      test(all('#scene .dial').length===10,'hands');
+      test(all('#scene .edge').length===30,'arcs');
+      test(all('#scene g[fill="var(--blue)"]').length===4,'signs');
+     }
+    }
+   }else{
+    q('#middle').click();
+    test(q('#scene').textContent.includes('2.00'),'midpoint');
+    q('#travel').value=0;q('#travel').dispatchEvent(new w.Event('input'));
+    test(q('#scene').textContent.includes('0.00'),'junction');
+   }
+   q('#proofSource').open=true;
+   for(const decl of c.declarations){
+    await goto('lean/'+chapter+'/'+decl.name);
+    const active=q('#declarations [aria-current]'), box=q('#declarations');
+    test(active.offsetTop>=box.scrollTop-1 && active.offsetTop<box.scrollTop+box.clientHeight,'visible');
+    test(q('#proofCode').textContent===decl.proof,'body '+decl.name);
+    test(q('#signature code').textContent===decl.signature,'signature '+decl.name+' got '+q('#signature code').textContent.slice(0,55));
+    test(q('#source').href===decl.url,'link '+q('#source').href.slice(-38));
+    test(d.documentElement.scrollWidth<=width,'proof width '+width);
+   }
+  }
+  for(const [key,node] of Object.entries(data.nodes)){
+   await goto('node/'+key);
+   test(q('#map h3').textContent===node.title,'relation '+key);
+   test(d.documentElement.scrollWidth<=width,'network width '+width);
+  }
+  await goto('node/thm:bridge');
+  q('#map a[href$="node/Halmos:two-subspaces"]').click();await delay();
+  test(q('#map h3').textContent.includes('Halmos'),'cite');
+  q('#query').value='Halmos';q('#query').dispatchEvent(new w.Event('input'));
+  test(all('#nodes a').length===1,'filter');
+ }
+ }catch(e){errors.push(String(e),e.stack?.slice(0,160))}
+ document.body.innerText=JSON.stringify([errors.length,errors.slice(0,6)]);
+}
+</script>
