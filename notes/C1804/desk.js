@@ -217,6 +217,19 @@ function createPane(root,api,host){
     select(id,which);
     jumpPaper(id);
   }
+  // Never remove height above the pointer while it is moving through the list.
+  const list=$('glossary');
+  let collapseTimer;
+  list.onpointerenter=()=>clearTimeout(collapseTimer);
+  list.onpointerleave=()=>{
+    clearTimeout(collapseTimer);
+    collapseTimer=setTimeout(()=>{
+      for(const row of list.querySelectorAll('details[data-preview]')){
+        delete row.dataset.preview;
+        if(!row.matches(':focus-within'))row.open=false;
+      }
+    },450);
+  };
   function glossary(sectionId=contents.dataset.key||'paper-start'){
     const box=$('glossary');
     if(box.dataset.scope===sectionId)return;
@@ -233,21 +246,16 @@ function createPane(root,api,host){
       row.dataset.entry=symbols.indexOf(entry);
       row.append(heading);
       let timer;
-      row.onpointerenter=e=>{
+      heading.onpointermove=e=>{
         if(!mouse.matches||e.pointerType!=='mouse'||row.open)return;
+        clearTimeout(timer);
         timer=setTimeout(()=>{
           if(row.open||!row.isConnected)return;
           row.dataset.preview='';
           row.open=true;
-        },160);
+        },180);
       };
-      row.onpointerleave=()=>{
-        clearTimeout(timer);
-        if(row.hasAttribute('data-preview')){
-          delete row.dataset.preview;
-          if(!row.contains(document.activeElement))row.open=false;
-        }
-      };
+      heading.onpointerleave=()=>clearTimeout(timer);
       heading.onclick=e=>{
         clearTimeout(timer);
         if(row.hasAttribute('data-preview')){
@@ -323,6 +331,18 @@ function createPane(root,api,host){
     if(mode==='notation')glossary();
     if(mode!=='ref'&&key&&key!==current)select(key,mode);
   }
+  function configure(item,id){
+    if(Number(item.weight)>0)host.style.flexGrow=item.weight;
+    select(id,item.mode==='ref'?'links':item.mode);
+    if(item.mode==='ref'){
+      const ref=typeof item.reference==='string'&&paper.contains(document.getElementById(item.reference));
+      showReference(ref?item.reference:id);
+    }
+    if(item.pinned){
+      pin(true);
+      if(mode==='notation'&&headings.some(h=>h.id===item.scope))glossary(item.scope);
+    }
+  }
   function save(){
     return {
       mode, current, picked:api.picked, pinned, restoreMode, reference, symbolRef,
@@ -363,7 +383,7 @@ function createPane(root,api,host){
     highlight(paragraph);scrollToElement(paper,paragraph);
   }
   if(root===document)select('thm:graph','visual');
-  return {host,close,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
+  return {host,close,configure,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
     get mode(){return mode},get pinned(){return pinned},get current(){return current}};
 }
 
@@ -738,6 +758,38 @@ function restoreVisit(state){
   highlight(passages.get(state.focus));
   follow();
 }
+// Save workspace preferences per paper. The URL still chooses the passage.
+const storageKey='paper-desk:v1:'+location.pathname;
+function saveLayout(){
+  const panes=panels.map(p=>{
+    const {mode,current,pinned,scope,weight,reference}=p.save();
+    return {mode,weight,reference,pinned,current:pinned?current:undefined,scope:pinned?scope:undefined};
+  });
+  try{
+    localStorage.setItem(storageKey,JSON.stringify({
+      layout:desk.dataset.layout,reverse:desk.classList.contains('reverse'),
+      split:+bar.getAttribute('aria-valuenow'),panes
+    }));
+  }catch{} // Storage can be unavailable in private browsing.
+}
+function loadLayout(){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(storageKey))}catch{return}
+  if(!saved||!Array.isArray(saved.panes)||!saved.panes.length||
+     !saved.panes.every(p=>p&&['visual','lean','notation','links','ref'].includes(p.mode)))return;
+  const key=panels[0].current;
+  saved.panes.forEach((item,i)=>{
+    const id=item.pinned&&Object.hasOwn(nodes,item.current)?item.current:key;
+    if(i)addPane(item.mode,id);
+    const p=panels[i];
+    p.configure(item,id);
+  });
+  sidebar.scrollTop=0;
+  desk.classList.toggle('reverse',!!saved.reverse);
+  if(Number.isFinite(saved.split))divide(saved.split);
+  if(['side','stack','paper','notes'].includes(saved.layout))layout(saved.layout);
+  refreshStack();
+}
 const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
 window.addEventListener('popstate',e=>restoreVisit(e.state));
 // Native fragment navigation scrolls after popstate. Align it once that finishes.
@@ -751,10 +803,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   renderMathInElement($('text'),{throwOnError:false});
   start();
+  loadLayout();
+  // Capture committed choices, including drags and keyboard resizing.
+  for(const type of ['click','pointerup','keyup'])document.addEventListener(type,saveLayout);
+  window.addEventListener('popstate',saveLayout);
   const landing=paper.scrollTop;
   document.fonts.ready.then(()=>{
     fit();
-    if(Math.abs(paper.scrollTop-landing)<2)start();
+    if(desk.dataset.layout!=='notes'&&Math.abs(paper.scrollTop-landing)<2)start();
     let width=paper.clientWidth;
     new ResizeObserver(()=>{
       if(width!==paper.clientWidth){width=paper.clientWidth;fit()}
