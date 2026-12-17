@@ -146,7 +146,9 @@ function createPane(root,api,host){
   }
   const companion=$('companion'),scroller=$('compScroll');
   // Share the interactive controls and their state across both views.
-  $('connections').after(companion.querySelector('.spread'));
+  const visualHeading=element('h3','Visual');
+  visualHeading.className='visualHeading';
+  $('connections').after(visualHeading,companion.querySelector('.spread'));
   const actions=companion.querySelectorAll('button[data-pane]');
   let pinned=false,current,mode='links',restoreMode='links',reference,symbolRef;
   const close=companion.querySelector('.closePane');
