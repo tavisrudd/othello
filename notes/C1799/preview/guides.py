@@ -95,35 +95,79 @@ class Library:
             body = body.replace('</h1>', '</h1>'+self.gallery(*self.series['clebsch-series'],'Series guide')+'<h2>Papers</h2>')
         return body
 
-    def index(self, papers):
-        """Keep the public guide register's order and its manuscript associations."""
+    def index(self, papers, paper_titles):
+        """Use catalogue titles for links, keeping the illustrated titles on the PDFs."""
         thematic, *subjects = self.sections
-        assert thematic == 'Across the papers'
-        n = len(self.sections[thematic])
-        total = sum(len(self.sections[s]) for s in subjects)
+        groups = {}
+        for i, subject in enumerate(subjects, 1):
+            for item in self.sections[subject]:
+                _, _, manuscript = item
+                field, anchor = subject.capitalize(), f'field-{i}'
+                if subject == 'Probability and dynamics':
+                    repo = manuscript.split('/')[1]
+                    if repo.startswith(('skewness-', 'weighted-sphere-')):
+                        field, anchor = 'Statistics and sample skewness', 'statistics'
+                    elif repo.startswith(('conference-', 'kuramoto-')):
+                        field, anchor = 'Coupled oscillators', 'oscillators'
+                    else:
+                        field = 'Random walks and exact moments'
+                groups.setdefault((anchor, field), []).append(item)
 
-        def grid(section):
+        # Paper repositories linked by the four thematic PDFs, in reading order.
+        themes = {
+            'information-at-the-cut': ('Information theory', '''channel-information-profiles
+                repair-prices skewness-distribution ame-verification compositional-recovery
+                skewness-k3 skewness-k3-five weighted-sphere-moments ame-lu css-local-equivalence
+                mds-css-transversal-groups'''),
+            'one-arithmetic-many-languages': ('Arithmetic geometry', '''sym5-fano-selmer
+                sym5-fano-heights conference-noise-metastability skewness-k3
+                chordal-conference-reconstruction clebsch-cubic-phase conference-cut-spectra
+                mds-css-transversal-groups sunset-monodromy/sunset-congruence.pdf skewness-distribution skewness-k3-five
+                frobenius-avoidance'''),
+            'research-programme': ('Across the portfolio', '''clebsch-rigidity/clebsch_rigidity.pdf
+                conference-noise-metastability skewness-k3 cubic-stabilization-m1/irrationality_after_one_stabilization.pdf
+                cubic-stabilization-irrationality sym5-griffiths-density compositional-recovery'''),
+            'clebsch-series': ('The Clebsch series', '''clebsch-passages clebsch-rigidity/clebsch_rigidity.pdf
+                clebsch-factorization q13-passant-code chordal-conference-reconstruction
+                icosahedral-cubic-pencil'''),
+        }
+
+        def paper_link(route):
+            return f'<a class="related-paper" href="{route}">{escape(paper_titles[route])}&nbsp;→</a>'
+
+        def grid(items, field=None):
             cards = []
-            for title, pdf, manuscript in self.sections[section]:
+            for title, pdf, manuscript in items:
                 _, src, desc = next(self.plates(title, pdf))
-                related = ''
-                if manuscript:
-                    related = f'<a class="related-paper" href="{papers[manuscript]}">Paper overview →</a>'
-                elif pdf == self.series['clebsch-series'][1]:
-                    related = '<a class="related-paper" href="subject/the-clebsch-and-conference-matrix-series/">Series overview →</a>'
+                if field:
+                    label = field
+                    related = paper_link(papers[manuscript])
                 else:
-                    assert section == thematic
-                cards.append(f'''<article><a href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
-<span>{escape(title)} ↗</span></a>{related}</article>''')
+                    label, repos = themes[pdf.split('/')[1]]
+                    links = []
+                    for repo in repos.split():
+                        routes = {r for path, r in papers.items() if path == f'../{repo}' or path.startswith(f'../{repo}/')}
+                        assert len(routes) == 1, (repo, routes)
+                        links.append(paper_link(routes.pop()))
+                    related = (links[0] + f'<details><summary>{len(links)-1} more papers</summary>'
+                               + ''.join(links[1:]) + '</details>')
+                    if pdf == self.series['clebsch-series'][1]:
+                        related += '<a class="series-link" href="subject/the-clebsch-and-conference-matrix-series/">Series overview →</a>'
+                cards.append(f'''<article><a class="guide-cover" href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
+<span>{escape(title)}&nbsp;↗</span></a><div class="guide-field">{escape(label)}</div>{related}</article>''')
             return '<div class="guide-grid">' + ''.join(cards) + '</div>'
 
-        jumps = ' · '.join(f'<a href="visual-guides/#field-{i}">{escape(subject)}</a>'
-                           for i, subject in enumerate(subjects, 1))
+        jumps = ''.join(f'<a href="visual-guides/#{anchor}">{escape(field)} <small>{len(items)}</small></a>'
+                        for (anchor, field), items in groups.items())
+        featured = self.sections[thematic]
+        total = sum(map(len, groups.values()))
         parts = [f'''<h1>Visual Guides</h1>
-<div class="actions"><a href="visual-guides/#thematic">Thematic ({n}) ↓</a>
+<div class="actions"><a href="visual-guides/#thematic">Thematic ({len(featured)}) ↓</a>
 <a href="visual-guides/#per-paper">Per Paper ({total}) ↓</a></div>
-<h2 id="thematic">Thematic</h2>{grid(thematic)}
-<h2 id="per-paper">Per Paper</h2><p class="guide-jumps">{jumps}</p>''']
-        for i, subject in enumerate(subjects, 1):
-            parts.append(f'<h3 class="guide-topic" id="field-{i}">{escape(subject)}</h3>{grid(subject)}')
+<nav class="guide-jumps" id="fields" aria-label="Browse guides by field">{jumps}</nav>
+<h2 id="thematic">Thematic</h2>{grid(featured)}
+<h2 id="per-paper">Per Paper</h2>''']
+        for (anchor, field), items in groups.items():
+            parts.append(f'<div class="guide-topic"><h3 id="{anchor}">{escape(field)}</h3>'
+                         f'<a href="visual-guides/#fields">All fields ↑</a></div>{grid(items, field)}')
         return ''.join(parts)

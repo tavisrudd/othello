@@ -163,7 +163,7 @@ assert not headlines, list(headlines)
 assert {v[3:] for v in atlas_routes.values()} | pending_routes == set(paper_titles)
 atlas_routes['ERG'] = '../ergodis/'
 assert atlas_routes == {k: p['url'] for k, p in atlas_data['papers'].items()}
-page('visual-guides', 'Visual Guides', library.index(papers))
+page('visual-guides', 'Visual Guides', library.index(papers, paper_titles))
 discover.generate(root, out, page, papers, paper_titles)
 rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
 page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>
