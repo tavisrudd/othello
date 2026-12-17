@@ -51,7 +51,14 @@ def article(dest):
         key = match[1]
         tex = text.replace(match[0],'').strip()
         n = labels[key]['number']
-        return mark(f'<div class="equation" id="{key}"><div>\\[{escape(tex)}\\]</div>'
+        # Only split independent top-level expressions. Never divide a
+        # matrix, a grouped formula or a pair of variable-size delimiters.
+        parts = tex.split(r'\qquad')
+        if any(r'\begin' in t or t.count('{')!=t.count('}') or
+               t.count(r'\left')!=t.count(r'\right') for t in parts):
+            parts = [tex]
+        spans = ''.join(f'<div>\\[{escape(t.strip())}\\]</div>' for t in parts if t.strip())
+        return mark(f'<div class="equation" id="{key}"><div class="expressions">{spans}</div>'
                     f'<a href="#{key}">({n})</a></div>')
 
     def align(m):

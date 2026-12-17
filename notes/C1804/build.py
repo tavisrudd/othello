@@ -41,6 +41,9 @@ for asset in ('reader.js','reader.css'):
 book = dest.parent / 'read'
 book.mkdir(exist_ok=True)
 article = manuscript.article(book).replace('@route/',reading)
+# The document base is the portfolio root. Keep native open-in-new-tab
+# navigation pointed at the manuscript even before the reader JS runs.
+article = article.replace('<a href="#',f'<a data-ref href="{reading}#')
 shell = (here/'desk.html').read_text().replace('@paper',route[:-6]).replace('@proof',route)
 shell = shell.replace('@article',article).replace('@companion',body)
 html = head.split('<body>')[0].replace('Proof · ', 'Read · ')

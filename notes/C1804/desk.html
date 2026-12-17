@@ -11,10 +11,14 @@
 </div>
 <button id="theme" aria-label="Switch colour theme">Carbon</button>
 </header>
+<aside id="peek" role="tooltip" hidden></aside>
 <div id="desk">
 <div id="manuscript" class="pane">
 <div class="tools">
-<select aria-label="Jump to a section" id="contents"></select>
+<div id="toc">
+<button id="contents" aria-expanded="false" aria-controls="sectionList" title="Table of contents"></button>
+<nav id="sectionList" aria-label="Table of contents" hidden></nav>
+</div>
 <a href="../conference-noise-metastability/main.pdf" id="paperPDF" target="_blank" rel="noopener">PDF ↗</a>
 </div>
 <article id="paperText" tabindex="0" aria-label="Manuscript">@article</article>

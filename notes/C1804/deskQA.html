@@ -11,8 +11,11 @@ onload=async()=>{
  result.bad=all('.katex-error').length;
  result.badtex=all('.katex-error').slice(0,3).map(x=>x.title.slice(0,145));
  result.pos=[q("#thm\\:bridge").getBoundingClientRect().y,p.getBoundingClientRect().y,q("#locate").textContent];result.header=[q('header').getBoundingClientRect().y,q('header').offsetHeight,d.body.scrollTop,w.scrollY];
- result.links=all('#paperText a[href^="#"]').length;
- result.missing=all('#paperText a[href^="#"]').filter(a=>!d.getElementById(a.hash.slice(1))).map(a=>a.hash).slice(0,5);
+ const original=new URL(frame.src);
+ test(w.location.pathname===original.pathname,'initial URL');
+ test(all('#paperText a[data-ref]').every(a=>a.pathname===original.pathname),'reference URLs');
+ result.links=all('#paperText a[data-ref]').length;
+ result.missing=all('#paperText a[data-ref]').filter(a=>!d.getElementById(a.hash.slice(1))).map(a=>a.hash).slice(0,5);
  result.refs=all('.bibliography li').length;
  result.duplicates=all('[id]').length-new Set(all('[id]').map(x=>x.id)).size;
  test(result.math>2800&&!result.bad,'math');
@@ -26,7 +29,31 @@ onload=async()=>{
   test(d.documentElement.scrollWidth<=width,'width '+width);
   result['width'+width]=[p.clientWidth,p.scrollWidth,c.clientWidth,c.scrollWidth];
   test(p.clientWidth===p.scrollWidth&&c.clientWidth===c.scrollWidth,'pane overflow');
-  const jump=k=>{q('#contents').value=k;q('#contents').dispatchEvent(new w.Event('change'))};
+  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const mouse=(target,type)=>target.dispatchEvent(new w.PointerEvent(type,{bubbles:true,pointerType:'mouse'}));
+  const toc=q('#toc'),menu=q('#sectionList');
+  test(!menu.getClientRects().length,'toc initially closed');
+  for(const key of ['eq:weight','eq:quartic']){
+    const el=d.getElementById(key);
+    test(![...el.querySelectorAll('.katex-display')].some(x=>x.scrollWidth>x.clientWidth+1),'equation '+key+' '+width);
+  }
+  test(!all('#paperText .katex-display').some(x=>w.getComputedStyle(x).overflowY==='auto'),'vertical scrollbars');
+  test(w.getComputedStyle(q('figcaption .katex')).marginRight==='0px','caption spacing');
+  if(width>1000&&w.matchMedia('(pointer:fine) and (hover:hover)').matches){
+    mouse(toc,'pointerenter');await pause(180);
+    test(menu.offsetHeight>0&&menu.scrollWidth<=menu.clientWidth,'hover toc');
+    mouse(toc,'pointerleave');await pause(250);test(!menu.hidden,'grace period');
+    mouse(toc,'pointerenter');await pause(400);test(!menu.hidden,'reentry');
+    mouse(toc,'pointerleave');await pause(600);test(menu.hidden,'dismiss');
+    const ref=q('a[href$="#eq:defect"]:not(.equation a)');
+    ref.scrollIntoView();await pause(150);
+    mouse(ref,'pointerover');await pause(350);result.peek=[ref.outerHTML.slice(0,45),q('#peek').hidden,q('#peek').textContent.slice(0,40),menu.hidden];
+    test(!q('#peek').hidden&&q('#peek .katex')&&q('#peek').textContent.includes('Equation (3)'),'eq preview');
+    mouse(ref,'pointerout');await pause(300);
+    test(q('#peek').hidden,'close preview');
+    result.hover=true;
+  }
+  const jump=k=>{q('#contents').click();test(q('#sectionList').offsetHeight>0,'toc');all('#sectionList a').find(a=>a.hash==='#'+k).click();test(q('#sectionList').hidden,'toc close')};
   jump('sec:geometry');await delay();
   test(q('#locate').textContent.includes('2.1'),'graph');
   q('#lock').click();jump('sec:bridge');await delay();
@@ -35,7 +62,7 @@ onload=async()=>{
   test(q('#locate').textContent.includes('3.1'),'unpin');
   q('button[data-pane=lean]').click();
   test(q('#formal').offsetWidth>0&&q('#status').textContent.includes('fragment'),'lean');
-  q('#proof-thm\\:bridge a[href="#bib-halmos"]').click();
+  q('#proof-thm\\:bridge a[href$="#bib-halmos"]').click();
   test(q('#citation').textContent.includes('Halmos'),'cite');
   q('#citation button').click();
   q('#map a[href$="node/thm:graph"]').click();await delay();
@@ -47,6 +74,15 @@ onload=async()=>{
   for(const kind of ['paper','notes','stack']){q('button[data-layout='+kind+']').click();test(q('#desk').dataset.layout===kind,'layout')}
   q('#theme').click();
  }
+ q('#contents').click();
+ q('#sectionList a[href$="#sec:geometry"]').click();
+ q('#thm\\:graph h3 a').click();
+ test(w.location.pathname===original.pathname&&w.location.hash==='#thm:graph','changed URL');
+ const reloaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+ w.location.reload();await reloaded;await w.document.fonts.ready;await delay();
+ test(w.location.pathname===original.pathname&&w.location.hash==='#thm:graph'&&
+   w.document.getElementById('locate')?.textContent.includes('2.1'),'reload');
+ result.reloaded=w.location.pathname.endsWith('/read/');
  }catch(e){errors.push(String(e),e.stack?.slice(0,180))}
  document.body.innerText=JSON.stringify([result,errors.slice(0,8)]);
 }

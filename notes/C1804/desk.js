@@ -69,7 +69,9 @@ function jumpPaper(id){
   if(!target||!paper.contains(target))return;
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
   scrollToElement(paper,target);
-  history.replaceState(null,'','#'+id);
+  const address=new URL(location.href);
+  address.hash=id;
+  history.replaceState(null,'',address);
   follow();
 }
 function pane(which){
@@ -105,7 +107,7 @@ function follow(){
   const top=paper.getBoundingClientRect().top+Math.min(125,paper.clientHeight*.29);
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
-  $('contents').value=h.id;
+  activeSection(h);
   if(pinned||mode==='ref')return;
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
@@ -120,15 +122,19 @@ paper.onscroll=()=>{
   if(pending)return;
   pending=true;requestAnimationFrame(()=>{pending=false;follow()});
 };
-function showReference(id){
-  const target=$(id);
-  if(!target||!paper.contains(target))return;
-  reference=id;
-  const box=$('citation'), copy=element('div','','citation-copy');
+function excerpt(target){
+  const id=target.id, copy=element('div','','citation-copy');
   const group=target.matches('h1,h2')?target.nextElementSibling:target;
   copy.append(...[...group.childNodes].map(el=>el.cloneNode(true)));
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
   const heading=target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
+  return {copy,heading};
+}
+function showReference(id){
+  const target=$(id);
+  if(!target||!paper.contains(target))return;
+  reference=id;
+  const box=$('citation'), {copy,heading}=excerpt(target);
   const go=element('button','Go to passage →');
   go.onclick=()=>{pane(restoreMode);jumpPaper(id)};
   const back=element('button','← Back to companion');
@@ -167,13 +173,115 @@ for(const el of paper.querySelectorAll('.statement')){
   row.append(proof);
   el.append(row);
 }
-for(const h of headings)$('contents').add(new Option(h.id==='paper-start'?'Title & abstract':h.textContent,h.id));
-$('contents').onchange=()=>{if(mode==='ref')pane(restoreMode);jumpPaper($('contents').value)};
+const toc=$('toc'),contents=$('contents'),menu=$('sectionList'),peek=$('peek');
+const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+let closeTimer,hoverTimer,previewTimer,previewLink;
+function closeMenu(){
+  clearTimeout(hoverTimer);clearTimeout(closeTimer);
+  menu.hidden=true;
+  contents.setAttribute('aria-expanded','false');
+}
+function openMenu(){
+  clearTimeout(closeTimer);clearTimeout(hoverTimer);hidePreview();
+  menu.hidden=false;
+  contents.setAttribute('aria-expanded','true');
+  const selected=menu.querySelector('[aria-current]');
+  if(selected)menu.scrollTop=selected.offsetTop-menu.clientHeight/3;
+}
+for(const heading of headings){
+  const link=jump(heading.id,heading.id==='paper-start'?'Title & abstract':heading.textContent);
+  link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();e.stopPropagation();closeMenu();
+    if(mode==='ref')pane(restoreMode);
+    contents.focus({preventScroll:true});
+    jumpPaper(heading.id);
+  };
+  menu.append(link);
+}
+function activeSection(h){
+  if(contents.dataset.key===h.id)return;
+  contents.dataset.key=h.id;
+  for(const link of menu.children){
+    if(link.hash.slice(1)===h.id){
+      link.setAttribute('aria-current','location');
+      contents.textContent=link.textContent;
+    }else link.removeAttribute('aria-current');
+  }
+}
+toc.onpointerenter=e=>{
+  clearTimeout(closeTimer);
+  if(mouse.matches&&e.pointerType==='mouse'&&menu.hidden)hoverTimer=setTimeout(openMenu,120);
+};
+toc.onpointerleave=e=>{
+  clearTimeout(hoverTimer);
+  if(e.pointerType==='mouse'&&!menu.contains(document.activeElement))closeTimer=setTimeout(closeMenu,550);
+};
+contents.onclick=()=>menu.hidden?openMenu():closeMenu();
+toc.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(menu.hidden)openMenu();
+  const links=[...menu.children],i=links.indexOf(document.activeElement);
+  const next=e.key==='Home'?links[0]:e.key==='End'?links.at(-1):i<0?menu.querySelector('[aria-current]'):links[(i+(e.key==='ArrowDown'?1:-1)+links.length)%links.length];
+  next?.focus();
+};
+toc.onfocusout=e=>{if(!toc.contains(e.relatedTarget))closeMenu()};
+document.addEventListener('pointerdown',e=>{
+  if(!toc.contains(e.target))closeMenu();
+  if(!peek.contains(e.target))hidePreview();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  hidePreview();
+  if(!menu.hidden){closeMenu();contents.focus({preventScroll:true})}
+});
+function hidePreview(){
+  clearTimeout(previewTimer);
+  previewLink?.removeAttribute('aria-describedby');
+  previewLink=null;
+  peek.hidden=true;
+}
+function preview(link){
+  const target=$(link.hash.slice(1));
+  if(!target||!paper.contains(target)||target.contains(link)||!menu.hidden)return;
+  hidePreview();
+  const {copy,heading}=excerpt(target);
+  copy.inert=true;
+  const label=target.classList.contains('equation')?'Equation '+target.lastElementChild.textContent:heading;
+  peek.replaceChildren(element('small',label),copy);
+  peek.hidden=false;peek.scrollTop=0;
+  const r=link.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
+  peek.style.left=Math.max(10,Math.min(r.left-22,innerWidth-w-10))+'px';
+  peek.style.top=(r.bottom+h+18<innerHeight?r.bottom+8:Math.max(10,r.top-h-8))+'px';
+  link.setAttribute('aria-describedby','peek');
+  previewLink=link;
+}
+paper.addEventListener('pointerover',e=>{
+  if(!mouse.matches||e.pointerType!=='mouse')return;
+  const link=e.target.closest('a[data-ref]');
+  if(!link||link===previewLink)return;
+  clearTimeout(previewTimer);
+  previewTimer=setTimeout(()=>preview(link),170);
+});
+function leavePreview(){
+  clearTimeout(previewTimer);
+  previewTimer=setTimeout(hidePreview,240);
+}
+paper.addEventListener('pointerout',e=>{if(e.target.closest('a[data-ref]'))leavePreview()});
+peek.onpointerenter=()=>clearTimeout(previewTimer);
+peek.onpointerleave=leavePreview;
+paper.addEventListener('focusin',e=>{
+  if(e.target.matches('a[data-ref]:focus-visible')&&mouse.matches)preview(e.target);
+});
+paper.addEventListener('focusout',hidePreview);
+paper.addEventListener('scroll',hidePreview,true);
+window.addEventListener('resize',hidePreview);
 function binding(e){
   const link=e.target.closest('a');
   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  const href=link.getAttribute('href');
-  if(!href.startsWith('#')&&!href.startsWith(location.pathname+'#'))return;
+  hidePreview();
+  if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
   if($(id)&&paper.contains($(id))){
