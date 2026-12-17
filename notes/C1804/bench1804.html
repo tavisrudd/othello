@@ -1,0 +1,13 @@
+<style>iframe{border:0}</style><iframe width="1400" height="900"></iframe><script>
+const f=document.querySelector('iframe');
+f.onload=()=>{
+ const w=f.contentWindow,d=w.document;
+ const pane=d.getElementById('paperText');
+ if(!pane)return;
+ const target=d.getElementById(location.hash==='#start'?'paper-start':location.hash.slice(1));
+ const y=target.getBoundingClientRect().top;
+ const time=w.performance.now(),n=w.performance.getEntriesByType('navigation')[0];
+ document.body.textContent=JSON.stringify({hash:location.hash,ms:Math.round(time),dom:Math.round(n.domInteractive),y:Math.round(y),typeset:pane.querySelectorAll('.katex').length,errors:pane.querySelectorAll('.katex-error').length});
+};
+f.src='math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/read/'+(location.hash==='#start'?'':location.hash);
+</script>

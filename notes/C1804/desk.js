@@ -68,6 +68,7 @@ function jumpPaper(id){
   const target=$(id);
   if(!target||!paper.contains(target))return;
   if(desk.dataset.layout==='notes')layout(small.matches?'stack':'side');
+  typesetAround(target);
   scrollToElement(paper,target);
   const address=new URL(location.href);
   address.hash=id;
@@ -125,6 +126,7 @@ paper.onscroll=()=>{
 function excerpt(target){
   const id=target.id, copy=element('div','','citation-copy');
   const group=target.matches('h1,h2')?target.nextElementSibling:target;
+  typeset([paragraphBlock(group)]);
   copy.append(...[...group.childNodes].map(el=>el.cloneNode(true)));
   for(const el of copy.querySelectorAll('[id]'))el.removeAttribute('id');
   const heading=target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
@@ -251,47 +253,42 @@ symbols.forEach((entry,i)=>{
 });
 const symbolSelector='[data-symbol]';
 const rawMath=new Map();
-function markNotation(){
-  let section;
-  for(const block of paper.children){
-    if(block.matches('h2'))section=block.id;
-    if(block.matches('script'))continue;
-    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
-    for(let node;node=walker.nextNode();){
-      if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
-      const scope=new Map(definitions.get(section));
-      const ancestors=[];
-      for(let el=node.parentElement;el!==paper;el=el.parentElement)ancestors.unshift(el);
-      for(const el of ancestors){
-        for(const [form,i] of definitions.get(el.id)||[])scope.set(form,i);
-      }
-      if(!scope.size)continue;
-      const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
-      function decorate(source){
-        let tex='';
-        for(let i=0;i<source.length;){
-          const rest=source.slice(i);
-          const form=forms.find(f=>{
-            if(!rest.startsWith(f)||source[i-1]==='_')return false;
-            const after=rest[f.length]||'';
-            return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
-          });
-          if(form){
-            const id=scope.get(form);
-            tex+='\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}';
-            i+=form.length;
-          }else{
-            // Skip whole control words and prose, including TeX operator names.
-            const token=rest.match(/^\\(?:text|operatorname|mathrm)\{[^{}]*\}|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
-            tex+=token;i+=token.length;
-          }
-        }
-        if(tex!==source)rawMath.set(tex,source);
-        return tex;
-      }
-      node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
-        (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
+function markNotation(block,section){
+  const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
+  for(let node;node=walker.nextNode();){
+    if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
+    const scope=new Map(definitions.get(section));
+    const ancestors=[];
+    for(let el=node.parentElement;el!==paper;el=el.parentElement)ancestors.unshift(el);
+    for(const el of ancestors){
+      for(const [form,i] of definitions.get(el.id)||[])scope.set(form,i);
     }
+    if(!scope.size)continue;
+    const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
+    function decorate(source){
+      let tex='';
+      for(let i=0;i<source.length;){
+        const rest=source.slice(i);
+        const form=forms.find(f=>{
+          if(!rest.startsWith(f)||source[i-1]==='_')return false;
+          const after=rest[f.length]||'';
+          return after!=='_'&&!(/[a-zA-Z]$/.test(f)&&/[a-zA-Z]/.test(after));
+        });
+        if(form){
+          const id=scope.get(form);
+          tex+='\\htmlData{symbol='+id+',form='+symbols[id].forms.indexOf(form)+'}{'+form+'}';
+          i+=form.length;
+        }else{
+          // Skip whole control words and prose, including TeX operator names.
+          const token=rest.match(/^\\(?:text|operatorname|mathrm)\{[^{}]*\}|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
+          tex+=token;i+=token.length;
+        }
+      }
+      if(tex!==source)rawMath.set(tex,source);
+      return tex;
+    }
+    node.data=node.data.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,
+      (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
   }
 }
 function definitionBox(target){
@@ -429,6 +426,70 @@ function highlight(p){
 connect('thm:graph',0,'Energy along the circle','phaseEnergy_quadratureCircle');
 connect('thm:graph',1,'The rectangle argument','rectangleGroundState_onCircle');
 connect('thm:bridge',0,'Squared coupling identity','switchedCoupling_cos_two_mul_sq');
+// Use the paper's existing paragraphs, figures and proof blocks as units.
+// This keeps all prose and anchors available to browser search on first paint.
+const blocks=[...paper.children].filter(el=>!el.matches('script'));
+const sections=new Map();
+let section,observer;
+for(const block of blocks){
+  if(block.matches('h2'))section=block.id;
+  sections.set(block,section);
+}
+const ready=new WeakSet(), runs=[];
+function paragraphBlock(el){
+  while(el&&el.parentElement!==paper)el=el.parentElement;
+  return el;
+}
+function renderBlock(block){
+  markNotation(block,sections.get(block));
+  renderMathInElement(block,{macros,throwOnError:false,strict:false,
+    trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
+      /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
+      !!symbols[ctx.attributes['data-symbol']]?.forms[ctx.attributes['data-form']]});
+  // Preserve the author's TeX when readers copy a formula.
+  for(const el of block.querySelectorAll('annotation[encoding="application/x-tex"]')){
+    const original=rawMath.get(el.textContent);
+    if(original)el.textContent=original;
+  }
+  rawMath.clear();
+  for(const el of block.querySelectorAll(symbolSelector)){
+    el.setAttribute('aria-label',symbols[el.dataset.symbol].title);
+  }
+}
+function fit(ranges=runs){
+  const limits=ranges.map(({el})=>el.parentElement.clientWidth || el.closest('[data-for],li,figure')?.clientWidth);
+  ranges.forEach(({el,width},i)=>el.classList.toggle('wide-inline',width+6>limits[i]));
+}
+function typeset(requested){
+  const batch=requested.filter(el=>el&&!ready.has(el));
+  if(!batch.length)return;
+  // Anchor the first visible paragraph when math above it changes height.
+  const top=paper.getBoundingClientRect().top;
+  let anchor,offset;
+  if(paper.scrollTop&&batch.some(el=>el.getBoundingClientRect().top<top)){
+    anchor=blocks.find(el=>el.getBoundingClientRect().bottom>top);
+    offset=anchor?.getBoundingClientRect().top;
+  }
+  const from=runs.length;
+  for(const block of batch){
+    observer?.unobserve(block);
+    ready.add(block);
+    renderBlock(block);
+  }
+  // Batch DOM measurements after all writes, never between formula renders.
+  for(const block of batch){
+    for(const el of block.querySelectorAll('.math.inline')){
+      const width=Math.max(...[...el.querySelectorAll('.katex-html>.base')].map(b=>b.offsetWidth));
+      if(width>140)runs.push({el,width});
+    }
+  }
+  fit(runs.slice(from));
+  if(anchor)paper.scrollTop+=anchor.getBoundingClientRect().top-offset;
+}
+function typesetAround(target){
+  const idx=blocks.indexOf(paragraphBlock(target));
+  if(idx>=0)typeset(blocks.slice(Math.max(0,idx-2),idx+8));
+}
 const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
 window.addEventListener('hashchange',start);
 select('thm:graph','visual');
@@ -437,34 +498,21 @@ document.addEventListener('DOMContentLoaded',()=>{
     const lead=heading.nextElementSibling;
     if(lead?.tagName==='P')lead.prepend(heading,' ');
   }
-  markNotation();
-  renderMathInElement(paper,{macros,throwOnError:false,strict:false,
-    trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
-      /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
-      !!symbols[ctx.attributes['data-symbol']]?.forms[ctx.attributes['data-form']]});
-  // Preserve the author's TeX when readers copy a formula.
-  for(const el of paper.querySelectorAll('annotation[encoding="application/x-tex"]')){
-    const original=rawMath.get(el.textContent);
-    if(original)el.textContent=original;
-  }
-  rawMath.clear();
-  for(const el of paper.querySelectorAll(symbolSelector)){
-    el.setAttribute('aria-label',symbols[el.dataset.symbol].title);
-  }
   renderMathInElement($('text'),{throwOnError:false});
   start();
+  const landing=paper.scrollTop;
   document.fonts.ready.then(()=>{
-    // Only unbreakable runs wider than the available line need local scrolling.
-    const runs=[...paper.querySelectorAll('.math.inline')].map(el=>({
-      el,width:Math.max(...[...el.querySelectorAll('.katex-html>.base')].map(b=>b.offsetWidth))
-    })).filter(item=>item.width>140);
-    function fit(){
-      const limits=runs.map(({el})=>el.parentElement.clientWidth || el.closest('[data-for],li,figure')?.clientWidth);
-      runs.forEach(({el,width},i)=>el.classList.toggle('wide-inline',width+6>limits[i]));
-    }
     fit();
-    new ResizeObserver(fit).observe(paper);
-    start();
+    if(Math.abs(paper.scrollTop-landing)<2)start();
+    let width=paper.clientWidth;
+    new ResizeObserver(()=>{
+      if(width!==paper.clientWidth){width=paper.clientWidth;fit()}
+    }).observe(paper);
+    observer=new IntersectionObserver(entries=>{
+      typeset(entries.filter(e=>e.isIntersecting).map(e=>e.target));
+    },{root:paper,rootMargin:'900px 0px'});
+    for(const block of blocks)if(!ready.has(block))observer.observe(block);
   });
 });
+window.addEventListener('beforeprint',()=>typeset(blocks));
 })();

@@ -7,6 +7,27 @@ onload=async()=>{
  try{
  await d.fonts.ready;await delay();
  const p=q('#paperText'),c=q('#compScroll'),bar=q('#divider');
+ result.initial=all('#paperText .katex').length;
+ test(result.initial>0&&result.initial<350,'initial work');
+ const visible=el=>{const r=el.getBoundingClientRect(),box=p.getBoundingClientRect();return r.top>=box.top&&r.top<box.bottom};
+ const bridge=d.getElementById('thm:bridge');
+ test(visible(bridge)&&bridge.querySelector('.katex'),'initial destination');
+ const visit=id=>{q('#contents').click();all('#sectionList a').find(a=>a.hash==='#'+id).click()};
+ visit('sec:six');await delay();
+ test(visible(d.getElementById('sec:six'))&&q('#paperText [aria-label="Hessian at a saddle"]'),'on demand jump');
+ const remote=d.getElementById('eq:model');
+ const link=d.getElementById('sec:six').nextElementSibling.nextElementSibling.querySelector('a[href$="#eq:model"]');
+ link.click();await delay();
+ test(q('#citation .katex')&&remote.querySelector('.katex')&&visible(d.getElementById('sec:six')),'remote equation');
+ q('#citation button').click();
+ if(w.matchMedia('(hover:hover)').matches){
+   const later=d.getElementById('eq:six-field');
+   later.scrollIntoView();await delay();await delay();
+   test(later.querySelector('.katex')&&visible(later),'scroll to appendix');
+ }
+ w.location.hash='thm:bridge';await delay();
+ // Exercise every remaining block, including those outside the viewport.
+ w.dispatchEvent(new w.Event('beforeprint'));await delay();
  const definitions=JSON.parse(q('#notation').textContent);
  const symbols=all('#paperText [data-symbol]');
  result.notation=[definitions.length,symbols.length];
