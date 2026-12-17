@@ -43,7 +43,7 @@
  {\end{tikzpicture}\par\vspace{7pt}\raggedright}
 \tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
  other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
-\hypersetup{pdftitle={How can one more job leave more room?},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to When Adaptation Saves Lists in Two-Resource Allocation},pdflang={en}}
+\hypersetup{pdftitle={Adaptive search in two-resource allocation},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to When Adaptation Saves Lists in Two-Resource Allocation},pdflang={en}}
 \newcommand{\yes}[2]{\fill[blue] (#1,#2) circle(3pt);}
 \newcommand{\noo}[2]{\draw[red,line width=1.4pt] (#1,#2) ++(-2.6pt,-2.6pt)--++(5.2pt,5.2pt) (#1,#2) ++(-2.6pt,2.6pt)--++(5.2pt,-5.2pt);}
 \newcommand{\lattice}{
@@ -66,9 +66,9 @@
 \mono{VISUAL GUIDE / TWO-RESOURCE ALLOCATION}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How can one more job\\leave more room?\par}
+{\sizeat{36}{40}Adaptive search in\\two-resource allocation\par}
 \vspace{15pt}
-{\sizeat{15}{19}A visual guide to adaptive search\par}
+{\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
 {\sizeat{13}{16}When Adaptation Saves Lists\\in Two-Resource Allocation\par}
 \vspace{11pt}
@@ -92,7 +92,7 @@
 \vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in three plates}
 
-\plate{1}{THE BOUNDARY}{Which loads leave enough for the task?}
+\plate{1}{THE BOUNDARY}{Each success or failure settles a whole range of loads}
 {Each resource has six units. A dot means the task can still finish after the jobs take $(x,y)$. A cross means it cannot.}
 \begin{panel}
 \sub{Start on a diagonal}{exact example}
@@ -158,7 +158,7 @@ Here the hidden rule is $x+y\le5$. The four tests settle six cells. But the obse
 \node[blue] at (2.38,2.32){$#2$};
 \fi
 \end{fig}}
-\plate{2}{THE TURN}{Use the smaller option we offered at the start}{A menu offers alternatives. Take one or skip the job. Each ordinary choice pays one. A high choice pays $1+\tfrac12$.}
+\plate{2}{THE TURN}{Adding a job can reduce the load on the second resource}{A menu offers alternatives. Take one or skip the job. Each ordinary choice pays one. A high choice pays $1+\tfrac12$.}
 \begin{panel}
 \sub{Take the new high option}{exact example}
 Start a fresh list for the right rectangle. The first job $A$ offers $(1,0)$ or a high $(4,1)$. The next job $U$ offers only $(1,0)$. We have seen $(5,1)$ fail. Append $B$, offering $(1,0)$ or a high $(3,0)$.
@@ -182,7 +182,7 @@ In a longer walk the same test works when all bonuses together are at most one a
 \end{panel}
 \takeaway{A residual above one can only come from success at the new load.}
 
-\plate{3}{FRESH STARTS}{What is an answer worth?}
+\plate{3}{FRESH STARTS}{The advantage of adaptive lists can grow without bound}
 {Count the lists we start. On each list we may append as many jobs as we like. The reward levels are $1,1+1/q,1+2/q,\ldots$ for an integer $q\ge1$.}
 \begin{panel}
 \sub{Fix every offer in advance}{local argument}
