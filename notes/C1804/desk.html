@@ -1,0 +1,34 @@
+<body class="book">
+<header class="bookbar">
+<a class="brand" aria-label="Hard Problems over Hidden Structure" href="./"><span>Hard Problems</span><em>Hidden Structure</em></a>
+<a class="overview" href="@paper">← Noise Chooses Six States</a>
+<div class="layouts" aria-label="Reading layout">
+<button data-layout="side" title="Side by side">Side by side</button>
+<button data-layout="stack" title="One pane above the other">Stacked</button>
+<button id="swap" title="Swap manuscript and companion">Swap</button>
+<button data-layout="paper">Paper only</button>
+<button data-layout="notes">Companion only</button>
+</div>
+<button id="theme" aria-label="Switch colour theme">Carbon</button>
+</header>
+<div id="desk">
+<div id="manuscript" class="pane">
+<div class="tools">
+<select aria-label="Jump to a section" id="contents"></select>
+<a href="../conference-noise-metastability/main.pdf" id="paperPDF" target="_blank" rel="noopener">PDF ↗</a>
+</div>
+<article id="paperText" tabindex="0" aria-label="Manuscript">@article</article>
+</div>
+<div id="divider" tabindex="0" role="separator" aria-label="Resize panes" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50"></div>
+<aside class="pane" id="companion" aria-label="Proof companion">
+<div class="tools">
+<button data-pane="visual">Visual</button><button data-pane="lean">Lean</button><button data-pane="links">Connections</button><button data-pane="ref">Reference</button>
+<button id="lock" aria-pressed="false" title="Keep this result in view while scrolling the paper">Pin</button>
+</div>
+<div id="compScroll" tabindex="0">
+<div class="current"><button id="locate"></button><a href="@proof" id="fullProof">Explorer ↗</a></div>
+<div id="citation"></div>
+@companion
+</div>
+</aside>
+</div>

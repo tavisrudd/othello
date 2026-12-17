@@ -280,9 +280,11 @@ function route(){
 }
 $('query').oninput=index;
 $('term').oninput=terms;
-window.addEventListener('hashchange',route);
-$('reader').addEventListener('click',e=>{
-  const link=e.target.closest('a');
-  if(link?.href===location.href){e.preventDefault();route()}
-});
-route();
+if(!$('desk')){
+  window.addEventListener('hashchange',route);
+  $('reader').addEventListener('click',e=>{
+    const link=e.target.closest('a');
+    if(link?.href===location.href){e.preventDefault();route()}
+  });
+  route();
+}

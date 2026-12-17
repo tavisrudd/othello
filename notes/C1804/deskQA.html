@@ -1,0 +1,53 @@
+<meta charset="utf-8"><iframe width="375" height="840" src="math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/read/#thm:bridge"></iframe>
+<script>
+onload=async()=>{
+ const frame=document.querySelector('iframe'),w=frame.contentWindow,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
+ const errors=[],delay=()=>new Promise(r=>setTimeout(r,80)),test=(ok,msg)=>{if(!ok)errors.push(msg)};
+ const result={};
+ try{
+ await d.fonts.ready;await delay();
+ const p=q('#paperText'),c=q('#compScroll'),bar=q('#divider');
+ result.math=all('#paperText .katex').length;
+ result.bad=all('.katex-error').length;
+ result.badtex=all('.katex-error').slice(0,3).map(x=>x.title.slice(0,145));
+ result.pos=[q("#thm\\:bridge").getBoundingClientRect().y,p.getBoundingClientRect().y,q("#locate").textContent];result.header=[q('header').getBoundingClientRect().y,q('header').offsetHeight,d.body.scrollTop,w.scrollY];
+ result.links=all('#paperText a[href^="#"]').length;
+ result.missing=all('#paperText a[href^="#"]').filter(a=>!d.getElementById(a.hash.slice(1))).map(a=>a.hash).slice(0,5);
+ result.refs=all('.bibliography li').length;
+ result.duplicates=all('[id]').length-new Set(all('[id]').map(x=>x.id)).size;
+ test(result.math>2800&&!result.bad,'math');
+ test(result.header[0]===0&&Math.abs(result.pos[0]-result.pos[1]-20)<2,'landing');
+ test(result.links>500&&!result.missing.length&&!result.duplicates,'targets');
+ test(result.refs===56&&all('#paperText .statement').length===28&&all('#paperText .written').length===28,'inventory');
+ test(all('#paperText img').length===5&&all('#paperText table').length===1,'floats');
+ for(const width of [375,1330]){
+  frame.width=width;await delay();
+  q(width<700?"button[data-layout=stack]":"button[data-layout=side]").click();
+  test(d.documentElement.scrollWidth<=width,'width '+width);
+  result['width'+width]=[p.clientWidth,p.scrollWidth,c.clientWidth,c.scrollWidth];
+  test(p.clientWidth===p.scrollWidth&&c.clientWidth===c.scrollWidth,'pane overflow');
+  const jump=k=>{q('#contents').value=k;q('#contents').dispatchEvent(new w.Event('change'))};
+  jump('sec:geometry');await delay();
+  test(q('#locate').textContent.includes('2.1'),'graph');
+  q('#lock').click();jump('sec:bridge');await delay();
+  test(q('#locate').textContent.includes('2.1'),'pin');
+  q('#lock').click();await delay();
+  test(q('#locate').textContent.includes('3.1'),'unpin');
+  q('button[data-pane=lean]').click();
+  test(q('#formal').offsetWidth>0&&q('#status').textContent.includes('fragment'),'lean');
+  q('#proof-thm\\:bridge a[href="#bib-halmos"]').click();
+  test(q('#citation').textContent.includes('Halmos'),'cite');
+  q('#citation button').click();
+  q('#map a[href$="node/thm:graph"]').click();await delay();
+  test(q('#locate').textContent.includes('2.1'),'back');
+  q('[data-pane=visual]').click();q('#middle').click();test(q('#pair').textContent.includes('45'),'figure');
+  all('.lean-step')[1].click();await delay();
+  test(q('#signature .lean-name').textContent==='rectangleGroundState_onCircle'&&!!q('p.focused'),'passage');
+  q('#swap').click();bar.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown'}));q('#swap').click();
+  for(const kind of ['paper','notes','stack']){q('button[data-layout='+kind+']').click();test(q('#desk').dataset.layout===kind,'layout')}
+  q('#theme').click();
+ }
+ }catch(e){errors.push(String(e),e.stack?.slice(0,180))}
+ document.body.innerText=JSON.stringify([result,errors.slice(0,8)]);
+}
+</script>
