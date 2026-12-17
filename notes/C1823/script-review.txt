@@ -1,4 +1,4 @@
-PARAGRAPH REVIEW  ·  Two hard problems, one pentad
+PARAGRAPH REVIEW  ·  Two hard problems, one fool?
 17 December 2026
 
 I read the script in sequence, assuming projective geometry and number
@@ -7,13 +7,15 @@ Each note records what the reader needs at that point or what changed.
 
 Opening
 
-01a  Start the clock in June. “Same set” prevents a two-colour reading.
-01b  Keep the guess in the past tense. November settled it. Predicting
-     a new winner is the question that has survived months of work.
-01c  Name the second quest and its duration immediately. Dimension two
-     is enough to follow the stakes before learning any cohomology.
-01d  Pay off the unfamiliar word in the title. The shared feature is
-     a rotation. The two searches do not literally use the same points.
+01a  Let the reader play before naming the subject.
+01b  Ask who can force a win. This gives combinatorial game theory
+     a recognizable question before introducing our own guess.
+01c  The title’s joke lands here. We spent months proving ourselves
+     wrong. Predicting the winner on a new board is still hard.
+01d  Give number theory equal billing. The gap between two and at
+     least two tells the reader exactly what we’re trying to close.
+01e  Delay the name of the pattern until we can show it on page 6.
+     The opening now promises a discovery without requiring vocabulary.
 
 02a  Give “you” the second move throughout. One successful escape would
      ruin this opening, even if it did nothing for other openings.
@@ -49,7 +51,7 @@ I. The game
      about 852 billion openings made on page 3.
 06b  Say who chooses fifth and sixth. The reversal on page 7 depends
      on which player needs one good move and which must cover all moves.
-06c  Explain why we hoped symmetry would help the second player.
+06c  Name the regular pentad when it first helps the second player.
      A fixed reply gets no extra copies.
 06d  Save the five labels for the return on page 15. Show why the
      first player can impose the pentad regardless of the fourth move.

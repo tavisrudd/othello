@@ -1,8 +1,6 @@
-TWO HARD PROBLEMS, ONE PENTAD
+TWO HARD PROBLEMS, ONE FOOL?
 The projective cap game and the Bloch–Kato rank conjecture
 Tavis Rudd · December 2026
-Working draft · The game results and the search for an upper bound
-at 29 are unpublished.
 
 01   A game we made up
 
@@ -10,21 +8,26 @@ at 29 are unpublished.
 plane. We take turns adding one point at a time to the same set. No
 three points may lie on a line. Whoever makes the last legal move wins.
 
-01b  We thought the second player could always win on odd board sizes.
-We spent months trying to prove it. In November we found a way for the
-first player to win on a board of size 31. After all that work and
-computer time, predicting who wins on the next board still feels
-impossible.
+01b  Which of us can force a win, no matter how well the other plays?
+That’s the kind of question combinatorial game theory tackles. We
+thought the second player could always win on odd board sizes. We
+spent months trying to prove it.
 
-01c  For the past few weeks we’ve been working just as hard on a case
-of the Bloch–Kato conjecture. This time we’re trying to prove that a
-vector space attached to an elliptic curve has dimension two. It’s
-starting to feel like the game. We keep cutting down the search by
-enormous factors, and what’s left still feels infinite.
+01c  In November we found a way for the first player to win on a board
+of size 31. We’d settled our conjecture, and we’d been wrong. After all
+those months of work and computer time, predicting who wins on the next
+board still feels impossible.
 
-01d  Then we recognized an old friend from the game, a set of five
-points that a single rotation cycles through. We call it a regular
-pentad.
+01d  A few weeks ago we took on a case of the Bloch–Kato conjecture
+in number theory. It predicts that two very different ways of studying
+an elliptic curve should give us the same number. For our curve one
+way gives us two. The other gives us at least two. We’ve been working
+hard for weeks on those two words, “at least”.
+
+01e  It’s starting to feel like the game. We find a way to skip almost
+the entire search. We work out how much is left. It still feels
+infinite. Then, in the middle of this second search, we spotted a
+pattern we knew from the game.
 
 
 02   How much can one last possibility matter?
@@ -40,9 +43,10 @@ that those 23 really worked, our computer had to follow the game to
 the end from nearly two million positions further down the tree,
 counting repeats.
 
-02c  On the elliptic curve side we’ve found two independent elements
-of our space. Could there be a third? To rule that out, we’ve been
-looking for equations that put a ceiling on the dimension.
+02c  Where does that “at least” come from? The second way of studying
+our curve asks for the dimension of a vector space. We’ve found two
+independent elements in it. Could there be a third? To rule that out,
+we’ve been looking for equations that put a ceiling on the dimension.
 
 02d  We can arrange for the numbers in an equation to behave just as
 we want at one prime. Then another prime spoils it. In the game we
@@ -119,10 +123,10 @@ That gives me (q − 2)(q − 3) choices. To prove our conjecture you’d need
 a winning sixth move against every one. To beat you I need just one
 fifth move you can’t answer.
 
-06c  This is where the pentad came in. We chose five points on a conic
-that a projectivity cycles through. One winning reply for you would
-give us its whole orbit of winning replies. Unless the rotation fixed
-your move, we’d get five for the price of one.
+06c  We chose five points on a conic that a projectivity cycles
+through. We call this a regular pentad. One winning reply for you
+would give us its whole orbit of winning replies. Unless the rotation
+fixed your move, we’d get five for the price of one.
 
 06d  Here’s the pentad to remember. Parametrize the conic by
 P(t) = [t²:1:t], with P(∞) = [1:0:0]. At size 29 the map t ↦ 7/(7 − t)
