@@ -1,0 +1,53 @@
+#+title: Next ten visual guides after C1831
+#+date: 2026-12-17
+
+* Scope
+:PROPERTIES:
+:ID: org:01a2865a-450c-7276-8c8e-a4deeb09d588
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+Private proposals from the remaining guides in the C1829 screen. Rank by
+what a reader gains from the heading alone. Leave questions in explanations
+and diagrams. Check the complete hypotheses and line fit before adoption.
+Keep the companion names distinct within cubic-stabilization-m1.
+
+* Priority order
+:PROPERTIES:
+:ID: org:01a2865a-450c-7276-8c8e-a4dd81973e46
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+
+1. =strand-deletion-images= · “Braid matrices under strand deletion”.
+   Plate 02 could replace “five independent bits” with “On five strands,
+   only one of 32 cosets passes the fifth deletion”. State the first
+   four tests in the lead.
+2. =sunset-monodromy= · “The fixed-mass sunset group has level 48”.
+   On 01 separate the two integers. “The lattice index is 192 and the
+   group level is 48”. Retain the mass assumptions beside the heading.
+3. =skewness-k3= · “The density of sample skewness at zero for six
+   observations”. On 01, “The density stays continuous through zero”.
+   The normal model and sample size matter.
+4. =skewness-distribution= · “The distribution of sample skewness at
+   fixed sample size”. On 01, “A normal sample reduces to a uniform
+   direction on a sphere”.
+5. =phasor-recurrences= · “Recurrence widths for planar walk moments”.
+   On 01, “Both walks need width eight”. Five frequencies alone do
+   not specify that minimum.
+6. =sym5-fano-heights= · “Finite height contributions of two Fano cycles”.
+   On 01, “Only the self-pairing of B at 11 contributes”. Keep the
+   finite-prime scope visible and the 44-digit comparison numerical.
+7. =cubic-stabilization-m1= · Main guide only, “Smooth complex cubic
+   threefolds remain irrational after one stabilization”. On 11,
+   “The first stabilization remembers rational third cohomology in
+   nine families”. Retain the Hodge structure in the explanation.
+8. =limited-independence-leakage= · “Leakage along product paths in
+   pure quantum codes”. On 01, “One norm bounds survival for every
+   input”. Keep the gate hypotheses and the separate distance thresholds.
+9. =radial-moment-inversion= · “Recovering path powers from radial
+   moments”. On 03, “Two three-path models agree on the first five
+   observations”. The local sixth-moment separation does not give
+   global uniqueness by itself.
+10. =icosahedral-cubic-pencil= · “Pfaffian presentations of the
+    icosahedral cubic pencil”. On 01, “The coefficient map has degree
+    three”. This avoids conflating the degree with a count of rational
+    presentations in every fibre.

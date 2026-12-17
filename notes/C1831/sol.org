@@ -1,0 +1,60 @@
+#+title: C1831 visual guide revisions, entries 1–3
+#+date: 2026-12-17
+
+* balanced-trace-decoding
+:PROPERTIES:
+:ID: org:01a28658-6dab-76d8-b20d-5498564fe023
+:ADDED: [2026-12-17 Thu 16:31]
+:END:
+“Recovering sign matrices from balanced fourth traces” (14 pages).
+The headings identify the aligned four-set count, the switching and reversal
+ambiguities, and the distinct clean and noisy recovery bounds.
+Authority 6b784dec7, local mirror 6885a5f, v0.1.2.
+Manifest content SHA-256 515ece109c05271831d3d2d8f6750c3790de413fadf71a77cf7b695215c7f067.
+
+* repair-prices
+:PROPERTIES:
+:ID: org:01a28658-6dab-76d8-b20d-5497ec3816b4
+:ADDED: [2026-12-17 Thu 16:31]
+:END:
+“What repair costs reveal about linear codes” (7 pages).
+Distinguish the nine placements with equal prices from the eight still
+indistinguishable after all labelled tests. Working note status unchanged.
+Authority eb3dca23d, local mirror 6583238, v0.3.1.
+Manifest content SHA-256 5cca10dc20ef69f9a19cb6e65c1d2dcbc5b00a83a5e2f50b36c3c2dc58a619bb.
+
+* surviving-block-loss
+:PROPERTIES:
+:ID: org:01a28658-6dab-76d8-b20d-54968d552588
+:ADDED: [2026-12-17 Thu 16:31]
+:END:
+“The cost of spanning after one block fails” (15 pages).
+Regrouping raises the example cost from seven to ten. The headings
+separate redundancy from rank and distinguish the binary width-one
+exception from six specific rows that require width two in every order.
+Authority 465a653ef, local mirror 668642e, v0.1.2.
+Manifest content SHA-256 2fa3c5af3eff41a36cecb8c20be63e7696a5d9e246b157e5d6aada4f9b7d890e.
+
+* Checks
+:PROPERTIES:
+:ID: org:01a28658-6da9-736f-aa61-e97efd78c7a1
+:ADDED: [2026-12-17 Thu 16:31]
+:END:
+Inspected all 36 pages in colour and grayscale. Compared extracted text
+against the previous PDFs outside the cover titles and 33 plate headings,
+including the body questions. Diagrams and panel labels unchanged. Checked
+page counts, numbering, PDF titles and repository links. The label checker
+and README accordion checks passed. Updated the two explicit README titles.
+
+For balanced-trace-decoding and surviving-block-loss, ran
+=make -C visual_proof update check= and =make check= from the authority
+paper directories, then =make check= and =make -C visual_proof check= in
+the clean local mirrors. For repair-prices ran
+=nix develop .#manuscript --command make guide check-guide check= and
+=nix develop .#manuscript --command make check check-guide= respectively.
+
+Before export, checked standard disclosures and prior mirror manifests
+against the original authority files. Used the scoped exporter plan, audit,
+sync and verify steps. Compared the final source blobs (35, 24 and 32 files)
+and all tracked PDFs and guide page images. Each local tag points at its
+verified clean mirror commit. No remote writes.

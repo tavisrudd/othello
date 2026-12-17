@@ -1,0 +1,89 @@
+#+title: C1831 — Guides 4–6
+
+* Reader and scope
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f978ca889dd8
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+For readers scanning the covers and numbered plates, state the subject and
+the inference before the details. This was a directed presentation pass.
+The 3 covers, PDF titles and 18 plate headings changed. Only
+channel-information-profiles also named its guide in a README link.
+Compared with 6b1b696ac, all guide TeX changes were confined to those
+lines. Diagrams, questions inside plates, formal titles and proofs remain
+as before.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f977a2aa9e33
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+- local-circuit-traversal used =make guide-update guide-check check=.
+  Leakage bounds require no direct transitions. The energy bound names
+  the threshold and includes a constant factor.
+- phasor-moments used =make -C visual_proof update check= and =make check=.
+  The BC comparison is an example. Inversion needs the sum and recovers
+  lengths up to permutation.
+- channel-information-profiles used =nix develop .#manuscript --command make guide check=.
+  The tie claims specify ordered channels. The exponential example needs
+  both privacy and recovery.
+- Inspected all 21 pages in colour and grayscale, including changed headings
+  after refinements. Checked author, title against cover, subject, language,
+  numbering, PDF repository links against local origins, README page
+  fragments and preview order. =visual_accordion.py= checked each README
+  and =check_labels.py= counted 10, 12 and 14 panels. The guide checks
+  reproduced the final PDF and PNGs. All three paper checks passed.
+- Compared manuscript and README disclosure wording against the standard
+  in sym5-fano-selmer before each export, allowing whitespace differences.
+  Verified the prior manifests and compared source blobs against the prior
+  releases. The selected committed trees passed exporter plan and audit.
+  After sync only the guide changes and export metadata differed.
+  Repeated the paper and guide checks without update in each mirror,
+  verified the manifests, compared all exported source blobs again, and
+  checked clean local trees and tags at HEAD. No remote writes.
+
+* Isolated release for channel-information-profiles
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f976258594bf
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+The current authority also has 21 files under lean/ outside the prior
+release. Its full plan produced a paper-root finding at lean/README.md:19.
+The existing mirror matched all 20 source files at 41d67fe02. Applied
+only the validated 2f5a2b810 guide diff to that base on
+release-c1831-channel at 299934a41. Verified exactly 11 changed paths
+and equality with the authority outside lean/. The isolated 20-file plan
+and audit passed unchanged. The unrelated Lean files remain outside this
+release.
+
+* Local revisions
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f975771c8a06
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+** local-circuit-traversal
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f97491a100c1
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+Traversal bounds for local quantum circuits
+- Authority =09f53bc31738abb486de566104e25efe7bbb6d14=
+- Mirror v0.3.1 =1eb51d67d1d464f27f3b639fb57cbdb693100956=
+
+** phasor-moments
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f973d4cc7d99
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+Exact moments and gradients of random phasors
+- Authority =6dafd3908d02316cde4d4381abaa6f947a4b737c=
+- Mirror v0.1.3 =d91d8a4cde9a8107e40c71a339462eecf4f16d31=
+
+** channel-information-profiles
+:PROPERTIES:
+:ID: org:01a2865a-4523-7476-999d-f972b2c061b8
+:ADDED: [2026-12-17 Thu 16:33]
+:END:
+Information profiles of finite channels
+- Authority =2f5a2b8103e495e9b1773f4382a5331af285dc2a=
+- Mirror v0.3.1 =08a2aefcc0e15a0ea795986d79d7c89fcfd5efdb=
