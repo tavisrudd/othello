@@ -38,6 +38,7 @@
     "RelativeConicArcs.AMELU.PartialTraceCovariance",
     "RelativeConicArcs.AMELU.PartyExtensionSplitting",
     "RelativeConicArcs.AMELU.PartyPermutation",
+    "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.PencilClassification",
     "RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup",
     "RelativeConicArcs.AMELU.ProductUnitarySymmetry",
@@ -266,6 +267,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.noSmallSupport": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projectorLiftWeylCoefficient": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projectorLiftWeylCoefficient.eq_1": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.rec": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.recOn": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.reindexedDiagonalCoefficient": "RelativeConicArcs.AMELU.StabilizerAMERigidity",
@@ -1001,11 +1003,18 @@
     "RelativeConicArcs.AMELU.exactSignatureToIntrinsicCliffordAdjoint_surjective": "RelativeConicArcs.AMELU.AutomorphismExactSequence",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three": "RelativeConicArcs.AMELU.SyndromeGeometry",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_weight_three_on_support": "RelativeConicArcs.AMELU.SyndromeGeometry",
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray": "RelativeConicArcs.AMELU.PauliRayCorrection",
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.exists_genericRetainedSet": "RelativeConicArcs.AMELU.GenericLURigidity",
     "RelativeConicArcs.AMELU.exists_lowerDuality_parameter": "RelativeConicArcs.AMELU.EncoderTransversal",
     "RelativeConicArcs.AMELU.exists_orderedFourSet_first": "RelativeConicArcs.AMELU.LURigidity",
     "RelativeConicArcs.AMELU.exists_pauliLabel_pairing_eq_dual": "RelativeConicArcs.AMELU.StabilizerDictionary",
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport": "RelativeConicArcs.AMELU.PauliRayCorrection",
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.exists_upperDuality_parameter": "RelativeConicArcs.AMELU.EncoderTransversal",
+    "RelativeConicArcs.AMELU.extendPauliLabel": "RelativeConicArcs.AMELU.PauliRayCorrection",
+    "RelativeConicArcs.AMELU.extendPauliLabel.congr_simp": "RelativeConicArcs.AMELU.PauliRayCorrection",
+    "RelativeConicArcs.AMELU.extendPauliLabel.eq_1": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel.eq_1": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel_supportedOn": "RelativeConicArcs.AMELU.MarginalWeylExpansion",
@@ -1459,6 +1468,7 @@
     "RelativeConicArcs.AMELU.pauliSymplecticToDual": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.pauliSymplecticToDual.eq_1": "RelativeConicArcs.AMELU.StabilizerDictionary",
     "RelativeConicArcs.AMELU.pauliSymplecticToDual_injective": "RelativeConicArcs.AMELU.StabilizerDictionary",
+    "RelativeConicArcs.AMELU.pauli_transversal_spans": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.pencilA": "RelativeConicArcs.AMELU.PencilClassification",
     "RelativeConicArcs.AMELU.pencilA.eq_1": "RelativeConicArcs.AMELU.PencilClassification",
     "RelativeConicArcs.AMELU.pencilA_eq_neg_four_mul_sq_mul_y": "RelativeConicArcs.AMELU.PencilClassification",
@@ -1595,6 +1605,7 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial": "RelativeConicArcs.AMELU.TransportDivisor",
     "RelativeConicArcs.AMELU.singularValue_leakage_sandwich": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
+    "RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc": "RelativeConicArcs.AMELU.Dictionary",
     "RelativeConicArcs.AMELU.spectralMultiplier": "RelativeConicArcs.AMELU.EncodedPhaseResidual",
     "RelativeConicArcs.AMELU.splitTorusBlock": "RelativeConicArcs.AMELU.LogicalPhase",
@@ -1933,6 +1944,7 @@
     "RelativeConicArcs.uncovered.eq_1": "RelativeConicArcs.Arc",
     "RelativeConicArcs.uncovered_bound": "RelativeConicArcs.Defect",
     "RelativeConicArcs.weightTwoLeaderSupports": "RelativeConicArcs.SyndromeGeometry",
+    "basisOfTopLeSpanOfCardEqFinrank.congr_simp": "RelativeConicArcs.AMELU.PauliRayCorrection",
     "dotProductBilin.congr_simp": "RelativeConicArcs.AMELU.StabilizerDictionary"
   },
   "exporter_sha256": "ce3851267ab4afcd5e15271d36219efdee0ccecf0bf01a003352b73d1df07baa",
@@ -2137,6 +2149,7 @@
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.noSmallSupport",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projectorLiftWeylCoefficient",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projectorLiftWeylCoefficient.eq_1",
+    "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.rec",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.recOn",
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.reindexedDiagonalCoefficient",
@@ -2872,11 +2885,18 @@
     "RelativeConicArcs.AMELU.exactSignatureToIntrinsicCliffordAdjoint_surjective",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three",
     "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_weight_three_on_support",
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray",
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport",
     "RelativeConicArcs.AMELU.exists_genericRetainedSet",
     "RelativeConicArcs.AMELU.exists_lowerDuality_parameter",
     "RelativeConicArcs.AMELU.exists_orderedFourSet_first",
     "RelativeConicArcs.AMELU.exists_pauliLabel_pairing_eq_dual",
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport",
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span",
     "RelativeConicArcs.AMELU.exists_upperDuality_parameter",
+    "RelativeConicArcs.AMELU.extendPauliLabel",
+    "RelativeConicArcs.AMELU.extendPauliLabel.congr_simp",
+    "RelativeConicArcs.AMELU.extendPauliLabel.eq_1",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel.eq_1",
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel_supportedOn",
@@ -3330,6 +3350,7 @@
     "RelativeConicArcs.AMELU.pauliSymplecticToDual",
     "RelativeConicArcs.AMELU.pauliSymplecticToDual.eq_1",
     "RelativeConicArcs.AMELU.pauliSymplecticToDual_injective",
+    "RelativeConicArcs.AMELU.pauli_transversal_spans",
     "RelativeConicArcs.AMELU.pencilA",
     "RelativeConicArcs.AMELU.pencilA.eq_1",
     "RelativeConicArcs.AMELU.pencilA_eq_neg_four_mul_sq_mul_y",
@@ -3466,6 +3487,7 @@
     "RelativeConicArcs.AMELU.signedTransportFactor_sub_two_mul_axial",
     "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
     "RelativeConicArcs.AMELU.smallLinearIndependent_of_isSixArc",
+    "RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray",
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc",
     "RelativeConicArcs.AMELU.spectralMultiplier",
     "RelativeConicArcs.AMELU.splitTorusBlock",
@@ -3804,6 +3826,7 @@
     "RelativeConicArcs.uncovered.eq_1",
     "RelativeConicArcs.uncovered_bound",
     "RelativeConicArcs.weightTwoLeaderSupports",
+    "basisOfTopLeSpanOfCardEqFinrank.congr_simp",
     "dotProductBilin.congr_simp"
   ],
   "schema_version": 1,
@@ -4755,6 +4778,14 @@
       "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.liftCoefficient",
       "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projectorLiftWeylCoefficient",
       "RelativeConicArcs.AMELU.GenericParty"
+    ],
+    "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace_finrank",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.supportedKernel_finrank",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.stabilizerCoordinateRestriction"
     ],
     "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.rec": [
       "RelativeConicArcs.AMELU.AdditiveStabilizerProjector",
@@ -9974,6 +10005,25 @@
       "RelativeConicArcs.AMELU.arcSyndrome",
       "RelativeConicArcs.AMELU.existsUnique_arcSyndrome_supported_on_three"
     ],
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray": [
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span",
+      "RelativeConicArcs.AMELU.extendPauliLabel",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix",
+      "RelativeConicArcs.AMELU.pauli_transversal_spans"
+    ],
+    "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport": [
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.labelSpace",
+      "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half",
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.GenericParty",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray",
+      "RelativeConicArcs.AMELU.extendPauliLabel",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
     "RelativeConicArcs.AMELU.exists_genericRetainedSet": [
       "RelativeConicArcs.AMELU.GenericParty"
     ],
@@ -9994,11 +10044,28 @@
       "RelativeConicArcs.AMELU.pauliSymplecticToDual",
       "RelativeConicArcs.AMELU.pauliSymplecticToDual_injective"
     ],
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport": [
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
+    "RelativeConicArcs.AMELU.exists_pauli_ray_of_projector_span": [
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
     "RelativeConicArcs.AMELU.exists_upperDuality_parameter": [
       "RelativeConicArcs.AMELU.GenericBasisLabel",
       "RelativeConicArcs.AMELU.GenericDiagonalDuality",
       "RelativeConicArcs.AMELU.GenericDiagonalDuality.multiplier",
       "RelativeConicArcs.AMELU.GenericParty"
+    ],
+    "RelativeConicArcs.AMELU.extendPauliLabel.congr_simp": [
+      "RelativeConicArcs.AMELU.extendPauliLabel"
+    ],
+    "RelativeConicArcs.AMELU.extendPauliLabel.eq_1": [
+      "RelativeConicArcs.AMELU.extendPauliLabel"
     ],
     "RelativeConicArcs.AMELU.extendSubsystemPauliLabel": [
       "RelativeConicArcs.AMELU.BasisLabel",
@@ -13954,6 +14021,11 @@
       "RelativeConicArcs.AMELU.PauliLabel",
       "RelativeConicArcs.AMELU.pauliSymplecticToDual"
     ],
+    "RelativeConicArcs.AMELU.pauli_transversal_spans": [
+      "RelativeConicArcs.AMELU.FiniteProductMatrix",
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
+    ],
     "RelativeConicArcs.AMELU.pencilA.eq_1": [
       "RelativeConicArcs.AMELU.pencilA"
     ],
@@ -14986,6 +15058,11 @@
       "RelativeConicArcs.AMELU.PlaneCoordinate",
       "RelativeConicArcs.AMELU.tripleLinearIndependent_of_isSixArc",
       "RelativeConicArcs.CodingBridge.small_independent_of_triple_independent"
+    ],
+    "RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray": [
+      "RelativeConicArcs.AMELU.WeylConvention",
+      "RelativeConicArcs.AMELU.extendPauliLabel",
+      "RelativeConicArcs.AMELU.finiteProductWeylMatrix"
     ],
     "RelativeConicArcs.AMELU.span_eq_top_of_isSixArc": [
       "RelativeConicArcs.AMELU.IsSixArc",
