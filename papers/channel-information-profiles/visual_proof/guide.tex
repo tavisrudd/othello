@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How much of a shared bit survives?},pdfauthor={Tavis Rudd},pdflang={en},
+\hypersetup{pdftitle={Information profiles of finite channels},pdfauthor={Tavis Rudd},pdflang={en},
  pdfsubject={A visual guide to Which Information Profiles Can Finite Channels Realize?}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -65,7 +65,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / FINITE CHANNELS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How much of a\\shared bit survives?\par}
+{\sizeat{36}{40}Information profiles\\of finite channels\par}
 \vspace{16pt}{\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{31pt}{\sizeat{13}{16}Which Information Profiles Can\\Finite Channels Realize?\par}
 \vspace{11pt}\mono{Tavis Rudd / December 2026}
@@ -81,7 +81,7 @@
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{PARITY}{Two independent digits can hide a common answer}
+\plate{1}{PARITY}{The words share a parity even though corresponding digits are independent}
 {Choose the diagonal by a fair coin. Call the two people's words $Y$ and $Z$. Each gets a fresh coin to choose an end.}
 \begin{panel}
 \sub{Read one digit at a time}{exact example}
@@ -115,7 +115,7 @@ Use independent noise at every letter and on both sides.
 \end{panel}
 \takeaway{One law gives the three fractions $0,0,1$. Which lists of fractions can a single law realize?}
 
-\plate{2}{THE ORDER}{Cut the triangle into three instructions}
+\plate{2}{THE ORDER}{Three yes-or-no instructions generate the whole triangle}
 {Write $A\le B$ if $B$ tells us at least as much as $A$ about every auxiliary variable encoded in an input letter.}
 \begin{panel}
 \sub{One order, two fractions}{from the paper}
@@ -149,7 +149,7 @@ Choose three independent bits, each with entropy $1/3$ bit, by biasing their coi
 \end{panel}
 \takeaway{Every point is a mixture of yes-or-no instructions. The problem is to carry them through noise.}
 
-\plate{3}{SECRET SHARING}{Hide a bit in the one place a listener cannot hear}
+\plate{3}{SECRET SHARING}{Every relative interior point occurs at finite block length}
 {An upper set contains every channel above any of its members. Send the same bit $S$ to its members and hide it from the rest.}
 \begin{panel}
 \sub{Read across. Hide down a column.}{local argument}
@@ -187,7 +187,7 @@ By Brouwer's theorem the continuous map $x\mapsto y+x-F(x)$ has a fixed point th
 \end{panel}
 \takeaway{Every relative interior point occurs at finite length. For deterministic observations the sharing is exact everywhere.}
 
-\plate{4}{SPLITTING A BLOCK}{Can independent blocks score less?}
+\plate{4}{SPLITTING A BLOCK}{Upper-set weights decide whether splitting can lower the score}
 {Cut an input word into $Y,Z$. Replace their joint law by the product of their marginals. Each side keeps its own distribution.}
 \begin{panel}
 \sub{Move probability without moving totals}{exact example}
@@ -229,7 +229,7 @@ Every point is a mixture of upper sets, and all their corners can be approached.
 \end{panel}
 \takeaway{If every upper set containing the identity and excluding the constant has nonnegative weight, a best one-letter law suffices.}
 
-\plate{5}{EQUALITY}{What does a tie let us reproduce?}
+\plate{5}{EQUALITY}{For ordered channels, a tie lets each output pair simulate the other}
 {Suppose $A\le B$. Write $Q_{AB}$ for the table of probabilities when the left word goes through $A$ and the right through $B$.}
 \begin{panel}
 \sub{Change one side at a time}{local argument}
@@ -262,7 +262,7 @@ Lemma 4.1 recovers the weights of all such column groups from equality for every
 \end{panel}
 \takeaway{At a tie the two observed pairs can simulate each other, without communicating or sharing randomness.}
 
-\plate{6}{THE DIAGONAL}{Can we choose the value of the tie?}
+\plate{6}{THE DIAGONAL}{For ordered channels, one interior tie implies every interior tie}
 {For $A\le B$, try two input laws $p,q$. Keep the pair if the same random relabelling of $A$ reproduces $B$ under both laws.}
 \begin{panel}
 \sub{Why can we need two pairs?}{exact example}
@@ -298,7 +298,7 @@ Both constructions preserve the tie. Vary their shares of the total input inform
 \end{panel}
 \takeaway{Every prescribed interior tie is settled. The opposite endpoints still ask for exact recovery and exact privacy.}
 
-\plate{7}{EXACT PRIVACY}{Copy the two tails and switch off the noise}
+\plate{7}{EXACT PRIVACY}{Exact recovery with privacy can require exponentially long words}
 {Send letters $(x,t)$. Observer $A$ reads $x$ exactly. Observer $B$ flips $x$ with probability $t/3$. The switch $t$ is either zero or one.}
 \begin{panel}
 \sub{Match the middle first}{exact example}

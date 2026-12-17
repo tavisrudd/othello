@@ -10,7 +10,7 @@ Two dependent input blocks pass through independent copies of the same channel. 
 
 ## Visual companion
 
-Can two observers agree at exactly one third of a shared bit? [How much of a shared bit survives?](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) starts with a pair of fair coin tosses and ends with two different messages that produce exactly the same noisy output law.
+Can two observers agree at exactly one third of a shared bit? [Information profiles of finite channels](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf) starts with a pair of fair coin tosses and ends with two different messages that produce exactly the same noisy output law.
 
 [![Cover. The two diagonals of a square pair words with the same parity.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf)
 
