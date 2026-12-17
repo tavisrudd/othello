@@ -498,3 +498,46 @@ outside the prescribed primes. Prefer a small-height global
 representative before attempting norm derivatives on powers
 of the trace generator. The ordinary character bound remains
 open. No incidental discovery to log.
+
+* Alternative attacks after principal-orbit validation
+:PROPERTIES:
+:ID: org:01a2825d-6003-72f3-ba61-90ab6da18e35
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+[[file:aa.org][Decision, conditional ray generation and strip bound]] ·
+[[file:adaptive.sha256][arithmetic replay]] · [[file:pullback.org][geometric exclusion]] ·
+[[file:triangle.org][nonlinear chord and discriminant]].
+
+Sol suggested the adaptive explicit formula, Terra the mixed
+torsion obstruction, and the alternate-target pass corrected
+the stale analytic milestone and isolated the parity saving.
+Two PARI enumerations agreed; they share the same library.
+The computation bounds a sufficient conditional test set, with
+no claim that those classes have been killed. Three cold
+referee reads accepted the private arguments with minor edits.
+The analytic review covered the formula, count logic and
+strip comparison, not a separate run. We clarified the exact
+quotient, exponent convention and replay. The pullback review
+led to the explicit action and label domain. The triangle
+review included the stabilizer and discriminant arguments.
+We clarified the Taylor range and Frobenius consequence.
+All inherited arithmetic hypotheses remain in force.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2825d-6003-72f3-ba61-90aafe91499b
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Settled: linear pullbacks fail even after rational translation
+because degree and Abel sum are annihilated simultaneously.
+The nonlinear example survives, yet S₃ allows only a single
+direction per shift. Nonvanishing itself forces the full
+113680 slopes to be distinct in characteristic zero. A simple
+prime then rejects the input. The full-strip analytic test
+cannot work at this cutoff even with perfect prime information.
+Open: determine actual collision support by the Taylor
+discriminant identity before widening the slope family.
+Conditional prime generation and dihedral parity both need
+extra arithmetic. No ordinary bound or passing witness was
+established. The observations arose in the planned alternative
+attacks; no separate discovery entry.

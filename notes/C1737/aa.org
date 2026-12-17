@@ -1,0 +1,254 @@
+#+title: C1737 | Alternative attacks after the finite-prime obstruction
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-024d013d35d0
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+The current sym5-fano-selmer README, analytic order and discrete
+Selmer statements, already gives order exactly two and zero
+seven-primary finite quotient. The remaining rank problem here
+is the untwisted 29-adic one. The leading-term ratio is separate.
+
+[[file:orbit.org][CRT]] defeats every fixed sample of support tests on freely
+chosen principal elements. Reverse the quantifiers: can an
+unknown nonzero global character be forced to show itself in
+a small set of prime evaluations? We give a conditional reduction
+to 46457 degree-one orbits and an unconditional barrier for
+one way of trying to prove it. No prime-class relations among
+those orbits have been certified. The assumption on zeros and
+the finite relation cost are both substantial.
+
+* Dual test
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-024c6bc24f80
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Write R here for the F₂₉ quotient of the θ-projected ray
+class group modulo 29 in [[file:relations.org][relations.org]]
+after incidence, with the prime classes above 71 and 971
+also killed as in [[file:../C1733/ray.org][the detector test]]. This differs from the
+pre-incidence notation R there. No separate 349-type
+relations are imposed. A nonzero dual vector
+yields a primitive nonprincipal Hecke character χ of order 29
+with conductor dividing P^86. Here primitive means taking its
+inducing character. It has trivial signs at infinity. The
+claim below assumes GRH only for these candidate characters.
+Use \(D_U=2^{1120}11^{784}29^{839}\) and note NP=29.
+
+For an even real compactly supported continuous piecewise
+linear h with h(0)=1 and nonnegative Fourier transform on the
+real axis, put
+\[
+ I=\int_0^\infty\frac{1-h(x)}{2\sinh(x/2)}dx,\quad
+ J=\int_0^\infty\frac{h(x)}{2\cosh(x/2)}dx.
+\]
+GRH and the explicit formula give
+\[
+ 2\sum_{\mathfrak q,m\ge1}
+ \frac{\log N\mathfrak q}{(N\mathfrak q)^{m/2}}
+ h(m\log N\mathfrak q)\Re(\chi(\mathfrak q)^m)
+ \le \log(D_U N\mathfrak f_\chi)
+ -840(\gamma_E+\log(8\pi))+840I-28J.
+\]
+Here take the real part AFTER raising the value to m, and
+use zero for an omitted Euler factor. To see the normalization,
+apply the Weil formula to χ and its conjugate and average.
+There is no pole term. The 28 real and 406 complex places give
+434 copies of Γ_R(s) and 406 of Γ_R(s+1). The digamma integral
+at 1/4 and 3/4 gives the two integrals above (the sum uses
+1/sinh and the difference 1/cosh). The zero sum subtracted
+on the right has terms Re ĥ((ρ−1/2)/i), nonnegative under
+the hypothesis. This is the ray adaptation of the usual
+class-group calculation, not an unconditional generation theorem.
+
+** Weight and untested orbits
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-024bf1abcacf
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Use b=3 log 2 and h the autocorrelation of the indicator of
+[0,b] ∪ [23 log 2,26 log 2], divided by 2b. Thus h is the
+central triangle of width b on each side and two half-height
+triangles of the same width about ±23 log 2. Its Fourier
+transform is a square modulus. Since 1−h(x)≤x/b for x≥0,
+\(I\le\pi^2/(2b)\) by summing the exponential series, and
+J≥0. Even at the largest conductor the right side is <4572.
+
+Averaging over the scalar group of order 28 gives a crucial
+saving. At any unramified orbit the average of the mth powers
+is 1 or −1/28. Indeed the exponents run through all nonzero
+scalars since the character is in the faithful component.
+A shorter orbit must be trivial for χ. This also applies to
+ramification of U over ℚ, as long as χ itself is unramified
+there. Therefore an untested orbit costs at most 1/28 of its
+positive weight. The character value at any class known to
+vanish in R is 1 away from P.
+
+** Exact set
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-024ac4557f88
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+For good q≠29 write a_q for the elliptic trace. A degree-one
+place exists precisely when
+\(q^5 a_q=1+q^{11}\bmod29\) by the twisted eigenvalue test.
+There are 28 such places in one scalar orbit unless the twisted
+matrix is identity. Identity requires q≡1 mod 29 by determinant
+and then 841 divides q+1−a_q. Exclude every such possibility
+from the requested tests, charging up to 840 places instead.
+
+Take exactly the good primes with the trace condition in
+\(2^{20}<q\le22000000\) after that exclusion. If **one**
+degree-one class per selected q vanishes in R, then R=0
+under the specified GRH. Indeed these 46457 orbits give a
+positive contribution ≥4853 at m=1. The penalty for all
+other good degree-one first powers is <70. For each other
+rational prime power q^k the sum of residue degrees f over
+places with f dividing k is at most 840. Charge this bound
+times 1/28 and the weight with log q and denominator q^(k/2).
+The total additional cost is <33. The prime 2 is absent since
+its residue degree is 28 by [[file:jets.org][the local calculation]].
+The resulting lower bound exceeds 4572. This contradicts
+the existence of χ. No globally small representative or full
+class-group computation is assumed in this implication.
+
+More strongly the selected columns span R conditionally: apply
+the same argument to a character killing their span. Thus a
+matrix of relations with nullity s on this list, with any
+outside columns eliminated, gives an upper bound s on the
+remaining detector kernel. The general test uses the signed
+weighted inequality and allows trading expensive columns
+against cheaper ones. The count is sufficient, not minimal.
+
+* Failure of the strip-positive variant
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-0249a74dd28d
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Keep the same maximum norm 2^26. Suppose the normalized even
+test has sufficiently decaying transform for Weil and Fourier
+inversion and one requires Re ĥ(u+iv)≥0 on the entire strip
+|v|≤1/2. Then h(x)cosh(x/2) has nonnegative Fourier transform
+by averaging the boundary translates. Its modulus is bounded
+by its value at zero by inversion. Hence |h(x)|≤1/cosh(x/2).
+This argument also works by approximation at the boundary.
+
+Even counting every prime as favorably as possible, the prime
+side is now <173. At q^k each fixed embedding contributes at
+most \(4\log q/(q^k+1)\). For good q the number is the fixed
+count of the kth Frobenius power. Use the first-power table
+above, and for k≥2 allow 840 if q^k≡1 mod 29, otherwise 28
+by determinant. Use 56 at 11 (the inertia orbits), one at
+29 and none at two. Meanwhile I≥0 and J≤π/2 give a right side
+>2200 even for conductor one. Thus no contradiction by just
+dropping the zero sum with such a test at this cutoff. This
+does not exclude other unconditional methods, extra information
+on individual zeros, or a combination of different L-functions.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-02486f6aaee9
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+The trace stream has 140479 lines (137601 in the upper band),
+SHA-256 fd668c4022af55ce6ab939ba24e0499a6efcc24cfffe43a9c30e6d49b65555ae.
+GP enumerates every prime through 2^26 other than 2,11,29,
+emitting only matches. The Python verifier assumes completeness
+of that enumeration. It checks the trace congruence, Hasse
+bound, order and numerical inequalities with 120-bit Arb balls.
+Two GP passes use ellap and ellcard with distinct tests of the
+eigenvalue condition. These share PARI and are not independent
+point-count algorithms. The first pass was split at 2^20
+before concatenation. The second full pass matched byte for
+byte. The [[file:adaptive.json][certificate]] gives floors, a ceiling and the
+stream hash. [[file:adaptive.sha256][Manifest]]. No relation matrix was computed.
+
+The native and Evolve sources checked lacked a trace stream
+for the 29-twisted eigenvalue test. As in the existing Hecke
+stream we use PARI (2.17.3 here) for the elliptic counts.
+Run with assertions enabled and disk-backed scratch.
+
+#+begin_src sh
+cd notes/C1737
+set -e
+sha256sum -c adaptive.sha256
+tmpdir=$(mktemp -d /tmp/persistent/tavis/c1737/aa.XXXXXX)
+choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq adaptive.gp > "$tmpdir/a"
+choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq adaptive_check.gp > "$tmpdir/b"
+cmp "$tmpdir/a" "$tmpdir/b"
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B adaptive.py "$tmpdir/b" --check
+#+end_src
+
+* Other attacks and decision
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-02473712b663
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+- [[file:pullback.org][Geometric norm construction]]. Arbitrary products of translated
+  torsion differences, including mixed lines and rational shifts,
+  have zero faithful component. A nonlinear zero divisor is a
+  way past that particular obstruction. It still needs a mechanism
+  controlling all support.
+- [[file:../C1690/lower.org][Dihedral parity]]. One admissible even-rank twist, together with
+  the standing comparisons, makes the rational rank even. Then
+  a≥0 and r≥a in [[file:three.org][the dimension formula]] give rational rank at most
+  three, hence exactly two using the saturated plane. If a=0
+  no explicit witness is needed for this implication. This
+  argument alone says nothing about the finite quotient. The
+  missing even-rank twist and the ordinary bound are distinct
+  inputs. Odd-order characters pulled back from the rationals
+  cannot be both nontrivial and inverted by conjugation.
+- Cassels–Tate fallback. Let S be the discrete group with
+  image local conditions and assume its finite quotient X by
+  the divisible part has a perfect alternating pairing.
+  On S[29] the radical of the induced form is 29 S[29²]:
+  the image of S[29] is X[29] by divisibility and its
+  annihilator in X is 29X. Lifting back proves the assertion.
+  Consequently subtracting the pairing rank from dim S[29]
+  still upper-bounds the rational rank. A nonzero pair saves
+  two dimensions, but requires extra classes outside the known
+  divisible plane. Do not apply this directly to an arbitrary
+  propagated residual quotient without checking the comparison.
+- Recommendation: no large GRH relation campaign. The
+  unconditional geometric route needs a candidate whose
+  divisor is controlled by a mechanism other than products
+  of linear pullbacks. First test the smallest two-vector
+  functions with a genuinely nonlinear zero component. Check
+  nonzero label and support symmetry before any norm table.
+  Keep the dihedral parity route as a separate conditional
+  saving if an arithmetic seed becomes available.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-02463c745f07
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+This is a background check, no novelty claim. Both cached
+sources were read in part and neither in full.
+- Grenié and Molteni, arXiv:1607.02430v5, partial, cached
+  PDF text, abstract and §2 Definitions 2.2–2.3, Theorem
+  2.4, opening of (2.2). Class-group test normalization.
+  SHA-256 8525099bc6f0eb42ce1525a31c438bff52e7b40e50065f0bcac10dc80aa036a2.
+  https://arxiv.org/abs/1607.02430
+- Wesolowski, arXiv:1807.01561v1, partial, cached PDF text,
+  §2 primitive character, Dirichlet series and digamma
+  definitions around (2.1) and (2.2). Ray normalization.
+  SHA-256 6c578c9aabedab031b26d758e5efb48e45600eeaf306e4134277d92c4be6ed2b.
+  https://arxiv.org/abs/1807.01561
+
+The scalar averaging, window, computation and strip estimate
+are deductions here. Neither source is invoked for the
+curve-specific result.
+
+* First geometric test
+:PROPERTIES:
+:ID: org:01a2825d-6027-7179-92b7-0245a904a0ab
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+[[file:triangle.org][The shifted triangle slope]] passes the nonzero local test.
+Its unique line pattern also detects a private obstruction at
+a simple prime. The stabilizer proves separability without a
+resolvent expansion. The discriminant formula reduces the next
+decision to an arithmetic calculation on the point polynomial.

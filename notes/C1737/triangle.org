@@ -1,0 +1,223 @@
+#+title: C1737 | A nonlinear chord with a nonzero label
+#+date: 2026-12-16
+
+* Candidate
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-157684e8c79f
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Use [[file:ordinary.org][the full elliptic image]], the distinguished basis R,S of
+V=E[29] with ℓ=⟨R⟩, and σ=2I. Form an unordered triangle
+\[
+        A=R+S,\quad B=S,\quad C=-R-2S.
+\]
+These three distinct nonzero points are collinear. Write m
+for the common slope and for c∈ℚ with v₂₉(c)=0 put
+\[
+          Z_c=N_{L/U}(m-c).
+\]
+Here A,B denote points, not the incidence maps. The norm of
+a single-vector expression is killed by [[file:pullback.org][the pullback obstruction]].
+This additive shift of a two-vector slope escapes: the first
+coordinate of L(Z_c) in [[file:dlog.org][the logarithm convention]] is nonzero.
+No complete prime support calculation is claimed.
+
+* Local evaluation
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-157565d5bfa1
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Use the eigenparameter t of dlog.org. At a place of L over 29
+the extension over the local U is unramified quadratic. The
+leading coefficient of the formal parameter −x/y divided by
+t gives a linear isomorphism V→𝔽_{29²}. Indeed formal addition
+is additive to first order and all nonzero vectors have depth
+one. Write r and rω for the images of R and S. Choose
+\(a^2=-1/12\) in the residue field. It is nonsquare over the
+prime field since 29≡2 modulo 3, and \(a^{29}=-a\). Write
+\(\omega=b+k a\) with b,k in 𝔽₂₉ and k nonzero.
+
+For a point with leading coefficient l the expansions are
+\[
+        x=l^{-2}t^{-2}+1/3+O(t^2),\qquad
+        y=-l^{-3}t^{-3}+O(t).
+\]
+Use unramified lifts in these expansions. Indeed the truncated
+formal logarithm through degree five has unit denominators.
+It has no terms of degrees 2 through 5 in t since σ lies in
+inertia, acts by 2 on that logarithm and takes t to [2]t.
+The constant in x follows by substituting in the curve equation
+with dx/dlog=2y. As in paths.org these statements require no
+convergence of the full logarithm on torsion points.
+
+For h∈H parametrized by d≠0 and a free upper entry, the two
+leading coefficients at hA,hB are \(r d^{-5}(1+v),r d^{-5}v\),
+where v ranges over \(\mathbf F_{29}+\omega d^{11}\).
+The ratio defining the slope has a nonzero leading denominator
+since v is outside the prime field. The slope is
+\[
+  -\frac{1+3v+3v^2}{r d^{-5} v(1+v)(1+2v)}\,t^{-1}+O(t^3).
+\]
+If the numerator vanishes the slope is O(t³), hence this
+factor of m−c contributes zero to the first log coordinate.
+Otherwise its contribution is
+\(c r d^{-5} v(1+v)(1+2v)/(1+3v+3v^2)\).
+In particular m−c is nonzero, and the valuation of Z_c
+is −810 from the 812 factors with two exceptions.
+
+Set y=k d^11, so d^(−5)=k³ y^(−3), and w=v+1/2.
+After removing the common factor c r k³ the required sum is
+over y≠0 with weight y^(−3) and w in 𝔽₂₉+ya excluding ±a,
+of
+\[
+        \tfrac23 w-\tfrac19((w-a)^{-1}+(w+a)^{-1}).
+\]
+The linear piece gives −4a/3 from the omitted entries.
+For the reciprocal pieces use
+\(\sum_{j\in\mathbf F_{29}}1/(j+u)=-1/(u^{29}-u)\)
+for u outside the prime field, and zero on omitting the
+singularity for u=0. The two pieces together before their
+coefficient give
+\[
+   \frac1a\sum_{y\ne0,1}\frac{y^{-3}}{y-1}-\frac1a=\frac3a .
+\]
+The subtraction omits the opposite finite reciprocal at each
+pole. The sum is 4 by substituting x=1/y and dividing x⁴ by
+1−x. Thus
+\[
+              L_1(Z_c)=c r k^3\,8a/3\ne0 .
+\]
+The expression belongs to the prime field by descent of Z_c.
+For use away from 29 take Z_c/τZ_c, a local unit with twice
+this label. It need not be a global unit.
+
+* Which lines matter?
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-15745853863d
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+For a fixed m−c, [[file:formal.org][the common-element evaluation]] on
+the projected point module factors through M* with
+\(M=\operatorname{Sym}^5 V^*\otimes\det^3\).
+One may first replace m−c by its ratio with its τ-image
+since τ is in inertia at all primes over 29. This doubles
+the labels and ensures the valuation hypothesis.
+Permutation of A,B,C fixes m, hence every label coordinate
+as a functional on M* is represented by an S₃-invariant in M.
+The determinant is the sign. In coordinates (u,v) in the A,B
+basis the alternating quintics are spanned by
+\[
+           f(u,v)=uv(u-v)(u^2-uv+v^2).
+\]
+Indeed the three fixed axes of the transpositions force the
+cubic factor, and the remaining invariant quadratics are
+multiples of the displayed quadratic by substitution. It has
+no projective zero over 𝔽₂₉ because −3 is nonsquare.
+Thus all choices of line together give a single label direction
+for each shift. The three vertex lines give zero. R=A−B gives
+f(1,−1)=−6, consistent with the explicit calculation.
+
+* A necessary collision condition for success
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-1573592b8e36
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Let Δ(c) be the product of m_T−c over all unordered triples
+T of distinct 29-torsion points with zero sum and two independent
+members. There are |G|/6 such triples by the action on bases.
+They are permuted transitively, so Δ(c) is rational and
+\(N_{U/\mathbf Q}Z_c=\Delta(c)^6\).
+
+Fix a good prime q≠29 where c is integral, and a prime of L
+above q. The slopes are integral there by injective reduction
+on E[29] and independence. If exactly one triple T has
+positive valuation of m_T−c, of order e not divisible by 29,
+the q-block rejects Z_c. Indeed choose g sending our triangle
+to T. The valuation vector of Z_c on geometric embeddings
+sums the cosets gsH for s in S₃ with multiplicities e: expand
+each norm over H before collecting the terms. By the orbit
+description of [[file:relations.org][relations.org]], restriction to M gives e times
+the translate by g of the sum of the six evaluations s·ev_R.
+It pairs with f above to give 6e f(1,−1) before translation,
+which is nonzero. This also works for a block of residue
+degree greater than one since evaluation uses the geometric
+orbit sum. The τ-ratio doubles this obstruction.
+
+Equivalently a simple residual root of the slope product,
+detected by its derivative at c, suffices when the valuation
+of Δ(c) is nonzero modulo 29. A private such q kills the
+corresponding column in any mixed relation. A unique triangle
+in reduction forces Frobenius into a conjugate of S₃, hence
+q≡±1 modulo 29 by determinant. For q≡−1 the trace is zero.
+For q≡1 it is 2 (identity) or −1 (three-cycle).
+
+* No characteristic-zero collisions
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-157202f635c3
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+In fact all the triangle slopes are distinct. Any element
+of G fixing m fixes the first label functional on M* just
+computed: it leaves the input m−c unchanged in the common
+element construction. Hence it fixes a nonzero multiple of
+the determinant-twisted quintic f. On the rational projective
+line its three zeros form exactly the three vertex lines.
+Their projective stabilizer consists of the six permutations,
+since a projectivity fixing three points is the identity and
+all permutations are realized by the triangle. Remove that
+permutation. A remaining scalar acts on M by its first power,
+so must equal one. Thus the stabilizer is exactly S₃ and the
+slope polynomial is irreducible of degree 840·812/6=113680.
+This argument uses the nonzero arithmetic label, without
+expanding a resolvent of that degree.
+
+* Compute the norm in degree 420
+:PROPERTIES:
+:ID: org:01a2825d-6040-71d4-8041-15714f70af38
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Write P for the monic polynomial of the unshifted x-coordinates
+of the nonzero torsion points modulo sign. Put
+\(g(X)=X^3-X^2-77X+289\). Form
+\[
+ B_c(Y)=\operatorname{Res}_X(P(X),(Y+cX)^2-g(X)).
+\]
+Its 840 roots with multiplicities are y(V)−c x(V) for nonzero V.
+Let x_j denote the rational function x([j]V) of X=x(V).
+For 2≤j≤27 put
+\[
+ D_j(c)=\prod_{P(X)=0}\left(c^2-X-x_j-x_{j+1}+1\right).
+\]
+The x_j are regular on these roots. Directly,
+\[
+ \operatorname{disc}_Y B_c =
+ 4^{420}\operatorname{Res}(P,g)\,(\operatorname{disc}P)^4
+ \left(\prod_{j=2}^{27}D_j(c)\right)\Delta(c)^6 .
+\]
+Indeed the opposite pairs contribute the first two factors.
+Each pair of distinct x-coordinates supplies four squared
+x-differences after factoring out the slope terms. The dependent
+nonopposite ordered pairs are (V,[j]V); pairing V with −V
+uses \(m(V,[j]V)^2=X+x_j+x_{j+1}-1\) and gives the displayed
+D_j. Counting ordered pairs accounts for the square. Each
+independent unordered pair belongs to exactly one triangle,
+and its three edges contribute the sixth power. As a degree
+check, 26·840+6·113680=703920=840·839−840.
+
+For integer c, one can therefore target a single rational
+norm and its Taylor coefficients of orders 0 through 6 without representing
+elements in the full division field. Compute the identity over
+the rationals before reducing (cancel common polynomial factors
+if a denominator vanishes). Remove bad primes 2,11,29.
+At a remaining prime dividing the norm, a unit coefficient of
+order six in the shifted norm polynomial forces one simple
+triangle modulo q: reduction of Δ has multiplicity one since
+its sixth power has multiplicity six. All lower coefficients
+vanish modulo q by q-integrality of Δ and Δ(c)≡0. This is a Taylor
+coefficient, so no inversion of 6! is required. If the
+remaining norm part has valuation not divisible by 29 at
+some such prime, the factor 6 is invertible modulo 29 and
+the obstruction applies. Equivalently remove all prime powers
+sharing support with the sixth coefficient and test for a
+29th power as in mixed.org. This formula is a proposed
+calculation, not an evaluated norm.

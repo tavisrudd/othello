@@ -1,0 +1,107 @@
+#+title: C1737 | A geometric obstruction to building the missing unit
+#+date: 2026-12-16
+
+* The test
+:PROPERTIES:
+:ID: org:01a2825d-6034-74db-80b1-131666cf3db5
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+Let L=ℚ(E[29]), K the field of one line and H=Gal(L/U) as in
+[[file:ordinary.org][ordinary.org]]. On a power E^r take a rational function f over
+K, regular and nonzero at X=P+R with P∈E(K)^r and R∈E[29]^r.
+Suppose its divisor is a sum of pullbacks
+\[
+       \operatorname{div} f=\sum_i l_i^*D_i
+\]
+where each l_i is a nonzero integral linear combination of the
+coordinates, and each D_i is an arbitrary divisor on E over K.
+Put σ=2I. Then \(N_{L/U}f(X)\) is fixed by σ². In particular its entire
+faithful scalar component and its [[file:dlog.org][local label]] vanish, even on
+removing a uniformizer power. Indeed −I is (σ²)^7, so even
+the entire odd projection vanishes. This
+includes products of translated differences of x-coordinates
+on independent torsion vectors, even with rational nontorsion
+translations. No genericity of their reductions is needed.
+
+* One-vector step
+:PROPERTIES:
+:ID: org:01a2825d-6034-74db-80b1-131530e66286
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+For a single 29-vector V the multiset of hV for h∈H is
+stable under 4I=σ². For V on the distinguished line, d^(−5)
+runs through all nonzero multipliers, with zero fixed. Off
+the line, the second coordinate varies over its square coset
+by d^6, and the unipotent subgroup translates the first
+coordinate freely. Multiplicities are constant on the orbit.
+Consequently the norm to U of any nonzero element of K(V)
+is fixed by σ², which fixes K and commutes with H.
+
+* Remove the entanglement of different vectors
+:PROPERTIES:
+:ID: org:01a2825d-6034-74db-80b1-1314c2596bdd
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+The coefficients below kill both the degree and the Abel sum
+while sending both multiplied arguments to K-points.
+For any divisor D on E over K the divisor
+\[
+       841D-15[29]^*D+14[-29]^*D
+\]
+is principal over K. Both degree and Abel sum vanish: the
+multipliers for pullback by [m] are m² and m, respectively.
+Indeed the m² preimages of a point sum to m times the point
+since the kernel sums to zero here. The two identities are
+841−15·841+14·841=0 and 841−15·29−14·29=0.
+Use the degree-zero divisor criterion on E and descent
+(equivalently normalize the leading coefficient at the origin).
+Writing g_i for a function with this divisor for D_i gives
+\[
+       f^{841}\,(f\circ[-29])^{14}/(f\circ[29])^{15}
+                = C\prod_i (g_i\circ l_i),\qquad C\in K^\times,
+\]
+since multiplication commutes with the l_i. The two multiplied
+arguments at X are K-rational, while each l_i(X) depends on
+just one torsion vector over K.
+
+If any factor has a pole or zero, translate X along a generic
+formal arc at the origin defined over K. Use a tangent outside
+the finite union of zero sets of the initial homogeneous forms
+of numerators and denominators in local coordinates. Such a
+choice exists since K is infinite; use local parameters at the
+origin and translation to define the arc. Multiplication by
+±29 sends it to a K-arc based at ±29P. The other arguments
+are arcs over K(l_i(R)). Equate leading Laurent coefficients,
+so the first factor contributes f(X)^841 as required.
+Taking norms now fixes the 841st power under σ². The ratio
+of the conjugate of the norm by σ² to the norm itself is an
+841st root of unity in U and hence trivial (U has a real
+embedding). This proves the assertion. The exact torsion
+argument is necessary since 841 is zero modulo 29.
+
+* Consequences
+:PROPERTIES:
+:ID: org:01a2825d-6034-74db-80b1-13136f2db4f7
+:ADDED: [2026-12-16 Wed 21:58]
+:END:
+For x(A)−x(B) the divisor is the sum of A=B and A=−B
+minus twice each coordinate pole. This follows directly from
+the degree-two x map. Thus even pairing independent lines
+before norming cannot rescue such expressions. If auxiliary
+data lie in an extension linearly disjoint from L over K,
+first norm their function to K, provided the divisor still
+has this form (for fixed rational linear forms the conjugate
+divisors simply add). No independence of unspecified auxiliary
+fields is assumed.
+
+As a check, the same proof works with p any odd prime in the
+multiplication identity, replacing (841,−15,14) by
+\((p^2,-(p+1)/2,(p-1)/2)\). The orbit calculation and the
+absence of p-power roots in the base of the norm must be
+checked separately in another application.
+
+A productive candidate must escape at least one hypothesis.
+For example additive traces can have zero divisors on E²
+which are not sums of these pullbacks. The assertion does
+not exclude arbitrary linear combinations of values, norms
+with nontrivial coefficient-field action, or general units.
