@@ -1,16 +1,16 @@
 'use strict';
 (()=>{
-const desk=$('desk'), paper=$('paperText'), companion=$('companion'), scroller=$('compScroll');
+const desk=$('desk'), paper=$('paperText'), sidebar=$('sidebar');
 const small=matchMedia('(max-width:720px)');
 const headings=[...paper.querySelectorAll('h1,h2')];
 const contexts=[...paper.querySelectorAll('[data-for],h1,h2')];
-let pinned=false, current, mode='visual', restoreMode='visual', reference, pending=false;
+let pending=false;
+const {element,jump}=primaryReader;
 const macros={'\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\Z':'\\mathbb{Z}','\\one':'\\mathbf{1}',
   '\\diag':'\\operatorname{diag}','\\tr':'\\operatorname{tr}','\\supp':'\\operatorname{supp}',
   '\\M':'\\mathcal{M}','\\Q':'\\mathcal{Q}','\\D':'\\mathcal{D}','\\E':'\\mathcal{E}',
   '\\dd':'\\,\\mathrm{d}','\\dvol':'\\,\\mathrm{d}\\mathrm{vol}'};
 const layouts=document.querySelectorAll('.layouts [data-layout]');
-const actions=companion.querySelectorAll('[data-pane]');
 // Retain the top paragraph through changes in line wrapping.
 let place;
 function remember(){
@@ -55,12 +55,6 @@ bar.onkeydown=e=>{
   e.preventDefault();
   divide(+bar.getAttribute('aria-valuenow')+(['ArrowUp','ArrowLeft'].includes(e.key)?-3:3));
 };
-function pin(on){
-  pinned=on;
-  $('lock').setAttribute('aria-pressed',on);
-  $('lock').textContent=on?'Unpin':'Pin';
-}
-$('lock').onclick=()=>{pin(!pinned);if(!pinned)follow()};
 function scrollToElement(box,target){
   box.scrollTop+=target.getBoundingClientRect().top-box.getBoundingClientRect().top-20;
 }
@@ -73,96 +67,312 @@ function jumpPaper(id){
   destination=id;
   follow();
 }
-// Move the live panel so its search, expanded rows and links keep their state.
-const lower=$('lower'), splitBar=$('sideDivider'), splitBtn=$('sideSplit');
-const panels={notation:$('glossary'),links:$('connections')};
-const homes={};
-for(const [key,panel] of Object.entries(panels)){
-  homes[key]=document.createComment(key);
-  panel.before(homes[key]);
+const panels=[];
+function targetPane(type){
+  const match=panels.find(p=>p.mode===type&&!p.pinned)||panels.find(p=>p.mode===type);
+  const target=match||panels[0];
+  const rect=target.host.getBoundingClientRect(),box=sidebar.getBoundingClientRect();
+  if(rect.top<box.top)sidebar.scrollTop+=rect.top-box.top;
+  else if(rect.bottom>box.bottom)sidebar.scrollTop+=rect.bottom-box.bottom;
+  return target;
 }
-let below='';
-function dock(key){
-  if(key===below)return;
-  if(below)homes[below].after(panels[below]);
-  below=key;
-  companion.classList.toggle('duplex',!!key);
-  splitBtn.setAttribute('aria-pressed',!!key);
-  splitBtn.textContent=key?'Unsplit':'Split';
-  if(!key)return;
-  lower.replaceChildren(panels[key]);
-  $('lowerChoice').value=key;
-  if(key==='notation')glossary();
-  else index();
-  lower.scrollTop=0;
-}
-splitBtn.onclick=()=>visit(()=>{
-  if(below)dock('');
-  else{
-    if(mode==='notation')pane('links');
-    dock('notation');
+function refreshStack(){
+  for(const p of panels){
+    p.close.disabled=panels.length===1;
+    p.close.closest('aside').classList.toggle('duplex',panels.length>1);
   }
-});
-$('lowerChoice').onchange=e=>visit(()=>{
-  const key=e.target.value, old=below;
-  dock(key);
-  if(mode===key)pane(old);
-});
-function sizeLower(value){
-  value=Math.max(25,Math.min(75,Math.round(value)));
-  splitBar.setAttribute('aria-valuenow',value);
-  companion.style.setProperty('--lower',value+'%');
 }
-splitBar.onpointerdown=e=>splitBar.setPointerCapture(e.pointerId);
-splitBar.onpointermove=e=>{
-  if(!splitBar.hasPointerCapture(e.pointerId))return;
-  const bottom=companion.getBoundingClientRect().bottom;
-  sizeLower(100*(bottom-e.clientY)/companion.clientHeight);
-};
-splitBar.onkeydown=e=>{
-  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
-  e.preventDefault();
-  sizeLower(+splitBar.getAttribute('aria-valuenow')+(e.key==='ArrowUp'?5:-5));
-};
-function pane(which){
-  if(below===which)dock(which==='notation'?'links':'notation');
-  mode=which;
-  if(which!=='ref')restoreMode=which;
-  companion.dataset.pane=which;
-  for(const btn of actions)btn.setAttribute('aria-pressed',btn.dataset.pane===which);
-  scroller.scrollTop=0;
-  if(which==='notation')glossary();
-  if(which==='lean')terms();
-  if(which==='links')index();
-}
-function select(id,which){
-  const featured=Object.hasOwn(claims,id);
-  if(featured&&chapter!==id.slice(4))show(id.slice(4));
-  if(current!==id)highlight();
-  if(current!==id||picked!==id){
-    $('query').value='';
-    inspect(id);
+function addPane(type,key=panels[0].current){
+  const host=element('div','','extraPane');
+  const root=host.attachShadow({mode:'open'});
+  for(const link of document.querySelectorAll('head link[rel=stylesheet]'))root.append(link.cloneNode());
+  const frame=element('div','','book embedded');
+  frame.append(paneTemplate.cloneNode(true));
+  root.append(frame);
+  const handle=element('div','','paneHandle');
+  handle.tabIndex=0;
+  handle.setAttribute('role','separator');
+  handle.setAttribute('aria-label','Resize adjacent companion panes');
+  handle.setAttribute('aria-orientation','horizontal');
+  handle.setAttribute('aria-valuenow','50');
+  function resize(delta){
+    const upper=handle.previousElementSibling;
+    const a=upper.offsetHeight,b=host.offsetHeight;
+    const height=Math.max(140,Math.min(a+b-140,a+delta));
+    const unit=(+upper.style.flexGrow||1)+(+host.style.flexGrow||1);
+    upper.style.flexGrow=unit*height/(a+b);
+    host.style.flexGrow=unit*(a+b-height)/(a+b);
+    handle.setAttribute('aria-valuenow',Math.round(100*height/(a+b)));
   }
-  current=id;
-  for(const el of contexts)el.classList.toggle('active',el.dataset.for===id);
-  const n=nodes[id];
-  $('locate').textContent=n.number+' · '+n.title;
-  $('locate').title='Find this statement in the paper';
-  $('fullProof').hidden=!featured;
-  if(featured)$('fullProof').hash=chapter;
-  for(const btn of actions)btn.hidden=!featured&&['visual','lean'].includes(btn.dataset.pane);
-  if(which==='notation'&&mode==='notation')return;
-  pane(featured||which==='notation'?which:'links');
+  handle.onpointerdown=e=>handle.setPointerCapture(e.pointerId);
+  handle.onpointermove=e=>{
+    if(handle.hasPointerCapture(e.pointerId))resize(e.clientY-handle.getBoundingClientRect().top-handle.offsetHeight/2);
+  };
+  handle.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();resize(e.key==='ArrowUp'?-18:18);
+  };
+  sidebar.append(handle,host);
+  const pane=createPane(root,createReader(root),host);
+  panels.push(pane);
+  if(type==='ref'){pane.select(key,'links');pane.showReference(key)}
+  else pane.select(key,type);
+  refreshStack();
+  sidebar.scrollTop=sidebar.scrollHeight;
 }
-$('locate').onclick=()=>visit(()=>jumpPaper(current));
+function removeLast(){
+  const {host}=panels.pop();
+  host.previousElementSibling.remove();
+  host.remove();
+}
+function closePane(host){
+  if(panels.length===1)return;
+  if(host===panels[0].host){
+    panels[0].restore(panels[1].save());
+    host=panels[1].host;
+  }
+  const i=panels.findIndex(p=>p.host===host);
+  panels.splice(i,1);
+  host.previousElementSibling.remove();
+  host.remove();
+  refreshStack();
+}
+function createPane(root,api,host){
+  const $=id=>root.getElementById(id)||document.getElementById(id);
+  const {terms,index,show,inspect,declaration}=api;
+  const companion=$('companion'),scroller=$('compScroll');
+  const actions=companion.querySelectorAll('button[data-pane]');
+  let pinned=false,current,mode='visual',restoreMode='visual',reference,symbolRef;
+  const close=companion.querySelector('.closePane');
+  close.onclick=()=>visit(()=>closePane(host));
+  for(const btn of actions){
+    const group=element('span','','tabPair'),add=element('button','+','addPane');
+    add.title='Open '+btn.textContent+' in a new pane';
+    add.setAttribute('aria-label',add.title);
+    add.onclick=()=>visit(()=>addPane(btn.dataset.pane,current));
+    btn.before(group);group.append(btn,add);
+  }
+  if(root!==document)root.addEventListener('click',binding);
+  function pin(on){
+    pinned=on;
+    $('lock').setAttribute('aria-pressed',on);
+    $('lock').textContent=on?'Unpin':'Pin';
+  }
+  $('lock').onclick=()=>{pin(!pinned);if(!pinned)follow()};
+  function pane(which){
+    mode=which;
+    if(which!=='ref')restoreMode=which;
+    companion.dataset.pane=which;
+    for(const btn of actions)btn.setAttribute('aria-pressed',btn.dataset.pane===which);
+    scroller.scrollTop=0;
+    if(which==='notation')glossary();
+    if(which==='lean')terms();
+    if(which==='links')index();
+  }
+  function select(id,which){
+    const featured=Object.hasOwn(claims,id);
+    if(featured&&api.chapter!==id.slice(4))show(id.slice(4));
+
+    if(current!==id||api.picked!==id){
+      $('query').value='';
+      inspect(id);
+    }
+    current=id;
+    if(panels[0]?.host===host)for(const el of contexts)el.classList.toggle('active',el.dataset.for===id);
+    const n=nodes[id];
+    $('locate').textContent=n.number+' · '+n.title;
+    $('locate').title='Find this statement in the paper';
+    $('fullProof').hidden=!featured;
+    if(featured)$('fullProof').hash=api.chapter;
+    for(const btn of actions)btn.parentElement.hidden=!featured&&['visual','lean'].includes(btn.dataset.pane);
+    if(which==='notation'&&mode==='notation')return;
+    pane(featured||which==='notation'?which:'links');
+  }
+  $('locate').onclick=()=>visit(()=>jumpPaper(current));
+  function showReference(id){
+    const target=$(id);
+    if(!target||!paper.contains(target))return;
+    symbolRef=null;
+    reference=id;
+    const box=$('citation'), {copy,heading}=excerpt(target);
+    const go=element('button','Go to passage →');
+    go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(id)});
+    const back=element('button','← Back to companion');
+    back.onclick=()=>{pane(restoreMode);follow()};
+    box.replaceChildren(back,element('h3',heading),copy,go);
+    if(nodes[id]){
+      const links=element('button','See connections →');
+      links.onclick=()=>visit(()=>targetPane('links').select(id,'links'));
+      box.append(links);
+    }
+    pane('ref');
+  }
+  for(const btn of actions)btn.onclick=()=>visit(()=>{
+    const which=btn.dataset.pane;
+    if(which==='ref')showReference(reference||current);
+    else {pane(which);follow()}
+  });
+  function openResult(id,which){
+    if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+    select(id,which);
+    jumpPaper(id);
+  }
+  function glossary(sectionId=contents.dataset.key||'paper-start'){
+    const box=$('glossary');
+    if(box.dataset.scope===sectionId)return;
+    box.dataset.scope=sectionId;
+    const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
+    const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
+    box.replaceChildren(element('small','Notation'),element('h2',label));
+    scroller.scrollTop=0;
+    if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
+    for(const entry of matches){
+      const row=element('details',''), heading=element('summary',''), token=element('span','');
+      katex.render(entry.forms[0],token,{macros});
+      heading.append(token,element('span',entry.title));
+      row.dataset.entry=symbols.indexOf(entry);
+      row.append(heading);
+      let timer;
+      row.onpointerenter=e=>{
+        if(!mouse.matches||e.pointerType!=='mouse'||row.open)return;
+        timer=setTimeout(()=>{
+          if(row.open||!row.isConnected)return;
+          row.dataset.preview='';
+          row.open=true;
+        },160);
+      };
+      row.onpointerleave=()=>{
+        clearTimeout(timer);
+        if(row.hasAttribute('data-preview')){
+          delete row.dataset.preview;
+          if(!row.contains(document.activeElement))row.open=false;
+        }
+      };
+      heading.onclick=e=>{
+        clearTimeout(timer);
+        if(row.hasAttribute('data-preview')){
+          e.preventDefault();
+          delete row.dataset.preview;
+        }
+      };
+      row.ontoggle=()=>{
+        if(!row.open||row.children.length>1)return;
+        const body=definitionBox(entry);
+        const go=element('button','Go to '+entry.origin+' →');
+        go.onclick=()=>visit(()=>{jumpPaper(entry.source)});
+        body.replaceChild(go,body.lastElementChild);
+        row.append(body);
+      };
+      box.append(row);
+    }
+  }
+  function revealSymbol(id){
+    const section=sections.get(paragraphBlock(document.getElementById(symbols[id].scope)));
+    glossary(section);
+    const row=$('glossary').querySelector('details[data-entry="'+id+'"]');
+    if(!row)return;
+    delete row.dataset.preview;
+    row.open=true;
+    scrollToElement(scroller,row);
+  }
+  function symbolCard(id,form){
+    hidePreview();
+    symbolRef=[id,form];
+    const entry=symbols[id];
+    reference=entry.source;
+    const back=element('button','← Back to companion');
+    back.onclick=()=>{pane(restoreMode);follow()};
+    const go=element('button','Go to '+entry.origin+' →');
+    go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(entry.source)});
+    $('citation').replaceChildren(back,definitionBox(entry,entry.forms[form]),go);
+    if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+    pane('ref');
+  }
+
+  function navigateLink(link){
+    const id=link.hash.slice(1);
+    if($(id)&&paper.contains($(id))){
+      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,claims[id]?'visual':'links');
+      else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
+      else{
+        if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
+        showReference(id);
+      }
+      return;
+    }
+    const [type,key,name]=id.split('/');
+    if(type==='lean'){
+      if(key!==api.chapter)openResult('thm:'+key,'lean');
+      $('term').value='';
+      pane('lean');declaration(name);
+      scrollToElement(scroller,$('signature'));
+      if(name&&$('proof-'+current)){
+        const passage=passages.get(name);
+        highlight(passage);
+        scrollToElement(paper,passage||$('proof-'+current));
+      }
+    }else if(type==='node'){
+      if(nodes[key].page)openResult(key,'links');
+      else {inspect(key);pane('links')}
+      scrollToElement(scroller,$('map'));
+    }else if(type==='graph'||type==='bridge')openResult('thm:'+type,'visual');
+  }
+
+  function sync(key){
+    if(pinned)return;
+    if(mode==='notation')glossary();
+    if(mode!=='ref'&&key&&key!==current)select(key,mode);
+  }
+  function save(){
+    return {
+      mode, current, picked:api.picked, pinned, restoreMode, reference, symbolRef,
+      scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
+      declaration:api.selection?.name, scroll:scroller.scrollTop,
+      visual:api.visualState(),weight:host.style.flexGrow,query:$('query').value,term:$('term').value
+    };
+  }
+  function restore(state){
+    host.style.flexGrow=state.weight;
+    pin(state.pinned);
+    select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
+    if(claims[state.current])api.restoreVisual(state.visual);
+    if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
+    if(claims[state.current]&&state.declaration){
+      $('term').value='';declaration(state.declaration);
+    }
+    if(state.scope&&state.mode==='notation'){
+      glossary(state.scope);
+      [...$('glossary').children].forEach((el,i)=>{
+        if(el.tagName==='DETAILS')el.open=state.opened.includes(i);
+      });
+    }
+    if(state.mode==='ref'){
+      if(state.symbolRef)symbolCard(...state.symbolRef);
+      else showReference(state.reference);
+    }
+
+    scroller.scrollTop=state.scroll;
+
+    $('query').value=state.query;
+    $('term').value=state.term;
+    if(mode==='links')index();
+    if(mode==='lean')terms();
+  }
+  function leanStep(key,name,paragraph){
+    select(key,'lean');declaration(name);scrollToElement(scroller,$('signature'));
+    highlight(paragraph);scrollToElement(paper,paragraph);
+  }
+  if(root===document)select('thm:graph','visual');
+  return {host,close,save,restore,sync,select,openResult,navigateLink,symbolCard,revealSymbol,showReference,leanStep,
+    get mode(){return mode},get pinned(){return pinned},get current(){return current}};
+}
+
 function follow(){
   if(!paper.clientHeight)return;
   const top=paper.getBoundingClientRect().top+Math.min(125,paper.clientHeight*.29);
   const above=el=>el.getBoundingClientRect().top<=top;
   const h=headings.findLast(above)||headings[0];
   activeSection(h);
-  if((mode==='notation'||below==='notation')&&!pinned)glossary();
-  if(pinned||mode==='ref')return;
   const context=contexts.findLast(above)||headings[0];
   let key=context.dataset.for;
   if(!key){
@@ -170,7 +380,7 @@ function follow(){
     else if(context.id==='sec:bridge')key='thm:bridge';
     else key=contexts.slice(contexts.indexOf(context)+1).find(el=>el.dataset.for)?.dataset.for;
   }
-  if(key&&key!==current)select(key,!below&&claims[key]&&mode==='links'?'visual':mode);
+  for(const p of panels)p.sync(key);
 }
 paper.onscroll=()=>{
   if(pending)return;
@@ -185,36 +395,6 @@ function excerpt(target){
   const heading=target.matches('h1,h2')?target.textContent:id.startsWith('bib-')?'Reference '+(Array.from(target.parentNode.children).indexOf(target)+1):'From the paper';
   return {copy,heading};
 }
-function showReference(id){
-  const target=$(id);
-  if(!target||!paper.contains(target))return;
-  symbolRef=null;
-  reference=id;
-  const box=$('citation'), {copy,heading}=excerpt(target);
-  const go=element('button','Go to passage →');
-  go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(id)});
-  const back=element('button','← Back to companion');
-  back.onclick=()=>{pane(restoreMode);follow()};
-  box.replaceChildren(back,element('h3',heading),copy,go);
-  if(nodes[id]){
-    const links=element('button','See connections →');
-    links.onclick=()=>visit(()=>select(id,'links'));
-    box.append(links);
-  }
-  pane('ref');
-}
-for(const btn of actions)btn.onclick=()=>visit(()=>{
-  const which=btn.dataset.pane;
-  if(which===below){lower.focus();return}
-  if(which==='ref')showReference(reference||current);
-  else {pane(which);follow()}
-});
-function openResult(id,which){
-  if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-  pin(false);
-  select(id,which);
-  jumpPaper(id);
-}
 for(const el of paper.querySelectorAll('.statement')){
   const key=el.id;
   const row=element('div','','jumpbar');
@@ -222,7 +402,7 @@ for(const el of paper.querySelectorAll('.statement')){
   for(const type of opts){
     const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage,links:'Connections'}[type];
     const btn=element('button',title);
-    btn.onclick=()=>visit(()=>openResult(key,type));
+    btn.onclick=()=>visit(()=>targetPane(type).openResult(key,type));
     row.append(btn);
   }
   const proof=element('button','Proof ↓');
@@ -252,7 +432,6 @@ for(const heading of headings){
     e.preventDefault();e.stopPropagation();closeMenu();
     contents.focus({preventScroll:true});
     visit(()=>{
-      if(mode==='ref')pane(restoreMode);
       jumpPaper(heading.id);
     });
   };
@@ -348,55 +527,6 @@ function markNotation(block,section){
       (original,inline,display)=>original.slice(0,2)+decorate(inline??display)+original.slice(-2));
   }
 }
-function glossary(sectionId=contents.dataset.key||'paper-start'){
-  const box=$('glossary');
-  if(box.dataset.scope===sectionId)return;
-  box.dataset.scope=sectionId;
-  const label=sectionId==='paper-start'?'Abstract':$(sectionId).textContent;
-  const matches=symbols.filter(entry=>sections.get(paragraphBlock($(entry.scope)))===sectionId);
-  box.replaceChildren(element('small','Notation'),element('h2',label));
-  const container=below==='notation'?lower:scroller;
-  container.scrollTop=0;
-  if(!matches.length)box.append(element('p','No notation has been annotated for this section.'));
-  for(const entry of matches){
-    const row=element('details',''), heading=element('summary',''), token=element('span','');
-    katex.render(entry.forms[0],token,{macros});
-    heading.append(token,element('span',entry.title));
-    row.append(heading);
-    let timer;
-    row.onpointerenter=e=>{
-      if(!mouse.matches||e.pointerType!=='mouse'||row.open)return;
-      timer=setTimeout(()=>{
-        if(row.open||!row.isConnected)return;
-        row.dataset.preview='';
-        row.open=true;
-      },160);
-    };
-    row.onpointerleave=()=>{
-      clearTimeout(timer);
-      if(row.hasAttribute('data-preview')){
-        delete row.dataset.preview;
-        if(!row.contains(document.activeElement))row.open=false;
-      }
-    };
-    heading.onclick=e=>{
-      clearTimeout(timer);
-      if(row.hasAttribute('data-preview')){
-        e.preventDefault();
-        delete row.dataset.preview;
-      }
-    };
-    row.ontoggle=()=>{
-      if(!row.open||row.children.length>1)return;
-      const body=definitionBox(entry);
-      const go=element('button','Go to '+entry.origin+' →');
-      go.onclick=()=>visit(()=>{pin(false);jumpPaper(entry.source)});
-      body.replaceChild(go,body.lastElementChild);
-      row.append(body);
-    };
-    box.append(row);
-  }
-}
 function definitionBox(entry,spelling){
   const box=element('div','','definition');
   const title=element('h3',entry.title);
@@ -412,20 +542,6 @@ function definitionBox(entry,spelling){
   renderMathInElement(box,{macros,delimiters:[{left:'$',right:'$',display:false}]});
   return box;
 }
-function symbolCard(id,form){
-  hidePreview();
-  symbolRef=[id,form];
-  const entry=symbols[id];
-  reference=entry.source;
-  const back=element('button','← Back to companion');
-  back.onclick=()=>{pane(restoreMode);follow()};
-  const go=element('button','Go to '+entry.origin+' →');
-  go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(entry.source)});
-  $('citation').replaceChildren(back,definitionBox(entry,entry.forms[form]),go);
-  if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-  pane('ref');
-}
-
 function preview(link){
   if(!menu.hidden)return;
   if(link.matches(symbolSelector)){
@@ -478,7 +594,11 @@ window.addEventListener('resize',hidePreview);
 function binding(e){
   const symbol=e.target.closest(symbolSelector);
   if(symbol&&paper.contains(symbol)&&!window.getSelection().toString()){
-    visit(()=>symbolCard(symbol.dataset.symbol,symbol.dataset.form));
+    visit(()=>{
+      const notation=panels.some(p=>p.mode==='notation')&&targetPane('notation');
+      if(notation.mode==='notation')notation.revealSymbol(symbol.dataset.symbol);
+      else targetPane('ref').symbolCard(symbol.dataset.symbol,symbol.dataset.form);
+    });
     return;
   }
   const link=e.target.closest('a');
@@ -486,35 +606,10 @@ function binding(e){
   hidePreview();
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
-  visit(()=>navigateLink(link));
-}
-function navigateLink(link){
   const id=link.hash.slice(1);
-  if($(id)&&paper.contains($(id))){
-    if(link.closest('.statement h3')&&paper.contains(link))openResult(id,claims[id]?'visual':'links');
-    else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
-    else{
-      if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-      showReference(id);
-    }
-    return;
-  }
-  const [type,key,name]=id.split('/');
-  if(type==='lean'){
-    if(key!==chapter)openResult('thm:'+key,'lean');
-    $('term').value='';
-    pane('lean');declaration(name);
-    scrollToElement(scroller,$('signature'));
-    if(name&&$('proof-'+current)){
-      const passage=passages.get(name);
-      highlight(passage);
-      scrollToElement(paper,passage||$('proof-'+current));
-    }
-  }else if(type==='node'){
-    if(nodes[key].page)openResult(key,'links');
-    else {inspect(key);pane('links')}
-    scrollToElement(scroller,$('map'));
-  }else if(type==='graph'||type==='bridge')openResult('thm:'+type,'visual');
+  const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
+    ['graph','bridge'].includes(id)?'visual':link.closest('.statement h3')?(claims[id]?'visual':'links'):'ref';
+  visit(()=>targetPane(type).navigateLink(link));
 }
 desk.addEventListener('click',binding);
 // These are editorial correspondences with individual proof passages.
@@ -526,8 +621,7 @@ function connect(key,position,title,name){
   passages.set(name,paragraph);
   button.onclick=()=>visit(()=>{
     if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
-    pin(false);select(key,'lean');declaration(name);scrollToElement(scroller,$('signature'));
-    highlight(paragraph);
+    targetPane('lean').leanStep(key,name,paragraph);
   });
 }
 function highlight(p){
@@ -604,15 +698,13 @@ function typesetAround(target){
 // Store a paragraph and its distance from the viewport edge. Pixel offsets
 // from the start of the paper change as earlier equations are typeset.
 history.scrollRestoration='manual';
-let symbolRef, destination;
+let destination;
 function snapshot(){
   const edge=paper.getBoundingClientRect().top;
   const block=paper.clientHeight?blocks.find(el=>el.getBoundingClientRect().bottom>edge):null;
   return {
     reader:true, block:blocks.indexOf(block), delta:block?block.getBoundingClientRect().top-edge:0,
-    below, lowerScroll:lower.scrollTop, mode, current, picked, pinned, restoreMode, reference, symbolRef,
-    scope:$('glossary').dataset.scope, opened:[...$('glossary').children].flatMap((el,i)=>el.open&&!el.hasAttribute('data-preview')?[i]:[]),
-    declaration:selection?.name, scroll:scroller.scrollTop,
+    panes:panels.map(p=>p.save()),sidebarScroll:sidebar.scrollTop,
     focus:[...passages].find(([,p])=>p.classList.contains('focused'))?.[0]
   };
 }
@@ -636,33 +728,22 @@ function restoreVisit(state){
     typesetAround(target);
     paper.scrollTop+=target.getBoundingClientRect().top-paper.getBoundingClientRect().top-state.delta;
   }
-  dock(state.below);
-  pin(state.pinned);
-  select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
-  if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
-  if(claims[state.current]&&state.declaration){
-    $('term').value='';declaration(state.declaration);
+  if(state.panes){
+    while(panels.length>state.panes.length)removeLast();
+    while(panels.length<state.panes.length)addPane('links');
+    state.panes.forEach((saved,i)=>panels[i].restore(saved));
+    sidebar.scrollTop=state.sidebarScroll;
+    refreshStack();
   }
   highlight(passages.get(state.focus));
-  if(state.scope&&(state.mode==='notation'||below==='notation')){
-    glossary(state.scope);
-    [...$('glossary').children].forEach((el,i)=>{
-      if(el.tagName==='DETAILS')el.open=state.opened.includes(i);
-    });
-  }
-  if(state.mode==='ref'){
-    if(state.symbolRef)symbolCard(...state.symbolRef);
-    else showReference(state.reference);
-  }
-  lower.scrollTop=state.lowerScroll;
-  scroller.scrollTop=state.scroll;
   follow();
 }
 const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
 window.addEventListener('popstate',e=>restoreVisit(e.state));
 // Native fragment navigation scrolls after popstate. Align it once that finishes.
 window.addEventListener('hashchange',()=>{if(!history.state?.reader)start()});
-select('thm:graph','visual');
+panels.push(createPane(document,primaryReader,$('companion')));
+refreshStack();
 document.addEventListener('DOMContentLoaded',()=>{
   for(const heading of paper.querySelectorAll('.written h4')){
     const lead=heading.nextElementSibling;

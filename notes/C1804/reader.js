@@ -5,6 +5,10 @@ const doc = '../conference-noise-metastability/';
 const pdf = page => doc+'main.pdf#page='+page;
 const url = hash => location.pathname+'#'+hash;
 const entries = Object.keys(nodes);
+// Each companion owns its controls and selection, sharing immutable paper data.
+const paneTemplate = document.getElementById('companion')?.cloneNode(true);
+function createReader(root){
+const $ = id => root.getElementById(id);
 const fmt = n => String(n).replace('-', '−');
 const names = ['r₁','r₂','r₃','−c₁','−c₂','−c₃'];
 const steps = {
@@ -154,7 +158,7 @@ function declaration(name){
   $('source').href=selection.url;
   $('backStep').href=url(chapter);
   renderLean($('proofCode'),selection.proof);
-  renderLean(document.querySelector('#signature code'),selection.signature);
+  renderLean(root.querySelector('#signature code'),selection.signature);
   const step=steps[chapter].find(s=>s[2]===selection.name);
   $('focusNote').textContent=step?'In the argument · '+step[0]:nodes['thm:'+chapter].number+' · '+nodes['thm:'+chapter].title;
   terms();
@@ -204,7 +208,7 @@ function show(which){
   chapter=which;
   const key='thm:'+which, node=nodes[key], bridge=which==='bridge';
   claim=claims[key];
-  for(const a of document.querySelectorAll('[data-step]')){
+  for(const a of root.querySelectorAll('[data-step]')){
     const active=a.dataset.step===which;
     $('title-'+a.dataset.step).hidden=!active;
     if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -280,7 +284,7 @@ function route(){
 }
 $('query').oninput=index;
 $('term').oninput=terms;
-if(!$('desk')){
+if(!paneTemplate){
   window.addEventListener('hashchange',route);
   $('reader').addEventListener('click',e=>{
     const link=e.target.closest('a');
@@ -288,3 +292,15 @@ if(!$('desk')){
   });
   route();
 }
+
+return {element,jump,terms,index,show,inspect,declaration,
+  visualState(){return {a,b,side,next,angle:$('travel').value}},
+  restoreVisual(state){
+    ({a,b,side,next}=state);
+    $('travel').value=state.angle;
+    if(chapter==='graph')$('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
+    draw();
+  },
+  get chapter(){return chapter},get picked(){return picked},get selection(){return selection}};
+}
+const primaryReader=createReader(document);
