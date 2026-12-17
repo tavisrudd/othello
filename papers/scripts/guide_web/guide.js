@@ -23,6 +23,7 @@ function typesetSymbols(node){
     .replaceAll('⇔','\\iff ').replaceAll('≤','\\le ').replaceAll('∞','\\infty ');
   const span=document.createElement('span');
   span.className='formula inline';
+  if(source.includes('=['))span.classList.add('coordinates');
   span.textContent=node.parentElement.matches('strong')?'\\boldsymbol{'+tex+'}':tex;
   node.replaceWith(span);
 }
@@ -46,7 +47,8 @@ for(const term of document.querySelectorAll('.nativePlate p:not(.equation) i')){
 for(const p of document.querySelectorAll('.nativePlate:has(.equation) p:not(.equation,.caption,.closing)')){
   for(const node of [...p.childNodes]){
     if(node.nodeType!==3)continue;
-    const chunks=node.data.split(/(\b[A-Za-z][₀-₉ᵢⱼₖ]+)/u);
+    // Keep an indexed point and its projective coordinates in one math run.
+    const chunks=node.data.split(/(\b[A-Za-z][₀-₉ᵢⱼₖ]+(?:=\[[A-Za-z][₀-₉ᵢⱼₖ]+(?::[A-Za-z][₀-₉ᵢⱼₖ]+)+\])?)/u);
     if(chunks.length===1)continue;
     const parts=chunks.map(t=>document.createTextNode(t));
     node.replaceWith(...parts);
@@ -60,15 +62,18 @@ for(const el of document.querySelectorAll('.formula')){
 function go(n){
   if(n>=1&&n<=plates.length)location.hash='plate-'+n;
 }
-function show(){
-  const active=plates.find(p=>'#plate-'+p.dataset.plate===location.hash)||plates[0];
-  for(const p of plates)p.hidden=p!==active;
-  const n=plates.indexOf(active)+1;
+function fitEquations(active){
   for(const display of active.querySelectorAll('.formula.display')){
     display.style.fontSize='';
     if(display.scrollWidth>display.clientWidth)
       display.style.fontSize=Math.max(.86,(display.clientWidth-2)/display.scrollWidth)+'em';
   }
+}
+function show(){
+  const active=plates.find(p=>'#plate-'+p.dataset.plate===location.hash)||plates[0];
+  for(const p of plates)p.hidden=p!==active;
+  const n=plates.indexOf(active)+1;
+  if(!active.hasAttribute('data-fitted'))fitEquations(active);
   select.value=n;
   byId('prev').disabled=n===1;
   byId('next').disabled=n===plates.length;

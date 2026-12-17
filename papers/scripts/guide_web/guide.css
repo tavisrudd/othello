@@ -1,7 +1,7 @@
 :root{--gold:#856425}
 :root[data-theme=carbon]{--gold:#dfbb64}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:clamp(18px,1.43vw,21px)/1.42 'STIX Two Text',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.42 'STIX Two Text',serif}
 nav,.tools{display:flex;align-items:center;gap:.4em;padding:.25em max(2vw,8px);background:var(--paper);border-bottom:1px solid var(--rule);font:15px/1.4 'IBM Plex Mono',monospace}
 nav{position:sticky;top:0;z-index:2;justify-content:center}
 button,select{color:var(--blue);font:inherit;border:0;padding:.3em;background:transparent;cursor:pointer;min-height:44px;min-width:44px}
@@ -22,6 +22,7 @@ main{width:min(92%,1320px);margin:1.55em auto}
 .nativePlate .caption{font-size:.9em;color:var(--muted)}
 .nativePlate .caption i{margin-right:.35em}
 .nativePlate .closing{border-top:1px solid var(--rule);padding:1em 0;font-weight:700;text-align:center;font-size:1.12em}
+.nativePlate .coordinates{display:inline-block;white-space:nowrap}
 .nativePlate .formula.display{display:block;overflow:auto}
 /* Same inline and display inks as the Reader's paper text. */
 .nativePlate{--math-ink:color-mix(in srgb,var(--blue) 59%,var(--ink))}
@@ -61,7 +62,8 @@ body:has(dialog[open]){overflow:hidden}
 
 /* The inspector scales a single landscape sheet. Standalone articles reflow. */
 .sheet main{width:1440px;margin:0;padding:0}
-.sheet .nativePlate:not([hidden]){display:flex;flex-direction:column;min-height:1018px;padding:42px 66px;line-height:1.2}
+.sheet .nativePlate[data-warm][hidden]{position:absolute;inset:0 auto auto 0;width:100%;visibility:hidden}
+.sheet .nativePlate:is(:not([hidden]),[data-warm]){display:flex;flex-direction:column;min-height:1018px;padding:42px 66px;line-height:1.2}
 .sheet .nativePlate .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
 .sheet .nativePlate header{margin-bottom:.85em}
 .sheet .nativePlate header p{margin:.3em 0 .55em}
