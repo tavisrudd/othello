@@ -1,0 +1,798 @@
+\ReaderSymbol{paper-start}{r}
+  {Helper budget}{Nonnegative integer}
+  {A repair can use at most $r$ distinct helpers.}
+  {The target itself does not count.}
+  {paper-start}
+
+\ReaderSymbol{sec:introduction}{u}
+  {Lost symbol}{Binary message coordinate}
+  {The first two helpers each store this symbol.}
+  {The last two recover it together by addition.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{v}
+  {Second symbol}{Binary message coordinate}
+  {The third helper stores $v$ and the fourth stores $u+v$.}
+  {The message symbols vary independently.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{h_1}
+  {Helper symbols}{Stored coordinates}
+  {The four helpers store $u,u,v,u+v$ in that order.}
+  {The two copies consume separate resources.}
+  {sec:introduction}
+\ReaderAlias{sec:introduction}{h_1}{h_2,h_3,h_4}
+
+\ReaderSymbol{sec:recovery-equations}{\F_q}
+  {Symbol alphabet}{Finite field}
+  {Each participating helper supplies one scalar from the field with $q$ elements.}
+  {The concatenated outer code may use an extension field.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{C^\perp}
+  {Dual code}{Linear subspace}
+  {Vectors whose dot product with every codeword of $C$ vanishes.}
+  {A nonzero target coefficient allows solving the check for that symbol.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\wt(w)}
+  {Hamming weight}{Coordinate count}
+  {Number of nonzero entries in the check $w$.}
+  {A single target check of weight $r+1$ uses $r$ helpers.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\supp(w)}
+  {Support}{Coordinate subset}
+  {Positions where $w$ is nonzero.}
+  {Remove the target to get its exact helpers.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\cH_x^{(\le r)}(C)}
+  {Exact supports}{Family of helper sets}
+  {Remove $x$ from each check support containing $x$ of weight at most $r+1$.}
+  {Its upward closure allows unused helpers. Its minimal sets determine success.}
+  {sec:recovery-equations}
+\ReaderAlias{sec:recovery-equations}{\cH_x^{(\le r)}(C)}{\cH_x^{(\le r)}}
+\ReaderSymbol{sec:recovery-equations}{\cP_x^{(\le r)}(C)}
+  {Normalized equations}{Set of dual words}
+  {Checks with coefficient one at $x$ and weight at most $r+1$.}
+  {Several equations can have the same support.}
+  {sec:recovery-equations}
+\ReaderAlias{sec:recovery-equations}{\cP_x^{(\le r)}(C)}{\cP_x^{(\le r)},\cP_x^{(\leq k)}(C)}
+\ReaderSymbol{sec:recovery-equations}{f_{x,r}(A)}
+  {Repair success}{Boolean function}
+  {One exactly when the survivors $A$ contain a bounded repair.}
+  {Minimal supports suffice to test this.}
+  {sec:recovery-equations}
+\ReaderAlias{sec:recovery-equations}{f_{x,r}(A)}{f_{x,r}}
+\ReaderSymbol{sec:recovery-equations}{R_{x,r}((s_y))}
+  {Repair reliability}{Probability}
+  {Average success when each helper $y$ survives independently with probability $s_y$.}
+  {Minimum repair size alone does not determine this probability.}
+  {sec:recovery-equations}
+\ReaderAlias{sec:recovery-equations}{R_{x,r}((s_y))}{R_{x,r}}
+\ReaderSymbol{sec:recovery-equations}{P}
+  {Targets}{Coordinate subset}
+  {These are the requested coordinates in the target block.}
+  {Their columns can be linearly dependent.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{J}
+  {Available helper positions}{Coordinate subset}
+  {The complement of $P$ in the local coordinate set $E$.}
+  {A particular repair may use only a subset.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{G_P}
+  {Target columns}{Generator submatrix}
+  {Send target coefficients to their linear combination of generator columns.}
+  {Its image consists of visible target directions.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{G_J}
+  {Helper columns}{Generator submatrix}
+  {Send helper coefficients to their linear combination of generator columns.}
+  {Its kernel consists of checks using only helpers.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{W_P}
+  {Recoverable directions}{Intersection of column spans}
+  {Directions that both target and helper columns can supply.}
+  {A local recovery system requires $T\leq W_P$.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{T}
+  {Requested directions}{Linear subspace}
+  {A system recovers all target combinations in this space together.}
+  {Its dimension gives the rank of the request.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\alpha}
+  {Target normalization}{Linear map}
+  {Choose target coefficients for each requested direction.}
+  {Applying $G_P$ returns the original direction.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\beta}
+  {Helper coefficients}{Linear map}
+  {The helper columns with these coefficients cancel the target contribution.}
+  {The cost counts the union across the whole image.}
+  {sec:recovery-equations}
+\ReaderSymbol{sec:recovery-equations}{\supp(\beta(T))}
+  {Helper union}{Coordinate subset}
+  {All helpers used by at least one equation in the system.}
+  {A helper used repeatedly counts once.}
+  {sec:recovery-equations}
+
+\ReaderSymbol{sec:relative-weights}{U_P}
+  {Visible directions}{Column space}
+  {All combinations of target columns.}
+  {Intersect with the helper span to get $W_P$.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{K_P}
+  {Helper kernel}{Shortened dual}
+  {Helper vectors killed by $G_J$.}
+  {These checks need no target coefficient.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{D_P}
+  {Compatible helpers}{Punctured dual}
+  {All helper vectors mapping into $U_P$ under $G_J$.}
+  {Quotienting by $K_P$ identifies their contributions with $W_P$.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{M_t(D_P,K_P)}
+  {Relative weight}{Minimum support size}
+  {Smallest support carrying $t$ independent directions modulo the helper kernel.}
+  {This minimizes over the choice of recovered subspace.}
+  {sec:relative-weights}
+\ReaderAlias{sec:relative-weights}{M_t(D_P,K_P)}{M_t(D,K),M_t,M_1(D_P,K_P),M_\ell(D_P,K_P)}
+\ReaderSymbol{sec:relative-weights}{\mu_t(P)}
+  {Rank cost}{Helper count}
+  {Least helper union for any recoverable space of dimension $t$.}
+  {It equals the corresponding relative weight.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\rho_T(I)}
+  {Fixed request cost}{Helper count}
+  {Least local helper union recovering the specified space $T$.}
+  {Minimizing over rank $t$ gives the relative weight.}
+  {sec:relative-weights}
+\ReaderAlias{sec:relative-weights}{\rho_T(I)}{\rho_T}
+\ReaderSymbol{sec:relative-weights}{K_s(D_P,K_P)}
+  {Relative profile}{Maximum dimension}
+  {Most independent recoverable directions on $s$ helper coordinates.}
+  {The first $s$ reaching $t$ gives the relative weight.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\kappa_T^{D/K}(B)}
+  {Quotient lift cost}{Minimum support size}
+  {Minimize the support of a linear lift of the given map $B$ through the quotient.}
+  {The requested quotient values stay fixed throughout.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{\pi}
+  {Quotient projection}{Linear map}
+  {Send a vector of $D$ to its class modulo $K$.}
+  {For disjoint blocks use the direct sum of block projections.}
+  {sec:relative-weights}
+\ReaderAlias{sec:relative-weights}{\pi}{\pi_i}
+\ReaderSymbol{sec:relative-weights}{R_1}
+  {Allowed outer labels}{Linear subspace}
+  {The block labels must lie in this outer space.}
+  {The request fixes their class modulo $R_0$.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{R_0}
+  {Outer kernel}{Linear subspace}
+  {Label changes in this subspace preserve the requested quotient value.}
+  {It lies inside $R_1$.}
+  {sec:relative-weights}
+\ReaderSymbol{sec:relative-weights}{Z}
+  {Intermediate lift}{Linear map}
+  {Choose compatible outer labels representing the prescribed quotient map.}
+  {Once fixed, the block lifts minimize independently.}
+  {sec:relative-weights}
+
+\ReaderSymbol{sec:confinement}{O\circ I}
+  {Concatenation}{Linear code}
+  {Apply the chosen inner encoder to each outer symbol.}
+  {The functional labels depend on the encoder.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\iota}
+  {Inner encoder}{Linear map}
+  {Represent an outer field symbol as a block of base-field symbols.}
+  {The image code alone can lose the label identification.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{L^*}
+  {Functional labels}{Dual vector space}
+  {Base-field linear functionals on the extension field $L$.}
+  {Trace pairing represents each by a field element.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\Phi_I}
+  {Coefficient label}{Linear map}
+  {A vector $y$ supplies the functional pairing $y$ with the encoded message.}
+  {Its kernel is the inner dual code.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\Phi_I}{\Phi_I(y)}
+\ReaderSymbol{sec:confinement}{\operatorname{FD}(O)}
+  {Functional dual}{Space of compatible labels}
+  {Tuples of functionals whose sum on every outer word vanishes.}
+  {The trace pairing identifies them with outer dual words.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\lambda_{I,T}(B)}
+  {Ordinary block cost}{Minimum helper union}
+  {Lift a prescribed functional map through the inner coefficient map at minimum support.}
+  {The entire block is available.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\lambda_{I,T}(B)}{\lambda_{I,T}(b),\lambda_{I,T}(B_h),\lambda_{I,T}}
+\ReaderSymbol{sec:confinement}{\mu_{I,P,T}(B)}
+  {Target block cost}{Minimum helper union}
+  {Lift the prescribed map while representing each requested direction on the targets.}
+  {Only the helper part contributes to the cost. An infeasible lift costs infinity.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\mu_{I,P,T}(B)}{\mu_{I,P,T}(b),\mu_{I,P,T}(B_j),\mu_{I,P,T},\mu_{I,P,T}(0)}
+\ReaderSymbol{sec:confinement}{\mathcal B_T(O)}
+  {Compatible requests}{Space of linear maps}
+  {Maps from $T$ into the functional dual of the outer code.}
+  {Each block receives one component of the same map.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\mathcal B_T(O)}{\cB_T(O)}
+\ReaderSymbol{sec:confinement}{\Gamma_{j,T}}
+  {Equation escape}{Minimum helper count}
+  {First cost of a system for $T$ using a coefficient outside block $j$.}
+  {Its local helpers may already suffice.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\Gamma_{j,T}}{\Gamma_{j,T}(O,I),\Gamma}
+\ReaderSymbol{sec:confinement}{\Gamma_{j,t}}
+  {Rank escape}{Minimum helper count}
+  {Minimize equation escape over recoverable spaces of dimension $t$.}
+  {Confinement through budget $r$ requires a strict inequality.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\Gamma_{j,t}}{\Gamma_{j,t}(O,I),\Gamma_{j,1}(O,I)}
+\ReaderSymbol{sec:confinement}{\varepsilon_{j,T}}
+  {First indispensable external helper}{Minimum helper count}
+  {Smallest inclusion-minimal repair of $T$ involving a helper outside block $j$.}
+  {Infinite if every minimal repair stays local.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\varepsilon_{j,T}}{\varepsilon,\varepsilon_{j,T_a}}
+\ReaderSymbol{sec:confinement}{\delta_j(O^\perp)}
+  {Target-touching distance}{Minimum weight}
+  {Least weight of an outer dual word nonzero at $j$.}
+  {Subtract one for a lower bound on external minimal repair size.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\delta_j(O^\perp)}{\delta_j}
+\ReaderSymbol{sec:confinement}{\mathcal M_{j,T}^{(\leq r)}(O\circ I)}
+  {Minimal repairs}{Clutter}
+  {Inclusion-minimal global helper sets recovering $T$ with at most $r$ helpers.}
+  {Below the first external minimal repair these are exactly the embedded local sets.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\mathcal M_{j,T}^{(\leq r)}(O\circ I)}{\mathcal M_{j,T}^{(\leq r)}}
+\ReaderSymbol{sec:confinement}{\mathcal M_T^{(\leq r)}(I)}
+  {Local repairs}{Clutter}
+  {Minimal bounded repairs inside one inner block.}
+  {These embed into the concatenated code in the target block.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{J_f}
+  {Permitted local helpers}{Coordinate subset}
+  {Keep helper columns killed by the separating functional $f$.}
+  {When $f$ is nonzero on $T$, these columns cannot span the request.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\mu^f(b)}
+  {Restricted target cost}{Minimum helper count}
+  {Compute target cost using only local helpers in $J_f$.}
+  {The restriction certifies a missing local direction.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\mu^f(b)}{\mu^f(B_j),\mu^f}
+\ReaderSymbol{sec:confinement}{d(I^\perp)}
+  {Inner dual distance}{Minimum nonzero weight}
+  {Fewest coefficients in a nonzero inner check.}
+  {An external block can use such a check while supplying zero label.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{d(O^\perp)}
+  {Outer dual distance}{Minimum nonzero weight}
+  {Fewest occupied positions in any nonzero outer check.}
+  {The minimum here ranges over all positions.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{X_e}
+  {Intermediate label}{Linear map}
+  {Total functional required from block $e$ in the tower.}
+  {Subtract its target contribution to obtain the helper task.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{U_e}
+  {Target contribution}{Linear map}
+  {Part of the intermediate label supplied by targets in block $e$.}
+  {Its image lies in the block target span.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\Lambda_{A\circ B,T}(c)}
+  {Composite lift cost}{Minimum support size}
+  {Choose compatible intermediate labels and sum their minimum leaf costs.}
+  {Costs iterate associatively through the tower.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\Lambda_{A\circ B,T}(c)}{\Lambda_{B,T}(X_e),\Lambda_{B,T}(b),\Lambda_{A,T}(c)}
+\ReaderSymbol{sec:confinement}{\delta_{B,T}}
+  {Lower envelope}{Minimum lift cost}
+  {Smallest ordinary cost over nonzero labels.}
+  {It bounds composite cost from below after multiplication by the outer cost.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{R_{B,T}}
+  {Upper envelope}{Maximum lift cost}
+  {Largest ordinary cost over nonzero labels.}
+  {It gives a corresponding upper bound.}
+  {sec:confinement}
+
+\ReaderSymbol{sec:exact-recovery-optimization}{y_{a11}}
+  {Failed leaf}{Binary symbol}
+  {The leaf chosen as target in the three-level example.}
+  {Its group has three other copies.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\mu_a(x)}
+  {Group target cost}{Weighted minimum}
+  {Cheapest way to realize parity $x$ with the target included.}
+  {Removing the inexpensive sibling raises the cost at zero parity.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\lambda_b(x)}
+  {Ordinary group cost}{Weighted minimum}
+  {Cheapest way to realize parity $x$ in a group without the target.}
+  {Groups $b$ and $c$ have the same prices.}
+  {sec:exact-recovery-optimization}
+\ReaderAlias{sec:exact-recovery-optimization}{\lambda_b(x)}{\lambda_c(x)}
+\ReaderSymbol{sec:exact-recovery-optimization}{A_i}
+  {Block contribution}{Linear map}
+  {Convert a local label into its contribution to the outer request.}
+  {Sum these contributions to obtain the output.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\lambda_i(b)}
+  {Local cost}{Minimum support cost}
+  {Least cost for block $i$ to supply label $b$.}
+  {Blocks can have different tables.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{D_i(c)}
+  {Prefix optimum}{Dynamic program entry}
+  {Cheapest way for the first $i$ blocks to supply total label $c$.}
+  {At the empty prefix only zero has finite cost.}
+  {sec:exact-recovery-optimization}
+\ReaderAlias{sec:exact-recovery-optimization}{D_i(c)}{D_0(c),D_{i-1}(c-A_i b)}
+\ReaderSymbol{sec:exact-recovery-optimization}{\mathcal A_{i,T}(b)}
+  {Local alternatives}{Support antichain}
+  {All inclusion-minimal supports supplying label $b$ in block $i$.}
+  {Keeping these allows later changes to prices or availability.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\mathcal A_T^{\mathrm{out}}(c)}
+  {Composite alternatives}{Support antichain}
+  {Combine local supports for compatible labels and discard strict supersets.}
+  {A single cheapest witness can lose useful alternatives.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{\pi_{\mathcal M}(p)}
+  {Repair price}{Minimum total price}
+  {Cheapest support in the family at nonnegative prices $p$.}
+  {Changing the prices can change the minimizing support.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{U_S}
+  {Inside span}{Linear subspace}
+  {Sum of contribution images on the selected side of a cut.}
+  {Feasible partial outputs must take values in this space.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{V_S}
+  {Outside span}{Linear subspace}
+  {Sum of contribution images across the cut.}
+  {It must supply the residual output.}
+  {sec:exact-recovery-optimization}
+\ReaderSymbol{sec:exact-recovery-optimization}{w_S}
+  {Cut width}{Dimension}
+  {Dimension shared by the two contribution spans.}
+  {A feasible cut has $q^{t w_S}$ partial syndromes.}
+  {sec:exact-recovery-optimization}
+
+\ReaderSymbol{sec:separations}{\mathcal A}
+  {First repair family}{Five triples}
+  {The triples are 158, 026, 045, 013 and 478 on nine helpers.}
+  {Each digit denotes a separate coordinate.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{\mathcal B}
+  {Second repair family}{Five triples}
+  {The triples are 168, 237, 078, 015 and 124.}
+  {Their overlaps differ from those of the first family.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{R_{\mathcal A}(s)}
+  {First reliability}{Survival probability}
+  {Probability that at least one triple in the first family survives.}
+  {All nine helpers survive independently with the same probability $s$.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{R_{\mathcal B}(s)}
+  {Second reliability}{Survival probability}
+  {Probability of an intact triple in the second family.}
+  {Equal minimum size and triple count still allow different probabilities.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{L_i}
+  {Added block length}{Positive integer}
+  {Length of an auxiliary repetition block.}
+  {Full recovery needs every position of each added block.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{R_{\mathrm{full},R}(s)}
+  {Full recovery reliability}{Probability}
+  {Probability of recovering every quotient direction within budget $R$.}
+  {In the direct sum example the added blocks contribute independent survival factors.}
+  {sec:separations}
+\ReaderSymbol{sec:separations}{\alpha}
+  {Target presentation}{Linear isomorphism}
+  {Identify target coefficients with the chosen quotient directions.}
+  {Changing the identification can change dual distance even with the same helper pair.}
+  {sec:separations}
+
+\ReaderSymbol{sec:outer-distance-collapse}{\lambda_I(\beta)}
+  {Ordinary word cost}{Minimum weight}
+  {Lightest inner coefficient vector supplying functional $\beta$.}
+  {No target constraint applies.}
+  {sec:outer-distance-collapse}
+\ReaderSymbol{sec:outer-distance-collapse}{\mu_{I,x}(\beta)}
+  {Pointed word cost}{Minimum weight}
+  {Lightest representative of $\beta$ with nonzero coefficient at $x$.}
+  {This weight includes the target.}
+  {sec:outer-distance-collapse}
+\ReaderSymbol{sec:outer-distance-collapse}{Z_{j,x}(O,I)}
+  {Pointed escape}{Total weight}
+  {Lightest escaping check through the designated coordinate in block $j$.}
+  {Subtract one to count helpers.}
+  {sec:outer-distance-collapse}
+\ReaderAlias{sec:outer-distance-collapse}{Z_{j,x}(O,I)}{Z_{j,x}}
+\ReaderSymbol{sec:outer-distance-collapse}{z_x(I)}
+  {Singleton distance expression}{Total weight}
+  {Add one and the inner dual distance to the first relative weight.}
+  {The extra one counts the target coordinate.}
+  {sec:outer-distance-collapse}
+
+\ReaderSymbol{sec:consequences}{\kappa_C(P)}
+  {Cooperative cost}{Minimum helper count}
+  {Fewest helpers needed to recover every target in $P$ simultaneously.}
+  {Infinite when the requested recovery is impossible.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{d_e(C^\perp)}
+  {Generalized Hamming weight}{Support size}
+  {Smallest union of supports of an $e$-dimensional dual subcode.}
+  {Subtract $e$ for the best target set of that size.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{r_e^{\mathrm{coop}}(C)}
+  {Cooperative locality}{Worst-case helper count}
+  {Take the largest cooperative cost over target sets of size $e$.}
+  {The best-target formula gives a lower bound.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{u}
+  {Target rank}{Dimension}
+  {Rank of the target column block.}
+  {The number of target coordinates may be larger.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{b}
+  {Helper rank}{Dimension}
+  {Rank of the helper column block.}
+  {This bounds the dimension accessible to helpers.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\ell}
+  {Shared rank}{Dimension}
+  {Dimension of the intersection of the target and helper spans.}
+  {Recoverable ranks run up to this dimension.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{K_N}
+  {Outer dimension}{Integer}
+  {Dimension of the length $N$ outer code.}
+  {Dividing by length gives the outer rate.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{\Delta_N}
+  {Outer distance}{Integer}
+  {Minimum nonzero weight in the length $N$ outer code.}
+  {Dividing by length gives relative distance.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{H_Q(\delta)}
+  {Alphabet entropy}{Real function}
+  {The base $Q$ entropy used to bound small Hamming balls.}
+  {The counting argument controls the code and its dual separately.}
+  {sec:consequences}
+\ReaderAlias{sec:consequences}{H_Q(\delta)}{H_Q(\delta^\perp)}
+\ReaderSymbol{sec:consequences}{\Lambda_{\mathcal A}^{(\leq r)}(c)}
+  {Service region}{Feasible demand vectors}
+  {Split each request among bounded minimal repairs while respecting every helper capacity.}
+  {The displayed region allows fractional allocations.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{f_{a,R}}
+  {Allocated service}{Nonnegative amount}
+  {Flow assigned to repair set $R$ for request $a$.}
+  {Every helper in the set bears this amount.}
+  {sec:consequences}
+\ReaderSymbol{sec:consequences}{c_j}
+  {Helper capacity}{Resource bound}
+  {Total service that helper $j$ can supply across all requests.}
+  {Loads on a shared helper add.}
+  {sec:consequences}
+
+\ReaderSymbol{sec:projective-simplex}{\operatorname{PG}(m-1,q)}
+  {Projective helper space}{Set of lines}
+  {One helper for each one-dimensional subspace of the message space.}
+  {Choose one nonzero column per line.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{A}
+  {Projective columns}{Matrix}
+  {The $m$ rows span the simplex code and each column represents one point.}
+  {Scaling a column preserves its projective point.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{N}
+  {Projective length}{Point count}
+  {There are $(q^m-1)/(q-1)$ projective helpers.}
+  {The first $m$ target coordinates are separate.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{I_m^\perp}
+  {Projective checks}{Dual code}
+  {Each word pairs target coefficients $a$ with helper coefficients $aA$.}
+  {A nonzero word uses at least one target.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{S_m}
+  {Simplex code}{Helper subspace}
+  {Image of the map sending $a$ to $aA$.}
+  {The associated helper kernel is zero.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{M_t(S_m,0)}
+  {Simplex weight}{Support size}
+  {A rank $t$ request uses every projective point outside a codimension $t$ subspace.}
+  {All such subspaces omit the same number of points.}
+  {sec:projective-simplex}
+\ReaderAlias{sec:projective-simplex}{M_t(S_m,0)}{M_t}
+\ReaderSymbol{sec:projective-simplex}{C_t}
+  {Distance threshold}{Helper count}
+  {Sum of the simplex weight and inner dual distance.}
+  {It gives equation escape under the outer distance hypothesis.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{F}
+  {Failed helpers}{Projective subset}
+  {The points whose symbols are unavailable.}
+  {Their span leaves a space of recoverable coefficient vectors given by its annihilator.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{R_t(s)}
+  {Rank reliability}{Probability}
+  {Probability that at least $t$ directions remain recoverable under independent survival with probability $s$.}
+  {The failed points must span dimension at most $m-t$.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{N_v}
+  {Subspace size}{Point count}
+  {Number of projective points in a vector space of dimension $v$.}
+  {All points outside it must survive for failures to lie inside.}
+  {sec:projective-simplex}
+\ReaderSymbol{sec:projective-simplex}{\qbinom{m}{t}}
+  {Gaussian coefficient}{Subspace count}
+  {Number of dimension $t$ subspaces in dimension $m$ over the base field.}
+  {It counts the minimum supports contributing near zero survival.}
+  {sec:projective-simplex}
+\ReaderAlias{sec:projective-simplex}{\qbinom{m}{t}}{\qbinom{m}{v},\qbinom{m}{r}}
+\ReaderSymbol{sec:projective-simplex}{B_{m,r}}
+  {Frame count}{Integer}
+  {Number of unordered independent sets of $r$ projective points.}
+  {The smallest fatal failures have size $m-t+1$.}
+  {sec:projective-simplex}
+\ReaderAlias{sec:projective-simplex}{B_{m,r}}{B_{m,m-t+1}}
+\ReaderSymbol{sec:projective-simplex}{\mu(V,U)}
+  {Subspace Möbius function}{Signed coefficient}
+  {Inclusion-exclusion coefficient for subspaces $V$ inside $U$.}
+  {It converts containment counts to exact spans.}
+  {sec:projective-simplex}
+
+
+
+\ReaderSymbol{sec:contextual-refinement}{a_h}
+  {Outer column}{Linear functional}
+  {Evaluate the outer dual generator at coordinate $h$.}
+  {Equal columns give the same evaluation on every message.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{\tau_b}
+  {Trace label}{Linear map}
+  {Send a chosen generator of the target line to the functional taking $x$ to the trace of $bx$.}
+  {Extend linearly over the base field.}
+  {sec:contextual-refinement}
+\ReaderAlias{sec:contextual-refinement}{\tau_b}{\tau_b(au),\tau_{sb_j},\tau_{sb_h}}
+\ReaderSymbol{sec:contextual-refinement}{z_{I,T}}
+  {Zero-label escape}{Helper cost}
+  {Add the cost of local recovery to the inner dual distance.}
+  {This caps equation escape for locally recoverable targets.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{[b]}
+  {Outer line}{Projective class}
+  {Nonzero outer dual vector up to multiplication by an extension-field scalar.}
+  {The probe allows all generators of this line.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{\Theta_{I,T}([b])}
+  {Line probe}{Minimum labelled cost}
+  {Minimize the target and ordinary block costs over all generators of one outer dual line.}
+  {Used for a one-dimensional target.}
+  {sec:contextual-refinement}
+\ReaderAlias{sec:contextual-refinement}{\Theta_{I,T}([b])}{\Theta_{I,T}}
+\ReaderSymbol{sec:contextual-refinement}{S_x}
+  {Relative column labels}{Projective ratios}
+  {Divide nonzero column labels by the target label and identify base-field multiples.}
+  {The target coordinate must have nonzero label.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{D}
+  {Outer dual}{Linear code}
+  {Checks on outer symbols over the extension field.}
+  {Here the letter refers to the outer context.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{O_{D'}}
+  {Restricted test}{Outer code}
+  {Take the orthogonal complement of a chosen subspace of the outer dual.}
+  {Dual dimension at most the target rank suffices for the equation test.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{D_S}
+  {Supported checks}{Linear subspace}
+  {Outer checks supported on the target block and external positions in $S$.}
+  {All other entries vanish.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{O_S}
+  {Radius test}{Outer code}
+  {Orthogonal complement of the supported check space.}
+  {At helper budget $r$ the test needs at most $r$ external positions.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{[\Gamma_{j,T}(O,I)]_{r+1}}
+  {Truncated response}{Capped cost}
+  {Replace any cost above $r+1$ by $r+1$.}
+  {The result retains every confinement decision through budget $r$.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:confinement}{\phi_B}
+  {Inner trace coordinates}{Linear map}
+  {Convert leaf coefficients into the intermediate field element representing their functional.}
+  {This is the trace-coordinate version of the inner label map.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\phi_A}
+  {Outer trace coordinates}{Linear map}
+  {Combine intermediate field labels into the top functional expressed as a field element.}
+  {Composing with the block maps gives the flattened label.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\Lambda_{B,J,T}}
+  {Restricted cost}{Support size}
+  {Lift a given map using only positions in $J$.}
+  {This restriction separates paid helpers from targets.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{\Lambda_{B,J,T}}{\Lambda_{B,J_e,T}(X_e-U_e)}
+\ReaderSymbol{sec:confinement}{\iota_T}
+  {Target inclusion}{Linear map}
+  {Embed the requested space into the ambient message dual in trace coordinates.}
+  {Subtract this contribution to obtain the residual helper task.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{\beta_j}
+  {Block functional}{Dual vector}
+  {The functional on outer symbol $j$ induced by a block of coefficients.}
+  {The sum of the block evaluations vanishes on every outer codeword.}
+  {sec:confinement}
+\ReaderSymbol{sec:confinement}{B_j}
+  {Component request}{Linear map}
+  {Component in the target block of the map into the outer functional dual.}
+  {Other blocks pay ordinary lift costs.}
+  {sec:confinement}
+\ReaderAlias{sec:confinement}{B_j}{B_h}
+\ReaderSymbol{sec:confinement}{X_e-U_e}
+  {Residual label}{Linear map}
+  {Subtract the part supplied by targets from the total intermediate request.}
+  {Only helper coordinates can supply the remainder.}
+  {sec:confinement}
+\ReaderSymbol{sec:separations}{\pi}
+  {Ambient quotient}{Linear map}
+  {Reduce helper vectors modulo the kernel $K$.}
+  {In the realization argument the domain is the full helper coordinate space.}
+  {sec:separations}
+\ReaderSymbol{sec:outer-distance-collapse}{\beta}
+  {Functional request}{Linear functional or tuple}
+  {Within a single block the argument is a functional on the extension field.}
+  {In the outer minimum the same letter denotes a compatible tuple of block functionals.}
+  {sec:outer-distance-collapse}
+\ReaderAlias{sec:outer-distance-collapse}{\beta}{\beta_j,\beta_h}
+\ReaderSymbol{sec:outer-distance-collapse}{\alpha}
+  {Field generator}{Residue class}
+  {In the explicit example this element satisfies the cubic relation over the field of five elements.}
+  {The example uses the power basis through degree two.}
+  {sec:outer-distance-collapse}
+\ReaderSymbol{sec:contextual-refinement}{[c]_{r+1}}
+  {Truncation}{Capped cost}
+  {Take the smaller of $c$ and $r+1$.}
+  {The cap also applies to an infinite cost.}
+  {sec:contextual-refinement}
+\ReaderAlias{sec:contextual-refinement}{[c]_{r+1}}{[\infty]_{r+1}}
+\ReaderSymbol{sec:contextual-refinement}{O^\perp}
+  {Outer check space}{Dual code}
+  {The extension-field linear checks satisfied by all outer words.}
+  {The appendix uses this space to construct small distinguishing contexts.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{k}
+  {Extension degree}{Field dimension}
+  {Dimension of $L$ over the base field.}
+  {It enters the length bounds for distinguishing two minimal-repair thresholds.}
+  {sec:contextual-refinement}
+\ReaderSymbol{sec:contextual-refinement}{t}
+  {Target rank}{Dimension}
+  {Dimension of the requested space over the base field.}
+  {Images of a basis generate at most this many independent outer dual directions.}
+  {sec:contextual-refinement}
+
+\ReaderUse{sec:introduction}{paper-start}{r}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{P}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{J}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{G_P}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{G_J}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{T}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{\alpha}
+\ReaderUse{sec:introduction}{sec:recovery-equations}{\beta}
+\ReaderUse{sec:introduction}{sec:relative-weights}{U_P}
+\ReaderUse{sec:introduction}{sec:relative-weights}{K_P}
+\ReaderUse{sec:introduction}{sec:relative-weights}{D_P}
+\ReaderUse{sec:introduction}{sec:relative-weights}{M_t(D_P,K_P)}
+\ReaderUse{sec:introduction}{sec:confinement}{O\circ I}
+\ReaderUse{sec:introduction}{sec:confinement}{\iota}
+\ReaderUse{sec:introduction}{sec:confinement}{L^*}
+\ReaderUse{sec:introduction}{sec:confinement}{\Phi_I}
+\ReaderUse{sec:introduction}{sec:confinement}{\operatorname{FD}(O)}
+\ReaderUse{sec:introduction}{sec:confinement}{\lambda_{I,T}(B)}
+\ReaderUse{sec:introduction}{sec:confinement}{\mu_{I,P,T}(B)}
+\ReaderUse{sec:introduction}{sec:confinement}{\Gamma_{j,T}}
+\ReaderUse{sec:introduction}{sec:confinement}{\Gamma_{j,t}}
+\ReaderUse{sec:introduction}{sec:confinement}{\varepsilon_{j,T}}
+\ReaderUse{sec:introduction}{sec:confinement}{\delta_j(O^\perp)}
+\ReaderUse{sec:introduction}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:introduction}{sec:confinement}{d(O^\perp)}
+\ReaderUse{sec:relative-weights}{paper-start}{r}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{P}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{J}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{G_P}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{G_J}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{T}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{\alpha}
+\ReaderUse{sec:relative-weights}{sec:recovery-equations}{\beta}
+\ReaderUse{sec:relative-weights}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:confinement}{paper-start}{r}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{G_P}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{\alpha}
+\ReaderUse{sec:confinement}{sec:recovery-equations}{\beta}
+\ReaderUse{sec:confinement}{sec:relative-weights}{U_P}
+\ReaderUse{sec:confinement}{sec:relative-weights}{K_P}
+\ReaderUse{sec:confinement}{sec:relative-weights}{D_P}
+\ReaderUse{sec:confinement}{sec:relative-weights}{\rho_T(I)}
+\ReaderUse{sec:exact-recovery-optimization}{paper-start}{r}
+\ReaderUse{sec:exact-recovery-optimization}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:exact-recovery-optimization}{sec:confinement}{\varepsilon_{j,T}}
+\ReaderUse{sec:separations}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:separations}{sec:relative-weights}{K_P}
+\ReaderUse{sec:separations}{sec:relative-weights}{D_P}
+\ReaderUse{sec:separations}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:outer-distance-collapse}{paper-start}{r}
+\ReaderUse{sec:outer-distance-collapse}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:outer-distance-collapse}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:outer-distance-collapse}{sec:relative-weights}{U_P}
+\ReaderUse{sec:outer-distance-collapse}{sec:relative-weights}{K_P}
+\ReaderUse{sec:outer-distance-collapse}{sec:relative-weights}{D_P}
+\ReaderUse{sec:outer-distance-collapse}{sec:relative-weights}{M_t(D_P,K_P)}
+\ReaderUse{sec:outer-distance-collapse}{sec:relative-weights}{\rho_T(I)}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{O\circ I}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{L^*}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\Phi_I}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\operatorname{FD}(O)}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\mu_{I,P,T}(B)}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\mathcal B_T(O)}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\Gamma_{j,T}}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{\Gamma_{j,t}}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:outer-distance-collapse}{sec:confinement}{d(O^\perp)}
+\ReaderUse{sec:consequences}{paper-start}{r}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{C^\perp}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{\cP_x^{(\le r)}(C)}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{G_P}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{G_J}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:consequences}{sec:recovery-equations}{\alpha}
+\ReaderUse{sec:consequences}{sec:relative-weights}{K_P}
+\ReaderUse{sec:consequences}{sec:relative-weights}{D_P}
+\ReaderUse{sec:consequences}{sec:relative-weights}{M_t(D_P,K_P)}
+\ReaderUse{sec:consequences}{sec:confinement}{\Gamma_{j,T}}
+\ReaderUse{sec:consequences}{sec:confinement}{\varepsilon_{j,T}}
+\ReaderUse{sec:consequences}{sec:confinement}{\delta_j(O^\perp)}
+\ReaderUse{sec:consequences}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:consequences}{sec:confinement}{d(O^\perp)}
+\ReaderUse{sec:projective-simplex}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:projective-simplex}{sec:confinement}{\Gamma_{j,T}}
+\ReaderUse{sec:projective-simplex}{sec:confinement}{\Gamma_{j,t}}
+\ReaderUse{sec:verification}{sec:recovery-equations}{G_J}
+\ReaderUse{sec:verification}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:verification}{sec:relative-weights}{K_P}
+\ReaderUse{sec:verification}{sec:relative-weights}{D_P}
+\ReaderUse{sec:contextual-refinement}{paper-start}{r}
+\ReaderUse{sec:contextual-refinement}{sec:recovery-equations}{\F_q}
+\ReaderUse{sec:contextual-refinement}{sec:recovery-equations}{W_P}
+\ReaderUse{sec:contextual-refinement}{sec:relative-weights}{\rho_T(I)}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{L^*}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{\operatorname{FD}(O)}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{\lambda_{I,T}(B)}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{\mu_{I,P,T}(B)}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{\Gamma_{j,T}}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{\varepsilon_{j,T}}
+\ReaderUse{sec:contextual-refinement}{sec:confinement}{d(I^\perp)}
+\ReaderUse{sec:exact-recovery-optimization}{sec:confinement}{\iota_T}
