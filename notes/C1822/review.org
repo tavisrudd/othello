@@ -71,3 +71,52 @@ At f7f7478d0, all four title sequences were checked against plate text.
   make checks, export verification, page comparisons and tag checks passed.
   skewness-k3-five 09caeb7 v0.1.3, ordered-reconstruction 6cc30c9 v0.1.3,
   symplectic-graph-reconstruction 05282e0 v0.2.4.
+
+* Shorter titles and final source
+df0089134 shortens the decoding claim to the fifteen chords and states
+the minimax error for three signs directly. This avoids implying equality
+at every bias. Rebuilt and inspected both pages in colour and grayscale.
+ordered-reconstruction 6db1a8b v0.1.4 supersedes v0.1.3. The clean replay
+and exporter check passed. Extracted body text on 35 pages matches
+d1d26f83f after whitespace normalization, including 21 question marks.
+All 65 evidence labels were checked, including the full-width exception.
+
+* clebsch-rigidity release
+The pinned library build used a clean local replay checkout. The original
+download was interrupted before compilation to reuse identical local source
+dependencies. The guarded run 20261217-194808-5342962a passed at f7b974379b.
+A pack path outside the guard's home directory requirement and an existing
+bridge symlink to the newer library were rejected. The same sealed pack
+under ~/lean-backups and a clean checkout of 6f0b927 with the matching
+lock and guarded Mathlib cache restoration resolved both. No shared
+library checkout or formal pin changed.
+- 810334e25 removes only the root README from public_documents and requires
+  the exact path and content hash of verification/README.md. The new
+  test exercises edits and omission of the root README, substitution,
+  a second document and a verification README edit. All 30 tests passed.
+- Regeneration picked up the pre-existing manuscript text/PDF changes since
+  fadc258ca. Only the two source digests changed in statement_identity.json.
+  Both manuscript PDF rebuilds reproduced the committed bytes.
+- 23426fe77 records the successful 27-check release. Its canonical SHA-256
+  is a12238298c1bd96408c634d675456166000346dc650d39b13ecf352e368d0443.
+  Export plan and audit clean, both manuscript disclosures and the README
+  match the approved formal text.
+
+* finitegeom publication check
+At the time checked, git ls-remote over HTTPS returned the same main commit
+as local main and origin/main, af763be7ce35be43937f75be20b8f24d03057208.
+No unpublished commits. No remote writes. Paper pins remain unchanged.
+At monorepo 810334e25, lean-area-export.py plan against that base returned
+the following. Compared the Git blobs of the named closure modules.
+- Identical for ame_lu, clebsch_factorization, clebsch_passages, complete_ports,
+  mds_css_transversal_groups and q13_passant_code.
+- clebsch_rigidity differs in four of 96 modules. GoldenCubicNodeElimination,
+  GoldenCubicNodeHessians, GoldenCubicNodes and SupportOrientationNodes have
+  the older characteristic generalization in 0a6f3695d and f3b456519 that
+  is absent from the GitHub head. No new export or bridge adoption inferred.
+- Three missing README anchors blocked arcs_complete_outside_conic,
+  clebsch_support_cubic_orientation and prs_beyond_redundancy_four.
+  Fact-only CapGame.BuildGame blocked arcs_complete_outside_conic_additions
+  and clebsch_six_arc_concurrence. Registry and generated terminals differ
+  for conference_cut_spectra. These checks do not certify portfolio parity.
+- [[file:../C1588/2026-12-16-pauli-ray.org][C1588]] explicitly leaves the new Pauli module outside the released closure.
