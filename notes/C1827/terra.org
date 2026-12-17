@@ -1,0 +1,43 @@
+#+title: C1827 · Guide titles and headings for entries 8 and 10
+#+date: 2026-12-17
+
+Tavis approved the presentation changes on the owning card. Compared with
+621d72fd7, the only changed TeX lines are two cover titles, two PDF title
+fields and twelve plate headings. The questions in the diagrams, body and
+README introductions remain. No changes to either manuscript or review scope.
+
+* private-multisampling · 2626017ad
+“Extra observations change the optimal noise for private simulation”
+
+Carry forward [[file:../C1510/2026-12-13-charter.org][the information theory brief]] and [[file:../C1510/multi-guide.org][seven-plate plan]].
+The privacy constraint applies before smoothing. The cover compares
+the local noise under the proportional limit. Plate 04 retains the possible
+central ball alongside infinitely many shells for every fixed C > 1.
+The premium is of order 1/C after that limit. Plate 07 concerns the
+Gaussian optimization. Checked against Theorems 1.1–1.4 and the panel text.
+
+=make -C papers/private-multisampling/visual_proof update check= passed.
+
+* cycle-power-cusps · b7f07feb5
+“Lovász theta has a cusp at every rational ratio above two”
+
+Carry forward [[file:../C1627/brief.org][the graph theory brief]] and [[file:../C1635/cycle-power-cusps.org][five-plate plan]].
+The formal title already names cycle powers below the guide title.
+Plate 01 fixes the closed cutoff. Plate 02 uses neighbouring fractions.
+Plate 03 identifies the pentagon exponents. Plate 04 gives the left and
+right tangents. Plate 05 keeps the eventual qualification on successive
+improvements. Checked against Theorems 1.1–1.2 and the panel text.
+
+=make -C papers/cycle-power-cusps guide-update guide-check= passed.
+
+* Shared authority checks
+- [X] Pinned rebuilds compared PDF and PNG bytes. Nix reported a future
+  TeX package deprecation. No TeX layout warnings.
+- [X] Inspected all 14 pages in colour and grayscale. Titles and headings
+  fit. Verified numbering, December 2026 bylines, metadata, English language
+  and every repository URL annotation with PyMuPDF and visual inspection.
+- [X] =papers/scripts/visual_accordion.py= checked both unchanged READMEs.
+  Verified relative preview paths and Pages fragments for every plate.
+  =notes/main/visual-guide-sources/check_labels.py= checked 27 panels.
+- [X] No release manifest in either paper directory. Mirror and deployment
+  checks are separate from this local authority pass. No remote operations.
