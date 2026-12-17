@@ -30,9 +30,12 @@ cp papers/scripts/guide_web/compare.html "$out/index.html"
 Open /native-guides/#clebsch-rigidity/9 over HTTP. The arrows change both
 panes. Plate 1 matches PNG page 2 because the cover occupies page 1.
 Click the PNG to zoom about a point. Click a native diagram to inspect it.
-Expand either pane and press Escape to return. The original image retains
+Fit scales the entire landscape sheet. Expand either pane and press
+Escape to return. Standalone articles reflow with the screen width. The original image retains
 its print colors. The HTML uses the Atlas and Carbon variables copied from
-the summary site's CSS at conversion time. Rebuild after palette changes.
+the summary site's CSS at conversion time. KaTeX uses the Reader's inline
+and display color mixes. The Clebsch adapter recognizes its Unicode display
+equations, marked code symbols and indexed variables in prose. Rebuild after palette changes.
 
 ## Reuse and checks
 

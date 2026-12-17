@@ -23,7 +23,7 @@ addEventListener('load',async()=>{
  if(q('.det-row')){
    check(all('.det-row').length===3&&all('.det-row').every(r=>r.querySelectorAll('.drawing').length===2),'determinant rows');
    for(const result of ['22 − c','B² = 5I'])
-     check(all('.equation strong').some(s=>s.textContent===result&&+getComputedStyle(s).fontWeight>=600),'emphasis '+result);
+     check(all('.equation strong').some(s=>s.querySelector('annotation')?.textContent.includes(result.replace('²','^2').replace('−','-'))&&s.querySelector('.boldsymbol,.mathbf')),'emphasis '+result);
  }
  for(const eq of all('.equation'))check(getComputedStyle(eq).textAlign==='center','equation alignment');
  for(const theme of ['atlas','carbon']){

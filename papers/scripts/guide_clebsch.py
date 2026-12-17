@@ -46,12 +46,12 @@ COLLECT = r"""
       add(kind,text(e),e);
       // Retain only text, line breaks and emphasis, never arbitrary source HTML.
       const runs=[];
-      function visit(node,bold){
-        if(node.nodeType===3)runs.push({text:node.data,bold});
+      function visit(node,bold,italic=false){
+        if(node.nodeType===3)runs.push({text:node.data,bold,italic});
         else if(node.nodeName==='BR')runs.push({break:true});
-        else for(const part of node.childNodes)visit(part,bold||node.matches('b,strong'));
+        else for(const part of node.childNodes)visit(part,bold||node.matches('b,strong'),italic||node.matches('i,em'));
       }
-      if(e.querySelector('br,b,strong')){
+      if(e.querySelector('br,b,strong,i,em')){
         visit(e,false);
         blocks.at(-1).runs=runs;
       }

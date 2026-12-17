@@ -11,6 +11,48 @@ setTheme(localStorage.theme||'atlas');
 theme.onclick=()=>setTheme(theme.textContent.toLowerCase());
 for(const [i,p] of plates.entries())select.add(new Option(i+1,i+1));
 byId('count').textContent='/ '+plates.length;
+// Clebsch uses Unicode for display equations and italics for code symbols.
+// Only process marked math. Leave captions, prose terms and SVG labels intact.
+function typesetSymbols(node){
+  const source=node.textContent.trim();
+  if(!source)return;
+  const tex=source.replaceAll('𝒰','\\mathcal{U}').replaceAll('²','^2')
+    .replaceAll('Σₖ≠ᵢ,ⱼ','\\sum_{k\\ne i,j}')
+    .replace(/[₀-₉ᵢⱼₖ]+/gu,s=>'_{'+[...s].map(c=>'0123456789ijk'['₀₁₂₃₄₅₆₇₈₉ᵢⱼₖ'.indexOf(c)]).join('')+'}')
+    .replaceAll('−','-').replaceAll('·','\\cdot ').replaceAll('⋯','\\cdots ')
+    .replaceAll('⇔','\\iff ').replaceAll('≤','\\le ').replaceAll('∞','\\infty ');
+  const span=document.createElement('span');
+  span.className='formula inline';
+  span.textContent=node.parentElement.matches('strong')?'\\boldsymbol{'+tex+'}':tex;
+  node.replaceWith(span);
+}
+for(const eq of document.querySelectorAll('.nativePlate .equation')){
+  for(const italic of eq.querySelectorAll('i'))italic.replaceWith(italic.textContent);
+  eq.normalize();
+  for(const part of [eq,...eq.querySelectorAll('strong')])
+    for(const node of [...part.childNodes])if(node.nodeType===3)typesetSymbols(node);
+}
+for(const term of document.querySelectorAll('.nativePlate p:not(.equation) i')){
+  if(!/^(H[cer]?|[cehrs])$/.test(term.textContent))continue;
+  const tail=term.nextSibling;
+  const sub=tail?.nodeType===3&&tail.data.match(/^[₀-₉ᵢⱼₖ]+/u);
+  if(sub){
+    term.firstChild.appendData(sub[0]);
+    tail.deleteData(0,sub[0].length);
+  }
+  typesetSymbols(term.firstChild);
+}
+// Plain Unicode indexed variables also occur in the Clebsch prose.
+for(const p of document.querySelectorAll('.nativePlate:has(.equation) p:not(.equation,.caption,.closing)')){
+  for(const node of [...p.childNodes]){
+    if(node.nodeType!==3)continue;
+    const chunks=node.data.split(/(\b[A-Za-z][₀-₉ᵢⱼₖ]+)/u);
+    if(chunks.length===1)continue;
+    const parts=chunks.map(t=>document.createTextNode(t));
+    node.replaceWith(...parts);
+    for(let i=1;i<parts.length;i+=2)typesetSymbols(parts[i]);
+  }
+}
 for(const el of document.querySelectorAll('.formula')){
   katex.render(el.textContent,el,{throwOnError:false,displayMode:el.classList.contains('display'),
     macros:{'\\s':'\\mathsf{s}'}});

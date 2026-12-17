@@ -102,6 +102,7 @@ def render(page, folder, tex):
             if 'runs' in block:
                 content=''.join('<br>' if run.get('break') else
                                 '<strong>'+escape(run['text'])+'</strong>' if run['bold']
+                                else '<i>'+escape(run['text'])+'</i>' if run['italic']
                                 else escape(run['text']) for run in block['runs'])
             style=' class="equation"' if kind=='equation' else ''
             columns[col].append(f'<p{style}>{content}</p>')
