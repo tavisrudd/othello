@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1827
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested resuming the direct title and heading cleanup after the ame_lu physical hypotheses.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:ID: org:01a2861b-48fb-753f-a431-8c4b816e5e63
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 15:24]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
+#+title: C1827 — Finish the six remaining C1821 visual guide titles and headings
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2861b-48fb-753f-a431-8c4a2dbfd866
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+Finish the six remaining C1821 visual guide titles and headings
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2861b-48fb-753f-a431-8c49e0eeed3b
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+Presentation only, approved by Tavis on 17 December. Carry forward
+the approved manuscripts, guide audiences, methods and review dispositions.
+Use [[file:../C1821/2026-12-17-audit.org][C1821]] entries 5–10. Own the corresponding guide titles,
+plate headings, metadata and navigation, renders and release pins only.
+Keep body questions, hypotheses, diagrams and plate count unchanged.
+Keep private material private. Baseline 621d72fd7.
+- transversal-survival and ame_lu explain survival bounds and exact
+  conversion thresholds to quantum information readers.
+- cubic-stabilization-m1 afterwards explains successive rationality
+  and reconstruction to algebraic geometers.
+- private-multisampling uses radial noise to illustrate private simulation.
+- sym5-fano-selmer follows cycle classes to Selmer and analytic ranks.
+- cycle-power-cusps explains the two one-sided theta laws via shifted zeros.
+
+* TODO Finish the six remaining C1821 visual guide titles and headings
+:PROPERTIES:
+:ID: org:01a2861b-48fb-753f-a431-8c48e34d3624
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+Compare titles with the plate evidence, validate colour and grayscale
+renders, numbering, metadata, links, accordions and local release checks.
+No new research claims or public pushes. Record dispositions here.
