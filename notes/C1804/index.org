@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1804
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the proof reader vision and pilots. Begin with conference-noise-metastability and test generality against cubic-stabilization-m1.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
+:ID: org:01a28180-a730-72ac-b173-e773d99b36eb
+:ADDED: [2026-12-16 Wed 17:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 17:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a280e0-1f8e-75b3-936a-c00d57261d86
+:END:
+#+title: C1804 — Build an interactive proof reader connecting paper, visuals, Lean and citations
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28180-a730-72ac-b173-e77299b960c3
+:ADDED: [2026-12-16 Wed 17:57]
+:END:
+
+Build an interactive proof reader connecting paper, visuals, Lean and citations
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28180-a730-72ac-b173-e7718ba58338
+:ADDED: [2026-12-16 Wed 17:57]
+:END:
+
+Private web prototype under notes/C1804/ with a local preview on port 42965.
+Use notes/C1799/preview as the existing web shell. Read published sources
+only. No edits to papers, Lean packages, claims or mirrors. Acceptance
+includes checking actual labels and source locations against the claim map,
+keyboard and narrow layouts, local fragment navigation and themes.
+Start with conference-noise-metastability at 12472fcca5df17c7b10a9f0855fa94a7889c6f99.
+Compare cubic-stabilization-m1 as a second case before portfolio rollout.
+
+* TODO Build an interactive proof reader connecting paper, visuals, Lean and citations
+:PROPERTIES:
+:ID: org:01a28180-a730-72ac-b173-e7707026c5d5
+:ADDED: [2026-12-16 Wed 17:57]
+:END:
+
+A reader should see why equal energies can conceal unequal restoring
+rates, then trace that step into the paper, formal results and imported
+theorems. Link the ground graph and rates to plate 1 and the published
+proof. Show how moving along the same arc preserves the ground energy
+but changes the normal spectrum. Distinguish full and fragment coverage.
+Build on C942, C1312 and the established annotation conventions.
