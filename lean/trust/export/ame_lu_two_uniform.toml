@@ -1,0 +1,42 @@
+schema_version = 1
+area = "ame_lu_two_uniform"
+gate = "RelativeConicArcs.Gates.AMELUTwoUniformRigidity"
+trust_statement = "trust/AME_LU_TWO_UNIFORM.md"
+axiom_audit = "trust/AMELUTwoUniformRigidityAxiomAudit.lean"
+
+statement_title = "Local generators and rigidity of two-uniform states"
+
+overview = """
+A two-uniform state has maximally mixed reductions on every pair of sites.
+The polarized second moment measures the action of traceless local generators
+on the state. Its injectivity rules out a nonzero traceless generator of a
+continuous product-unitary ray symmetry.
+"""
+
+correspondence = """
+The local exponential identity and the splitting of each generator into
+scalar and traceless parts separate the global phase from the local action.
+The one-state result combines an assumed local factorization and a
+quadratic growth estimate to bound the size of the exponential correction. An exact base intertwiner transports that estimate to two
+states. The additional estimates compare leakage with singular-value
+defects and bound the encoded phase residual under scalar compression.
+"""
+
+boundary = """
+The quantitative decomposition takes `ApproximateDecompositionInputs`
+as a hypothesis. The relative result also requires an exact unitary
+intertwiner of the two rays. It does not construct this intertwiner from
+a small defect. The phase estimate assumes the scalar Gram identity.
+"""
+
+axiom_audit_title = "Axiom audit for two-uniform rigidity"
+axiom_audit_description = """
+The declarations below cover the second moment, product exponentials,
+ray symmetries, conditional decompositions, leakage and encoded phase error.
+"""
+
+readme_anchor = "  specialization.  Every terminal in it is a kernel proof."
+readme_bullet = """- `trust/manifests/ame_lu_two_uniform.json` records the second-moment
+  identity for two-uniform states and its consequences for local generators.
+  The quantitative decomposition assumes explicit estimates. Its two-state
+  version also assumes an exact base intertwiner."""
