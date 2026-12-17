@@ -1,6 +1,6 @@
 # Restriction to a monodromy kernel
 
-Of 4 selected proof passages, 4 are fragments. The labels refer to the
+Of 5 selected proof passages, 5 are fragments. The labels refer to the
 parent theorems in `sym5_fano_family.tex`. This inventory covers only the
 selected arguments. It makes no coverage assessment of the remaining
 manuscript.
@@ -11,6 +11,7 @@ manuscript.
 | 1.2, `thm:division-degree` | Two specified residual matrices give irreducibility, a fixed line and residual −I. Lifting −I yields the central element needed for the argument on the **full** Tate kernel. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Occurrence of the residual matrices, the product laws and nonvanishing input, specialization, residual independence and comparison with continuous cohomology. |
 | 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
 | 1.1, `thm:cofinite/inertia` | Each affine inertia map has order p and fixes zero or p of the p⁶ points. | The geometric action, comparison in each basis, ramification and genus estimates, and rational points. |
+| `thm:central-proportion` | Select a multiplier and count successful rational parameters, excluding reverse collisions. | Sieve, sign law, specialization, transfer and parity. |
 
 Three selectors refer to the same theorem. The `manuscript_label`
 field records its TeX label. A separate `passage_key` distinguishes
@@ -399,3 +400,51 @@ python3 -B lean/verification/dependency_graph.py lean/verification/dependency-gr
 ```
 
 Use `--all` in place of the selector only when establishing a reviewed baseline.
+
+## Counting the two orientations
+
+For `thm:central-proportion`, read from “A positive proportion” to
+the end of the proof in `sym5_fano_family.tex`. The corresponding
+Lean result is `CentralProportion.lower`. It gives a lower bound on
+the number of distinct rational parameters on the open z-line.
+
+1. Write r = p₁p₂ and r < p₃ < 2r. The progression guarantees
+   coprimality with both multipliers. On squarefree inputs the
+   Möbius factors for rt and p₃t have opposite signs. With the
+   paired sign law this selects exactly one multiplier giving two
+   positive signs, for either possible value of W(27).
+2. `FrickeBox.bounds` places x/y in [1/2,4]. The paired law is
+   used on that fraction once for both endpoints. It need not be
+   applied to a second sample in a reversed box. Both reduced
+   heights are at most 108rX.
+3. Divide the forward parameter by 27 before recovering the
+   coprime numerator and denominator. The prime p₃ divides the
+   numerator exactly when it is the multiplier. Thus the forward
+   parameter recovers (t,y).
+4. `FrickeCount.fiber` and `FrickeCount.count` give the general
+   bound of two under reversal, including ties and fixed points.
+   Here `FrickeSample.apart` gives more. A forward numerator is
+   divisible by its multiplier, which exceeds one. Every forward
+   denominator is coprime to that multiplier. Equality with any
+   reverse endpoint would equate these two integers.
+5. `FrickeCount.separated` can therefore charge every input to a
+   distinct exceptional or successful endpoint. Discard the pair
+   if either endpoint is exceptional. On the remaining pairs a
+   zero central product supplies at least one vanishing factor.
+   Each endpoint has positive sign and a nonzero rational class,
+   so parity gives an eligible success in either branch.
+
+If the sample has at least cX² inputs, the proof gives at least
+cX² − |B| successes for the fixed finite exceptional set B.
+With X = H/(108r) it takes C = c/(2(108r)²) for all sufficiently
+large real H. The counting proof uses the cofinite specialization
+formulation of the exceptional set.
+
+The choice of primes and modulus, the squarefree sieve, local sign
+calculation, cofinite specialization and rational classes are
+external inputs. The transfer hypothesis supplies the central
+product after restriction and the Fricke comparison. The functional
+equation supplies the parity implication. Lean uses predicates for
+the open set, order at least two and existence of a nonzero class.
+No fixed factor is selected across the sample. No exact order,
+density limit or count for the double cover follows.

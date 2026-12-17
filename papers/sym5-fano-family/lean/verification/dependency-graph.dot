@@ -2,9 +2,16 @@ digraph selected_passages {
   rankdir=LR;
   "lem:content" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
   "lem:four-inertia" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
+  "prop:root-number" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
+  "prop:zline-fricke" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
+  "thm:central-proportion" [style=filled, fillcolor="#fde8c8", tooltip="fragment"];
   "thm:cofinite" [style=filled, fillcolor="#fde8c8", tooltip="fragment"];
   "thm:division-degree" [style=filled, fillcolor="#fde8c8", tooltip="fragment"];
+  "thm:z-cofinite" [style=filled, fillcolor="#ffffff", tooltip="outside scope"];
   "lem:content" -> "thm:cofinite" [style=solid];
   "lem:four-inertia" -> "thm:cofinite" [style=solid];
+  "prop:root-number" -> "thm:central-proportion" [style=solid];
+  "prop:zline-fricke" -> "thm:central-proportion" [style=solid];
   "thm:cofinite" -> "thm:division-degree" [style=solid];
+  "thm:z-cofinite" -> "thm:central-proportion" [style=solid];
 }

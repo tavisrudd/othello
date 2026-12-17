@@ -149,6 +149,41 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed
 #print axioms TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds
 
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.reverse
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.twice
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair_bound
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.fiber
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.count
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeCount.separated
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.point
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.height
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.exchange
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.bound
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.reduced
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.detects
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.recover
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.primes
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.sifted
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.product
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.coprime
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.valid
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.multiplier
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSign.positive
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeBox.box
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeBox.bounds
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.paired
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.parameter
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.sample
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.choice
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.injective
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.endpoints
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FrickeSample.apart
+#print axioms TavisRudd.Papers.Sym5FanoFamily.CentralProportion.sieve
+#print axioms TavisRudd.Papers.Sym5FanoFamily.CentralProportion.success
+#print axioms TavisRudd.Papers.Sym5FanoFamily.CentralProportion.finite_bound
+#print axioms TavisRudd.Papers.Sym5FanoFamily.CentralProportion.lower
+
 set_option pp.deepTerms true
 
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing
@@ -292,3 +327,37 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.AffineInertia.order
 #check @TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed
 #check @TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.reverse
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.twice
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair_bound
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.fiber
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.count
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeCount.separated
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.point
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.height
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.exchange
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.bound
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.reduced
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.detects
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.recover
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.primes
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.sifted
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.product
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.coprime
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.valid
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.multiplier
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSign.positive
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeBox.box
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeBox.bounds
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.paired
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.parameter
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.sample
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.choice
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.injective
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.endpoints
+#check @TavisRudd.Papers.Sym5FanoFamily.FrickeSample.apart
+#check @TavisRudd.Papers.Sym5FanoFamily.CentralProportion.sieve
+#check @TavisRudd.Papers.Sym5FanoFamily.CentralProportion.success
+#check @TavisRudd.Papers.Sym5FanoFamily.CentralProportion.finite_bound
+#check @TavisRudd.Papers.Sym5FanoFamily.CentralProportion.lower

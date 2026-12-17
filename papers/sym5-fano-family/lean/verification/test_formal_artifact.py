@@ -27,7 +27,9 @@ class Correspondence(unittest.TestCase):
          self.minus_power, self.tate_image, self.fifth_action, self.tate_lift,
          self.product_difference, self.full_chain, self.chain_action,
          self.quintic, self.quintic_action, self.quintic_degree,
-         self.quintic_inertia, self.affine_inertia, self.four_inertia) = (
+         self.quintic_inertia, self.affine_inertia, self.four_inertia,
+         self.fricke_count, self.fricke_ratio, self.fricke_sign, self.fricke_box,
+         self.fricke_sample, self.central_proportion) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -56,6 +58,30 @@ class Correspondence(unittest.TestCase):
         text = path.read_text()
         self.assertIn(before, text)
         self.check({path: text.replace(before, after, 1)}, error=error)
+
+    def test_central_passage(self):
+        self.reject(audit.MANUSCRIPT, r"Both heights are at most \(108rX\)",
+                    r"Both heights are at most \(54rX\)", "passage_digest")
+        self.reject(audit.MANUSCRIPT, r"W(27)\mu(x)\mu(y)", r"W(27)\mu(x)", "context_digest")
+        self.reject(audit.MANUSCRIPT, "Each carries a nonzero rational Selmer class at 29.",
+                    "One class.", "ambiguous passage")
+
+    def test_central_hypotheses(self):
+        cases = [
+            (self.fricke_count, "2 * bad.card + 2 * out.card", "bad.card + out.card"),
+            (self.fricke_ratio, "p ∣ m*t ↔ m = p", "p ∣ m*t ↔ m = r"),
+            (self.fricke_sign, "w * μ t * μ y = 1 then r", "w * μ t * μ y = 1 then p"),
+            (self.fricke_box, "108*r*X", "54*r*X"),
+            (self.fricke_sample, "W (reverse z) = 1", "W (reverse z) = -1"),
+            (self.central_proportion, "∧ double z ∧ nonzero z", "∧ double z"),
+            (self.central_proportion, "reverse z ∉ bad → nonzero z", "nonzero z"),
+            (self.fricke_sample, "parameter W r p i ≠ reverse", "parameter W r p i = reverse"),
+            (self.central_proportion, "s.card ≤ bad.card + out.card", "s.card ≤ out.card"),
+            (self.central_proportion, "C*H^2 ≤ out.card", "C*H ≤ out.card"),
+        ]
+        for path, before, after in cases:
+            with self.subTest(before=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:central-proportion")
 
     def test_checked_sources(self):
         self.check()
@@ -157,7 +183,8 @@ class Correspondence(unittest.TestCase):
                 self.reject(self.quintic_degree, before, after, "terminal_digest changed for thm:division-degree")
 
     def test_distinct_passages_on_same_theorem(self):
-        first, _, third, fourth = self.data["claims"]
+        first, _, third, fourth, fifth = self.data["claims"]
+        self.assertEqual(audit.passage_key(fifth), "thm:central-proportion")
         self.assertEqual(first["statement_digest"], fourth["statement_digest"])
         for field in ("context_digest", "passage_digest", "terminal_digest"):
             self.assertEqual(len({r[field] for r in (first, third, fourth)}), 3)
@@ -179,7 +206,7 @@ class Correspondence(unittest.TestCase):
                                                    "relation. Changed local conditions", 1)})
 
     def test_single_passage_selection(self):
-        for key in ("thm:cofinite", "thm:cofinite/saturation", "thm:cofinite/inertia"):
+        for key in ("thm:cofinite", "thm:cofinite/saturation", "thm:cofinite/inertia", "thm:central-proportion"):
             with self.subTest(key=key), patch("sys.argv", ["refresh_claim_digests.py", key]), \
                     patch.object(audit, "digests", return_value={"passage_digest": "mocked"}) as digest, \
                     patch.object(Path, "write_text") as write:

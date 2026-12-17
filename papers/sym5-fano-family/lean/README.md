@@ -33,9 +33,13 @@ one number field of degree |M/N|⁶ realizing exactly M in the resulting
 coordinates. Its degree divides that of every finite intermediate
 field where the divided pair is integral.
 
-Of 4 selected proof passages, 4 are fragments. The companion concerns
-the algebraic steps in the proofs of `thm:cofinite` and
-`thm:division-degree`. Neither conclusion is formalized in full.
+Of 5 selected proof passages, 5 are fragments. The companion concerns
+the algebraic steps in `thm:cofinite` and `thm:division-degree` and the
+counting argument in `thm:central-proportion`. For the last theorem,
+the progression prevents reverse collisions. Once the sieve and
+arithmetic hypotheses are supplied, the proof gives a quadratic
+lower bound on the z-line. See `verification/README.md` for the
+exact boundaries of all five fragments.
 
 ## Fixed points of affine inertia
 
@@ -350,7 +354,7 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the 141 declarations. The diagonal example uses no axioms.
+each of the 175 declarations. The diagonal example uses no axioms.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 See `verification/expected_axioms.txt` for the exact list per declaration. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.

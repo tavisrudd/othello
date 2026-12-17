@@ -6,6 +6,10 @@ TavisRudd.Papers.Sym5FanoFamily.BasisTransport.continuous: propext, Classical.ch
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.family: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.joint: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.realizes: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.CentralProportion.finite_bound: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.CentralProportion.lower: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.CentralProportion.sieve: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.CentralProportion.success: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ChainAction.simple: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Combination.InLattice: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Combination.Integral: propext, Classical.choice, Quot.sound
@@ -44,6 +48,36 @@ TavisRudd.Papers.Sym5FanoFamily.FifthAction.Compatible: propext, Classical.choic
 TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeBox.bounds: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeBox.box: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.count: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.fiber: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.pair_bound: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.reverse: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.separated: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeCount.twice: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.bound: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.detects: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.exchange: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.height: none
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.point: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.recover: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeRatio.reduced: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.apart: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.choice: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.endpoints: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.injective: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.paired: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.parameter: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSample.sample: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.coprime: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.multiplier: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.positive: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.primes: propext
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.product: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.sifted: propext
+TavisRudd.Papers.Sym5FanoFamily.FrickeSign.valid: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.descend: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.grow: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.ranks: propext, Classical.choice, Quot.sound
