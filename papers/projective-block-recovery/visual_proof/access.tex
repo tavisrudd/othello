@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Which Lines Should We Read?},
+\hypersetup{pdftitle={Two batches recover projective line records},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius},pdflang={en-US}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -86,9 +86,9 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / PROJECTIVE LINE RECORDS}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Which lines should\\we read?\par}
+{\sizeat{36}{40}Two batches recover\\projective line\\records\par}
 \vspace{14pt}
-{\sizeat{15}{19}A visual guide to the proof\par}
+{\sizeat{15}{19}Randomized recovery at the unique decoding radius\par}
 \vspace{28pt}
 {\sizeat{13}{16}Two-Batch Recovery of Projective Line Records\\at the Unique Decoding Radius\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
@@ -168,7 +168,7 @@ and the all-ones point to zero. This fixes the message frame.
 \end{panel}
 \takeaway{A probe reads one line. The message has one free height at each of $U-r-1$ points.}
 
-\plate{2}{A FALSE READING}{One change can pass every check on a punctured plane}
+\plate{2}{A FALSE READING}{A wrong answer can pass every check on the punctured plane}
 {Work over $\F_2$ with basis $a,b,c,d$. Write $ab=a+b$, $abc=a+b+c$ and so on. Let $X=ab$ and $L=\spn{a,b}$.}
 \begin{panel}
 \sub{Trace the three lines through the ring}{exact example}
@@ -219,7 +219,7 @@ see six zeros each. Here $P_z=\spn{a,b,z}$.
 \end{panel}
 \takeaway{The wrong plane gives an exact fit. The two clean planes supply the missing comparison.}
 
-\plate{3}{THE STAR}{Why can we trust a full star?}
+\plate{3}{THE STAR}{Within the decoding radius, a full star determines the target block}
 {Let $e$ blocks be wrong and $s$ erased. The promise is $2e+s<D$, where $D=qt=J-1$. The received array is fixed before any coins.}
 \begin{panel}
 \sub{Two distances on one plane}{local argument}
@@ -281,7 +281,7 @@ must agree at $L$. A finite search on the star suffices.
 \end{panel}
 \takeaway{When in doubt, read the star and take the unique feasible target value.}
 
-\plate{4}{TWO HARD INPUTS}{What if you decide where to look too soon?}
+\plate{4}{TWO HARD INPUTS}{Fixed probe lists must cover a constant fraction of the lines}
 {Take $A$ to be zero. Form $C$ by changing a height at $X$ towards a line $L_0$ through it. Exactly $J-1=D$ blocks change.}
 \begin{panel}
 \sub{A deterministic transcript}{visual proof}
@@ -341,7 +341,7 @@ if erasures are learned only on reading.
 \end{panel}
 \takeaway{Both strategies have to read a constant fraction. Can random adaptive choices break that barrier?}
 
-\plate{5}{A SMALL DETERMINING SET}{Start on the coordinate planes}
+\plate{5}{A SMALL DETERMINING SET}{Overlaps force the coordinate planes to agree}
 {We will recover a chosen set of line blocks first. Fix a basis and measure support by the number of nonzero coordinates.}
 \begin{panel}
 \sub{Three coordinates at a time}{local argument}
@@ -401,7 +401,7 @@ global linear map.
 \end{panel}
 \takeaway{No separate choice on a coordinate plane survives the overlap test.}
 
-\plate{6}{TWO JOINS}{Recover one more point from two shadows}
+\plate{6}{TWO JOINS}{Two projections determine the next point height}
 {Proceed by increasing support. For $x$ with at least four nonzero coordinates, strip off either of two different ones.}
 \begin{panel}
 \sub{Two projections determine the height}{visual proof}
@@ -460,7 +460,7 @@ reach at least that fraction of the message count.
 \end{panel}
 \takeaway{Even a randomized adaptive strategy needs $\Omega_q(U)$ probes. Two joins per large support will suffice as targets.}
 
-\plate{7}{TWO KINDS OF VOTE}{What can we still trust on a plane that lies?}
+\plate{7}{TWO KINDS OF VOTE}{Two rival blocks can share at most one vote}
 {A vote is a set of possible blocks at $L$. A candidate scores $+1$ inside it and $-1$ outside. Keep the projection as a separate vote.}
 \begin{panel}
 \sub{A false vote and a true one}{exact example}
@@ -515,7 +515,7 @@ to find the winner without listing every block.
 \end{panel}
 \takeaway{On a sample we omit the vote at $L$. The same ceiling of two still holds for any two distinct blocks.}
 
-\plate{8}{SUCCESSIVE DIGITS}{How does one line record supply each successive digit?}
+\plate{8}{SUCCESSIVE DIGITS}{One stored line record supplies every digit}
 {Now lift each point column over the length-$n$ unramified ring with residue field $\F_q$, $q=p^f$, $n\ge2$. Keep the frame fixed and pivots one.}
 \begin{panel}
 \sub{Subtract before extracting a digit}{from the paper}
@@ -582,7 +582,7 @@ plate 4 in the last digit alone, with the same support.
 \end{panel}
 \takeaway{Cache complete records. We can bound every future correction by looking at just one fixed pattern of faults.}
 
-\plate{9}{THE RANDOM BASIS}{Count the trouble caused by one bad line}
+\plate{9}{THE RANDOM BASIS}{The field size alone bounds the expected sum of fault ratios}
 {Write $W_L$ for the raw weight in the star outside $L$ and $\mu_L=W_L/D<1$. How large is the sum over our targets?}
 \begin{panel}
 \sub{Charge each meeting line once}{visual proof}
@@ -644,7 +644,7 @@ $C U/B$. No independence across targets is needed.
 \end{panel}
 \takeaway{The expected sum of $\mu_L$ over the targets is bounded by $A=C(q+1)^2$, independent of dimension.}
 
-\plate{10}{THE FIRST BATCH}{How can one random sample protect every digit?}
+\plate{10}{THE FIRST BATCH}{One random sample controls all the digits}
 {Take $k=768A$. If $t<k$, scan all $B=O_q(U)$ lines. Otherwise sample $k$ distinct planes uniformly at each target and read them off $L$.}
 \begin{panel}
 \sub{Clip the cost of a badly hit plane}{local argument}
@@ -707,7 +707,7 @@ failure probability to add for another digit.
 \end{panel}
 \takeaway{Every request for help points to a line whose neighbors carry more than five eighths of the entire distance.}
 
-\plate{11}{THE COMMON PENCIL}{Where can two requests for help occur?}
+\plate{11}{THE COMMON PENCIL}{On a good sample, doubtful lines meet at a heavy point}
 {Suppose distinct targets $L,M$ both have weight above $5D/8$. Their punctured stars share weight above $D/4$ since total weight is below $D$.}
 \begin{panel}
 \sub{Skew lines have too few connectors}{visual proof}
@@ -766,7 +766,7 @@ Call such a point heavy.
 \end{panel}
 \takeaway{On the good sample event, two distinct doubtful targets meet at a heavy point even across different digits.}
 
-\plate{12}{THE SECOND BATCH}{How can we fetch the right stars without knowing which points are heavy?}
+\plate{12}{THE SECOND BATCH}{One doubtful line narrows the search for the second batch}
 {At the first inconclusive digit pick one doubtful line $L$ by a fixed rule. All the points we have to consider now lie on $L$.}
 \begin{panel}
 \sub{Count targets through each point}{local argument}
@@ -832,7 +832,7 @@ per extra star, even on failure. Read each address only once.
 \end{panel}
 \takeaway{At fixed $q$ the cap is $O_q(U)$ complete records. The two failure bounds add to $1/3$, regardless of precision.}
 
-\plate{13}{THE PRICE OF CERTAINTY}{Can we also check that the input satisfies the promise?}
+\plate{13}{THE PRICE OF CERTAINTY}{Checking the promise can require a constant fraction of all lines}
 {First drive the chance of a wrong recovery down to $\varepsilon$ on promised inputs. Then ask to distinguish every yes instance from every no instance.}
 \begin{panel}
 \sub{Repeat in parallel}{local argument}
