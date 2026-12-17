@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1809
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent proof audit ahead of DOI
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 22:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:01]
+  Note: Path symmetry error repaired by second-order half exchange. See audit.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
@@ -35,10 +39,15 @@ Audit split-square barriers and Cayley geometry independently
 
 Owned paths limited to this card and its CLI link. Report evidence and limits with the result.
 
-* TODO Audit split-square barriers and Cayley geometry independently
+* DONE Audit split-square barriers and Cayley geometry independently
 :PROPERTIES:
 :ID: org:01a2828d-9a8f-771d-a2d1-1cdea3f4635f
 :ADDED: [2026-12-16 Wed 22:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:01] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
 
 Technical check only. See [[file:audit.org][audit]].

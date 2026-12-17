@@ -18,6 +18,9 @@
 - [2026-12-16 Wed 22:45] [[file:../C1806/index.org][C1806]] — Matching s^6 t^2 barriers to synchrony for s=o(t), simple graph transfer, local thermal crossover and scope in 2026-12-16-barrier.org.
 - [2026-12-16 Wed 22:49] [[file:../C1807/index.org][C1807]] — Segre section, agreement block and genus-four K3 section in 2026-12-16-connections.org.
 - [2026-12-16 Wed 22:49] [[file:../C1808/index.org][C1808]] — Both stiffness slopes and eighth-order endpoint in 2026-12-16-uniform.org.
+- [2026-12-16 Wed 23:01] [[file:../C1809/index.org][C1809]] — Path symmetry error repaired by second-order half exchange. See audit.org.
+- [2026-12-16 Wed 23:01] [[file:../C1810/index.org][C1810]] — Bounded search in 2026-12-16-search.org. No priority verdict.
+- [2026-12-16 Wed 23:01] [[file:../C1811/index.org][C1811]] — Private DOI material, five plates, reviews, deposit worksheet and unsent letter prepared. Author review and publication pending.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks
