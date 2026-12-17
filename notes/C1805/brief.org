@@ -1,0 +1,16 @@
+#+title: sym5-fano-family · Fricke count · 16 December 2026
+
+* Approved scope
+:PROPERTIES:
+:ID: org:01a281c9-3305-72fc-81e3-bcfc4bc15e92
+:ADDED: [2026-12-16 Wed 19:16]
+:END:
+
+Tavis requested immediate integration of the C1758 count following
+the recommendation to fold it into the existing paper. Retain the
+[[file:../C1803/brief.org][approved audience and editorial decisions]]. At f62fcc5b2 the
+manuscript still bounds multiplicity by two. Show why the chosen
+progression makes it one, give the finite loss and leave the theorem
+and abstract unchanged. The conclusion concerns an unspecified
+orientation. Align the comparison with the audited fragments from
+[[file:../C1736/2026-12-16-report.org][C1736]] and [[file:../C1758/2026-12-16-report.org][C1758]]. Baseline v0.12.0 at 57350a9.

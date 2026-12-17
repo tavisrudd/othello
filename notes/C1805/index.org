@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1805
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests immediate integration of C1758
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a281c8-72e5-726a-bd95-54d00bb81129
+:ADDED: [2026-12-16 Wed 19:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 19:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1805 — Sharpen the Fricke count in sym5-fano-family and synchronize the audited companion
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a281c8-72e5-726a-bd95-54cfae5195b6
+:ADDED: [2026-12-16 Wed 19:15]
+:END:
+
+Sharpen the Fricke count in sym5-fano-family and synchronize the audited companion
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a281c8-72e5-726a-bd95-54ce320a07e7
+:ADDED: [2026-12-16 Wed 19:15]
+:END:
+
+Own notes/C1805 and papers/sym5-fano-family with the corresponding
+local mirror. No release or remote action.
+
+* TODO Sharpen the Fricke count in sym5-fano-family and synchronize the audited companion
+:PROPERTIES:
+:ID: org:01a281c8-72e5-726a-bd95-54cd5c40caad
+:ADDED: [2026-12-16 Wed 19:15]
+:END:
+
+Use [[file:brief.org][approved scope]] and [[file:../C1758/2026-12-16-report.org][the finite count]].
+Verify both orientations, digest isolation, the captured audit,
+reproducible PDF and local export. Record review disposition here.
