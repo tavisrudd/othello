@@ -78,3 +78,18 @@ gradients are independent. On the smooth quadric this divisor has
 type (3,3), hence is connected (disjoint effective components would
 all have to be parallel rulings), and adjunction gives genus four.
 There are no real points. No period identity is implied.
+
+* Mystery ledger — ej + tt closeout, 2026-12-16
+
+- Settled: why a square after elimination? Its fibres in the well
+  have length 2√((1−u²)(1−v²)). The normalized three-mode volume
+  below the pass in the central component is therefore π²/2.
+  A uniform point there projects to two independent semicircle
+  coordinates. This is a volume identity, not a stochastic exit law.
+- Settled: the six-observation link holds on the entire limiting
+  cubic, beyond the four special points. The extra K3 equation picks
+  out a complex curve only. No equality between the constants follows.
+- Limit: the map is linear after anisotropic scaling. An identification
+  of finite-parameter flows would require matching higher terms and
+  mobilities. No such identification, novelty or referee claim here.
+  All observations answer the requested connections search.

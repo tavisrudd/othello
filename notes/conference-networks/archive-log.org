@@ -16,6 +16,8 @@
 - [2026-12-10 Thu 10:31] [[file:../C1417/index.org][C1417]] — H3a at order 26: exact on flat tori, hexagon spaces and isolated k=11 arcs; numerically certified on Y (deg 5200, trace-tested) and for completeness of the decomposition of X_C. Exact (C) and geometry of Y -> C1437. Report notes/C1417/2026-12-09-report.md
 - [2026-12-10 Thu 11:38] [[file:../C1403/index.org][C1403]] — No standalone order-26 paper for now: statics theory mostly pre-empted (non-coercive conditions + Theorem C survive, provisional); order-26 combinatorics known up to derivation; physics paper needs Conjecture T. Audits in notes/C1403/.
 - [2026-12-16 Wed 22:45] [[file:../C1806/index.org][C1806]] — Matching s^6 t^2 barriers to synchrony for s=o(t), simple graph transfer, local thermal crossover and scope in 2026-12-16-barrier.org.
+- [2026-12-16 Wed 22:49] [[file:../C1807/index.org][C1807]] — Segre section, agreement block and genus-four K3 section in 2026-12-16-connections.org.
+- [2026-12-16 Wed 22:49] [[file:../C1808/index.org][C1808]] — Both stiffness slopes and eighth-order endpoint in 2026-12-16-uniform.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks

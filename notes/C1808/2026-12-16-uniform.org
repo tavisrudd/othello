@@ -95,3 +95,22 @@ corrector and Gaussian bounds are unchanged with the new scales.
   fast minimizer vanishes in the lower bound. The statement remains
   for local conditioned Gibbs starts only. No finite-graph noise claim.
 - Analytic check only. No formal proof, cold referee or novelty clearance.
+
+* Mystery ledger — ej + tt closeout, 2026-12-16
+
+- Settled: one can bound the barrier in terms of the actual degree
+  deficit within this family. Write δ=μ0−min degree for the macrostate.
+  At s=0 the six halves have degree (4+2q)/(7+q) with q derivative
+  10/(7+q)². The Bm half sees A1+A2−4κ=2w−4κ<0 in the sum of
+  its four neighbour density derivatives (A1,A2 here are the paper's
+  link parameters). Each neighbour has mass a. Thus δ is bounded
+  below by a positive multiple of s+t and above by another by
+  analyticity, since W has strict degree slack. The barrier is
+  O(δ⁸), attained in order when t=O(s), and o(δ⁸) if s=o(t).
+  There is no matching uniform lower bound in δ alone.
+- Settled: positivity persists on both axes of the limiting ratio,
+  and the first derivative on the dipoles needs no path inversion.
+- Open scope: no extremality among other graph families and no
+  stochastic graph transfer. A separate proof audit of the joint
+  limit is appropriate before manuscript use. No incidental leads
+  outside the requested extension.
