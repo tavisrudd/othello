@@ -23,15 +23,27 @@ addEventListener('load',async()=>{
  if(q('.det-row')){
    check(all('.det-row').length===3&&all('.det-row').every(r=>r.querySelectorAll('.drawing').length===2),'determinant rows');
    for(const result of ['22 − c','B² = 5I'])
-     check(all('.equation strong').some(s=>s.querySelector('annotation')?.textContent.includes(result.replace('²','^2').replace('−','-'))&&s.querySelector('.boldsymbol,.mathbf')),'emphasis '+result);
+     check(all('.equation strong').some(s=>s.querySelector('annotation')?.textContent.replace(/\{\\htmlData\{symbol=\d+\}\{([^{}]+)\}\}/g,'$1').includes(result.replace('²','^2').replace('−','-'))&&s.querySelector('.boldsymbol,.mathbf')),'emphasis '+result);
  }
  for(const eq of all('.equation'))check(getComputedStyle(eq).textAlign==='center','equation alignment');
+ const seen=new Set();
+ const targets=all('.katex-html [data-symbol]');
  for(const theme of ['atlas','carbon']){
    setTheme(theme);
    for(const [i,article] of plates.entries()){
      go(i+1);show();
      check(!article.hidden,'navigation');
      check(document.body.scrollWidth<=innerWidth+1,'overflow '+(i+1));
+     for(const target of article.querySelectorAll('.katex-html [data-symbol]')){
+       const id=+target.dataset.symbol;
+       if(seen.has(id))continue;
+       seen.add(id);
+       target.click();
+       const card=q('#symbolCard');
+       check(!card.hidden&&card.textContent.includes(guideSymbols[id].entry.title),'definition '+id);
+       check(!card.querySelector('.katex-error,[style*="rgb(204, 0, 0)"]'),'definition math '+id);
+       closeDefinition();
+     }
      for(const btn of article.querySelectorAll('.drawing')){
        check(btn.querySelector('svg').getBoundingClientRect().height>1,'missing vector '+btn.id);
        btn.click();
@@ -56,8 +68,10 @@ addEventListener('load',async()=>{
      }
    }
  }
+ for(const item of guideSymbols)
+   check(seen.has(item.id),'unused '+item.scope+' '+item.form);
  }catch(e){errors.push(String(e.stack).slice(0,200))}
- document.body.textContent=JSON.stringify({errors:errors.slice(0,4),n:errors.length});
+ document.body.textContent=JSON.stringify({errors:errors.slice(0,4),n:errors.length,bindings:guideSymbols.length,hits:document.querySelectorAll(".katex-html [data-symbol]").length});
 });
 </script>
 """

@@ -53,7 +53,9 @@ body:has(dialog[open]){overflow:hidden}
 .nativePlate .equation{text-align:center;font-size:1.1em}
 .nativePlate table{margin:.45em auto;border-collapse:collapse;width:90%;text-align:center;font-size:.94em;line-height:1.18}
 .nativePlate :is(th,td){padding:.12em;border-bottom:1px solid var(--rule);font-weight:400}
-.nativePlate th{color:var(--muted);border-color:var(--muted)}
+.nativePlate tr:first-child th{color:var(--ink);border-color:var(--muted)}
+.nativePlate table:has(.positive) th{color:var(--muted)}
+.nativePlate table:not(:has(.positive)) :is(th,td){padding:.31em .12em}
 .nativePlate .positive{color:var(--blue)}
 .nativePlate .negative{color:var(--gold)}
 .det-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.4em}
@@ -79,3 +81,11 @@ body:has(dialog[open]){overflow:hidden}
 .sheet .operation{font-size:.85em}
 .sheet .operation select{min-height:0}
 .sheet .nativePlate[data-plate="9"] .drawing svg{max-height:8em}
+.nativePlate [data-symbol]{cursor:help;border-radius:.12em}
+.nativePlate [data-symbol]:is(:hover,:focus,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
+#symbolCard{position:fixed;z-index:10;width:min(345px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-top:2px solid var(--blue);box-shadow:0 6px 22px #0002;padding:15px 18px;font-size:16px;line-height:1.36}
+#symbolCard h3{font-size:1.16em;margin:0;font-weight:500}
+#symbolCard p{margin:.6em 0}
+#symbolCard .katex{color:var(--blue);font-size:1.02em}
+#symbolCard button{float:right;font-size:22px;padding:0 .25em;min-height:1em}
+#symbolCard :is(a,small){font:13px var(--mono);color:var(--blue)}

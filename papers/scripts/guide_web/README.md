@@ -61,3 +61,30 @@ New layouts or mathematical controls may need an adapter. Check content,
 pairings and legibility against the original after every conversion.
 The browser test checks layout, rendering and controls at two widths in
 both themes. It cannot certify the mathematical fidelity of a transcription.
+
+## Symbol cards
+
+Hover or focus a mapped formula symbol. Click, tap or press Enter to pin
+its definition. Escape dismisses the card. Paper references open the
+corresponding Reader location on the summary site. Guide-only definitions
+are labelled with the plate number. The original PNGs and SVG outlines
+have no symbol hit targets.
+
+The converter looks up maps/<paper-alias>.json relative to this directory.
+Each plate key maps exact guide TeX spellings to a pair of Reader scope
+and spelling. A column key such as 1.2 overrides plate 1 in its right
+column. Use an object with title and meaning for guide-specific notation.
+Choose bindings by meaning. For example, the received word on plate 1
+of clebsch-rigidity uses the paper's spelling for redundancy.
+
+Run the following after rebuilding the Reader and the bundles.
+
+```sh
+python3 papers/scripts/guide_symbols.py "$out"/*/
+python3 papers/scripts/check_guide_html.py "$out"/*/
+```
+
+The first command needs only Python. It checks the selected definitions,
+source anchors and bundle freshness. The browser test counts rendered
+targets and unused bindings and opens a card for every binding.
+Counts describe mapped occurrences. Unmapped notation still needs review.

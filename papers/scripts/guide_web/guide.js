@@ -44,21 +44,23 @@ for(const term of document.querySelectorAll('.nativePlate p:not(.equation) i')){
   typesetSymbols(term.firstChild);
 }
 // Plain Unicode indexed variables also occur in the Clebsch prose.
-for(const p of document.querySelectorAll('.nativePlate:has(.equation) p:not(.equation,.caption,.closing)')){
+for(const p of document.querySelectorAll('.nativePlate p:not(.equation,.closing)')){
   for(const node of [...p.childNodes]){
     if(node.nodeType!==3)continue;
     // Keep an indexed point and its projective coordinates in one math run.
-    const chunks=node.data.split(/(\b[A-Za-z][₀-₉ᵢⱼₖ]+(?:=\[[A-Za-z][₀-₉ᵢⱼₖ]+(?::[A-Za-z][₀-₉ᵢⱼₖ]+)+\])?)/u);
+    const chunks=node.data.split(/(3c≤30|c≤10|\b[A-Za-z][₀-₉ᵢⱼₖ]+(?:=\[[A-Za-z][₀-₉ᵢⱼₖ]+(?::[A-Za-z][₀-₉ᵢⱼₖ]+)+\])?)/u);
     if(chunks.length===1)continue;
     const parts=chunks.map(t=>document.createTextNode(t));
     node.replaceWith(...parts);
     for(let i=1;i<parts.length;i+=2)typesetSymbols(parts[i]);
   }
 }
+for(const cell of document.querySelectorAll('.nativePlate table:not(:has(.positive)) tr:not(:first-child) td'))
+  typesetSymbols(cell.firstChild);
 for(const el of document.querySelectorAll('.formula')){
-  katex.render(el.textContent,el,{throwOnError:false,displayMode:el.classList.contains('display'),
-    macros:{'\\s':'\\mathsf{s}'}});
+  guideMath(el);
 }
+const closeDefinition=bindGuideSymbols();
 function go(n){
   if(n>=1&&n<=plates.length)location.hash='plate-'+n;
 }
@@ -70,6 +72,7 @@ function fitEquations(active){
   }
 }
 function show(){
+  closeDefinition();
   const active=plates.find(p=>'#plate-'+p.dataset.plate===location.hash)||plates[0];
   for(const p of plates)p.hidden=p!==active;
   const n=plates.indexOf(active)+1;

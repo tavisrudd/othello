@@ -1,0 +1,151 @@
+{
+  "slug": "reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus",
+  "plates": {
+    "1": {
+      "H": [
+        "sec:intro",
+        "H"
+      ],
+      "s": [
+        "sec:intro",
+        "s"
+      ]
+    },
+    "1.1": {
+      "r": {
+        "title": "Received word",
+        "meaning": "The word received through the noisy channel. Its syndrome is $Hr$."
+      },
+      "c": {
+        "title": "Codeword",
+        "meaning": "A valid word satisfies $Hc=0$."
+      },
+      "e": {
+        "title": "Error vector",
+        "meaning": "Subtracting $e$ corrects the received word precisely when $He=s$."
+      }
+    },
+    "1.2": {
+      "h_{0}": {
+        "title": "Check column",
+        "meaning": "Column $0$ of $H$, representing one of the six points of the arc."
+      },
+      "h_{5}": {
+        "title": "Check column",
+        "meaning": "Column $5$ of $H$, representing one of the six points of the arc."
+      }
+    },
+    "2": {
+      "H": [
+        "sec:intro",
+        "H"
+      ]
+    },
+    "3": {
+      "c": [
+        "sec:chord-defect",
+        "c(A)"
+      ],
+      "\\mathcal{U}(A)": [
+        "sec:chord-defect",
+        "\\cU(A)"
+      ],
+      "n_{i}": [
+        "sec:chord-defect",
+        "n_i"
+      ],
+      "n_{1}": [
+        "sec:chord-defect",
+        "n_i"
+      ],
+      "n_{2}": [
+        "sec:chord-defect",
+        "n_i"
+      ],
+      "n_{3}": [
+        "sec:chord-defect",
+        "n_3"
+      ]
+    },
+    "4": {
+      "c": [
+        "sec:chord-defect",
+        "c(A)"
+      ],
+      "K_{6}": [
+        "sec:chord-defect",
+        "K_6"
+      ]
+    },
+    "5.2": {
+      "c": [
+        "sec:chord-defect",
+        "c(A)"
+      ],
+      "\\mathcal{U}(A)": [
+        "sec:chord-defect",
+        "\\cU(A)"
+      ]
+    },
+    "6": {
+      "x": {
+        "title": "Coordinate of P_2",
+        "meaning": "In this projective frame $P_2=[x:1:1]$."
+      },
+      "y": {
+        "title": "Coordinate of P_4",
+        "meaning": "In this projective frame $P_4=[1:y:1]$."
+      },
+      "z": {
+        "title": "Coordinate of P_6",
+        "meaning": "In this projective frame $P_6=[1:1:z]$."
+      }
+    },
+    "7": {
+      "x": {
+        "title": "Coordinate of P_2",
+        "meaning": "In this projective frame $P_2=[x:1:1]$."
+      },
+      "y": {
+        "title": "Coordinate of P_4",
+        "meaning": "In this projective frame $P_4=[1:y:1]$."
+      },
+      "z": {
+        "title": "Coordinate of P_6",
+        "meaning": "In this projective frame $P_6=[1:1:z]$."
+      }
+    },
+    "8": {
+      "A_{5}": [
+        "sec:support-bipartition",
+        "A_5"
+      ]
+    },
+    "9": {
+      "B": [
+        "sec:conference-two-graphs",
+        "B"
+      ],
+      "B_{ij}": [
+        "sec:conference-two-graphs",
+        "B_{ij}"
+      ],
+      "B_{jk}": [
+        "sec:conference-two-graphs",
+        "B_{jk}"
+      ],
+      "B_{ki}": [
+        "sec:conference-two-graphs",
+        "B_{ki}"
+      ],
+      "c_{ijk}": [
+        "sec:conference-two-graphs",
+        "c_{ijk}"
+      ],
+      "t": {
+        "title": "Conic parameter",
+        "meaning": "A finite conic point has coordinates $[1:t:t^2]$. Substituting into the polar gives the displayed quadratic."
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
 import guide_tex
+import guide_symbols
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / 'summary/assets'
@@ -154,7 +155,9 @@ def convert(source, out):
     with TemporaryDirectory() as tmp:
         folder=Path(tmp)
         articles,records=zip(*(render(p,folder,tex) for p in pages))
-        (folder/'guide.json').write_text(json.dumps(dict(source_sha256=digest,plates=records),
+        alias=source.parent.parent.name if tex else source.parent.name
+        notation=guide_symbols.resolve(alias,len(pages))
+        (folder/'guide.json').write_text(json.dumps(dict(alias=alias,source_sha256=digest,plates=records,notation=notation),
                                                      indent=2,ensure_ascii=False)+'\n')
         site=HERE/'guide_web'
         # Share the site's Atlas and Carbon variables without its global layout rules.
@@ -163,6 +166,7 @@ def convert(source, out):
         if len(themes)!=2:
             raise ValueError('Expected the two site theme blocks')
         (folder/'guide.css').write_text('\n'.join(themes)+'\n'+(site/'guide.css').read_text())
+        shutil.copyfile(site/'symbols.js',folder/'symbols.js')
         shutil.copyfile(site/'guide.js',folder/'guide.js')
         for name in ('fonts.css','ibmplexmono-LICENSE.txt','stixtwotext-LICENSE.txt'):
             shutil.copyfile(ASSETS/name,folder/name)
@@ -174,6 +178,7 @@ def convert(source, out):
         shutil.copytree(dist/'fonts',folder/'fonts')
         shutil.copyfile(dist.parent/'LICENSE',folder/'katex-LICENSE')
         html=(site/'guide.html').read_text().replace('@title',escape(pages[0]['title']))
+        html=html.replace('@notation',json.dumps(notation,ensure_ascii=False).replace('<',r'\u003c'))
         (folder/'index.html').write_text(html.replace('@plates','\n'.join(articles)))
         shutil.copytree(folder,out)
     return len(pages),sum(len(p['diagrams']) for p in records)
