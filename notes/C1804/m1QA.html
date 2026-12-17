@@ -28,6 +28,9 @@ for(const width of [1440,375]){
   w.dispatchEvent(new w.Event('beforeprint'));
   check(all('#paperText .statement').length===36&&all('#paperText .written').length===36,'paper blocks');
   check(!q('.katex-error'),'paper math');
+  // Unsupported commands may render as red text inside an otherwise valid formula.
+  check(!q('#paperText .katex-html [style*="color: rgb(204, 0, 0)"]')&&
+    !all('#paperText .katex-html').some(el=>/\\[a-zA-Z]+/.test(el.textContent)),'unrendered command');
   check(new Set(all('#paperText [data-symbol]').map(el=>el.dataset.symbol)).size===JSON.parse(q('#notation').textContent).length,'notation');
   check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
   check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);

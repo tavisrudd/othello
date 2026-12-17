@@ -64,6 +64,8 @@ def source_text():
 
 def article(dest):
     main, source = source_text()
+    # KaTeX supports the embedding arrow but not TeX's component glyphs.
+    source = source.replace(r'\lhook\joinrel\longrightarrow', r'\hookrightarrow')
     labels = extract(source)
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
     author = re.search(r'\\author\{(.*?)\}', main)[1]
