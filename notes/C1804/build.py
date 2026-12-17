@@ -13,7 +13,14 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--ame']:
+if flags == ['--chordal']:
+    import chordal_manuscript as manuscript
+    import chordal_network as network
+    import chordal as guide
+    alias = 'chordal-conference-reconstruction'
+    title = 'Chordal and Conference Cubics'
+    route = 'paper/chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil/proof/'
+elif flags == ['--ame']:
     import ame_manuscript as manuscript
     import ame_network as network
     import ame as guide
@@ -36,7 +43,7 @@ elif flags == ['--m1']:
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

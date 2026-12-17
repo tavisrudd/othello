@@ -495,9 +495,12 @@ for(const el of paper.querySelectorAll('.statement')){
     btn.onclick=()=>visit(()=>targetPane(type).openResult(key,type));
     row.append(btn);
   }
-  const proof=element('button','Proof ↓');
-  proof.onclick=()=>visit(()=>jumpPaper('proof-'+key));
-  if($('proof-'+key))row.append(proof);
+  for(const passage of paper.querySelectorAll('.written[data-for="'+CSS.escape(key)+'"]')){
+    const part=passage.dataset.part;
+    const proof=element('button',part?'Proof '+part+' ↓':'Proof ↓');
+    proof.onclick=()=>visit(()=>jumpPaper(passage.id));
+    row.append(proof);
+  }
   if(profile&&claims[key]&&$('proof-'+key)){
     const formal=element('button','Lean · '+nodes[key].coverage.replaceAll('_',' '),'lean-step');
     formal.onclick=()=>visit(()=>targetPane('lean').select(key,'lean'));

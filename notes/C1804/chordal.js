@@ -112,6 +112,10 @@ function createGuide($,element,jump,root){
     button(choices,'Exchange eigenspaces',()=>state.root*=-1);
     caption.textContent='Bars use the same scale from 0 to 0.10. Ten copies of each weight sum to 1. The determinant identity below the bars assumes the coordinates sum to zero.';
   }
+  model.addEventListener('click',event=>{
+    const member=event.target.dataset.member;
+    if(member!==undefined){state.member=Number(member);draw()}
+  });
   function pencil(){
     const p=Math.sqrt(5)/3,q=Math.sqrt(3);
     const members=[
@@ -127,8 +131,9 @@ function createGuide($,element,jump,root){
     members.forEach(([re,im,label],i)=>{
       const x=re===null?277:160+52*re,y=im===null?29:119-52*im;
       const active=i===state.member;
-      mark('circle',{cx:x,cy:y,r:active?8:4,fill:active?'var(--rust)':'var(--blue)'});
-      mark('text',{x:x+(im?36:re===null?21:re?Math.sign(re)*18:0),y:y+(im||re===null?5:26)},label);
+      mark('circle',{'data-member':i,cx:x,cy:y,r:active?8:4,fill:active?'var(--rust)':'var(--blue)'});
+      mark('circle',{'data-member':i,cx:x,cy:y,r:16,fill:'transparent',opacity:0});
+      mark('text',{'data-member':i,x:x+(im?36:re===null?21:re?Math.sign(re)*18:0),y:y+(im||re===null?5:26)},label);
     });
     const [,,label,form,sing,mult]=members[state.member];
     const line=row();

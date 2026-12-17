@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Chordal reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+const results=[];
+window.onunhandledrejection=e=>document.body.textContent=e.reason.stack;
+for(const width of [1440,375]){
+  const [w,d,q,all]=await load('read/#thm:pencil',width);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===18&&all('#paperText .written').length===23,'blocks');
+  check(!q('.katex-error'),'math '+q('.katex-error')?.title);
+  const raw=all('#paperText .katex-html').filter(el=>/\\[a-zA-Z]+/.test(el.textContent));
+  check(!raw.length,'unrendered '+raw.slice(0,4).map(e=>e.textContent.slice(0,90)));
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  const used=all('#paperText [data-symbol]').map(el=>+el.dataset.symbol);
+  results.push([width,used.length,new Set(used).size]);
+  check(new Set(used).size===JSON.parse(q('#notation').textContent).length,'notation coverage');
+  check(all('.bibliography a[href^="paper/"]').length===5,'series references');
+  q('button[data-pane=visual]').click();
+  check(q('#model [data-symbol]'),'diagram symbols');
+  q('#model [data-member="5"]')?.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  check(q('#caption').textContent.includes('∞'),'direct selection');
+  q('#theme').click();
+  check(!q('.katex-error'),'alternate theme');
+  const parts=all('.jumpbar button').filter(b=>b.textContent.startsWith('Proof'));
+  check(parts.length===23,'proof navigation '+parts.length);
+  parts[1]?.click();await delay();
+  check(w.location.hash==='#proof-thm:pencil-b','proof part '+w.location.hash);
+  w.history.back();await delay();
+  check(w.location.hash==='#thm:pencil','back '+w.location.hash);
+  q('button[data-pane=notation]').click();await delay();
+  check(q('#companion [data-entry]'),'notation');
+  const [v,doc,get,many]=await load('proof/#thm:pencil',width);
+  for(const a of many('.chapters a').slice(0,4)){
+    a.click();await delay();
+    check(get('#choices button'),'visual '+a.hash);
+    get('#choices button')?.click();
+    check(!get('.katex-error'),'guide math');
+    check(doc.body.scrollWidth<=width,'guide width '+width);
+  }
+}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

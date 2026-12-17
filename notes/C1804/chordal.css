@@ -19,3 +19,13 @@
 .chordal-guide .c-volumes>div span{position:absolute;bottom:1.5em;inset-inline:17%;background:var(--blue)}
 .chordal-guide .c-volumes+.c-volumes>div span{background:var(--rust)}
 .chordal-guide #model{container-type:inline-size}
+/* Keep the active result above the index in single-pane layouts as well. */
+#companion .chordal-guide #connections>:is(.legend,h2){display:none}
+#companion .chordal-guide #connections .proofgrid{display:flex;flex-direction:column;align-items:stretch;gap:.8em;margin:0}
+#companion .chordal-guide #map{order:-1}
+#companion[data-pane=links]:has(.chordal-guide) .current{display:none}
+#paperText #fig\:programme-map table{width:100%}
+#paperText #fig\:programme-map caption{padding-bottom:.5em}
+#paperText #fig\:programme-map figcaption p{display:inline}
+.chordal-guide #model [data-member]{cursor:pointer}
+.chordal-guide #model [data-member]:hover{fill:var(--rust)}
