@@ -11,6 +11,21 @@ import json
 ROOT = numbering.ROOT
 
 
+def link_local_paper(match, site):
+    """Link our bibliography titles only when both page title and DOI agree."""
+    entry = match[0]
+    title = re.search(r'T\. Rudd, <em>([^<]+)</em>', entry)
+    doi = re.search(r'href="(https://doi.org/[^"]+)"', entry)
+    if title and doi:
+        slug = re.sub('[^a-z0-9]+', '-', title[1].lower()).strip('-')
+        page = site/'paper'/slug/'index.html'
+        if page.is_file():
+            source = page.read_text()
+            if f'<h1>{title[1]}</h1>' in source and doi[0] in source:
+                return entry.replace(title[1], f'<a href="paper/{slug}/">{title[1]}</a>', 1)
+    return entry
+
+
 def article(dest):
     labels = numbering.extract()
     figures = iter(illustrations.extract(dest))
@@ -119,6 +134,8 @@ def article(dest):
             raise ValueError(f'Lost marker {token} for {block[:90]}')
         html = html.replace(token,block)
     assert all(html.count(f'id="{key}"')==1 for key in labels)
+    html = re.sub(r'<li id="bib-[^"]+">.*?</li>',
+                  lambda m: link_local_paper(m, dest.parents[2]), html, flags=re.S)
     assert len(bib)==html.count('<li id="bib-')
     disclosure = source.split(r'\section*{AI assistance disclosure}')[1].split(r'\begingroup')[0]
     html = re.sub(r'(<h2 id="ai-assistance-disclosure">.*?</h2>\s*)<p>.*?</p>',

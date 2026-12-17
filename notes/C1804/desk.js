@@ -205,6 +205,45 @@ function createPane(root,api,host){
     pane(featured||which==='notation'?which:'links');
   }
   $('locate').onclick=()=>visit(()=>jumpPaper(current));
+  function bibliography(box,id,heading,copy,go){
+    const source=Object.entries(nodes).find(([,n])=>n.bib===id);
+    const cited=new Map();
+    if(source){
+      const [key,node]=source;
+      const context=element('section','','source-context');
+      const [pinpoint,use]=node.detail.split('\n\n');
+      context.append(element('small',heading),element('h3',node.title),
+        element('p',pinpoint),element('p',use),copy,api.sourceNotes(node));
+      renderMathInElement(context,{throwOnError:false});
+      box.append(context);
+      for(const [k,n] of Object.entries(nodes)){
+        if(n.sources.includes(key))cited.set(k,n.number+' · '+n.title);
+      }
+    }else{
+      box.append(element('h3',heading),copy);
+    }
+    const places=new Map();
+    for(const link of paper.querySelectorAll('a[data-ref]')){
+      if(link.hash!=='#'+id)continue;
+      const block=paragraphBlock(link);
+      const k=block.dataset.for||sections.get(block);
+      if(cited.has(k)||places.has(k))continue;
+      places.set(k,nodes[k]?nodes[k].number+' · '+nodes[k].title:document.getElementById(k).textContent);
+    }
+    for(const [label,refs] of [['Cited by',cited],['In the paper',places]]){
+      if(!refs.size)continue;
+      const list=element('div','','source-links');
+      list.append(element('small',label));
+      for(const [key,title] of refs){
+        const link=jump(key,title);
+        link.dataset.passage='';
+        list.append(link);
+      }
+      box.append(list);
+    }
+    go.textContent='Go to bibliography →';
+    box.append(go);
+  }
   function showReference(id){
     const target=$(id);
     if(!target||!paper.contains(target))return;
@@ -215,7 +254,9 @@ function createPane(root,api,host){
     go.onclick=()=>visit(()=>{pane(restoreMode);jumpPaper(id)});
     const back=element('button','← Back to companion');
     back.onclick=()=>{pane(restoreMode);follow()};
-    box.replaceChildren(back,element('h3',heading),copy,go);
+    box.replaceChildren(back);
+    if(id.startsWith('bib-'))bibliography(box,id,heading,copy,go);
+    else box.append(element('h3',heading),copy,go);
     if(nodes[id]){
       const links=element('button','See connections →');
       links.onclick=()=>visit(()=>targetPane('links').select(id,'links'));
@@ -724,8 +765,13 @@ function binding(e){
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
-  if(link.classList.contains('permalink')){
+  if(link.hasAttribute('data-passage')||link.classList.contains('permalink')){
     visit(()=>jumpPaper(id));
+    return;
+  }
+  const bib=id.startsWith('node/')&&nodes[id.slice(5)]?.bib;
+  if(bib){
+    visit(()=>targetPane('ref').showReference(bib));
     return;
   }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':

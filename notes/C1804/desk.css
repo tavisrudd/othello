@@ -270,3 +270,11 @@ html:has(.book){overflow:hidden}
 #companion .vertices{pointer-events:none}
 #companion .vertices button{pointer-events:auto}
 #companion #scene text[data-symbol]:hover{fill:var(--rust)}
+#citation .source-context h3{line-height:1.15;margin-bottom:.5em}
+#citation :is(.source-context,.source-notes,.source-links) small{display:block;font:14px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+#citation .source-context .citation-copy{font-size:.93em;color:var(--muted)}
+#citation .source-notes summary{color:var(--blue);cursor:pointer}
+#citation .source-notes small,#citation .source-links{border-top:1px solid var(--rule);padding-top:.55em;margin-top:.65em}
+#citation .source-notes p:last-child{padding-left:.75em;border-left:2px solid var(--rule)}
+#citation .source-links a{display:block;margin:.3em 0 0 .75em}
+:is(#citation .source-context,#map) .katex{font-size:1.04em;color:var(--math-ink)}

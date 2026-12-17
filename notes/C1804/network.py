@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from pypdf import PdfReader
+from source_text import typeset
 
 
 ROOT = Path(__file__).resolve().parents[2] / "papers/conference-noise-metastability"
@@ -67,9 +68,11 @@ def extract():
             citation = bibliography[record["citation"]]
             urls = re.findall(r'\{(https://[^}]+)\}', citation)
             citation = re.sub(r'\\emph\{([^}]+)\}', r'\1', citation.split(r', \href')[0])
-            extra = dict(citation=citation.replace('--', '–').rstrip('.')+'.',
-                         urls=urls, conventions=record['conventions'])
-            detail = record["pinpoint"] + "\n\n" + record["used"]
+            checks = [{k: typeset(v, statements) for k, v in check.items()}
+                      for check in record['conventions']]
+            extra = dict(bib='bib-'+record['citation'], citation=citation.replace('--', '–').rstrip('.')+'.',
+                         urls=urls, conventions=checks)
+            detail = typeset(record["pinpoint"] + "\n\n" + record["used"], statements)
         else:
             title, number = TITLES[key], "Evidence"
             detail = evidence[key]["role"]

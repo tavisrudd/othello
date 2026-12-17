@@ -191,7 +191,16 @@ onload=async()=>{
   q('button[data-pane=lean]').click();
   test(q('#formal').offsetWidth>0&&q('#status').textContent.includes('fragment'),'lean');
   q('#proof-thm\\:bridge a[href$="#bib-halmos"]').click();
-  test(q('#citation').textContent.includes('Halmos'),'cite');
+  test(q('#citation').textContent.includes('Halmos')&&q('#citation .source-notes .katex')&&
+    q('#citation a[data-passage]').hash==='#thm:bridge','source context');
+  for(const key of ['bovier','michel']){
+    q('a[href$="#bib-'+key+'"]').click();
+    q('#citation details').open=true;
+    test(q('#citation .source-notes .katex')&&!q('#citation .katex-error')&&
+      !q('#citation').textContent.includes('thm:')&&c.scrollWidth===c.clientWidth,'source '+key);
+  }
+  q('a[href$="#bib-rudd"]').click();
+  test(q('#citation a[href^="paper/balanced-cuts-"]')&&q('#citation a[href^="https://doi.org/"]'),'local paper citation');
   q('#citation button').click();
   q('#map a[href$="node/thm:graph"]').click();await delay();
   test(q('#locate').textContent.includes('2.1'),'back');

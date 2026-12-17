@@ -171,6 +171,14 @@ function index(){
   list('nodes',entries.filter(k=>[k,nodes[k].number,nodes[k].title,nodes[k].detail].join(' ').toLowerCase().includes(q)),picked,
        k=>jump('node/'+k,nodes[k].number+' · '+nodes[k].title));
 }
+function sourceNotes(node){
+  const notes=element('details','','source-notes');
+  notes.append(element('summary','How the hypotheses match'));
+  for(const check of node.conventions){
+    notes.append(element('small',check.aspect),element('p',check.requirement),element('p',check.matched));
+  }
+  return notes;
+}
 function inspect(key){
   if(!Object.hasOwn(nodes,key))return;
   picked=key;
@@ -183,12 +191,8 @@ function inspect(key){
       const ref=element('a',href.includes('doi.org')?'DOI ↗':'arXiv ↗');
       ref.href=href;box.append(ref);
     }
-    const notes=element('details','');
-    notes.append(element('summary','How the hypotheses match'));
-    for(const check of node.conventions){
-      notes.append(element('small',check.aspect),element('p',check.requirement),element('p',check.matched));
-    }
-    box.append(notes);
+    box.append(sourceNotes(node));
+    window.renderMathInElement?.(box,{throwOnError:false});
   }
   if(node.page){
     const page=element('a','Paper · p. '+node.page+' ↗');
@@ -295,7 +299,7 @@ if(!paneTemplate){
   route();
 }
 
-return {element,jump,terms,index,show,inspect,declaration,
+return {element,jump,terms,index,show,inspect,declaration,sourceNotes,
   onDraw(callback){afterDraw=callback},
   visualState(){return {a,b,side,next,angle:$('travel').value}},
   restoreVisual(state){
