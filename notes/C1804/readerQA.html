@@ -24,7 +24,8 @@ onload=async()=>{
     q('#reset').click();
     for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
      all('.vertices button')[i].click(); all('.vertices button')[j].click();
-     test(w.eval('a')===i&&w.eval('b')===j,'pair '+i+j);
+     const vertex=k=>all('.vertices button')[k].getAttribute('aria-label').replace('Select vertex ','');
+     test(q('#start').textContent===vertex(i)&&q('#end').textContent===vertex(j),'pair '+i+j);
      for(let side=0;side<2;side++){
       q('#flip').click();
       test(all('#scene .dial').length===10,'hands');

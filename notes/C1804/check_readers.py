@@ -1,0 +1,224 @@
+"""Inspect generated readers in place. Optionally run the existing Chromium QA fixtures."""
+import argparse
+from collections import Counter
+from functools import partial
+from html import unescape
+from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import threading
+from urllib.parse import unquote, urljoin, urlsplit
+
+HERE = Path(__file__).resolve().parent
+BASE = '/math-papers-summary/'
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = Counter()
+        self.files = []
+        self.refs = []
+        self.statements = {}
+        self.proofs = {}
+        self.data = {}
+        self.script = None
+        self.base = None
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        key = a.get('id')
+        if key:
+            self.ids[key] += 1
+        if tag == 'script':
+            self.script = key
+        if tag == 'base':
+            self.base = a['href']
+        if tag == 'script' and 'src' in a:
+            self.files.append(a['src'])
+        if tag == 'link' and a.get('rel') == 'stylesheet':
+            self.files.append(a['href'])
+        if 'data-ref' in a:
+            self.refs.append(a['href'])
+        classes = a.get('class','').split()
+        if 'statement' in classes:
+            self.statements[key] = a
+        if 'written' in classes:
+            self.proofs[key] = a['data-for']
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.script = None
+
+    def handle_data(self, text):
+        if self.script in ('sources', 'notation'):
+            self.data[self.script] = json.loads(text)
+
+
+def check(site, path):
+    route = BASE + path.parent.relative_to(site).as_posix() + '/'
+    book = Page(path)
+    explorer = Page(path.parents[1]/'proof/index.html')
+    errors = []
+
+    def require(ok, message):
+        if not ok:
+            errors.append(message)
+
+    for kind, page in [('read',book), ('proof',explorer)]:
+        require(page.base == '../../../', f'{kind} base {page.base}')
+        for key, count in page.ids.items():
+            require(count == 1, f'{kind} duplicate id {key}')
+        files = set()
+        for link in page.files:
+            url = urlsplit(urljoin(BASE,link))
+            file = site / unquote(url.path.removeprefix(BASE))
+            require(not url.netloc and url.path.startswith(BASE) and file.resolve().is_relative_to(site)
+                    and file.is_file() and file.stat().st_size, f'{kind} missing asset {link}')
+            files.add(file.name)
+        required = {'reader.js','reader.css'}
+        if kind == 'read':
+            required.update(('desk.js','desk.css'))
+        require(required <= files, f'{kind} missing imports {required-files}')
+
+    data = book.data['sources']
+    require(data == explorer.data['sources'], 'different reader and explorer data')
+    nodes, claims = data['nodes'], data['claims']
+    profile = data['profile'] or {}
+    require(bool(book.statements and book.proofs and book.refs), 'empty manuscript')
+    for ref in book.refs:
+        url = urlsplit(urljoin(BASE,ref))
+        require(not url.netloc and url.path == route and unquote(url.fragment) in book.ids, f'broken ref {ref}')
+    for key, attrs in book.statements.items():
+        require(key in nodes and attrs.get('data-for') == key, f'unindexed statement {key}')
+        target = attrs.get('data-proof',key)
+        # The two opening summaries are proved through later results.
+        summary = (path.parents[1].name,key) in {
+            ('robust-local-unitary-rigidity-of-stabilizer-ame-states','thm:quantitative-rounding'),
+            ('exact-compositional-transfer-of-bounded-linear-recovery','thm:main')}
+        if 'data-proof' in attrs or not (summary or key.startswith(('def:','rem:'))):
+            require(book.proofs.get('proof-'+target)==target, f'{key} missing proof {target}')
+    for anchor,key in book.proofs.items():
+        require(key in book.statements and anchor.startswith('proof-'+key), f'orphan proof {anchor}')
+    for key,node in nodes.items():
+        if node.get('page'):
+            require(key in book.ids, f'missing passage {key}')
+        if node.get('bib'):
+            require(node['bib'] in book.ids, f'missing bibliography for {key}')
+        for field in ('uses','context','sources'):
+            for target in node[field]:
+                require(target in nodes, f'{key} {field} {target}')
+    for key,claim in claims.items():
+        require(key in book.statements and nodes.get(key,{}).get('coverage') == claim['coverage'],
+                f'claim mismatch {key}')
+        require(bool(claim['declarations']), f'empty claim {key}')
+        for decl in claim['declarations']:
+            require(all(decl.get(field) for field in ('name','signature','proof','url')), f'empty declaration {key}')
+    for section,target in profile.get('sections',{}).items():
+        require(section in book.ids and target in nodes, f'section {section} → {target}')
+    for key in [profile.get('start','thm:graph'),*profile.get('visuals',{})]:
+        require(key in nodes and key in book.ids, f'guide anchor {key}')
+    notation = book.data['notation']
+    require(bool(notation),'empty notation')
+    for record in notation:
+        for field in ('scope','source'):
+            require(record[field] in book.ids, f'notation {field} {record[field]}')
+    if errors:
+        raise ValueError(f'{len(errors)} errors: {errors[:5]}')
+    print(f"{path.parents[1].name}: {len(nodes)} nodes, {len(claims)} claims, {len(notation)} symbols")
+
+
+class LocalHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def end_headers(self):
+        self.send_header('Content-Security-Policy',
+            "default-src 'self' 'unsafe-inline' data:; connect-src 'self'; object-src 'none'")
+        super().end_headers()
+
+
+def browser(site):
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / BASE.strip('/')).symlink_to(site, target_is_directory=True)
+        # The M1 reader embeds figures from the sibling paper's guide.
+        guide = Path('cubic-stabilization-m1/visual_proof/pages')
+        for parent in (site.parent, Path.home()/'src/math-papers'):
+            if (parent/guide).is_dir():
+                (root/guide).parent.mkdir(parents=True)
+                (root/guide).symlink_to(parent/guide, target_is_directory=True)
+                break
+        else:
+            raise ValueError(f'Missing local {guide} beside SITE or under ~/src/math-papers')
+        tests = sorted(HERE.glob('*QA.html'))
+        for test in tests:
+            (root/test.name).symlink_to(test)
+        handler = partial(LocalHandler, directory=directory)
+        with ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
+            thread = threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                for test in tests:
+                    url = f'http://127.0.0.1:{server.server_port}/{test.name}'
+                    with tempfile.TemporaryDirectory() as profile:
+                        result = subprocess.run(['chromium','--headless','--disable-gpu',
+                            '--disable-background-networking','--no-first-run','--no-proxy-server',
+                            '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+                            '--user-data-dir='+profile,'--virtual-time-budget=30000','--dump-dom',url],
+                            capture_output=True,text=True,timeout=90)
+                    body = re.search(r'<body>(.*?)</body>',result.stdout,re.S)
+                    if result.returncode or not body:
+                        raise ValueError(f'{test.name} failed: {result.stderr[-350:]}')
+                    output = unescape(body[1]).strip()
+                    try:
+                        report = json.loads(output)
+                    except ValueError:
+                        raise ValueError(f'{test.name} incomplete: {output[:200]}') from None
+                    if test.name in ('readerQA.html','deskQA.html'):
+                        errors = report[1]
+                    elif isinstance(report,dict):
+                        errors = report['errors']
+                    else:
+                        errors = report
+                    if errors != []:
+                        raise ValueError(f'{test.name}: {str(errors)[:350]}')
+                    print(f'{test.name} passed',flush=True)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('site',type=Path)
+    parser.add_argument('--browser',action='store_true')
+    args = parser.parse_args()
+    site = args.site.resolve()
+    readers = sorted(site.glob('paper/*/read/index.html'))
+    if not readers:
+        parser.error('No generated readers found')
+    missing = [p for p in site.glob('paper/*/proof/index.html') if not (p.parents[1]/'read/index.html').is_file()]
+    if missing:
+        parser.error(f'Missing reader for {missing[0]}')
+    for reader in readers:
+        try:
+            check(site,reader)
+        except (ValueError,KeyError,OSError) as exc:
+            parser.error(f'{reader}: {exc}')
+    if args.browser:
+        try:
+            browser(site)
+        except (ValueError,KeyError,OSError,subprocess.TimeoutExpired) as exc:
+            parser.error(str(exc))
+    print(f'{len(readers)} readers passed')
+
+
+if __name__ == '__main__':
+    main()
