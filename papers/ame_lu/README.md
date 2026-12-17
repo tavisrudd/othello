@@ -27,7 +27,7 @@ approaches one exponentially in m.
 
 ## Visual companion
 
-**How close is close enough?** Two settings of a transversal gate pass
+**Exact Clifford conversions between stabilizer AME states** Two settings of a transversal gate pass
 the same average leakage test. Can you tune one into the other without
 leaving the code with high probability? [The six plates](https://tavisrudd.github.io/ame-lu/visual_proof/guide.pdf)
 start with four qutrits and show how a matching forces a choice of local

@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Close Is Close Enough?},
+\hypersetup{pdftitle={Exact Clifford conversions between stabilizer AME states},
  pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Robust Local-Unitary Rigidity of Stabilizer AME States}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -65,7 +65,7 @@
 \mono{VISUAL GUIDE / QUANTUM ERROR CORRECTION}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How close is\\close enough?\par}
+{\sizeat{36}{40}Exact Clifford\\conversions between\\stabilizer AME states\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof and its uses\par}
 \vspace{28pt}
@@ -88,7 +88,7 @@ could the target lie just out of reach?\par}
 \end{minipage}
 \vfill\repo\hfill\mono{A visual guide in six plates}
 
-\plate{1}{PERFECT TENSORS}{Hide any two digits. Can you recover them?}
+\plate{1}{PERFECT TENSORS}{Any two digits in this code determine the other two}
 {Give the nine strings $(x,y,x+y,x+2y)$ equal amplitudes $1/3$. All arithmetic on the four sites is modulo three.}
 \begin{panel}
 \sub{Read across the cut}{exact example}
@@ -150,7 +150,7 @@ each $3$ in the denominators by the local dimension $q$.
 \end{panel}
 \takeaway{Two sites suffice to compare symmetries, however many sites the state has.}
 
-\plate{2}{LOCAL BASES}{The most likely labels must match}
+\plate{2}{LOCAL BASES}{Two-site tests force consistent Weyl labels}
 {Fix two additive stabilizer AME states on $2m$ sites, $m\ge2$, $q$ a prime power. Keep the site labels fixed.}
 \begin{panel}
 \sub{Turn the two traces into a test}{from the paper}
@@ -219,7 +219,7 @@ So the two most likely labels must match.
 \end{panel}
 \takeaway{Each input Weyl line now has a unique favourite, and the favourites agree across every pair.}
 
-\plate{3}{THE PHASE AMBIGUITY}{Getting the labels right is only half the problem}
+\plate{3}{THE PHASE AMBIGUITY}{State error at most $1/4$ guarantees an exact local Clifford conversion}
 {Theorem 7.1 builds local Cliffords $K_i$ from the favourites. By Theorem 1.4 the labels now agree. The phases might still differ.}
 \begin{panel}
 \sub{A shift would move too much mass}{local argument}
@@ -281,7 +281,7 @@ Frobenius distances from $U_j$ to $K_j$, squared and divided by $q$ after phase 
 \end{panel}
 \takeaway{Within distance $1/4$ an exact Clifford conversion always exists. At zero error every local factor is Clifford.}
 
-\plate{4}{ENCODERS}{Can an average hide a bad input?}
+\plate{4}{ENCODERS}{One exact conversion approximates the gate on every encoded input}
 {Keep one site as a reference. The other $N=2m-1$ sites encode a logical input of dimension $q$.}
 \begin{panel}
 \sub{Use the reference to align the inputs}{local argument}
@@ -343,7 +343,7 @@ of their sum by three times the sum of squares gives $2\pi^2\ell$.
 \end{panel}
 \takeaway{One exact conversion approximates the proposed gate on every encoded input, with a single choice of phase.}
 
-\plate{5}{CONTINUOUS PATHS}{Where must a product path lose the code?}
+\plate{5}{CONTINUOUS PATHS}{A product path between distinct exact gate rays reaches $1/4$ leakage}
 {Fix one code with any AME Choi state. Move continuously between code-preserving product gates distinct up to phase.}
 \begin{panel}
 \sub{Mark a point the path must cross}{from the paper}
@@ -405,7 +405,7 @@ $1-\ell\le3/4$.
 \end{panel}
 \takeaway{Even without stabilizers, peak leakage is at least $1/4$. The guaranteed peak tends to one exponentially in $m$.}
 
-\plate{6}{DECISIONS}{What can a calibration certify?}
+\plate{6}{DECISIONS}{Rounded gates determine whether a path can stay below $1/4$ leakage}
 {Consider product gates between two fixed stabilizer AME encoders. Hold the codes fixed throughout. Allow no recovery or extra systems.}
 \begin{panel}
 \sub{Is one bad input hiding in the average?}{from the paper}

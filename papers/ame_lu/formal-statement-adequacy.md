@@ -100,9 +100,23 @@ implications concern exact transport.
   combines these results for the specified lift.
   `RelativeConicArcs.AMELU.smaller_support_misses_pauli_ray` shows
   that every smaller prescribed set misses some ray in the Pauli orbit
-  of any nonzero vector. The physical derivation of the transport,
-  eigenrelations and span, the character algorithm and the choice of a
-  nearby correction remain separate.
+  of any nonzero vector.
+- In `RelativeConicArcs.AMELU.StabilizerPauliCorrection`, both states
+  carry the rank, support and marginal expansion data of
+  `RelativeConicArcs.AMELU.AdditiveStabilizerState`.
+  `RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span`
+  uses the full marginal to supply the target span.
+  `RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero`
+  uses the identity coefficient.
+  `RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen`
+  recovers the source eigenrelations from the marginal coefficients
+  and the absence of small nonzero stabilizer labels.
+  `RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift`
+  gives the unique correcting label on any prescribed half for an
+  injective operator intertwining every target axis with a source axis
+  up to a scalar. This still requires a matched lift. Constructing the
+  state data from bare physical assumptions, the character algorithm
+  and selection of a nearby lift remain separate.
 - In `RelativeConicArcs.AMELU.EncoderTransversal`,
   `RelativeConicArcs.AMELU.EncoderConversionInputs` assumes two linear
   MDS codes, unitary factors and a normalized Choi conversion.
@@ -156,7 +170,7 @@ inputs do not establish `cor:uniform-encoder` or `thm:path-barrier`.
 
 ## Release and audit scope
 
-`release/verify_release.py` names four roots for the 85-file formal
+`release/verify_release.py` names four roots for the 86-file formal
 companion in `release/RELEASE-MANIFEST.json`.
 
 - `RelativeConicArcs.Gates.AMELUAggregate` and
@@ -172,6 +186,6 @@ The existing declaration audit under Lean `v4.32.0-rc1` reported only
 and estimates are hypotheses in the types. Axiom lists cannot establish
 that these hypotheses follow from the manuscript assumptions. The
 manifest identifies the source files. The refreshed aggregate audit
-matched all 192 registered declarations. The separate two-uniform
+matched all 196 registered declarations. The separate two-uniform
 roots are unchanged. The physical ray step described in Appendix D
 remains open at the manuscript’s level of generality.
