@@ -125,3 +125,10 @@ The clean 23426fe77 authority replay passed with all 27 checks. The newer
 finitegeom request is narrowed by Tavis to what ame_lu needs. See
 [[file:../C1825/index.org][C1825]] for the additional export. The AME aggregate alone
 does not cover the existing two-uniform gate selected by that paper.
+
+The exporter verified the clean clebsch-rigidity mirror f5316c2, tagged
+v0.11.4. All 27 release checks passed again there. Both manuscripts,
+guide and page images, trust manifest and release output match byte for
+byte, including the canonical hash above. All four landing pages responded
+with HTTP 200. Live checks of the new PDF bytes await publication by Tavis.
+No incidental research observations.
