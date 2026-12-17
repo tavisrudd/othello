@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1736
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1730 supplies a transvection chain. Use it for the four affine inertia actions at sym5_fano_family.tex:1194–1200 including p=7.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -18,6 +18,9 @@
 - Card state TODO → NEXT [2026-12-16 Wed 08:06]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-16 Wed 17:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1736 — Prove affine inertia order and fixed point bounds for sym5-fano-family
 #+date: 2026-12-16
