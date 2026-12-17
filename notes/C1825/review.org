@@ -1,0 +1,31 @@
+#+title: 17 December 2026 · ame_lu two-uniform export
+* Scope
+Tavis requested the fastest publication path for ame_lu. Before this work,
+local finitegeom and GitHub main both pointed to af763be7ce35be43937f75be20b8f24d03057208.
+The existing AMELUAggregate export matches all 68 source modules. It
+omitted the separately registered second gate selected by ame_lu. Thus
+updating only the original export would not supply the current paper.
+
+Use the established area exporter and the existing registered gate.
+No new theorem, amended paper, validation-rule change or new paper pin.
+The separate Pauli development remains under C1588, outside this release.
+In particular RelativeConicArcs.AMELU.RelativeIntertwinerDecomposition
+declaration RelativeConicArcs.AMELU.Multipartite.relative_approximate_decomposition
+assumes the quantitative inputs and an exact base intertwiner.
+
+* Checks
+- Source cb2744f53. papers/ame_lu/release/verify_release.py --require-formal
+  verified 41 public and 84 formal artifacts. The formal digest is
+  ebcccd8e4e9522dc6a0fb7d5b3aa7fafc044cff46436a10e54be072e7ac9e6f1.
+- Guarded monorepo run 20261217-213506-9ca9fc4b passed the two-uniform
+  gate and axiom sibling, including the aggregate trace check.
+- python3 lean/scripts/lean-area-export.py --config lean/trust/export/ame_lu_two_uniform.toml --source-commit cb2744f53 --finitegeom-commit af763be7ce35be43937f75be20b8f24d03057208 run --workdir ~/.cache/othello-lean-build/area-export/c1825
+  produced identical repeats and a checked 18-file forward delta.
+  The existing encoded phase residual module was identical. The remaining
+  nine increase the library from 408 to 417 modules. The four modified
+  files are README.md, PROVENANCE.md, TARGET_MANIFEST.json and lakefile.toml.
+- All 77 non-audit Lean sources from the paper's formal inventory match
+  the candidate by SHA-256. The two audit lists match 185 and 25 names
+  respectively after unique namespace resolution. The five package
+  files belong to the paper's build environment. This comparison does
+  not assert byte identity of different package layouts.
