@@ -111,7 +111,10 @@ onload=async()=>{
  test(new Set(symbols.map(el=>el.dataset.symbol)).size===definitions.length,'unused symbol entry');
  test(!all('#paperText annotation').some(el=>el.textContent.includes('htmlData')),'original TeX');
  test(find('thm:bridge','\\tau')?.closest('.statement')?.id==='thm:bridge'&&find('sec:bridge','\\tau'),'local override');
- for(const [scope,form,expected] of [['sec:six','U','E+6'],['sec:geometry','U','E+15'],['sec:six','H_s','saddle']]){
+ for(const [scope,form,expected] of [
+   ['sec:geometry','B','Simplex matrix'],['sec:bridge','B','Disagreement block'],
+   ['app:poincare','\\mu_{r,k}','Conditional angular law'],['app:poincare','\\rho_e(r)','Slice weight'],
+   ['sec:six','U','E+6'],['sec:geometry','U','E+15'],['sec:six','H_s','saddle']]){
    const el=find(scope,form);
    el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
    test(q('#citation').textContent.includes(expected),'definition '+scope+' '+form);
@@ -159,7 +162,11 @@ onload=async()=>{
     await checkPreview(viewer,'enlarged diagram');
     q('#zoomIn').click();
     test(q('#figureViewport img').offsetWidth>=initialWidth*1.9,'figure zoom');
-    q('#zoomFit').click();viewer.close();await pause(100);
+    q('#zoomFit').click();
+    test(viewer.open,'zoom controls keep diagram open');
+    viewer.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true}));
+    viewer.click();await pause(100);
+    test(!viewer.open,'click outside diagram closes viewer');
     test(!q('#peek').closest('dialog'),'preview restored');
     mouse(toc,'pointerenter');await pause(180);
     test(menu.offsetHeight>0&&menu.scrollWidth<=menu.clientWidth,'hover toc');

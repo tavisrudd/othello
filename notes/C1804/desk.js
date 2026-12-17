@@ -614,7 +614,7 @@ function markNotation(block,section,context){
           i+=token.length;
         }else{
           // Skip whole control words and prose, including TeX operator names.
-          const token=rest.match(/^\\(?:text|operatorname|mathrm)\{[^{}]*\}|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
+          const token=rest.match(/^\\(?:text|operatorname|mathrm|mathbb|mathcal|mathsf|mathbf|mathfrak)(?:\{[^{}]*\}|\s+[A-Za-z])|^\\[a-zA-Z]+|^[a-zA-Z]+/)?.[0]||rest[0];
           tex+=token;i+=token.length;
         }
       }
@@ -709,6 +709,13 @@ function zoomFigure(factor,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
 $('zoomIn').onclick=()=>zoomFigure(scale*2);
 $('zoomOut').onclick=()=>zoomFigure(scale/2);
 $('zoomFit').onclick=()=>zoomFigure(1);
+// The modal backdrop targets the dialog itself. Ignore drags out of the image.
+let backdropDown=false;
+viewer.addEventListener('pointerdown',e=>{backdropDown=e.target===viewer});
+viewer.addEventListener('click',e=>{
+  if(backdropDown&&e.target===viewer)viewer.close();
+  backdropDown=false;
+});
 viewport.onclick=e=>{
   if(e.target.closest('.diagram-symbol'))return;
   if(e.target.tagName!=='IMG')return;

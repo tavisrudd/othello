@@ -1,0 +1,156 @@
+% ReaderUse takes the destination, the original scope and its canonical spelling.
+\ReaderUse{sec:geometry}{sec:intro}{n}
+\ReaderUse{sec:geometry}{sec:intro}{\ell}
+\ReaderUse{sec:geometry}{sec:intro}{\theta_j}
+\ReaderAlias{sec:geometry}{\theta_j}{\theta_i}
+\ReaderUse{sec:geometry}{sec:intro}{C_{jk}}
+\ReaderAlias{sec:geometry}{C_{jk}}{C_{ij}}
+\ReaderUse{sec:geometry}{sec:intro}{z}
+\ReaderUse{sec:geometry}{sec:intro}{J}
+\ReaderUse{sec:geometry}{sec:intro}{D}
+\ReaderUse{sec:geometry}{sec:intro}{\varepsilon}
+\ReaderUse{sec:geometry}{sec:intro}{V}
+\ReaderUse{sec:geometry}{sec:intro}{K_6}
+\ReaderUse{sec:geometry}{sec:intro}{s_i}
+\ReaderAlias{sec:geometry}{s_i}{s_a,s_b,s_1}
+\ReaderSymbol{sec:geometry}{z_j}
+  {Phase coordinate}{Unit complex number}
+  {The $j$th oscillator has phase $\theta_j$ and complex coordinate $z_j=e^{i\theta_j}$.}
+  {The coordinate $z_0$ belongs to the apex. Common rotation can set it to $1$.}
+  {eq:model}
+\ReaderAlias{sec:geometry}{z_j}{z_0}
+\ReaderSymbol{sec:geometry}{\mathbb T^n/S^1}
+  {Phase space}{Flat torus of dimension $n-1$}
+  {Adding the same angle to every oscillator leaves all phase differences unchanged. Each point represents a whole orbit of this rotation.}
+  {The metric measures tangent vectors after subtracting their mean component.}
+  {sec:geometry}
+\ReaderSymbol{sec:geometry}{\one^\perp}
+  {Horizontal subspace}{Mean-zero vectors in $\mathbb R^n$}
+  {These velocities have no component along the common rotation.}
+  {Their ordinary Euclidean lengths give the quotient metric.}
+  {sec:geometry}
+\ReaderSymbol{sec:geometry}{\dvol}
+  {Volume element}{Riemannian measure}
+  {Volume is computed with the flat metric on the phase quotient.}
+  {No factor divides by the total volume of the torus.}
+  {sec:geometry}
+\ReaderSymbol{sec:geometry}{P_\pm}
+  {Spectral projections}{Two orthogonal projections}
+  {$P_\pm=(I\pm C/\ell)/2$ project onto the eigenspaces with eigenvalues $\pm\ell$.}
+  {The energy defect is $\ell\|P_-z\|^2$. It vanishes precisely when $z$ lies in the positive eigenspace.}
+  {eq:defect}
+\ReaderAlias{sec:geometry}{P_\pm}{P_-,P_+}
+\ReaderSymbol{sec:geometry}{E_{\min}}
+  {Minimum phase energy}{Real number}
+  {For the ten oscillators the spectral bound $-n\ell/2=-15$ is attained.}
+  {The shifted energy $U=E+15$ vanishes on the ground states.}
+  {eq:defect}
+\ReaderSymbol{sec:geometry}{L_{\varepsilon,V}}
+  {Diffusion generator}{Second-order differential operator}
+  {The generator adds diffusion $\varepsilon\Delta$ to drift down the gradient of $U+\varepsilon V$.}
+  {Time is measured in units of $1/J$ for the model with pair strength $J$.}
+  {eq:generator}
+\ReaderSymbol{sec:geometry}{\Delta}
+  {Laplacian}{Differential operator on the quotient}
+  {The diffusion term is $\varepsilon\Delta$. The Laplacian uses the flat metric inherited from the horizontal subspace.}
+  {With this sign convention its spectrum is nonpositive.}
+  {eq:generator}
+\ReaderSymbol{sec:geometry}{\mu_{\varepsilon,V}}
+  {Reversible law}{Probability measure}
+  {Its density relative to volume is proportional to $e^{-U/\varepsilon-V}$.}
+  {The normalizing factor makes the total mass one. The Dirichlet form below uses the unnormalized weight.}
+  {eq:generator}
+\ReaderSymbol{sec:geometry}{\D_{\varepsilon,V}}
+  {Dirichlet form}{Nonnegative quadratic form}
+  {It measures the cost of changing $f$ across the landscape by integrating $\varepsilon|\nabla f|^2$ against $e^{-U/\varepsilon-V}\,\mathrm{dvol}$.}
+  {There is no division by the partition function here.}
+  {eq:dirichlet}
+\ReaderSymbol{sec:geometry}{A_{\rm rook}}
+  {Rook graph adjacency}{Symmetric $9\times9$ matrix}
+  {Two distinct cells of the square are adjacent exactly when they share a row or a column.}
+  {The apex is separate. Each cell has four neighbours in the square.}
+  {sec:geometry}
+\ReaderSymbol{sec:geometry}{f_{ij}}
+  {Cell coordinate}{Complex entry of a $3\times3$ array}
+  {In the positive eigenspace each cell is the sum $a_i+b_j$ of a row term and a column term.}
+  {The apex coordinate is three times the mean of the nine cells.}
+  {eq:additive}
+\ReaderSymbol{sec:geometry}{r_i}
+  {Row reversal}{Sign vector with ten entries}
+  {Reverse the three cells of row $i$ and leave the other cells and the apex positive.}
+  {There are three such vectors. Each is a $+3$ eigenvector.}
+  {eq:simplex}
+\ReaderAlias{sec:geometry}{r_i}{r_1,r_2,r_3}
+\ReaderSymbol{sec:geometry}{c_j}
+  {Column reversal}{Sign vector with ten entries}
+  {Reverse column $j$ and keep all other signs positive.}
+  {The simplex uses $-c_j$ so that the six oriented vectors sum to zero.}
+  {eq:simplex}
+\ReaderAlias{sec:geometry}{c_j}{c_1,c_2,c_3}
+\ReaderSymbol{sec:geometry}{B}
+  {Simplex matrix}{Real $10\times6$ matrix}
+  {The columns are the three row reversals followed by the negatives of the three column reversals.}
+  {The six columns span the five-dimensional positive eigenspace. In particular $BB^\top=12P_+$.}
+  {eq:simplex}
+\ReaderSymbol{sec:geometry}{S_6}
+  {Permutations of the states}{Symmetric group on six labels}
+  {Permuting the six columns of $B$ induces a permutation of the rows with possible sign changes.}
+  {The resulting signed permutation preserves $C$.}
+  {eq:simplex}
+\ReaderSymbol{sec:geometry}{r}
+  {Order parameter}{Magnitude of the mean phase vector}
+  {The apex equation forces $r=|\sum_j z_j|/10=2/5$ throughout the ground-state graph.}
+  {Switching signs can change this observable.}
+  {sec:geometry}
+
+\ReaderUse{sec:bridge}{sec:geometry}{E}
+\ReaderUse{sec:bridge}{sec:geometry}{s_i}
+\ReaderUse{sec:bridge}{sec:geometry}{r_i}
+\ReaderUse{sec:bridge}{sec:intro}{\varepsilon}
+\ReaderUse{sec:bridge}{sec:intro}{\ell}
+\ReaderAlias{sec:bridge}{\lambda^\pm}{\lambda^-,\lambda^+}
+\ReaderSymbol{sec:bridge}{S}
+  {Agreement set}{Four oscillator indices}
+  {The two chosen sign vectors agree at these coordinates. After switching, both vectors are positive here.}
+  {Two distinct row reversals agree on the apex and the remaining row.}
+  {sec:bridge}
+\ReaderSymbol{sec:bridge}{T}
+  {Disagreement set}{Six oscillator indices}
+  {The two sign vectors are opposite at these coordinates.}
+  {This is the complement of $S$ in the ten oscillators.}
+  {sec:bridge}
+\ReaderSymbol{sec:bridge}{\widehat C}
+  {Switched coupling}{Real symmetric $10\times10$ matrix}
+  {Conjugating $C$ by the diagonal signs of $s_a$ sends the first binary state to the all-ones vector.}
+  {In agreement-first order the diagonal blocks are $A,B$ and the upper right block is $R$. The square remains $9I$.}
+  {sec:bridge}
+\ReaderSymbol{sec:bridge}{A}
+  {Agreement block}{Symmetric $4\times4$ matrix}
+  {The restriction of the switched coupling to $S$ has all off-diagonal entries equal to one.}
+  {Its eigenvalues are $3$ on constants and $-1$ on their orthogonal complement.}
+  {sec:bridge}
+\ReaderSymbol{sec:bridge}{B}
+  {Disagreement block}{Symmetric $6\times6$ matrix}
+  {This is the restriction of the switched coupling to $T$.}
+  {Its row sums are $3$, and the cut block satisfies $AR=-RB$.}
+  {thm:bridge}
+\ReaderSymbol{sec:bridge}{R}
+  {Cut block}{Real $4\times6$ matrix}
+  {Rows lie in $S$ and columns in $T$. This block couples the two groups.}
+  {$RR^\top=9I-A^2$ has three eigenvalues equal to $8$ and one zero.}
+  {thm:bridge}
+\ReaderSymbol{sec:bridge}{W}
+  {Coupling along the arc}{Symmetric $10\times10$ matrix}
+  {Keep $A$ and $B$ fixed and multiply both cut blocks by $\cos(2\tau)$.}
+  {The switched Hessian in the full phase space is $3I-W$.}
+  {thm:bridge}
+\ReaderSymbol{sec:bridge}{c}
+  {Cut multiplier}{Real scalar in $[-1,1]$}
+  {Along the arc $c=\cos(2\tau)$ scales the interaction between agreement and disagreement coordinates.}
+  {It vanishes at the midpoint $\tau=\pi/4$.}
+  {thm:bridge}
+\ReaderSymbol{sec:bridge}{L}
+  {Length of one arc}{Positive real length}
+  {The quotient speed is constant at $\sqrt{48/5}$. Multiplying by the angle interval $\pi/2$ gives $L=2\sqrt{15}\pi/5$.}
+  {Each circle contains two arcs of this length.}
+  {sec:bridge}
