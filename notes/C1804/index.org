@@ -91,3 +91,29 @@ Pygments provides build-time Lean 4 tokens, with reader styling for
 tactics and common types. The extractor checks exact reconstruction of
 every source string. Atlas and Carbon inspected in Chromium. All 58
 declarations passed the narrow and wide checks with syntax highlighting.
+
+** Full manuscript pilot · 2026-12-16
+:PROPERTIES:
+:ID: org:01a281be-4093-7682-81ec-948abe7d168d
+:ADDED: [2026-12-16 Wed 19:04]
+:END:
+
+Tavis approved a two-pane HTML pilot. Build with the same command as
+above and Pandoc on PATH. The read/ sibling of proof/ includes all ten
+sections, three appendices, five figures, one table, disclosure and
+bibliography. The conversion adapts the specific TeX environments in
+conference-noise-metastability, using Pandoc for prose, published PDF
+destinations for numbers and KaTeX for web math. It is a prototype.
+The PDF is still authoritative. No manuscript or public mirror edits.
+
+Number and page checks covered all 109 labelled destinations against
+main.aux. Compared source totals for 409 references, 79 citations,
+35 labelled items and the disclosure. Chromium deskQA.html in the
+preview server root exercised the 375 and 1330 px panes, pin, swap,
+resize, citation preview, visual selection and Lean navigation. It
+reported 2876 math renders without errors, 578 internal links with
+targets, 28 statements and proofs and 56 bibliography items.
+Site checker passed 101 pages and 719 paths. No physical device test
+or line-by-line proofread. First rendering costs and local equation
+scrolling merit attention before release. Three direct passage links
+are editorial mappings. No automated claim of sentence alignment.
