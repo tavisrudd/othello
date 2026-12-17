@@ -154,12 +154,12 @@ html:has(.book){overflow:hidden}
 #sectionList[hidden]{display:none}
 #sectionList:not([hidden]){display:block}
 #sectionList{position:absolute;top:100%;left:-.7em;width:calc(100% + 1.4em);max-height:min(68dvh,38em);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:.35em 0;z-index:3}
-#sectionList a{display:block;padding:.47em .9em;font:1.14rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
+#sectionList a{display:block;padding:.47em .9em;font:.9375rem/1.32 'STIX Two Text',serif;white-space:normal;text-decoration:none;border-left:2px solid transparent}
 #sectionList a[aria-current],#sectionList a:hover,#sectionList a:focus-visible{background:var(--rule);color:var(--blue)}
 #sectionList a[aria-current]{border-color:var(--rust)}
-#peek{position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:clamp(18px,1.27vw,21px)/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
-#peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:14px}
-#peek h3{font-size:1.25em;margin-bottom:.5em}
+#peek{position:fixed;z-index:6;padding:.85em 1em;width:max-content;max-width:min(36em,92vw);max-height:44dvh;overflow:auto;overscroll-behavior:contain;font:.875rem/1.45 'STIX Two Text',Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
+#peek small{display:block;color:var(--blue);margin-bottom:.4em;font-size:.75rem}
+#peek h3{font-size:1rem;margin-bottom:.5em}
 #peek img{max-height:29dvh;object-fit:contain}
 #peek :is(.jumpbar,.lean-step){display:none}
 #peek .citation-copy{pointer-events:none}
@@ -176,6 +176,7 @@ html:has(.book){overflow:hidden}
 :is(#paperText,#companion) [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
 .definition{font-size:1em;max-width:32em}
 #peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
+#peek .definition h3 .katex{font-size:1.06em}
 .definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}
 .definition h3 .katex{color:var(--blue)}
 .definition .kind{color:var(--muted);font-style:italic}
