@@ -350,3 +350,38 @@ incorporate the dyadic condition into the full lattice and test
 the reconstructed candidates. Avoid enlarging a coordinate box
 without metric control. The ordinary class bound remains separate.
 All findings here were targeted. No incidental discovery to log.
+
+* Dense search and the exact dyadic test
+:PROPERTIES:
+:ID: org:01a2820f-d2b8-7726-a661-d4d3b804f6f8
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+[[file:jets.org][Local image, certificate, volume and replay]] · [[file:jets.sha256][manifest]].
+The 32 branches have dimension 140 each in 420 binary coordinates.
+The independent direct Fourier implementation recovered all 32
+ranks and the 43 projected equations. Sol supplied the CRT
+argument and local expansion, Terra the volume obstruction.
+A fresh cold referee accepted the local lemma with minor revisions
+pending replay. We added the Frobenius order, even Gram matrix,
+scalar and branch explanation, fiber qualification and finite
+rank calculation. The later metric and higher-precision volume
+arguments were outside the referee's read.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2820f-d2b8-7726-a661-d4d23098d29f
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+Settled: the second local coefficient adds 140 bits in the full
+test yet none in the projected union. One branch is exceptional,
+but its complement fills the missing parity class. The metric
+itself explains why projection fails: more than 2^57479 tails
+remain even at radius one. No dense enumeration was attempted.
+Higher precision costs under ten more bits of local volume in
+the unrestricted union. The unit-label existence problem admits
+an all-even reduction with a height cost. Short global vectors
+need not have Haar-distributed residues.
+Open: obtain a global generator, or an ordinary character bound.
+Next use the quadratic square class at the degree-30 line level
+to constrain global candidates before lifting. Retain integer
+completion conditions. No new incidental discovery to record.

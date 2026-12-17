@@ -1,0 +1,300 @@
+#+title: C1737 | What the dyadic half-trace condition remembers
+#+date: 2026-12-16
+
+* Statement
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf9692a2755
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+Use [[file:lattice.org][the same local and image hypotheses]], [[file:even.org][the integral basis]] and
+[[file:prefix.org][the length test]]. Among integral z=Φh, the image modulo 2 of the
+local norm-one half-traces at the five dyadic primes is a disjoint
+union of 32 affine spaces over F₂, each of dimension 140 in 420.
+It thus costs 275 bits, including 135 from reduction modulo the
+radical. Projected to the final 142 coefficient parities it costs
+exactly 43 bits, all already forced by the radical. Keeping the
+other coefficients is essential. All assertions concern local
+possibility modulo 2, with no global lifting assertion.
+
+* Local shape
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf85bd5a2ff
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+Work in the dyadic completion of the division field. By [[file:half.org][the inertia
+and Frobenius calculation]] inertia has order six, and Frobenius
+squares to −2I before twisting. This scalar has order 28, so
+the Frobenius lift g has order 56 and g^28=−I. Its order modulo
+inertia is 28 (its odd powers exchange inertia eigenlines and
+g^28 belongs to inertia). Thus the local degree is 168.
+On the twisted vectors modulo signs and cubic inertia Frobenius
+has orbits of length 28. It follows that each completion of F
+has degree 84, with fixed group ⟨τ⟩ in this local extension.
+Each completion of U is the full local division field. The same
+calculation works before twisting. In particular an arbitrary
+nonzero point R can supply local parameters. Use v_U(2)=6.
+
+Write X=x(R)−19, \(a=8/X^2,\ s=X/2,\ t=X^3/16\).
+We have v_U(X)=8: the model in lattice.org gives the lower
+bound and equality follows since the reduced point with X₀=0
+has order three (horizontal inflection). Thus a and s are
+uniformizers in F and t is a unit. Put
+\[
+ \pi=(y(R)-2)/X,\quad T=\pi+\tau\pi=-4/X,\quad
+ A=\pi\tau\pi=(4-y(R)^2)/X^2.
+\]
+Then π is a uniformizer by the good model, T=−a²t and
+\(A/a=-665-121X-7X^2-X^3/8\equiv1\bmod2\).
+Here τ negates the point. In particular \(T^2/2=a\).
+
+For a norm-one element Y write Y=x/τx locally (take x=1+Y,
+or a nonzero anti-invariant for Y=−1). Scale x=u+vπ so u,v
+are integral in the base and at least one is a unit. Its
+half-trace z satisfies
+\[
+ z-1=\frac{v^2(a-2A)}{u^2+Tuv+Av^2}.
+\]
+Use the coefficient field k of size 2²⁸ in the quotient modulo
+2, which is k[a]/a³. Denote the residue of t by b in k.
+For u a unit put r=v/u mod A. Otherwise put r=u/(Av) mod A.
+In the respective cases expansion gives
+\[
+ z=1+a r^2+a^2 r^4,\qquad
+ z=a r^2+a^2(r^4+b r)\pmod2 .
+\]
+Indeed in the second case divide by A and invert
+\(1+T(u/Av)+A(u/Av)^2\). Terms from changing lifts vanish.
+Conversely each r is realized. These are two affine graphs since
+squaring is bijective and F₂-linear. Use e=0,1 for these cases,
+so the residue is 1+e. This proves the unprojected count by CRT.
+
+* Transport to the point coordinates
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf79cd4d421
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+In the shifted variable the duplication numerator for X(2R) is
+\(X^4-1936X^2-42592X-255552\), with denominator \(4y(R)^2\).
+After dividing by X⁴ and 16 respectively the two factors reduce
+modulo 2 to \(1+a^2\) and 1. Hence
+\[
+ X(2R)/X\equiv t(1+a^2),\quad t(2R)=t^4(1+a^2),\quad
+ a(2R)/a\equiv t^{-2}\pmod2 .
+\]
+Applying the middle equality to a half of R gives
+\(t=b+a^2 b^2=b+s^2\) modulo 2. Indeed the squared uniformizer
+at the half is a²b. For \(S=[2^j]R\), \(b_S=b^{4^j}\)
+and the residue of \(a_S/a\) is \(q_j=b^{-2(4^j-1)/3}\).
+The ratio has no first-order term since it is a square.
+In particular \(b_S^2 q_j^3=b^2\).
+
+Let H be the shifted ψ₂₉, and
+\[
+ P(B)=\sum_{i=0}^{140}\overline{H_{3i}/2^{4(140-i)}}B^i.
+\]
+This is obtained by scaling X by a cube root of 16 in H and
+dividing by 2^560. Nonmultiple degrees vanish by the root
+valuations and integrality of the coefficients. Reduced X₀
+are distinct on opposite pairs by good reduction, so their
+cubes give 140 distinct values. P has five factors of degree 28.
+The b's on a scalar line are the orbit under fourth powers.
+The five Frobenius orbits correspond to the five dyadic places,
+since the twist only permutes a scalar line.
+
+Write \(h=U(b)+aV(b)+a^2 W(b)\) in the truncated ring, with
+U,V,W in F₂[B]/P (here U denotes a coefficient function).
+For \(j=3k+r,\ 0\le r<3\), the scaled monomial
+\(X^j/2^{\lfloor4j/3\rfloor}=t^k s^r\).
+It contributes respectively \(b^k+(k\bmod2)a^2b^{k+1}\),
+\(a b^{k+1}\), or \(a^2 b^{k+2}\). To convert the quotient
+numerators use coefficient \(H_{420-j+l}\) divided by
+\(2^{\lfloor4j/3\rfloor-\lfloor4l/3\rfloor}\) in column l.
+The odd denominators disappear and the pivot replacement
+reduces to its binary row.
+
+For fixed e on each orbit the exact test in point coordinates is
+\[
+ U=1+e,\quad W=(q_5 V(b^{4^5}))^2+
+ e b\sqrt{q_9 V(b^{4^9})}.
+\]
+To see this, on each scalar line use the matrix of Φ on even
+functions over k. Its Gram matrix with inversion of ζ on the
+second factor is 29I−2J, the identity modulo two by lattice.org. Thus
+it is invertible. Constants are fixed in characteristic two.
+For a row at R write \(S_d=[d^{-5}]R,\ q_d^*=a_{S_d}/a_R\)
+in residue. The first and second jet coefficients of z are the
+Fourier sums of \(q_d^* V(b_{S_d})\) and
+\((q_d^*)^2 W(b_{S_d})\). The weights are ζ^d, summing over
+all nonzero d, and belong to the coefficient field modulo 2.
+Squaring the first sum reindexes d to d/2 in its coefficient,
+thus moving S_d by [2⁵]. The square root instead uses 2d,
+moving S_d by [2⁹] up to sign. Divide the second coefficient
+by \((q_d^*)^2\) inside the sum. The odd term acquires
+\(b_R/(q_d^*)^{3/2}=b_{S_d}\). Invertibility gives exactly the
+displayed test, in both directions. Checking all scalar translates
+is legitimate since Frobenius squared generates scalars modulo
+signs and hence the translates preserve the branch.
+
+* Projection
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf6f5b76bf2
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+The prefix degrees 0 through 277 span all residue polynomials
+through degree 92 by triangularity. Binary-valued polynomials
+are spanned by the five CRT idempotents. Their degrees are
+128,135,136,139,139. Replacing one degree-139 idempotent by
+their sum 1 gives distinct degrees, so only constants occur
+through degree 127. The prefix supplies 92 of the 135 conditions.
+Thus exactly 43 survive projection. In particular deg h<384
+forces the same branch at all five places.
+
+For a fixed branch, prescribing the whole residue gives 47
+tail constraints, with the four extra bits specifying the
+branch up to complement. Complementary masks have the same
+residue projection since 1 lies in the prefix. The full test
+has projected codimension 47 for 31 masks and 48 for one, by
+the finite calculation below. Every complementary pair thus
+has at least one member filling its residue projection. This
+proves the claim about the union. For a compatible tail and fixed mask
+the compatible prefix dimension is 45 or 46, respectively.
+
+* Why the projected metric fails as an enumeration strategy
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf5f82e3123
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+Let E denote evaluation of the 420 preimage polynomials at the
+roots, ordered in 30 scalar blocks, and let
+\(G=\Re(E^*\,{\rm diag}(29I-2J)\,E)\) with J all ones of
+size 14. This is the genuine length form by lattice.org. For
+prefix p and tail t the squared length is exactly
+\[
+ t^T(G_{tt}-G_{tp}G_{pp}^{-1}G_{pt})t+
+ (p+G_{pp}^{-1}G_{pt}t)^T G_{pp}(p+G_{pp}^{-1}G_{pt}t).
+\]
+Thus the first form gives the best real completion. The second
+contains the distance to allowed integral prefix cosets. Its
+omission is catastrophic, as the following certified estimate
+shows without numerical inversion of G.
+
+For each k=1,...,277 the functional in prefix.org kills all earlier
+columns and is 1 on column k after normalization. Hence the kth
+Gram–Schmidt length is at least \(2^{e_k}\) even for arbitrary
+real lower coefficients. The sum of the certified exponents is
+59922. Column zero has length √420. The full covolume is
+\(\sqrt{2^{280}11^{392}29^{419}}<2^{1836}\), using both members
+of every complex pair. Divide by the prefix covolume to obtain
+the projected covolume. The admissible parity projection is a
+lattice of index 2^43, so its covolume is smaller than
+\(2^{1836+43-59922-4}=2^{-58047}\).
+
+A cube of side 1/16 in orthonormal projected coordinates has
+diameter <1 and volume 2^(−568). Averaging its translates over
+a fundamental region gives a translate containing more than
+2^57479 lattice points. Subtract one of them. Thus even at
+projected radius one there are more than 2^57479 distinct
+tails passing the projected test. Requiring z≡1 at the prime
+over 29 cannot shrink that projection: adjust the constant by
+an even integer. This says nothing about whether the resulting
+integral lifts have length anywhere close to one.
+
+For comparison the homogeneous all-odd branch (all e=1) with
+z≡0 at 29 has covolume <2^(1836+280+5). Use an open box with
+side 1 on the 14 inert real coordinates and 96 on the remaining
+406 orthonormal coordinates. The same argument gives more than
+2^552 differences with length <2047 and inert values of absolute
+value <1, since \(96^{406}>2^{2673}\). They have distinct tails
+by the prefix argument (constants are multiples of 29). This
+last comparison uses the homogeneous congruence, which is
+incompatible with a genuine half-trace of a unit at 29. It gives
+no lower bound for the normalized affine problem.
+
+* Certificate
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf40b79653a
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+[[file:jets.py][The generator]] uses the lifted basis rows and the a-coordinate
+formulas. [[file:jets.json][The record]] gives idempotent degrees, ranks
+(full, projected) in mask order and the 43 binary parity checks
+as hexadecimal integers, with bit zero belonging to c_419.
+Mask bit i selects e=1 on the ith factor, indexed from zero
+in string-sorted python-flint order. The exceptional mask is 1.
+
+[[file:jets_check.py][The separate replay]] obtains P by Ward recurrence on the reduced
+curve (ψ₂=ψ₄=1, ψ₃=X⁴+X). It reads the integer numerator
+polynomials, works in the parameter s, and evaluates Φ directly
+in each residue field. Indeed under doubling s goes to sb modulo
+2, and in the s expansion z=1+e+sL+s²M the equation becomes
+\(M=L^2+e\sqrt{L/b}\). It uses matrix ranks and row reduction
+instead of bit elimination. It shares FLINT and the input basis.
+The discriminant inequality and the exponent sum are also checked.
+The existing [[file:prefix.org][length certificate]] supplies the individual bounds.
+Native Ergodis and Evolve lack this division-polynomial and
+truncated local computation. The [[file:jets.sha256][manifest]] binds both inputs
+and scripts. With assertions enabled run
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c jets.sha256
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B jets.py --check
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B jets_check.py
+#+end_src
+
+Omit --check to regenerate the record on stdout.
+
+* How much can higher dyadic precision buy?
+:PROPERTIES:
+:ID: org:01a2820f-d2ce-722f-bc5a-baf350ef35f1
+:ADDED: [2026-12-16 Wed 20:33]
+:END:
+Take additive Haar mass one on the local integer ring and write
+q=2^28. This measures local volume only, without asserting any
+distribution for short global vectors. With C=a−2A, the two
+parametrizations, now exact, are
+\[
+ f(r)=1+Cr^2/(1+Tr+Ar^2),\qquad
+ g(r)=1+(C/A)/(1+Tr+Ar^2)
+\]
+for integral r. Each is two-to-one away from finitely many
+values: the two norm-one lifts are mutual inverses, the
+corresponding lines are exchanged by τ, and their valuation
+parities agree. The images are disjoint by their residues.
+In the base valuation, |g'|=q⁻² and
+\[
+ |f'(r)|=q^{-3}|r|\,|r+2/T|,\quad v_F(2/T)=1.
+\]
+For either map the image volume is half the integral of the
+absolute derivative. Indeed away from critical points each
+sufficiently small ball maps bijectively onto a ball with radii
+scaled by that factor: shrink until the linear term strictly
+dominates all higher terms and solve by contraction. Partition
+into such balls and count preimages, discarding finite sets.
+
+The units contribute 1−1/q to the integral of the product
+|r|·|r+2/T|. On dividing the nonunits by a uniformizer the
+remaining contribution is q⁻³ times the integral of |s|·|s+d|
+for a unit d. Separate the two exceptional residue classes and
+sum geometric series to get (q−2)/q+2/(q(q+1))=(q−1)/(q+1).
+Thus the total local volume is
+\[
+ \tfrac12\left(q^{-2}+q^{-3}
+ [1-q^{-1}+q^{-3}(q-1)/(q+1)]\right).
+\]
+The modulo-two test leaves 2/q². Exact lifting therefore retains
+strictly more than one quarter of this mass per prime. Even at
+all five primes together the additional volume reduction is less
+than a factor 2^10. This comparison is for the union of both
+branches. On the even-valuation branch alone the additional
+reduction is much larger, a factor asymptotic to 2q.
+
+For the existence of a nonzero unit label one may restrict to
+the even branch at every dyadic prime. If Y=x/τx is a unit,
+replace it by Y/σY. Each dyadic prime is fixed by σ since
+Frobenius squared generates the scalar action. Thus x/σx is
+a local unit there. The new label is multiplied by 1−2,
+which is invertible. This can square the multiplicative height
+bound, so it does not justify imposing this restriction in
+the original short search. Squaring Y also preserves a nonzero
+label and gives a half-trace congruent to −1 modulo 2.
