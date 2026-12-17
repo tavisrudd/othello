@@ -25,6 +25,7 @@ READERS = {
     'ame_lu': ('--ame', 'main', 'ame-lu'),
     'chordal-conference-reconstruction': ('--chordal', 'chordal_conference_reconstruction', None),
     'clebsch-rigidity': ('--rigidity', 'clebsch_rigidity', None),
+    'kuramoto-split-square-barrier': ('--barrier', 'main', None),
 }
 LINK = re.compile(r'https://github.com/tavisrudd/([^/]+)/blob/([0-9a-f]{40})/(.+\.lean)#L(\d+)(?:-L(\d+))?')
 
@@ -49,6 +50,9 @@ def inputs(alias, root):
         paths.add('body.tex')
     if flag=='--rigidity':
         paths.add('FORMAL_COMPANION.json')
+    if flag=='--barrier':
+        # The manuscript includes the disclosure. The build compares it with the README.
+        paths.update(('disclosure.tex', 'README.md'))
     if flag in ('--recovery','--ame'):
         paths.add('refs.bib')
     for pattern in ('sections/*.tex','frontmatter/*.tex','figures/*.tex','figures/*.pdf'):

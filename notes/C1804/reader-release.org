@@ -9,10 +9,11 @@ do not publish, run Lean, change existing release gates or update a pin.
 #+begin_src sh
 python3 notes/C1804/sync_readers.py
 python3 notes/C1804/sync_readers.py --paper clebsch-rigidity
+python3 notes/C1804/sync_readers.py --paper kuramoto-split-square-barrier
 python3 notes/C1804/sync_readers.py --rebuild --browser
 #+end_src
 
-The first command compares the six releases with reader_sources.json,
+The first command compares the seven releases with reader_sources.json,
 their local paper repositories and the local portfolio mirror. It checks
 the printed Lean excerpts at the exact commits and lines linked in the
 reader. Differences between the pinned finitegeom files and the current
@@ -36,9 +37,12 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
   and the paper's own checks. Record the standalone forward commit.
   Distinguish a local commit from a published one.
 - [ ] Compare TeX, included sections, bibliography, PDF and figures.
-  Keep unresolved drafts separate. For kuramoto-split-square-barrier use
-  the following read-only check while the manuscript changes. It reads
-  main.tex, disclosure.tex and main.pdf only. Repeat after the next build.
+  Keep unresolved drafts separate. For kuramoto-split-square-barrier
+  the --barrier build uses main.tex, disclosure.tex and main.pdf. It
+  compares the rendered disclosure with README.md. The reader audit
+  tracks all four files and visual_proof/guide.pdf. The following
+  read-only manuscript check covers only the first three files. Repeat
+  it after rebuilding the PDF.
   #+begin_src sh
   uv run --no-project notes/C1804/barrier_preflight.py
   #+end_src
