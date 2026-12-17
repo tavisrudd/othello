@@ -111,3 +111,6 @@ labels attained. Independent outside obstructions remain.
 [[file:join.org][Simultaneous Ergodis search]]. Exact cancellation at 13,
 private support still obstructed. Next reduce the height
 of the even direction in the integral lattice.
+
+[[file:light.org][Integral even ratio and 28-dimensional search]].
+Next check saturation at 2 and 11 for cheaper congruences.

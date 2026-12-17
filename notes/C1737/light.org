@@ -1,0 +1,176 @@
+#+title: C1737 | Integral even ratio and simultaneous short vectors
+#+date: 2026-12-17
+
+* Target
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dd25777e015
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+Retain the 28 opposite pairs, the common simple prime over 13,
+the depth-57 condition and the obstruction test of [[file:join.org][the first join]].
+Replace the even trace E with
+  H = Tr_{B₀/U}((ζ−1) f(R)),    f(R)=(x(R)−19)/(x(R)−x(2R)).
+The original E still identifies the places, including the
+one over 13. The value of H at that place does not define it.
+
+** Integrality and depth
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dd108293766
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+At good primes away from 29 the difference Δ=x(R)−x(2R)
+is a unit since R and 2R reduce to distinct opposite pairs.
+By [[file:lattice.org][the integral lattice calculation]] it has valuation 4/3
+at 2 while x(R)−19 has at least that valuation. At 11
+the valuation of the difference is the minimum of the
+two shifted x-valuations, including on the smooth component.
+At 29 the two poles cancel in the ratio, since 1−1/4 is
+nonzero in the residue field. This proves termwise integrality.
+
+Use the truncated formal coordinate z of [[file:paths.org][paths.org]] at 29.
+Through degree six after multiplication by z², the numerator
+and denominator reduce to
+  1+(1/3−19)z²+23z⁶,     3/4−15·23z⁶.
+Thus the degree-six coefficient of f is
+23(3/4+15)/(3/4)², nonzero modulo 29. In the even trace
+the odd powers of the truncated cyclotomic logarithm cancel.
+At its square, of valuation 60, the sum over d retains only
+exponents i with 2−5i divisible by 28. The first is six.
+The next logarithm power that can contribute has valuation
+at least 120. Hence H has depth 66 and scalar weight 38
+through depth 119 by the same reindexing as E.
+
+Write σ=2I, D_i=σ^i D, H_i=σ^i H for i from 0 to 13 and
+  X=Σ b_i D_i + Σ c_i H_i.
+If α=Σ b_i 2^(19i) and β=Σ c_i 2^(38i) are both nonzero
+modulo 29, X has depth 47 and L₅₇(X)=19(hβ/α)³, with h
+the leading coefficient of H/D. Indeed after dividing by the
+odd part the ratio has only exponents 19 and 47 through 57,
+so the cubic logarithm term gives the whole contribution.
+
+** A certified bound for reconstruction
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dd0fd08203f
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+Let g=x³−x²−77x+289. By the bound in mixed.py every
+abscissa has modulus below 2048. The tangent slope t at R
+and chord slope m from R to 2R have modulus below 128
+by the abscissa sums. Then 2y=(m+t)Δ. If |Δ|<2^(−7),
+then |y|<1 and |x|<16 by the cubic. If also |Δ|<2^(−20),
+then |y|<2^(−13) and |g′|=|2yt|<1/32. This contradicts
+  5324=(348x+1661)g+(−116x²−515x+6165)g′
+by the triangle inequality. Consequently |f|<2^26, using
+the coarse |x| bound when |Δ|≥2^(−7), and |H|<2^32.
+Even with all 28 coefficients bounded by 71 we have
+|X|<2^43 by |D|<2^12. The same bound holds on the even
+part, so the derivative bound 840·2^(43·840) and the
+existing CRT precision suffice. The derivative varies
+the multiplier of the entire even part.
+
+* Three fixed searches
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dcfbe5a29b4
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+1. Replace E by H alone. As before solve for b modulo 71,
+   then let each b_i be its least nonnegative residue or
+   that residue minus 71. Keep the optimizer and cost.
+2. Allow all 14 H_i. At each target let A take c to the
+   required b modulo 71 using the invertible odd block.
+   Take the lattice b≡Ac modulo 71 and X=0 at the common
+   place modulo 13. Its index is 13·71^14. A pivot on
+   the first nonzero evaluation eliminates the congruence
+   modulo 13, multiplying the pivot by 13. Apply FLINT LLL
+   with exact Gram arithmetic. Verify membership of all
+   returned rows and the determinant. This certifies the
+   lattice independently of any reduction quality.
+3. Repeat with every c_i divisible by two, replacing the
+   columns (A_i,e_i) by (2A_i mod 71,2e_i). The index
+   gains 2^14. At 2 the good model in lattice.org gives
+   v₂(y(R)−y(2R))≥2 with a common coordinate change and
+   v₂(Δ)=4/3. Thus v₂(D_i)≥2/3. Forcing the even
+   coefficients to be even guarantees v₂(N X)≥560.
+   The prime block at 2 vanishes by [[file:relations.org][the incidence test]].
+
+In each lattice case sort the returned rows by squared
+length and then lexicographically. Use binary subset sums
+of the first fourteen. Minimize the sum of the individual
+squared lengths, breaking ties by unsigned mask. This
+additive score omits cross terms. The exact optimum is
+only for this box and this score. All cases exclude the
+other degree-one places over 13, a second power of the
+chosen place, and zero leading coefficients at 29.
+Ergodis handles the modular choices on the unchanged
+private kernel from join.org. FLINT supplies the missing
+number field, resultant and lattice operations.
+
+* Evidence
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dce9aca8372
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+The certificate uses the same format as simultaneous.json
+in the order above. For the last two arrays lift is the
+concatenation (b,c), lead and even are α and β, and two
+is the norm valuation at 2. Every group of 28 is checked
+against the previous groups as well as all 410 old columns.
+A full replay regenerates the old norms, so no raw scratch
+output is needed. The verifier shares the local compiler
+and the LLL basis choices. It checks the target kernels
+directly, enumerates the masks through the winning cost,
+uses direct addition and three fresh CRT primes, and takes
+the product of the other norms for the obstruction test.
+No Evolve inference is assumed.
+
+Use the sibling private build and versions from join.org.
+Run from the repository root.
+
+#+begin_src sh
+sha256sum -c notes/C1737/{paths,detector,simultaneous,light}.sha256
+cd notes/C1737
+tmp=$(mktemp)
+run_light() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+run_light -c 'from paths import build; print("\n".join(map(str,build())))' >"$tmp"
+run_light light.py "$HOME/src/ergodis-private-c1737/target/release/ergodis-tools" "$tmp" --check
+run_light light_check.py "$tmp"
+#+end_src
+
+Omit --check to regenerate the JSON on stdout.
+
+* Results and limits
+:PROPERTIES:
+:ID: org:01a2856e-cd7c-76e5-be85-8dcd6eda902c
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+The private part is a certified divisor of the residual
+norm with multiplicity, not the exact unwanted part. As
+in join.org a smaller bit length alone need not mean fewer
+obstructing primes. These are arithmetic sizes only.
+
+| family | total bits median | private min | private median | private max |
+| cube join | 15687 | 14763 | 14803 | 14809 |
+| ratio | 9305.5 | 8439 | 8973.5 | 9357 |
+| full orbit | 7016 | 6357 | 6684.5 | 7114 |
+| even coefficients | 7487 | 6144 | 6605.5 | 7147 |
+
+All three new batches have the exact norm valuations 14 at
+71, one at 13 and 47 at 29. They avoid 971. All 28 norm
+valuations at 2 in the full orbit are zero. With even
+coefficients 27 are 560 and one is 616. The absolute
+norm grows with the extra condition, consuming most of
+the gain on removal of the factor at 2. The first change
+alone gives total norms of at most 9682 bits, below even
+the smallest previous private part.
+
+For each input remove support shared with other members
+of its batch or any earlier inputs, the derivative support
+and the six excluded primes of join.org. Every remainder
+fails the 29th-power test. By the same descending argument
+as in join.org, the combined projected rank outside the
+detectors becomes 410+84=494. No product of these columns
+and their scalar translates passes, and taking pairwise
+ratios cannot change this. These results do not cover
+other lattice vectors or all choices of the even function.

@@ -19,7 +19,7 @@ from simultaneous import (
 )
 
 
-def reference(q, rows):
+def reference(q, rows, ratio=False):
     z = next(
         pow(i, (q - 1) // 29, q) for i in range(2, q) if pow(i, (q - 1) // 29, q) != 1
     )
@@ -44,7 +44,7 @@ def reference(q, rows):
     assert pts[28] == (x, -(x**0))
     # Direct scalar action instead of changing the index of the root sum.
     d = [0 * x for _ in range(14)]
-    e = 0 * x
+    es = [0 * x for _ in range(14 if len(rows[0]) == 28 else 1)]
     slopes = {}
     for i in range(1, 29):
         a, b = pts[i]
@@ -52,13 +52,18 @@ def reference(q, rows):
         slopes[i] = (b - v) * inv(a - c) % h
     for u in range(1, 29):
         k = pow(u, -5, 29)
-        e += (pow(z, u, q) - 1) * (pts[k][0] - pts[2 * k % 29][0]) ** 3
+        for i in range(len(es)):
+            j = k * 2**i % 29
+            diff = pts[j][0] - pts[2 * j % 29][0]
+            es[i] += (pow(z, u * 4**i, q) - 1) * (
+                (pts[j][0] - 19) * inv(diff) if ratio else diff**3
+            )
         for j in range(14):
             d[j] += pow(z, u * 4**j, q) * slopes[k * 2**j % 29]
-    e = e**2 % h
     vals = []
     for b in rows:
-        y = sum((t * a for t, a in zip(d, b, strict=True)), 0 * x)
+        y = sum((t * a for t, a in zip(d, b[:14], strict=True)), 0 * x)
+        e = sum((v * a for v, a in zip(es, b[14:] or [1], strict=True)), 0 * x) ** 2 % h
         g = (e - f * y * y) % h
         n = int(h.resultant(g))
         # Varying an odd multiplier instead of E, use Euler homogeneity.

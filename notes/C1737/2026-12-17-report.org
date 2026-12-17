@@ -115,3 +115,41 @@ and the checker removes both earlier norm families.
   bound on the detector-invisible group remains independent.
   The results arose in the planned search, with no separate
   incidental observation to log.
+
+* Reduce the even trace
+:PROPERTIES:
+:ID: org:01a2856e-cd91-74af-8188-8a202de5629f
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+[[file:light.org][The integral even ratio]] lowers the median private
+bit length from 14803 to 8973.5. Full scalar orbits with
+LLL reduce it further to 6684.5. A dyadic condition brings
+it to 6605.5. The 84 additional representatives still
+have independent outside obstructions. No rank gain.
+
+The existing Ergodis kernel sufficed with a new arithmetic
+compiler. All earlier simultaneous certificates replayed
+after generalizing the common code. The separate check of
+the new results passed using the CRT output as scratch,
+direct additions at three further primes and exhaustive
+cost checks. Sol checked the local expansion and archimedean
+bound. No changes to the private solver.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2856e-cd91-74af-8188-8a1f04476684
+:ADDED: [2026-12-17 Thu 12:16]
+:END:
+- Settled (ej). The special shift 19 gives integrality
+  simultaneously at 2 and 11. The ratio retains the first
+  needed even coefficient at 29. The trace can thus be
+  changed without sacrificing either detector condition.
+- Settled (tt). A congruence guaranteeing 560 harmless bits
+  of norm raises the median total bit length by 471. Counting
+  forced divisibility without its lattice cost overstates
+  the gain. All three batches retain private obstructions.
+- Open. Seek simultaneous constraints with low index cost.
+  In particular check for linear dependencies in the actual
+  residue maps at 2 and 11 before imposing more coefficient
+  divisibility. The independent bound on invisible classes
+  is still missing. No incidental lead outside this test.

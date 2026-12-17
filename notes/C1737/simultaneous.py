@@ -22,7 +22,7 @@ from paths import digest, shared
 from tri import strip
 
 
-def traces(x, y, z):
+def traces(x, y, z, ratio=False):
     a, b = x, y
     pts = {1: (x, y)}
     for i in range(2, 29):
@@ -33,12 +33,14 @@ def traces(x, y, z):
     assert pts[28] == (x, -y)
     slopes = []
     cubes = []
+    values = []
     for d in range(1, 29):
         j = pow(d, -5, 29)
         a, b = pts[j]
         c, e = pts[2 * j % 29]
         slopes.append((b - e) / (a - c))
         cubes.append((a - c) ** 3)
+        values.append((a - 19) / (a - c) if ratio else cubes[-1])
 
     def apply(u, values, shift):
         return sum(
@@ -48,10 +50,11 @@ def traces(x, y, z):
     return (
         [apply(pow(2, 19 * i, 29), slopes, 0) for i in range(14)],
         [apply(pow(2, 19 * i, 29), cubes, 1) for i in range(14)],
+        [apply(pow(2, 19 * i, 29), values, 1) for i in range(14)],
     )
 
 
-def systems(q):
+def systems(q, ratio=False, full=False):
     m = min((a for a, b in P([1] * 29, q).factor()[1]), key=str)
     k = fq_default_ctx(modulus=fmpz_mod_poly_ctx(q)([int(c) for c in m]))
     z = k.gen()
@@ -63,7 +66,7 @@ def systems(q):
     ):
         x = ring([int(c) for c in f]).roots()[0][0] + 19
         y = (x**3 - x * x - 77 * x + 289).sqrt()
-        d, e = traces(x, y, z)
+        d, e, alt = traces(x, y, z, ratio)
         for j in range(28):
             ds = (d + [-a for a in d]) * 3
             row = ds[j : j + 14] + [e[j % 14]]
@@ -75,13 +78,15 @@ def systems(q):
                 axis = []
                 for s in range(28):
                     rr = [
-                        v / row[-1] for v in ds[j + s : j + s + 14] + [e[(j + s) % 14]]
+                        v / row[-1]
+                        for v in ds[j + s : j + s + 14]
+                        + (alt + alt)[(j + s) % 14 : (j + s) % 14 + (14 if full else 1)]
                     ]
                     assert all(v**13 == v for v in rr)
                     axis.append([int(v.to_list()[0]) for v in rr])
                 from lift13 import lift
 
-                prec = lift(m, x, y, z, j)
+                prec = lift(m, x, y, z, j, ratio, full)
                 assert [v % 13 for v in prec] == axis[0]
                 axis.append(prec)
                 yield axis
@@ -91,16 +96,17 @@ def systems(q):
             if key in seen:
                 continue
             seen.add(key)
+            row[14:] = (alt + alt)[j % 14 : j % 14 + (14 if full else 1)]
             mat = nmod_mat([[int(c) for c in a.to_list()] for a in row], q).transpose()
             yield key, mat
         if len(seen) == 56:
             return
 
 
-def compile_rows():
-    q = next(systems(13))
+def compile_rows(ratio=False):
+    q = next(systems(13, ratio))
     targets = {}
-    for key, mat in systems(71):
+    for key, mat in systems(71, ratio):
         a = nmod_mat([r[:-1] for r in mat.tolist()], 71)
         rhs = nmod_mat([[-int(r[-1])] for r in mat.tolist()], 71)
         targets[key] = tuple(int(v) for v in a.solve(rhs).entries())
@@ -111,7 +117,7 @@ def compile_rows():
     return q, reps
 
 
-def point_table(q, root):
+def point_table(q, root, ratio=False, full=False):
     x = P([0, 1], q)
     f = x**3 - x * x - 77 * x + 289
     h = P([int(c % q) for c in psi(29)], q)(x - 19) * pow(29, -1, q)
@@ -133,7 +139,7 @@ def point_table(q, root):
         j = pow(2, k, 29)
         m[j] = ((b - d) * inv(a - c)) % h
         m[29 - j] = -m[j]
-        e[j] = e[29 - j] = ((a - c) ** 3) % h
+        e[j] = e[29 - j] = ((a - 19) * inv(a - c) if ratio else (a - c) ** 3) % h
         a, b = c, d
     assert a == x and b == -(x**0)
     odd = [
@@ -150,17 +156,30 @@ def point_table(q, root):
         )
         for i in range(14)
     ]
-    even = sum((e[pow(u, -5, 29)] * (pow(root, u, q) - 1) for u in range(1, 29)), 0 * x)
-    return h, f, odd, even**2 % h
+    even = [
+        sum(
+            (
+                e[pow(u, -5, 29)] * (pow(root, u * pow(2, 19 * i, 29), q) - 1)
+                for u in range(1, 29)
+            ),
+            0 * x,
+        )
+        for i in range(14 if full else 1)
+    ]
+    return h, f, odd, even
 
 
 def modular(args):
-    q, rows = args
+    q, rows, ratio = args
     z = next(r for i in range(2, q) if (r := pow(i, (q - 1) // 29, q)) != 1)
-    h, f, odd, e2 = point_table(q, z)
+    h, f, odd, even = point_table(q, z, ratio, len(rows[0]) == 28)
     out = []
     for row in rows:
-        y = sum((a * b for a, b in zip(odd, row, strict=True)), 0 * f)
+        y = sum((a * b for a, b in zip(odd, row[:14], strict=True)), 0 * f)
+        e2 = (
+            sum((a * b for a, b in zip(even, row[14:] or [1], strict=True)), 0 * f) ** 2
+            % h
+        )
         g = (e2 - f * y**2) % h
         n = int(h.resultant(g))
         v, r, _ = g.xgcd(h)
@@ -170,12 +189,17 @@ def modular(args):
     return out
 
 
-def crt(rows):
+def crt(rows, ratio=False):
     bound()
-    assert all(len(r) == 14 and max(map(abs, r)) <= 71 for r in rows)
+    assert all(
+        len(r) == len(rows[0])
+        and len(r) in ((14, 28) if ratio else (14,))
+        and max(map(abs, r)) <= 71
+        for r in rows
+    )
     qs = list(islice(primes(), 606))
     with ProcessPoolExecutor(max_workers=8) as pool:
-        vals = list(pool.map(modular, ((q, rows) for q in qs), chunksize=2))
+        vals = list(pool.map(modular, ((q, rows, ratio) for q in qs), chunksize=2))
     layer = [(fmpz(q), list(map(fmpz, v))) for q, v in zip(qs, vals, strict=True)]
     last, check = layer.pop()
     while len(layer) > 1:
@@ -226,12 +250,12 @@ def solve_ref(axis, v):
     )
 
 
-def certificate(vs, solutions, vals, F):
+def certificate(vs, solutions, vals, F, extra=1, *, lattice=False):
     from detector import old
 
     ns = [abs(n) for n in vals[::2]]
     assert len(ns) == len(set(ns)) == 28
-    old_norms = old(F)
+    old_norms = old(F) * extra
     for g, l, check, *_ in json.loads(Path("detector.json").read_text()):
         h = Z(g)
         n = h.resultant(F % h)
@@ -242,9 +266,9 @@ def certificate(vs, solutions, vals, F):
         vs, solutions, ns, vals[1::2], shared(ns), strict=True
     ):
         c, m = answer
-        b = [x - 71 * ((m >> i) & 1) for i, x in enumerate(v)]
-        lead = sum(x * pow(2, 19 * i, 29) for i, x in enumerate(b)) % 29
-        assert lead and c == sum(x * x for x in b)
+        b = v if lattice else [x - 71 * ((m >> i) & 1) for i, x in enumerate(v)]
+        lead = sum(x * pow(2, 19 * i, 29) for i, x in enumerate(b[:14])) % 29
+        assert lead and (lattice or c == sum(x * x for x in b))
         assert n % 13 == 0 and n % 169 and d % 13 and n % 71**14 == 0 and n % 71**15
         assert n % 29**47 == 0 and n % 29**48 and n % 971
         bad = 2 * 11 * 13 * 29 * 71 * 971 * common * d * old_norms.gcd(n)

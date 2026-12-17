@@ -5,7 +5,7 @@ from flint import nmod_poly as Poly
 from even import psi
 
 
-def lift(modulus, x0, y0, z0, j):
+def lift(modulus, x0, y0, z0, j, ratio=False, full=False):
     q = 13
 
     def up(x):
@@ -44,6 +44,7 @@ def lift(modulus, x0, y0, z0, j):
     assert pts[28] == (x, -y)
     ds = [t * 0 for _ in range(14)]
     e = t * 0
+    alt = [t * 0 for _ in range(14 if full else 1)]
     for u in range(1, 29):
         k = pow(u, -5, 29)
         a, b = pts[k]
@@ -51,8 +52,13 @@ def lift(modulus, x0, y0, z0, j):
         slope = (b - d) * inv(a - c) % h
         for i in range(14):
             ds[i] += z.pow_mod(u * pow(2, 19 * (j + i), 29) % 29, h) * slope
-        e += (z.pow_mod(u * pow(2, 19 * j, 29) % 29, h) - 1) * (a - c) ** 3
+        factor = z.pow_mod(u * pow(2, 19 * j, 29) % 29, h) - 1
+        e += factor * (a - c) ** 3
+        if ratio:
+            val = (a - 19) * inv(a - c) % h
+            for i in range(len(alt)):
+                alt[i] += (z.pow_mod(u * pow(2, 19 * (j + i), 29) % 29, h) - 1) * val
     denom = inv(e % h)
-    rr = [v * denom % h for v in ds]
+    rr = [v * denom % h for v in ds + (alt if ratio else [e])]
     assert all(v.degree() <= 0 for v in rr)
-    return [int(v[0]) for v in rr] + [1]
+    return [int(v[0]) for v in rr]
