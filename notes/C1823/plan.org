@@ -81,3 +81,9 @@ independent build comparison and Downloads copy passed.
 Tavis confirmed the game originated here. Updated the opening and game reply labels. Checked the five affected sheets in colour and grayscale, the other thirteen by render comparison, and the Downloads copy by bytes.
 
 Added rules on the cover, an opening move example, the distinction from the classical cap-set problem and the maximal versus maximum example at 31. Reviewed the three changed sheets in both modes, compared all other renders, verified rebuild and Downloads.
+
+Per Tavis, remove evidence badges throughout this narrative guide.
+The private verifier checks their absence, the author line and both
+sets of windmill signs. The shared proof label checker is unchanged.
+Diagrams now carry their own keys. Verified both render modes, all
+changed areas and the independent rebuild. Updated Downloads.

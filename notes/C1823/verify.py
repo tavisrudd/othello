@@ -53,6 +53,21 @@ for n, page in enumerate(pdf):
     assert links == expected
     text = page.get_text()
     assert "VISUAL GUIDE /" not in text and "twelve plates" not in text
+    tags = {"local argument", "illustration", "visual proof", "exact example",
+            "numerical evidence", "heuristic", "from the paper"}
+    assert not tags.intersection(line.strip().lower() for line in text.splitlines())
+    spans = [s for block in page.get_text("dict")["blocks"]
+             for line in block.get("lines", []) for s in line["spans"]]
+    if n == 0:
+        author, = [s for s in spans if "Tavis" in s["text"]]
+        byline = sorted((s for s in spans if abs(s["origin"][1]-author["origin"][1]) < 1
+                         and s["origin"][0] < page.rect.width/2), key=lambda s:s["origin"][0])
+        assert " ".join(" ".join(s["text"] for s in byline).split()) == "Tavis Rudd / December 2026"
+        assert abs(author["size"] - 9) < .18 and "mono" in author["font"].lower()
+        assert author["color"] == 0x254C87 and abs(author["origin"][0] - 15*page.rect.width/297) < 1
+    if n in (0, 17):
+        assert "Cap game" in text and "Bloch–Kato" in text
+        assert "every game reply" in text and "every prime" in text
     if n in plates:
         i = plates.index(n)+1
         assert f"{i:02d} /" in text and f"{i}/12" in text

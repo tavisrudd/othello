@@ -12,9 +12,7 @@ for pass in 1 2; do
   }
 done
 if grep -Em 5 'Overfull|Missing character|Warning|^!' "$work/$name.log"; then exit 1; fi
-for check in verify.py ../main/visual-guide-sources/check_labels.py; do
-  uv run --no-project --with pymupdf python -B "$check" "$work/$name.pdf"
-done
+uv run --no-project --with pymupdf python -B verify.py "$work/$name.pdf"
 case "${1:---check}" in
   --write) cp "$work/$name.pdf" "$name.pdf";;
   --check) cmp "$work/$name.pdf" "$name.pdf";;
