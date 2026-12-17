@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1812
+:LANE:     conference-networks
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks what is useful in Downloads/strogatz-connections-packet.zip
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a28298-78ff-764b-8ae4-b9dcf71af4c5
+:ADDED: [2026-12-16 Wed 23:02]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 23:02]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:03]
+  Note: Checked packet, counted all 60 balanced triangles and prepared unsent correspondence.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1812 — Check Strogatz packet against the four saddle labels and prepare private sharing copy
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28298-78ff-764b-8ae4-b9db62283c0c
+:ADDED: [2026-12-16 Wed 23:02]
+:END:
+
+Check Strogatz packet against the four saddle labels and prepare private sharing copy
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28298-78ff-764b-8ae4-b9da8b4c5aee
+:ADDED: [2026-12-16 Wed 23:02]
+:END:
+
+Limit edits to C1812 and its status link. Verify the packet and prove the connection using the signed model. Keep correspondence private.
+
+* DONE Check Strogatz packet against the four saddle labels and prepare private sharing copy
+:PROPERTIES:
+:ID: org:01a28298-78ff-764b-8ae4-b9d9d18555ef
+:ADDED: [2026-12-16 Wed 23:02]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:03] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+
+See [[file:2026-12-16-triangles.org][proof and limits]] and [[file:strogatz.txt][unsent note]].

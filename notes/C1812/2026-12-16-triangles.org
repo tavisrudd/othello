@@ -1,0 +1,47 @@
+#+title: C1812 — Four saddle labels per agreement set
+#+date: 2026-12-16
+
+* Packet
+~/Downloads/strogatz-connections-packet.zip, SHA-256
+a3a82afd179c30d402b1e11f8eff550163e6d58f87e3fea406be091fc371b108.
+All 29 manifest entries matched. Read the overview, searched the Markdown
+and inspected the MSK09 and conference recommendations and §§1–2 of
+notes/03-social-balance.md. No execution of supplied code. The packet
+dates from Dec 9. Its main MSK citation is already present in the
+current conference-noise-metastability reader, Context after (7).
+The packet does not supply an analysis of the split-square barrier.
+See Marvel, Strogatz and Kleinberg, [[https://doi.org/10.1103/PhysRevLett.103.198701][The Energy Landscape of Social Balance]],
+especially [[https://arxiv.org/pdf/0906.2893#page=2][the Paley examples]]. Their variables are edge signs.
+
+* The counting argument
+Use the orientation of the six columns in conference-noise-metastability
+Eq. (7). Rows are the ten partitions into two triples. For each of the
+15 pairs of column labels i,j let S_ij consist of the four partitions
+keeping i,j together. These are exactly the four saddle labels of
+kuramoto-split-square-barrier §4 after permuting i,j to the last two
+positions. The choice of pair is external to the seven-phase dynamics.
+
+Switch the four row signs to put i,j on the positive side. Then each
+positive triple consists of i,j and one of four distinct other labels.
+Two rows agree in four places and disagree in two, so their dot product
+is two. By C=BBᵀ/2−3I the four rows make a positive clique in this
+switching. Switching preserves triangle products. All four triangles
+in the clique are therefore balanced.
+
+Two pairs sharing a label force one triple and have just one common
+partition. Disjoint pairs must occupy opposite triples and have two
+common partitions. Thus no triangle occurs twice. Finally C²=9I
+implies tr(C³)=0, six times the sum of all unordered triangle signs.
+Exactly half of the 120 triangles are balanced. The 15 times four
+triangles therefore partition the entire balanced set. Each saddle
+label singles out the opposite triangular face of its own block.
+
+* Mystery ledger — ej + tt
+A second small check: on sign triples set (a,b,c)=(u,v,−w).
+Then F=3−2abc. The four passes are precisely the four balanced
+signings abc=1 of a single triangle under this choice of signs.
+The identity is restricted to the eight sign triples. The four-node
+blocks above instead concern subgraphs of the ten-node signing.
+Neither construction identifies social-balance flips with coupled
+phase dynamics or supplies the critical connectivity. No priority
+claim. No unexplained count remains. These were targeted findings.

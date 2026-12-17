@@ -21,6 +21,7 @@
 - [2026-12-16 Wed 23:01] [[file:../C1809/index.org][C1809]] — Path symmetry error repaired by second-order half exchange. See audit.org.
 - [2026-12-16 Wed 23:01] [[file:../C1810/index.org][C1810]] — Bounded search in 2026-12-16-search.org. No priority verdict.
 - [2026-12-16 Wed 23:01] [[file:../C1811/index.org][C1811]] — Private DOI material, five plates, reviews, deposit worksheet and unsent letter prepared. Author review and publication pending.
+- [2026-12-16 Wed 23:03] [[file:../C1812/index.org][C1812]] — Checked packet, counted all 60 balanced triangles and prepared unsent correspondence.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks
