@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1828
 :LANE:     build-sys
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1588 continuation, matched lift proof and guide release.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 15:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 15:43]
+  Note: Paired facts updated, 196 axiom sets agree, matched-lift export plan checked.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -36,11 +40,26 @@ Register physical AME correction in the existing aggregate and refresh the paire
 Own the AMELUAggregate rows in lean/trust/areas/relconic.toml, the
 paired facts and lean/trust/export/ame_lu.toml, alongside C1588's gates.
 
-* TODO Register physical AME correction in the existing aggregate and refresh the paired facts
+* DONE Register physical AME correction in the existing aggregate and refresh the paired facts
 :PROPERTIES:
 :ID: org:01a2861d-3ddb-7035-aee3-b0ee9e0af13f
 :ADDED: [2026-12-17 Thu 15:26]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 15:43] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
 
 Require guarded builds and aggregate trace check, axiom agreement
 and paired extraction. Leave public export to a separate action.
+
+Guarded module 20261217-222632-ae4cb80e and aggregate with axiom
+sibling 20261217-222846-29f5b07e passed, including aggregate trace.
+Registration 78bf1bd09, paired facts c7d7fab44. All 196 printed
+axiom sets match the registry. Both closures gain only the new
+StabilizerPauliCorrection module. No opaque or project axioms.
+The area audit has the same unrelated findings as C1826, with 14
+missing facts, 62 modules unreached by units and 5 declared unreached.
+None mentions AMELU. The export plan against 4150bab6 adds two modules
+since the published baseline. No incidental discoveries.

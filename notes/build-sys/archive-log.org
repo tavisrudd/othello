@@ -10,6 +10,7 @@
 - [2026-11-26 Thu 22:21] [[file:../C1242/index.org][C1242]] — Symlinked default run dir accepted under ownership/permission checks; relative paths resolved against caller cwd (5a07673c8); 42 tests pass; no-op guarded round-trip OK
 - [2026-12-17 Thu 14:46] [[file:../C1825/index.org][C1825]] — Prepared finitegeom 4150bab for ame_lu. Both gates, 210 axiom comparisons and zero-delta re-export passed. Tavis publishes.
 - [2026-12-17 Thu 15:15] [[file:../C1826/index.org][C1826]] — AME aggregate and paired facts checked. All 192 axiom sets agree. Wider unrelated findings recorded.
+- [2026-12-17 Thu 15:43] [[file:../C1828/index.org][C1828]] — Paired facts updated, 196 axiom sets agree, matched-lift export plan checked.
 * COMMENT meta
 :PROPERTIES:
 :LANE: build-sys

@@ -84,3 +84,7 @@ that sign-off and reruns the formal release verifier before notifying.
 This is a notification convention only. No publication is requested.
 
 Lean export ready SHA256 9a371aedbd43dfd66a2e3d8e3e35d66b58267985bdebebaf9dd8fd5580454f8a
+
+[[file:2026-12-17-matched-lift.org][17 December · matched-lift result and refreshed export checks]]
+
+Lean export ready SHA256 76b2fabe5469f8c82d7d830d8b36b56e4074fbd29372196e644de42340ab4916

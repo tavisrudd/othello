@@ -1,0 +1,75 @@
+#+title: ame_lu — correcting a matched lift from additive stabilizer state data
+#+date: 2026-12-17
+
+* Proof and adequacy
+:PROPERTIES:
+:ID: org:01a2862c-d33c-7279-8c3c-af63d96e373f
+:ADDED: [2026-12-17 Thu 15:43]
+:END:
+Follow-up to [[file:2026-12-17-half-correction.org][the orbit argument]]. Commits c29de4f45 and 48515736b,
+module RelativeConicArcs.AMELU.StabilizerPauliCorrection.
+- RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span
+  takes the full set of parties in the marginal expansion. There is one
+  discarded-coordinate assignment. Reindexing the retained sites yields
+  the product Weyl coefficients of the outer product. These vanish off
+  the label space, so Weyl inversion gives the span.
+- RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero
+  follows from the identity coefficient, a nonzero lift coefficient
+  times the inverse size of the computational basis.
+- RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen
+  fixes a half C and sends x to the Weyl coefficients of xψ* at
+  labels supported on C. For a Weyl translate of ψ by such a label,
+  the output is a coordinate vector scaled by the same nonzero
+  identity coefficient. Indeed, two different labels on C have a
+  difference outside the label space. This proves surjectivity,
+  and the two spaces have equal dimension. For a stabilizer label s,
+  the translate by s has only the zero coordinate possibly nonzero.
+  Injectivity now gives the eigenrelation.
+- RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift
+  combines these inputs with the orbit proof. Each chosen half supports
+  a unique correcting label for an injective U matching every target
+  axis to a source axis up to a scalar. The result is equality up to a
+  nonzero scalar. Both inputs are additive AME state structures over the
+  same fields and Weyl convention. No normalization estimate is used.
+
+See [[file:../../papers/ame_lu/formal-statement-adequacy.md][the declaration-level review]] for the exact remaining hypotheses.
+No manuscript change. The full physical formulation of
+lem:pauli-phase-correction remains a manuscript step.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a2862c-d33c-7279-8c3c-af62748a850a
+:ADDED: [2026-12-17 Thu 15:43]
+:END:
+Guarded single-file runs 20261217-152417 and 20261217-152607 passed.
+Guarded module build 20261217-222632-ae4cb80e and aggregate, sibling
+and trace validation 20261217-222846-29f5b07e passed. Registration
+78bf1bd09. All 196 axiom lists matched the registry. [[file:../C1828/index.org][C1828]]
+records paired extraction. Guide presentation is recorded in [[file:../C1827/index.org][C1827]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2862c-d33c-7279-8c3c-af6158eb6162
+:ADDED: [2026-12-17 Thu 15:43]
+:END:
+The ej + tt pass checked whether a separate commutation or character
+hypothesis is needed for the eigenrelations. The coefficient map in
+the proof above settles this. It is already injective by the count
+of half-supported labels and the nonzero identity coefficient. No
+modulus-one assumption on the supplied lifts enters that argument.
+The proof does not produce the matched operator. C1588 retains the
+physical construction of the state data and matched axes, the
+character algorithm, and selection of the nearby branch at ε ≤ 1/4.
+
+* Export disposition
+:PROPERTIES:
+:ID: org:01a2862c-d33c-7279-8c3c-af6046654297
+:ADDED: [2026-12-17 Thu 15:43]
+:END:
+Ready for the next build-sys export. At ba6666673 the verifier accepts
+41 public artifacts and 86 formal artifacts. The formal delta consists
+of the new proof and two existing gates. Plan against published finitegeom
+4150bab6 adds PauliRayCorrection and StabilizerPauliCorrection, 417 to
+419 modules. No downstream library writes. The paper mirror v0.12.2
+at a0d1ee5 verifies the same public tree. Its manifest records the
+formal tree checked at the authority. No incidental research observation.
