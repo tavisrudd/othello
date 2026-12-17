@@ -53,7 +53,7 @@ for key, entry in atlas_data['papers'].items():
 pending_atlas = {
     'The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators': (
         'Coupled oscillators',
-        'At the critical baseline density the barrier falls as the eighth power of the angular splitting.',
+        'In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.',
     ),
 }
 pending_routes = {'paper/' + catalogue.slug(t) + '/' for t in pending_atlas if t not in headlines}
