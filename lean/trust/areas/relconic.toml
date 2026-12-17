@@ -590,6 +590,10 @@ terminals = [
   "RelativeConicArcs.AMELU.exists_pauli_ray_of_axis_transport",
   "RelativeConicArcs.AMELU.AdditiveStabilizerProjector.projects_off_half",
   "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport",
+  "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span",
+  "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen",
+  "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero",
+  "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift",
   "RelativeConicArcs.AMELU.singularValue_leakage_sandwich",
   "RelativeConicArcs.AMELU.norm_phaseResidual_le_generator",
   "RelativeConicArcs.AMELU.opNorm_encodedPhaseResidual_le_of_scalar_gram",
@@ -1877,6 +1881,26 @@ expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 
 [[terminal]]
 declaration = "RelativeConicArcs.AMELU.existsUnique_half_pauli_ray_of_axis_transport"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.AdditiveStabilizerState.outer_mem_weyl_span"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.AdditiveStabilizerState.label_eigen"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.AdditiveStabilizerState.state_ne_zero"
+gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+
+[[terminal]]
+declaration = "RelativeConicArcs.AMELU.AdditiveStabilizerState.unique_correction_of_matched_lift"
 gates = ["RelativeConicArcs.Gates.AMELUAggregate"]
 expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
 

@@ -23,6 +23,11 @@ open RelativeConicArcs.AMELU
 #print axioms AdditiveStabilizerProjector.projects_off_half
 #print axioms existsUnique_half_pauli_ray_of_axis_transport
 
+#print axioms AdditiveStabilizerState.outer_mem_weyl_span
+#print axioms AdditiveStabilizerState.label_eigen
+#print axioms AdditiveStabilizerState.state_ne_zero
+#print axioms AdditiveStabilizerState.unique_correction_of_matched_lift
+
 #print axioms singularValue_leakage_sandwich
 #print axioms norm_phaseResidual_le_generator
 #print axioms opNorm_encodedPhaseResidual_le_of_scalar_gram

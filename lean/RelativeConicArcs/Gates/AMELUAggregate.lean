@@ -3,7 +3,7 @@ import RelativeConicArcs.AMELU.GenericMDS
 import RelativeConicArcs.AMELU.GenericDiagonalTensor
 import RelativeConicArcs.AMELU.StabilizerAMESupport
 import RelativeConicArcs.AMELU.StabilizerAMERigidity
-import RelativeConicArcs.AMELU.PauliRayCorrection
+import RelativeConicArcs.AMELU.StabilizerPauliCorrection
 import RelativeConicArcs.AMELU.HolonomyCentralizer
 import RelativeConicArcs.AMELU.GenericLURigidity
 import RelativeConicArcs.AMELU.ProductUnitaryAutomorphismGroup
@@ -75,5 +75,7 @@ deductions from that realization.
 For a specified lift, Pauli ray correction assumes axis transport with
 source eigenrelations and a target outer product in the target Weyl span.
 The AME support ranks give uniqueness of the label on a chosen half.
+For additive AME states, the marginal expansion supplies the span and
+eigenrelations. An injective lift matching the axes therefore suffices.
 No estimate on the size of the correction is assumed or deduced.
 -/

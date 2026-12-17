@@ -76,8 +76,9 @@ classical reasoning or quotients are used, `Classical.choice` and `Quot.sound`.
 The closure uses no project axiom, no unsafe declaration, no admitted proof, and
 no native evaluation, and it imports no external certificate data.
 
-The ray correction assumes the transport and span data. Deriving them
-from physical states and selecting a nearby lift remain separate steps.
+For additive AME states the marginal expansion and support hypotheses
+supply the span and eigenrelations. The remaining input is an injective
+lift matching the axes. Selecting a nearby lift remains a separate step.
 
 The three finite counts the rigidity separator consumes — the unordered marginal
 triples, the three-edge stars among them, and the perfect matchings — are
