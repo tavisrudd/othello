@@ -120,9 +120,11 @@
 \vspace{13pt}
 {\sizeat{17}{21}The projective cap game and the\\Bloch--Kato rank conjecture\par}
 \vspace{22pt}
-{\sizeat{13}{16}We made up the projective cap game. Since June we've been working hard on it. We finally disproved our odd-plane conjecture. Finding a rule that tells us who wins on the next board still feels impossible.\par}
-\vspace{12pt}
-{\sizeat{13}{16}After weeks of hard work on a case of Bloch--Kato, we're getting the same feeling. We keep cutting the search down by enormous factors. What remains still feels infinite.\par}
+{\sizeat{13}{16}We made up a game. Start with an empty finite projective plane. Two players take turns adding one point to the same set. No three may lie on a line. \textbf{Whoever makes the last legal move wins.}\par}
+\vspace{10pt}
+{\sizeat{13}{16}We've worked on it since June. We thought the second player always won at odd orders. We found a counterexample. Predicting the winner on the next board still feels impossible.\par}
+\vspace{10pt}
+{\sizeat{13}{16}After weeks of hard work on Bloch--Kato, we're getting the same feeling. We keep cutting the search down by enormous factors. What remains still feels infinite.\par}
 \vspace{11pt}\mono{Tavis Rudd / December 2026}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
@@ -135,6 +137,8 @@
 \begin{minipage}{.93\linewidth}\raggedright
 {\sizeat{12}{15}\argumentlabel{illustration}\quad Don Quixote and the two windmills. One demands an answer to every move. The other demands an answer that works at every prime.\par}
 \vspace{10pt}
+{\sizeat{12}{15}\textcolor{blue}{A related question.} The classical cap-set problem asks how large a set with no three collinear points can be in $\F_3^n$. Our conjecture asks who can force the last move in $\mathrm{PG}(2,q)$.\par}
+\vspace{10pt}
 \captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. The linked paper establishes the rank at 7 and a lower bound at 29.}
 \end{minipage}
 \end{minipage}
@@ -145,7 +149,7 @@
 \vspace*{\fill}
 {\color{blue}\ttfamily\sizeat{16}{20}WHY THESE TWO PROBLEMS BELONG TOGETHER}\hfill\argumentlabel{local argument}\par\vspace{12pt}
 \roadtitle{Why does Bloch--Kato feel like the cap game?}
-\resultrow{1}{Since June}{We invented a game on a finite projective plane. We take turns choosing points, with no three on a line. Whoever moves last wins. We were trying to prove that on every odd-order plane the second player could always find an answer.}
+\resultrow{1}{Since June}{Suppose you and I have picked one point each. The entire line through them is now closed. The third move closes two more lines, one through each old point. We wanted to know whether the second player could always keep one move in reserve on an odd-order board.}
 \resultrow{3}{In November}{On the board of order 31 we found five points that made the second player's job look hopeless. We ruled out 27 replies. That left 676. Just one good reply would have saved the second player against that opening. We had to beat them all.}
 \resultrow{9}{Weeks later}{In a different corner of mathematics, an $L$-function has a double zero. Bloch--Kato predicts that a space of arithmetic classes has dimension two. We found two. To rule out a third in the 29-adic space, we tried building relations among prime ideals. Again and again, one more prime spoiled the answer.}
 \resultrow{10}{The surprise}{We went back to the game looking for a way to organize the search. We found something more specific. The very rotation that permutes five points on a conic also permutes directions on an elliptic curve's torsion plane.}
@@ -204,7 +208,7 @@ We got the local conditions we wanted. Every one of those 28 inputs still had an
 
 \sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}{local argument}
 \roadtitle{We tried to find a reply for the second player.\\At order 31 we found a way to beat every game reply.}
-\resultrow{1}{The bet}{Two players take turns choosing points, with no three on a line. The last move wins. At order 3 the second player can always finish a square. Would the second player win at every odd order?}
+\resultrow{1}{The goal}{The game ends with a \emph{maximal} arc. We cannot add another point. It need not be a \emph{maximum} arc. At order 31 a conic gives 32 points, yet with optimal resistance the winner finishes on move 17.}
 \resultrow{2}{The escape}{After four moves we can always use the same coordinates. So the conjecture asks for a winning sixth move against \emph{every} fifth. We looked for a rule that would supply it.}
 \resultrow{3}{The reversal}{At 31 we tried a symmetric set of five points. All 27 replies on its conic failed. The second player could still leave the conic. We had to check 676 more replies before we knew we had a counterexample.}
 \resultrow{6}{The puzzle}{At 29 the second player really does win. We played the two games side by side to see where the same moves run into different lines.}
