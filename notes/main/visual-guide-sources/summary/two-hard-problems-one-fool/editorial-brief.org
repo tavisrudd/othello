@@ -1,0 +1,100 @@
+#+title: Two Hard Problems, One Fool? | Private editorial brief
+#+date: 2026-12-17
+
+* Scope and reader
+
+- [X] Alias =two-hard-problems-one-fool=. Author Tavis Rudd.
+  C1824 brings the standalone guide from the cap lane into the
+  summary collection. Baseline at =16525d131= in =notes/C1823/=,
+  =guide.tex= and =projective-cap-game.pdf=, 21 pages, PDF SHA-256
+  =6719d9f6b163cc641cd5ea4d9800334d71ae49dcf711e29c067c3d35fcad3f12=.
+  C1824 changes paper destinations to summary-site landing pages.
+  Keep the title, illustrations, narrative and mathematical scope.
+- [X] The reader is a generalist mathematician comfortable with
+  projective geometry and elementary number theory. Assume no access
+  to project records and no familiarity with Selmer groups. Begin with
+  a move the reader can play. For the reader arriving from arithmetic,
+  explain why a strategy must answer every legal move. For the reader
+  coming from the game, show how a Frobenius orbit labels a prime ideal
+  and why a quintic evaluation retains the scale of a vector.
+- [X] The question is how far a five-point symmetry carries from one
+  search to the other. The argument turns on the order of the choices.
+  A player may give different replies to different moves. A detector
+  relation needs one set of coefficients that works at every outside
+  prime and still gives a nonzero reading.
+- [X] Scope decisions are recorded in C1823/index.org and plan.org,
+  especially the requested expansion, cover, chronology, game rules,
+  navigation and removal of evidence badges. This record carries those
+  decisions forward for the collection. There is no separate approval
+  of a research-paper charter or new mathematical claim.
+- [X] Journal calibration and venue choice do not apply to this
+  standalone narrative. The layout precedent recorded in C1823/plan.org
+  under the narrative revision is the section opening and result rows
+  of =one-arithmetic-many-languages-paired.zip=, =visual_proof/guide.tex=.
+
+* Placement and evidence
+
+- [X] The reading sequence follows the final plate numbers in
+  =16525d131=, superseding the nine-plate sketch atop C1823/plan.org.
+
+  1. Pages 1–3 introduce two searches and compare hypothetical clocks.
+     The speed is illustrative. The calculation at 71 concerns a
+     single local search.
+  2. Plates 1–5 take the reader from a legal move to the pentad at 31,
+     the 703 sixth moves and the table of 23 targets. Coverage gets the
+     game to a target. A separate certificate establishes the outcome.
+     C1823/plan.org points to C80 and C1298. The guide build replays
+     opening coverage only.
+  3. Plates 6–7 compare the same line of play over different fields
+     and show the limits of the half-turn. See C1297 and C1299–1302
+     as indexed by C1823/plan.org. The universal second-player claim
+     fails. Predicting the winner in general remains open.
+  4. Plates 8–9 distinguish the double zero and the dimension two
+     proved at 7 from the lower bound at 29 for 176c2. The authority
+     is =sym5-fano-selmer=, concept DOI =10.5281/zenodo.24802771=.
+     The five visible elements may miss a quotient. C1737/join.org
+     and saturation.org, as recorded in C1823/plan.org, account for
+     the 28 selected inputs and cumulative rank 550 out of 550.
+  5. Plates 10–12 recover the rotation on the 30 directions at 29.
+     For determinant one and order five, mixed quintics sum to zero.
+     The first three rows supply compatible vectors via W. This is
+     a local example. The final matrix illustrates why an extra row
+     can destroy the detector signal. Neither detector has that
+     order-five action. No upper bound at 29 follows from the example.
+
+* Review and disposition
+
+- [X] C1823/script.txt and script-review.txt are the narration and
+  paragraph review at =bcbf750fa=. The review asked for space on
+  pages 14 and 17. Plate 9 separates the dimension count from the
+  failed search. Plate 11 explains pairwise independence before W.
+  At =5b623138a= the narrative gained a separate closing sheet on
+  page 19. At =c8bf1b2e1= the guide clarified the detector relation
+  and added pages 20–21 for twelve related papers. At =16525d131=
+  the clock chart specified the single search at 71.
+- [X] C1823/plan.org records directed checks of the game, orbit
+  table, valuation weights, three lifts and generalist readability.
+  Follow-ups clarified the board counts, transport of replies and
+  the link from quintics to unwanted rows. These are directed checks
+  only. Reviewer model identities and individual run IDs have not
+  been verified here. No model-specific review credit is claimed.
+- [X] Cold manuscript review, a second charter pass, abstract and
+  manuscript README checks, and prose-growth analysis are inapplicable
+  to this link-only collection change. It introduces no paper.
+- [X] C1823/plan.org records colour and grayscale inspection, link
+  and repeat-build checks and the Downloads copy for the 21-page
+  guide. Retain the two windmills, the closing question and the
+  separation between the ending and further reading. No rerun of
+  the full game searches or live deployment is claimed.
+- [X] C1824 records the release checks. All twelve paper references use
+  the portfolio paper pages on GitHub Pages, including both inline
+  references to the Selmer result. Never use DOI links for paper
+  references. The seventeen background links and internal navigation
+  are unchanged. Page 20 is the sole visible change. Checked it in
+  colour and grayscale and compared the other twenty renders.
+- [X] Rebuild with =bash build.sh --write= in this directory and repeat
+  with =--check=. The script is the narrative draft. The TeX is the
+  final text. The PDF, numbered pages and README live under
+  =papers/summary/guides/two-hard-problems-one-fool/=.
+- [X] Manuscript disclosure, paper mirror and local paper tag checks
+  do not apply. Keep this brief private. Tavis controls publication.

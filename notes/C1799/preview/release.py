@@ -12,7 +12,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--install', action='store_true', help='write changed site files to papers/summary')
 args = parser.parse_args()
 fixed = ['index.html', 'docs/index.html', 'site.css', 'site.js', 'absence.js', 'repair.js', 'clocks.js']
-sections = ['discover', 'investigate', 'explore', 'visual-guides', 'ergodis', 'paper', 'subject']
+sections = ['discover', 'papers', 'investigate', 'explore', 'visual-guides', 'ergodis', 'paper', 'subject']
 
 with tempfile.TemporaryDirectory() as work:
     site = Path(work) / 'math-papers-summary'

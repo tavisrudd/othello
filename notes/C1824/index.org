@@ -41,4 +41,22 @@ Keep source, script, review and brief in notes/main/visual-guide-sources/summary
 :ADDED: [2026-12-17 Thu 14:03]
 :END:
 
-Record the delivered paths, checks and revision here.
+- [[file:../main/visual-guide-sources/summary/two-hard-problems-one-fool/editorial-brief.org][Editorial brief, review and checklist disposition]]
+- [[file:../main/visual-guide-sources/summary/two-hard-problems-one-fool/script.txt][Narration]] and [[file:../main/visual-guide-sources/summary/two-hard-problems-one-fool/script-review.txt][paragraph review]]
+- [[file:../main/visual-guide-sources/summary/two-hard-problems-one-fool/guide.tex][TeX]] and [[file:../../papers/summary/guides/two-hard-problems-one-fool/guide.pdf][finished guide]]. Original card links retained.
+- Tavis also requested a single Papers navigation entry. Keep the
+  field list and atlas links, reveal titles in place by click or after
+  one second of mouse hover, and leave fields open on mouse exit.
+  Search opens hits and restores the prior selection when cleared.
+  Support expanding and collapsing all. Preserve both previous URLs.
+- Validation on 17 December. The guide build and repeat comparison
+  passed, including 21 PNGs, both accordions, 17 background links,
+  twelve distinct portfolio routes and the independent opening checks.
+  Catalogue check passed. The C1799 site generator reproduced 169
+  files with no drift. The site refresh incorporates four guide titles
+  and two abstracts already in GUIDES.md and ABSTRACTS.md.
+- Browser checks covered field toggles, indentation, 83 titles,
+  filtering, no matches, restoring the selection, both bulk controls,
+  narrow layout and simulated mouse dwell and cancellation. Live
+  preview on 42965 passed 117 page checks and 782 URL checks.
+  No changes to mathematical claims or paper releases.

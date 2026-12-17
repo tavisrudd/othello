@@ -26,32 +26,75 @@ def reading(text):
 
 
 SEARCH = r"""
-<label for="paper-query" class="eyebrow">Search by title or subject</label>
-<input type="search" id="paper-query" autocomplete="off"
- style="display:block;width:100%;font:inherit;color:inherit;background:transparent;
- border:1px solid currentColor;padding:.6em;margin:.5em 0">
-<p id="paper-count" role="status"></p>
+<div class="paper-tools">
+<button type="button" id="toggle-fields" hidden>Expand all</button>
+<label for="paper-query" class="eyebrow">Search by title or field</label>
+<input type="search" id="paper-query" autocomplete="off">
+<span id="paper-count" role="status"></span>
+</div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const input = document.querySelector("#paper-query");
+  const toggle = document.querySelector("#toggle-fields");
   const groups = [...document.querySelectorAll(".paper-group")];
+  let previous = null;
+  function updateButton() {
+    const visible = groups.filter(group => !group.hidden);
+    toggle.disabled = !visible.length;
+    toggle.textContent = visible.length && visible.every(group => group.open)
+      ? "Collapse all" : "Expand all";
+  }
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    cancelHover();
+    const expand = groups.some(group => !group.hidden && !group.open);
+    for (const group of groups) if (!group.hidden) group.open = expand;
+    updateButton();
+  });
+  const mouseHover = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+  let hoverTimer;
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+  }
+  for (const group of groups) {
+    group.addEventListener("toggle", updateButton);
+    const heading = group.querySelector("summary");
+    heading.addEventListener("pointerenter", event => {
+      cancelHover();
+      if (event.pointerType !== "mouse" || !mouseHover.matches || group.open) return;
+      hoverTimer = setTimeout(() => {
+        if (heading.matches(":hover") && !group.hidden) group.open = true;
+      }, 1000);
+    });
+    heading.addEventListener("pointerleave", cancelHover);
+    heading.addEventListener("pointercancel", cancelHover);
+    heading.addEventListener("click", cancelHover);
+  }
+  window.addEventListener("blur", cancelHover);
   function search() {
-    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    cancelHover();
+    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (terms.length && !previous) previous = new Set(groups.filter(group => group.open));
     let count = 0;
     for (const group of groups) {
-      const subject = group.querySelector("h2").textContent.toLowerCase();
+      const subject = group.querySelector("summary span").textContent.toLowerCase();
       let found = 0;
-      for (const link of group.querySelectorAll(".row")) {
+      for (const link of group.querySelectorAll("a.row")) {
         const text = subject + " " + link.textContent.toLowerCase();
         const match = terms.every(term => text.includes(term));
-        link.style.display = match ? "" : "none";
+        link.hidden = !match;
         if (match) found++;
       }
-      group.style.display = found ? "" : "none";
+      group.hidden = !found;
+      group.querySelector("small").textContent = found;
+      if (terms.length) group.open = !!found;
+      else if (previous) group.open = previous.has(group);
       count += found;
     }
+    if (!terms.length) previous = null;
     document.querySelector("#paper-count").textContent =
-      count === 0 ? "No matches. Try a shorter search." : count + (count === 1 ? " paper" : " papers");
+      count === 0 ? "No matches" : count + (count === 1 ? " paper" : " papers");
+    updateButton();
   }
   input.addEventListener("input", search);
   window.addEventListener("pageshow", search);
@@ -66,7 +109,8 @@ def generate(root, out, page):
     source = (root / "ABSTRACTS.md").read_text(encoding="utf-8")
     sections = re.split(r"^## (.+)$", source, flags=re.M)
     subjects = []
-    catalogue = ['<h1>Investigate</h1>', SEARCH]
+    catalogue = ["""<div class="eyebrow">Papers</div><h1>Fields of research</h1>
+<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>""", SEARCH]
     paths = set()
     for subject, section in zip(sections[1::2], sections[2::2]):
         group = "subject/" + slug(subject)
@@ -85,10 +129,11 @@ def generate(root, out, page):
                  f'<h1>{escape(title)}</h1>{body}<p>More in {back}</p></article>')
         listing = '<div class="listing">' + "".join(rows) + '</div>'
         subjects.append((subject, group + "/", len(rows)))
-        page(group, subject, '<a class="eyebrow" href="explore/">All subjects</a>'
+        page(group, subject, '<a class="eyebrow" href="papers/">All fields</a>'
              f'<h1>{escape(subject)}</h1>{listing}')
-        catalogue.append(f'<section class="paper-group"><h2>{back}</h2>{listing}</section>')
+        catalogue.append(f'<details class="paper-group"><summary><span>{escape(subject)}</span>'
+                         f'<small>{len(rows)}</small></summary>{listing}</details>')
     if not paths or len(paths) != source.count("> **Abstract.**"):
         raise ValueError("Check catalogue coverage")
-    page("investigate", "Investigate", "".join(catalogue))
+    page("papers", "Papers", "".join(catalogue))
     return subjects

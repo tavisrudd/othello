@@ -113,8 +113,12 @@ class Library:
                         field = 'Random walks and exact moments'
                 groups.setdefault((anchor, field), []).append(item)
 
-        # Paper repositories linked by the four thematic PDFs, in reading order.
+        # Paper repositories linked by the thematic PDFs, in reading order.
         themes = {
+            'two-hard-problems-one-fool': ('Finite geometry and arithmetic geometry', '''sym5-fano-selmer sym5-fano-heights sym5-fano-second-fibre
+                sym5-fano-family sym5-fano-rigidity odd-symmetric-nonvanishing
+                sym5-griffiths-tower sym5-griffiths-all-depth sym5-griffiths-density
+                sym5-griffiths-exceptional sym5-griffiths-level3 sym5-griffiths-certificates'''),
             'information-at-the-cut': ('Information theory', '''channel-information-profiles
                 repair-prices skewness-distribution ame-verification compositional-recovery
                 skewness-k3 skewness-k3-five weighted-sphere-moments ame-lu css-local-equivalence

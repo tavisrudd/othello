@@ -27,7 +27,7 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
 
 banner = 'The Hidden Structure Behind Hard Problems'
 wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
-routes = ['Discover', 'Explore', 'Visual Guides', 'Investigate', 'Ergodis']
+routes = ['Discover', 'Papers', 'Visual Guides', 'Ergodis']
 (out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
 (out / 'site.js').write_text((here/'site.js').read_text())
 
@@ -165,10 +165,15 @@ atlas_routes['ERG'] = '../ergodis/'
 assert atlas_routes == {k: p['url'] for k, p in atlas_data['papers'].items()}
 page('visual-guides', 'Visual Guides', library.index(papers, paper_titles))
 discover.generate(root, out, page, papers, paper_titles)
-rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
-page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>
-<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>
-<div class="listing">{rows}</div>''')
+# Keep former bookmarks usable on static GitHub Pages.
+for legacy in ('explore', 'investigate'):
+    folder = out / legacy
+    folder.mkdir(exist_ok=True)
+    (folder/'index.html').write_text("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=../papers/">
+<title>Papers · Tavis Rudd</title></head>
+<body><a href="../papers/">Browse papers by field</a></body></html>""")
 source = (root/'README.md').read_text()
 intro = source.split('## Intro\n')[1].split('<a name="visual-guides"')[0].strip().replace('#research-software-ergodis','ergodis/')
 lead, rest = intro.split('\n\n',1)
@@ -182,7 +187,7 @@ for i,plate in enumerate(plates,1):
 page('',banner,f'''<section class="hero"><div>
 <h1>The Hidden Structure <em>Behind Hard Problems</em></h1>
 {markdown(lead)}<div class="actions"><a href="discover/">Try three experiments →</a>
-<a href="investigate/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
+<a href="papers/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
 <section><h2>The Hidden Structure of Hard Problems</h2>
 <p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="visual-guides/">All visual guides →</a> · <a href="docs/">Explore the portfolio map →</a></p>
@@ -198,7 +203,7 @@ for script in ('atlas.js', 'data.js'):
     version = hashlib.sha256((maps/script).read_bytes()).hexdigest()[:12]
     atlas = re.sub(r'src="' + re.escape(script) + r'(?:\?[^"]*)?"',
                    f'src="{script}?v={version}"', atlas)
-atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../investigate/')
+atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../papers/')
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
 atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
                       f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>　<a href="../visual-guides/">Visual Guides</a>')

@@ -1,0 +1,165 @@
+PARAGRAPH REVIEW  ·  Two hard problems, one fool?
+17 December 2026
+
+I read the script in sequence, assuming projective geometry and number
+theory but no knowledge of our projects. The numbers match script.txt.
+Each note records what the reader needs at that point or what changed.
+
+Opening
+
+01a  Let the reader play before naming the subject.
+01b  Ask who can force a win. This gives combinatorial game theory
+     a recognizable question before introducing our own guess.
+01c  The title’s joke lands here. We spent months proving ourselves
+     wrong. Predicting the winner on a new board is still hard.
+01d  Give arithmetic geometry equal billing. The gap between two and at
+     least two tells the reader exactly what we’re trying to close.
+01e  Delay the name of the pattern until we can show it on page 6.
+     The opening now promises a discovery without requiring vocabulary.
+
+02a  Give “you” the second move throughout. One successful escape would
+     ruin this opening, even if it did nothing for other openings.
+02b  The apparent finish at 23 needs the cost of checking the 23.
+     Counting repeated positions avoids implying two million distinct ones.
+02c  Put the reader in the same predicament. A single third independent
+     element would ruin our proposed upper bound.
+02d  State the decisive difference early. A game reply can depend on
+     the move. Arithmetic coefficients must work at all primes together.
+
+03a  Define board size before counting. A size-31 board has 993 points.
+03b  Keep the clock running for only three more moves. The jump from
+     minutes to millennia is easier to feel than the raw product.
+03c  Keep the hypothetical rate fixed. This is a count for one local
+     choice. It says nothing about the time needed to prove Bloch–Kato.
+03d  Give both shortcuts immediately. Otherwise the clock leaves the
+     false impression that we paid either enumeration cost.
+
+I. The game
+
+04a  Separate the classical extremal question from our invented game.
+04b  Explain maximality with the 32 versus 17 contrast. Specify who
+     wants to delay, since winning alone does not prescribe a game length.
+04c  Turn the distinction into the reader’s first strategic question.
+
+05a  A concrete blocked point teaches the field arithmetic used again
+     on page 10. Keep the points at infinity in play from the start.
+05b  Let the reader win once before asking them to follow a strategy.
+05c  Explain why this example proves something about every opening.
+     The change of coordinates is the first real reduction.
+
+06a  Extend the triangle argument to frames. This earns the claim
+     about 852 billion openings made on page 3.
+06b  Say who chooses fifth and sixth. The reversal on page 7 depends
+     on which player needs one good move and which must cover all moves.
+06c  Name the regular pentad when it first helps the second player.
+     A fixed reply gets no extra copies.
+06d  Save the five labels for the return on page 15. Show why the
+     first player can impose the pentad regardless of the fourth move.
+
+07a  The 27 moves were only those on the conic. Name where the other
+     676 are so that readers can see the hole in the early argument.
+07b  Define a target by whose turn it is and who loses. This is the
+     main conceptual step in the game section.
+07c  State the reversal plainly. One odd board size defeats the guess.
+07d  Change the target size as well as the winner. 702 counts fifth
+     moves at size 29. 703 counts sixth moves at size 31.
+
+08a  Specify the reordered labels. Using page 6’s original ordering
+     gives (14,13), which would make the table impossible to reproduce.
+08b  Decode a single pair before explaining how to move a target.
+08c  Distinguish 840 possible frame choices per target from the number
+     retained. The 36 overlaps count once each in the total of 703.
+08d  Separate coverage from the still outstanding proof of target values.
+
+09a  Explain the recursion from a terminal loss up, in player language.
+09b  Connect the independent checker and its cost to the 23 positions.
+     The search records are unpublished. This is an account of the check.
+09c  Keep the intersection rule short. It shows what is repeated often
+     enough to justify searching for a different way to predict winners.
+
+10a  Give the starting sixth and all ten coordinates. No diagram is
+     needed to reconstruct the play.
+10b  One line explains why a move fails at 29. Passing one test at
+     31 is insufficient, hence the explicit mention of 119 more.
+10c  Separate a line of best play from the much stronger claim about
+     every seventh move after this particular sixth.
+
+11a  Supply all six points. Finite play is why being able to answer
+     forever wins for the second player.
+11b  The partner is legal before the move. Explain why it can cease
+     to be legal afterwards and why only two directions are dangerous.
+11c  Keep the two open questions distinct. Cooperation reaches 16.
+     Forcing entry and cooperating to reach 14 are separate problems.
+11d  Return to the experience of the search before changing subjects.
+     The analogy has motivated a question, not proved an implication.
+
+II. Bloch–Kato
+
+12a  Start with the curve and two familiar ways of studying it. The
+     reader needs a reason to compare analytic and algebraic quantities.
+12b  Introduce the fifth power through monomials for reuse on page 17.
+     State the prediction for this example before giving technical tests.
+12c  The coefficient prime varies while the curve stays put. Place the
+     paper reference here, where the published result ends.
+
+13a  Separate symmetry of the completed function from the derivative
+     bound for L. A double zero now has a concrete justification.
+13b  A plane inside a larger space explains why producing two classes
+     can never by itself exclude a third.
+13c  State which way the bound goes. Otherwise the move to a finite
+     field can look like an arbitrary change of problem.
+
+14a  Call the five elements visible. Calling them generators of the
+     dual would quietly assume away the unseen part.
+14b  Give both requirements before following just one. Even three
+     independent relations would leave the question about h.
+14c  Connect residues to factorization through principal ideals. This
+     supplies the reason unwanted primes keep appearing.
+14d  Return to the clock. The linear solve fixes residues. Integer
+     representatives still have to be chosen and their norms checked.
+14e  Show cancellation working once, at 13, before asking why it failed.
+14f  Translate full column rank into its consequence for this search.
+     It exhausts combinations of these inputs only.
+
+III. Both problems
+
+15a  Reuse the actual search decision from page 7. Specify a successful
+     target first and then look for inputs that can land there.
+15b  Define the torsion plane. Its directions recover the parameter
+     line of the conic at size 29, not the board of the counterexample.
+15c  Repeat the labels in order. This is stronger than noticing that
+     the number 29 occurs twice.
+
+16a  Explain why a torsion vector can label arithmetic data. Include
+     the determinant twist before specializing Frobenius.
+16b  The determinant condition removes the twist. No fixed direction
+     and prime cycle length explain the six rows.
+16c  Give the reader an invariant that identifies a row before using
+     it in a linear independence argument.
+
+17a  State what is summed and how a prime ideal’s exponent enters.
+17b  Return to the monomials of page 12. Only two coordinates survive.
+17c  Combine within each row first. The three-row minimum applies
+     only once some nonzero rows remain.
+17d  Give an actual vector and matrix so that the example can be
+     followed without the illustration.
+17e  The cube roots explain the cancellation. The reader should see
+     why the chosen scales matter as well as the directions.
+17f  Keep the scope to one type of outside prime. The two detectors
+     have a different action.
+
+18a  Identify the detector value before imposing the last condition.
+     This gives the reader something specific to lose.
+18b  Return to the same “you” who faced 703 choices on page 2.
+18c  Close the June story. The original guess fell, the prediction
+     problem survived.
+18d  Close the second story with the next concrete obstacle. The
+     local calculation supplies a search criterion, not a rank proof.
+
+Recommendation for layout
+
+Use this as the narration draft. Page 14 is the remaining pressure
+point. Give the five elements and the dimension count their own beat
+before showing the failed search. The same goes for page 17, where
+the reader should see why two rows fail before meeting W. Keep these
+steps visible in the figures when fitting the script to the guide.
