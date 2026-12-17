@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1806
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis go after s^6 t^2 prediction. Test weighted O'Keeffe family, then assess noise and graph transfer.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a28285-9496-75a0-802e-45efa706531f
+:ADDED: [2026-12-16 Wed 22:42]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 22:42]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1806 — Seven-cluster Kuramoto escape barrier near the sharp connectivity threshold
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28285-9496-75a0-802e-45eeb20617cb
+:ADDED: [2026-12-16 Wed 22:42]
+:END:
+
+Use O’Keeffe arXiv:2610.21271v2, Table II and Appendix A. Test the proposed s^6 t^2 escape law.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28285-9496-75a0-802e-45ed933c5cf0
+:ADDED: [2026-12-16 Wed 22:42]
+:END:
+
+Owned paths are notes/C1806/ and its CLI status link. Require a normalized potential, a uniform limit, matching unrestricted lower and upper paths, and explicit noise and graph scope.
+
+* TODO Seven-cluster Kuramoto escape barrier near the sharp connectivity threshold
+:PROPERTIES:
+:ID: org:01a28285-9496-75a0-802e-45ece34628b6
+:ADDED: [2026-12-16 Wed 22:42]
+:END:
+
+See [[file:2026-12-16-barrier.org][barrier derivation and scope]].

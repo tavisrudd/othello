@@ -1,0 +1,114 @@
+#+title: C1806 — Escape from the seven-cluster Kuramoto minimum
+#+date: 2026-12-16
+
+* Result and conventions
+
+Private analytic task record. Take the exact path-corrected family in
+[[https://arxiv.org/pdf/2610.21271v2][O’Keeffe, Beyond 11/16, v2]], Table II, §IV A and Appendix A,
+including its choice u=u13, κ=19/10, w=w*, q=q*−t, a=1/(7+q).
+The six halves have mass a and W has mass a(1+q). Use
+E = −Σ_{i<j} m_i m_j P_ij cos(θ_i−θ_j), modulo rotation.
+Start at the prescribed equilibrium. For a target take the infimum over
+continuous paths to it of the maximum increase in E above the start.
+
+As t→0+ with 0<s=o(t), both the barrier to *any strictly lower energy*
+and the barrier to *complete synchrony* are asymptotic to
+
+  a*² H s⁶ t²,     H = A B b / (32 ρ²),
+
+where ρ=1+q*, b=b33 at threshold, A and B are the t derivatives at
+zero of f+e and f−e respectively in Appendix A along the stated family.
+All are positive by (C3). The coefficient depends on the branch.
+This is an energy per squared population. No inference of a universal
+power of the connectivity deficit alone is justified.
+
+* Reduction
+
+Fix W. Write η for the three group rotations and r for the three
+plus-minus differences of the displacements (halves move by ±r_i/2).
+Use d=(η_A−η_B,η_B−η_C,η_C,−η_A) and put
+
+  d=(x+y+z, x−y−z, −x−y+z, −x+y−z).
+
+The exact link correction is jointly analytic near (s,t)=(0,0).
+Indeed the path incidence matrix in Lemma 3 on the sum-zero space
+has nonvanishing edge factors even there. Its residual starts at s²
+uniformly. Complete edges retain slack by (C4) where corrected.
+At s=0 and zero displacement the r Hessian is a² I from the three
+within-corner edges. Thus r=h(x,y,z) minimizes locally, analytically
+and uniformly by strict convexity. At s=0 each half has the same total
+links to each adjacent group as its partner. Consequently h vanishes
+identically then, even for nearby rigid rotations. Always h(0)=0,
+so Dh=O(s). Suppress the parameters and write U for the minimized
+energy increment. The full excess over U bounds |r−h|² from below by
+a fixed positive multiple throughout a fixed small neighbourhood.
+
+O’Keeffe's ordered Q is twice the Hessian form, so the Taylor term
+is Q/4. By (I4), (A2) and the path correction, the quadratic term in U is
+a²s² Qhat/2 + O(s³ |v|²), v=(x,y,z). Indeed the extra O(s²) links
+multiply O(s) cosines, and the breathing block is uniformly invertible.
+In the first three entries of d the columns are e1+e2, e1−e2, e3−e2
+in the paper's basis. Thus Qhat has pure coefficients
+2At+O(t²), 2Bt+O(t²), b+O(t), zero xy, and xz,yz coefficients O(t).
+The third column shift matters away from threshold.
+
+At s=0 the four neighbouring pairs each carry mass 2a²(1+q).
+Their increment is −2a²(1+q) Σ sin d_i. Since Σd_i³=24xyz,
+the cubic in U is 8a²(1+q)xyz + O(s |v|³). Higher terms are O(|v|⁴)
+uniformly by analyticity. These estimates include differentiated Taylor
+bounds through order two.
+
+Put L=s²√t, M=s²t, N=s³t, D=a*²N². Substitute
+
+  x=L X, y=L Y, z=M Z, r=h(v)+N R.
+
+On compact sets the full increment divided by D converges in C² to
+
+  F = A X² + B Y² + C Z² + J XYZ + |R|²/2,
+  C=b/2, J=8ρ.
+
+Indeed the quadratic errors are O(√t+s/t), the extra cubic O(s/√t),
+and fourth order O(s²). The breathing term follows by Taylor expansion
+at h. The condition s=o(t) controls the first error.
+
+* Matching bounds
+
+Let K=J²/(4C), W'=Z+JXY/(2C), P=A X²+B Y².
+Then F=P−K X²Y²+C W'²+|R|²/2, H=AB/K.
+Inside P≤2H the first two terms are at least P−P²/(4H)≥P/2.
+Close this cylinder by C W'²+|R|²/2≤2H. Its boundary costs at
+least H. Inside, the exact scaled energy is nonnegative for small
+parameters by compact convergence away from zero and uniform positive
+Hessian near the stationary origin. Every path to lower energy must
+cross this boundary, even if the path later leaves the coordinate chart.
+
+For the upper bound follow X=λ/√A, Y=λ/√B, W'=0, R=0.
+The limiting profile 2λ²−λ⁴/H peaks at H and falls below zero.
+The four choices of signs yield four index-one saddles nearby for the
+exact potential. In the completed coordinates the XY Hessian at each
+has zero diagonal and off-diagonal of magnitude 4√(AB), with the
+remaining block positive. C² convergence preserves these simple zeros
+of the gradient and their indices. No assertion of equal finite-s heights.
+
+To extend the ray beyond compact scaled sets put x=p/√A, y=p/√B,
+z=−J p²/(2C√(AB)s²), r=h. For T L≤p≤s², with T large fixed,
+divide U by a*² p⁴/s². The z² and xyz terms sum to −1/H+o(1).
+The other quadratic terms are O(T⁻²+√t/T+s/(t T²)),
+the cubic error O(s³/p), and the remainder O(s²).
+Thus this whole continuation costs negative energy relative to the start.
+At p=s² the direction is a fixed vector with xyz<0 after rescaling by s².
+Dilate it to small fixed radius δ. At radius l in [const·s²,δ] the
+quadratic divided by l³ is nonnegative and decreases as 1/l,
+the cubic divided by l³ is fixed and the residual is O(δ).
+The strict negative margin at the initial radius therefore persists.
+
+At radius δ join this direction to (1,1,−1)/√3 by a compact arc
+inside the same open octant. The negative cubic dominates uniformly
+for small fixed δ then small s,t. Return r to zero by convexity,
+since h=O(sδ) and the endpoint cost change is O(s²δ²).
+For x=y=θ, z=−θ the differences are (θ,θ,−3θ,θ).
+Continue to θ=π/2. At s=t=0 the increment is exactly
+−2a*²ρ(3 sin θ−sin 3θ)=−8a*²ρ sin³θ. Uniform negativity on
+this closed segment persists. Collapse the remaining O(s) offsets
+inside the strictly lower neighbourhood of synchrony. This proves
+both upper bounds in the full weighted phase space.
