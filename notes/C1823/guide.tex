@@ -35,12 +35,16 @@
  {\color{red}\ttfamily\sizeat{9}{11}\bfseries\underline{#2}}\else\mono{#2}\fi}}
 \newcommand{\sectionnav}[1]{\def\whichpart{#1}%
  \partlink{1}{I. THE GAME}\hspace{16pt}\partlink{2}{II. BLOCH-KATO}\hspace{16pt}\partlink{3}{III. BOTH PROBLEMS}}
+\newcommand{\sectionheading}[4]{\newpage\pdfbookmark[1]{#2}{section#1}%
+ \vspace*{\fill}{\color{blue}\ttfamily\sizeat{16}{20}#3}\hfill\argumentlabel{#4}\par\vspace{12pt}}
+\newcommand{\roadtitle}[1]{{\sizeat{26}{31}\raggedright #1\par}\vspace{24pt}}
+\newcommand{\resultrow}[3]{\nointerlineskip\hbox to \linewidth{%
+ \makebox[.23\linewidth][l]{\hyperlink{plate#1.2}{\mono{\ifnum#1<10 0\fi#1}\hspace{10pt}{\color{blue}\sizeat{18}{22}#2}}}%
+ \hfil\begin{minipage}[c]{.76\linewidth}\raggedright\sizeat{15}{19}#3\end{minipage}}\par\vspace{16pt}}
+\newcommand{\roadend}[2]{\vspace{3pt}{\sizeat{15}{19}\raggedright #2\par}\vfill\hr\vspace{10pt}\repo\hfill\sectionnav{#1}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
- \ifnum#1=1 \pdfbookmark[1]{I. The game}{section1}\fi
- \ifnum#1=8 \pdfbookmark[1]{II. Bloch-Kato}{section2}\fi
- \ifnum#1=10 \pdfbookmark[1]{III. Both problems}{section3}\fi
  \pdfbookmark[2]{#1. #2}{plate#1}%
- \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\hfill\sectionnav{\ifnum#1<8 1\else\ifnum#1<10 2\else 3\fi\fi}\par\vspace{8pt}
+ \mono{\ifnum#1<10 0\fi#1 / #2}\hfill\sectionnav{\ifnum#1<8 1\else\ifnum#1<10 2\else 3\fi\fi}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
@@ -109,7 +113,7 @@
 \end{scope}
 }
 \pdfbookmark[0]{Two hard problems, one pentad}{cover}
-\mono{VISUAL GUIDE / TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\par\vfill
+\mono{TWO MATHEMATICAL QUESTS}\hfill\sectionnav{0}\par\vfill
 \begin{minipage}{.466\linewidth}
 \raggedright
 {\sizeat{36}{40}Two hard problems,\\one pentad\par}
@@ -134,7 +138,15 @@
 \captionline{Working guide. The game results and the ongoing arithmetic search are unpublished. The linked paper establishes the rank at 7 and a lower bound at 29.}
 \end{minipage}
 \end{minipage}
-\vfill\repo\hfill\mono{A visual guide in twelve plates}
+\vfill\repo
+
+\sectionheading{1}{I. The game}{I / THE PROJECTIVE CAP GAME}{local argument}
+\roadtitle{We tried to find a reply for the second player.\\At order 31 we found a way to beat every reply.}
+\resultrow{1}{The bet}{Two players take turns choosing points, with no three on a line. The last move wins. At order 3 the second player can always finish a square. Would the second player win at every odd order?}
+\resultrow{2}{The escape}{After four moves we can always use the same coordinates. So the conjecture asks for a winning sixth move against \emph{every} fifth. We looked for a rule that would supply it.}
+\resultrow{3}{The reversal}{At 31 we tried a symmetric set of five points. All 27 replies on its conic failed. The second player could still leave the conic. We had to check 676 more replies before we knew we had a counterexample.}
+\resultrow{6}{The puzzle}{At 29 the second player really does win. We played the two games side by side to see where the same moves run into different lines.}
+\roadend{1}{The question changed. Once the conjecture fell, we wanted to know what makes a strategy work in one field and fail in another.}
 
 \plate{1}{NORMAL PLAY}{Two selected points close their entire line}
 {Take turns adding one point of $\mathrm{PG}(2,q)$ to a common set. Keep every triple noncollinear. The player who makes the last move wins.}
@@ -200,7 +212,7 @@ Any three legal opening points form a triangle, and all triangles are projective
 \gap
 Map the ordered frame to those two directions, $(0,0)$ and $(1,1)$. The fifth point must avoid rows and columns 0 and 1, and the diagonal. That leaves $(q-2)(q-3)$ cells.
 \gap
-The first player chooses the fifth. Which five-point set would be hardest to hand back?
+We wanted one rule for answering every fifth. To test it, we chose a five-point arc with many symmetries. A winning sixth would bring its whole orbit of winning replies with it.
 \end{panel}\hfill
 \begin{panel}
 \sub{Complete a regular pentad}{local argument}
@@ -236,7 +248,7 @@ Match its first four points to the actual opening in order. Play the image of it
 \end{fig}
 \captionline{The squares count target types. The computer certificate supplies a seventh move reaching one of them for every legal sixth.}
 \gap
-The conic has 32 points, five already taken. A conic-only argument would leave 676 ways for the second player to escape.
+The conic has 32 points, five already taken. Our first calculation ruled out the other 27. We still needed to answer every move off the conic. We reversed the search and looked for losing seven-point arcs that covered many sixths at once.
 \gap
 The full cover includes them all. Each sixth therefore gives the first player a winning move. The pentad loses for the second player.
 \end{panel}\hfill
@@ -323,7 +335,7 @@ Across all targets, 667 sixth points occur under one target and 36 under two. Th
 \end{fig}
 \captionline{\argumentlabel{illustration}\quad The tree shows two branches per universal step. Actual branching varies. Each ring must be a loss for the player now on turn.}
 \gap
-At 31 the verifier checks 1,837,579 eleven-point positions with multiplicity, evaluating the game from each to terminal play. Then every tenth has a winning response. Hence every recorded ninth leaves a loss. Repeat up to the seventh.
+We used a C++ search to choose replies and a separate Rust program to check them. At 31 the verifier checks 1,837,579 eleven-point positions with multiplicity, evaluating the game from each to terminal play. Then every tenth has a winning response. Hence every recorded ninth leaves a loss. Repeat up to the seventh.
 \gap
 An arc symmetry can transport an entire continuation. The verifier must still account for every legal opposing move.
 \end{panel}\hfill
@@ -390,7 +402,7 @@ A line of optimal play illustrates the outcome. A strategy must also handle devi
 \takeaway{With the winner hurrying and the loser delaying, the second player finishes on move 16 at 29 and the first on move 17 at 31.}
 
 \plate{7}{SYMMETRY AND ITS LIMITS}{A half-turn gives a strategy only after two lines close}
-{At order 61 take both coordinate directions and the affine points $(1,1),(18,17),(19,45),(2,29)$. The half-turn about $D=(10,23)$ preserves this six.}
+{We wanted a rule we could use on a larger board. Take the same six as on plate 6, now at order 61 with $\lambda=18$. Try answering every move by a half-turn about $D=(10,23)$.}
 \begin{panel}
 \sub{Locate every possible failure}{visual proof}
 \begin{fig}
@@ -406,7 +418,7 @@ A line of optimal play illustrates the outcome. A strategy must also handle devi
 \end{fig}
 \captionline{\argumentlabel{illustration}\quad An old swapped pair and a proposed pair lie on lines through $D$. The two selected points at infinity are omitted.}
 \gap
-The center lies on an old secant and the line at infinity is closed. Thus a legal point $P$ has a distinct, legal image before play. The reply fails only when their line contains an old point. A swapped old point brings along its partner, so that line was already blocked.
+The half-turn swaps $(1,1)$ with $(19,45)$ and $(18,17)$ with $(2,29)$. It fixes the two coordinate directions. The center lies on an old secant and the line at infinity is closed. Thus a legal point $P$ has a distinct, legal image before play. The reply fails only when their line contains an old point. A swapped old point brings along its partner, so that line was already blocked.
 \gap
 Only the two fixed directions remain. They obstruct the row and column through $D$. Once those lines have no legal points, every future reply restores symmetry.
 \end{panel}\hfill
@@ -429,8 +441,16 @@ After $k$ added pairs each line can lose at most $10k+4\binom{k}{2}$ of its 52 f
 \end{panel}
 \takeaway{Can four pairs close both lines at size 14? The displayed play misses by six. The existence question is open.}
 
+\sectionheading{2}{II. Bloch-Kato}{II / THE BLOCH--KATO RANK CONJECTURE}{local argument}
+\roadtitle{We found the two classes the conjecture predicts.\\How could we know we had found them all?}
+\resultrow{8}{The prediction}{For one elliptic curve, a zero of order two in an $L$-function predicts a space of dimension two. The prediction should hold whichever prime we use to measure the dimension.}
+\resultrow{8}{The evidence}{Two geometric constructions gave us independent classes. With 7-adic coefficients we could also exclude a third. With 29-adic coefficients the same two classes survived, but our argument excluding a third did not carry over.}
+\resultrow{9}{The obstacle}{We tried to bound the space by finding relations among prime ideals. We could arrange the behaviour we wanted at a chosen prime. The same construction introduced unwanted factors elsewhere.}
+\resultrow{9}{The turn}{We made those factors much smaller. Still, no nonzero combination of the 550 inputs we retained cancelled them all. We began asking which factors could cancel each other by symmetry.}
+\roadend{2}{Here 29 is the coefficient prime. In the game it was the size of a field of play. The reason to connect the two problems is a specific action on five points.}
+
 \plate{8}{THE RANK PREDICTION}{A double zero predicts a two-dimensional Selmer group}
-{Change problems. Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. The new question concerns its symmetric fifth power.}
+{Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. The new question concerns its symmetric fifth power.}
 \begin{panel}
 \sub{Count vanishing derivatives}{from the paper}
 \begin{fig}
@@ -469,8 +489,8 @@ The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes
 \end{panel}
 \takeaway{The equality is proved at 7. At 29 we have a rank-two summand. The missing step is the upper bound.}
 
-\plate{9}{THE ARITHMETIC SEARCH}{Two detections leave room for an invisible class}
-{Here is one research route to the upper bound. Reduce modulo 29 with the local conditions inherited from the 29-adic problem.}
+\plate{9}{THE ARITHMETIC SEARCH}{The two known classes give a lower bound. We need an upper bound.}
+{Here is one research route to the upper bound. The dimension after reduction modulo 29 bounds the 29-adic dimension from above.}
 \begin{panel}
 \sub{Measure the missing dimension}{local argument}
 \begin{fig}
@@ -488,7 +508,7 @@ The Selmer space $H^1_f(\mathbf Q,V_\ell)$ consists of global cohomology classes
 \gap
 A ray class group remembers ideal classes together with prescribed local congruences. Here a quotient of it encodes the residual conditions. The five columns span an image of dimension $5-r$. Its cokernel has dimension $h$.
 \gap
-The two known classes pair independently with the detectors at 71 and 971. Their existence forces $r\le3$. A bound of two on $\dim S$ would suffice for the rational rank bound.
+At 71 and 971 we can measure the two known classes independently. These two tests, our \emph{detectors}, already account for two dimensions. To finish by this route we must remove the other three visible dimensions and rule out any unseen ones.
 \end{panel}\hfill
 \begin{panel}
 \sub{Why a short input can still fail}{exact example}
@@ -503,14 +523,22 @@ The two known classes pair independently with the detectors at 71 and 971. Their
 \captionline{Unpublished finite searches. Each bar summarizes 28 inputs with the same linear scale. The divisor measures an obstruction to these inputs, not a count of distinct primes.}
 \gap
 Take a field element that is a unit at 29. Record its prime valuations in blocks, one per rational prime, before imposing principal relations. Project each block by the quintic test on plates 10--11 where applicable. Stack the outside blocks into one column per input.\gap
-If all outside blocks cancel, the resulting principal relation equates the local unit coordinates with the two detector terms. A nonzero row then counts toward $r$.
+If all outside blocks cancel, the resulting principal relation equates the local unit coordinates with the two detector terms. Each independent relation raises $r$ by one.
 \gap
-The searches shortened the norms and forced shared factors. Yet the 550 retained columns were independent away from the detectors. No nonzero combination of that sample survives.
+We made 28 inputs share a prime above 13 with valuation one. Taking ratios cancelled that prime. Others survived. The 550 outside columns remained independent, so their kernel was zero.
 \end{panel}
 \takeaway{The pentad gives an exact cancellation test at one kind of outside prime.}
 
+\sectionheading{3}{III. Both problems}{III / BOTH PROBLEMS, ONE PENTAD}{local argument}
+\roadtitle{We recognized the same five-cycle in the prime data.\\Could we use it to make unwanted terms disappear?}
+\resultrow{2}{Recall the game}{At order 29 we labelled five points on a conic by $\infty,0,1,6,7$. The map $t\mapsto7/(7-t)$ cycles through them. It lets us transport a reply along the orbit.}
+\resultrow{10}{Change objects}{Now take the 30 directions in the elliptic curve's 29-torsion plane. At certain primes Frobenius generates that same rotation in suitable coordinates. The 30 directions fall into six pentads.}
+\resultrow{11}{Keep the scale}{In the game a direction is enough. In the arithmetic, rescaling a vector changes its contribution by a fifth power. We exhibit three vectors whose contributions cancel exactly.}
+\resultrow{12}{Test the limit}{That calculation settles one prime at a time. The global problem asks for a single combination that works simultaneously at all unwanted primes and still registers where we need it.}
+\roadend{3}{In the game we could choose a different answer for each move. In the arithmetic we must use the same coefficients everywhere.}
+
 \plate{10}{THE COMMON GEOMETRY}{Frobenius partitions the 30 directions into six regular pentads}
-{The same $\mathbf P^1(\F_{29})$ now parametrizes directions of torsion vectors. Each row below is a copy of the pentad on plate 2.}
+{Go back to the conic parameters on plate 2. Now use the same projective line for torsion directions. Each row below is a copy of the pentad on plate 2.}
 \begin{panel}
 \sub{From a prime to a five-cycle}{local argument}
 \begin{fig}
@@ -554,7 +582,7 @@ Its fractional linear action is exactly the rotation on plate 2. Over the quadra
 \takeaway{The six pentads are the six fibres on rational directions of the map $[x:y]\mapsto[x^5:y^5]$ in eigen-coordinates.}
 
 \plate{11}{A LOCAL CANCELLATION}{Any two pentads are independent. Three can cancel.}
-{At this order-five prime the local test evaluates binary quintics. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
+{For Frobenius of order five we test binary quintics. Write $\Phi(v)(f)=\sum_{j=0}^4 f(A^j v)$ for the contribution of one vector orbit.}
 \begin{panel}
 \sub{Keep the invariant monomials}{visual proof}
 \begin{fig}
@@ -624,7 +652,7 @@ For the next search, seek another input touching $r$. Its other contributions mu
 \gap
 The universal game conjecture fell because \emph{one} order sufficed. Within that order, the proof had to cover \emph{every} sixth move. Twenty-three target types did the job.
 \gap
-At 29 the arithmetic question is still open. The pentad explains exactly how to cancel one type of prime contribution. A global relation has to do it everywhere with the same coefficients.
+We came back to the pentad because smaller inputs alone had failed. Now we can ask for three specific contributions that cancel at a chosen prime. Can we arrange that cancellation without introducing another surviving row?
 \end{panel}
-\takeaway{The counterexample is complete. The arithmetic gain is a local cancellation rule and a sharper test for the next search.}
+\takeaway{One pentad settled the game conjecture. It gives us a way to attack the rank question, which remains open at 29.}
 \end{document}

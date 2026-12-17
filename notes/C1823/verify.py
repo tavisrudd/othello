@@ -34,21 +34,26 @@ for row in rows.split(","):
 assert len(points) == 30
 print("six five-cycles exhaust the projective line")
 pdf = pymupdf.open(sys.argv[1])
-assert len(pdf) == 13
-assert [item[2] for item in pdf.get_toc() if item[0] != 2] == list(range(1, 14))
+assert len(pdf) == 16
+assert [item[2] for item in pdf.get_toc() ] == list(range(1, 17))
 assert pdf.metadata["author"] == "Tavis Rudd"
 assert pdf.metadata["title"] == "Two hard problems, one pentad: The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
 assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
-    ("I. The game",2), ("II. Bloch-Kato",9), ("III. Both problems",11)]
+    ("I. The game",2), ("II. Bloch-Kato",10), ("III. Both problems",13)]
+plates = [2,3,4,5,6,7,8,10,11,13,14,15]
+sections = {1:[1,2,3,6], 9:[8,8,9,9], 12:[2,10,11,12]}
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
-    assert {link.get("page") for link in page.get_links() if "page" in link} == {1,8,10}, page.get_links()
+    assert {link.get("page") for link in page.get_links() if "page" in link} == {1,9,12} | {plates[i-1] for i in sections.get(n, [])}, n
     expected = {"https://github.com/tavisrudd/sym5-fano-selmer"}
-    if n == 8:
+    if n == 10:
         expected.add("https://doi.org/10.5281/zenodo.24802771")
     assert links == expected
     text = page.get_text()
-    assert (f"VISUAL GUIDE / {n:02d} /" in text and f"{n}/12" in text) if n else "twelve plates" in text
+    assert "VISUAL GUIDE /" not in text and "twelve plates" not in text
+    if n in plates:
+        i = plates.index(n)+1
+        assert f"{i:02d} /" in text and f"{i}/12" in text
 print("PDF dimensions, language, title, byline, 12 plate numbers and destinations OK")

@@ -54,3 +54,14 @@ on every sheet target plates 1, 8 and 10. Verified all 39 targets
 and the outline. Inspected changed regions in colour and grayscale
 and compared unchanged interiors to the earlier renders. Updated
 the Downloads copy after the byte comparison passed.
+
+Narrative revision requested by Tavis. Used the sectionheading
+and resultrow pattern from visual_proof/guide.tex in the Downloads
+archive one-arithmetic-many-languages-paired.zip, compared with
+the published summary PDF. Added three linked narrative openings
+before plates 1, 8 and 10 without renumbering the plates. Threaded
+the change of strategy through both searches. Removed the cover
+count and generic header prefix. Verified the 16-sheet outline,
+links, table, rebuild, headers and changed regions in colour and
+grayscale. Pixel comparison against the reviewed copy checked
+unchanged regions. Updated Downloads.
