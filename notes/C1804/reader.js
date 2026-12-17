@@ -223,8 +223,20 @@ function show(which){
   const record=$('record').querySelector('div');
   record.replaceChildren();
   for(const [heading,text] of Object.entries(claim.record)){
-    record.append(element('small',heading),element('p',text));
+    const paragraph=element('p','');
+    for(const part of text){
+      if(typeof part==='string'){paragraph.append(part);continue}
+      const [kind,value]=part;
+      if(kind==='math')paragraph.append('\\('+value+'\\)');
+      else{
+        const snippet=element('code','');
+        renderLean(snippet,value);
+        paragraph.append(snippet);
+      }
+    }
+    record.append(element('small',heading),paragraph);
   }
+  window.renderMathInElement?.(record,{throwOnError:false});
   $('return').href=url(chapter);
   $('indexLink').href=url('node/'+key);
   $('text').replaceChildren();

@@ -14,6 +14,10 @@ onload=async()=>{
    const chapter=k.slice(4);
    await goto(chapter);
    test(!q('#title-'+chapter).hidden,'chapter');
+   q('#record').open=true;
+   test(all('#record code').length>=4&&all('#record .katex').length>10,'inline snippets');
+   if(chapter==='bridge')test(all('#record code .lean-name').some(n=>n.textContent==='cutDiagonalMatrix'),'definitions');
+   else test(!!q('#record code a[href$="/groundState_onCircle"]'),'claim link');
    test(!q('.katex-error')&&all('#text .katex').length>=2,'math');
    test(d.documentElement.scrollWidth<=width,'width '+width);
    if(chapter==='graph'){

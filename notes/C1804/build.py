@@ -25,6 +25,8 @@ names = {d['name'] for claim in claims.values() for d in claim['declarations']}
 for key, claim in claims.items():
     assert nodes[key]['coverage'] == claim['coverage']
     assert nodes[key]['page'] == {'thm:graph':7,'thm:bridge':8}[key]
+    claim['record'] = {key: list(highlight.inline(text, names))
+                       for key, text in claim['record'].items()}
     for decl in claim['declarations']:
         for field in ('signature', 'proof'):
             decl[field] = highlight.tokens(decl[field], decl['name'], names)
