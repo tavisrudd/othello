@@ -18,7 +18,7 @@
 \maketitle
 \begin{abstract}
 How high must the energy rise before a stable nonsynchronous state can reach synchrony?
-For O'Keeffe's weighted seven-cluster family we prove an asymptotic formula for the least such rise. If $s$ is the angular splitting and $t$ the shortfall in the crossed-link density from its critical value, the barrier has order $s^6(s+t)^2$. At $t=0$ it vanishes to eighth order in $s$. Three collective rotations give a limiting potential whose critical level is a Cayley cubic. A path through one of its four saddles attains the leading cost all the way to synchrony.
+For O'Keeffe's weighted seven-cluster family we prove an asymptotic formula for the least such rise. If $s$ is the angular splitting and $t$ the shortfall in the baseline crossed-link density from its critical value, the barrier has order $s^6(s+t)^2$. At $t=0$ it vanishes to eighth order in $s$. Three collective rotations give a limiting potential whose critical level is a Cayley cubic. A path through one of its four saddles attains the leading cost all the way to synchrony.
 \end{abstract}
 
 \section{How deep is the minimum?}
@@ -58,7 +58,7 @@ The theorem concerns this weighted branch. At $t=0$ the actual minimum degree st
 
 \section{The branch and the two stiffnesses}\label{sec:branch}
 
-Here are the data needed to reproduce the calculation. Put $\rho=1+q$, $a=1/(7+q)$ and use a star for evaluation at $q=q_*$. Following \cite[Eq.~(10)]{OK}, take the solution $0.650<q_*<0.651$, $1.398<\omega<1.399$ of
+The two pairs $(A,A_1)$ and $(B,B_1)$ measure how the two soft rotations stiffen with $t$ and $s$. The third rotation has coefficient $C_0$, and $J$ measures its cubic coupling to the other two. Put $\rho=1+q$, $a=1/(7+q)$ and use a star for evaluation at $q=q_*$. Following \cite[Eq.~(10)]{OK}, take the solution $0.650<q_*<0.651$, $1.398<\omega<1.399$ of
 \[
  \omega^2=\frac{q_*^2+6q_*+1}{(1+q_*)^2},\qquad
  4(1-q_*^2)\omega=2q_*^2\omega^2+(3q_*-1)(q_*+1).
@@ -151,7 +151,7 @@ The result is $A_1 x^2+B_1 y^2$ after the Taylor factor $1/2$ cancels the factor
 \begin{proof}[Proof of Theorem~\ref{thm:barrier}]
 Put $\tau=s+t$, $a_x=At+A_1s$ and $a_y=Bt+B_1s$. Both are comparable to $\tau$. In the square limit each adjacent pair of corners carries mass $2a^2\rho$. Its energy change is $-2a^2\rho\sin d_k$. Since $\sum d_k=0$ and $\sum d_k^3=24xyz$, the cubic in $L$ at the endpoint is $a_*^2Jxyz$. Combining this with the Hessian calculation gives
 \begin{align}
- L/a_*^2={}&s^2(a_xx^2+a_yy^2+C_0z^2)+Jxyz+\mathcal E,\label{eq:expand}\\
+ L/a_*^2={}&s^2(a_x x^2+a_y y^2+C_0z^2)+Jxyz+\mathcal E,\label{eq:expand}\\
  |\mathcal E|\ \le{}& c\left[s^2\{\tau^2(x^2+y^2)+\tau |z||\xi|\}
                     +\tau|\xi|^3+|\xi|^4\right].\nonumber
 \end{align}
@@ -205,7 +205,7 @@ Set $R=0$. Completing the square gives
  1-F=(1-u^2)(1-v^2)-(w+uv)^2
  =\det\begin{pmatrix}1&u&v\\u&1&-w\\v&-w&1\end{pmatrix}.
 \]
-The component of $F<1$ containing zero consists precisely of positive definite matrices in this display. Positive definiteness persists until the determinant vanishes, and the positive definite set is convex. Its projection is the open unit square. The boundary lies on the classical Cayley cubic \cite{PSW}. The four sign triples with $uvw=-1$ are its nodes. At $(-1,-1,-1)$ the Hessian of $F$ has eigenvalues $-2,4,4$. Changing two signs preserves the potential. Thus the four limiting saddles persist by $C^2$ convergence, without any assertion that their heights coincide at finite splitting.
+The component of $F<1$ containing zero consists precisely of positive definite matrices in this display. Positive definiteness persists until the determinant vanishes, and the positive definite set is convex. Its projection is the open square $(-1,1)^2$. The boundary lies on the classical Cayley cubic \cite{PSW}. The four sign triples with $uvw=-1$ are its nodes. At $(-1,-1,-1)$ the Hessian of $F$ has eigenvalues $-2,4,4$. Changing two signs preserves the potential. Thus the four limiting saddles persist by $C^2$ convergence, without any assertion that their heights coincide at finite splitting.
 
 One can see the four points inside the Segre cubic as well \cite{Huy}. Form $d$ as in Section~\ref{sec:branch} with $(u,v,w)$ in place of $(x,y,z)$. With homogenizing variable $h_0$ set
 \[
@@ -215,7 +215,7 @@ This parametrizes the linear space $\sum Y_i=0$, $Y_5=Y_6$ bijectively. Since $\
 \[
  \sum Y_i^3=12\bigl(h_0^3-h_0(u^2+v^2+w^2)-2uvw\bigr).
 \]
-At $h_0=1$ the critical surface is exactly this section of the six-observation zero-skewness cubic \cite{skew}. Each saddle gives a permutation of $(-3,1,1,1)$ for $d$. The resulting four sign partitions are precisely the rows on which columns five and six agree in the binary-state array of \cite[Eq.~(7)]{noise}. The correspondence concerns the limiting energy surface. It identifies the four routes through the square by the position of the one gap that turns back three times as far as the other three advance.
+At $h_0=1$ the critical surface is exactly this section of the six-observation zero-skewness cubic \cite{skew}. Each saddle gives a permutation of $(-3,1,1,1)$ for $d$. The resulting four sign partitions are precisely the rows on which columns five and six agree in the binary-state array of \cite[Eq.~(7)]{noise}. This correspondence concerns the limiting energy surface. The ratio $3:1$ describes the rescaled coordinates here and the chosen outer ray in Section~\ref{sec:pass}. At the physical saddles $z$ is smaller than $x,y$ by a factor of order $\sqrt\tau$.
 
 \input{disclosure}
 \begin{thebibliography}{9}
@@ -226,7 +226,7 @@ Dense networks that do not synchronize and sparse ones that do,
 \href{https://arxiv.org/abs/2610.21271v2}{arXiv:2610.21271v2} (2026).
 \bibitem{sharp} K. P. O'Keeffe, The critical connectivity of Kuramoto networks is $0.6929077\ldots$,
 \href{https://arxiv.org/abs/2612.25900}{arXiv:2612.25900} (2026).
-\bibitem{PSW} D. Plaumann, R. Sinn and J. Wesner, Families of faces and the normal cycle of a convex semi-algebraic set,
+\bibitem{PSW} D. Plaumann, R. Sinn and J. L. Wesner, Families of faces and the normal cycle of a convex semi-algebraic set,
 \href{https://arxiv.org/abs/2104.13306v1}{arXiv:2104.13306v1} (2021), Example 2.8.
 \bibitem{Huy} D. Huybrechts, \emph{The Geometry of Cubic Hypersurfaces},
 \href{https://www.math.uni-bonn.de/people/huybrech/Notes.pdf}{lecture notes}, PDF pp.~80 and 257.

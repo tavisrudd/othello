@@ -1,0 +1,15 @@
+Resource type   Preprint
+Title           The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators
+Creator         Rudd, Tavis
+Language        English
+License         Creative Commons Attribution 4.0 International
+Keywords        Kuramoto model, synchronization, energy barrier, Cayley cubic, metastability
+Version         1
+Description
+
+How high must the energy rise before a stable nonsynchronous state can reach synchrony? For O’Keeffe’s weighted seven-cluster family we prove an asymptotic formula for the least such rise. If s is the angular splitting and t the shortfall in the baseline crossed-link density from its critical value, the barrier has order s⁶(s+t)². At t = 0 it vanishes to eighth order in s. Three collective rotations give a limiting potential whose critical level is a Cayley cubic. A path through one of its four saddles attains the leading cost all the way to synchrony.
+
+Cites arXiv:2610.21271v2 and arXiv:2612.25900.
+Related work by the author   10.5281/zenodo.24986562 and 10.5281/zenodo.25111167
+
+Use the actual public release date. Deposit the two PDFs and the source archive only. Keep this worksheet and the correspondence private.

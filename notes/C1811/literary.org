@@ -1,0 +1,110 @@
+#+title: Cold literary referee report on kuramoto-split-square-barrier
+
+* Summary and contribution, inferred before calibration
+
+A reader studying stability in coupled oscillator networks knows that the split
+square can be a strict minimum. How expensive is it to leave, and will the
+same expenditure suffice to get all the way to synchrony? Theorem 1 answers
+both questions with one leading equivalent. Its product of two small
+stiffness factors gives eighth-order decay at the endpoint. The surprising
+move is to let a third, stiffer rotation respond. The cubic interaction then
+buys a negative quartic along the diagonal. A compact region protects the
+minimum against shortcuts in all six variables. A continuation of the
+diagonal gives a route out to a full quarter turn.
+
+* Source and limits of this read
+
+I read main.tex including the bibliography and inspected the six pages of
+main.pdf at reduced scale for layout in notes/C1811/kuramoto-split-square-barrier
+at dcebbcd4679b5f5e790defa404c5bb5fef53fd1e. This includes the branch
+correction, stiffness derivative, local barrier, continuation and final
+geometric interpretation. I assumed the stated mathematics provisionally.
+I did not verify external references, priority or proof arithmetic. The
+charter, earlier reviews, venue, exemplars and evidence map were withheld
+or unavailable. Audience calibration against them is N/A. Model identity
+unverified. The assigning session should attach the run record.
+
+* Significance and scope
+
+The equality to leading order of the two costs is what would keep me
+reading. Local stability data alone give little reason to expect that the
+rest of the journey costs nothing extra at leading order. The title suits
+the dynamics reader, who can follow the proof with multivariable calculus
+and local asymptotics. The result concerns continuous paths in the weighted
+seven-phase branch as s and the nonnegative shortfall jointly tend to
+zero. Actual minimum degree, stochastic times and equal finite-splitting
+saddle heights are carefully distinguished. The algebraic geometry is a
+bonus accessible through a determinant.
+
+* Correctness and major comment
+
+1. Moderate, §4 last two sentences, p. 5. The reader has just seen an
+   actual path of phase differences proportional to (1,1,-3,1). It is
+   tempting to read the final sentence as saying that all four physical
+   saddles have this gap ratio. Here d was formed anew from (u,v,w).
+   In §3 the physical z scale divided by the x scale is sqrt(a_x/C_0),
+   tending to zero. Even the limiting saddle (1,1,-1) in scaled coordinates
+   therefore cannot directly supply that physical ratio near the pass.
+   Reserve the ratio explicitly for the normalized picture and the later
+   equal-magnitude ray in §3. Identify the gap position as the label that
+   carries over. If four complete physical continuations are intended,
+   indicate where the other three are justified. The risk of expanding this
+   point is to promise a stronger theorem than the single upper path needs.
+   I see no resulting objection to the stated leading equivalent.
+
+* Exposition and organization
+
+The opening hands the reader a square to perturb. The theorem comes early,
+then the square completion tells us exactly what work the proof owes.
+Attention falters at the list of constants before the modes acquire names,
+and again when the binary array enters in the final lines. Page 3 keeps the
+longest calculation together. Page 4 starts the theorem proof cleanly.
+The break across pp. 4–5 after “at cost” is a small interruption.
+
+Scores use 5 for substantial friction, 7 for good specialist writing, 9 for
+exceptional work and 10 for a rare benchmark.
+
+| Dimension | Score | Evidence |
+|-----------+-------+----------|
+| Structure | 8 | The theorem precedes the branch details. The final geometric section stands apart. |
+| Spine | 9 | Each stage of §3 answers a specific remaining escape question. |
+| Clarity | 8 | The compact region is transparent. The constants require looking ahead. |
+| Elegance | 9 | One square completion gives both the lower bound and a path. |
+| Precision of expression | 7 | Strong scope control, with a change of gap coordinates at the close. |
+| Surprise and delight | 9 | A stiffer mode enables escape. The triple-angle identity finishes it. |
+| Rhythm | 8 | Short physical instructions alternate with displays. §2 briefly stalls. |
+| Economy | 8 | Five pages of argument. The last external array comparison asks a lot in one sentence. |
+
+* Minor comments in priority order
+
+1. §2, p. 2, Constants. Before the reader sees x,y,z, the seven constants
+   have little individual meaning. Replace the generic sentence announcing
+   the data with a short indication of which pairs measure the two soft
+   stiffnesses and which terms govern the third rotation and cubic. Keep
+   the formulas together to avoid a second lookup.
+2. §4, p. 5. Give the gap permutation immediately after the nodes, ahead
+   of the Segre interpretation. Consider putting the binary array comparison
+   in a footnote. A dynamics reader can then see what the four signs mean
+   before encountering a second paper's indexing. Keep the explicit map
+   for readers interested in the connection.
+3. §4, p. 5. Give the projection as (u,v) in (-1,1)^2. “Open unit square”
+   invites a different side length. This is a low-risk substitution.
+4. Abstract, p. 1. Tie q to the zero-splitting crossed-link density. The
+   entries at positive splitting already vary at first order, material when
+   t is comparable to s. A short qualifier suffices without the branch data.
+
+* Passages to protect and opening architecture
+
+Protect “Rotate one group a little”, the invitation to let the third
+rotation adjust, and the final sine-cubed identity. Each lets the reader
+perform the essential calculation before reading another explanation.
+Keep the opening paragraph's order of square, single rotation, cancellation,
+simultaneous rotations and cubic. Let the next paragraph introduce the split
+minimum and the cost question as it does now. No extra roadmap is needed.
+
+* Editorial recommendation
+
+Minor revision. The proof already has an unusually clear narrative and the
+scope is proportionate to the evidence presented. I would clarify the two
+uses of gap coordinates before publication. The remaining changes are local
+improvements, with no case for a general rewrite.

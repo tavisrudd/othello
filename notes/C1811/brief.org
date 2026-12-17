@@ -89,3 +89,53 @@ The workflow, template and five role files come from Tavis's
 `62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
 Their editorial stages complement `papers/style-guide.md`. Existing mandatory
 blocks and mathematical, evidence and release requirements remain in force.
+
+* Guide plan for dcebbcd46
+Input, visible operation, conclusion, next move and source
+1. Four groups split to seven. Quarter turns kill curvature. Count
+   small scales from the Hessian in sec:branch using O'Keeffe App A.
+2. Multiply the scales to get D. Complete the square in sec:pass.
+3. Inscribe the pass circle through four corners. Follow the diagonal
+   to attain the cost. Cite the full tube and error argument in sec:pass.
+4. Mark the four signs and 3+3 partitions. Section sec:cayley identifies
+   the singular points. How does an actual path leave the chart?
+5. Bend three gaps, unwind one and read the sine identity in sec:pass.
+   Apply thm:barrier at the endpoint.
+
+* Review disposition and sign-off
+Frozen manuscript dcebbcd46. Independent fresh journal reports in
+[[file:referee.org][mathematical report]] and [[file:literary.org][literary report]]. Session metadata agent_path
+and turn_context.model verified in local JSONL run records for both.
+- Mathematical gpt-6.3-astra 01a28291-ea56-7d71-b99c-60cbe80e885d.
+- Literary gpt-6.3-astra 01a28291-fde1-7f93-bd55-4e1d0ad6ae7d.
+Both recommended minor revisions. Both identified the intended reader
+and the two-target theorem. Calibrated follow-ups on the same threads
+confirmed fixes, with no new cold credit. C1809 found the symmetry
+defect before freezing. The technical correction is in dcebbcd46.
+- R1 sec:cayley, substantive. The 3:1 pattern concerns scaled variables.
+  Separated physical scales and outer ray. R2 minor, wrote (-1,1)^2.
+- L1 abstract, qualified baseline density. L2 introduced coefficients by
+  role before formulas. Retained the short binary-array observation in
+  place as it answers the section question. No substantial reorganization.
+- G1 plates 2–4, added limiting scale, disk inequality and gradient
+  argument after the literary reader reconstructed the minimax step.
+- C1810 bounded comparison only. No firstness claim. Cited classical
+  antecedents. TSS 1906.10627 Fig 1 and discussion of degeneracy,
+  OK v2 Eq 7, Table II and Appendix A, sharp paper opening, Huybrechts
+  and PSW per C1810. No claim to have replayed imported certificates.
+- Source and PDFs in kuramoto-split-square-barrier/. Both PDFs six
+  pages. Inspected all printed pages, guide in colour and grayscale.
+  Ten panel labels pass check_labels.py. White Atlas cover and five
+  plates with private preprint footer. No live link invented. Local
+  accordion via visual_accordion.convert, relative links, count and
+  idempotence checked. Public Pages, browser checks, registry, export,
+  mirror and tag remain outside the private preparation gate.
+- TeX Live full 2025, Poppler 26.09.0. Clean update and check compare
+  PDFs and six PNGs. No missing glyphs or overflows. Abstract, metadata
+  and README aligned. Disclosure, license and byline from skewness-k3.
+  Author checks and release decision remain Tavis's.
+* Mystery ledger — ej + tt
+The apparent 3:1 motion at the saddle is explained by unequal scales.
+The path symmetry needed only to second order is settled by exchanging
+both halves at every split corner. Priority outside C1810 remains open.
+No additional mystery within this editorial task.

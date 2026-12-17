@@ -1,0 +1,12 @@
+Subject: Four ways out of the Kuramoto square
+
+Dear Professor Strogatz,
+
+Your post about the critical connectivity made me wonder how deep the last nonsynchronous wells are. For O’Keeffe’s weighted seven-cluster construction, I get the same leading energy cost for reaching any lower energy and for going all the way to synchrony. At the critical baseline link parameter, the barrier falls as the eighth power of the angular splitting.
+
+The part I thought you might enjoy is on plate 3. Let a third rotation adjust and a circle gives the lower bound. A diagonal through a corner attains it. The four passes also turn up as four nodes of the Segre cubic I’d been studying in connection with sample skewness.
+
+I’ve attached the short note and visual guide. Do you know of an earlier calculation of this barrier?
+
+Best,
+Tavis Rudd

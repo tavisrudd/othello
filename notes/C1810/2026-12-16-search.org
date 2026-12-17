@@ -88,3 +88,8 @@ failure for promoted works.
 - T3 web (18) "Cayley cubic" escape "potential" saddles Hamiltonian xyz
 
 Run 01a2828d-d7d6-7fe3-9d15-460ba151940d, gpt-6.3-astra (session metadata and turn_context).
+
+* Mystery ledger — ej + tt
+Equal-coordinate geometry and the determinant surface have prior sources.
+The unresolved question is earlier work on the actual weighted family
+barrier. Forward-citation closure would be needed for stronger language.

@@ -1,0 +1,105 @@
+#+title: Cold mathematical referee report — kuramoto-split-square-barrier
+
+* Source and coverage
+I read main.tex and disclosure.tex in notes/C1811/kuramoto-split-square-barrier
+at dcebbcd4679b5f5e790defa404c5bb5fef53fd1e. I spot-checked page divisions
+in the local six-page main.pdf by text extraction. The PDF was outside the
+commit. I received no venue, charter, evidence map or prior reports. This
+is an independent first reading. Model and run identity are unverified here.
+
+* Summary and contribution
+The title and opening square example address readers of coupled oscillator
+dynamics. The abstract asks how much energy a continuous route from a
+stable split state to synchrony must gain. Theorem 1 distinguishes escaping
+to any lower energy from reaching the synchronized state. It gives both
+the same asymptotic cost, including its coefficient, uniformly as the
+splitting and crossed-link shortfall approach zero from the stated side.
+The first display following the theorem gives the key insight. Allowing a
+third angle to relax creates a negative quartic interaction between the
+two soft rotations. Section 1 also sets the limits clearly. These are
+seven weighted phases, path heights, and a particular approach to the
+endpoint. Section 2 specifies the actual family.
+
+* Significance and scope
+A vanishing local stiffness alone gives neither the depth nor the
+destination of an escape. The strongest contribution is the control of
+both quantities on the same scale even at zero shortfall, where the next
+stiffness coefficient matters. The argument is useful as a short specialist
+paper. The Cayley surface illuminates the four limiting passes. The Segre
+comparison is an ancillary observation. The paper makes no general claim
+about escape in graph realizations, noisy dynamics or equal finite saddle
+heights.
+
+* Correctness and evidence
+I find the theorem convincing for the displayed data. My checks were
+analytic. No certificate or numerical search is needed.
+
+1. The path spans the seven vertices and each adjustable sine tends to a
+   unit in absolute value. The order-zero row balances follow from the
+   equal neighbouring weights. At first order the two A rows use the
+   corrections of opposite sign 2 on AW, and the B rows use g+j=2ω.
+   Reflection and total balance finish the check. Thus the analytic
+   correction argument works with the stated path. In particular the
+   symmetry used at second order need only preserve its support and the
+   even forcing, as the text says.
+2. I checked the oriented sine convention and the reduced form. On AB
+   the order-two coefficient of the block sum of weighted cosines is
+   (ω−1)g+(ω+1)j=U₀. The uniform thinning drops out of this sum.
+   The cross terms from the half differences give −2ζ·b. Minimization
+   therefore subtracts |b|² before the energy factor 1/2. As a check on
+   the endpoint, the first diagonal coefficient minus the second is
+   2[2ρ²−(1−q)²−ω²ρ²], which vanishes by the first defining equation.
+   The other equation then kills the second coefficient. Differentiating
+   with respect to shortfall reverses the q derivative. The p₂ cancellation
+   is justified and inserting b at z=0 gives the displayed splitting
+   coefficients, including the factor 4 multiplying Vβ.
+3. The six-dimensional chart includes all relative phases. The largest
+   scaled rotation on compact sets is O(s²√τ), while the third is
+   O(s²τ). The mixed quadratic error and the perturbed cubic are both
+   O(√τ) after division by D. Analytic Taylor expansion supports the
+   derivative bounds. The stationary origin and positive limiting Hessian
+   supply the local sign that uniform convergence alone would miss.
+   Compactness of the P,Q region then blocks every lower-energy path.
+4. The continuation to λ=τ^(−1/2) keeps the third angle at most comparable
+   to the first two. There Dλ⁴ is comparable to s⁶, so the negative margin
+   survives division by the cube of the radius. The radial argument uses
+   the positive exact quadratic form. The interpolation stays away from
+   the coordinate planes, and the final trigonometric identity gives a
+   fixed margin up to coincident centres. Positive adjacent weights make
+   synchrony strictly lower, closing the comparison of targets.
+5. The determinant, Hessian signs and homogeneous cubic identity check
+   directly. The saddle persistence is local and follows from
+   nondegeneracy. I did not independently compare the cited papers,
+   including the branch identification, sharp threshold, ordered-sum
+   convention or binary array. These attributions and external priority
+   remain unverified. The internal argument can be checked directly from
+   the given family without assuming a global connectivity theorem.
+
+* Exposition and organization
+The square completion before the technical calculation gives readers a
+reason to track all three modes. The split between the compact chart and
+the continuation is particularly effective. Keeping the projective
+geometry after the proof prevents a secondary observation from obscuring
+the dynamical result.
+
+* Major comments
+No blocking or substantive mathematical finding.
+
+* Minor comments
+1. M1, Section 4, last sentence. The one reversed gap of triple magnitude
+   describes d(u,v,w). The phrase about routes through the square also
+   invites a physical interpretation at the pass. For (1,1,−1) the
+   physical ratio z/x is −√(a_x/C₀) to leading order, tending to zero,
+   while the normalized ratio is −1. This makes a difference to readers
+   trying to locate the pass in oscillator phases. Specify that the gap
+   description uses rescaled coordinates. The exact physical triple
+   ratio in Section 3 occurs on the chosen outer ray after interpolation.
+2. M2, Section 4, projection of the positive definite set. The projection
+   is (−1,1)², with w=−uv providing a lift of each point. Give the
+   intervals in place of “open unit square” to fix the scale and centre.
+
+* Editorial recommendation
+Minor revision. The argument establishes a precise and interesting
+barrier law for this family and follows the descent far enough to justify
+the synchronization claim. Both requested clarifications are local to the
+geometric interpretation and leave Theorem 1 intact.
