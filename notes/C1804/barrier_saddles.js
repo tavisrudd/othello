@@ -59,8 +59,8 @@ function barrierSaddles(host,annotate=()=>{}) {
       <circle cx="${x}" cy="${y}" r="13" fill="${Y[i]>0?rust:blue}"/>
       <text x="${x}" y="${y+6}" fill="var(--paper)">${i+1}</text>`).join('');
     host.querySelector('[data-values]').innerHTML = `
-      <text x="87" y="192">(u, v, w) = ${tuple([u,v,w])}</text>
-      <text x="270" y="192">+ solid · − dashed</text>
+      <text x="10" y="192" style="text-anchor:start">(u, v, w) = ${tuple([u,v,w])}</text>
+      <text x="350" y="192" style="text-anchor:end">+ solid · − dashed</text>
       <path d="M8 203H352" stroke="var(--rule)"/>
       <text x="20" y="224" font-style="italic">d</text>
       <text x="20" y="248" font-style="italic">Y</text>

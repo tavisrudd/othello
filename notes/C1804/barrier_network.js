@@ -2,7 +2,7 @@
 function createGuide($,element,jump,root){
   const model=$('model'),text=$('text');
   let scene, identify;
-  const scope={split:'sec:branch',pass:'sec:pass',sync:'sec:pass',cayley:'sec:cayley'};
+  const scope={split:'sec:branch',pass:'sec:pass',sync:'sec:pass',orbit:'sec:skewness',cayley:'sec:cayley'};
   const tex={τ:'\\tau','h₀':'h_0',ω:'\\omega',λ:'\\lambda',θ:'\\theta',ρ:'\\rho_*'};
   // Only annotate literal labels in this illustration. SVG redraws replace
   // the label nodes, so attach the bindings again on each slider change.
@@ -18,7 +18,7 @@ function createGuide($,element,jump,root){
     for(const n of labels){
       const svg=n.parentElement.matches('text'), pieces=[];
       let end=0;
-      for(const m of n.data.matchAll(/(?<![A-Za-z])(?:h₀|[ABCWstuvwxyzYdωθλρτ])(?![A-Za-z])/g)){
+      for(const m of n.data.matchAll(/(?<![A-Za-z])(?:h₀|[ABCWbstuvwxyzYdωθλρτ])(?![A-Za-z])/g)){
         const symbol=svg?document.createElementNS(n.parentElement.namespaceURI,'tspan'):document.createElement('span');
         const form=scene==='cayley'&&m[0]==='d'?'\\widetilde d':tex[m[0]]||m[0];
         if(!identify(symbol,form,scope[scene]))continue;

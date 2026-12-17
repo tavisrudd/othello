@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="barrier.css"></head>
 <body>
 <header><div class="bar"><a class="brand" href="../math-papers-summary/">Hard Problems<span>Hidden Structure</span></a>
-<nav><a href="#split">Split square</a><a href="#pass">Barrier</a><a href="#sync">Synchrony</a><a href="#cayley">Saddles</a></nav>
+<nav><a href="#split">Split square</a><a href="#pass">Barrier</a><a href="#sync">Synchrony</a><a href="#cayley">Saddles</a><a href="#orbit">Orbit</a></nav>
 <button id="theme">◐ Carbon</button></div></header>
 <main>
 <div class="eyebrow">Kuramoto oscillators · Private figure study</div>
@@ -60,6 +60,18 @@
 <a href="../math-papers-summary/paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/read/">Ten oscillators →</a> ·
 <a href="../math-papers-summary/paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/">Sample skewness →</a></div>
 <figure class="plate" id="saddles"></figure></section>
+<section id="orbit">
+<div class="text"><div class="tag">05 · What skewness measures</div>
+<h2>Does the orbit follow the escape path?</h2>
+<p>In the unsplit square, hold W fixed and compare two ways to move the other three corners. Both take <i>x</i> = <i>y</i> = <i>b</i>. The straight path sets <i>z</i> = −<i>b</i>, the direction of most negative skewness.</p>
+<p>The oscillator equations give a different curve. On this orbit, cos <i>z</i> = cos² <i>b</i>. Near departure, <i>z</i> changes √2 times as fast as <i>b</i>. At a quarter-turn the two paths meet at synchrony.</p>
+<p>Time along the orbit is uneven. Near zero the speed grows like <i>b</i>², so halving a small starting displacement roughly doubles the time to reach a fixed angle. This describes one orbit. Random starts are a separate question.</p>
+<a href="main.pdf#page=@page(sec:skewness)">The invariant curve and the escape time · §5 ↗</a></div>
+<figure class="plate"><div class="label">Two routes to synchrony <i>unsplit square</i></div>
+<svg viewBox="0 0 410 315" id="routes" role="img" aria-label="Four clocks compare the actual orbit to the straight escape path. Their ratios z over b start at minus root two and minus one and converge to minus one."></svg>
+<label><span>Angle <i>b</i></span> <input id="angle" type="range" min="0" max="90" value="48"><output id="bval"></output></label>
+<figcaption id="ratio" aria-live="polite"></figcaption></figure>
+</section>
 </main>
 <script src="barrier_saddles.js"></script><script src="barrier.js"></script>
 <script src="../math-papers-summary/site.js"></script>

@@ -158,6 +158,8 @@ def article(dest):
         html = html.replace(token,block)
     html = html.replace('<h4 id="part:continuation"', '<h4 data-for="part:continuation" id="part:continuation"')
     html = html.replace('<p>'+SEGRE, '<p id="part:segre">'+SEGRE)
+    # Braces keep the edge index a single TeX atom when the reader tags it.
+    html = html.replace(r'\sum_e', r'\sum_{e}')
     for key in index:
         assert html.count(f'id="{key}"')==1,key
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in

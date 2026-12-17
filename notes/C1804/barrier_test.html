@@ -29,6 +29,8 @@ for(const width of [1680,1360,390]){
       await pause();await pause();await pause();
       const el=q('#model '+selector);
       check(el?.hasAttribute('data-symbol'),'missing '+selector);
+      el.scrollIntoView({block:'center',behavior:'instant'});
+      await pause();
       el.dispatchEvent(new w.PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));
       await pause();await pause();
       check(!q('#peek').hidden && !q('#peek .katex-error'),'hover '+selector);
@@ -41,7 +43,7 @@ for(const width of [1680,1360,390]){
     check(q('#cost').innerText.includes("−0.563"),"free");
     await pause();await pause();
     await hover('#well tspan[data-symbol]');
-    for(const [id,selector] of [['sec:branch','#phases tspan[data-symbol]'],['part:continuation','label [data-symbol]'],['sec:cayley','[data-values] [data-symbol]']]){
+    for(const [id,selector] of [['sec:branch','#phases tspan[data-symbol]'],['part:continuation','label [data-symbol]'],['sec:skewness','#routes tspan[data-symbol]'],['sec:cayley','[data-values] [data-symbol]']]){
       w.location.hash=id;await pause();await pause();
       const slider=q('#model input');
       if(slider)slider.dispatchEvent(new w.Event('input'));
@@ -58,11 +60,20 @@ for(const width of [1680,1360,390]){
   const loaded=new Promise(r=>frame.onload=r);
   frame.src=base+'proof/#sec:branch';await loaded;await pause();
   const get=s=>frame.contentDocument.querySelector(s);
-  for(const [id,sel] of [['sec:branch','#s'],['part:continuation','#theta'],['thm:barrier','#lambda'],['sec:cayley','g[role=button]']]){
+  for(const [id,sel] of [['sec:branch','#s'],['part:continuation','#theta'],['thm:barrier','#lambda'],['sec:skewness','#angle'],['sec:cayley','g[role=button]']]){
     get('.chapters a[href$="#'+id+'"]').click();await pause();
     const item=get(sel);check(item,id);
     if(item.tagName==='INPUT'){item.value=item.max;item.dispatchEvent(new Event('input'));check(get('output').value,'slider')}
-    else{item.dispatchEvent(new MouseEvent('click',{bubbles:true}));check(item.getAttribute('aria-pressed')==='true','saddle')}
+    else{
+      const svg=item.ownerSVGElement;
+      for(const corner of svg.querySelectorAll('g[role=button]')){
+        corner.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        check(corner.getAttribute('aria-pressed')==='true','saddle');
+        const [tuple,legend]=[...svg.querySelectorAll('[data-values]>text')].map(t=>t.getBBox());
+        check(tuple.x>=5 && tuple.x+tuple.width+5<legend.x &&
+              legend.x+legend.width<=svg.viewBox.baseVal.width-5,'saddle labels '+width);
+      }
+    }
     check(frame.contentDocument.body.scrollWidth<=width,'proof '+id+width);
   }
 }

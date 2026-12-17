@@ -50,8 +50,8 @@ SOURCES = {
             'Their nearest-neighbour ring calculation identifies saddles between twists. The strict bound on twist excludes a quarter turn on four sites.'),
     'LZ': ('Lepsveridze and Zhang · decreasing the energy', 'Lemma 11',
            'On the unsplit square, opposite rotations of two adjacent groups lower the energy.'),
-    'product': ('O’Keeffe · the three-sine product', 'Equations (6)–(8), Figure 4 and Section IV',
-                'O’Keeffe gives the exact product and its four cubic minimizing directions on the sphere. Section 4 relates these directions to the four passes in the limiting split model.'),
+    'product': ('O’Keeffe · the three-sine product', 'Equations (6)–(8), Figures 4–5 and Section IV',
+                'O’Keeffe gives the exact product and its four cubic minimizing directions on the sphere. Section 4 relates these directions to the four passes in the limiting split model. Figure 5 measures displacement across an incoming orbit, whereas Section 5 here varies the initial position along one orbit.'),
     'PSW': ('Plaumann, Sinn and Wesner · the Cayley cubic', 'Example 2.8',
             'The determinant of the three-by-three matrix places the boundary of the positive definite region on the Cayley cubic.'),
     'Huy': ('Huybrechts · the Segre cubic', 'PDF pages 80 and 257',
@@ -70,7 +70,7 @@ USES = {
 }
 CONTEXT = {
     'sec:barrier': ['thm:barrier', 'part:earlier'],
-    'sec:branch': ['part:constants', 'part:rotations', 'part:stiffness'],
+    'sec:branch': ['part:rotations', 'part:constants', 'part:stiffness'],
     'sec:cayley': ['part:sign', 'part:passes', 'part:surface', 'part:segre', 'part:conference'],
     'part:sign': ['part:rotations'],
     'part:passes': ['part:sign', 'part:lower', 'part:path'],
@@ -136,7 +136,7 @@ def extract(article):
             nodes[key]['sources'] = list(dict.fromkeys(re.findall(r'href="#(bib-[^"]+)"', body)))
     assert nodes['thm:barrier']['sources'] == ['bib-OK']
     assert nodes['part:continuation']['sources'] == ['bib-sharp']
-    assert nodes['part:orbit']['sources'] == ['bib-TSS']
+    assert nodes['part:orbit']['sources'] == ['bib-TSS', 'bib-product']
     assert nodes['part:sign']['sources'] == nodes['part:passes']['sources'] == ['bib-product']
     assert {k for n in nodes.values() for k in n['sources']} == set(entries)
     assert all(k in nodes for n in nodes.values() for k in n['uses']+n['context'])

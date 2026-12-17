@@ -18,6 +18,8 @@ inventory = inspect(files)
 if inventory['errors']:
     raise SystemExit(inventory['errors'][:4])
 pages = {x['label']:x['page'] for x in inventory['landmarks'] if 'label' in x}
+pages['sec:skewness'] = next(x['page'] for x in inventory['landmarks']
+                             if x['kind']=='section' and x['title'].endswith(' What skewness measures'))
 html = re.sub(r'@page\(([^)]+)\)',lambda m:str(pages[m[1]]),(here/'barrier.html').read_text())
 if files != snapshot():
     raise SystemExit('Draft changed during inspection')

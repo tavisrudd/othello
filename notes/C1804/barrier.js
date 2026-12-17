@@ -80,5 +80,35 @@ function mountBarrier(host,scene,annotate=()=>{}) {
       annotate();
     };
     el('theta').oninput=redraw; redraw();
+  } else if(scene==='orbit'){
+    const z=b=>-Math.acos(cos(b)**2);
+    const ratio=b=>b===0?-sqrt(2):z(b)/b;
+    const X=b=>64+310*b/(PI/2),Y=r=>165+245*(-1-r);
+    const redraw=()=>{
+      const b=el('angle').value*PI/180;
+      el('bval').value=el('angle').value+'°';
+      // With W fixed, invert the four successive differences at x=y=b.
+      const angles=c=>[c,PI/2-2*b,PI-2*b+c,3*PI/2];
+      let g='';
+      angles(z(b)).forEach((a,i)=>{
+        const x=55+i*100;
+        g+=circle(x,40,33,muted)+vector(x,40,30,a,blue)+vector(x,40,30,angles(-b)[i],rust,true)
+          +label(x,96,'ABCW'[i]);
+      });
+      g+=dot(84,121,blue)+label(114,126,'Orbit',blue)
+        +circle(212,121,4,rust)+label(272,126,'Straight path',rust)
+        +line(64,151,64,283)+label(32,147,'z / b')+label(36,170,'−1')+label(36,Y(-sqrt(2))+5,'−√2')
+        +line(64,165,374,165,rust,2)+line(64,283,374,283)
+        +curve(t=>[X(t*PI/2),Y(ratio(t*PI/2))],blue,2.5)
+        +line(X(b),153,X(b),283,muted,1,'4 4')
+        +dot(X(b),Y(ratio(b)),blue,6)+circle(X(b),165,4,rust,'var(--paper)')
+        +label(64,305,'0°')+label(219,305,'45°')+label(374,305,'90°');
+      el('routes').innerHTML=g;
+      el('ratio').textContent=b===0?'At departure the limiting ratios are −√2 and −1.':
+        b===PI/2?'All four arrows coincide. Both ratios are −1.':
+        'Orbit   z / b = −'+(-ratio(b)).toFixed(3)+'   ·   Straight path   z / b = −1. The arrows at B and W agree throughout.';
+      annotate();
+    };
+    el('angle').oninput=redraw; redraw();
   }
 }
