@@ -1,0 +1,35 @@
+#+title: C1827 — transversal-survival and cubic-stabilization-m1 applications
+#+date: 2026-12-17
+
+Presentation approval and prior editorial dispositions carry forward from
+[[file:index.org][C1827]] against 621d72fd7. The two guides retain their audience, proof
+sequence, body questions, figures and five plates each. No manuscript,
+mandatory text or mathematical claims changed. No new referee review.
+
+- =transversal-survival= 79c2d5b51. The title names the path and code class.
+  The first plate tests the two surviving terms of a minimum logical Pauli.
+  Plate 02 distinguishes continuous paths at large distance from finite
+  updates. Plate 03 optimizes worst-case survival. Plates 04 and 05
+  distinguish simultaneous subspace loss from the comparison for a
+  fixed encoded qubit. Retained the working-note designation.
+  Ran =make -C papers/transversal-survival guide-update guide-check=.
+- =cubic-stabilization-m1= 76d2f7c20. The cover includes recovery because
+  plate 05 treats very general sources subject to a period hypothesis.
+  Plates 01–03 restrict exact level two to the indicated smooth family,
+  give the generic-fibre argument and count classes after one stabilization.
+  Plate 04 switches to the separate zero-cycle example.
+  Copied =afterwards/guide.tex= and its sibling =supplement.mk= from
+  =notes/main/visual-guide-sources/cubic-stabilization-m1/= into a temporary
+  tree preserving their relative paths. With PIN set to
+  =github:NixOS/nixpkgs/624af665418d3c65d544145b4d34ad696439570e=,
+  ran =nix shell "$PIN#texliveFull" "$PIN#poppler-utils" --command make -C afterwards -f ../supplement.mk update check=.
+  Compared the copied PDF and six PNGs byte for byte with that build.
+  Only the already public PDF and PNG paths and the README title were
+  updated under papers. Source stays private. Sibling guides unaffected.
+
+Both pinned rebuilds matched. Inspected all 12 pages in colour and
+grayscale. Compared extracted body text and PDF links with baseline,
+checked English metadata, titles, author, footer, page order, counts,
+and ran =visual_accordion.py= on both READMEs and =check_labels.py=
+on these two PDFs (20 panels). Local authority checks only. Mirror,
+summary and publication checks remain with the owning session.
