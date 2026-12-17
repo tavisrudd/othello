@@ -447,6 +447,12 @@ function openMenu(){
   if(selected)menu.scrollTop=selected.offsetTop-menu.clientHeight/3;
 }
 for(const heading of headings){
+  const anchor=jump(heading.id,'');
+  anchor.className='permalink';
+  anchor.title='Permalink to '+heading.textContent;
+  anchor.setAttribute('aria-label',anchor.title);
+  anchor.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>';
+  heading.prepend(anchor);
   const link=jump(heading.id,heading.id==='paper-start'?'Title & abstract':heading.textContent);
   link.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -633,6 +639,10 @@ function binding(e){
   if(!link.hash||link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   const id=link.hash.slice(1);
+  if(link.classList.contains('permalink')){
+    visit(()=>jumpPaper(id));
+    return;
+  }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
     ['graph','bridge'].includes(id)?'visual':link.closest('.statement h3')?(claims[id]?'visual':'links'):'ref';
   visit(()=>targetPane(type).navigateLink(link));

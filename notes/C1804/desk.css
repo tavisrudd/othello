@@ -81,7 +81,7 @@
 .book #reader #leanIndex label{border:none;padding:0}
 .book #reader .controls button{min-height:40px}
 .book #reader .controls{gap:.45em}
-#companion:not([data-pane=visual]) .spread,#companion:not([data-pane=lean]) #formal,
+#companion:not([data-pane=visual]) #reader .spread,#companion:not([data-pane=lean]) #formal,
 #companion:not([data-pane=links]) #compScroll #connections,#companion:not([data-pane=ref]) #citation,
 #companion[data-pane=ref] #reader{display:none}
 #citation{margin-top:.45em;overflow-wrap:anywhere}
@@ -243,3 +243,9 @@ html:has(.book){overflow:hidden}
 #connections .proofgrid>div:has(>#query){display:flex;flex-wrap:wrap;align-items:center;column-gap:.8em;min-width:0}
 #companion #reader #query{flex:1 1 11em;min-width:0}
 #connections #nodes{flex:0 0 100%;min-width:0}
+
+#paperText :is(h1,h2){position:relative}
+#paperText .permalink{position:absolute;right:100%;width:clamp(18px,2vw,32px);height:1.15em;display:grid;align-items:center;opacity:0}
+#paperText .permalink svg{width:78%;max-width:22px}
+#paperText :is(h1,h2):hover .permalink,#paperText .permalink:focus-visible{opacity:1}
+@media(hover:none){#paperText .permalink{opacity:.65}}
