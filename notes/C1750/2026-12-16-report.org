@@ -1,0 +1,176 @@
+#+title: C1750 · Composing the direct order and discrete quotient arguments in sym5-fano-selmer
+#+date: 2026-12-16
+
+* Decision
+
+The five children support two conditional deductions and two separate
+comparisons. See [[file:../../papers/sym5-fano-selmer/lean/verification/README.md][the reader guide]] and the elaborated types at b1892d3ce.
+The manuscript statuses remain unchanged. The five reader views
+show a fragment for =thm:selmer-basis= and absent coverage for
+=thm:sha-seven=, =lem:elliptic-image-29=, =prop:integral-reciprocity=
+and =thm:analytic-order=. No TeX, pin, mirror, release or gate changes.
+
+* At seven
+
+=SevenComparison.basis_and_quotient= combines sections/05-integral-basis.tex
+lines 3–14 with sections/06d-leading-term.tex lines 19–64.
+The integral lattice T, discrete S and rational map r have separate
+types. A single witness of =indexData= supplies the index relation,
+valuation bound and separating intervals for both arguments. The
+unit map u and two-form map f live in the same residual space V.
+The rows at 23 and 97 and the injection of the reduction of T into
+the kernel produce the specified basis and rational dimension two.
+
+=LatticeImage.coordinates= base changes that basis, proves the
+projection onto (ℚ₇/ℤ₇)² surjective and identifies its kernel
+coordinatewise. Exactness for r then yields an additive equivalence
+for its range. This discharges the image hypothesis of [[file:../C1753/index.org][C1753]].
+The discrete comparison and local conditions inject S[7] into
+the same kernel. The image exhausts S and the quotient is trivial.
+
+Remaining arithmetic includes construction and membership of the
+two classes, finite freeness, identification of the scalar extension
+and kernel, the global and local comparisons including the saturated
+ordinary lattice, Kummer injection, row evaluations, unit logs,
+index and analytic estimates. The two residual injections need no
+commuting square for the dimension arguments.
+
+* At 29
+
+- [[file:../C1754/index.org][C1754]] supplies the check of the marked target value 3 at 71.
+  =DetectorDepth.full= uses that value as a cohomological test input.
+  By degree four its class survives restriction. Injectivity and
+  compatibility with 29ⁿ then yield exact order 29ⁿ⁺¹ at level n+1.
+  This is the last assertion of the elliptic image lemma under those
+  comparisons, sections/06b-packet-comparison.tex lines 24–53.
+- =DirectOrder.order_two= takes the nonvanishing comparison and the
+  production implication. Given full order and a nonzero automorphic
+  value, production supplies P, a, h and =GraphProjection.inputs=.
+  The exponents precede n, which precedes the place and descent data.
+  At m = en the boundary estimate and descent give [[file:../C1751/index.org][C1751]] the
+  inputs to extend the functional. The pushout rule for an arbitrary
+  functional now yields the coordinate πʰP times a unit together
+  with the local conditions. See sections/06c-coordinate.tex lines
+  4–92 and sections/06c-integral-reciprocity.tex lines 14–27.
+- [[file:../C1752/index.org][C1752]] supplies the independent local laws implication, contradiction,
+  rational factor isolation and analytic order deduction. The
+  exceptional exponent is uniform. The character may depend on the
+  produced class. The base-change zero alone would leave four
+  candidate factors. The three twist intervals exclude the other
+  factors. Reflection and the second derivative enclosure determine
+  the exact order, sections/06-analytic-order.tex lines 335–379.
+
+The formal production hypothesis takes full order as a premise.
+The common arithmetic interpretation of the detector, primitive
+places and local pairing remains to be supplied. In particular,
+the formal deduction does not identify the original global class
+with the graph pairing via geometry. Required inputs include the
+elliptic image and irreducibility, invariant vanishing, compatible
+coefficient inclusions, place selection, level and trace lattice
+comparisons, separation, Hecke quotient and boundary calculations,
+period valuation, global graph pushout, unramified and crystalline
+conditions, local duality, exceptional bounds and global reciprocity.
+The comparison of automorphic values, Artin identity, analytic
+functions and symmetry, twist enclosures, derivative bounds, ball
+arithmetic and error estimates also remain external. No private
+upper certificate from C1737 is used.
+
+* Independent branches
+
+The mod-29 pair gives conditional saturation with an unrestricted
+complement. The direct proof uses one original class. B22's second
+enumeration of the first surface at 971 remains open. [[file:../C1757/index.org][C1757]] instead
+treats a corrected class for quadratic transfer at degree 58,
+sections/06f-transfer.tex lines 67–76. It still needs the compact
+lattice, reduction and residual invariant comparisons. Replacing
+four by 58 would kill the residual test. None of these arguments
+uses the discrete quotient at seven to deduce analytic order.
+
+* Review and validation
+
+Fresh directed journal-style source review at e32689d7e by verified
+gpt-6.3-astra thread 01a280f5-2717-7892-b35c-c623aa7030f8,
+turn 01a280f5-2831-7d22-aae6-7105c8de7e9d. Accepted as conditional
+auxiliaries. No circularity or quantifier defect found. The review
+asked for the production and pairing comparison to remain explicit
+and for the two uses of saturation and the transfer degree to be
+distinguished. The reader guide records each point.
+
+The first aggregate elaborated, but two printed types contained
+ellipses. Grouped the index bounds in a named predicate and moved
+the independent reflection argument earlier. Same reviewer rechecked
+both changes and the guide at b1892d3ce in turn
+01a280f8-4be8-78d0-87e5-54c9f8d6563e. No outstanding comments.
+Both reads were source-only. No whole-paper or diverse-model claim.
+
+| step | commit | guarded run suffix |
+|------+--------+--------------------|
+| LatticeImage | 86bd70474 | 20261216-221453-1e23d488 |
+| SevenComparison | 1f40887f4 | 20261216-221730-ab939105 |
+| GraphProjection | 1dc171400 | 20261216-221828-0cf17b3b |
+| DirectOrder before depth | d332d648b | 20261216-221900-486054bb |
+| DetectorDepth | a33778718 | 20261216-221939-e24f5429 |
+| DirectOrder with depth | e32689d7e | 20261216-222009-efa714e9 |
+| initial aggregate | before signature adjustment | 20261216-222255-6681b50b |
+| adjusted leaves and aggregate | b1892d3ce | 20261216-222612-9122f561 |
+
+A concurrent portfolio commit a33778718 picked up the staged
+Arithmetic/DetectorDepth.lean. Verified the file matched the tested
+source and preserved history. All 212 previous elaborated types and
+axiom lists matched exactly. Seven new auxiliary entries have
+digests and label-specific explanations. Of 219 declarations, 24 use
+no axioms, four only propext, 36 propext and Quot.sound, and 155
+also Classical.choice. No temporary axiom was needed.
+
+* Clean replay and current manuscript
+
+Run 20261216-222801-2448a56d failed during remote Git transfer
+before elaboration. For 20261217-003209-e7061b55, extracted a fresh
+git archive of b1892d3ce:papers/sym5-fano-selmer and made fresh Git
+clones of the nine dependency repositories from the earlier ffcbddc59
+replay. Checked exact manifest equality and each pinned revision,
+retained the manifest URLs, used no hardlinks and verified there
+were no dependency build directories in the clones.
+
+Guarded replay passed with lean/scripts/lean-build-queue.py build
+using --lean-root on the extracted lean directory, --cores 20-23
+--profile single --threads 1 --foreground 45 --quiet-wait 240
+--error-lines 8 --cache-mode require and the two targets
+PaperInterface and Verification.AxiomAudit under
+TavisRudd.Papers.Sym5FanoSelmer. The Mathlib cache and aggregate
+gate passed. The only warning observed was the earlier unused section
+variable in Arithmetic/Truncation.lean line 31.
+
+=make formal formal-audit AXIOM_LOG=<audit stdout.log>= passed in
+the clean archive and again on the current claim map after the
+concurrent f6346cf04 manuscript update. The 50 Lean sources were
+unchanged. Drift tests, 219 terminals and 62 manuscript claims
+passed. The concurrent generalization of quadratic transfer to varying
+ℓ makes the degree-58 discussion above specific to ℓ = 29.
+See sections/06f-transfer.tex lines 84–94 in the revised version.
+The directed review covered the earlier snapshot.
+
+* Mystery ledger
+
+Post-replay ej + tt pass.
+
+- Could the dimension argument silently identify two unrelated
+  reductions? No. One kernel bound suffices for two injections.
+  The exact kernel of r supplies the separate integral-to-discrete
+  comparison. This resolves the apparent need for an extra square.
+- Does exact order of the class alone produce the places? No.
+  A useful next step within this paper is to separate primitive
+  place selection from the per-place boundary and pushout arguments
+  in the production implication. The Frobenius comparison, trace
+  lattices and local arithmetic still need proofs.
+- Does the graph assumption already prescribe the answer? Its
+  universal pushout rule accepts any functional. It is the boundary
+  estimate and the extension lemma that select the required value.
+  No assumption of a nonzero target coordinate is used.
+- The difference between four and 58 is explained by invertibility
+  modulo 29. At general ℓ the same obstruction occurs for degree 2ℓ.
+  The variable-prime transfer lies outside this reviewed deduction.
+  No incidental discovery-track entry arose.
+
+Next in the cross-paper sequence are [[file:../C1736/index.org][C1736]] (already active)
+and the independent [[file:../C1758/index.org][C1758]] in sym5-fano-family.

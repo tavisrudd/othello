@@ -225,6 +225,7 @@
 - [2026-12-16 Wed 16:21] [[file:../C1801/index.org][C1801]] — Audit fixed-field saturation, sign slices and the order-thirteen transfer route
 - [2026-12-16 Wed 16:32] [[file:../C1802/index.org][C1802]] — Check variable transfer imports and unify the numerical range with the case at 29
 - [2026-12-16 Wed 17:21] [[file:../C1803/index.org][C1803]] — Integrate variable-prime transfer and fixed-field vanishing in two verified local releases
+- [2026-12-16 Wed 17:41] [[file:../C1750/index.org][C1750]] — Composed the conditional basis and quotient at seven and direct order at 29. Clean replay and 219-terminal audit passed. Arithmetic comparisons remain open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1750
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -22,6 +22,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-16 Wed 15:11]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 17:41]
+  Note: Composed the conditional basis and quotient at seven and direct order at 29. Clean replay and 219-terminal audit passed. Arithmetic comparisons remain open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -46,10 +50,15 @@ and [[file:../C1747/2026-12-16-priorities.org][December comparison]]. Independen
 
 Own notes/C1750 and papers/sym5-fano-selmer/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
 
-* TODO Lean epic for the direct order-two argument and discrete quotient in sym5-fano-selmer
+* DONE Lean epic for the direct order-two argument and discrete quotient in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27ff6-6013-75bb-90ae-203859eabe1b
 :ADDED: [2026-12-16 Wed 10:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 17:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
@@ -71,7 +80,7 @@ Only the five Selmer cards gate this group. Serialize builds.
   B22's missing independent recount of A at 971.
 - [X] [[file:../C1753/index.org][C1753]] Fastest independent finish. Combine the kernel bound
   and seven-divisibility for the discrete seven-primary quotient.
-- [ ] Compose matching terminals on the same data. List remaining
+- [X] Compose matching terminals on the same data. List remaining
   geometry, local conditions, level and lattice comparisons, periods,
   analytic estimates and computational inputs. Neither private C1737
   nor a result over the base-change field supplies the rational factor.
@@ -80,27 +89,27 @@ Only the five Selmer cards gate this group. Serialize builds.
 
 Verification checklist
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
 
 Related priorities outside this group's dependencies
@@ -110,3 +119,5 @@ Related priorities outside this group's dependencies
    thm:central-proportion. A zero product alone cannot select a factor.
 2. See [[file:../C1765/index.org][C1765]] for the separate five-paper Lean cluster,
    [[file:../complete-ports/sequence.org][its priority order]] and [[file:../C1765/2026-12-16-report.org][the comparison of verified results]].
+
+[[file:2026-12-16-report.org][Compositions, remaining hypotheses and clean replay]].
