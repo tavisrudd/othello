@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>Recovery reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/exact-compositional-transfer-of-bounded-linear-recovery/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+for(const width of [1440,375]){
+  const [w,d,q,all]=await load('read/#thm:main',width);
+  check(all('button[data-pane]').map(b=>b.dataset.pane).join(',')==='links,notation,ref,lean,visual','pane order');
+  const extra=q('.extraPane');
+  if(width===1440){
+    check(q('#companion').dataset.pane==='links'&&extra?.shadowRoot.querySelector('#companion').dataset.pane==='notation','desktop panes');
+    check(Math.abs(extra?.offsetHeight/(q('#sidebar').clientHeight-11)-.2)<.01,'notation height');
+    extra?.shadowRoot.querySelector('.closePane').click();
+  }else check(!extra,'single mobile pane');
+  q('button[data-pane=visual]').click();
+  const {claims,nodes,profile}=JSON.parse(q('#sources').textContent);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===33&&all('#paperText .written').length===32,'paper blocks');
+  check(!q('.katex-error'),'paper math');
+  // Unsupported commands may render as red text inside an otherwise valid formula.
+  check(!q('#paperText .katex-html [style*="color: rgb(204, 0, 0)"]')&&
+    !all('#paperText .katex-html').some(el=>/\\[a-zA-Z]+/.test(el.textContent)),'unrendered command');
+  const used=new Set(all('#paperText [data-symbol]').map(el=>+el.dataset.symbol));
+  const symbols=JSON.parse(q('#notation').textContent);
+  console.log('AUDIT',used.size,symbols.length,all('#paperText [data-symbol]').length,JSON.stringify(symbols.filter((s,i)=>!used.has(i)).map(s=>s.forms[0])).slice(0,220));
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  q('button[data-layout=paper]').click();
+  check(q('#manuscript').offsetWidth>=width-3,'paper only width');
+  check(all('.recovery-flow').length===2&&all('.recovery-flow').every(el=>el.scrollWidth<=el.clientWidth+1),'figure width');
+  q('button[data-layout=side]').click();
+  const show=key=>d.getElementById(key).querySelector('.jumpbar button').click();
+  show('thm:main');
+  for(const b of [0,1])all('.helper-row button')[b].click();
+  check(all('.repair-paths .live').length===1,'fallback repair');
+  show('prop:associated-pair');
+  check(all('.cosets button').length===16&&all('.inside button').length===8,'helper code');
+  for(const b of all('.cosets button').map(b=>b.textContent)){
+    all('.cosets button').find(el=>el.textContent===b).click();
+    const [x,y,z,t]=b.split('').map(Number);
+    check(q('.calculation').textContent.split(' = ')[1]===['0','u','v','u + v'][(x^y^t)+2*(z^t)],'sum '+b);
+  }
+  show('thm:minimal-support-confinement');
+  q('#choices button').click();check(q('#caption').textContent.includes('Cost 1'),'cancel');
+  show('prop:functional-label-separation');
+  check(all('.aligned').map(el=>el.lastChild.textContent).join(',')==='0 + 2 = 2,1 + 1 = 2,2 + 1 = 3','label costs');
+  check(q('.align-head [data-symbol]')&&q('.aligned [data-symbol]'),'alignment notation');
+  check(q('button[data-pane=lean]').parentElement.hidden,'absent Lean');
+  q('#choices button').click();check(!q('.aligned')&&all('.prices').map(el=>el.lastChild.textContent).join('|')==='I₂|0, 1, 2|1, 1, 2','erase labels');
+  q('#choices button').click();check(all('.aligned').length===3,'restore labels');
+  check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'diagram width');
+  let n=0;
+  for(const [key,c] of Object.entries(claims)){
+    const statement=d.getElementById(key);
+    statement.querySelector('.jumpbar button').click();
+    check(q('#number').textContent===nodes[key].number,'visual '+key);
+    check(all('#choices [data-symbol]').length===3,'quotient notation');
+    statement.querySelector('.jumpbar button:nth-child(2)').click();
+    check(q('#status').textContent.includes(c.coverage.replaceAll('_',' ')),'coverage '+key);
+    q('#record').open=true;
+    check(!q('.katex-error'),'claim math '+key);
+    for(const decl of c.declarations){
+      const item=all('#declarations a').find(a=>a.textContent===decl.name);
+      check(item,'missing '+decl.name);item?.click();
+      check(q('#source').href===decl.url&&q('#signature code').textContent.includes(decl.name),'declaration '+key);
+      n++;
+    }
+    check(q('#compScroll').scrollWidth<=q('#compScroll').clientWidth+1,'Lean width '+key);
+  }
+  q('button[data-pane=links]').click();
+  check(q('.spread').offsetHeight,'featured visual');
+  const plain=all('#paperText .statement').find(el=>nodes[el.id]&&!claims[el.id]&&!profile.visuals[el.id]);
+  plain.querySelector('.jumpbar button').click();
+  check(q('#connections').offsetHeight&&!q('.spread').offsetHeight,'no stale visual');
+  check(n===4,'declaration count');
+  for(const bib of new Set(Object.values(nodes).map(n=>n.bib).filter(Boolean))){
+    const link=all('#paperText [data-ref]').find(a=>a.hash==='#'+bib);
+    if(link){
+      link.click();
+      check(all('#citation .source-context').length===Object.values(nodes).filter(n=>n.bib===bib).length,bib);
+    }
+  }
+  q('button[data-pane=notation]').click();
+  for(const a of all('#sectionList a')){
+    a.click();
+    for(const row of all('#glossary details'))row.open=true;
+    await delay();
+    check(!q('.katex-error'),'glossary '+a.hash);
+  }
+  console.log('READER',width,JSON.stringify(errors.slice(0,6)));
+}
+const [w,d,q,all]=await load('proof/#prop:functional-label-separation',1200);
+check(q('#formal').hidden&&q('.aligned'),'visual-only explorer');
+check(q('#map .passage')?.hash==='#prop:functional-label-separation','reader link');
+q('.chapters a:nth-child(2)').click();await delay();
+check(q('#model .cosets')&&!q('#formal').hidden&&q('#signature code').textContent,'Lean explorer');
+console.log('RECOVERY',errors.length,JSON.stringify(errors.slice(0,10)));
+document.body.textContent=JSON.stringify(errors);
+</script>

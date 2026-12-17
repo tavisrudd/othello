@@ -11,15 +11,26 @@ import highlight
 
 here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
-m1 = sys.argv[2:] == ['--m1']
-if m1:
+flags = sys.argv[2:]
+guide = None
+if flags == ['--recovery']:
+    import recovery_manuscript as manuscript
+    import recovery_network as network
+    import recovery as guide
+    alias = 'compositional-recovery'
+    title = 'Compositional Recovery'
+    route = 'paper/exact-compositional-transfer-of-bounded-linear-recovery/proof/'
+elif flags == ['--m1']:
     import m1_manuscript as manuscript
     import m1_network as network
-    import m1
+    import m1 as guide
+    alias = 'cubic-stabilization-m1'
+    title = 'One-Stabilization Irrationality'
     route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1]')
+        raise SystemExit('build.py SITE [--m1 | --recovery]')
+    alias = 'conference-noise-metastability'
     import manuscript
     import formal
     import network
@@ -44,43 +55,46 @@ def disclosure(alias):
 standard = disclosure('sym5-griffiths-density')
 formal_text = standard.replace('exact computation, verification,',
                                'symbolic and finite computation, code and formal-proof development, verification,')
-expected = disclosure('cubic-stabilization-m1' if m1 else 'conference-noise-metastability')
+expected = disclosure(alias)
 rendered = article.split('id="ai-assistance-disclosure"')[1].split('<p>', 1)[1].split('</p>', 1)[0]
 if expected not in {standard, formal_text} or ' '.join(unescape(rendered).split()) != expected:
     raise ValueError('AI assistance disclosure differs from the approved text')
-nodes = network.extract(article) if m1 else network.extract()
-claims = network.claims(nodes) if m1 else formal.extract()
+nodes = network.extract(article) if guide else network.extract()
+claims = network.claims(nodes) if guide else formal.extract()
 names = {d['name'] for claim in claims.values() for d in claim['declarations']}
 for key, claim in claims.items():
     assert nodes[key]['coverage'] == claim['coverage']
-    if not m1:
+    if not guide:
         assert nodes[key]['page'] == {'thm:graph':7,'thm:bridge':8}[key]
     claim['record'] = {key: list(highlight.inline(text, names))
                        for key, text in claim['record'].items()}
     for decl in claim['declarations']:
         for field in ('signature', 'proof'):
             decl[field] = highlight.tokens(decl[field], decl['name'], names)
-profile = m1.profile() if m1 else None
+profile = guide.profile() if guide else None
+if profile:
+    assert set(profile.get('visuals', {})) <= nodes.keys()
+    assert profile['start'] in nodes
 data = json.dumps(dict(claims=claims, nodes=nodes, profile=profile), ensure_ascii=False).replace('</', r'<\/')
 template = (here/'reader.html').read_text()
-if m1:
-    template = (here/'m1.html').read_text() + '<section id="formal">' + template.split('<section id="formal">')[1]
+if guide:
+    template = (here/f'{guide.__name__}.html').read_text() + '<section id="formal">' + template.split('<section id="formal">')[1]
     template = template.replace('@route#graph', '@route#'+profile['start'])
     head = head.replace('</head>', f'<link rel="stylesheet" href="{route}guide.css"></head>')
-    (dest/'guide.css').write_bytes((here/'m1.css').read_bytes())
+    (dest/'guide.css').write_bytes((here/f'{guide.__name__}.css').read_bytes())
 body = template.replace('@paper',route[:-6]).replace('@route',route)
-initial = profile['start'] if m1 else 'thm:graph'
+initial = profile['start'] if guide else 'thm:graph'
 body = body.replace('Proof explorer</span>',f'<a href="{reading}#{initial}">Read alongside the paper →</a></span>')
 (dest/'index.html').write_text(head + body + f'<script id="sources" type="application/json">{data}</script><script src="{route}reader.js"></script>' + tail)
 for asset in ('reader.js','reader.css'):
-    prefix = (here/'m1.js').read_bytes() if m1 and asset=='reader.js' else b''
+    prefix = (here/f'{guide.__name__}.js').read_bytes() if guide and asset=='reader.js' else b''
     (dest/asset).write_bytes(prefix + (here/asset).read_bytes())
 # The document base is the portfolio root. Keep native open-in-new-tab
 # navigation pointed at the manuscript even before the reader JS runs.
 article = article.replace('<a href="#',f'<a data-ref href="{reading}#')
 shell = (here/'desk.html').read_text().replace('@paper',route[:-6]).replace('@proof',route)
-if m1:
-    shell = shell.replace('Noise Chooses Six States','One-Stabilization Irrationality').replace(
+if guide:
+    shell = shell.replace('Noise Chooses Six States',title).replace(
         '../conference-noise-metastability/main.pdf',profile['directory']+profile['pdf'])
 shell = shell.replace('@article',article).replace('@companion',body)
 html = head.split('<body>')[0].replace('Proof · ', 'Read · ')

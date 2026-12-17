@@ -142,7 +142,7 @@ function createPane(root,api,host){
   const {terms,index,show,declaration}=api;
   function inspect(id){
     api.inspect(id);
-    companion.toggleAttribute('data-featured',Object.hasOwn(claims,id));
+    companion.toggleAttribute('data-featured',hasGuide(id));
   }
   const companion=$('companion'),scroller=$('compScroll');
   // Share the interactive controls and their state across both views.
@@ -160,7 +160,7 @@ function createPane(root,api,host){
   }
   if(root!==document)root.addEventListener('click',binding);
   bindPreviews(companion,symbolSelector);
-  if(profile)api.identifyGuide((el,form)=>identify(el,'sec:cubic-proof',form));
+  if(profile)api.identifyGuide((el,form,scope='sec:cubic-proof')=>identify(el,scope,form));
   else api.onDraw(bridge=>{
     const labels=[...$('scene').querySelectorAll('text')];
     if(bridge){
@@ -193,7 +193,7 @@ function createPane(root,api,host){
     if(which==='links')index();
   }
   function select(id,which){
-    const featured=Object.hasOwn(claims,id);
+    const featured=hasGuide(id);
     if(featured&&api.chapter!==chapterFor(id))show(chapterFor(id),block=>renderBlock(block,document.getElementById(id)));
 
     if(current!==id||api.picked!==id){
@@ -207,7 +207,8 @@ function createPane(root,api,host){
     $('locate').title='Find this statement in the paper';
     $('fullProof').hidden=!featured;
     if(featured)$('fullProof').hash=api.chapter;
-    for(const btn of actions)btn.parentElement.hidden=!featured&&['visual','lean'].includes(btn.dataset.pane);
+    for(const btn of actions)btn.parentElement.hidden=btn.dataset.pane==='lean'?!claims[id]:btn.dataset.pane==='visual'&&!featured;
+    if(which==='lean'&&!claims[id])which='links';
     if(which==='notation'&&mode==='notation')return;
     pane(featured||which==='notation'?which:'links');
   }
@@ -366,7 +367,7 @@ function createPane(root,api,host){
   function navigateLink(link){
     const id=link.hash.slice(1);
     if($(id)&&paper.contains($(id))){
-      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,claims[id]?'visual':'links');
+      if(link.closest('.statement h3')&&paper.contains(link))openResult(id,hasGuide(id)?'visual':'links');
       else if(link.closest('.equation')&&paper.contains(link))jumpPaper(id);
       else{
         if(desk.dataset.layout==='paper')layout(small.matches?'stack':'side');
@@ -375,7 +376,7 @@ function createPane(root,api,host){
       return;
     }
     const [type,key,name]=id.split('/');
-    if(type==='lean'){
+    if(type==='lean'&&claims[keyFor(key)]){
       if(key!==api.chapter)openResult(keyFor(key),'lean');
       $('term').value='';
       pane('lean');declaration(name);
@@ -389,7 +390,7 @@ function createPane(root,api,host){
       if(nodes[key].page)openResult(key,'links');
       else {inspect(key);pane('links')}
       scrollToElement(scroller,$('map'));
-    }else if(Object.hasOwn(claims,keyFor(type)))openResult(keyFor(type),'visual');
+    }else if(hasGuide(keyFor(type)))openResult(keyFor(type),'visual');
   }
 
   function sync(key){
@@ -421,7 +422,7 @@ function createPane(root,api,host){
     host.style.flexGrow=state.weight;
     pin(state.pinned);
     select(state.current,state.mode==='ref'?state.restoreMode:state.mode);
-    if(claims[state.current])api.restoreVisual(state.visual);
+    if(hasGuide(state.current))api.restoreVisual(state.visual);
     if(state.picked!==state.current&&nodes[state.picked])inspect(state.picked);
     if(claims[state.current]&&state.declaration){
       $('term').value='';declaration(state.declaration);
@@ -486,7 +487,7 @@ for(const el of paper.querySelectorAll('.statement')){
   const key=el.id;
   if(!nodes[key])continue;
   const row=element('div','','jumpbar');
-  const opts=claims[key]?['visual','lean','links']:['links'];
+  const opts=claims[key]?['visual','lean','links']:hasGuide(key)?['visual','links']:['links'];
   for(const type of opts){
     const title={visual:'Explore visually',lean:'Lean · '+nodes[key].coverage.replaceAll('_',' '),links:'Connections'}[type];
     const btn=element('button',title);
@@ -808,7 +809,7 @@ function binding(e){
     return;
   }
   const type=id.startsWith('lean/')?'lean':id.startsWith('node/')?'links':
-    Object.hasOwn(claims,keyFor(id))?'visual':link.closest('.statement h3')?(claims[id]?'visual':'links'):'ref';
+    hasGuide(keyFor(id))?'visual':link.closest('.statement h3')?(hasGuide(id)?'visual':'links'):'ref';
   visit(()=>targetPane(type).navigateLink(link));
 }
 desk.addEventListener('click',binding);

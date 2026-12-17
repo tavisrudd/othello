@@ -1,6 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const {claims,nodes,profile} = JSON.parse($('sources').textContent);
+// A paper can illustrate more results than its formal companion covers.
+const hasGuide = id => Object.hasOwn(claims,id) || Object.hasOwn(profile?.visuals||{},id);
 const chapterFor = id => profile ? id : id.slice(4);
 const keyFor = chapter => profile ? chapter : 'thm:'+chapter;
 const firstKey = profile?.start || 'thm:graph';
@@ -210,8 +212,8 @@ function inspect(key){
   }
   if(node.page){
     const links=element('div','','result-actions');
-    if(Object.hasOwn(claims,key)){
-      box.append(element('p',claims[key].scope,'result-scope'));
+    if(hasGuide(key)){
+      if(claims[key])box.append(element('p',claims[key].scope,'result-scope'));
       const explore=jump(chapterFor(key),'Explore proof →');
       explore.dataset.explore=key;
       links.append(explore);
@@ -241,6 +243,16 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
   const key=keyFor(which), node=nodes[key], bridge=which==='bridge';
   if(paperLink)paperLink.setAttribute('href',passage(key));
   claim=claims[key];
+  $('formal').hidden=!claim;
+  if(!claim){
+    selection=undefined;
+    $('return').href=url(chapter);
+    $('indexLink').href=url('node/'+key);
+    visual.show(key,null,node,renderMath);
+    $('query').value='';
+    inspect(key);
+    return;
+  }
   $('number').textContent=node.number;
   $('page').href=pdf(node.page);$('page').textContent='Paper · p. '+node.page+' ↗';
   $('page').target='_blank';
@@ -297,11 +309,11 @@ function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnErr
 function route(){
   const [type,key,name]=location.hash.slice(1).split('/');
   const which=type==='lean'?key:type;
-  if(Object.hasOwn(claims,keyFor(which))){
+  if(hasGuide(keyFor(which))){
     if(which!==chapter)show(which);
-  }else if(!chapter)show(chapterFor(Object.hasOwn(claims,key)?key:firstKey));
+  }else if(!chapter)show(chapterFor(hasGuide(key)?key:firstKey));
   let scroll;
-  if(type==='lean'){
+  if(type==='lean'&&claim&&key===chapter){
     $('term').value='';
     declaration(name);scroll='formal';
     const i=steps[chapter]?.findIndex(step=>step[2]===name);
@@ -309,7 +321,7 @@ function route(){
   }else if(type==='node'){
     $('query').value='';
     inspect(key);scroll='connections';
-  }else if(Object.hasOwn(claims,keyFor(type)))scroll='reader';
+  }else if(hasGuide(keyFor(type)))scroll='reader';
   if(scroll){
     const target = matchMedia('(max-width:940px)').matches && name ? 'signature' : scroll;
     $(target).scrollIntoView({block:'start'});

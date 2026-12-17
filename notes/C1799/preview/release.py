@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as work:
     shutil.copytree(root/'assets', site/'assets')
     subprocess.run([sys.executable, '-B', here/'build.py', site], check=True)
     reader = here.parents[1]/'C1804/build.py'
-    for flags in ([], ['--m1']):
+    for flags in ([], ['--m1'], ['--recovery']):
         subprocess.run(['uv', 'run', '--no-project', reader, site, *flags], check=True)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]

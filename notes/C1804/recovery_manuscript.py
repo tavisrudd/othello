@@ -183,16 +183,19 @@ def article(dest):
         content, caption = body.split(r'\caption{',1)
         caption = caption.split(r'\label{')[0].strip().removesuffix('}')
         if kind == 'figure':
-            # Tight crops of the two rendered TikZ pictures in the public PDF.
-            clip, alt = {
-                '1': ((72,245,540,430),'Coefficient lifts branch into labelled minimum costs and overlapping support families, both projecting to minimum helper counts.'),
-                '2': ((72,539,540,636),'Ergodis compiles a recovery problem into labelled costs, supports and lifts, then selects repairs under failures or prices.')
+            # Preserve the TikZ node order and labels, reflow the text at reading size.
+            boxes = re.findall(r'\\node\[.*?\]\s*\((\w+)\)[^{]*\{(.*?)\};',content,re.S)
+            layout, order = {
+                '1': ('hierarchy', 'full labels supports compose reliability rghw'),
+                '2': ('pipeline', 'input compile solve output')
             }[n]
-            dest.mkdir(exist_ok=True, parents=True)
-            with pymupdf.open(PDF) as pdf:
-                page = pdf[anchors['figure.'+n]['page']]
-                page.get_pixmap(clip=clip,matrix=pymupdf.Matrix(3,3)).save(dest/f'recovery-{n}.png')
-            content = mark(f'<img src="@route/recovery-{n}.png" alt="{alt}" width="936" loading="lazy">')
+            assert [name for name, _ in boxes] == order.split()
+            def box(name,text):
+                text = escape(text).replace('--','–').replace(r'\\','<br>')
+                text = re.sub(r'\$(.*?)\$',lambda m:r'\('+m[1]+r'\)',text)
+                return f'<div class="flow-{name}">{text}</div>'
+            content = mark(f'<div class="recovery-flow {layout}">'+
+                           ''.join(box(*item) for item in boxes)+'</div>')
         else:
             content = content.replace(r'\centering','').replace(r'\small','')
         return (mark(f'<figure id="{key}">')+content+
@@ -253,7 +256,7 @@ def article(dest):
         if html.count(token)!=1:
             raise ValueError(f'Lost marker {token} for {block[:90]}')
         html = html.replace(token,block)
-    assert html.count('<img src="@route/recovery-') == 2
+    assert html.count('class="recovery-flow ') == 2
     assert html.count('class="equation"') == 45
     assert html.count('class="statement"') == 33
     assert html.count('class="written"') == 32

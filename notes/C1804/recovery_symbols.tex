@@ -715,7 +715,6 @@
 \ReaderUse{sec:introduction}{sec:confinement}{\delta_j(O^\perp)}
 \ReaderUse{sec:introduction}{sec:confinement}{d(I^\perp)}
 \ReaderUse{sec:introduction}{sec:confinement}{d(O^\perp)}
-\ReaderUse{sec:relative-weights}{paper-start}{r}
 \ReaderUse{sec:relative-weights}{sec:recovery-equations}{\F_q}
 \ReaderUse{sec:relative-weights}{sec:recovery-equations}{P}
 \ReaderUse{sec:relative-weights}{sec:recovery-equations}{J}
@@ -778,7 +777,6 @@
 \ReaderUse{sec:consequences}{sec:confinement}{d(I^\perp)}
 \ReaderUse{sec:consequences}{sec:confinement}{d(O^\perp)}
 \ReaderUse{sec:projective-simplex}{sec:recovery-equations}{\F_q}
-\ReaderUse{sec:projective-simplex}{sec:confinement}{\Gamma_{j,T}}
 \ReaderUse{sec:projective-simplex}{sec:confinement}{\Gamma_{j,t}}
 \ReaderUse{sec:verification}{sec:recovery-equations}{G_J}
 \ReaderUse{sec:verification}{sec:recovery-equations}{W_P}
@@ -796,3 +794,35 @@
 \ReaderUse{sec:contextual-refinement}{sec:confinement}{\varepsilon_{j,T}}
 \ReaderUse{sec:contextual-refinement}{sec:confinement}{d(I^\perp)}
 \ReaderUse{sec:exact-recovery-optimization}{sec:confinement}{\iota_T}
+
+% The binary column labels in the alignment example use a specific trace pairing.
+\ReaderSymbol{proof-prop:functional-label-separation}{\omega}
+  {Field generator}{Nonzero element of $\F_4$}
+  {In the binary basis $(1,\omega)$ the column $\omega$ has coordinates $(0,1)$.}
+  {Multiplication by $\omega$ cycles the three nonzero labels.}
+  {proof-prop:functional-label-separation}
+\ReaderSymbol{proof-prop:functional-label-separation}{\omega^2}
+  {Third nonzero label}{Field element}
+  {The column $\omega^2=1+\omega$ has coordinates $(1,1)$.}
+  {It costs two helpers in the first encoder and one in the second outside block.}
+  {proof-prop:functional-label-separation}
+\ReaderSymbol{proof-prop:functional-label-separation}{I_1}
+  {First encoder}{Binary generator columns}
+  {The columns are $(1,1,\omega)$ with the first coordinate targeted.}
+  {An outside helper supplies $\omega$ directly.}
+  {proof-prop:functional-label-separation}
+\ReaderSymbol{proof-prop:functional-label-separation}{I_2}
+  {Second encoder}{Binary generator columns}
+  {The columns are $(1,1,\omega^2)$ with the first coordinate targeted.}
+  {The outside label $\omega$ requires both $1$ and $\omega^2$.}
+  {proof-prop:functional-label-separation}
+\ReaderSymbol{proof-prop:functional-label-separation}{s}
+  {Target label}{Nonzero element of $\F_4$}
+  {The two labels on the outer dual line are $(s,s\omega)$.}
+  {The common scaling by $\omega^2$ converts column labels to trace coefficients.}
+  {proof-prop:functional-label-separation}
+\ReaderSymbol{proof-prop:functional-label-separation}{s\omega}
+  {Outside label}{Nonzero element of $\F_4$}
+  {Multiplying the target label by $\omega$ gives the label required of the external block.}
+  {The two block prices must be added for this matched pair.}
+  {proof-prop:functional-label-separation}
