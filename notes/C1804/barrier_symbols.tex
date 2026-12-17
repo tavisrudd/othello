@@ -327,7 +327,7 @@
   {Set $r=s\zeta$ before dividing the Hessian form by $a^2s^2$.}
   {The limiting quadratic form is minimized at $\zeta=b(d)$.}
   {sec:branch}
-\ReaderAlias{sec:branch}{\zeta}{\zeta_A,\zeta_B,\zeta_C}
+\ReaderAlias{sec:branch}{\zeta}{\zeta_A,\zeta_B,\zeta_C,\zeta_{\rm corner}}
 \ReaderSymbol{sec:branch}{b(d)}
   {Optimal Hessian variation}{Linear function of the four differences}
   {$b(d)=(\alpha d_0-\rho d_3,\beta(d_0+d_1),\alpha d_1-\rho d_2)$.}
@@ -368,6 +368,9 @@
 \ReaderUse{sec:pass}{sec:barrier}{B_s}
 \ReaderUse{sec:pass}{sec:branch}{C_0}
 \ReaderUse{sec:pass}{sec:branch}{J}
+\ReaderUse{sec:pass}{sec:branch}{U_0}
+\ReaderUse{sec:pass}{sec:branch}{U_{\rm d}}
+\ReaderUse{sec:pass}{sec:barrier}{q_*}
 \ReaderUse{sec:pass}{sec:branch}{\rho}
 \ReaderSymbol{sec:pass}{\rho_*}
   {Limiting mass ratio}{Positive constant}
@@ -431,50 +434,94 @@
   {Diagonal escape parameter}{Nonnegative real number}
   {Follow $u=v=\lambda$, $w=-\lambda^2$, $R=0$.}
   {The limiting cost $2\lambda^2-\lambda^4$ peaks at $\lambda=1$.}
-  {sec:pass}
+  {part:path}
 \ReaderSymbol{sec:pass}{\lambda_0}
   {Matching point}{Large fixed number}
   {The proof first follows the diagonal to $\lambda_0$ on a bounded set.}
   {A separate estimate controls the continuation up to $\tau^{-1/2}$.}
-  {sec:pass}
+  {part:path}
 \ReaderSymbol{sec:pass}{\delta}
   {Outer matching radius}{Small fixed positive number}
   {Dilate in the escape direction to $\lVert\xi\rVert=\delta$ before turning toward the final ray.}
   {Choose $\delta$ small first and then take $\tau$ small.}
-  {sec:pass}
+  {part:path}
 \ReaderSymbol{sec:pass}{\theta}
   {Angle on the outer ray}{Scalar in radians}
   {Set $x=y=\theta$ and $z=-\theta$ with $r=0$.}
   {From $\delta/\sqrt3$ to $\pi/2$ the path stays below the initial energy. The corner centres meet at the endpoint.}
-  {sec:pass}
+  {part:continuation}
 
 % sec:cayley
+\ReaderUse{sec:cayley}{paper-start}{s}
+\ReaderUse{sec:cayley}{sec:branch}{d}
 \ReaderUse{sec:cayley}{sec:branch}{x}
 \ReaderUse{sec:cayley}{sec:branch}{y}
 \ReaderUse{sec:cayley}{sec:branch}{z}
+\ReaderSymbol{sec:cayley}{\sigma}
+  {Spread of the four differences}{Nonnegative standard deviation}
+  {The four differences have mean zero, so $\sigma^2=\tfrac14\sum d_k^2=x^2+y^2+z^2$.}
+  {The skewness requires $\sigma>0$. The spread vanishes only when all four differences vanish.}
+  {part:sign}
+\ReaderSymbol{sec:cayley}{G_4}
+  {Skewness of four differences}{Dimensionless third moment}
+  {Divide the average cube by the cube of the standard deviation. For physical differences this gives $G_4(d)=6xyz/\sigma^3$.}
+  {At a limiting pass the rescaled skewness is $-2/\sqrt3$. At the corresponding physical saddles $G_4(d)$ tends to zero from below.}
+  {part:sign}
 \ReaderUse{sec:cayley}{sec:pass}{\tau}
 \ReaderUse{sec:cayley}{sec:barrier}{u}
 \ReaderUse{sec:cayley}{sec:barrier}{v}
 \ReaderUse{sec:cayley}{sec:barrier}{w}
 \ReaderUse{sec:cayley}{sec:pass}{R}
 \ReaderUse{sec:cayley}{sec:pass}{F}
-\ReaderSymbol{sec:cayley}{d}
+\ReaderSymbol{sec:cayley}{\widetilde d}
   {Rescaled differences}{Four real coordinates}
-  {$d=(u+v+w,u-v-w,-u-v+w,-u+v-w)$ uses scaled rotations.}
-  {Each limiting saddle gives a permutation of $(-3,1,1,1)$. Physical differences generally have a different ratio.}
-  {sec:cayley}
-\ReaderAlias{sec:cayley}{d}{d_0,d_1,d_2,d_3,d_k}
+  {$\widetilde d=(u+v+w,u-v-w,-u-v+w,-u+v-w)$ uses scaled rotations.}
+  {Each limiting saddle gives a permutation of $(-3,1,1,1)$. The Segre calculation abbreviates $\widetilde d$ to $d$.}
+  {part:passes}
+\ReaderAlias{sec:cayley}{\widetilde d}{\widetilde{d}}
+\ReaderUse{part:segre}{sec:cayley}{\widetilde d}
+\ReaderAlias{part:segre}{\widetilde d}{d,d_0,d_1,d_2,d_3,d_k}
+\ReaderSymbol{sec:cayley}{p}
+  {Squared rotation radius}{Nonnegative scalar}
+  {$p=u^2+v^2+w^2$ includes all three scaled rotations. It is the variance of the four rescaled differences.}
+  {Every path from the origin to negative limiting energy crosses $p=3$. Only the four passes attain cost one on that sphere.}
+  {part:passes}
+\ReaderSymbol{sec:cayley}{\lambda}
+  {Radial scale through a pass}{Nonnegative scalar}
+  {Multiply a saddle triple by $\lambda$ and keep $R=0$. The limiting cost is $3\lambda^2-2\lambda^3$.}
+  {The maximum occurs at $\lambda=1$. Here the three coordinates grow linearly, unlike the curved path in the barrier proof.}
+  {part:passes}
 \ReaderSymbol{sec:cayley}{h_0}
   {Homogenizing coordinate}{Real projective coordinate}
   {The cubic equation uses $h_0^3-h_0(u^2+v^2+w^2)-2uvw$.}
   {Set $h_0=1$ and $R=0$ to recover $1-F$.}
-  {sec:cayley}
+  {part:segre}
 \ReaderSymbol{sec:cayley}{Y}
   {Segre coordinates}{Six homogeneous coordinates}
-  {The first four entries are $-h_0-d_k$ for $k=0,1,2,3$. The last two equal $2h_0$.}
-  {Their sum vanishes. On the critical level their cubes also sum to zero. At each saddle the last two signs agree.}
-  {sec:cayley}
+  {Subtract each of the four rescaled differences from $-h_0$. Append two copies of $2h_0$.}
+  {At $h_0=1$ each pass gives a row $Y/2$ with exactly three positive signs, including the last two.}
+  {part:segre}
 \ReaderAlias{sec:cayley}{Y}{Y_i,Y_5,Y_6}
+\ReaderSymbol{sec:cayley}{J_4}
+  {All-ones matrix}{Four by four real matrix}
+  {Each entry equals one. The four sign rows have squared length six and pairwise inner product two, giving Gram matrix $4I_4+2J_4$.}
+  {On vectors whose entries sum to zero, $J_4$ acts as zero. On constant vectors it acts by multiplication by four.}
+  {part:conference}
+\ReaderSymbol{sec:cayley}{I_4}
+  {Identity on the agreement block}{Four by four real matrix}
+  {The four coordinates index the oscillators whose switched rows agree in columns five and six.}
+  {Subtracting $I_4$ from $J_4$ removes self-couplings and leaves every off-diagonal entry equal to one.}
+  {part:conference}
+\ReaderSymbol{sec:cayley}{I_{10}}
+  {Identity on the full network}{Ten by ten real matrix}
+  {The switched conference coupling squares to $9I_{10}$.}
+  {Restricting the diagonal block of this square to the four agreeing rows gives $9I_4$.}
+  {part:conference}
+\ReaderSymbol{sec:cayley}{M}
+  {Coupling across the partition}{Four by six real matrix}
+  {Its rows index the four agreeing oscillators and its columns the remaining six. The opposite block is $M^\top$.}
+  {Since $MM^\top=8I_4-2J_4$, the normalized product $MM^\top/9$ acts by $8/9$ on the three-dimensional space perpendicular to the constant vector.}
+  {part:conference}
 
 % Uniform bounds use separate constants in the two sections.
 \ReaderSymbol{sec:branch}{c}
