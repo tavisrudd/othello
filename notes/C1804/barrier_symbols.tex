@@ -13,6 +13,21 @@
 % sec:barrier
 \ReaderUse{sec:barrier}{paper-start}{s}
 \ReaderUse{sec:barrier}{paper-start}{t}
+\ReaderSymbol{sec:barrier}{\varepsilon}
+  {Initial perturbation size}{Positive displacement scale}
+  {In the eight-oscillator simulations the initial phases depart from the unsplit square by a perturbation of size $\varepsilon$.}
+  {The reported escape time scales as $1/\varepsilon$. Section 5 computes a time for one orbit, leaving the random-start statistic open.}
+  {sec:barrier}
+\ReaderSymbol{sec:barrier}{q_{\rm twist}}
+  {Twist number}{Integer winding number}
+  {On a nearest-neighbour ring with $n$ sites the phase advances by $2\pi q_{\rm twist}/n$ per step.}
+  {The cited barrier result requires $1\leq |q_{\rm twist}|<n/4$. A quarter turn on four sites lies at the excluded endpoint.}
+  {part:earlier}
+\ReaderSymbol{sec:barrier}{n}
+  {Ring size}{Positive integer}
+  {The ring in the comparison result has $n$ sites.}
+  {For $n=4$ a single winding gives a phase step of $\pi/2$.}
+  {part:earlier}
 \ReaderSymbol{sec:barrier}{E}
   {Phase energy}{Real function of seven angles}
   {$E(\theta)=-\sum_{i<j}m_i m_j P_{ij}\cos(\theta_i-\theta_j)$.}
@@ -457,6 +472,12 @@
 \ReaderUse{sec:cayley}{sec:branch}{x}
 \ReaderUse{sec:cayley}{sec:branch}{y}
 \ReaderUse{sec:cayley}{sec:branch}{z}
+\ReaderSymbol{sec:cayley}{x_1}
+  {O’Keeffe’s rotation coordinates}{Three angles in the unsplit square}
+  {The change of coordinates is $x_1=-x$, $x_2=z$, $x_3=-y$.}
+  {The directed differences in the cited product formula use the opposite orientation to the differences here.}
+  {part:sign}
+\ReaderAlias{sec:cayley}{x_1}{x_2,x_3}
 \ReaderSymbol{sec:cayley}{\sigma}
   {Spread of the four differences}{Nonnegative standard deviation}
   {The four differences have mean zero, so $\sigma^2=\tfrac14\sum d_k^2=x^2+y^2+z^2$.}
@@ -540,3 +561,103 @@
   {This controls the local critical points near the nondegenerate limiting saddles.}
   {sec:pass}
 \ReaderUse{sec:cayley}{sec:pass}{C^2}
+
+% sec:skewness. The unsplit orbit uses physical angles. The general
+% network uses d_e for an oriented change along an individual edge.
+\ReaderSymbol{sec:skewness}{m}
+  {Network size parameter}{Positive integer}
+  {The unsplit example has $8m$ oscillators in four residue classes, each containing $2m$ oscillators.}
+  {Within each class the phases agree throughout the orbit. The eight-oscillator example has $m=1$.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{g}
+  {Neighbours per adjacent class}{Positive integer}
+  {Each oscillator has $g=2m$ neighbours in each of the two adjacent classes.}
+  {This factor sets the speed of the orbit in the time units of the cited oscillator equations.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{D_4}
+  {Cyclic difference operator}{Four by four real matrix}
+  {Each row subtracts the next corner displacement from the current one, wrapping from the fourth back to the first.}
+  {The product $D_4D_4^\top$ has eigenvalues $2,2,4$ on the three rotation directions and annihilates the constant vector.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{d}
+  {Changes in successive differences}{Four angles summing to zero}
+  {Applying $D_4$ to the corner displacements gives $d=(x+y+z,x-y-z,-x-y+z,-x+y-z)$.}
+  {The cosine acts entry by entry in $\dot d=gD_4D_4^\top\cos d$. A dot denotes a time derivative.}
+  {part:orbit}
+\ReaderAlias{sec:skewness}{d}{\dot d}
+\ReaderSymbol{sec:skewness}{x}
+  {First rotation on the orbit}{Angle in radians}
+  {The first rotation has sign pattern $(1,1,-1,-1)$ in the four differences. Its rate is $\dot x=-2g\cos x\sin y\sin z$.}
+  {Along the chosen orbit $x=y=b$.}
+  {part:orbit}
+\ReaderAlias{sec:skewness}{x}{\dot x}
+\ReaderSymbol{sec:skewness}{y}
+  {Second rotation on the orbit}{Angle in radians}
+  {The second rotation has sign pattern $(1,-1,-1,1)$. Its rate is $\dot y=-2g\sin x\cos y\sin z$.}
+  {Equal initial values of $x,y$ remain equal because the two rates agree there.}
+  {part:orbit}
+\ReaderAlias{sec:skewness}{y}{\dot y}
+\ReaderSymbol{sec:skewness}{z}
+  {Third rotation on the orbit}{Angle in radians}
+  {The third rotation has sign pattern $(1,-1,1,-1)$. Its rate is $\dot z=-4g\sin x\sin y\cos z$.}
+  {The branch $z=-\arccos(\cos^2 b)$ leaves the square with $z/b\to-\sqrt2$. Extremal negative skewness would require $z/b=-1$.}
+  {part:orbit}
+\ReaderAlias{sec:skewness}{z}{\dot z}
+\ReaderSymbol{sec:skewness}{b}
+  {Common angle on the orbit}{Angle between zero and a quarter turn}
+  {Set $x=y=b$ and take the negative branch of $\cos z=\cos^2 b$. The oscillator equations preserve this relation.}
+  {As $b$ increases from zero toward $\pi/2$, the corner phases approach synchrony.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{\dot b}
+  {Speed along the orbit}{Positive angular velocity}
+  {The equations give $\dot b=2g\cos b\sin^2 b\sqrt{1+\cos^2 b}$.}
+  {Near departure $\dot b$ is asymptotic to $2\sqrt2\,g b^2$. Integrating its reciprocal gives the inverse-displacement time scale.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{b_0}
+  {Departure angle}{Small positive angle}
+  {The timing starts at $b=b_0$ on the chosen orbit.}
+  {As $b_0\to0$ the time to any fixed $b_1\in(0,\pi/2)$ is $1/(2\sqrt2\,g b_0)+O(1)$.}
+  {part:orbit}
+\ReaderSymbol{sec:skewness}{b_1}
+  {Arrival angle}{Fixed angle between zero and a quarter turn}
+  {The timing stops when the common angle first reaches $b_1$.}
+  {Keep $b_1$ fixed while the starting angle tends to zero. Synchrony itself is at the limiting angle $\pi/2$.}
+  {part:orbit}
+
+\ReaderSymbol{sec:skewness}{E}
+  {Network energy}{Real function of the vertex phases}
+  {Each edge $e$ joining vertices $i,j$ contributes $-k_e\cos(\phi_j-\phi_i)$ at the equilibrium.}
+  {The first variation vanishes there. The quadratic and cubic terms measure the local cost and asymmetry of a perturbation.}
+  {part:general}
+\ReaderSymbol{sec:skewness}{\phi}
+  {Equilibrium phases}{One angle per vertex}
+  {At $\phi$ the incident interactions balance at each vertex. Write $\phi_i$ for the phase at vertex $i$.}
+  {The expansion applies to any equilibrium of a positively weighted cosine network. Stability is not assumed.}
+  {part:general}
+\ReaderAlias{sec:skewness}{\phi}{\phi_i,\phi_j}
+\ReaderSymbol{sec:skewness}{e}
+  {Oriented edge}{Ordered pair of neighbouring vertices}
+  {Choose the direction $i\to j$ so that $\sin(\phi_j-\phi_i)\ge0$. Each edge enters the sums once.}
+  {Either direction works when the sine vanishes. Such an edge contributes no cubic term.}
+  {part:general}
+\ReaderSymbol{sec:skewness}{k_e}
+  {Edge weight}{Positive coupling strength}
+  {The edge $e$ has coupling $k_e>0$. Its quadratic coefficient is $k_e\cos(\phi_j-\phi_i)/2$.}
+  {On the rigid square the adjacent phases differ by a quarter turn, so the cosine vanishes.}
+  {part:general}
+\ReaderSymbol{sec:skewness}{f_e}
+  {Equilibrium flow}{Nonnegative edge weight}
+  {Orient the edge so that $f_e=k_e\sin(\phi_j-\phi_i)\ge0$. Equilibrium balances the incoming and outgoing flows.}
+  {If $\sum_e f_e>0$, dividing by that sum gives probability weights under which the edge changes have mean zero.}
+  {part:general}
+\ReaderSymbol{sec:skewness}{\eta}
+  {Phase perturbation}{One small real displacement per vertex}
+  {The perturbed phase at vertex $i$ is $\phi_i+\eta_i$.}
+  {Adding the same displacement at every vertex leaves the edge changes and energy unchanged.}
+  {part:general}
+\ReaderAlias{sec:skewness}{\eta}{\eta_i,\eta_j}
+\ReaderSymbol{sec:skewness}{d_e}
+  {Oriented edge change}{Signed angle in radians}
+  {For $i\to j$ define $d_e=\eta_i-\eta_j$. Balance gives $\sum_e f_e d_e=0$.}
+  {The cubic energy term is $\tfrac16\sum_e f_e d_e^3$. With positive total flow it equals the weighted third central moment times $\sum_e f_e/6$.}
+  {part:general}
