@@ -92,7 +92,8 @@ The compositional-recovery standalone verifier rejects the exporter’s
 empty .nojekyll. This pre-existing mismatch is documented in [[file:terra.org][the checks]].
 All 67 distribution files are tracked. The other four paths are exactly
 .gitignore, PROVENANCE.md, export-manifest.json and the zero-byte regular
-.nojekyll. No local tag pending permission to adjust the verifier.
+.nojekyll. Tavis authorized the verifier fix. [[file:verifier.org][Eight checks and clean mirror replay]]
+passed at e6e3053aa, mirror 16da7e6.
 
 | Guide | Revised cover | Plates | Local revision |
 |-------+---------------+--------+----------------|
@@ -104,5 +105,5 @@ All 67 distribution files are tracked. The other four paths are exactly
 | =paired-division-fields= | Intersections of division fields for paired branch points | 4 | =v0.3.1= |
 | =projective-nine-signs= | Square classes constrain signs over projective 9-division fields | 5 | =v0.1.2= |
 | =edit-robust-summaries= | Space for grid queries after score updates | 8 | =v0.1.2= |
-| =compositional-recovery= | Repair costs in concatenated codes | 8 | =untagged= |
+| =compositional-recovery= | Repair costs in concatenated codes | 8 | =v0.9.1= |
 | =weighted-sphere-moments= | Singularities in the density of weighted sample skewness | 7 | =v0.1.4= |

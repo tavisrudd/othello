@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1829
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested an updated shortlist and continuation after C1827.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 15:55]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 16:14]
+  Note: Ten guides and local tags verified, including the approved compositional-recovery Pages marker correction.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -40,10 +44,15 @@ the title links in papers/summary/GUIDES.md. Preserve original audiences,
 manuscript and review decisions, explanatory questions and diagrams.
 No research changes. Keep private sources private. Baseline d966599da.
 
-* TODO Refresh the visual guide shortlist and revise the next group of headings
+* DONE Refresh the visual guide shortlist and revise the next group of headings
 :PROPERTIES:
 :ID: org:01a28637-82a2-745f-a093-93a79ce5b989
 :ADDED: [2026-12-17 Thu 15:55]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 16:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
 
 Check mathematical scope against each plate and shorten uncertain
@@ -52,6 +61,4 @@ metadata, links, accordions and local mirror parity. Record the results.
 
 [[file:review.org][Updated covers, checks and mirror disposition]] · [[file:sol.org][Field and sign checks]] ·
 [[file:terra.org][Attention, grids and repairs]] · [[file:next-ten.org][Next ten recommendations]].
-All guide edits complete. The compositional-recovery standalone
-inventory gate alone remains open, pending Tavis's approval to check
-the empty Pages marker as exporter metadata.
+All ten mirrors passed after the [[file:verifier.org][approved Pages marker check]].
