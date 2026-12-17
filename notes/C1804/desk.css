@@ -163,8 +163,8 @@ html:has(.book){overflow:hidden}
  #sectionList a{padding-block:.65em}
 }
 
-#paperText [data-symbol]{cursor:help;border-radius:.12em}
-#paperText [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
+:is(#paperText,#companion) [data-symbol]{cursor:help;border-radius:.12em}
+:is(#paperText,#companion) [data-symbol]:is(:hover,[aria-describedby]){color:var(--rust);background:color-mix(in srgb,var(--rust) 9%,transparent)}
 .definition{font-size:1em;max-width:32em}
 #peek:has(.definition){width:min(26em,92vw);max-height:65dvh}
 .definition h3{display:flex;align-items:baseline;gap:.6em;font-size:1.3em;line-height:1.15;margin:.32em 0}

@@ -48,6 +48,16 @@ onload=async()=>{
  q('button[data-pane=links]').click();await delay();
  test(visible(d.getElementById('sec:six'))&&q('#paperText [aria-label="Hessian at a saddle"]'),'on demand jump');
  const add=type=>q('button[data-pane='+type+']+.addPane').click();
+ async function checkPreview(container,label){
+   if(!w.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+   const token=container.querySelector('[data-symbol]');
+   if(!token){test(false,label+' missing symbol');return}
+   const point=type=>token.dispatchEvent(new w.PointerEvent(type,{pointerType:'mouse',bubbles:true,composed:true}));
+   point('pointerover');await new Promise(resolve=>setTimeout(resolve,350));
+   test(!q('#peek').hidden&&q('#peek').textContent.includes(token.getAttribute('aria-label')),label+' preview');
+   point('pointerout');await new Promise(resolve=>setTimeout(resolve,300));
+   test(q('#peek').hidden,label+' dismissed');
+ }
  const extra=i=>all('.extraPane')[i].shadowRoot;
  add('notation');add('ref');await delay();
  test(all('.paneHandle').length===2&&extra(0).querySelector('#glossary').offsetHeight&&extra(1).querySelector('#citation').offsetHeight,'three panes');
@@ -59,6 +69,7 @@ onload=async()=>{
  visit('sec:six');await delay();
  d.getElementById('sec:six').nextElementSibling.nextElementSibling.querySelector('a[href$="#eq:model"]').click();await delay();
  test(extra(1).querySelector('#citation .katex')&&q('#companion').dataset.pane==='links','route to reference pane');
+ await checkPreview(extra(1).querySelector('#citation'),'split reference');
  extra(0).querySelector('.closePane').click();await delay();
  test(all('.extraPane').length===1&&extra(0).querySelector('#citation .katex'),'close middle');
  await travel('back');
@@ -68,6 +79,7 @@ onload=async()=>{
  const link=d.getElementById('sec:six').nextElementSibling.nextElementSibling.querySelector('a[href$="#eq:model"]');
  link.click();await delay();
  test(q('#citation .katex')&&remote.querySelector('.katex')&&visible(d.getElementById('sec:six')),'remote equation');
+ await checkPreview(q('#citation'),'reference');
  await travel('back');
  test(q('#companion').dataset.pane==='links'&&visible(d.getElementById('sec:six')),'back from equation');
  await travel('forward');

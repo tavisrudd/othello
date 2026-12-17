@@ -204,7 +204,7 @@ function inspect(key){
   }
   index();
 }
-function show(which){
+function show(which,renderMath=box=>window.renderMathInElement?.(box,{throwOnError:false})){
   chapter=which;
   const key='thm:'+which, node=nodes[key], bridge=which==='bridge';
   claim=claims[key];
@@ -240,7 +240,7 @@ function show(which){
     }
     record.append(element('small',heading),paragraph);
   }
-  window.renderMathInElement?.(record,{throwOnError:false});
+  renderMath(record);
   $('return').href=url(chapter);
   $('indexLink').href=url('node/'+key);
   $('text').replaceChildren();
@@ -253,7 +253,7 @@ function show(which){
     block.append(Object.hasOwn(nodes,ref)?jump('node/'+ref,nodes[ref].title+' ↓'):jump('lean/'+chapter+'/'+ref,'See this step in Lean ↓'));
     $('text').append(block);
   });
-  window.renderMathInElement?.($('text'),{throwOnError:false});
+  renderMath($('text'));
   $('query').value=$('term').value='';
   draw();declaration();inspect(key);
 }

@@ -153,6 +153,7 @@ function createPane(root,api,host){
     btn.before(group);group.append(btn,add);
   }
   if(root!==document)root.addEventListener('click',binding);
+  bindPreviews(companion,symbolSelector);
   function pin(on){
     pinned=on;
     $('lock').setAttribute('aria-pressed',on);
@@ -171,7 +172,7 @@ function createPane(root,api,host){
   }
   function select(id,which){
     const featured=Object.hasOwn(claims,id);
-    if(featured&&api.chapter!==id.slice(4))show(id.slice(4));
+    if(featured&&api.chapter!==id.slice(4))show(id.slice(4),block=>renderBlock(block,document.getElementById(id)));
 
     if(current!==id||api.picked!==id){
       $('query').value='';
@@ -509,13 +510,13 @@ symbols.forEach((entry,i)=>{
 });
 const symbolSelector='[data-symbol]';
 const rawMath=new Map();
-function markNotation(block,section){
+function markNotation(block,section,context){
   const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
   for(let node;node=walker.nextNode();){
     if(!node.data.includes('\\(')&&!node.data.includes('\\['))continue;
     const scope=new Map(definitions.get(section));
     const ancestors=[];
-    for(let el=node.parentElement;el!==paper;el=el.parentElement)ancestors.unshift(el);
+    for(let el=context||node.parentElement;el&&el!==paper;el=el.parentElement)ancestors.unshift(el);
     for(const el of ancestors){
       for(const [form,i] of definitions.get(el.id)||[])scope.set(form,i);
     }
@@ -559,7 +560,8 @@ function definitionBox(entry,spelling){
     element('p',entry.meaning),element('p',entry.limits,'limits'));
   const footer=element('small','See '+entry.origin);
   box.append(footer);
-  renderMathInElement(box,{macros,delimiters:[{left:'$',right:'$',display:false}]});
+  for(const part of box.querySelectorAll('p'))part.textContent=part.textContent.replace(/\$([^$]+)\$/g,'\\($1\\)');
+  renderBlock(box,$(entry.scope));
   return box;
 }
 function preview(link){
@@ -588,28 +590,32 @@ function positionPreview(link){
   link.setAttribute('aria-describedby','peek');
   previewLink=link;
 }
-paper.addEventListener('pointerover',e=>{
-  if(!mouse.matches||e.pointerType!=='mouse')return;
-  const link=e.target.closest('a[data-ref],[data-symbol]');
-  if(!link||link===previewLink)return;
-  clearTimeout(previewTimer);
-  previewTimer=setTimeout(()=>preview(link),170);
-});
 function leavePreview(){
   clearTimeout(previewTimer);
   previewTimer=setTimeout(hidePreview,240);
 }
-paper.addEventListener('pointerout',e=>{
-  const old=e.target.closest('a[data-ref],[data-symbol]');
-  if(old&&!old.contains(e.relatedTarget))leavePreview();
-});
+function bindPreviews(container,selector){
+  container.addEventListener('pointerover',e=>{
+    if(!mouse.matches||e.pointerType!=='mouse')return;
+    const link=e.target.closest(selector);
+    if(!link||link===previewLink)return;
+    clearTimeout(previewTimer);
+    previewTimer=setTimeout(()=>{if(link.isConnected)preview(link)},170);
+  });
+  container.addEventListener('pointerout',e=>{
+    const old=e.target.closest(selector);
+    if(old&&!old.contains(e.relatedTarget))leavePreview();
+  });
+  container.addEventListener('scroll',hidePreview,true);
+}
+bindPreviews(paper,'a[data-ref],[data-symbol]');
 peek.onpointerenter=()=>clearTimeout(previewTimer);
 peek.onpointerleave=leavePreview;
 paper.addEventListener('focusin',e=>{
   if(e.target.matches('a[data-ref]:focus-visible')&&mouse.matches)preview(e.target);
 });
 paper.addEventListener('focusout',hidePreview);
-paper.addEventListener('scroll',hidePreview,true);
+sidebar.addEventListener('scroll',hidePreview);
 window.addEventListener('resize',hidePreview);
 function binding(e){
   const symbol=e.target.closest(symbolSelector);
@@ -665,8 +671,9 @@ function paragraphBlock(el){
   while(el&&el.parentElement!==paper)el=el.parentElement;
   return el;
 }
-function renderBlock(block){
-  markNotation(block,sections.get(block));
+function renderBlock(block,context){
+  // Sidebar math inherits the original paper passage, including local overrides.
+  markNotation(block,sections.get(context?paragraphBlock(context):block),context);
   renderMathInElement(block,{macros,throwOnError:false,strict:false,
     trust:ctx=>ctx.command==='\\htmlData'&&Object.keys(ctx.attributes).length===2&&
       /^\d+$/.test(ctx.attributes['data-symbol'])&&/^\d+$/.test(ctx.attributes['data-form'])&&
@@ -794,14 +801,13 @@ const start=()=>jumpPaper(location.hash.slice(1)||'paper-start');
 window.addEventListener('popstate',e=>restoreVisit(e.state));
 // Native fragment navigation scrolls after popstate. Align it once that finishes.
 window.addEventListener('hashchange',()=>{if(!history.state?.reader)start()});
-panels.push(createPane(document,primaryReader,$('companion')));
-refreshStack();
 document.addEventListener('DOMContentLoaded',()=>{
+  panels.push(createPane(document,primaryReader,$('companion')));
+  refreshStack();
   for(const heading of paper.querySelectorAll('.written h4')){
     const lead=heading.nextElementSibling;
     if(lead?.tagName==='P')lead.prepend(heading,' ');
   }
-  renderMathInElement($('text'),{throwOnError:false});
   start();
   loadLayout();
   // Capture committed choices, including drags and keyboard resizing.
