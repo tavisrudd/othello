@@ -77,3 +77,41 @@ specified family only. No qualifying global relation.
   the detector-invisible kernel. Prefer a construction with
   simultaneous support constraints to widening the lift box.
   No incidental discovery outside the requested test.
+
+* Simultaneous control with Ergodis
+:PROPERTIES:
+:ID: org:01a28566-c72f-742f-bae1-b700f290f57c
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+[[file:join.org][Arithmetic comparison, kernel profile and replay]]. The new
+private solver selects 28 short lifts with a common simple
+factor over 13. Pairwise ratios really cancel that prime
+and all 28 mixed detector targets have multiplicity one.
+The median certified private part falls from 212046 to
+14803 bits, yet the projected rank away from both detectors
+increases to 410. There is still no passing relation.
+
+The private kernel is on c1737-residue-join at 3767a0398.
+The adapter and certificate stay here. All masks agree with
+exhaustive search. Cross-family gcds and three additional
+primes passed the separate replay. Terra checked the local
+argument and CRT bound. The orbit buffer covers wraparound
+and the checker removes both earlier norm families.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28566-c72f-742f-bae1-b6ff4e69447e
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+- Settled (ej). A single extra congruence modulo 169 turns
+  forced support over 13 into exact cancellation. At least
+  349 ratios retain both local signals.
+- Settled (tt). Reducing coefficient size and imposing a
+  shared factor did not lead to dependence. Every new column
+  retains a separate obstruction outside all forced support.
+  The candidate selection objective is a proxy for height.
+- Open. Seek a smaller even direction of depth 66 or a
+  controlled denominator in the full lattice. The dimension
+  bound on the detector-invisible group remains independent.
+  The results arose in the planned search, with no separate
+  incidental observation to log.

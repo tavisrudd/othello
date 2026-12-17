@@ -1,0 +1,239 @@
+#+title: C1737 | Simultaneous detector and cofactor constraints
+#+date: 2026-12-17
+
+* Design budget
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41f0c88946ba
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+The split into two seven-bit halves should reduce each full
+scan from 16384 choices to 128 row minima. About 20 scalar
+instructions per row would mean 2560 instructions and roughly
+one microsecond per warm query, excluding compilation. The
+arithmetic aim is one exact norm and derivative per opposite
+pair instead of up to 16384, with one shared prime and the
+intended mixed detector. This is a work estimate, not a
+throughput comparison. The 56 previous lifts are a control
+for arithmetic size only.
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41ef3e964a0a
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+The new search hits each of the 56 mixed places over 71 once,
+represented by 28 queries up to the central involution τ.
+All 28 chosen representatives have exactly the same prime
+over 13 with valuation one. Their pairwise ratios cancel it.
+The private support drops sharply, but every representative
+still has a private obstruction even after allowing all
+382 previous columns from [[file:detector.org][the homogeneous test]].
+
+| search | representatives | private bits min | median | max |
+| degree 14 centered | 28 | 209300 | 212046 | 212775 |
+| simultaneous | 28 | 14763 | 14803 | 14809 |
+
+Private bits measure the bit length of a certified divisor
+of the unwanted norm, with multiplicities. This is neither
+a prime count nor the exact size of the full unwanted part.
+The total absolute norms in the new family have only
+15681 to 15688 bits. Even the largest is therefore smaller
+than the least previous private part in bit length by more
+than a factor of thirteen. The improvement comes from
+changing the arithmetic generators. It is not a solver
+speedup or a proof that these lifts minimize the norm.
+
+* Local compilation
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41ee7890be04
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+Use the integral elements D,E and scalar σ=2I of
+[[file:paths.org][the two trace calculation]]. Put D_i=σ^i D. Search
+  X = E + Σ b_i D_i,  0≤i<14.
+This uses an explicit slice of the integral lattice in U,
+with 14 odd directions and one even direction. The norm
+pairs opposite points in degree 420. We do not construct
+a reduced basis in dimension 840.
+
+At 71 enumerate x-coordinates from degree-14 factors of the
+shifted division polynomial. A pure axis has x-degree at
+most seven by the elliptic eigenvalues 1 and 13. Choose
+a square root y and a primitive root ζ in the degree-14
+field. The 28 scalar translates and Frobenius give the
+twisted values as in [[file:frames.org][the trace generator]]. Distinguish orbits
+by −D/E up to Frobenius, injective by detector.org. Stop
+after exactly 56 different keys. For each solve the fourteen
+equations X=0 over the prime field. Every odd coefficient
+matrix is invertible. The solutions v are distinct and
+closed under negation. Retain the lexicographically smaller
+of v and −v in least nonnegative residues. Select
+  b_i = v_i − 71 m_i,   m_i in {0,1}.
+Thus the simultaneous constraint already holds at 71.
+The opposite lift negates b and takes the shared prime
+at 13 to its conjugate.
+
+At 13 find the place of D+3E by scanning degree-seven
+x-factors and scalar translates as above. The simple norm
+root in paths.org singles it out. The residue ratios are
+in the prime field. The trace is −4 and the eigenvalues
+are 5,20 modulo 29, so on twisted vectors one line is
+fixed pointwise and the other multiplier has order 14.
+The 28 translates therefore exhaust degree-one places.
+Impose X/E=0 at the selected place and exclude vanishing
+at the other 27 (divide each evaluation by E at the chosen
+place). Also exclude X/E=0 modulo 169 at the chosen place.
+For this last row lift the field using the same monic
+polynomial over ℤ/169. Newton lifting of ζ,x,y works by
+separability, with the shifted polynomial evaluated at x−19.
+Repeat the group-law sums and check the ratios are constant
+in this unramified algebra. The exact norms verify that no
+higher-degree prime over 13 occurs either.
+
+Finally require λ=Σ b_i 2^(19i) nonzero modulo 29. The
+odd part has depth 47 with leading coefficient scaled by
+λ by the scalar action in paths.org. The same calculation
+through degree 57 gives L₅₇(X)=19(h/λ)^3, where h is the
+leading coefficient of E/D. Odd factors alone have zero
+label, so retaining E matters. We observed 18 distinct
+λ values. Cubing is bijective. For a fixed representative
+at most one other can have its 71 weight, since there are
+two free scalar orbits. There are 15 equal-label pairs and at most 14 equal-weight
+pairs. Thus at least 349 of 378 unordered ratios have both a
+nonzero detector difference and a nonzero label.
+
+* Exact modular optimizer
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41ed2b85fdfe
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+The private Ergodis branch c1737-residue-join, commit
+3767a0398, adds the reusable residue-join tool. The existing
+integer pair join handles interchangeable summands, while
+the new plan has arbitrary modular equalities and exclusions
+on 14 bits, individual binary costs and deterministic ties.
+The arithmetic compiler remains on this card. The driver
+uses a checked refinement loop inside the new plan. It
+does not call the separate Evolve campaign controller.
+
+Minimize Σ b_i² then the unsigned mask. Split the assignment
+into halves of seven bits. Order low halves by price and
+then mask. Compile each rule to 128 masks of 128 bits by
+bucketing low contributions and translating the target by
+each high contribution. Start with all pairs. For each
+high half the first remaining bit is its cheapest completion.
+Take the best across rows. If any input rule fails, intersect
+every row with that rule's allowed mask and repeat. The
+failed candidate is removed, the feasible set retained and
+no rule can fail twice. An empty set proves infeasibility.
+This is exact only for the stated binary box. Across 28
+queries 175 rules were installed, between 1 and 15 out
+of 30 per query. All rules were compiled. Only the resulting
+28 minima entered exact norm reconstruction. The checker
+enumerates all 458752 assignments independently of the join.
+
+* Global verification
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41ec6763ae86
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+The arithmetic uses python-flint for extension fields,
+division polynomials and exact resultants, absent as a
+combined operation in native Ergodis and Evolve. For each
+auxiliary prime of paths.org compute slopes by doubling
+14 times up to sign. Reindexing d by 2^(11i)d in the
+D_i trace changes the ζ exponent to 2^(19i)d modulo 29.
+In the monic x-division algebra write yJ for the odd sum
+and g for the curve cubic. Then the norm is the resultant
+against E²−gJ². Differentiate in the multiplier on E,
+using the inverse and trace formula from paths_check.py.
+The derivative bound is 840·2^42·(2^43)^839, since
+|E|<2^42 and |D_i|<2^12. As |b_i|≤71 this also gives
+|X|<2^43. Reconstruct by 605 primes above 2^60 and
+check one further prime. The checker uses three additional
+primes, repeated addition, direct scalar action with a
+different primitive root and the Euler complementary
+derivative. It shares the division polynomial and local
+compiler. The independent enumeration checks the optimizer,
+not the correctness of those common inputs.
+
+Every norm has valuations 14 at 71, one at 13 and 47 at
+29, and is prime to 971. Remove full prime powers dividing
+2·11·13·29·71·971, the derivative, any other representative
+norm, or any of the 382 old norms. Every survivor is a
+non-29th-power. By [[file:mixed.org][the simple place test]] each representative
+has a separate degree-one obstruction. Removing those
+columns first and applying [[file:detector.org][the preceding result]] gives rank
+410 away from the two detectors. Thus even though the
+ratios cancel 13 and the prime over 29, they cannot give
+the desired ordinary relation.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41eb836756e3
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+Use a sibling private branch worktree with the stated
+commit and sibling ergodis at 807179961ce43fde15a91eae479576d4ac610297.
+Run from the Othello root. The file simultaneous.json stores
+one record per ordered representative, with the selected
+coefficients, mask, squared cost, leading scalar, bitset of
+installed rules and lengths and SHA-256 digests of the
+absolute norm, signed derivative and stripped integer
+as applicable. Digest inputs are decimal ASCII.
+
+#+begin_src sh
+priv=$HOME/src/ergodis-private-c1737
+(cd "$priv" && choom -n 1000 -- nix develop "path:$(realpath ../ergodis/nix)" -c scripts/cargo-host build --locked --release -j 8 -p ergodis-tools)
+sha256sum -c notes/C1737/{paths,detector,simultaneous}.sha256
+cd notes/C1737
+tmp=$(mktemp)
+run_join() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+run_join -c 'from paths import build; print("\n".join(map(str,build())))' >"$tmp"
+run_join simultaneous.py "$priv/target/release/ergodis-tools" "$tmp" --check
+run_join simultaneous_check.py "$tmp"
+#+end_src
+
+Omit --check to regenerate on stdout. Without arguments
+simultaneous.py emits the private tool's batch input.
+
+* Internal baseline for the new private kernel
+:PROPERTIES:
+:ID: org:01a28566-c718-72c4-8d70-41ea7d31700f
+:ADDED: [2026-12-17 Thu 12:07]
+:END:
+The sole retained implementation at the above private revision
+used the clean host feature set, rustc 1.95.0, release opt-level
+3, thin LTO, one codegen unit and panic abort. SHA-256
+f8fef00066f8389191cd36f4aad6ec8f1cb498accbed8afb43b17f5249e6829f.
+Use the dedicated worktree and retain-bin.sh tasks/tools
+ergodis-tools --feature-set host --label c1737-join from
+the sibling ergodis-dev/scripts directory (set
+ERGODIS_RETAIN_NO_TOUCH=1 with a fresh isolated build).
+From this card run bash profile_join.sh RETAINED_PATH 4.
+
+This is a first warm-kernel baseline, with no previous native
+implementation or comparative speed claim. Single thread on
+logical CPU 4 (sibling 16), load averages around 4. Difference
+of 4000 and 2000 repetitions of the same 28 plans in three
+rounds, middle order reversed. Medians per query were 27255
+user instructions, 5549 cycles, 3433 branches and 1680 ns
+of user task clock (range 1590 to 1740 ns). This excludes
+compilation, field arithmetic and serialization by subtraction.
+The 203 scans per batch are 7.25 per query. That is about 29
+instructions per row including intersections and control,
+above the estimate of 20 for minimum selection alone. Separate
+cache pass and all repetitions produced identical answers.
+
+The solve-only repetition profile above 0.1 percent gave
+minimum 56.82%, solve 42.15%, driver 0.54% and memset 0.42%.
+Disassembly shows the fixed 2048-byte workspace initialization
+once at solve entry before refinement. The only other calls
+in solve are to the profiled minimum kernel between scans.
+The row scan and mask intersection loops contain no calls.
+The tool's allocation guard reported zero events across
+40000 repetitions. The two Rust unit tests include direct
+enumeration and infeasibility. Scoped Clippy passed. No
+workspace-wide validation or public benchmark is claimed.
