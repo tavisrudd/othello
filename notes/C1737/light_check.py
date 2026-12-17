@@ -22,9 +22,9 @@ from simultaneous import (
 from simultaneous_check import reference
 
 
-def check_selection(data, scale):
+def check_selection(data, scale, kernel=None):
     axis, vs = compile_rows(True)
-    q, bases, _ = prepare(scale)
+    q, bases, _ = prepare(scale, kernel)
     targets = [mat for _, mat in systems(71, True, True)]
     assert len(targets) == 56
     seen = set()
@@ -54,7 +54,8 @@ def check_selection(data, scale):
                 continue
             b = [sum(base[i][j] for i in idx) for j in range(28)]
             feasible = (
-                dot(b, odd) % 29
+                (kernel is None or any(x % 2 for x in b[11:14]))
+                and dot(b, odd) % 29
                 and dot(b, even) % 29
                 and dot(b, q[-1]) % 169
                 and all(dot(b, row) % 13 for row in q[1:-1])

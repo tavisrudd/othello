@@ -1,0 +1,203 @@
+#+title: C1737 | Exact saturation of the two trace orbits at 2 and 11
+#+date: 2026-12-17
+
+* Result
+:PROPERTIES:
+:ID: org:01a28579-1a0e-7413-8d88-9f50c52ecdfe
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+In the 28-column lattice Λ of [[file:light.org][the integral ratio search]],
+use D_i,H_i for 0≤i<14. Within its rational span the
+integral lattice has local index one over Λ at 11 and
+eight at 2. The latter enlargement is elementary. Adjoin
+the half sums of D_i on the following three index sets.
+  {0,2,3,4,7,9,10,11}
+  {0,1,2,5,7,8,9,12}
+  {1,2,3,6,8,9,10,13}
+Their last three coordinates give the identity. Thus one
+can replace D₁₁,D₁₂,D₁₃ with these half sums.
+
+More precisely let b and c be the integer coordinates
+in this new odd basis and the unchanged even basis.
+For nonzero X with these coordinates, the minimum
+valuation among all conjugates, normalized at the rational
+prime, is
+  at 11: min(v₁₁(b),v₁₁(c)),
+  at 2:  min(v₂(b)+2/3,v₂(c)).
+Vector valuation means the least coordinate valuation,
+with infinity for the zero vector. For a primitive
+2-adic vector, achieving uniform positive valuation
+therefore costs exactly the fourteen conditions c≡0
+modulo 2, and the greatest possible uniform valuation is
+2/3. There can still be extra divisibility at some places.
+These statements concern this particular rational span.
+
+* Separating the cyclotomic factor
+:PROPERTIES:
+:ID: org:01a28579-1a0e-7413-8d88-9f4fc080a2a5
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+Fix R and vary the primitive root ζ. All pairs occur by
+the full linear image. After reindexing the scalar action
+as in [[file:join.org][the first join]], the coefficient of ζ^d for column
+i uses the point [2^(11i)d^(−5)]R. Indeed the original
+root exponent multiplier is 2^(19i) and 95≡11 modulo 28.
+The polynomial in ζ has degree at most 28 and vanishes
+at 1, by opposite cancellation for the odd trace and
+subtraction of 1 for the even trace. This holds before
+taking reduction and for any linear combination. At
+both primes the 29 roots remain distinct, so evaluation
+on all primitive roots detects every coefficient at
+each tested valuation, by the unit Vandermonde determinant.
+
+* Eleven
+:PROPERTIES:
+:ID: org:01a28579-1a0d-7483-a1f4-2567928d3d59
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+Use the nonsmooth components in [[file:lattice.org][the Tate calculation]].
+Write k=1,…,14 for positive indices and use their negatives
+for the other components. The shifted abscissa has valuation
+3k/29 and the ordinate divided by the shifted abscissa
+reduces to the same nonzero constant on positive indices
+and its negative on negative ones, by the leading Tate term
+and inversion. The smaller valuation of the pair R,2R
+belongs to R for k≤9, to 2R otherwise. In the second
+case 2R has negative index. Thus after dividing the odd
+row by that fixed constant, the chord slope gives +1
+through k=9 and −1 thereafter, with odd extension.
+The ratio gives 1 through k=9 and 0 thereafter, with
+even extension. Vary d from one point on component 1.
+Separate opposite rows since 2 is invertible. The two
+14-square matrices of values at j·2^(11i), j=1,…,14,
+have determinants 5 and 10 modulo 11, respectively.
+Hence every primitive combination survives at some place.
+
+* Two
+:PROPERTIES:
+:ID: org:01a28579-1a0d-7483-a1f4-25669a77521b
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+Let λ³=2, i²=−1. With x=−1−λ⁴X and y=2i(1+2Y)
+put V=Y+9λX. Direct substitution gives
+  V²+V−18λXV=X³−80λ²X²−23.
+Modulo λ⁴ one can therefore use V²+V=X³−23. All
+nonzero 29-torsion reduces injectively on the good model.
+For U=2V+1 one has U²≡1. The tangent slope is 3X²U
+to this precision and the doubling map on X is
+  T(X)=X⁴−2X.
+The subtraction matters modulo λ⁴. Put δ=X−T(X), a
+unit by good reduction. Then
+  U(2R) ≡ U(6X²δ−1),
+  slope_V(R,2R) ≡ U(1/δ−3X²).
+For the second identity first reflect the tangent intersection
+on the reduced model to get V(2R)=−V−1+tangent·δ modulo
+λ⁴. This avoids division by 2 in the congruence. The original slope is
+−iλ²(slope_V−9λ). The original even ratio reduces to X/δ
+since (x−19)/Δ=(X+5λ²)/δ with δ the abscissa difference
+to the indicated precision.
+
+Since 2^14≡−1 modulo 29, T iterated fourteen times fixes
+the torsion abscissas to this precision. The iteration
+from any lift of a residue root converges to the required
+value after fourteen steps: each step takes congruent
+inputs to closer ones by the binomial expansion. In
+particular X agrees modulo λ⁴ with an unramified lift.
+The computation in the mod-4 unramified algebra uses
+that agreement only modulo λ⁴. Its residue polynomial is
+the degree-420 squarefree division polynomial of the
+good curve. A monic lift defines an étale algebra.
+Equality on all residue roots detects the whole polynomial
+class. Every normalized odd row can be divided by the
+same U of the starting point, using the displayed
+multiplier for successive doublings.
+
+The fourteen even rows have binary rank 14. The odd
+leading rows at valuation 2/3 have rank 11 with kernel
+as above. Each kernel row has even coefficient sum, so
+the 9λ correction in the weighted sum vanishes modulo
+λ⁴. Its remaining normalized combination is congruent to
+an unramified multiple of 2. Hence each half sum is
+integral and has valuation at least 2/3 everywhere over 2.
+Its leading row after halving is obtained by dividing
+the mod-4 coefficient vector by 2 and reducing modulo 2.
+Indeed the λ⁴ error after dividing has positive valuation.
+The stacked rank with these three rows is 14.
+Separating by the two distinct fractional valuations now
+proves the minimum formula. At odd primes halving causes
+no loss. This proves the index claims, including exclusion
+of further mixed divisions.
+
+* Search on the enlarged lattice
+:PROPERTIES:
+:ID: org:01a28579-1a0d-7483-a1f4-2565b47f9ea3
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+For each scale s=1,2 work with numerators of twice the
+proposed input. In [[file:short_join.py][the lattice construction]] double the old
+basis and replace the last three odd pivot rows by 71
+times the kernel rows. The odd numerators modulo 2 must
+lie in the kernel, the even ones must be divisible by 2s.
+The determinant check, including the 71 and 13 conditions,
+is 2^25 · 13 · (71s)^14. Together with membership this
+proves the returned basis spans the imposed lattice.
+
+An unrestricted pilot rediscovered a previous input up
+to sign. The recorded search requires a nonzero half class.
+Run three Ergodis queries, each requiring one of the last
+three odd coordinates to be odd, and take the smallest
+(cost,mask) across the feasible cases. This union is exact.
+Otherwise use the same fourteen-row selection, local rules
+and score as light.org. The numerator scaling is a unit at
+13,29,71. It does not change the projected divisor or label.
+The recorded norms, derivatives, leading scalars and 2-adic
+exponents use numerator coordinates. Subtract 840 from
+the bit length and valuation at 2 for the integral input.
+
+| s | total bits median | private min | private median | private max | v₂ of norm |
+| 1 | 7172 | 6235 | 6847   | 7865 | 0 |
+| 2 | 7420 | 6224 | 6530.5 | 7246 | 560 |
+
+Here private bits refer to the same factor-free test as
+light.org, removing support shared with any preceding
+batch or the other representatives of the current batch.
+All 56 representatives retain a separate obstruction.
+The projected rank away from the detectors increases
+from 494 to 550. The improvement from the previous median
+6605.5 is small. The better result is the exact description
+of attainable uniform divisibility. No rank bound follows.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a28579-1a0d-7483-a1f4-25648ae3245a
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+Use the sibling private kernel and pinned environment of
+[[file:join.org][join.org]]. The finite arithmetic uses the same FLINT fallback
+for division polynomials, local algebras, exact CRT and LLL.
+The optimizer and its rule scope have not changed. The new
+verification computes the two dyadic ranks using division
+polynomials directly modulo 4. For a multiple j, the
+normalized ordinate multiplier is ψ_{2j}/(U ψ_j⁴), by
+the division polynomial formula. Even indices remove U,
+and U²≡1. The independent 11 test uses cyclic and negacyclic
+polynomial gcds. The search check uses the earlier arithmetic
+compiler and basis choices, verifies the selected masks by
+enumeration and compares direct point addition at three
+extra primes. The two search arrays in sat.json extend
+the light.json format with the same fields. The kernel
+and determinant fields give the local rank certificate.
+
+#+begin_src sh
+sha256sum -c notes/C1737/{paths,detector,simultaneous,light,sat}.sha256
+cd notes/C1737
+tmp=$(mktemp)
+run_sat() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+run_sat -c 'from paths import build; print("\n".join(map(str,build())))' >"$tmp"
+run_sat sat_join.py "$HOME/src/ergodis-private-c1737/target/release/ergodis-tools" "$tmp" --check
+run_sat sat_check.py "$tmp"
+#+end_src
+
+Omit --check to regenerate the certificate on stdout.

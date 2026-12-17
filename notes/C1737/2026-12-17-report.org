@@ -153,3 +153,42 @@ bound. No changes to the private solver.
   residue maps at 2 and 11 before imposing more coefficient
   divisibility. The independent bound on invisible classes
   is still missing. No incidental lead outside this test.
+
+* Saturation at 2 and 11
+:PROPERTIES:
+:ID: org:01a28579-1a18-7018-a8e7-fa91dc8eed65
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+[[file:saturation.org][Exact local minima and two saturated searches]]. The two
+trace orbits admit three independent half sums and no
+further division at either prime. The best median private
+part is now 6530.5 bits. Every new input remains obstructed.
+The index statement concerns the 28-dimensional span only.
+
+Sol supplied the nonsmooth Tate test. Terra caught the
+missing −2X in the doubling lift before certification.
+The corrected lift and an independent division-polynomial
+calculation agree. The optimizer and older selections were
+replayed, with saved exact norm data for the older batches.
+The fresh numerator CRT outputs were checked at three
+further primes. The bundled replay regenerates all norms.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28579-1a18-7018-a8e7-fa90a56d291b
+:ADDED: [2026-12-17 Thu 12:27]
+:END:
+- Settled (ej). The rank-three binary defect yields exactly
+  an index-eight enlargement. The divided leading rows
+  restore rank 14. No hidden mixed denominator remains
+  at 2 or 11.
+- Settled (tt). After saturation the full uniform dyadic
+  saving requires all fourteen even congruences and cannot
+  exceed valuation 2/3 on a primitive vector. The dyadic
+  search attains the corresponding 560 bits on every input.
+  One exploratory duplicate was removed by requiring a
+  nonzero half class in the recorded search.
+- Open. The uniform bound leaves place-specific savings
+  untested. Compare their index cost with the norm removed
+  before another height search. No strict ordinary upper
+  bound or incidental discovery arose.

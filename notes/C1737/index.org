@@ -114,3 +114,7 @@ of the even direction in the integral lattice.
 
 [[file:light.org][Integral even ratio and 28-dimensional search]].
 Next check saturation at 2 and 11 for cheaper congruences.
+
+[[file:saturation.org][Exact saturation at 2 and 11]]. Uniform divisibility is
+accounted for. Next test individual place constraints for
+a favorable norm saving relative to their lattice index.
