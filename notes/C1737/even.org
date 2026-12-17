@@ -1,0 +1,104 @@
+#+title: C1737 | Computing the half-trace basis by substitution
+#+date: 2026-12-16
+
+* The residue model
+:PROPERTIES:
+:ID: org:01a281fd-7be0-70a5-a732-5a92c925cbe6
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+Assume the field and local identifications in [[file:lattice.org][the integral basis construction]].
+Write X=x−19, H(X)=ψ₂₉(X+19), C=H(0), n=420 and D_j for the
+even denominator there. In the even point field put u=1/X.
+The reverse polynomial is Eisenstein at 29 up to its leading unit
+(the coefficient of u⁰ is 29). Thus locally the ring modulo 29
+is F₂₉[u]/(uⁿ). For j>0 put s=n−j. At the root,
+\[
+ D_j b_j=\lfloor H(X)/X^s\rfloor_{\rm poly}
+ =-\sum_{a=0}^{s-1} H_a u^{s-a}\equiv -C u^s\pmod{29}.
+\]
+Here H_a denotes a coefficient. The constant b₀=1 stays separate.
+So converting coordinates needs only diagonal scaling.
+
+* A single substitution
+:PROPERTIES:
+:ID: org:01a281fd-7be0-70a5-a732-5a916c59431b
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+Let φ=S₂u, computed by substituting x=19+1/u into
+\(x(2R)=g'(x)^2/(4g(x))+1-2x\), with g=x³−x²−77x+289,
+then taking the reciprocal after subtracting 19. Its linear
+term is 4u and its fourteenth iterate is u in the residue ring.
+Set \(T=14^{-1}\sum_{a=0}^{13}4^{-a}\varphi^{\circ a}(u)\).
+Then T=u+O(u²) and S₂T=4T. Since 2 generates the scalars,
+T^s has precisely character 2s and full-field depth 2s.
+Keep 1≤s<420 satisfying
+\[
+ 2s+30(10s\bmod 28)\ge840 .
+\]
+Within each character this selects a terminal interval of depths.
+It therefore gives the same subspace as the projected b's:
+a triangular change within one character preserves each such interval.
+In column l (basis element b_{420−l}) take
+\(D_{420-l}[u^l]T^s\), dropping the common nonzero factor −1/C.
+Reduce the rows, lift, and divide by 29 as in lattice.org.
+D_{420−l} divides D_{420−s} whenever l≥s. This supplies a
+single integer numerator and positive denominator for each
+preimage. Apply Φ to each, including Φ(1)=−1, to obtain the
+integral basis of F. No scalar matrix over the rationals is needed.
+
+* Check via a different generator
+:PROPERTIES:
+:ID: org:01a281fd-7be0-70a5-a732-5a90ea802ee5
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+[[file:even_check.py][The checker]] extracts all lifted coefficients from the integer
+numerators by leading-term elimination. It checks the identity pivot
+block, remaining point rows, scales, and assignment of depths.
+After removing the diagonal scaling it verifies stability of the
+195-dimensional space under S₃ by adjoining the substituted rows
+and checking rank. Tripling uses ψ₃ and ψ₄, independently of
+the doubling substitution. The linear coefficient 9 has order 14.
+Stability suffices: project each pivot row to its leading
+character using S₃. This preserves the pivot and cannot introduce
+a shallower term. These projections are independent and lie in
+the tested space. In each character they fill its selected terminal
+interval by dimension, proving equality. The checker shares the
+division-polynomial routine and FLINT with the generator, and checks
+an additional Ward identity at (16,13). It does not independently
+prove the imported local field identifications.
+
+* Certificate and replay
+:PROPERTIES:
+:ID: org:01a281fd-7be0-70a5-a732-5a8f53edadd1
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+The curve, prime, shift, range and formulas above are the complete
+inputs. As in [[file:trace_test.org][the trace tests]], native Ergodis and Evolve lack
+the needed division-polynomial and exact polynomial operations.
+This private check uses python-flint. Run with assertions enabled.
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c even.sha256
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B even.py --check
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B even_check.py
+#+end_src
+
+Omit --check to emit [[file:even.json][the compact record]]. [[file:even.sha256][The manifest]]
+binds both scripts and the record. The row hash uses row-major
+bytes c+14. The basis hash uses one ASCII line per preimage,
+denominator, colon, comma-separated ascending integer coefficients
+through the leading term, then LF. Order is 1 followed by increasing s.
+The generator also checks
+\[
+ |\operatorname{disc} H|=(\prod_{j=0}^{419}D_j)^2
+ 2^{280}11^{392}29^{419}.
+\]
+The leading coefficient of H supplies the same 29^838 factor as
+the squared product of the nonconstant numerator leading coefficients.
+
+Both checks passed. The 195 pivot depths s sum to 55665. There
+are 6849 nonzero lifted entries and the largest absolute numerator
+coefficient uses 2157 bits. This is a size measurement in shifted
+polynomial coordinates. It gives no estimate of vector lengths
+after embedding or of the first successful search radius.

@@ -63,3 +63,7 @@ endpoint divisors and a nonzero local label.
 [[file:alt.org][Alternative attacks and height]] · [[file:paths.org][forced path calculation]]
 · [[file:chord.org][local labels]] · [[file:extra_edge.org][third edge]] · [[file:2026-12-16-report.org][review dispositions]].
 Next target a small integral lattice for the height-limited graph.
+
+[[file:lattice.org][Integral bases]] · [[file:half.org][Half-trace search]] · [[file:even.org][Degree-420 replay]].
+Next reduce the embedded basis and test short half-traces.
+The ordinary class bound remains open.

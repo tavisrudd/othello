@@ -270,3 +270,47 @@ ordinary bound. Next seek an explicit small integral
 lattice in U for an inverse-ideal search. Do not
 increase the pencil coefficient box as a substitute.
 No incidental discovery arose.
+
+* Integral basis and half-trace reduction
+:PROPERTIES:
+:ID: org:01a281fd-7bf7-7640-9a85-58f1720e2805
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+[[file:lattice.org][Integral transport]] gives the two fields of degrees 840 and 420
+under the standing local hypotheses. [[file:half.org][Half-traces]] give a
+one-way height search with orientation and label tests.
+[[file:even.org][The exact replay]] constructs all 420 preimages and checks the
+195 corrections at 29 by a second scalar action. See the linked
+manifest for inputs, hashes and replay commands. No candidate
+enumeration or ordinary class bound is claimed.
+
+** Review disposition
+:PROPERTIES:
+:ID: org:01a281fd-7bf7-7640-9a85-58f04c5e824f
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+Two separate cold Astra reports accepted the technical arguments
+with minor revisions. For lattice.org (session
+01a281f4-e52a-7012-9eeb-77e0097179ac) we made the Fourier entry
+explicit, cross-checked the two indices by archimedean volume
+and specified the lifted pivot block. For half.org (session
+01a281f6-2436-7413-8c89-a13a9bb968eb) we specified the T^170
+cutoff at depth 85 and the one-way height implication. Both
+readers rechecked the repairs before the commit 45f7411cd.
+The subsequent computational check has the narrower scope in even.org.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a281fd-7bf7-7640-9a85-58ef9f4bbd3f
+:ADDED: [2026-12-16 Wed 20:13]
+:END:
+Settled: why can we dispense with rational scalar matrices?
+The complementary tail of the point polynomial leaves just one
+monomial modulo 29. The correction is intrinsic because the selected
+depths in each character are a suffix. Tripling verifies this without
+using the eigenparameter chosen for doubling.
+Open: how short is the first useful half-trace? The raw coefficient
+size cannot answer this. Next exploit the block Gram formula to
+reduce the actual embedded lattice, then test short vectors with
+the norm and orientation filters. Even a successful witness needs
+the matching ordinary bound for C1737. No incidental lead to log.

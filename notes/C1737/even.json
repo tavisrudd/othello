@@ -1,0 +1,9 @@
+{
+  "basis_sha256": "dcaffafde4cafb6d002dbe44cd96302bf5476237748b25238a9eba66887f6008",
+  "degree": 420,
+  "max_numerator_bits": 2157,
+  "nonzero": 6849,
+  "pivot_count": 195,
+  "pivot_sum": 55665,
+  "rows_sha256": "5c99773c3f97ae4d2a0995cf839699a7714765918add58222f3147a4318cdd7b"
+}
