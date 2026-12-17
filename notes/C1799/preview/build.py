@@ -25,7 +25,7 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
     if not dest.exists():
         dest.symlink_to(root / folder, target_is_directory=True)
 
-banner = 'The Hidden Structure Behind Hard Problems'
+banner = 'The Hidden Structure of Hard Problems'
 wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
 routes = ['Discover', 'Papers', 'Visual Guides', 'Ergodis']
 (out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
@@ -66,6 +66,18 @@ papers = {}
 library = Library(root, out)
 
 
+def site_header(path, prefix=''):
+    nav = ''
+    for label in routes:
+        route = label.lower().replace(' ', '-')
+        active = 'aria-current="page"' if route == path else ''
+        nav += f'<a {active} href="{prefix}{route}/">{label}</a>'
+    active_atlas = 'aria-current="page" ' if path == 'docs' else ''
+    return f'''<header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="{prefix or './'}">{wordmark}</a>
+<nav>{nav}<a {active_atlas}href="{prefix}docs/">Atlas ↗</a></nav>
+<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>'''
+
+
 def page(path, title, body):
     if path.startswith('paper/'):
         for pdf in re.findall(r'href="([^"]+\.pdf)"',body):
@@ -83,11 +95,6 @@ def page(path, title, body):
     dest = out / path
     dest.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(path).parts) or './'
-    nav = ''
-    for label in routes:
-        route = label.lower().replace(' ', '-')
-        active = 'aria-current="page"' if route == path else ''
-        nav += f'<a {active} href="{route}/">{label}</a>'
     scripts = ''
     if path == 'discover':
         # Replay the same recorded samples as the paper's switching figure (a).
@@ -111,9 +118,7 @@ def page(path, title, body):
 <script defer src="assets/package/dist/katex.min.js"></script>
 <script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
 <script src="site.js"></script>{scripts}</head>
-<body><header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="./">{wordmark}</a>
-<nav>{nav}<a href="docs/">Atlas ↗</a></nav>
-<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
+<body>{site_header(path)}
 <main>{body}</main>
 <footer><a href="./">Tavis Rudd · Mathematics</a>
 <a href="https://github.com/tavisrudd/math-papers-summary">GitHub ↗</a></footer></body></html>'''
@@ -185,7 +190,7 @@ for i,plate in enumerate(plates,1):
     alt = match[1] if match else f'Research programme, plate {i}'
     thumbs += f'<a href="guides/research-programme/guide.pdf#page={i}"><img src="{src}" loading="lazy" alt="{alt}"></a>'
 page('',banner,f'''<section class="hero"><div>
-<h1>The Hidden Structure <em>Behind Hard Problems</em></h1>
+<h1>The Hidden Structure <em>of Hard Problems</em></h1>
 {markdown(lead)}<div class="actions"><a href="discover/">Try three experiments →</a>
 <a href="papers/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
@@ -205,18 +210,23 @@ for script in ('atlas.js', 'data.js'):
                    f'src="{script}?v={version}"', atlas)
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../papers/')
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
-atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
-                      f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>　<a href="../visual-guides/">Visual Guides</a>')
+atlas = atlas.replace('../investigate/', '../papers/')
+# Atlas hash links must remain relative to docs/, so do not use a base tag.
+atlas = re.sub(r'<body>.*?<h1>', '<body>\n' + site_header('docs', '../') +
+               '\n<div class="atlas-page">\n<div class="map-heading">\n  <h1>',
+               atlas, count=1, flags=re.S)
+atlas = re.sub(r'(</nav>\s*)</header>', r'\1</div>', atlas, count=1)
+atlas = re.sub(r'</dialog>.*?</body>', '</dialog>\n</div>\n</body>', atlas, count=1, flags=re.S)
 # Refresh our stylesheet on repeated renders of an already branded atlas.
 atlas = re.sub(r'<!-- Portfolio style -->.*?<!-- End portfolio style -->\n?', '', atlas, flags=re.S)
-atlas = atlas.replace('</head>', """<!-- Portfolio style -->
+atlas = atlas.replace('</head>', """<!-- Portfolio style -->\n<script src="../site.js"></script>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/package/dist/katex.min.css">
 <script defer src="../assets/package/dist/katex.min.js"></script>
 <script defer src="../assets/package/dist/contrib/auto-render.min.js"></script>
 <script type="application/json" id="paper-routes">PAPER_ROUTES</script>
 <style>
-body {font-size:1rem;line-height:1.5;background:#f2eee3}
+body {font-size:1rem;line-height:1.5;background:var(--paper)}
 h1 {font-size:clamp(1.9rem,3vw,2.625rem)}
 h2 {font-size:clamp(1.5rem,2.1vw,1.75rem)}
 .reading .paper {font-size:1rem}
@@ -229,5 +239,9 @@ small {font-size:.875rem}
 </style><!-- End portfolio style -->
 </head>""")
 atlas = atlas.replace('PAPER_ROUTES', json.dumps(atlas_routes, indent=1))
-brand_css = (here/'brand.css').read_text()
+# Use the same theme, header layout and breakpoints as the portfolio.
+header_css = (here/'site.css').read_text().split('.eyebrow {text-transform:', 1)[0]
+header_css = header_css.replace('main,.bar,footer', '.bar').replace('nav,button,footer,.eyebrow,small', 'nav,button')
+header_css = header_css.replace('nav', 'header nav').replace('button', 'header button')
+brand_css = header_css + (here/'brand.css').read_text()
 (maps/'index.html').write_text(atlas.replace('</style>', brand_css + '</style>'))
