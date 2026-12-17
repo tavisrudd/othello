@@ -8,9 +8,9 @@ CSS = """
 .starts,.feature,.solver {display:grid; gap:0 clamp(2rem,6vw,6rem);grid-template-columns:1fr 1fr}
 .starts article,.feature,.solver {border-top:1px solid var(--rule);padding:1.65rem 0 2rem;min-width:0}
 .starts article {display:flex;flex-direction:column}
-.starts h3,.feature h3,.solver h2 {font:inherit;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.12;margin:.65rem 0 0;text-wrap:balance}
+.starts h3,.feature h3,.solver h2 {font:inherit;font-size:clamp(1.4rem,2vw,1.75rem);line-height:1.12;margin:.65rem 0 0;text-wrap:balance}
 .starts p,.feature p,.solver p {margin:1rem 0}
-.starts .dest {margin-top:auto;font-size:1.15rem}
+.starts .dest {margin-top:auto;font-size:1rem}
 .starts .eyebrow span {margin-right:1rem;color:var(--rust)}
 .feature {align-items:center}
 .feature img {width:100%;display:block;border:1px solid var(--rule)}
@@ -18,7 +18,7 @@ CSS = """
 .solver {grid-template-columns:1fr 2fr;align-items:start}
 .solver aside {padding-top:1rem}
 .solver dl {margin-top:2rem}
-.solver dt {font:inherit;font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.1;color:var(--blue)}
+.solver dt {font:inherit;font-size:clamp(1.8rem,3vw,2.625rem);line-height:1.1;color:var(--blue)}
 .solver dd {margin:0 0 1.6rem}
 .solver li {margin:.5em 0}
 @media(max-width:800px){

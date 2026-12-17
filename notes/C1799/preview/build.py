@@ -197,10 +197,16 @@ atlas = atlas.replace('</head>', """<!-- Portfolio style -->
 <script defer src="../assets/package/dist/contrib/auto-render.min.js"></script>
 <script type="application/json" id="paper-routes">PAPER_ROUTES</script>
 <style>
-body {font-size:21px;line-height:1.42;background:#f2eee3}
-.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
+body {font-size:1rem;line-height:1.5;background:#f2eee3}
+h1 {font-size:clamp(1.9rem,3vw,2.625rem)}
+h2 {font-size:clamp(1.5rem,2.1vw,1.75rem)}
+.reading .paper {font-size:1rem}
+#paper-dialog,#paper-actions,#paper-extra blockquote {font-size:.9375rem}
+#paper-title {font-size:1.375rem}
+#tip {font-size:.875rem}
+.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:.8125rem}
 #sheet {background:white}
-small {font-size:17px}
+small {font-size:.875rem}
 </style><!-- End portfolio style -->
 </head>""")
 atlas = atlas.replace('PAPER_ROUTES', json.dumps(atlas_routes, indent=1))

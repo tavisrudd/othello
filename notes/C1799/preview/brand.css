@@ -1,6 +1,6 @@
 .brand {
   display:inline-grid;text-align:center;white-space:nowrap;color:var(--ink);
-  font:400 clamp(21px,1.8vw,27px)/1 'STIX Two Text',Georgia,serif;
+  font:400 clamp(1.125rem,1.6vw,1.375rem)/1 'STIX Two Text',Georgia,serif;
   text-transform:none;letter-spacing:-.025em;
 }
 .brand span {padding:0 .25em .14em;border-bottom:1.5px solid var(--rust)}

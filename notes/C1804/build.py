@@ -88,8 +88,8 @@ if 'class="paper-actions"' not in page:
     actions = (f'<a href="{reading}">Read Interactively&nbsp;→</a>'
                f'<a href="{route}">Explore Proof&nbsp;→</a>')
     paper.write_text(
-        before + '</h1><p class="paper-actions" style="display:flex;flex-wrap:wrap;gap:.15em .85em;margin-bottom:.3em;font-size:clamp(18px,5vw,1em)">'
+        before + '</h1><p class="paper-actions" style="display:flex;flex-wrap:wrap;gap:.15em .85em;margin-bottom:.3em">'
         + f'{actions}<span>{resources}</span></p>'
-        + '<p style="display:flex;flex-wrap:wrap;gap:0 1em;margin-top:0;color:var(--muted);font-size:.8em">'
+        + '<p style="display:flex;flex-wrap:wrap;gap:0 1em;margin-top:0;color:var(--muted);font-size:.875rem">'
         + f'<a href="https://doi.org/{concept}<span>First public deposit {deposit}</span></p>' + after)
 print(route)
