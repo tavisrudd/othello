@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={What Must Survive the Last Arrival?},
+\hypersetup{pdftitle={Original pairs for softmax attention offline and in a stream},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Support Bounds for Offline and Streaming Softmax Attention},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -53,7 +53,7 @@
 \newcommand{\boxmark}[2]{\draw[red,thick,fill=white] ({#1},{#2}) ++(-.11,-.11) rectangle ++(.22,.22);}
 \mono{VISUAL GUIDE / SOFTMAX ATTENTION}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What must survive\\the last arrival?\par}
+{\sizeat{36}{40}Original pairs for\\softmax attention\\offline and in a stream\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
@@ -77,7 +77,7 @@
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
 
-\plate{1}{IRREVERSIBLE CHOICES}{Which row can you afford to lose?}
+\plate{1}{IRREVERSIBLE CHOICES}{Here five pairs suffice offline and deterministic streaming requires six}
 {Inspect each arrival, then count the tokens still eligible. Keep any notes you like. An evicted token stays out of the final summary.}
 \begin{panel}
 \sub{Six tokens of equal mass}{exact example}
@@ -116,7 +116,7 @@ Read down a column. Two choices work. Now read along a row. Somewhere it is esse
 \end{panel}
 \takeaway{Five originals suffice for each final answer. A deterministic policy must keep six until the ending is known.}
 
-\plate{2}{THE FINISHED INPUT}{One equation can do the work of two}
+\plate{2}{THE FINISHED INPUT}{Offline, matching the attention ratio directly saves constraints}
 {Use weights $\rho_i>0$ of sum one, unit-ball keys $x_i$ and values $v_i$ of diameter at most one. Choose new weights $\nu_i\ge0$ of sum one on the same pairs.}
 \begin{panel}
 \sub{Cross the two fractions}{local argument}
@@ -156,7 +156,7 @@ With more than $1+dM_p$ positive weights the columns are dependent. A dependence
 \takeaway{Once the input is complete, matching the ratio through degree $p$ costs at most $1+dM_p$ originals.}
 
 
-\plate{3}{THE UNFINISHED INPUT}{What would another arrival reveal?}
+\plate{3}{THE UNFINISHED INPUT}{Two different endings can reveal the normalizing sum}
 {Keep the same prefix. First build a summary that survives additions. Then ask whether every successful algorithm must work this way.}
 \begin{panel}
 \sub{Keep two sums ready to add}{from the paper}
@@ -196,7 +196,7 @@ This subtraction assumes the same prefix sums on both branches. A streaming algo
 \end{panel}
 \takeaway{The two answers recover a common denominator. The algorithm owes us only one answer.}
 
-\plate{4}{POLYNOMIAL TESTS}{Separate the grids before isolating a point}
+\plate{4}{POLYNOMIAL TESTS}{Two polynomial tests detect a missing original pair}
 {In one dimension put $t=B/3$ and $y=(e^{tx}-1)/(e^t-1)$ for $0\le x\le1$. Which cubic tests can the permitted queries see?}
 \begin{panel}
 \sub{Read across two levels}{exact example}
@@ -246,7 +246,7 @@ For the general degree-$p$ grids, Section 3 bounds the sum of absolute expansion
 \takeaway{One test bounds interference. A second test can then detect a missing original.}
 
 
-\plate{5}{THE LOWER BOUND}{An ending can protect every label but one}
+\plate{5}{THE LOWER BOUND}{Here at most one ending can succeed after a prefix type is lost}
 {Return to $h$ key coordinates. Section 3 puts up to $M_p-1$ types at each of $d+1$ value labels. Split unit mass equally over the chosen types.}
 \begin{panel}
 \sub{Put the last value just outside}{from the paper}
@@ -290,7 +290,7 @@ Fix the random bits before comparing the endings. The retained prefix is identic
 \end{panel}
 \takeaway{To beat success probability $1/(d+1)$ on every fixed input, the cap must accommodate every distinct prefix type.}
 
-\plate{6}{SHARP SUPPORT BOUNDS}{How much does the unknown ending cost?}
+\plate{6}{SHARP SUPPORT BOUNDS}{The leading counts are $\min(N,dR)$ offline and $\min(N,(d+1)R)$ in a stream}
 {Fix $h,d\ge1$ and $B>0$. With positive masses and $N$ original pairs, let the uniform error $\varepsilon$ tend to zero.}
 \begin{panel}
 \sub{Count one family at a time}{from the paper}

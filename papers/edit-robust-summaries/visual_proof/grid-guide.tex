@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How much can a grid hide?},pdfauthor={Tavis Rudd},pdflang={en},
+\hypersetup{pdftitle={Space for grid queries after score updates},pdfauthor={Tavis Rudd},pdflang={en},
 pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -63,7 +63,7 @@ pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \hypertarget{atlas}{\mono{VISUAL GUIDE / GRID SETS}}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How much can\\a grid hide?\par}
+{\sizeat{36}{40}Space for grid queries\\after score updates\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{30pt}
@@ -85,7 +85,7 @@ pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
 \end{minipage}\par\vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in eight plates}
 
-\plate{1}{THE QUERY}{Which hidden points can answer tomorrow?}
+\plate{1}{THE QUERY}{Binary grids need only the points with at most $k$ predecessors}
 {A query looks left and down, including its own row and column. It asks whether the resulting rectangle contains a point.}
 \begin{panel}
 \sub{Erase one point in each grid}{exact example}
@@ -133,7 +133,7 @@ Erase them to distinguish the sets (Proposition 2.1).
 \end{panel}
 \takeaway{The possible retained sets are exactly the $k$-thin sets. Each point has at most $k$ predecessors in the set.}
 
-\plate{2}{ONE EDIT}{How many ways can a single point hide others?}
+\plate{2}{ONE EDIT}{With one predecessor allowed, comparable points form disjoint stars}
 {Join comparable points. With one predecessor allowed, follow a join down. Can you go down once more?}
 \begin{panel}
 \sub{Every component is a star}{visual proof}
@@ -181,7 +181,7 @@ stars by a finite list of row counts.
 \end{panel}
 \takeaway{On an $R$ by $R$ grid the one-edit count is $\displaystyle\sum_{j=0}^{\lfloor 2R/3\rfloor}\binom{2R-j}{2j}\binom{2R-2j}{R-j}$.}
 
-\plate{3}{THE SCALE}{A whole band of cells can be chosen freely}
+\plate{3}{THE SCALE}{A narrow diagonal band can hold any subset without exceeding $k$ predecessors}
 {Order points by their coordinate sum. How far can you move southwest before you leave three consecutive levels?}
 \begin{panel}
 \sub{Six cells under one corner}{exact example}
@@ -233,7 +233,7 @@ must also account for where their points can go.
 \end{panel}
 \takeaway{The natural depth is of order $\sqrt{k+1}$. How much freedom is there at each depth?}
 
-\plate{4}{THE STAIRCASE}{Five rectangles count the same cell}
+\plate{4}{THE STAIRCASE}{Each chosen cell appears in as many rectangles as its hook length}
 {Shade every cell at or below a chosen point. Along the boundary, each vertex looks into a rectangle to its southwest.}
 \begin{panel}
 \sub{Look down from a vertex}{local argument}
@@ -279,7 +279,7 @@ counts the hook length of every chosen cell once.
 \end{panel}
 \takeaway{For any such path its generating set $A$ satisfies $\sum_{c\in A}h(c)\le (2R-1)(k+1)$.}
 
-\plate{5}{THE UPPER BOUND}{Can a crooked path buy more choices?}
+\plate{5}{THE UPPER BOUND}{One upper bound on the count holds for every staircase}
 {Hold the path fixed. Charge a cell according to how many times the staircase sees it. Then compare all possible staircases at once.}
 \begin{panel}
 \sub{Give every subset a weight}{local argument}
@@ -331,7 +331,7 @@ $R\ln(2)/4$.
 \end{panel}
 \takeaway{Proposition 4.1 balances $2\alpha RK$ against $\pi^2R/(24\alpha)$ to give $\ln N_k\le\pi R\sqrt{K/3}+O(R+K)$.}
 
-\plate{6}{THE LOWER BOUND}{A band with a thinning edge meets the bound}
+\plate{6}{THE LOWER BOUND}{A random band matches the leading term of the upper bound}
 {Start at the antidiagonal. As you step southwest, a chosen point can be seen from more cells. Make it less likely to appear.}
 \begin{panel}
 \sub{Move down one level at a time}{local argument}
@@ -379,7 +379,7 @@ $(1-o(1))\pi R\sqrt{k/3}$, using incomparable blocks for large $R$.
 \end{panel}
 \takeaway{As $k\to\infty$ with $k=o(R^2)$, the natural logarithm of the count is asymptotic to $\pi R\sqrt{k/3}$.}
 
-\plate{7}{SCORES}{A higher score can bring a point back into view}
+\plate{7}{SCORES}{A high score can remain visible behind many lower scores}
 {Give each cell a score from $0$ to $S$. Zero means empty. A query now returns the largest score in its rectangle.}
 \begin{panel}
 \sub{Raise the threshold}{exact example}
@@ -427,7 +427,7 @@ Section 3 repeats this count as both space and scores are subdivided.
 \end{panel}
 \takeaway{For fixed $d\ge2$, a grid of side $n$ needs $\Theta_d\!\left(n^d\log_2(1+S(k+1)^{1/d}/n)\right)$ bits for $0\le k<n^d$.}
 
-\plate{8}{THE PAYOFF}{When does each score cost a whole binary grid?}
+\plate{8}{THE PAYOFF}{For $S\sqrt{k+1}/R\to0$, each level costs about one binary grid}
 {At each positive threshold keep the points with at most $k$ predecessors meeting that threshold. Can their costs add?}
 \begin{panel}
 \sub{Give each score its own diagonal}{exact example}
