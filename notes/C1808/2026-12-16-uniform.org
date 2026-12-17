@@ -41,9 +41,10 @@ For either pure unit dipole d_k²=1. The remaining p'' sum vanishes
 even without knowing p'': second-order balance says the weighted
 edge flow p''−p l²/2 is divergence free (within-corner sine has no
 quadratic term). Pair it with the vertex difference l and use the same
-odd cancellation. There is no mixed dipole entry by reflection.
-Indeed A↔C with half reversal and phase negation preserves the path
-support, hence its unique correction, and sends (x,y,z) to (x,−y,−z).
+odd cancellation. For mixed terms use simultaneous half exchange.
+It preserves the path support and the second-order forcing p l²/2.
+Uniqueness gives invariant second-order corrections, so each block sum
+of p2 l vanishes. The full path lacks mirror symmetry (C1809).
 
 For transparency the weighted sums of p' l kappa_ij on successive
 blocks, using the printed first-order links in Appendix A, are

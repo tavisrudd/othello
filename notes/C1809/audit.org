@@ -1,0 +1,78 @@
+#+title: C1809 — Directed technical audit of the split-square barrier
+#+date: 2026-12-16
+
+Inputs at 3afc67684 were C1806/2026-12-16-barrier.org,
+C1808/2026-12-16-uniform.org and C1807/2026-12-16-connections.org.
+Compared the formulas with [[https://arxiv.org/pdf/2610.21271v2][O’Keeffe v2]], Table II and Appendix A,
+pp. 9–11. This is a directed audit. Run 01a2828d-c0de-7ac1-b430-e7fc44c7cda5, gpt-6.3-astra (session metadata and turn_context).
+No model-specific clearance, novelty assessment or source-script replay.
+
+* Required repair in C1808
+
+The claim that reflection preserves the correction path is false.
+Lemma 3 uses Am–Bm–Cm–W–Cp–Bp–Ap. Reflection takes Cm–W to
+Ap–W, which is absent. Thus uniqueness does not imply exact symmetry.
+The stated leading coefficients nevertheless survive.
+
+Use the report's orientation, weights and convention that p'' is
+the coefficient of s². Second-order balance equates the divergences
+of the weighted p'' and weighted p l²/2. The within-group sine is odd.
+By Table II the latter flow has outgoing minus incoming sums
+
+  D, 0, −D  per half in A,B,C respectively, and 0 at W,
+  D = ((w−1)² + q(w+1)² − ρ)/2.
+
+The unique path solution has p''=D on Am–Bm, Bm–Cm and their two
+plus counterparts, zero elsewhere. In particular p'' is invariant
+under simultaneous half exchange. Thus each block's p'' l sum vanishes
+separately, even for arbitrary rigid d. The p l³ and p l kappa_ij²
+sums vanish by the same parity. Only the p' cross term remains.
+
+On z=0 the minimizing breathing vector has entries
+(α+ρ)x+(α−ρ)y, 2βx, (α+ρ)x−(α−ρ)y. In the derivative of the
+energy coefficient, the four block sums from C1808 combine to
+
+  (U−W)x(ζ_A+ζ_C) + (U+W)y(ζ_A−ζ_C) + 2Vx ζ_B.
+
+This yields the reported A₁ and B₁ with zero xy. I checked U,V by
+multiplying the two Bm-column extras by (−(w−1),w+1)/2 and
+(w−1,w+1)/2 respectively. The W weight cancels a/xW, giving
+W=(A1+A2−4κ)/2. The stated coarse bounds imply strict positivity.
+No symmetry of higher orders is needed.
+
+* Other checks
+
+- Appendix A counts each pair once in L=Q/2. With the specified E
+  its quadratic Taylor term is L/2. The third column in (d0,d1,d2)
+  is e3−e2, so the xz matrix entry actually vanishes by b13+b23=f+e,
+  and yz is O(t). At threshold C=b33/2. Each oriented block at s=0
+  contributes −2a²ρ sin d. The cubic is positive 8a²ρ xyz, giving
+  K=32ρ²/b33. I used the threshold enclosure in (C1).
+- The joint scaling suppresses residual soft quadratic errors by
+  O(τ), mixed stiff terms by O(√τ), and cubic errors by O(s/√τ).
+  Along the extended ray s³/p ≤ s/(T√τ). At the final rigid
+  segment (θ,θ,−3θ,θ) the sign is negative through π/2. The
+  cylinder and extended ray give matching costs. The graph argument
+  requires the realized-density centering specified in C1808.
+  In the diffusion argument the fast physical corrector cancels the
+  cross mobility and its value vanishes locally. The growing cutoff
+  costs are dominated by Gaussian tails. I see no further obstruction
+  within the stated conditioned-start and deterministic graph scope.
+- C1807 checks algebraically. The sign in M gives −2uvw in det M.
+  Homogenization gives the stated four Segre nodes and no singularity
+  at infinity, even over C. The quadric gives Σu²=−3h² and then
+  uvw=2h³. At infinity the product gradient points in the single
+  missing coordinate. Smoothness, connectedness and genus follow.
+  The fibre integral is 2(π/2)². The row labeling agrees with
+  papers/summary/THREADS.md lines 68–73. For two such +3 binary
+  eigenstates, switching by one makes their sum twice the four-row
+  indicator. Its eigenvalue forces all three internal signs per row
+  positive. This check assumes the +3 convention. The public reader
+  could not be opened independently.
+
+* Mystery ledger — ej + tt
+
+The path asymmetry raised a concrete concern about a mixed leading
+coefficient. The explicit second-order solution settles it for all
+rigid modes. The exact finite-s reflection claim should be removed.
+No additional mystery affects the audited limiting coefficients.

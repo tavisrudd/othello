@@ -1,0 +1,90 @@
+#+title: C1810 — Split-square escape and Cayley reduction, focused search
+#+date: 2026-12-16
+
+* Coverage and findings
+
+Zero sources read at full text. Five partial reads from shared cache
+PDF text extractions. No verdict on other versions. Bounded input to
+a ledger, with no public claim or change to any prior verdict.
+
+The searches below located no counterpart of C1806 / C1808's
+two-target communication height on the corrected seven-cluster
+family, including the uniform product law and its s⁸ endpoint.
+Nor did I locate an application of the three-mode Cayley polynomial
+to this escape problem. This leaves priority open. O’Keeffe already
+reports the endpoint stability and the scale of the weakest mode.
+The equal-coordinate construction and the elliptope have explicit
+antecedents. Exclude standalone novelty for these, and leave the
+volume, coordinate distributions and other C1807 connections
+unclaimed. The statistics searches were exploratory only.
+
+* Source cards
+
+- Kevin P. O’Keeffe, Beyond 11/16, arXiv:2610.21271v2, partial.
+  Discussion at “Closing the gap” and Appendix A, remark after
+  Lemma 3. Reports weakest mode s²(t+s), including positivity
+  of the first correction on the dipoles at the endpoint. This is
+  local curvature. It does not determine the height of a path.
+  SHA-256 700680b07fed00a3265812718759390572b4c6311b2540bf5367cca2f8a613cb
+- Kevin P. O’Keeffe, Below 3/4, arXiv:2611.40684 (v1), partial.
+  Figure 3 caption (c), nearby S7 discussion, and passage on
+  alternative split supports (extraction lines 1098–1103).
+  Studies closeness to square states and connectivity.
+  Both O’Keeffe texts also searched case-insensitively for
+  =barrier|escape|metastab= with no escape-height match.
+  SHA-256 bce5f92bcb43a79a198ba676a22b6f895eaee2076f74dc3060f93a5a1bf427af
+- Berglund, Medvedev and Simpson, Metastability in the stochastic
+  nearest-neighbor Kuramoto model of coupled phase oscillators,
+  arXiv:2412.15136 (v2), partial. Abstract opening and relative
+  communication height definition following Fig. 5, extraction
+  lines 292–305. Relevant for the minimax concept and transitions
+  of twisted states on a nearest-neighbor ring.
+  SHA-256 acd805aaa31d8599882dc66d261b20908e75e80ed8195b42315b4268ca2c4096
+- Daniel Huybrechts, The geometry of cubic hypersurfaces,
+  cache key 10.1017/9781009280020, partial, author Notes.pdf,
+  PDF pp. 80 and 257, equal-coordinate passages at extraction
+  lines 5663–64 and 16570–87. Explicit Segre section x₄=x₅,
+  also general equal pair. This already covers the section up to
+  labeling, independently of the coordinates of the reduced energy.
+  SHA-256 c141f797dd289a41e65712ed0fa5d4122ad7ce74bc5f39d99c59c2ecae7a1d44
+- Plaumann, Sinn and Wesner, Families of faces and the normal cycle
+  of a convex semi-algebraic set, arXiv:2104.13306 (v1), partial,
+  Example 2.8 opening through the four nodes. Sign reversal of
+  the third coordinate gives C1807's polynomial. Caution from this
+  audit: the preprint uses the non-strict sublevel component, which
+  reaches infinity on x=y=z=r≥0 since f=−(r−1)²(2r+1).
+  Retain C1807's strict central component and then take closure.
+  SHA-256 0f97cf9cf8cd3ffeb2bf37ef30ac769f2fc8a91869d3c9dd6359640ae06619cc
+
+* Search record
+
+OpenAI web.run short results, search_query or literature_search_query
+(arXiv literature). Counts include duplicates. Screened title prefixes
+(first 38–100 characters, at least 38 when available) on returned
+lines containing literal “ (http”, with selected excerpts for leads.
+Manual criteria were dense Kuramoto split states, Kuramoto minimax
+energy barriers, explicit Cayley polynomial as escape level, elliptope
+or equal-coordinate hyperplane. The source cards give the promoted
+works. Stopped after these queries and primary checks, without a
+citing-set inference. MathSciNet NOT COVERED (institutional access),
+Google Scholar NOT COVERED (automation restrictions), zbMATH not
+queried. Two interrupted PDF downloads were replaced with complete
+copies and verified by text extraction. No outstanding PDF access
+failure for promoted works.
+
+- W0 web (16) "Beyond 11/16" Kuramoto "barrier" O’Keeffe escape
+- W1 web (11) Kuramoto "split-square" seven cluster energy barrier dense networks
+- W2 web (17) Kuramoto networks energy barrier escape twisted states dense synchronization threshold
+- W3 web (18) "Cayley cubic" "Segre cubic" hyperplane section coordinates equal
+- W4 web (18) Kuramoto "Cayley cubic" escape saddle potential elliptope
+- W5 web (19) "Beyond 11/16" "Kuramoto" dense networks split square O’Keeffe followup
+- Q0 web (19) "Families of faces and the normal cycle" arxiv
+- Q1 web (20) uniform correlation matrices marginal semicircle volume 3x3 LKJ independent correlations
+- Q2 arXiv literature (12) "Kuramoto" "split square" "barrier" energy metastability 2610.21271
+- Q3 arXiv literature (12) "Kuramoto" "split" "O’Keeffe" connectivity Kuramoto energy barrier saddle
+- T0 web (18) "Kuramoto" "energy barrier" escape saddle synchronization twisted states minimax
+- T1 web (19) "correlation matrices" "volume" random 3x3 uniform Joe marginal LKJ
+- T2 web (10) "split states" "Kuramoto" O'Keeffe escape saddle metastability 0.6929077
+- T3 web (18) "Cayley cubic" escape "potential" saddles Hamiltonian xyz
+
+Run 01a2828d-d7d6-7fe3-9d15-460ba151940d, gpt-6.3-astra (session metadata and turn_context).

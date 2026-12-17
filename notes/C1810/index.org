@@ -42,3 +42,5 @@ Owned paths limited to this card and its CLI link. Report evidence and limits wi
 :END:
 
 Bound the comparison by the logged searches and source depth.
+
+[[file:2026-12-16-search.org][Search ledger]]
