@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1824
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a retrospective publication and source record for the C1823 narrative guide.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 14:03]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-17 Thu 14:19]
+  Note: Added the C1823 guide and private brief, linked all paper pages, merged the catalogue views and verified the preview and local mirror.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Follow-up to [[file:../C1823/index.org][C1823]] and its [[file:../C1823/plan.org
 
 Keep source, script, review and brief in notes/main/visual-guide-sources/summary/two-hard-problems-one-fool. Move the finished guide to papers/summary/guides/two-hard-problems-one-fool. Preserve C1823 links. Update summary navigation, validate PDF, thumbnails and links, and sync the local summary mirror only.
 
-* TODO Add Two Hard Problems, One Fool? to the visual guide collection
+* DONE Add Two Hard Problems, One Fool? to the visual guide collection
 :PROPERTIES:
 :ID: org:01a285d0-d50d-700e-9182-41f63efbf64c
 :ADDED: [2026-12-17 Thu 14:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 14:19] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 - [[file:../main/visual-guide-sources/summary/two-hard-problems-one-fool/editorial-brief.org][Editorial brief, review and checklist disposition]]
@@ -60,3 +69,11 @@ Keep source, script, review and brief in notes/main/visual-guide-sources/summary
   narrow layout and simulated mouse dwell and cancellation. Live
   preview on 42965 passed 117 page checks and 782 URL checks.
   No changes to mathematical claims or paper releases.
+
+- Authority =62c98552a= and local summary =5badd9e= have identical
+  portfolio trees =d3135da675f8c45e470c20940a77243a85f8057c=.
+  Browser checks with simulated mouse input confirmed all 83 paper
+  cards show the matching title, headline and cover where supplied.
+  Mouse dwell is one second, opening takes 260 ms on supporting
+  browsers and reduced motion is respected. No incidental research
+  observations. No remote push or new manuscript release.

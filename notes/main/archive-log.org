@@ -73,6 +73,7 @@
 - [2026-12-16 Wed 11:32] [[file:../C1473/index.org][C1473]] — Portfolio review delivered with ranked tests, negatives and 52-manuscript coverage. See 2026-12-12-number-theory.org and coverage.org.
 - [2026-12-16 Wed 11:32] [[file:../C1474/index.org][C1474]] — Three-field triage, comparisons and independent reviews complete. See 2026-12-12-outward-applications.org and report--details.org. Follow-up cards remain separate.
 - [2026-12-17 Thu 12:31] [[file:../C1821/index.org][C1821]] — Ranked ten guides with 30 checked examples. Private audit only.
+- [2026-12-17 Thu 14:19] [[file:../C1824/index.org][C1824]] — Added the C1823 guide and private brief, linked all paper pages, merged the catalogue views and verified the preview and local mirror.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
