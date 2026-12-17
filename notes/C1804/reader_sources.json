@@ -1,0 +1,224 @@
+{
+  "ame_lu": {
+    "inputs": {
+      "ame-lu.pdf": "086f1d783cb5e89e36cdae533993ea3a3eaf0fe80264eb4bc2109a1399ff117f",
+      "figures/01-operator-holonomy.tex": "3179a5cff343d9bcb3c43196ada786fbb9fdd3db1137d4448387a7db7aab79fc",
+      "figures/02-axis-recovery.tex": "ce2383318854e09df732afe647668d13d1d12cee1e2f43b6cb5ce8b2ce6cb844",
+      "figures/04-defect-landscape.tex": "559abd888d4469c2bb9e4bc8623f977d1714ab4ac95967c47d075589d52baba8",
+      "frontmatter/index-terms.tex": "187e03eb0106383ebcd2aebcd0c728bb0a265591ca1ceffda277c90302044723",
+      "main.tex": "ca6a1ba96769b6af42de1d2bcdf1ffff66a76d88320afd87be3261f27d6563b8",
+      "refs.bib": "3ab041080673a16ff937f091a7eb98c42ca494e7c509addc62781c72704ff307",
+      "sections/01-introduction.tex": "95e4907fede7184e87dc22cf8a4acde76d986b9671dd5d43d29a80c0d7fdc997",
+      "sections/02-geometry-ame-dictionary.tex": "3269f501922c555009d18110d7b6d760cf6b57fd1d27417fe53189c8d5521c86",
+      "sections/03-exact-rigidity-atlas.tex": "6e21bdf7e8a10542212acd0094faf84967931b79a5b13c7c432a1fd8b222fd08",
+      "sections/03a-marginal-verification.tex": "74e922dc68cef7941fa25e623e7c39806fd47f872c25cd9e1bf7160b86b9537d",
+      "sections/03b-fast-recognition.tex": "2c118026c6c08876936e822c937ef39364515e6e7faf3d91caf4faff57b96b07",
+      "sections/04-prime-endomorphism-algebra.tex": "e8da315b0e164c56449d4aa328dece3af8167f0b499271418398d48b2d84cb9d",
+      "sections/05-quantitative-rounding.tex": "4034b9822e6262aa8f1aaf7f9e9ad59f9cff361df76fe89f5a2c0b6df1b313ad",
+      "sections/05b-uniform.tex": "d7216590408c0ee32fdfc68334e8c336e78246909eca60db71d75afa28a34fec",
+      "sections/05c-operational.tex": "9a9e920c010ef843683027ef9e59b453d653ae258803beb9032fdd7185083ebe",
+      "sections/06-paths.tex": "24f6aa901c9bd8c9087e0b0dfbc0a64427f3f88bf40771ea80de8d35400c2977",
+      "sections/07-conclusion.tex": "09fe855deb0e23bf668254bc47daa642fe009fb855c84383aae799842672f41b",
+      "sections/08-verification-boundary.tex": "a7aea80c74cc893f06bcc8119f20e76ec2483b8a7f99481e9ef800bd45a2db0a",
+      "sections/A-secondary-quantitative.tex": "4c436d53ceafd34841dfa9327c785a46e127ba593ccaccb573f69c6a1d08aa0d",
+      "sections/B-endomorphism-code-structures.tex": "f5747e9f3a2eac151eea1a7d766f7b96b3f56c6f18667e348c634351d3bacfd8",
+      "sections/C-marginal-verification.tex": "de8acdc431ebc12a0d0ec47609d6101607fd88605d7ee941e2dc572b06bd8442",
+      "visual_proof/guide.pdf": "428068006a694975a9ddbca8c14f93c6b65e108e9e5f7581a90911238a9d0781"
+    },
+    "lean": {
+      "finitegeom": "af763be7ce35be43937f75be20b8f24d03057208"
+    },
+    "outputs": {
+      "proof/guide.css": "afce7b98cf291d6e44d389addd17e835d61c414b4144b7cbdbeb3f7cc61035f3",
+      "proof/index.html": "164c00d47588bb6b5a50105a40480d44cf5cb4df061bc40bab4a71c60b5ee074",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "fc42242c53a815c3ee5d4667432fb99560eaa76f45b581e77c8cc491c788ddb7",
+      "read/ame-1.png": "cb2fe85bfa2c2b956e1d4ed11af86c4d2cb465b74a229716728ee19fca739c64",
+      "read/ame-2.png": "ac6f89585d688b0f137f13627aad35fa270e6b08bfdcd29f34f581c5c51e585d",
+      "read/ame-3.png": "68ee928781773771998258fc706ad80f4a63c64dd367f65d2853e7a6c8603b43",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "cf0b8e4dc6cf67a0b2a1c1570798979cc09db34ce515ff13a6328b95b49bf1f8"
+    },
+    "revision": "f98b5e02d8c2792d733f908c43c66f9c02a6a3cc"
+  },
+  "chordal-conference-reconstruction": {
+    "inputs": {
+      "chordal_conference_reconstruction.pdf": "83c9311d29e939b099ed07892a4266a4fea61da1459ea269a341e11d12aeabed",
+      "chordal_conference_reconstruction.tex": "e0995e162951161f31b76c511bcb3fd240dfe19e912503132ef5f987e656c5b7",
+      "visual_proof/guide.pdf": "3a51d28f678985111a322369e1d43ae06e041d0e4e93e9d1679bf4ed8ffbca79"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "152e4ab5dd522d94cc2e5d922b3148adeffb8fe69cc013862e1a641e283070f3",
+      "proof/index.html": "6cc4c59ea011a96dc49a26e969fba030fa197e002cbad6ff89e74da80195a095",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "af5daf5a9555f7a52244f4161d97e14d006f7a10ce7f1e97d3b3687d1ee4a920",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "8019347d242130990bab974f0f8763d59904efe44642d7782a5bafd3bd4792f3"
+    },
+    "revision": "2ac9d51795634940c9b5b53e94b269572aa4a3ba"
+  },
+  "clebsch-rigidity": {
+    "inputs": {
+      "FORMAL_COMPANION.json": "50ede42f3cb831d2fbef71ef62ab06279627cdeda86a868c195013dcb6d3603d",
+      "clebsch_rigidity.pdf": "5612c72dd41ad9fd6c05997951b83ad7b0df070b9eb66fc4f93bae9ecc5ca532",
+      "clebsch_rigidity.tex": "98856dcc21e827c5eab485762da7970a65b1eb32c37b778e24f6d714a6b6bd84",
+      "visual_proof/guide.pdf": "c3500ac45a1895e79b75c44d639613dce93fa6a749670991776db3d2ff39c415"
+    },
+    "lean": {
+      "finitegeom": "f7b974379b91cff98b6399312bf2030d9c2d6f1e"
+    },
+    "outputs": {
+      "proof/guide.css": "140a72307d202637d59455163d462dcade0868127851620acf6a37b142476896",
+      "proof/index.html": "996e726d5669efd189ab3607750dad9c76ef7919f95faabb8936a01cae7ec9d0",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "8de051dfd4b13b99bb8f6e24defcc88c6139fa2834bf63b029ffa34d0fb61950",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "62d8c97662c2146c02e102730ab186672dd0ab0432f38db2d251c063bb4523ef"
+    },
+    "revision": "879d3866eec8bebf104470d09595932f2ed9cdc7"
+  },
+  "compositional-recovery": {
+    "inputs": {
+      "compositional_recovery.pdf": "cf7df706b6c4e63dcfee3a3f77f80c4a2ae500332ad5df9aa62928440e071743",
+      "compositional_recovery.tex": "05d011ae832d79919eb4d9afa8f934c86a2446bab0a2c9adaba87ecb1ab7636f",
+      "figures/ergodis-benchmark-highlights.tex": "66eff10fc9c4bb91da7eb2f39a7498709e57e5063fbc4b27fc8e2f732497f890",
+      "figures/ergodis-pipeline.tex": "926b2b1b9f5f3f16572aa58f6defc598b0b6d754c1ba6901d3eafae75fd9ad06",
+      "figures/information-hierarchy.tex": "c8348b42354febb16dc6a692fe1dc5b59d875981d859c9a7a88312454b07bd58",
+      "formal-annotations.tex": "95c0cffd0bf922ed0a53ccda138eb8706e2fc2193eed7e3aeb1b8039e9470093",
+      "lean/TavisRuddFiniteGeom/Papers/RecoveryStructures/AssociatedNestedCodePair.lean": "e365999c935bbf355dd691cf4df056f56b137795b6dc274063309b75becc907a",
+      "lean/verification/claims.json": "236da890da233209842f8e6f784b3b1f97f9b639810610bf5d15a81fa455c670",
+      "refs.bib": "0e45672779c154e7a1be65544ea3c461ccd50b9c6c874ba75b74cb87d5b3b9d4",
+      "sections/01-complete-ports.tex": "ec532d6ee3e01104196bbc6a25ce9d2a1040ae05ef4585c6a5588cb10f283223",
+      "sections/02-confinement-transfer.tex": "0eeeed9597eb3b5342e84411d19e661f0847fc6e3b288ee45e6bec1f7c6f9090",
+      "sections/03-positive-density.tex": "d4ffd5f6cba0ae39bc231f2e1fc1692805a8967140e95053818f6b5305e948d3",
+      "sections/03a-exact-recovery-optimization.tex": "b647fe4972ac0c6b68bf691644c970d1f0a7fffdb60de0e1aee114318dddc0be",
+      "sections/03b-related-work.tex": "900fb8d07d269c46596d8e0b17ded5422ae6aff2c5b4ea3bef8164a12b1daf11",
+      "sections/03c-distance-specializations.tex": "dd0d276a9b0cbcca4f073a6ce0ac274ba919852e64c1ba0214fbdb3be26f04d7",
+      "sections/04-reliability-exit.tex": "f4e3047a1b7fd1be510f8e6f6f43304f4bee38630289b5fb895f323491fff79e",
+      "sections/05-pointed-tutte.tex": "bf0ba058270fe4d822f281caea005423e5580b2cc84c6344775e9ce8c7f09df1",
+      "sections/06-geometric-flagships.tex": "c370a73947be8b9539c9592d46712e9148b69f9599bd2d5861dd90debc04a0e6",
+      "sections/07-verification-provenance.tex": "c89acd7de635258025c8e8d3ccccae0c9ad09c7741ac24aa246bd5a5afc79455",
+      "sections/08-conclusion.tex": "e818accb056e9ec4f30fc7eaa6351c8cd208057c1f7e2d0ee65a343030f408a9",
+      "sections/09-contextual-refinement.tex": "9da03e08c3e915fb1e5deec76aed0b3d0f4bb12465b3bbee07a3f139b9788106",
+      "verification/dependency-graph.dot": "27f12e8bb94dc791b1c4879f650e952aebc2935743ae984bfc6f5e17761505d1",
+      "verification/formal-boundary.json": "367d5512dc5b00282b99687d70225f21d2bb99ca415440cf3f2db9bf67d6fb19",
+      "verification/imported-sources.json": "b85ca7cc300b7a185b69f30db2a997dce5ce96f8b5cfe57d1968efce6ccb19f1",
+      "visual_proof/guide.pdf": "fdb1756461a5df66ecd4ab6127291fb035715622d9fa6009fe528f8a172973de"
+    },
+    "lean": {
+      "compositional-recovery": "258ea2e422269c9b19264c7f561ca3fbf3d2790e"
+    },
+    "outputs": {
+      "proof/guide.css": "290e6f8cee19bb5f4cea464bf15fcc5897c406f1e20c3f9d14a3862ca3a294c7",
+      "proof/index.html": "31bb8c455dcd9cdf5d2f98edc7198560ac9c8630ad03f05e40864dc3ff03f906",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "8362767e12d6aec984029f9bd7973b2eb2ac626da2bde605a9cddad2b3fa0835",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "a18892e3a3115c18e75d659704a4a25a099c24e7a118c7be538d922dbdb672b0"
+    },
+    "revision": "258ea2e422269c9b19264c7f561ca3fbf3d2790e"
+  },
+  "conference-noise-metastability": {
+    "inputs": {
+      "body.tex": "2d1912966f874995518b710e8356e22219c62d5dc60a81da6090aaa214bde053",
+      "figures/landscapes.pdf": "d6c8a49b65358e37d40153a90dd8d6f1b48fd29261b78e467cc0f3db95a1d28d",
+      "figures/model-hop.pdf": "16539638d261b6a6609e41a2df3ecaabea24388ce2188667e58401d0a6893544",
+      "figures/model.pdf": "a7485f363b8d242cadb0ab263b4554d0d3716b732d1fcb963d8ea2ea279f3a19",
+      "figures/quartic.pdf": "a60b4287161396889e810b792ee31e9daa00ee835eff0e4b0962050c64a3f7db",
+      "figures/switching.pdf": "3f7f5c12327685fd54fd7e7ee90f5082809a512e23fb7ec8dd10e388614897f4",
+      "figures/tube.pdf": "8d191bf6ec34bbbbd5c77a4458b437d99fafb059117d831061b003dbe369f375",
+      "formal-annotations.tex": "5eadcf5ad98674bb207044abcdf12eef57013b454f2bc71245b7e7c772817b6d",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/GroundStateCircles.lean": "1da2bb676942871d90058302d63d5ed3a861ca9233aaa731a7faf96da702bb13",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/GroundStateClassification.lean": "12b721be327076dea4e88c76f014b08f830a199dc91b719acf1e42502a73ef32",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/GroundStateEnergy.lean": "9b090a277f0a2a7859a1a27839e3135ef233aa7bcf037838668631f207b19166",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/GroundStateGraph.lean": "438d506787a9dbd82f9d92737568bc4460d632164fac94d5a1933134d25263f0",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/GroundStateRectangle.lean": "07e080f9d870ef6e6b60e30e69bd9eaa6f935abf67dd9df622d8c85b192ddcb3",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/OrderTenMatrix.lean": "a63ddc70a1ce4e7a3c86630144583b12bd7c9f4c6601fd05b26e8bb0567a8cf1",
+      "lean/TavisRudd/Papers/ConferenceNoiseMetastability/PairCuts.lean": "184ac7b67974a1fbdb5b9268089aea29c3676092170950e21cbbc591ab78d179",
+      "lean/verification/claims.json": "6243c2a4ad076f0ce0002ae78655634fa540703df33cf45d014248f2b926ad7d",
+      "main.pdf": "2f1f6ec59d23eb2b86c17482201ce0db28ca9920d97531349aca1ec4a32b950f",
+      "main.tex": "754e8b9282d0c1da1ba8391a5cf8b1e4e94a72a4cc0161a563ab55df9cf55804",
+      "verification/dependency-graph.dot": "6f141d24a260c541ce5aea69b1596f6a4abc077095782f0106b09c572ea681be",
+      "verification/evidence.json": "74b2fafe5c53c5d407c2b324445295e7616a08babe68ba83c529e137d983c5ba",
+      "verification/imported-sources.json": "15acf5adcae86a40b91a04188c279fb5a6bdb0ec2411461324cc77b0950f038c",
+      "visual_proof/noise_visual_proof.pdf": "f919cc9961e720a41d1b7e939cd7ce80a10a8de6f36f8ec409d9bd9195243869"
+    },
+    "lean": {
+      "conference-noise-metastability": "10e8735525316909377218b90db103b51f65d2e5"
+    },
+    "outputs": {
+      "proof/index.html": "f0bddb3d77fca2e6fadd008c3b61a816f1c9be69dfccdcfa5848019758e69dc7",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "08bf6b06ab5d873a65059b615aab627640ad663942accfa822eb8c6d486d09f8",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "34cd397188840808195c81eec805a46e685994165e438f47546b0517a16d0e49",
+      "read/landscapes.svg": "208d27d3266e889131c4f0be7e8ec68948e87ec6737ad7c7aa713f78a1de66cd",
+      "read/model.svg": "f0bf84164499c1dbed4b29d6a748cccb25ba1cce411bd1039dadd36dd2b5d283",
+      "read/quartic.svg": "b980b8925da914111290c1b96b206a02f5dae84060435d0a8562187f094b98cf",
+      "read/switching.svg": "fbefc746c3fb81a22cfbc6c0a00788b29f2d968afd43b77eca8e3f2fc7d17355",
+      "read/tube.svg": "727f1e04d4bb801c5f567bcd40ffb424e2837a21b3fcc999eb954198776a7412"
+    },
+    "revision": "10e8735525316909377218b90db103b51f65d2e5"
+  },
+  "cubic-stabilization-m1": {
+    "inputs": {
+      "cubic_stabilization_m1.tex": "fce4b0cb1f797f7bd58d0e9633302464f0ddcbe3c4488dcd635756831f36d027",
+      "formal-annotations.tex": "9e1ec64c66ac4adde61d6ae9b21cb241773978e82500a58757f420f6ece31c54",
+      "irrationality_after_one_stabilization.pdf": "24123ed7fa909073b058cc254fd8ec66facd5c3b2b3fcb6d00bde82e094b231e",
+      "lean/TavisRuddFiniteGeom/Papers/CubicStabilizationM1/PaperInterface/CategoricalOneStep.lean": "3a0b6cb78752faf68486605fb3a0708ca4c9fa692044e9aa07bbe655558f0b19",
+      "lean/TavisRuddFiniteGeom/Papers/CubicStabilizationM1/PaperInterface/FormalConnections.lean": "95d6997079dcd7bef34aa364bff31ab4d5954eb4e685e09fdfea4dba41af470d",
+      "lean/TavisRuddFiniteGeom/Papers/CubicStabilizationM1/PaperInterface/FramedMonodromy.lean": "43dc835452546d9ed3e5269274920c6d71e2fe4f805bfd37da4cafdedd0ddb70",
+      "lean/TavisRuddFiniteGeom/Papers/CubicStabilizationM1/PaperInterface/Introduction.lean": "e45602b857a34f08c0bc91f96128089d6b706f6a466cad22ba5d8ebf679c9847",
+      "lean/TavisRuddFiniteGeom/Papers/CubicStabilizationM1/PaperInterface/Main.lean": "dd651fd36117fa72fb5a5b98a240ad7671c786df57d665704c3251d28dcf71d2",
+      "lean/verification/claims.json": "01d834c3b0b6db2890c1dadb3da8d4e3d1758413186f5429fe3d547a2b3489a3",
+      "sections/01-introduction.tex": "20b7f2b8ca31c59563876b18b3ccb85da0c98f21dd4cf8db88b5c05c1b25fd36",
+      "sections/02-qdm-marker.tex": "fe78e24ee9409ba9a1238c6365976bce330bcf672701ac558e1fe455d694bb32",
+      "sections/03-applications.tex": "38f7703eed39374a0d587e708d947f60d1fa67e063fe92be2a540dbcf18469e9",
+      "sections/03-blowup-centers.tex": "1325e2d681adf375eeca66323caa2d71571d4a0a652b23e82032f553d4b3340a",
+      "sections/04-cubic-proof.tex": "21ffe94936422becf5d984a23631ea80efdcbc71bc3b2ca8a6abcff2a5d7f866",
+      "sections/04-motivic.tex": "b81c2ea3a21d46f93bb78fa8586e0ff0c5d1dc18fe0fae22386ed663b9614803",
+      "sections/05-cubic-check.tex": "dcd5e4a67b8afef09dcebf2385fdf57ebecd38927b24119dd0f546e190071202",
+      "sections/05-fano-classification.tex": "65ea040fa4077daffd5d8f769f1941aeddf1514a200332f80d45cb096109cf92",
+      "sections/06-hodge-conservation.tex": "422dd3e4bcaca149676bff3d6474595b72883eaa0d4bc55c8451c128400f98cc",
+      "sections/07-torelli.tex": "cc7e8e6b2c7105dc7463ada366d83a0f1ac928cc81b63a9fbc6e0dc3b2a81ba2",
+      "sections/09-general-operations.tex": "e5b42f57ab9a3525e4e629b320071e8cd22d6307c8fa9f7f4c42bd5fa0f267e0",
+      "sections/10-fano-data.tex": "dac995c5981f4f8a8e8566c751976ba4751c72fc9ca4f8b79c12b4946d855db2",
+      "sections/11-arithmetic-partners.tex": "0aba40d95c8810cf745bd996f64d46b15bdaccbaf7bb0ba46283e6d2e8b1d385",
+      "verification/dependency-graph.dot": "6923c078e9be866f46ef682bc8b0a5982228e88ec6c6d3b434e82fe735569a54",
+      "verification/evidence.json": "41c7de9be0814efb376f0f57b193233c629aa3301b3c45f4ae6cbbef717ec7cd",
+      "verification/imported-sources.json": "43f09d71017a9c4ba3c09d37a4f5f232c25ca0d4dc219bc72f0f5e180f7ab8b2",
+      "visual_proof/guide.pdf": "5b64963c85c7f3a9657fd4c176b9286f95270a2d423c890d53ac9ac3f137c3ee",
+      "visual_proof/pages/page-1.png": "d18e0e82f452316534660da78abb78971dbba30dee3f8d285c97b57a66c687f4",
+      "visual_proof/pages/page-10.png": "3ffbd22ac1e96a69171285152c1cfc9d5fcf2c4b90354ce4d8bc726c270ade43",
+      "visual_proof/pages/page-11.png": "d0e7bbb00b95530a035941af4e150385b12ecae9cc39cc998cbb54306ceb24d6",
+      "visual_proof/pages/page-12.png": "95af37b89919a95fd7dd07c81d49ccbae3406db27c03a773d581bd65f03c0b9f",
+      "visual_proof/pages/page-2.png": "020bd45077e9f13603d16f1ae33236b8f9a0c43c7365146e42d638653b1cb17e",
+      "visual_proof/pages/page-3.png": "cdacbff23a7cc74dde831010a8e31194c34f59afa0253ec1bc3b70935e3921d3",
+      "visual_proof/pages/page-4.png": "2a195237d31fa80ccaccfd8b79089f43230868c840fde20bed052d184faf7c0b",
+      "visual_proof/pages/page-5.png": "5e2d33c1c68ea5e291613924349e7e37b273a4a82c61f09cc59a24df166191a9",
+      "visual_proof/pages/page-6.png": "12f159663ddc68cad3d848a8d328cbb3d0f8d155bbd530eea0c83a995ad0fcb0",
+      "visual_proof/pages/page-7.png": "23288d541d50553bb7bb1a84e2ad696fd3f8308d785e5f90a74c792d096b9367",
+      "visual_proof/pages/page-8.png": "f23cc09b25cbcaa8a749285b10e4fb007f1245772da261395b5aadc4a5c5b55f",
+      "visual_proof/pages/page-9.png": "e762087e161a0023f87eecac1521adeb7ccd1fa8f548add880608e9fa61a2601"
+    },
+    "lean": {
+      "cubic-stabilization-m1": "eb11f52fdb7a410cdf31eaaf74179f9b0850867f"
+    },
+    "outputs": {
+      "proof/guide.css": "9c6565a5e900b5c3e7aeac9bf6b705b078d531302f6c8975d6fd03594892b614",
+      "proof/index.html": "ac7a261cd8d88c42e6c3abaa952ca0cec574b3916c3fa39e37fcbb2f9ce3d83d",
+      "proof/reader.css": "1581b21db9c985fd66634fe3c5aa33b141f89393a65b2d014011a61bcb69d293",
+      "proof/reader.js": "638311431f60c70155b81fef069af9992c0bb3be066c3804b2bdce222c5f6a36",
+      "read/desk.css": "b65389e4e5f4a83cf63659a1d3ae47800ba10ed2fdc017abe8bbb6d465e34a99",
+      "read/desk.js": "cd66bd6aca54f3a4228c5f79ad58bc7afac86395607fcafa204a723abff34c6e",
+      "read/index.html": "b75b5e27554dae57bcf4dd657eb0c5fbf1a46b67482fe38ea74558a5884efd4f"
+    },
+    "revision": "eb11f52fdb7a410cdf31eaaf74179f9b0850867f"
+  }
+}

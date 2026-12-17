@@ -1,0 +1,87 @@
+#+title: Keeping the interactive readers aligned with the papers
+
+* When to run
+Run from the othello root after changing a manuscript, figure, formal
+companion, claims file, visual guide, or reader. Repeat after the local
+paper and portfolio mirror commits. These are private diagnostics. They
+do not publish, run Lean, change existing release gates or update a pin.
+
+#+begin_src sh
+python3 notes/C1804/sync_readers.py
+python3 notes/C1804/sync_readers.py --paper clebsch-rigidity
+python3 notes/C1804/sync_readers.py --rebuild --browser
+#+end_src
+
+The first command compares the six releases with reader_sources.json,
+their local paper repositories and the local portfolio mirror. It checks
+the printed Lean excerpts at the exact commits and lines linked in the
+reader. Differences between the pinned finitegeom files and the current
+local Lean sources are advisory. Inspect each before describing coverage.
+The single-paper option narrows the revision check. Structural checks
+always cover all rendered readers. Exit 0 means the recorded comparisons
+match, 1 means an error, and 2 means a revision or hash changed, or a
+command argument was invalid.
+
+The full command builds reader and explorer assets in a scratch directory.
+Provide uv, Pandoc and BibTeX on PATH, or set BIBTEX to the executable.
+On NixOS the paper environment can supply BibTeX. Chromium runs against
+an isolated loopback site. The generated paper landing pages seed this
+test. Check the catalogue and landing pages separately with the portfolio
+release script. The audit uses local Git objects, not a live GitHub check.
+The AME and Clebsch generators may fetch missing public blobs on rebuild.
+
+* Before adopting a revision
+- [ ] Follow notes/export-and-mirror-conventions.md. Work in papers/<alias>
+  first. Review mandatory text, the exact disclosure, release evidence
+  and the paper's own checks. Record the standalone forward commit.
+  Distinguish a local commit from a published one.
+- [ ] Compare TeX, included sections, bibliography, PDF and figures.
+  Keep unresolved drafts separate. For kuramoto-split-square-barrier use
+  the following read-only check while the manuscript changes. It reads
+  main.tex, disclosure.tex and main.pdf only. Repeat after the next build.
+  #+begin_src sh
+  uv run --no-project notes/C1804/barrier_preflight.py
+  #+end_src
+- [ ] Review changed labels, equation numbers, multipart and shared proof
+  targets, PDF pages, citation roles and sibling paper links. Check both
+  directions of every highlighted equivalence. Check that contextual
+  citations have not become purported dependencies.
+- [ ] Review scope and hypotheses against the cited formal revision.
+  Check the claim map, evidence and trust manifest where available.
+  Verify source links and line ranges. Run any required proof replay
+  through the owning Lean workflow. A matching excerpt proves no claim.
+- [ ] Check notation collisions, reused letters, subscript variants,
+  section scope and hover targets in both panes. Check every diagram's
+  mathematical operation and limiting assumptions. Check guide page
+  numbers, lettering, thumbnails, captions and alt text against the
+  released guide. Do not infer semantic agreement from matching counts.
+- [ ] Inspect keyboard, touch, Back, reload, split panes, Atlas and Carbon.
+  Confirm all math renders and diagrams stay legible at phone widths.
+
+* Local summary export
+- [ ] For a new reader register its alias, input paths and build option in
+  sync_readers.py, build.py and notes/C1799/preview/release.py. Add a
+  browser fixture ending in QA.html. Record supplementary dependencies.
+- [ ] Run python3 papers/scripts/check_summary.py and inspect a scratch
+  generation with the command below. Inspect any unrelated drift before
+  installing. Only install owned changes. Commit papers/summary first,
+  then copy and forward-commit the same paths in the local summary mirror.
+  #+begin_src sh
+  uv run --no-project --with markdown python -B notes/C1799/preview/release.py
+  python3 notes/C1804/check_readers.py papers/summary --browser
+  python3 notes/C1799/preview/check.py ~/src/math-papers/math-papers-summary
+  git rev-parse HEAD:papers/summary
+  git -C ~/src/math-papers/math-papers-summary rev-parse 'HEAD^{tree}'
+  #+end_src
+- [ ] Compare the last two tree IDs. Review the candidate provenance diff
+  before replacing reader_sources.json. The snapshot records observed
+  inputs and generated outputs. It is private and has no sign-off power.
+  Use a new filename and expect exit 2 if the revision changed.
+  #+begin_src sh
+  work=$(mktemp -d)
+  python3 notes/C1804/sync_readers.py --rebuild --candidate "$work/candidate.json"
+  diff -u notes/C1804/reader_sources.json "$work/candidate.json" | head -20
+  #+end_src
+- [ ] Commit the reviewed baseline and rerun sync_readers.py. After Tavis
+  deploys, check the actual Pages reader, PDF, guide and Lean destinations.
+  The local preview cannot attest to public deployment.
