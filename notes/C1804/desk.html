@@ -10,12 +10,6 @@
 <button data-layout="notes">Companion only</button>
 </div>
 <button id="theme" aria-label="Switch colour theme">Carbon</button>
-<button id="toggleStack" aria-controls="sidebar" aria-expanded="true" aria-label="Hide companion stack">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-<rect x="2" y="3" width="20" height="18" rx="2"/>
-<path d="M2 11h20"/><path d="M6 14.5h12M6 17.5h12"/>
-</svg>
-</button>
 </header>
 <aside id="peek" role="tooltip" hidden></aside>
 <div id="desk">
@@ -33,6 +27,12 @@
 <div id="sidebar" class="pane"><aside class="pane" id="companion" aria-label="Proof companion">
 <div class="tools">
 <button data-pane="links">Connections</button><button data-pane="notation">Notation</button><button data-pane="ref">Reference</button><button data-pane="lean">Lean</button><button data-pane="visual">Visual</button>
+<button id="toggleStack" class="stackToggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide companion stack">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<rect x="2" y="3" width="20" height="18" rx="2"/>
+<path d="M2 11h20"/><path d="M6 14.5h12M6 17.5h12"/>
+</svg>
+</button>
 <button id="lock" aria-pressed="false" title="Keep this result in view while scrolling the paper">Pin</button><button class="closePane" title="Close pane" aria-label="Close pane">×</button>
 </div>
 <div id="compScroll" tabindex="0">

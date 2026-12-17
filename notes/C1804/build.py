@@ -4,6 +4,7 @@
 """Add a paper reader and proof explorer to the generated portfolio."""
 from pathlib import Path
 from html import unescape
+import hashlib
 import json
 import re
 import sys
@@ -135,9 +136,13 @@ if guide:
         '../conference-noise-metastability/main.pdf',profile['directory']+profile['pdf'])
 shell = shell.replace('@article',article).replace('@companion',body)
 html = head.split('<body>')[0].replace('Proof · ', 'Read · ')
-html = html.replace('</head>',f'<link rel="stylesheet" href="{reading}desk.css"></head>')
+def desk_asset(name):
+    digest = hashlib.sha256((here/name).read_bytes()).hexdigest()[:12]
+    return f'{reading}{name}?v={digest}'
+
+html = html.replace('</head>',f'<link rel="stylesheet" href="{desk_asset("desk.css")}"></head>')
 (book/'index.html').write_text(html+shell+f'<script id="sources" type="application/json">{data}</script>'
-                               f'<script src="{route}reader.js"></script><script src="{reading}desk.js"></script></body></html>')
+                               f'<script src="{route}reader.js"></script><script src="{desk_asset("desk.js")}"></script></body></html>')
 for asset in ('desk.js','desk.css'):
     (book/asset).write_bytes((here/asset).read_bytes())
 # Keep the publication record separate from the reading actions. A second

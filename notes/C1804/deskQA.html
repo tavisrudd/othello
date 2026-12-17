@@ -65,9 +65,11 @@ onload=async()=>{
  test(extra(0).querySelector('#glossary details[open]')?.textContent.includes('Hessian at a saddle'),'route notation');
  extra(0).querySelector('#lock').click();
  const toggle=q('#toggleStack'),pinned=extra(0);
- test(toggle.offsetWidth>=44,'phone stack button');
+ test(toggle.offsetWidth>=44&&toggle.closest('#companion')&&
+   !q('#lock').offsetWidth&&all('.addPane').every(a=>!a.offsetWidth),'phone stack replaces pin and add');
+ test(!extra(0).querySelector('.addPane').offsetWidth,'hide secondary add');
  toggle.click();await delay();
- test(toggle.getAttribute('aria-expanded')==='false'&&!q('#sidebar').offsetHeight&&p.offsetHeight>500,'hide stack');
+ test(toggle.getAttribute('aria-expanded')==='false'&&!q('#sidebar').offsetHeight&&p.offsetHeight>500&&toggle.closest('#manuscript')&&toggle.offsetWidth>=44,'hide stack');
  toggle.click();await delay();
  test(toggle.getAttribute('aria-expanded')==='true'&&q('#sidebar').offsetHeight&&extra(0)===pinned&&pinned.querySelector('#lock').getAttribute('aria-pressed')==='true','restore pinned stack');
  visit('sec:bridge');await delay();
@@ -160,6 +162,16 @@ onload=async()=>{
      d.elementFromPoint(r.width/2,r.top+2)===bar,'divider hit area '+target);
    }
    delete bar.setPointerCapture;
+   const contact=(type,y)=>{
+    const e=new w.Event(type,{bubbles:true,cancelable:true});
+    e.touches=type==='touchend'?[]:[{clientY:y}];
+    e.changedTouches=[{clientY:y}];
+    bar.dispatchEvent(e);
+   };
+   contact('touchstart',300);contact('touchmove',220);contact('touchend',220);
+   test(+bar.getAttribute('aria-valuenow')<50,'touch drag without pointer capture');
+   contact('touchstart',220);contact('touchend',220);
+   test(+bar.getAttribute('aria-valuenow')===50,'touch reset');
    for(const tools of all('.tools'))test(w.getComputedStyle(tools).backgroundColor!=='rgba(0, 0, 0, 0)','opaque toolbar');
   }
   test(d.documentElement.scrollWidth<=width,'width '+width);
