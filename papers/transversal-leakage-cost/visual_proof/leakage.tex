@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks,pdflang=en]{hyperref}
-\hypersetup{pdftitle={What Does a Peak Limit Cost?},
+\hypersetup{pdftitle={Mean and peak leakage of transversal logical gates},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Mean Leakage Costs for Transversal Logical Gates}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -49,7 +49,7 @@
 \mono{VISUAL GUIDE / TRANSVERSAL LEAKAGE}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What does a peak\\limit cost?\par}
+{\sizeat{36}{40}Mean and peak\\leakage of transversal\\logical gates\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
@@ -76,7 +76,7 @@
 \vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in six plates}
 
-\plate{1}{CHARGES}{How can an exact gate fail a test?}
+\plate{1}{CHARGES}{An exact final gate can leak during the evolution}
 {Let a fixed sum of one-site Hamiltonians implement a logical Pauli $Z$ in unit time, up to phase. Test once for escape from the code.}
 \begin{panel}
 \sub{Put the two signs on a grid}{exact example}
@@ -116,7 +116,7 @@ Section 2 realizes every matching pair. Weight-$j$ bit strings give local margin
 \end{panel}
 \takeaway{A small mean requires a large atom in each law. The two atoms must occupy different charges.}
 
-\plate{2}{THE CIRCLE}{Which test times survive the fold?}
+\plate{2}{THE CIRCLE}{Circle measures characterize the limiting leakage budgets}
 {Let $d$ and $L/d$ grow without bound. Use grid spacing $h=2/N$ on $[-1,1]$ and measure leakage in units of $w=rh\sim\pi d/L$.}
 \begin{panel}
 \sub{Wrap the remaining mass}{from the paper}
@@ -165,7 +165,7 @@ Section 4 removes mass at zero and smooths the measure. Multiplying its periodic
 \fill[blue] (.6+\k,{1+1.65*\val}) circle(2.6pt);
 \node[below=5pt] at (.6+\k,1) {$\k$};}
 \end{fig}}
-\plate{3}{TWO OPTIMA}{Can the cheapest mean also buy the lowest peak?}
+\plate{3}{TWO OPTIMA}{Minimizing mean leakage raises the limiting peak by a factor of $4/\pi$}
 {Read the dots as cosine deficits. The sine constraint fixes their weighted average at the dashed line in both pictures.}
 \begin{panel}
 \sub{Spend one unit of mean}{local argument}
@@ -191,7 +191,7 @@ Remove any mass at zero, which leaves the deficits unchanged. The $c_k$ then ave
 \end{panel}
 \takeaway{Minimizing the mean makes the peak $4/\pi$ times its best possible value in the limit.}
 
-\plate{4}{CONTACTS}{Where can a polygon attain the bound?}
+\plate{4}{CONTACTS}{Regular grids attain the smooth bound at integer parameters}
 {Write $K_*(M)$ for the least limiting peak at mean budget $M$. Try the two nonzero points of a regular three-point grid.}
 \begin{panel}
 \sub{Count by threes}{exact example}
@@ -240,7 +240,7 @@ Between contacts, restrict the measure to an even $n$-point grid, $n\ge4$. Frequ
 \end{panel}
 \takeaway{The real parameter traces a lower bound. Only whole numbers of sides give contact.}
 
-\plate{5}{MAGNIFICATION}{A fourth-order gap remembers the nearest integers}
+\plate{5}{MAGNIFICATION}{The spacing of regular grids first affects the fourth-order term}
 {First take the joint limit to obtain the budget curve. Now let real $q$ grow and magnify the excess $K_*(M_q)-K_0(q)$ by $q^4$.}
 \begin{panel}
 \sub{Round a frequency}{local argument}
@@ -289,7 +289,7 @@ Since $a-M_q\sim a/q$ and the lower bound is analytic in this gap, the two phase
 \end{panel}
 \takeaway{The first three orders agree with the smooth bound. At order four the spacing of the polygons survives.}
 
-\plate{6}{THE MINIMUM MEAN}{What did folding hide?}
+\plate{6}{THE MINIMUM MEAN}{The second-order correction to minimum mean leakage is $-11w^2/12$}
 {Return to the physical charge grid with no peak cap. At second order even splitting a small atom between two nodes can change the mean.}
 \begin{panel}
 \sub{Separate the copies of one point}{from the paper}
