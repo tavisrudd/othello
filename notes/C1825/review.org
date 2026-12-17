@@ -29,3 +29,15 @@ assumes the quantitative inputs and an exact base intertwiner.
   respectively after unique namespace resolution. The five package
   files belong to the paper's build environment. This comparison does
   not assert byte identity of different package layouts.
+
+* Delivery
+Guarded standalone run 20261217-214408-d2ba0eb6 passed both AME gates
+and their aggregate trace check. The two standalone guarded-lean replays
+of trust/AMELUTwoUniformRigidityAxiomAudit.lean and trust/AMELUAxiomAudit.lean
+returned exactly the names and axiom sets in the corresponding trust/areas
+records, 25/25 and 185/185. No unrelated targets were requested.
+All 18 files compared equal to the verified candidate. The forward commit
+4150bab617f4889175a456b62f6b9c36636e4613 in ~/src/lean/finitegeom is one
+commit ahead of the GitHub main branch at the last HTTPS check. A second
+export against that new base has zero changes. Tavis publishes main.
+No other library deltas, proof changes or incidental mathematical leads.

@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-26 Thu 22:21] [[file:../C1242/index.org][C1242]] — Symlinked default run dir accepted under ownership/permission checks; relative paths resolved against caller cwd (5a07673c8); 42 tests pass; no-op guarded round-trip OK
+- [2026-12-17 Thu 14:46] [[file:../C1825/index.org][C1825]] — Prepared finitegeom 4150bab for ame_lu. Both gates, 210 axiom comparisons and zero-delta re-export passed. Tavis publishes.
 * COMMENT meta
 :PROPERTIES:
 :LANE: build-sys

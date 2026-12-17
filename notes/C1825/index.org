@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1825
 :LANE:     build-sys
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested the fastest route to the latest published finitegeom usable by ame-lu, alongside C1822.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 14:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 14:46]
+  Note: Prepared finitegeom 4150bab for ame_lu. Both gates, 210 axiom comparisons and zero-delta re-export passed. Tavis publishes.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -37,7 +41,7 @@ Use the existing two-uniform gate, registry and axiom evidence. Own only
 its area configuration, this card and the guarded finitegeom export delta.
 No Pauli integration, proof edits, new validation gates or paper repins.
 
-* STARTED Export the existing two-uniform rigidity closure for ame_lu to finitegeom
+* DONE Export the existing two-uniform rigidity closure for ame_lu to finitegeom
 :PROPERTIES:
 :ID: org:01a285ea-b195-73ba-83c4-70539e37c97f
 :ADDED: [2026-12-17 Thu 14:31]
@@ -46,7 +50,12 @@ No Pauli integration, proof edits, new validation gates or paper repins.
 - State "STARTED"       from "TODO" [2026-12-17 Thu 14:31] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- State "DONE"       from "STARTED" [2026-12-17 Thu 14:46] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
 
 Check coverage against papers/ame_lu/release/RELEASE-MANIFEST.json,
 validate both source and downstream, and record the exact handoff commit.
+
+[[file:review.org][Export scope, verification and handoff]]
