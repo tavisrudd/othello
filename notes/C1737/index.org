@@ -67,3 +67,7 @@ Next target a small integral lattice for the height-limited graph.
 [[file:lattice.org][Integral bases]] · [[file:half.org][Half-trace search]] · [[file:even.org][Degree-420 replay]].
 Next reduce the embedded basis and test short half-traces.
 The ordinary class bound remains open.
+
+[[file:prefix.org][142-coordinate reduction and sparse exclusion]] · [[file:prefix.sha256][replay manifest]].
+Next target dense tails via the projected metric and the dyadic
+condition. The ordinary bound is still required.

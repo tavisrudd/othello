@@ -314,3 +314,39 @@ size cannot answer this. Next exploit the block Gram formula to
 reduce the actual embedded lattice, then test short vectors with
 the norm and orientation filters. Even a successful witness needs
 the matching ordinary bound for C1737. No incidental lead to log.
+
+* Reduction by interpolation
+:PROPERTIES:
+:ID: org:01a28206-8bb8-7047-937d-7d4d2527ffc4
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+[[file:prefix.org][The proof and replay]] replace enumeration in 420 coordinates by
+a necessary test in the last 142. For integral half-traces of
+centered Euclidean length <2048 the other coordinates are forced
+after sign normalization at 29. At length ≤2047 all 1929212
+nonzero tails of mass ≤3 up to sign were rejected, even with
+arbitrary lower coefficients. A zero tail forces constancy.
+No height bound for a successful unit is inferred. The four
+checks in the linked manifest passed. The initial real-block
+proposal overlooked inversion on ζ. We corrected the block to
+real points and reran both implementations before recording results.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28206-8bb8-7047-937d-7d4c48fb5556
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Settled: why do extremely large polynomial coordinates still permit
+a sharp exclusion? The complementary product computes the divided
+difference without direct evaluation. Centering and the final
+constant test cost no search. The bound at the dyadic primes
+also has a structural explanation via the two parities of v(x)
+(Sol's observation). It imposes index 2^135 independently of
+the archimedean test. Neither index nor coordinate count alone
+bounds the search effort for a dense vector.
+Open: can a dense tail exploit cancellation to give a useful
+short vector? Next construct the projected metric on the tail,
+incorporate the dyadic condition into the full lattice and test
+the reconstructed candidates. Avoid enlarging a coordinate box
+without metric control. The ordinary class bound remains separate.
+All findings here were targeted. No incidental discovery to log.

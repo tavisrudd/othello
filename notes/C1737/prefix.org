@@ -1,0 +1,204 @@
+#+title: C1737 | A 142-coordinate test for short integral half-traces
+#+date: 2026-12-16
+
+* Domain and result
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-3059f5ba27e6
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Use [[file:lattice.org][the field and local hypotheses]], [[file:even.org][the even basis]] and [[file:half.org][the half-trace test]].
+Write z=Φh integral in F, h a rational polynomial in X=x−19 of
+degree <420. Index the preimage basis b'_j by polynomial degree j,
+including b'_0=1. Write c_j for the integer coordinates. We use
+the Euclidean norm on all 420 embeddings, counting conjugates
+separately. The same results hold for the norm after subtracting
+the mean of the embeddings, since all functionals used below
+kill constants. The inert-line bound always uses the original z.
+
+- A nonconstant integral half-trace has deg h≥14 without a size bound.
+- For half-traces of norm <2048, the 142 integers c_278 through
+  c_419 determine h up to a constant. The zero tail forces constancy.
+- At norm ≤2047 every nonconstant integral half-trace satisfies
+  \(\sum_{j=278}^{419}|c_j|\ge4\). For a nonzero tail in the tested
+  range even arbitrary integral z of that size are impossible.
+
+These conclusions concern the indicated triangular coordinates.
+Large mutually cancelling coordinates remain possible. No assertion
+about all short units, a height ball or fractional ideals follows.
+
+* Divided differences as length certificates
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-305818dcfc3c
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Let α_i be the 420 roots of H=ψ₂₉(X+19). For any k+1 element
+subset S, write
+\[
+ D_S h=\sum_{i\in S}h(\alpha_i)/\prod_{j\in S-\{i\}}(\alpha_i-\alpha_j).
+\]
+It vanishes below degree k and reads the leading coefficient in
+degree k. Let Λ_k be the positive leading coefficient of b'_k:
+1/D_k at corrected pivots, 29/D_k otherwise for k>0. If W_i is a
+lower bound for the absolute product in the denominator, then
+\[
+ |D_S h|/\Lambda_k\le
+ \|h|_S\|_2\,(\sum W_i^{-2})^{1/2}/\Lambda_k.
+\]
+Use [[file:lattice.org][the block Gram identity]] to bound the norm on the right
+by the length of z, even block by block. For the centered version
+subtract a constant before applying the identity. The certificate
+lists exponents e_k with
+\(2^{e_k}<\Lambda_k/(\sum W_i^{-2})^{1/2}\)
+using actual distances in the independent check. Thus within
+radius R every divided difference divided by Λ_k lies in
+the disk of radius R·2^(−e_k).
+
+** The inert line and a sign check
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-30572d416059
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Choose a generator R of the real 29-torsion. For any rational
+function h on the point field, conjugating Φh fixes the points
+and sends ζ to ζ⁻¹. Replacing d by −d in the sum introduces
+negation on the points. Thus conjugation acts as τ on U at
+this embedding and at all its scalar translates. The line with
+conjugation R↦−R instead has the two signs cancel and cannot
+supply the bound. This corrects the initial exploratory choice.
+
+Consequently yτy=1 implies |z|≤1 on the real-point block of
+14 embeddings, so its block length is ≤√14. Identify this block
+by real roots X with g(X+19)>0. In the code g is already shifted.
+The 14 certified real centers above −57/2 yield positive values
+at the actual roots since the cubic has one real root below −57/2.
+The selected subsets on this line have e_k≥4 for 1≤k≤13.
+The highest nonconstant coordinate would be an integer of
+absolute value ≤√14/16, a contradiction. For a difference of
+two half-traces use 2√14/16 instead.
+
+** All embeddings
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-3056048fc019
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+For every 14≤k≤277 the full calculation gives e_k≥12.
+For two half-traces of length <2048 with the same tail, the
+length of the difference is <4096. Apply the highest-coordinate
+argument and then the inert-line argument. The zero-tail case
+also follows directly. Constructively descend through k=277,...,14:
+subtract the known contribution of higher coordinates from the
+disk and take its unique possible integer if any. For k=13,...,1
+switch to the inert block. This reduces dimension without
+assuming the triangular basis is short.
+
+There are at most two integral choices for the remaining constant
+for a nonconstant candidate: all inert values must stay in [−1,1],
+and a separation of 2 forces an embedding to be ±1. With y≡1 at
+29, z≡1 there too, so at most one constant survives. This last
+normalization is available up to overall sign.
+
+* Exact root and length certification
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-30551060333e
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+[[file:prefix.py][The generator]] proposes centers p_i from elliptic functions on
+a grid of mesh 2⁻⁶⁴. Only the following integer checks on the saved
+centers are required. Put ε=2⁻⁴⁸ and P=∏(X−p_i). The disks of
+radius ε are disjoint and for every i,
+\[
+ 420 |H(p_i)| < 29\epsilon |P'(p_i)|.
+\]
+Indeed the script rounds distances down in grid units and uses
+the sum of absolute real and imaginary parts for the numerator.
+By partial fractions H/(29P)−1 is the sum of the residues
+H(p_i)/(29P'(p_i)) divided by X−p_i. On any disk boundary its
+absolute value is <1. Rouché gives one root per disk. Real centers
+thus certify real roots by conjugation.
+
+Start with the first center, adding a remaining center of largest
+product of lower distances to those already taken, breaking ties
+by list order. The lower distance subtracts two radii after rounding
+down. For each prefix take W_i as the product of its lower distances.
+To bound the reciprocal sum in grid units multiply reciprocals by
+2^48 times the least product and round up before squaring.
+[[file:prefix_check.py][The separate check]] uses Arb evaluations of H and the unrounded
+distance bounds, extracts leading coefficients from the actual
+basis and verifies every exponent directly. It shares the center
+list, point polynomial and greedy ordering rule.
+
+* Exhausting sparse tails
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-3054962faf2b
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+For m≥k let Q_m denote the monic quotient polynomial from
+lattice.org. The divided difference is particularly simple:
+\[
+ D_S Q_m=[t^{m-k}]\prod_{i\notin S}(1-\alpha_i t).
+\]
+Indeed \(Q_m(X)=[t^m]\prod_i(1-\alpha_i t)/(1-Xt)\).
+Taking the divided difference of the last reciprocal gives
+\(t^k/\prod_{i\in S}(1-\alpha_i t)\) by partial fractions.
+This avoids evaluating highly cancelling high-degree polynomials.
+
+[[file:tails.py][The search]] uses this identity and the lifted correction rows with
+complex balls enclosing the root disks. At k the normalized expression
+is c_k plus a known complex ball from higher terms. Reject if
+the imaginary part misses the allowed interval or the translated
+real interval has no integer. Otherwise descend with the unique
+possible integer. Ambiguity or reaching the end without rejection
+fails the run. The 2047 radius leaves strict room below 1/2.
+The search includes every nonzero tail of mass ≤3 up to simultaneous
+sign, hence \(3·142+6\binom{142}2+4\binom{142}3=1929212\).
+All failed by k=170 with every lower coordinate free.
+[[file:tails_check.py][The second implementation]] uses multiset enumeration, decodes
+the monic quotients from the actual numerator polynomials and
+forms each complementary product anew. Both use python-flint
+balls, the same disks and the same mathematical test.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-30539b5e0cbd
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Inputs are [[file:even.py][the basis generator]], the indicated constants and the
+scripts below. As for [[file:even.org][the even basis]], Ergodis and Evolve lack
+the required division-polynomial and complex ball operations.
+No timing or performance inference is intended. Use assertions.
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c prefix.sha256
+for run in "prefix.py --check" prefix_check.py "tails.py --check" tails_check.py; do
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B $run || exit 1
+done
+#+end_src
+
+Without --check the generators emit [[file:prefix.json][centers and exponents]]
+and [[file:tails.json][first rejection counts]] respectively. The [[file:prefix.sha256][manifest]]
+binds the inputs and both records. All four runs passed.
+
+* A separate restriction at two
+:PROPERTIES:
+:ID: org:01a28206-8bc4-724f-a988-30527d0219e7
+:ADDED: [2026-12-16 Wed 20:23]
+:END:
+Using the local data of half.org, z mod each dyadic prime of F
+belongs to F₂. Indeed write y=x/τx locally. One may take x=1+y
+unless y=−1, which is immediate. Work in the local division field,
+with v(2)=6 as before. For a unit u, v(u−τu)≥4 by subtracting
+its unramified residue lift. A uniformizer π has v(π−τπ)=4
+by the exact break. If v(x) is even, y≡1 modulo the fourth
+power of the maximal ideal (replace an even power of π by a
+power of πτπ times a unit). Hence z≡1. For odd valuation,
+y agrees with π/τπ to that precision. Its difference from 1 has
+valuation 3. Thus (y−1)²/(2y) has a nonzero residue independent
+of π: changing π multiplies the ratio by 1 modulo the fourth
+power. Frobenius preserves that residue by centrality of τ, so
+it is 1. Hence z≡0 in this case.
+
+The additive preimage of these binary residues has index
+\(2^{5(28-1)}=2^{135}\) by the five residue fields and CRT.
+This is a constraint for a future reduction. The exhaustion
+above did not rely on it.
