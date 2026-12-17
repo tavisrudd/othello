@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ from pathlib import Path
 
 
 PAPER = Path(__file__).resolve().parents[1]
-EXPORTER_METADATA = {".gitignore", "PROVENANCE.md", "export-manifest.json"}
+EXPORTER_METADATA = {".gitignore", ".nojekyll", "PROVENANCE.md", "export-manifest.json"}
 SOURCE = "compositional_recovery.tex"
 PDF = PAPER / "compositional_recovery.pdf"
 TITLE = "Exact Compositional Transfer of Bounded Linear Recovery"
@@ -99,11 +100,23 @@ def check_public_surface() -> None:
     require(GUIDE_BINARIES.issubset(paths), "incomplete visual guide inventory")
     for relative in paths:
         require((PAPER / relative).is_file(), f"missing distributed file {relative}")
+    marker = PAPER / ".nojekyll"
+    try:
+        info = marker.lstat()
+    except FileNotFoundError:
+        # The paper-only distribution omits the GitHub Pages marker.
+        info = None
+    if info is not None:
+        require(
+            stat.S_ISREG(info.st_mode) and info.st_size == 0,
+            ".nojekyll must be an empty regular file",
+        )
     repository = run(["git", "rev-parse", "--show-toplevel"], PAPER)
     if repository.returncode == 0 and Path(repository.stdout.strip()).resolve() == PAPER:
         tracked = run(["git", "ls-files"], PAPER)
         require(tracked.returncode == 0, "cannot enumerate standalone tracked files")
         tracked_paths = {line for line in tracked.stdout.splitlines() if line}
+        require(info is not None or marker.name not in tracked_paths, "missing tracked .nojekyll")
         distributed = set(paths)
         require(
             distributed <= tracked_paths <= distributed | EXPORTER_METADATA,
