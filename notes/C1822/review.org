@@ -120,3 +120,8 @@ the following. Compared the Git blobs of the named closure modules.
   and clebsch_six_arc_concurrence. Registry and generated terminals differ
   for conference_cut_spectra. These checks do not certify portfolio parity.
 - [[file:../C1588/2026-12-16-pauli-ray.org][C1588]] explicitly leaves the new Pauli module outside the released closure.
+
+The clean 23426fe77 authority replay passed with all 27 checks. The newer
+finitegeom request is narrowed by Tavis to what ame_lu needs. See
+[[file:../C1825/index.org][C1825]] for the additional export. The AME aggregate alone
+does not cover the existing two-uniform gate selected by that paper.
