@@ -1,0 +1,75 @@
+#+title: C1827 · Finishing the direct titles and plate headings
+#+date: 2026-12-17
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a28629-ed5d-77cb-84ea-545d76e6f35e
+:ADDED: [2026-12-17 Thu 15:40]
+:END:
+Tavis approved resuming [[file:../C1821/2026-12-17-audit.org][the shortlist]] after the matched-lift proof.
+Entries 5–10 have six revised covers and 36 revised plate titles. We
+kept the questions in diagrams and explanations, manuscript reviews,
+scope, evidence labels, layouts and plate counts. The heading should
+name what the reader sees even when read apart from the argument.
+Use shorter descriptive language when the full theorem needs a long
+list of assumptions. No change to the research claims. No cold read
+or new reviewer credit.
+
+[[file:sol.org][Entries 5 and 7]] and [[file:terra.org][entries 8 and 10]] record the respective checks.
+One refinement on transversal-survival 01 confines the empty/full
+alternative to subsets of a shortest logical Pauli. Final local tags
+are v0.4.2 for transversal-survival, v0.25.3 for cubic-stabilization-m1,
+v0.1.2 for private-multisampling and v0.2.2 for cycle-power-cusps.
+All six PDF titles agree with papers/summary/GUIDES.md. Its authority
+commit 9eea0a85b and summary commit 812c76b match. check_summary.py passed.
+
+* sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a28629-ed5d-77cb-84ea-545c43eee599
+:ADDED: [2026-12-17 Thu 15:40]
+:END:
+The title names a basis of the 7-adic Selmer lattice. Plate 03 bounds
+the contribution from units, leaving the class group to 04. The mod-29
+class over F on 05, vanishing over F on 07 and double zero for 176c2
+on 08 stay distinct. The private brief and reviews from C1803 carry
+forward. The guide delta is 6653989b0. Reproduced with make visual-update
+and make visual. The source diff changes only the expected TeX lines,
+guide assets and README link title. Checked nine pages in colour and
+grayscale, numbering, links and metadata. check_labels.py accepted 16 panels.
+
+The initial sync from main included a newer private Lean tree. No mirror
+commit or external write used it. Compared every generated delta with
+the materializations of main and the previous release, then returned the
+mirror to its exact verified baseline. Following [[file:../C1803/2026-12-16-report.org][C1803]], release-c1827-selmer
+at e91b819b9 applies only the guide delta to 6f144d6d6. Its Lean tree
+6f5f50b8ca3e22c8aa623479e3ad027979eb7a5b matches the previous mirror
+and the new one. Export audit and verify passed, as did make check visual
+including ten formal inventory tests. The clean mirror v0.11.1 at
+5a2c127 matches the authority guide and page images.
+
+* ame_lu
+:PROPERTIES:
+:ID: org:01a28629-ed5c-769b-84a0-bdd474dacd12
+:ADDED: [2026-12-17 Thu 15:40]
+:END:
+The cover names the exact conversion and both the source and target
+class. The example fixes the four-digit code. Plate 02 identifies the
+role of the two-site tests. Plate 03 includes equality at 1/4. On 04
+one conversion approximates the gate on all inputs. Plate 05 specifies
+a product path and distinct exact gate rays. On 06 the rounded gates
+determine connectivity for the two settings in the stated leakage range.
+C1586 review and approval carry forward. Formal updates in [[file:../C1588/2026-12-17-matched-lift.org][C1588]]
+are independent of the proofs in the guide.
+Rebuilt and reproduced with make guide guide-check in a Nix TeX and
+Poppler environment. Checked seven pages in colour and grayscale, 12
+panel labels, metadata, numbering, links and the complete source delta.
+Both README accordions passed visual_accordion.py. Disclosure text matched
+the approved forms, including both README copies.
+
+At ba6666673 the public release inventory changes only the nine
+visual files. The separately tracked README title is current.
+Local ame-lu v0.12.2 at a0d1ee5 passed make check software-check
+guide-check and the release and export verifiers, 52 tracked paths.
+Both PDFs, preview images and release manifest match the authority.
+The six mirrors are local. No new live PDF verification or publication.
+No incidental mathematical lead arose in this presentation pass.
