@@ -1,0 +1,129 @@
+% Section 9. Use complete expressions where a shorter form has another meaning.
+\ReaderSymbol{sec:six}{G(10,2)}
+  {Generalized Petersen graph}{Cubic graph on twenty vertices}
+  {This is the dodecahedral graph of the twenty energy minima. Each index-one saddle gives one of its thirty edges.}
+  {An edge records the two minima reached by descending from a saddle.}
+  {sec:six}
+\ReaderSymbol{sec:six}{I_6}
+  {Identity at order six}{Real six-by-six matrix}
+  {The square of the coupling matrix is five times this identity.}
+  {Its diagonal entries are one and all other entries vanish.}
+  {app:six}
+\ReaderSymbol{sec:six}{\nabla E}
+  {Energy gradient}{Vector field on the phase quotient}
+  {The deterministic drift is the negative gradient of the phase energy.}
+  {Taking the quotient removes the direction of common rotation.}
+  {sec:six}
+\ReaderSymbol{sec:six}{e^{-\Delta E/\varepsilon}}
+  {Arrhenius factor}{Positive dimensionless number}
+  {The barrier height divided by the noise diffusivity sets the exponential suppression of transitions.}
+  {Multiplying by $\varkappa$ gives the leading rate for one edge.}
+  {prop:six-arrhenius}
+
+% Appendix B. Avoid bare G, phi, alpha and w, which change meaning mid-proof.
+\ReaderSymbol{app:six}{X}
+  {Compactified phase space}{Product of projective spaces}
+  {$X=\mathbb P^5_z\times\mathbb P^5_w$ holds the two sets of homogeneous coordinates used to count complex equilibria.}
+  {Only the open stratum with nonzero coordinate products represents the complexified quotient torus.}
+  {app:six}
+\ReaderSymbol{app:six}{z_j}
+  {Complex phase coordinate}{Complex number}
+  {On a physical configuration $z_j=e^{i\theta_j}$. The algebraic census also allows complex solutions away from the unit circle.}
+  {In the chart $z_0=w_0=1$, all six coordinates must have modulus one for a physical state.}
+  {thm:six-census}
+\ReaderSymbol{app:six}{z_iw_i}
+  {Common coordinate product}{Bihomogeneous expression}
+  {The five product equations force every $z_iw_i$ to equal $z_0w_0$.}
+  {They all vanish on the boundary. In the open chart one can set their common value to one.}
+  {eq:six-prod}
+\ReaderAlias{app:six}{z_iw_i}{z_0w_0}
+\ReaderSymbol{app:six}{C_6[T,S]}
+  {Boundary coupling block}{Rectangular submatrix}
+  {Rows come from the support $T$ of $w$ and columns from the support $S$ of $z$.}
+  {The supports are disjoint on the boundary. The field equations force this block to kill $z_S$.}
+  {eq:six-field}
+\ReaderSymbol{app:six}{J}
+  {Boundary Jacobian}{Ten-by-ten matrix}
+  {Differentiate the five product and five field equations in an affine chart at a boundary point.}
+  {The paper reports rank nine at all thirty boundary points from an exact symbolic computation.}
+  {thm:six-census}
+\ReaderSymbol{app:six}{G\cup H}
+  {Signed permutation symmetries}{Group acting on the interior solutions}
+  {Conjugation by a matrix in $G$ preserves $C_6$. Conjugation by one in $H$ negates $C_6$ and reverses the sign of the energy.}
+  {After quotienting by the common sign, each part has sixty elements.}
+  {thm:six-census}
+\ReaderSymbol{app:six}{f(x)}
+  {Orbit polynomial}{Quartic over the rationals}
+  {The four roots of $x^4+2x^3+x^2-2x-1$ parameterise four orbits of thirty interior points each.}
+  {Two roots are real. The other two give nonphysical solutions.}
+  {thm:six-census}
+\ReaderSymbol{app:six}{\theta(\psi,\phi)}
+  {Invariant phase slice}{Two-dimensional torus of phase configurations}
+  {The six phases are $(\psi,\pi/2,\pi-\psi,-\pi/2,\phi,-\phi)$. The gradient flow stays in this slice.}
+  {The two descending paths from a representative saddle identify the endpoints of one edge.}
+  {thm:six-census}
+\ReaderSymbol{app:six}{E_s}
+  {Saddle energy}{Real number}
+  {The index-one saddles all have energy $-\sqrt{13+16\sqrt2}=-6+\Delta E$.}
+  {Below this level there is a separate well around each of the twenty minima.}
+  {app:six}
+\ReaderSymbol{app:six}{\Delta E}
+  {Energy barrier}{Positive energy difference}
+  {Subtract the minimum energy $-6$ from the saddle energy $E_s$ to obtain $6-\sqrt{13+16\sqrt2}$.}
+  {All thirty transitions have the same barrier.}
+  {sec:six}
+\ReaderSymbol{app:six}{\Delta_\phi}
+  {Witten Laplacian}{Semiclassical operator on functions}
+  {With $\phi=E/2$ and $h=\varepsilon$, the operator is $-h^2\Delta+|\nabla\phi|^2-h\Delta\phi$.}
+  {Its eigenvalues divided by $\varepsilon$ give those of $-L_{\varepsilon,0}$.}
+  {app:six}
+\ReaderSymbol{app:six}{L_{\varepsilon,0}}
+  {Diffusion generator}{Differential operator}
+  {The unperturbed generator is $\varepsilon\Delta-\nabla E\cdot\nabla$ on the quotient torus.}
+  {The slow decay rates are the small positive eigenvalues of its negative.}
+  {sec:six}
+\ReaderSymbol{app:six}{\sigma_2}
+  {Separating saddle level}{Real number}
+  {The common saddle level for the potential $\phi=E/2$ is $E_s/2$.}
+  {Michel's labelling also uses the fictive level $\sigma_1=+\infty$.}
+  {app:six}
+\ReaderSymbol{app:six}{\underline m}
+  {Root minimum}{One of the twenty minima}
+  {Michel's labelling singles out an arbitrary minimum. The other nineteen form one class.}
+  {The interaction matrix retains the root column.}
+  {app:six}
+\ReaderSymbol{app:six}{\Upsilon^\alpha}
+  {Leading interaction matrix}{Real matrix with thirty rows and twenty columns}
+  {Each saddle labels a row and each minimum a column. The matrix equals $\sqrt{\varkappa}\,B^\top$.}
+  {Its Gram matrix is the full graph Laplacian scaled by $\varkappa$.}
+  {app:six}
+\ReaderSymbol{app:six}{B}
+  {Oriented incidence matrix}{Real matrix with twenty rows and thirty columns}
+  {The column for saddle $s$ has a positive one at $m_1(s)$, a negative one at $m_2(s)$ and zeros elsewhere.}
+  {The product $BB^\top$ is independent of the orientation and equals the graph Laplacian.}
+  {app:six}
+\ReaderSymbol{app:six}{\Delta_G}
+  {Dodecahedral Laplacian}{Symmetric twenty-by-twenty matrix}
+  {The graph has degree three, so $\Delta_G=3I-A_G=BB^\top$.}
+  {The graph is connected. Its Laplacian has one zero eigenvalue and nineteen positive eigenvalues.}
+  {app:six}
+\ReaderSymbol{app:six}{\mu_k}
+  {Graph eigenvalue}{Real number}
+  {The eigenvalues of the dodecahedral Laplacian are ordered increasingly with multiplicity, beginning at $\mu_0=0$.}
+  {The positive modes have indices $1$ through $19$.}
+  {sec:six}
+\ReaderSymbol{app:six}{\varkappa}
+  {Single-saddle prefactor}{Positive real number}
+  {The unstable eigenvalue and the Hessian determinants at a minimum and a saddle fix the coefficient of the Arrhenius factor.}
+  {It is approximately $0.0308782$ for all thirty saddles.}
+  {prop:six-arrhenius}
+\ReaderSymbol{app:six}{H_m}
+  {Minimum Hessian}{Positive definite five-by-five matrix}
+  {This is the Hessian of $E$ at a minimum after removing the common phase direction.}
+  {Its determinant is nine at each minimum.}
+  {app:six}
+\ReaderSymbol{app:six}{H_s}
+  {Saddle Hessian}{Symmetric five-by-five matrix}
+  {This is the Hessian of $E$ at an index-one saddle on the phase quotient.}
+  {One eigenvalue is negative. Its magnitude enters the transition prefactor.}
+  {app:six}
