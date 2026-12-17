@@ -138,5 +138,5 @@ conditions have not been measured.
 :ID: org:01a285f2-0a78-73b3-9e6c-44622cbc7b43
 :ADDED: [2026-12-17 Thu 14:39]
 :END:
-[[file:source-map.org][Offline usage, source matching and coverage limits]] · [[file:source_map.py][CLI]] · [[file:test_source_map.py][Tests]].
+[[file:source-map.org][Offline usage, source matching and coverage limits]] · [[file:../../papers/scripts/source_map.py][CLI]] · [[file:../../papers/scripts/test_source_map.py][Tests]].
 Reader rollout proceeds independently of paper-by-paper adoption.

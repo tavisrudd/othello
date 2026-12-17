@@ -9,12 +9,12 @@ It never edits a paper, changes its release checks or fetches literature.
 
 * Offline checks from the workspace root
 #+begin_src sh
-python3 notes/C1804/source_map.py
-python3 notes/C1804/source_map.py --paper cubic-stabilization-m1 --source AKMW:weak-factorization
-python3 notes/C1804/source_map.py --paper cubic-stabilization-m1 --claim cor:threefold-marker
-python3 notes/C1804/source_map.py --citation RuddSelmer --json
-python3 notes/C1804/source_map.py --unlinked
-python3 -B notes/C1804/test_source_map.py
+python3 papers/scripts/source_map.py
+python3 papers/scripts/source_map.py --paper cubic-stabilization-m1 --source AKMW:weak-factorization
+python3 papers/scripts/source_map.py --paper cubic-stabilization-m1 --claim cor:threefold-marker
+python3 papers/scripts/source_map.py --citation RuddSelmer --json
+python3 papers/scripts/source_map.py --unlinked
+python3 -B papers/scripts/test_source_map.py
 #+end_src
 
 The catalogue is papers/summary/paper/*/index.html. The default input
