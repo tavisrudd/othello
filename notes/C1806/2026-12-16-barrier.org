@@ -233,3 +233,34 @@ gives the matching functional, extended by density to H¹₀(Ω).
 Uniqueness identifies the limiting minimizer. Averaging it under
 the normalized weights gives convergence of (1−E exp(−λτ))/λ
 for each λ>0, with τ the scaled exit time, proving the law.
+
+* Mystery ledger — ej + tt closeout, 2026-12-16
+
+- Settled: why t² despite two soft modes? The square cubic vanishes
+  on the dipole plane. Relaxing the third mode instead gives a negative
+  mixed quartic. The identity Σd_i³=24xyz explains why moving only
+  one dipole misses every leading saddle.
+- Settled: the normalized shape is universal here. Put X=√(B/K)u,
+  Y=√(A/K)v. Then V/H=1−(1−u²)(1−v²). The four passes are at
+  (±1,±1), the critical contour consists of four straight lines, and
+  the connected central component below the pass is exactly the open
+  unit square in these coordinates. Mobility can still be anisotropic.
+- Settled: the thermal prediction also works with initial Gibbs law
+  conditioned further on any fixed positive-area slow subregion of Ω,
+  however small. Integrate the same bounded resolvent on that subregion.
+  Shrinking it to the origin *after* the limit gives the effective
+  point-start law by interior continuity. A simultaneous point start
+  needs a separate uniform estimate.
+- Settled: the shrinking exit domain captures the barrier for P<3H.
+  It contains the lower-bound cylinder and its slow boundary is reached
+  on the upper ray after the peak. The larger fast walls are auxiliary.
+- Open: for s comparable to t the O(s³) Hessian competes. Determine
+  the next Schur coefficient for the actual path correction before
+  extrapolating. No uniform law for all near-threshold graphs follows.
+- Open: graph-level noise, the fate after local exit, and rare-event
+  prefactors require estimates outside the fixed-temperature-ratio local
+  limit. The deterministic projection does not commute with adding noise.
+- Evidence: analytic derivation conditional on the cited Appendix A
+  identities and positivity bounds. No source certificate replay, formal
+  verification, independent referee clearance or priority verdict.
+  No incidental observation outside this task's targets.
