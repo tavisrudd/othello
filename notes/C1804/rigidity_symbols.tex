@@ -1,0 +1,755 @@
+\ReaderSymbol{paper-start}{A}
+  {Arc}
+  {Projective point set}
+  {No three points of an arc are collinear.}
+  {The central example has six points in the plane over $\mathbb F_{11}$.}
+  {sec:intro}
+
+\ReaderSymbol{paper-start}{\PG(2,11)}
+  {Syndrome plane}
+  {Finite projective plane}
+  {Each point represents a nonzero triple over $\mathbb F_{11}$ up to scalar multiplication.}
+  {There are $133$ points and $12$ points on each line.}
+  {sec:hexagon}
+
+\ReaderSymbol{paper-start}{\cU(A)}
+  {Uncovered points}
+  {Extension locus}
+  {These points lie on none of the lines joining two distinct points of $A$. Each can be added without creating a collinear triple.}
+  {For the Clebsch code they are exactly the twelve projective deep-hole syndromes.}
+  {sec:intro}
+
+\ReaderSymbol{paper-start}{[6,3,4]_{11}}
+  {Clebsch code parameters}
+  {Linear MDS code}
+  {The code has length six, dimension three and minimum distance four over $\mathbb F_{11}$.}
+  {The minimum distance reaches the Singleton bound $6-3+1$.}
+  {sec:code}
+
+\ReaderSymbol{paper-start}{A_5}
+  {Icosahedral group}
+  {Alternating group}
+  {The sixty even permutations of five letters act on the six coordinate positions through a transitive degree-six action.}
+  {This group preserves the Clebsch hexagon over $\mathbb F_{11}$.}
+  {def:hexagon}
+
+\ReaderSymbol{paper-start}{B}
+  {Conference operator}
+  {Symmetric integer matrix}
+  {Opposite orientations of an axis differ by a sign. Choosing six orientations gives a matrix with zero diagonal and entries $\pm1$ elsewhere.}
+  {It satisfies $B^2=5I$. Switching the axes conjugates it by a diagonal sign matrix.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{paper-start}{c_{ijk}}
+  {Triangle coefficient}
+  {Sign on a three-element support}
+  {Multiply the three edge signs $B_{ij}B_{jk}B_{ki}$ around a triangle.}
+  {Switching preserves each product. Negating the matrix reverses every product.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{paper-start}{\mathbf Z[B]}
+  {Integral commutant}
+  {Quadratic order}
+  {The integral combinations of $I$ and $B$ give the full ring of equivariant endomorphisms on the odd lattice.}
+  {The relation $B^2=5I$ identifies this ring with $\mathbb Z[\sqrt5]$.}
+  {cor:conference-cubic-geometry}
+
+\ReaderSymbol{paper-start}{k}
+  {Arc size}
+  {Integer}
+  {The number of projective points in the arc.}
+  {The general chord-defect theorem assumes $k\ge4$. The Clebsch example has $k=6$.}
+  {lem:chord-defect}
+
+\ReaderSymbol{paper-start}{q}
+  {Field order}
+  {Prime power}
+  {The field $\mathbb F_q$ has $q$ elements. Its projective plane has $q^2+q+1$ points.}
+  {A nonsingular conic has $q+1$ rational points.}
+  {sec:intro}
+
+
+\ReaderUse{sec:intro}{paper-start}{A}
+\ReaderUse{sec:intro}{paper-start}{\PG(2,11)}
+\ReaderUse{sec:intro}{paper-start}{\cU(A)}
+\ReaderUse{sec:intro}{paper-start}{A_5}
+\ReaderUse{sec:intro}{paper-start}{B}
+\ReaderUse{sec:intro}{paper-start}{c_{ijk}}
+\ReaderUse{sec:intro}{paper-start}{q}
+\ReaderSymbol{sec:intro}{C}
+  {Linear code}
+  {Subspace}
+  {The parity-check matrix cuts out the code by $Hc^{\mathsf T}=0$.}
+  {For the Clebsch code there are $11^3=1331$ words.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{[n,k,d]_q}
+  {Code parameters}
+  {Linear code}
+  {A code of length $n$, dimension $k$ and minimum distance $d$ over the field of order $q$.}
+  {Here $k$ is the dimension. In the geometric bounds it denotes the size of an arc.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{\rho}
+  {Covering radius}
+  {Hamming distance}
+  {Take the largest distance from any received word to its nearest codeword.}
+  {A word attaining this maximum is a deep hole.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{H}
+  {Parity-check matrix}
+  {Full-rank matrix}
+  {The columns determine projective points. Their linear combinations give the syndromes.}
+  {For the Clebsch code this is a $3\times6$ matrix over $\mathbb F_{11}$.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{v}
+  {Received word}
+  {Vector}
+  {The decoder looks for a codeword nearest to this input in Hamming distance.}
+  {Subtracting a nearest codeword gives an error of least weight in the same coset.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{\sigma(v)}
+  {Syndrome map}
+  {Linear map}
+  {Multiply the received column by the parity-check matrix to obtain $Hv^{\mathsf T}$.}
+  {Two words have the same syndrome precisely when their difference belongs to the code.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{s}
+  {Syndrome}
+  {Vector}
+  {A syndrome specifies one coset. Its minimum error weight is the distance of that coset from the code.}
+  {A nonzero syndrome gives a projective direction $[s]$.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{[s]}
+  {Syndrome direction}
+  {Projective point}
+  {Group together the $q-1$ nonzero scalar multiples of a syndrome.}
+  {Scaling preserves the smallest weight of an error realizing the syndrome.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{w(s)}
+  {Minimum error weight}
+  {Nonnegative integer}
+  {Minimize the number of nonzero coordinates of $e$ subject to $He^{\mathsf T}=s$.}
+  {For nonzero $s$ this counts the fewest columns needed to span its direction.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{d(v,C)}
+  {Distance to the code}
+  {Hamming metric}
+  {The smallest number of coordinates that must change to reach a codeword.}
+  {This equals $w(\sigma(v))$.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{\mathcal D_{\mathrm{proj}}(C)}
+  {Deep-hole locus}
+  {Projective subset}
+  {These are the directions of the syndromes of minimum error weight $\rho$.}
+  {For an arc of redundancy three with uncovered points this is $\mathcal U(A)$.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{r}
+  {Redundancy}
+  {Integer}
+  {The number $n-k$ of independent parity checks.}
+  {The syndrome directions lie in projective dimension $r-1$.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{\F_q}
+  {Base field}
+  {Finite field}
+  {The alphabet and coefficient field with $q$ elements.}
+  {The order is a prime power.}
+  {sec:intro}
+
+\ReaderSymbol{sec:intro}{\F_{11}}
+  {Field of order eleven}
+  {Prime field}
+  {Compute the displayed coordinates and syndromes modulo eleven.}
+  {Each projective direction has ten nonzero representatives.}
+  {sec:hexagon}
+
+\ReaderSymbol{sec:intro}{\cC}
+  {Clebsch conic}
+  {Nonsingular conic}
+  {In the displayed coordinates the conic is $XZ=Y^2$.}
+  {Its twelve rational points form the uncovered locus of the displayed hexagon.}
+  {sec:hexagon}
+
+\ReaderSymbol{sec:intro}{\cC(\F_{11})}
+  {Rational conic points}
+  {Twelve projective points}
+  {The solutions of $XZ=Y^2$ in the order-eleven plane.}
+  {Each point represents ten distinct nonzero syndromes.}
+  {sec:hexagon}
+
+\ReaderSymbol{sec:intro}{\mathrm{PGL}(3,11)}
+  {Plane projectivities}
+  {Projective linear group}
+  {Invertible three-by-three matrices over $\mathbb F_{11}$ act on point directions.}
+  {Matrices differing by a nonzero scalar induce the same map.}
+  {sec:hexagon}
+
+\ReaderSymbol{sec:intro}{\varphi}
+  {Golden parameter}
+  {Field element}
+  {The equation $\varphi^2=\varphi+1$ gives the coefficient in the six-point normal form.}
+  {The two roots coincide in characteristic five.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:intro}{K}
+  {Clebsch hexagon}
+  {Six-arc}
+  {Ten points off this arc each lie on three of its chords.}
+  {Over a field of odd order this requires a square root of five.}
+  {prop:clebsch-family-uncovered}
+
+
+\ReaderUse{sec:hexagon}{paper-start}{A}
+\ReaderUse{sec:hexagon}{paper-start}{\PG(2,11)}
+\ReaderUse{sec:hexagon}{paper-start}{\cU(A)}
+\ReaderUse{sec:hexagon}{paper-start}{A_5}
+\ReaderUse{sec:hexagon}{paper-start}{q}
+\ReaderUse{sec:hexagon}{sec:intro}{\F_{11}}
+\ReaderUse{sec:hexagon}{sec:intro}{\cC}
+\ReaderUse{sec:hexagon}{sec:intro}{\cC(\F_{11})}
+\ReaderUse{sec:hexagon}{sec:intro}{\mathrm{PGL}(3,11)}
+\ReaderUse{sec:hexagon}{sec:intro}{\varphi}
+\ReaderSymbol{sec:hexagon}{K}
+  {Coordinate field}
+  {Field}
+  {The normal form is stated over a field of odd characteristic.}
+  {The square root of five needed there may be zero in characteristic five.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:hexagon}{X_\varphi}
+  {Normal-form hexagon}
+  {Six projective points}
+  {Three coordinate points alternate with the points $(\varphi:1:1)$, $(1:\varphi:1)$ and $(1:1:2-\varphi)$.}
+  {Every Clebsch hexagon over the field is projectively equivalent to this one.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:hexagon}{S}
+  {Polarity matrix}
+  {Symmetric three-by-three matrix}
+  {The matrix sends a point to its polar line. Each vertex of a self-polar triangle has the opposite side as polar.}
+  {Any two of the five triangles determine the polarity. The determinant is $4\varphi$.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:hexagon}{\A}
+  {Icosahedral subgroup}
+  {Group of order sixty}
+  {The six Sylow five-subgroups each fix a pair of conic points at order eleven.}
+  {Taking the poles of the six joining lines produces the vertices of a Clebsch hexagon.}
+  {def:hexagon}
+
+\ReaderSymbol{sec:hexagon}{\mathrm{PGL}_3(K)}
+  {Projective changes of coordinates}
+  {Transformation group}
+  {Invertible linear maps of $K^3$ act on the projective plane modulo scalar matrices.}
+  {The ten-concurrence condition singles out one orbit when such arcs exist.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:hexagon}{S_5}
+  {Symmetric group}
+  {Permutations of five objects}
+  {This group has order $120$ and contains the alternating group with index two.}
+  {In characteristic five it is the full stabilizer of the normal-form hexagon.}
+  {prop:clebsch-normal-form}
+
+\ReaderSymbol{sec:hexagon}{K_2}
+  {Catalogue name}
+  {Six-arc}
+  {The displayed order-eleven arc is the configuration called $K_2$ by Storme and Van Maldeghem.}
+  {Its projective stabilizer is transitive on ordered pairs of distinct vertices.}
+  {sec:hexagon}
+
+
+\ReaderUse{sec:chord-defect}{paper-start}{A}
+\ReaderUse{sec:chord-defect}{paper-start}{\cU(A)}
+\ReaderUse{sec:chord-defect}{paper-start}{k}
+\ReaderUse{sec:chord-defect}{paper-start}{q}
+\ReaderSymbol{sec:chord-defect}{\PG(2,q)}
+  {Projective plane}
+  {Finite incidence geometry}
+  {Points are one-dimensional subspaces of $\mathbb F_q^3$ and lines are two-dimensional subspaces.}
+  {Each point lies on $q+1$ lines, each containing $q+1$ points.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{n_i}
+  {Chord multiplicity count}
+  {Nonnegative integer}
+  {Count the points outside the arc incident with exactly $i$ chords.}
+  {The uncovered points have multiplicity zero. Three is the maximum for a six-arc.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{n_3}
+  {Triple points}
+  {Nonnegative integer}
+  {Count off-arc points where exactly three chords meet.}
+  {For a six-arc this is the whole chord defect.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{r}
+  {Chord multiplicity bound}
+  {Integer}
+  {At an off-arc point the endpoint pairs of the concurrent chords are disjoint, so at most $\lfloor k/2\rfloor$ chords can meet.}
+  {The concurrence-spectrum proposition separately uses $r$ for the number of equivalence classes.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{m}
+  {Number of chords}
+  {Integer}
+  {Every pair of arc vertices determines a different chord, giving $\binom{k}{2}$ lines.}
+  {A six-arc has fifteen chords.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{t(A)}
+  {Chord defect}
+  {Weighted count}
+  {Each point on $i\ge3$ chords contributes $\binom{i-1}{2}$ to the correction for multiple intersections.}
+  {The defect vanishes for $k\le5$ and counts triple concurrences for $k=6$.}
+  {lem:chord-defect}
+
+\ReaderSymbol{sec:chord-defect}{c(A)}
+  {Triple concurrences}
+  {Six-arc invariant}
+  {Count the points off the six-arc where three of its chords meet.}
+  {In odd order at most ten such points occur. Equality characterizes a Clebsch hexagon.}
+  {prop:concurrence-spectrum}
+
+\ReaderSymbol{sec:chord-defect}{K_6}
+  {Complete graph}
+  {Graph on six vertices}
+  {Its fifteen edges represent the fifteen chord endpoint pairs.}
+  {A perfect matching groups the vertices into three disjoint pairs.}
+  {prop:concurrence-spectrum}
+
+\ReaderSymbol{sec:chord-defect}{G}
+  {Concurrence graph}
+  {Graph on six factorizations}
+  {Two one-factorizations are adjacent when their shared matching consists of three concurrent chords.}
+  {Its connected components are cliques. Its edge count is $c(A)$.}
+  {prop:concurrence-spectrum}
+
+\ReaderSymbol{sec:chord-defect}{a_i}
+  {Class size}
+  {Positive integer}
+  {The number of one-factorizations in the $i$th equivalence class of the concurrence graph.}
+  {The sizes sum to six and at least one is odd.}
+  {prop:concurrence-spectrum}
+
+
+\ReaderUse{sec:rigidity}{paper-start}{A}
+\ReaderUse{sec:rigidity}{paper-start}{\PG(2,11)}
+\ReaderUse{sec:rigidity}{paper-start}{\cU(A)}
+\ReaderUse{sec:rigidity}{paper-start}{A_5}
+\ReaderUse{sec:rigidity}{paper-start}{k}
+\ReaderUse{sec:rigidity}{paper-start}{q}
+\ReaderUse{sec:rigidity}{sec:intro}{\F_{11}}
+\ReaderUse{sec:rigidity}{sec:intro}{\cC}
+\ReaderUse{sec:rigidity}{sec:intro}{\cC(\F_{11})}
+\ReaderUse{sec:rigidity}{sec:hexagon}{\mathrm{PGL}_3(K)}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{\PG(2,q)}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{n_3}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{r}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{m}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{t(A)}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{c(A)}
+\ReaderUse{sec:rigidity}{sec:chord-defect}{K_6}
+\ReaderSymbol{sec:rigidity}{\ell}
+  {Test line}
+  {Projective line}
+  {The line bound controls how many uncovered points can lie on a single line.}
+  {Its proof separates lines meeting the six-arc in zero, one or two points.}
+  {lem:six-arc-line-bound}
+
+\ReaderSymbol{sec:rigidity}{N}
+  {Nucleus}
+  {Point of the even-order plane}
+  {If the uncovered set were an oval in even order, every tangent would pass through this point.}
+  {The proof shows that this would force the nucleus itself to be uncovered, a contradiction.}
+  {cor:conic-filling-window}
+
+
+\ReaderUse{sec:clebsch-family}{paper-start}{A}
+\ReaderUse{sec:clebsch-family}{paper-start}{\cU(A)}
+\ReaderUse{sec:clebsch-family}{paper-start}{q}
+\ReaderUse{sec:clebsch-family}{sec:intro}{\F_q}
+\ReaderUse{sec:clebsch-family}{sec:intro}{\cC}
+\ReaderUse{sec:clebsch-family}{sec:intro}{K}
+\ReaderSymbol{sec:clebsch-family}{\mathcal Q}
+  {Candidate conic}
+  {Nonsingular plane conic}
+  {Conic filling means the full set of rational points equals the uncovered locus.}
+  {The arc vertices and every chord avoid this conic.}
+  {sec:clebsch-family}
+
+\ReaderSymbol{sec:clebsch-family}{\cU(K)}
+  {Clebsch uncovered locus}
+  {Projective point set}
+  {A Clebsch hexagon has ten triple concurrences, leaving $(q-5)(q-9)$ uncovered points.}
+  {At order eleven these are precisely the twelve conic points.}
+  {prop:clebsch-family-uncovered}
+
+\ReaderSymbol{sec:clebsch-family}{c(K)}
+  {Brianchon count}
+  {Integer}
+  {Every Clebsch hexagon has exactly ten nonvertex triple-chord intersections.}
+  {This fixed count specializes the universal chord-defect identity.}
+  {prop:clebsch-family-uncovered}
+
+
+\ReaderUse{sec:code}{paper-start}{A}
+\ReaderUse{sec:code}{paper-start}{\PG(2,11)}
+\ReaderUse{sec:code}{paper-start}{\cU(A)}
+\ReaderUse{sec:code}{paper-start}{[6,3,4]_{11}}
+\ReaderUse{sec:code}{paper-start}{A_5}
+\ReaderUse{sec:code}{paper-start}{q}
+\ReaderUse{sec:code}{sec:intro}{C}
+\ReaderUse{sec:code}{sec:intro}{H}
+\ReaderUse{sec:code}{sec:intro}{v}
+\ReaderUse{sec:code}{sec:intro}{s}
+\ReaderUse{sec:code}{sec:intro}{[s]}
+\ReaderUse{sec:code}{sec:intro}{d(v,C)}
+\ReaderUse{sec:code}{sec:intro}{\F_{11}}
+\ReaderUse{sec:code}{sec:intro}{\cC}
+\ReaderUse{sec:code}{sec:intro}{\cC(\F_{11})}
+\ReaderSymbol{sec:code}{Q(s)}
+  {Conic test}
+  {Quadratic form}
+  {Compute $s_0s_2-s_1^2$ in the field of eleven elements.}
+  {A nonzero syndrome has distance three precisely when this value vanishes.}
+  {prop:decoding-oracle}
+
+\ReaderSymbol{sec:code}{G}
+  {Hexagon stabilizer}
+  {Projective group}
+  {The projectivities preserving the six column rays form a group isomorphic to $A_5$.}
+  {Its unique twelve-point orbit is the conic.}
+  {prop:a5-point-orbits}
+
+\ReaderSymbol{sec:code}{\operatorname{MAut}(C)}
+  {Monomial automorphisms}
+  {Group of order 600}
+  {Permute and rescale coordinates in ways that preserve the code.}
+  {The global scalars form a central subgroup of order ten. The quotient is $A_5$.}
+  {prop:deep-hole-orbit}
+
+\ReaderSymbol{sec:code}{\Gamma}
+  {Affine code symmetries}
+  {Semidirect product}
+  {Combine monomial automorphisms with translations by codewords.}
+  {The group has order $798600$ and acts transitively on the $159720$ received-word deep holes.}
+  {prop:deep-hole-orbit}
+
+\ReaderSymbol{sec:code}{\F_{11}^{\times}}
+  {Global scalars}
+  {Multiplicative group}
+  {The ten nonzero elements of the base field can rescale every coordinate simultaneously.}
+  {They fix every projective point and act transitively on its nonzero representatives.}
+  {sec:code}
+
+\ReaderSymbol{sec:code}{\sigma}
+  {Syndrome map}
+  {Linear map}
+  {Apply the parity-check matrix to the received column.}
+  {Equal syndromes imply that the two words differ by a codeword.}
+  {sec:intro}
+
+
+\ReaderUse{sec:support-bipartition}{paper-start}{A}
+\ReaderUse{sec:support-bipartition}{paper-start}{A_5}
+\ReaderUse{sec:support-bipartition}{sec:intro}{C}
+\ReaderUse{sec:support-bipartition}{sec:intro}{s}
+\ReaderUse{sec:support-bipartition}{sec:intro}{[s]}
+\ReaderSymbol{sec:support-bipartition}{\mathcal T}
+  {Self-polar triangles}
+  {Five perfect matchings}
+  {Each of the five triangles corresponds to three disjoint pairs of coordinate positions.}
+  {Together these matchings use each of the fifteen edges exactly once.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{\mathcal B(A)}
+  {Brianchon configuration}
+  {Ten projective points}
+  {Each point lies on three chords of the hexagon.}
+  {Its three nearest weight-two errors have disjoint supports.}
+  {cor:decoder-brianchon}
+
+\ReaderSymbol{sec:support-bipartition}{M(T,T')}
+  {Opposite vertices}
+  {Perfect matching}
+  {Join the three pairs of opposite vertices in the six-cycle formed by two distinct matchings.}
+  {The resulting three chords meet at one Brianchon point.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{\beta(T,T')}
+  {Complementary supports}
+  {Unordered pair of triples}
+  {Alternate two colours around the six-cycle. Each colour class contains three coordinates.}
+  {Interchanging the colours preserves the unordered pair.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{b(T,T')}
+  {Point of concurrence}
+  {Brianchon point}
+  {Intersect the three chords indexed by the opposite-vertex matching.}
+  {Distinct unordered pairs of self-polar triangles give distinct points.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{T_i}
+  {One of five matchings}
+  {Partition into pairs}
+  {Each matching partitions the six coordinates into three pairs.}
+  {Any two different matchings from this family form an alternating six-cycle.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{S}
+  {Coordinate support}
+  {Three-element subset}
+  {A minimum-weight leader at distance three is nonzero on exactly these three coordinates.}
+  {Its complement gives the other member of a complementary pair.}
+  {prop:invariant-support-bipartition}
+
+\ReaderSymbol{sec:support-bipartition}{\mathcal O_+}
+  {First support class}
+  {Orbit of ten triples}
+  {The alternating group splits the twenty triples into two equal orbits.}
+  {Choosing which orbit receives a plus sign is arbitrary.}
+  {prop:invariant-support-bipartition}
+
+\ReaderSymbol{sec:support-bipartition}{\mathcal O_-}
+  {Second support class}
+  {Orbit of ten triples}
+  {Complementing each support exchanges the two orbits.}
+  {The names of the two classes can be swapped simultaneously.}
+  {prop:invariant-support-bipartition}
+
+\ReaderSymbol{sec:support-bipartition}{H^{-1}(s)}
+  {Syndrome fibre}
+  {Coset}
+  {These are the errors mapped to the given syndrome by the parity-check matrix.}
+  {At distance three there is one minimum-weight error on each three-element support.}
+  {prop:invariant-support-bipartition}
+
+\ReaderSymbol{sec:support-bipartition}{KG(5,2)}
+  {Petersen graph}
+  {Kneser graph}
+  {The vertices are pairs drawn from the five self-polar triangles.}
+  {Two vertices are adjacent exactly when the pairs are disjoint.}
+  {prop:brianchon-support}
+
+\ReaderSymbol{sec:support-bipartition}{N_{S_6}(A_5)}
+  {Normalizer}
+  {Subgroup of coordinate permutations}
+  {The permutations conjugating the degree-six alternating action to itself form a group of order $120$.}
+  {The sixty elements outside $A_5$ exchange the two support classes.}
+  {prop:invariant-support-bipartition}
+
+
+\ReaderUse{sec:conference-two-graphs}{paper-start}{A_5}
+\ReaderUse{sec:conference-two-graphs}{paper-start}{B}
+\ReaderUse{sec:conference-two-graphs}{paper-start}{c_{ijk}}
+\ReaderUse{sec:conference-two-graphs}{paper-start}{\mathbf Z[B]}
+\ReaderUse{sec:conference-two-graphs}{sec:support-bipartition}{\mathcal T}
+\ReaderSymbol{sec:conference-two-graphs}{\Omega}
+  {Deep-hole directions}
+  {Twelve-point set}
+  {Each conic point represents a projective deep-hole syndrome.}
+  {The icosahedral action is transitive, with a cyclic point stabilizer of order five.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{\Xi}
+  {Axes}
+  {Six antipodal pairs}
+  {Group together the two conic points fixed by the same Sylow five-subgroup.}
+  {Each pair corresponds equivariantly to one coordinate position.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{R}
+  {Antipodal exchange}
+  {Involution}
+  {Swap the two conic points above every axis.}
+  {Applying this operation twice fixes every point.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{C_5}
+  {Point stabilizer}
+  {Cyclic group of order five}
+  {A point of the twelve-point set is fixed by a Sylow five-subgroup.}
+  {The same subgroup fixes its antipode.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{D_5}
+  {Axis stabilizer}
+  {Dihedral group of order ten}
+  {The subgroup preserving a pair of antipodes may interchange the two points.}
+  {The point stabilizer has index two in this group.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{A'}
+  {Other adjacency matrix}
+  {Five-valent orbital}
+  {Antipodal exchange carries one orbit of five neighbours to the other.}
+  {The two actions on odd functions differ by a sign.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{L^-}
+  {Odd lattice}
+  {Free abelian group of rank six}
+  {Integer-valued functions on the twelve points take opposite values on antipodes.}
+  {One chosen point above each axis gives six independent coordinates.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{D}
+  {Switching matrix}
+  {Diagonal sign matrix}
+  {A negative diagonal entry changes the chosen representative of one antipodal pair.}
+  {Conjugation by this matrix preserves every triangle product.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{C(x)}
+  {Support cubic}
+  {Homogeneous polynomial}
+  {Each three-element support contributes its sign times the product of its three coordinates.}
+  {Exchanging the names of the two support classes reverses the overall sign.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{e_d(x)}
+  {Elementary symmetric polynomial}
+  {Polynomial of degree $d$}
+  {Sum the products of the coordinates indexed by all $d$-element subsets.}
+  {The diagonal determinant uses degrees six, four and two.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{F_B(x,z)}
+  {Homogeneous determinant}
+  {Polynomial of degree six}
+  {Take the determinant of $zB+\operatorname{diag}(x)$.}
+  {Subtracting the value at $-z$ isolates $-4z^3 C(x)$.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{p_a}
+  {Ordinary node}
+  {Projective point}
+  {The class of $\mathbf1-6e_a$ is a singular point of the cubic.}
+  {The six nodes form a projective frame.}
+  {cor:conference-cubic-geometry}
+
+\ReaderSymbol{sec:conference-two-graphs}{S_6}
+  {Relabelling group}
+  {Symmetric group}
+  {All permutations of the six axes act on the twelve conference switching classes.}
+  {The classes pair under global negation.}
+  {thm:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{E}
+  {Splitting field}
+  {Real quadratic field}
+  {Adjoin $\sqrt5$ to the rational numbers to separate the two eigenvalues of the conference matrix.}
+  {Galois conjugation exchanges the eigenspaces.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{t_\pm}
+  {Golden roots}
+  {Elements of the splitting field}
+  {The numbers $(1\pm\sqrt5)/2$ solve $t^2=t+1$.}
+  {They give the two choices of eigenbasis.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{U(t)}
+  {Eigenbasis matrix}
+  {Six-by-three matrix}
+  {At either golden root the three columns span an eigenspace of the conference matrix.}
+  {The two resulting column spaces are orthogonal.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{V_\pm}
+  {Conference eigenspaces}
+  {Three-dimensional vector spaces}
+  {These are the column spaces for the two golden roots.}
+  {The eigenvalues are $+\sqrt5$ and $-\sqrt5$.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{D_x}
+  {Coordinate weights}
+  {Diagonal matrix}
+  {The six coordinates of $x$ form the diagonal entries.}
+  {The block between opposite eigenspaces is unchanged by adding the same weight everywhere.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{\Phi_x}
+  {Spectral block}
+  {Three-by-three matrix}
+  {The matrix $U(t_-)^{\mathsf T}D_xU(t_+)$ connects the two eigenspaces.}
+  {Orthogonality makes the block independent of a common shift in the six weights.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{\Lambda}
+  {Annihilator}
+  {Four-dimensional subspace}
+  {The maps from $V_-$ to $V_+$ in this space pair to zero with every $\Phi_x$ under the trace pairing.}
+  {The paper solves the coefficient equations to parametrize this space.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{\Psi_z}
+  {Reverse block}
+  {Three-by-three matrix}
+  {Four coordinates of $z$ parametrize a map in the annihilator.}
+  {The zero diagonal is written in the displayed eigenbases.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{A}
+  {Orbital adjacency}
+  {Twelve-by-twelve matrix}
+  {Choose one of the two orbits of ordered pairs involving five neighbours of each point.}
+  {On odd functions it acts by the signed conference matrix.}
+  {sec:conference-two-graphs}
+
+\ReaderSymbol{sec:conference-two-graphs}{N}
+  {Matching normalizer}
+  {Permutation group}
+  {These permutations preserve the set of five matchings.}
+  {Its order is $120$. It acts on the five matchings as the full symmetric group.}
+  {cor:conference-cubic-geometry}
+
+
+\ReaderUse{sec:verification}{paper-start}{q}
+\ReaderUse{sec:verification}{sec:intro}{\F_{11}}
+\ReaderSymbol{sec:verification}{t}
+  {Golden parameter}
+  {Root in a coefficient ring}
+  {The formal spectral-block identity uses the relation $t^2=t+1$.}
+  {The singular-locus classification additionally requires a field in which $30$ is invertible.}
+  {sec:verification}
+
+\ReaderSymbol{sec:verification}{S_5}
+  {Projective stabilizer}
+  {Symmetric group}
+  {Permutations of the five matchings preserve the cubic zero locus.}
+  {The index-two alternating subgroup preserves the chosen sign of the cubic itself.}
+  {cor:conference-cubic-geometry}
+
+
+\ReaderUse{sec:rigidity-10}{paper-start}{A_5}
+\ReaderUse{sec:rigidity-10}{paper-start}{B}
+\ReaderUse{sec:rigidity-10}{paper-start}{k}
+\ReaderUse{sec:rigidity-10}{paper-start}{q}
+\ReaderUse{sec:intro}{sec:conference-two-graphs}{C(x)}
+\ReaderAlias{sec:code}{Q(s)}{Q}
+\ReaderAlias{sec:hexagon}{\mathrm{PGL}(3,11)}{\mathrm{PGL}_3(11)}
+\ReaderAlias{sec:support-bipartition}{T_i}{T_0,T_1,T_2,T_3,T_4,T_j}
+\ReaderAlias{sec:conference-two-graphs}{V_\pm}{V_+,V_-}
+\ReaderAlias{sec:conference-two-graphs}{B}{B_{ij},B_{jk},B_{ki}}
+\ReaderAlias{sec:conference-two-graphs}{C(x)}{C}
+\ReaderAlias{sec:conference-two-graphs}{U(t)}{U(t_+),U(t_-)}
+\ReaderAlias{sec:conference-two-graphs}{e_d(x)}{e_6(x),e_4(x),e_2(x)}
+\ReaderAlias{sec:conference-two-graphs}{F_B(x,z)}{F_B(x,-z)}
+\ReaderAlias{sec:conference-two-graphs}{p_a}{p_0}
+\ReaderAlias{sec:conference-two-graphs}{t_\pm}{t_+,t_-}
