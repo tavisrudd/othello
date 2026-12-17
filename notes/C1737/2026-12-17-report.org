@@ -212,3 +212,26 @@ further primes. The bundled replay regenerates all norms.
   13? Compare matched searches and private support. The
   constraints alone leave the ordinary class bound open.
   These were targeted checks. No incidental lead to log.
+
+** Mystery ledger after ej and tt on C80
+:PROPERTIES:
+:ID: org:01a28585-341d-7140-8907-951a76b67d70
+:ADDED: [2026-12-17 Thu 12:40]
+:END:
+- Settled. [[file:pentads.org][Regular pentads and projected cancellation]].
+  Terra identified the same nonsplit pentad at 29. The
+  local table gave ranks. The fibres now say which columns
+  are parallel and give a circuit on any three distinct
+  pentads after scalar aggregation.
+- Settled (ej). The mixed columns in every contributing
+  semisimple block satisfy the analogous Vandermonde test.
+  Sol's potential calculation detects incompatible cycles
+  and gives a target for joining sparse components.
+- Open (tt). Can we deliberately produce inputs bridging
+  pinned components? The present private rows still exclude
+  every witness on the recorded sample. A useful bridge
+  must preserve a nonzero label, preferably at 71.
+- Reverse transfer requested. C1302 admits a loss budget
+  of six per line and at most 220 last pairs per viable
+  triple. No existence claim or cap card change. C1297
+  already covers the stabilizer. No incidental lead.

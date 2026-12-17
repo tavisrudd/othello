@@ -1,0 +1,163 @@
+#+title: C1737 | What transfers from the C80 regular pentad
+#+date: 2026-12-17
+
+* A common pencil on the 30 directions
+:PROPERTIES:
+:ID: org:01a28585-340d-71df-ab81-fc2543d975f9
+:ADDED: [2026-12-17 Thu 12:40]
+:END:
+The [[file:../C80/report--field-invariants.org][regular pentad]] is exactly the projective orbit in the
+last row of [[file:generators.org][the local generator table]]. Work at an unramified
+prime with determinant 1 and trace satisfying t²+t−1=0 modulo
+29. The twist is trivial. Over F_(29²) Frobenius has eigenvalues
+a and its inverse, a of order five. Write x,y for conjugate
+eigen-coordinates. A rational direction has both nonzero.
+Its ratio x/y runs bijectively over the norm-one group of
+order 30. Frobenius multiplies this ratio by a². Thus the 30
+directions break into six regular pentads. Each is projectively
+equivalent over F₂₉ to {∞,0,1,6,7} by normalizing three
+successive points as in C80 (choose the generator giving 6).
+
+The six pentads are exactly the fibres of
+  [x:y] ↦ [x⁵:y⁵].
+The images in the ratio chart are the sixth roots of unity.
+The two eigenpoints and hence the pole used as the fixed sixth
+in [[file:../C1297/report--fixed-six.org][C1297]] are common to all six. The two-dimensional
+invariant quintic pencil cuts out the pentads, one per vanishing
+evaluation condition. Here the directions belong to the elliptic
+plane. No identification of the game tree with a Selmer group
+is needed.
+
+** Exact cancellation rule
+:PROPERTIES:
+:ID: org:01a28585-340d-71df-ab81-fc2491456413
+:ADDED: [2026-12-17 Thu 12:40]
+:END:
+By [[file:relations.org][the orbit test]], the projected prime column in the two
+invariant coordinates is 5(x⁵,y⁵). Multiplying the vector by s
+in F₂₉* multiplies the column by s⁵. Choose one vector per
+pentad. Collapse the 28 primes above that pentad to the sum
+of their multiplicities weighted by s⁵ relative to this vector.
+For a combination of inputs use the combined multiplicities.
+The scalar is well defined since Frobenius fixes fifth powers
+of these coordinates.
+
+Discard zero aggregates. Any two remaining directions give
+independent columns by the fibre description. Thus cancellation
+requires at least three remaining pentads or none. For any
+three distinct pentads with chosen columns A,B,C the unique
+relation up to scale has coefficients
+  det(B,C), det(C,A), det(A,B).
+All are nonzero. In conjugate coordinates the determinants
+change sign under the field involution, so their ratios are
+rational over F₂₉. In practice use any rational basis of the
+invariant plane. One can pivot on any two pentads and test
+the other four against them. A single pentad can cancel
+internally before this test. Distinct inputs need not have
+identical prime support.
+
+For trace −1 the same proof uses order three, columns
+3xy(x³,y³), ten projective triples and the same two pivots.
+More generally on mixed directions at a semisimple contributing
+prime let r be the projective order. The invariant exponents j
+of x^(5−j)y^j form one arithmetic progression of step r in
+[0,5]. If there are m such exponents the mixed orbit columns
+are proportional to
+  (1,z,…,z^(m−1)),    z=(y/x)^r.
+Indeed the r-th power of Frobenius is scalar and must act
+trivially on quintics, hence is identity on twisted vectors
+since gcd(5,28)=1. Each mixed orbit has length r. Distinct
+projective orbits give distinct z, so any m columns from
+distinct such orbits are independent by Vandermonde.
+For scalar identity use any affine chart avoiding the chosen
+points. Treat split eigenaxes separately. At 71 and 971
+m=1, as in [[file:strict.org][the detector calculation]]. The three-pentad
+constraint is specific to outside blocks of the indicated type.
+
+* Replacing an input can change its other endpoints
+:PROPERTIES:
+:ID: org:01a28585-340d-71df-ab81-fc233754cf9c
+:ADDED: [2026-12-17 Thu 12:40]
+:END:
+The [[file:../C80/report--live-transport.org][C80 response calculation]] allowed a new reply after a
+fixed reply failed. The arithmetic version can be made exact
+on a sparse component. First collapse the actual projected
+outside columns, allowing rational primes with several pivots.
+Write A for their matrix and L for the five rows of retained
+labels in strict.org, with the same local normalization at 29.
+A useful combination has Ac=0, Lc≠0.
+Equivalently stacking L below A raises rank. This is the
+test for a nonzero row in J₀. For an ordinary detector witness
+use just the two detector rows as L. Neither test bounds h.
+
+Suppose each input touches at most two outside rows. Assign a
+five-vector potential p_v to each row. An input with coefficients
+a,b at v,w and label l demands
+  a p_v + b p_w = l.
+A singleton pins its potential. A zero column demands l=0.
+Solvability of all equations is precisely L factoring through A,
+hence the absence of a useful combination. On a connected
+component transport along a spanning tree to write p_v=h_v z+t_v
+with h_v nonzero and one unknown five-vector z. Every remaining
+equation either forces a value of z, is vacuous, or contradicts
+the tree. Two different forced values suffice for a witness.
+Subtract the normalized equations and back-substitute to recover
+the input coefficients. This even works when neither individual
+cycle cancels. A bridge between two already pinned components
+is testable immediately. A bridge between two free trees cannot
+by itself produce a witness.
+
+For a search, keep independent projected directions and prefer
+inputs whose other endpoints are already constrained. An
+unshared nonzero row forces its input coefficient to vanish.
+The recorded private obstructions therefore persist on the
+existing sample. This is a criterion for admitting new inputs,
+not a way to remove the need for new ones.
+
+* Reverse transfer to the open order-61 mirror problem
+:PROPERTIES:
+:ID: org:01a28585-340d-71df-ab81-fc226c3a02e1
+:ADDED: [2026-12-17 Thu 12:40]
+:END:
+In [[file:../C1302/index.org][C1302]] quotient both obstruction lines by the chosen
+half-turn. Their 52 legal points each give 26 pairs. For each
+candidate swapped pair store two masks for new secants to the
+original six. Each covers at most five bits per line, since
+joins to the fixed vertex on that line do not help. Each two
+candidate pairs also contribute a pair of interaction masks
+of at most two bits per line, from their four cross joins.
+The chord within any pair meets both lines at the center.
+Thus the exact coverage test is OR of vertex and edge masks,
+with a separate full arc test including triples from three
+different pairs. Ignoring the edge masks would lose solutions.
+
+After k pairs each line has lost at most k²+4k bits. Four
+pairs have capacity 32 per line, only six wasted bits allowed.
+Reject a prefix as soon as capacity used minus distinct bits
+covered exceeds six on either line. This loss cannot decrease.
+With three pairs there must be between five and eleven holes
+per line in any extendible prefix.
+
+For the last pair fix representatives t,u of two different
+holes on one line. For each target any completing point P lies
+on one of 22 lines. Join the target to each of the eleven
+old points other than that line's fixed vertex and also take
+the reflected lines, to allow the partner of P to do the work.
+No such line is the obstruction line, since the old arc has
+only its fixed vertex there. The pencils for t and u therefore
+have no common line. Intersect one line from each. For a given
+choice of signs the same old point cannot serve both targets
+(the intersection would be old). Thus there are at most
+4·11·10 intersections before quotienting. The valid set is
+invariant under the half-turn, giving at most 220 candidate
+pairs. Filter by both masks and full arc legality. The line
+test is exhaustive even when several joins hit one target.
+
+This transfers the idea of imposing two necessary constraints
+before completing the search. It leaves open existence at size
+14 and any question of forced entry. No cap search was run.
+The earlier pentad stabilizer bound was already proved in
+C1297. An alternative short argument in odd characteristic
+other than five uses the Hessian of X⁵−Y⁵, equal up to scale
+to X³Y³. Its zero set forces preservation of the two axes,
+leaving only the ten scalings and inversions preserving the roots.
