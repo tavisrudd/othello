@@ -118,23 +118,31 @@ function list(id,items,current,make){
   const active=box.querySelector('[aria-current]');
   if(active)box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/3);
 }
+const chaptersByName=new Map(Object.entries(claims).flatMap(([id,c])=>
+  c.declarations.map(d=>[d.name,id.slice(4)])));
+function sourceText(tokens){
+  return tokens.map(t=>typeof t==='string'?t:t[1]).join('');
+}
+function renderLean(box,tokens){
+  // Highlight lexical references without treating them as proof dependencies.
+  box.replaceChildren(...tokens.map(token=>{
+    if(typeof token==='string')return token;
+    const [kind,text]=token;
+    if(kind==='reference')return jump('lean/'+chaptersByName.get(text)+'/'+text,text);
+    return element('span',text,'lean-'+kind);
+  }));
+}
 function terms(){
   const q=$('term').value.trim().toLowerCase();
-  list('declarations',claim.declarations.filter(d=>d.signature.toLowerCase().includes(q)||d.name.toLowerCase().includes(q)),selection,
+  list('declarations',claim.declarations.filter(d=>sourceText(d.signature).toLowerCase().includes(q)||d.name.toLowerCase().includes(q)),selection,
        d=>jump('lean/'+chapter+'/'+d.name,d.name));
 }
 function declaration(name){
   selection=claim.declarations.find(d=>d.name===name)||claim.declarations[0];
   $('source').href=selection.url;
   $('backStep').href=url(chapter);
-  const proof=$('proofCode');
-  proof.replaceChildren();
-  // Link occurrences in the source, without inferring logical dependencies.
-  for(const token of selection.proof.split(/(\b[A-Za-z][A-Za-z0-9_]*\b)/)){
-    const target=Object.keys(claims).find(k=>claims[k].declarations.some(d=>d.name===token));
-    proof.append(target?jump('lean/'+target.slice(4)+'/'+token,token):token);
-  }
-  document.querySelector('#signature code').textContent=selection.signature;
+  renderLean($('proofCode'),selection.proof);
+  renderLean(document.querySelector('#signature code'),selection.signature);
   const step=steps[chapter].find(s=>s[2]===selection.name);
   $('focusNote').textContent=step?'In the argument · '+step[0]:nodes['thm:'+chapter].number+' · '+nodes['thm:'+chapter].title;
   terms();

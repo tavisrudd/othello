@@ -61,7 +61,7 @@ Build on C942, C1312 and the established annotation conventions.
 :END:
 
 Run after the C1799 preview generator, with the same output directory.
-=uv run --no-project --with pypdf python -B notes/C1804/build.py OUTPUT=
+=uv run --no-project notes/C1804/build.py OUTPUT=
 The preview paper links to its proof/ child. No public files changed.
 Serve readerQA.html beside the math-papers-summary/ directory in the
 temporary document root. Chromium checks with ?320, ?375 and ?1260
@@ -86,3 +86,8 @@ and graph. The 79 claim rows include all four coverage types, including
 Next test one example of that boundary beside a complete lemma before
 deciding on a shared build. Cross-paper theorem and citation index
 integration is open. This version uses the pilot paper's own sources.
+
+Pygments provides build-time Lean 4 tokens, with reader styling for
+tactics and common types. The extractor checks exact reconstruction of
+every source string. Atlas and Carbon inspected in Chromium. All 58
+declarations passed the narrow and wide checks with syntax highlighting.

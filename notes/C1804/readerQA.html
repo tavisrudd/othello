@@ -4,6 +4,7 @@ onload=async()=>{
  const frame=document.querySelector('iframe'), w=frame.contentWindow,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
  const errors=[],delay=()=>new Promise(resolve=>setTimeout(resolve,25)),test=(ok,msg)=>{if(!ok)errors.push(msg)};
  const data=JSON.parse(q('#sources').textContent);
+ const plain=tokens=>tokens.map(t=>typeof t==='string'?t:t[1]).join('');
  const goto=async hash=>{w.location.hash=hash;await delay()};
  try {
  for(const width of [+location.search.slice(1)||375]){
@@ -38,8 +39,11 @@ onload=async()=>{
     await goto('lean/'+chapter+'/'+decl.name);
     const active=q('#declarations [aria-current]'), box=q('#declarations');
     test(active.offsetTop>=box.scrollTop-1 && active.offsetTop<box.scrollTop+box.clientHeight,'visible');
-    test(q('#proofCode').textContent===decl.proof,'body '+decl.name);
-    test(q('#signature code').textContent===decl.signature,'signature '+decl.name+' got '+q('#signature code').textContent.slice(0,55));
+    test(q('#proofCode').textContent===plain(decl.proof),'body '+decl.name);
+    test(q('#signature code').textContent===plain(decl.signature),'signature '+decl.name+' got '+q('#signature code').textContent.slice(0,55));
+    test(q('#signature .lean-name')?.textContent===decl.name,'name');
+    test(q('#signature .lean-keyword')?.textContent==='theorem','keyword');
+    test(all('#proofCode a').length===decl.proof.filter(t=>t[0]==='reference').length,'references');
     test(q('#source').href===decl.url,'link '+q('#source').href.slice(-38));
     test(d.documentElement.scrollWidth<=width,'proof width '+width);
    }
