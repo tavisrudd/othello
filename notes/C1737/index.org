@@ -84,3 +84,7 @@ ordinary bound.
 [[file:sharp.org][Sharp local bound and sieve replay]] · [[file:position.org][DOI assessment]].
 Next validate against a global principal orbit with known
 label and track its signed divisor. This need not be a unit.
+
+[[file:orbit.org][Global principal-orbit validation and finite-prime limitation]].
+Next seek small representatives of the required 29-adic
+jets for complete support control via the norm derivative.

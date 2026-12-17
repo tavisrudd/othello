@@ -1,0 +1,212 @@
+#+title: C1737 | Eight global principal orbits with a prescribed local quartic
+#+date: 2026-12-16
+
+* Statement and limits
+:PROPERTIES:
+:ID: org:01a28241-62d8-7661-998d-2d8804adb966
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+Under the hypotheses of [[file:frames.org][frames.org]], the four local digits in
+[[file:sharp.org][the sharp example]] are attained by explicit normalized global
+principal elements. Each digit has two controls with opposite
+labels. They all agree on 2Qz modulo the 163rd power at 29.
+The eight global Qz are pairwise distinct. This does not show
+global sharpness of a single fiber. The inputs have deliberately
+imposed nonzero signed valuations above 7309. None is a unit.
+The primewise test is exact at 7309 only. See [[*Certificate and replay][the replay instructions]]. The construction
+does not give a new lower bound for the rank r of relations.org.
+
+* Construction
+:PROPERTIES:
+:ID: org:01a28241-62d7-7702-a79a-a2c059dd4d99
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+Keep σ=2I, γ=σ⁴, τ=σ¹⁴ and Q=1−(1/7)Σγ^i.
+Take the integral generator A₁ from frames.org and put
+\[
+ T=\sum_{j=0}^{27}[-2^{-j}]\,\sigma^j A_1,
+\]
+with brackets denoting symmetric integer lifts modulo 29.
+This satisfies τT=−T exactly and agrees with the Teichmüller
+eigenparameter t of [[file:dlog.org][dlog.org]] modulo the 841st power since
+1/28≡−1 and A₁ has valuation one. Only t, not T, is assumed
+to be an eigenvector over the local field.
+
+Choose u in {1,12,17,28} and sign ε=±1. At exponents
+j=57,69,81,93 choose symmetric integer lifts
+\[
+ c_j=\varepsilon[b_{(j-57)/12}/(2(1-16^j))],\qquad
+ (b_0,b_1,b_2,b_3)=(1,u/2,-u^2/8,u^3/16).
+\]
+All denominators are units. Put
+\[
+ x=1+29h+\sum c_j T^j,\quad
+ Y=(x/\tau x)/\gamma(x/\tau x),\qquad 2z=Y+1/Y.
+\]
+The integer h below is a deliberate congruence choice.
+The two norm identities hold exactly by telescoping. Through
+degree 105 the terms of Y−1 are the four displayed powers
+of t with coefficients εb_i; cross terms start at 114.
+Since u⁴=1 modulo 29, squaring and using 2(z−1)=(Y−1)²/Y
+gives
+\[
+ 2z\equiv 2+t^{114}+u t^{126}+25t^{162}\pmod {t^{163}}.
+\]
+Here 25=5/64 modulo 29. The projection removes precisely
+the constant and the u term. Thus all eight calls return
+14(U⁴−1) at valuation 48 in the scaled norm test. The local
+label is (0,−ε,0) by the depth-57 calculation. In particular
+Y is nontorsion (also seen directly from its divisor below).
+
+These elements have full degrees. A scalar fixing Y must
+fix its nonzero faithful label. For Qz the leading exponent
+114 forces a scalar stabilizer of order at most gcd(114,28)=2,
+and τ fixes it. The same holds for z−1. By [[file:ordinary.org][ordinary.org]]
+each nonrational subfield of U contains K. Hence Y generates
+U and both z and Qz generate F. The proof of [[file:seven.org][seven.org]]
+for integral z only used integrality to rule out torsion
+in the inverse-pair sign argument. It therefore applies here
+to reconstruct the roots in U, without concluding integrality.
+
+* Fixed line above q=7309
+:PROPERTIES:
+:ID: org:01a28241-62d7-7702-a79a-a2bfe5b0d0bc
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+The count #E(F_q)=7395=29·255 and q≡1 modulo 29 make
+Frobenius nontrivial unipotent: full rational 29-torsion
+would require 29² dividing the order. There is one fixed
+line. Choose the following point and cyclotomic coordinate
+modulo q² on the lifted fixed line:
+\[
+ (x_R,y_R)=(49219443,36393573),\qquad \zeta=30465063 .
+\]
+They give a point of order 29 and a primitive 29th root.
+These data specify an evaluation by étaleness at the good
+prime and the full image, which acts transitively on pairs
+of a nonzero point and a primitive pairing value. In the
+scalar evaluation indexed by i use σ^i on the element.
+In particular the point scales by 2^i and ζ by exponent
+4^i. Reindexing the sum defining A₁ to leave ζ unchanged
+uses d′=4^i d and gives 2^i d^(−5)=2^(11i)(d′)^(−5).
+
+Choose h symmetrically modulo q to force x to vanish at
+i=0. The table gives h and x/q modulo q at this place.
+The final column is q·2Qz there modulo q.
+| u | ε | h | x/q | q·2Qz |
+|---+---+---+-----+-------|
+| 1 | + | −2831 | 3793 | 6297 |
+| 1 | − | 3335 | 3518 | 526 |
+| 12 | + | −584 | 5286 | 3280 |
+| 12 | − | 1088 | 2025 | 5677 |
+| 17 | + | −3060 | 1587 | 1584 |
+| 17 | − | 3564 | 5724 | 3698 |
+| 28 | + | 2696 | 441 | 735 |
+| 28 | − | −2192 | 6870 | 4884 |
+
+Write B_i for the evaluations of x modulo q². Every B_i
+except B₀ is a unit. Thus \(Y_i=B_i B_{i+18}/(B_{i+14}B_{i+4})\)
+as a quotient of evaluations, indices modulo 28. Its valuations
+are +1 at 0,10 and −1 at 14,24, zero elsewhere on this line.
+In the J-orbit of 0, only 0 and 24 contribute to q·2z modulo q.
+Writing a=B₀/q, those two values are
+\(B_{14}B_4/(aB_{18})\) and \(B_{24}B_{14}/(aB_{10})\).
+Subtract their sum divided by seven from the first to obtain
+the final column. Thus higher global data separate every pair.
+No two projections are even scalar conjugate: their identical
+leading terms at 29 force any such scalar into {1,τ}, which
+fixes each projection.
+
+On the disjoint J-orbit i≡1 modulo 4 all Y_i are units.
+The generator checks the cycle resultant and all seven
+partial derivatives modulo q. With T_i the evaluation of σ^i T
+and W=∏ T_i on this orbit,
+it solves the residual square test
+\(c^2=G_0^2(X_0^2-4)/W^2\), where X denotes the traces in
+orbit order, and recovers the seven Y_i up to simultaneous
+inversion. This is a finite specialization check. The global
+norm identity and the argument in seven.org prove existence
+of the global lifts. No degree-420 field factorization was run.
+
+* What combinations survive this prime?
+:PROPERTIES:
+:ID: org:01a28241-62d7-7702-a79a-a2be579dcacb
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+Up to a common invertible normalization, the scalar projection
+at this fixed line is the sum of the valuations weighted by
+2^(−i). It equals 1+2^18−2^14−2^4≡−1 in every case.
+By [[file:relations.org][the unipotent block calculation]] only the fixed-line
+coordinate survives modulo incidence. The degree-29 orbits
+need no valuation calculation for this quotient. Hence this
+prime rejects every individual example. On the four positive
+examples the obstruction and the label are proportional, so
+cancelling here forces zero label. On the doubled set the
+ratio of the two signs at the same digit passes this prime
+and retains (0,−2,0). This is deliberately engineered local
+cancellation. Passing this block does not imply that the
+whole signed divisor is zero or in the required image.
+
+* Why testing a fixed set of primes cannot certify progress
+:PROPERTIES:
+:ID: org:01a28241-62d7-7702-a79a-a2bdc6554dad
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+More generally choose any finite set S of rational primes away
+from 29. At S prescribe integral valuations of x independently
+at all the U-places above them, and simultaneously prescribe
+any sufficiently long local expansion of x at 29 arising from
+a local unit. This is ordinary CRT: at each place prescribe a
+uniformizer power times a unit modulo the following power.
+In particular we can hold the local quartic and label fixed
+while varying all the projected obstruction classes at S.
+Indeed on the faithful scalar projection the normalization of
+x to Y acts by (1−(−1))(1−16)=−1 modulo 29. The projection
+of the unrestricted integral valuation vectors surjects onto
+its image and hence onto the local incidence quotient. There
+is no height control or assertion about support outside S.
+
+Conversely even demanding trivial valuations at all primes
+over S leaves the three local labels free. Take local products
+of 1+t^j for j=1,57,85 and vary their powers: the logarithmic
+columns are triangular with diagonal j nonzero modulo 29.
+CRT and normalization preserve their span. Thus the attainable
+rank with *only* any fixed finite set of support checks is
+always three. The actual lower certificate requires the
+complete support of the chosen elements, or a proof controlling
+the omitted primes. This explains why a single engineered
+cancellation is useful for validation only.
+
+* Certificate and replay
+:PROPERTIES:
+:ID: org:01a28241-62d7-7702-a79a-a2bcfa359ece
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+[[file:orbit.py][The generator]] lifts a point by the shifted division polynomial
+and the curve equation, applies the reindexed scalar action,
+and tests the truncated norm sieve and cycle circuit. The
+[[file:orbit.json][record]] contains the lifted inputs, 28 T values, the eight
+parameter rows, their 28 x values modulo q², the unit orbit
+modulo q and the common gradient scale. All indices start at
+zero except the unit orbit starts at 1 with step 4.
+[[file:orbit_check.py][The separate replay]] verifies the lifted group law by repeated
+addition, acts on both the point and root of unity directly,
+checks the local expansion by convolution, verifies the
+projected valuations and distinguishes the projections,
+and checks a derivative by the inverse-pair formula. The
+replay uses standard Python. Native Ergodis and Evolve lack
+the required division-polynomial, truncated norm and cycle
+operations. The generator uses python-flint as in sharp.org.
+[[file:orbit.sha256][The manifest]] includes both imported local scripts. Run with
+assertions enabled.
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c orbit.sha256
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B orbit.py --check
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B orbit_check.py
+#+end_src
+
+Both checks passed. Omit --check to emit the record. The
+tested domain is exactly the eight indicated inputs, the
+stated precision at 29 and the indicated orbits at 7309.

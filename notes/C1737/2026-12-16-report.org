@@ -465,3 +465,36 @@ global unit with nonzero label. Next construct a global test
 orbit by normalizing a known principal element and validate
 the sieve against it, retaining the signed divisor obstruction.
 The ordinary bound is still missing. No incidental lead arose.
+
+* Global principal-orbit validation
+:PROPERTIES:
+:ID: org:01a28241-62cb-7722-a88d-8a6579b82d58
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+[[file:orbit.org][Eight explicit inputs and the CRT limitation]] · [[file:orbit.sha256][manifest]].
+All four sharp digits occur on genuine degree-840 elements,
+with both label signs. The global projections are distinct
+even modulo scalar action. The gradient recovery was tested
+on an unramified specialization. The local sieve and separate
+replay passed. A fresh cold referee accepted the mathematics
+with minor clarifications. Added the explicit scalar substitution,
+the orbit distinction, the definition of T_i and replay link.
+The review did not itself rerun the scripts.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28241-62cb-7722-a88d-8a648a1f8704
+:ADDED: [2026-12-16 Wed 21:27]
+:END:
+Settled: common truncated data can conceal different global
+projections. The engineered unipotent block rejects each
+positive example and its whole nonzero-label span. Opposite
+signs demonstrate cancellation at that block only. In fact
+CRT leaves rank three attainable with any fixed finite list
+of support tests. This is why the experiment validates the
+method without improving the actual arithmetic bound.
+Open: certify the whole support or prove a private obstruction
+outside the prescribed primes. Prefer a small-height global
+representative before attempting norm derivatives on powers
+of the trace generator. The ordinary character bound remains
+open. No incidental discovery to log.
