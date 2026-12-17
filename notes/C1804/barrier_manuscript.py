@@ -1,14 +1,14 @@
-"""Render the split-square manuscript and its separate proof from the paper mirror."""
+"""Render the split-square manuscript and its separate proof from the local draft."""
 from html import escape
 import json
-from pathlib import Path
+import pymupdf
 import re
 import subprocess
 
 import barrier_preflight
 import notation
 
-ROOT = Path.home() / 'src/math-papers/kuramoto-split-square-barrier'
+ROOT = barrier_preflight.ROOT
 PDF = ROOT / 'main.pdf'
 
 PARTS = {
@@ -18,15 +18,22 @@ PARTS = {
     'A lower bound for every escape path.': 'part:lower',
     'A path attaining the leading cost.': 'part:path',
     'Continuation to synchrony.': 'part:continuation',
+    'The sign of the energy change.': 'part:sign',
+    'Why there are four passes.': 'part:passes',
+    'The critical surface.': 'part:surface',
+    'What the four signs determine in a conference network.': 'part:conference',
 }
 
 
-def snapshot():
-    return {name: (ROOT/name).read_bytes() for name in barrier_preflight.FILES}
+# The Segre calculation redefines d midway through the critical surface discussion.
+SEGRE = 'One can see the four points inside the Segre cubic'
+snapshot = barrier_preflight.snapshot
 
 
 def labels(files=None):
-    inventory = barrier_preflight.inspect(files if files is not None else snapshot())
+    if files is None:
+        files = snapshot()
+    inventory = barrier_preflight.inspect(files)
     if inventory['errors']:
         raise ValueError(inventory['errors'][:5])
     index = {}
@@ -48,6 +55,12 @@ def labels(files=None):
         if key in index:
             raise ValueError(f'Duplicate landmark {key}')
         index[key] = dict(item, kind=kind, number=number)
+        if key == 'part:surface':
+            with pymupdf.open(stream=files['main.pdf'], filetype='pdf') as pdf:
+                page, = (p.number+1 for p in pdf if barrier_preflight.normalized(SEGRE)
+                         in barrier_preflight.normalized(p.get_text()))
+            index['part:segre'] = dict(kind='paragraph', number='', page=page,
+                                       title='The Segre cubic')
     return index
 
 
@@ -136,6 +149,7 @@ def article(dest):
             raise ValueError(f'Lost {token} for {block[:80]}')
         html = html.replace(token,block)
     html = html.replace('<h4 id="part:continuation"', '<h4 data-for="part:continuation" id="part:continuation"')
+    html = html.replace('<p>'+SEGRE, '<p id="part:segre">'+SEGRE)
     for key in index:
         assert html.count(f'id="{key}"')==1,key
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in

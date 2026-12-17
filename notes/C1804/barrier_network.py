@@ -48,9 +48,9 @@ SOURCES = {
     'Huy': ('Huybrechts · the Segre cubic', 'PDF pages 80 and 257',
             'The closing section places the four saddle points in a section of the Segre cubic.'),
     'skew': ('Rudd · sample skewness', 'Section 4',
-             'The critical surface is a section of the cubic for six observations with zero skewness.'),
-    'noise': ('Rudd · binary states of ten oscillators', 'Equation (7)',
-              'The four saddle partitions pick out the rows where columns five and six agree. The correspondence concerns the limiting energy surface.'),
+             'The chart with equal, nonzero fifth and sixth coordinates identifies the critical surface inside the cubic of six observations with zero skewness.'),
+    'noise': ('Rudd · binary states of ten oscillators', 'Equation (7) and Section 3',
+              'The four saddle partitions pick out the rows where columns five and six agree. Their Gram matrix determines the agreement block and recovers the factor 8/9 in the restoring rates.'),
 }
 
 # Distinguish steps in the argument from the geometric interpretation in §4.
@@ -62,7 +62,12 @@ USES = {
 CONTEXT = {
     'sec:barrier': ['thm:barrier'],
     'sec:branch': ['part:constants', 'part:rotations', 'part:stiffness'],
-    'sec:cayley': ['sec:branch', 'sec:pass'],
+    'sec:cayley': ['part:sign', 'part:passes', 'part:surface', 'part:segre', 'part:conference'],
+    'part:sign': ['part:rotations'],
+    'part:passes': ['part:sign', 'part:lower', 'part:path'],
+    'part:surface': ['part:passes'],
+    'part:segre': ['part:surface'],
+    'part:conference': ['part:segre'],
 }
 
 
@@ -76,7 +81,8 @@ def extract(article):
             number = section
             title = info['title'].split(' ', 1)[1]
         elif kind == 'paragraph':
-            number = section+' · '+('Proof step' if section == 'Section 3' else 'Setup')
+            number = section+' · '+{'Section 2': 'Setup', 'Section 3': 'Proof step',
+                                    'Section 4': 'Geometry'}[section]
             title = info['title'].rstrip('.')
         elif key == 'thm:barrier':
             number = 'Theorem '+info['number']
@@ -110,6 +116,11 @@ def extract(article):
             key = 'thm:barrier' if theorem and theorem.start() < cite.start() < theorem.end() else heading[1]
             if cite[1] not in nodes[key]['sources']:
                 nodes[key]['sources'].append(cite[1])
+    # The critical surface, Segre chart and conference block draw on distinct
+    # references. Show the relevant subset when a reader selects a passage.
+    geometry = article.split('id="sec:cayley"', 1)[1].split('<h2', 1)[0]
+    for key, body in re.findall(r'<(?:h4|p) id="(part:[^"]+)">(.*?)(?=<(?:h4|p) id=|$)', geometry, re.S):
+        nodes[key]['sources'] = list(dict.fromkeys(re.findall(r'href="#(bib-[^"]+)"', body)))
     assert nodes['thm:barrier']['sources'] == ['bib-OK']
     assert {k for n in nodes.values() for k in n['sources']} == set(entries)
     assert all(k in nodes for n in nodes.values() for k in n['uses']+n['context'])
