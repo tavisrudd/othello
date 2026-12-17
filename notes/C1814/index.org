@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1814
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks for editorial review with standard style guide
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 23:04]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:14]
+  Note: Separate manuscript and guide reads, direct headings, follow-up checks and README disposition in disposition.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
@@ -35,10 +39,15 @@ Editorial review of kuramoto-split-square-barrier for local export
 
 Private card, CLI status, papers/kuramoto-split-square-barrier, paper registries and summary Markdown. Compare with the approved private source and validate the public artifacts.
 
-* TODO Editorial review of kuramoto-split-square-barrier for local export
+* DONE Editorial review of kuramoto-split-square-barrier for local export
 :PROPERTIES:
 :ID: org:01a2829a-5a05-7299-a082-d9da3c1b986f
 :ADDED: [2026-12-16 Wed 23:04]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
 :END:
 
 See [[file:../C1811/brief.org][approved brief]] and [[file:../C1814/disposition.org][export review]].

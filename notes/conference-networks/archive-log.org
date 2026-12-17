@@ -22,6 +22,8 @@
 - [2026-12-16 Wed 23:01] [[file:../C1810/index.org][C1810]] — Bounded search in 2026-12-16-search.org. No priority verdict.
 - [2026-12-16 Wed 23:01] [[file:../C1811/index.org][C1811]] — Private DOI material, five plates, reviews, deposit worksheet and unsent letter prepared. Author review and publication pending.
 - [2026-12-16 Wed 23:03] [[file:../C1812/index.org][C1812]] — Checked packet, counted all 60 balanced triangles and prepared unsent correspondence.
+- [2026-12-16 Wed 23:14] [[file:../C1814/index.org][C1814]] — Separate manuscript and guide reads, direct headings, follow-up checks and README disposition in disposition.org.
+- [2026-12-16 Wed 23:14] [[file:../C1813/index.org][C1813]] — Source 187760265, local mirror fefe8ea with v0.1.0, portfolio d41d4b4. See export.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks

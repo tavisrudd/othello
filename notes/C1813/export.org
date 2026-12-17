@@ -1,0 +1,21 @@
+#+title: kuramoto-split-square-barrier — local release v0.1.0
+#+date: 2026-12-16
+
+Source 187760265. [[file:../C1811/brief.org][Brief]] and [[file:../C1814/disposition.org][editorial disposition]].
+All 15 scholarly files, including .zenodo.json, are in papers/kuramoto-split-square-barrier.
+The C1811 snapshot and early Downloads packet are historical.
+No formal companion, certificate or priority gate claimed.
+Plan and audit clean. Export manifest verified, tracked empty .nojekyll,
+all 15 files equal and both clean make check replays passed.
+Content SHA-256 70d62c1d2765cf9db8bbd9726d8e3a99661e9cabddb628d3747bc76a02a44d37.
+Local main and lightweight v0.1.0 at fefe8ea. Summary d41d4b4, three
+Markdown files equal. Concept DOI and v1 badge await publication.
+Guide title The energy barrier to synchrony, five plates. First-push targets
+https://tavisrudd.github.io/kuramoto-split-square-barrier/main.pdf
+https://tavisrudd.github.io/kuramoto-split-square-barrier/visual_proof/guide.pdf
+After public main, preview with python3 papers/scripts/paper-pages.py kuramoto-split-square-barrier
+If would-enable use python3 papers/scripts/paper-pages.py --apply kuramoto-split-square-barrier
+Then python3 papers/scripts/paper-pages.py --check kuramoto-split-square-barrier
+Compare served bytes and test fragments 2–6. Public activation, GitHub
+release and Zenodo integration remain with Tavis. Local copies in
+~/Downloads/kuramoto-split-square-barrier/v0.1.0/.
