@@ -41,11 +41,11 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
   Keep unresolved drafts separate. For kuramoto-split-square-barrier
   the --barrier build uses main.tex, disclosure.tex and main.pdf. It
   compares the rendered disclosure with README.md. The reader audit
-  tracks all four files and visual_proof/guide.pdf. The following
+  tracks all four files, notation/symbols.tex and visual_proof/guide.pdf. The following
   read-only manuscript check covers only the first three files. Repeat
   it after rebuilding the PDF.
   #+begin_src sh
-  uv run --no-project notes/C1804/barrier_preflight.py
+  uv run --no-project papers/scripts/barrier_preflight.py
   #+end_src
 - [ ] For skewness-k3, check the --skewness build against the TeX sources,
   main.pdf, README.md and visual_proof/skewness_visual_proof.pdf. Check the
@@ -94,3 +94,43 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
 - [ ] Commit the reviewed baseline and rerun sync_readers.py. After Tavis
   deploys, check the actual Pages reader, PDF, guide and Lean destinations.
   The local preview cannot attest to public deployment.
+
+* Paper-owned notation and the offline audit
+#+begin_src sh
+uv run papers/scripts/reader_audit.py
+uv run papers/scripts/reader_audit.py --paper kuramoto-split-square-barrier --json
+uv run papers/scripts/test_reader_audit.py
+#+end_src
+
+The first migrated map is papers/kuramoto-split-square-barrier/notation/symbols.tex.
+Its metadata is read as data. Never input the map into the typeset manuscript.
+The existing paper scope, disclosure and editorial disposition from
+[[file:../C1820/report.org][the previous release]] carry forward. This revision moves the existing
+176 scoped definitions into the paper without changing their text or order.
+The paper build and the Reader reconstruction check are separate.
+
+Declare a symbol with seven braced arguments to =\ReaderSymbol= in order,
+scope ID, spelling, title, kind, meaning, limitations and source ID.
+=\ReaderAlias= takes a scope ID, primary spelling and a comma-separated
+list of variants. =\ReaderUse= takes a new scope, old scope and primary
+spelling. It copies the aliases already declared and retains the original
+source. Use explicit reuse across sections. A heading configured in
+=notationScopes= overrides the section until the next heading. A nested
+element ID overrides either scope inside that element. For a short local
+rebinding, wrap only that passage with a stable ID in the Reader adapter.
+
+The command checks the generated article before typesetting, verifies
+its matcher against the local build source, and runs the same JavaScript
+on text nodes in QuickJS. No browser or page scripts are run. It compares
+paper-owned entries with the embedded map except the generated captions.
+In JSON, hits are zero-based triples of definition, spelling and article
+block indices. Gaps pair the block index, section, paragraph and block ID
+with unmatched words or commands. Candidates include structural TeX
+commands. Examine them manually before adding definitions. Text hit counts
+exclude diagrams and sidebar previews. Diagram references are checked
+separately. A match measures lookup behaviour, not mathematical correctness.
+
+The first scan found four component symbols in compositional-recovery
+covered by longer expressions such as M_t(D_P,K_P). In ame_lu the
+centralizer has a subscript and the bare operator does not match. Review
+that indexed spelling when migrating ame_lu.

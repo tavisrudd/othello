@@ -170,6 +170,6 @@ def article(dest):
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in
         re.findall(r'\\cite(?:\[[^]]+\])?\{([^}]+)\}',main))
     assert html.count('href="#') == len(re.findall(r'\\(?:eqref|ref)\{',main))+3+html.count('href="#bib-')
-    symbols = notation.glossary(index,files=('barrier_symbols.tex',))
+    symbols = notation.glossary(index,files=(ROOT / 'notation/symbols.tex',))
     data = json.dumps(symbols,ensure_ascii=False).replace('</',r'<\/')
     return html+f'<script id="notation" type="application/json">{data}</script>'

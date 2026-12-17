@@ -60,7 +60,7 @@ def inputs(alias, root):
         paths.update(('disclosure.tex', 'README.md'))
     if flag in ('--recovery','--ame'):
         paths.add('refs.bib')
-    for pattern in ('sections/*.tex','frontmatter/*.tex','figures/*.tex','figures/*.pdf'):
+    for pattern in ('notation/*.tex','sections/*.tex','frontmatter/*.tex','figures/*.tex','figures/*.pdf'):
         paths.update(str(p.relative_to(root)) for p in root.glob(pattern))
     if flag=='--m1':
         paths.update(str(p.relative_to(root)) for p in root.glob('visual_proof/pages/page-*.png'))
