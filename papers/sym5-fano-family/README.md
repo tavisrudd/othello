@@ -36,7 +36,7 @@ The map $`u\mapsto 27/u`$ sends $`z`$ to $`729/z`$. A three-isogeny $`\psi_u\col
 
 Over $`X_0(3)`$ itself, with $`\delta(z)=(5z-729)/(z-5)`$, the direct cycle $`A_z`$ lives on $`E_z^5`$ and the reciprocal cycle $`B_z`$ on the fifth power of the quadratic twist of $`E_z`$ by $`\delta(z)`$. For each fixed prime ℓ ≥ 7, outside finitely many rational parameters, the two normalized classes span a saturated plane over the field obtained by adjoining the square root of δ(z). On a nonsquare slice one class lies in each eigenspace. Over the rationals this gives one class for each of the curve and its twist. A three-isogeny identifies $`B_z`$ with $`A_{729/z}`$. At seven the curves $`E_z`$ can have good, additive potentially good, or potentially multiplicative reduction; a general local lemma, proved separately in the potentially good and potentially multiplicative cases, ($`H^1_g=H^1_f`$ for $`\mathrm{Sym}^5V_7(E)(-2)`$ over $`\mathbb Q_7`$) puts the classes in the Selmer group.
 
-For $`\gg H^2`$ rational $`z`$ of height at most $`H`$ the symmetric fifth power has sign +1, a zero of order at least two at 3 and a nonzero rational Selmer class at 29. We count pairs $`z,729/z`$ with $`\delta(z)<0`$ and both signs positive. [Quadratic transfer at 29](https://doi.org/10.5281/zenodo.24802771) forces the product of the two central values to vanish. Either member can supply the zero. The count gives no such conclusion on the rational u-line.
+For $`\gg H^2`$ rational $`z`$ of height at most $`H`$ the symmetric fifth power has sign +1, a zero of order at least two at 3 and a nonzero rational Selmer class at 29. We count disjoint pairs $`z,729/z`$ with $`\delta(z)<0`$ and both signs positive. [Quadratic transfer at 29](https://doi.org/10.5281/zenodo.24802771) forces the product of the two central values to vanish. Either member can supply the zero. The count gives no such conclusion on the rational u-line.
 
 Fix any imaginary quadratic field and restrict to the parameters for which adjoining the square root of δ(z) gives that field. One coefficient prime works throughout the slice by [quadratic transfer at varying primes](https://doi.org/10.5281/zenodo.24802771) (v0.11.0, Theorem 6.19). The product of the two central values vanishes with finitely many exceptions. Among the parameters on this slice a positive lower proportion by height have sign +1 and central order at least two over the rationals.
 
@@ -52,7 +52,7 @@ At the sign $`-1`$ fibre $`u=9/5`$ (curve $`y^2=x^3-72x-36`$, conductor 6480) th
 
 ## Reproducing the results
 
-The [Lean companion](lean/README.md) covers parts of the argument about cocycles and division degrees. The analytic result on the full modular curve is outside its scope.
+The [Lean companion](lean/README.md) covers parts of the arguments about cocycles, division degrees and affine inertia. It also verifies the count of distinct parameters from disjoint Fricke pairs, assuming the sieve and arithmetic inputs. The sign formula, quadratic transfer and functional equation remain external.
 
 From this directory, with GNU Make and Nix available, run:
 

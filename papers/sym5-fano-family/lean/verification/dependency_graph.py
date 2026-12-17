@@ -1,4 +1,4 @@
-"""The two selected arguments and their explicitly recorded manuscript inputs."""
+"""The selected arguments and their explicitly recorded manuscript inputs."""
 
 import json
 from pathlib import Path

@@ -62,6 +62,9 @@ class Correspondence(unittest.TestCase):
     def test_central_passage(self):
         self.reject(audit.MANUSCRIPT, r"Both heights are at most \(108rX\)",
                     r"Both heights are at most \(54rX\)", "passage_digest")
+        self.reject(audit.MANUSCRIPT, r"cX^2-|B|", r"cX^2-2|B|", "passage_digest")
+        self.reject(audit.MANUSCRIPT, "Fricke pairs are disjoint", "Fricke pairs may overlap",
+                    "passage_digest")
         self.reject(audit.MANUSCRIPT, r"W(27)\mu(x)\mu(y)", r"W(27)\mu(x)", "context_digest")
         self.reject(audit.MANUSCRIPT, "Each carries a nonzero rational Selmer class at 29.",
                     "One class.", "ambiguous passage")

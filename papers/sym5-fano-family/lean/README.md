@@ -364,6 +364,7 @@ python3 -B lean/verification/check_formal_artifact.py --source-only
 python3 -B lean/verification/review_claim.py thm:cofinite --types
 python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
 python3 -B lean/verification/review_claim.py thm:cofinite/inertia --types
+python3 -B lean/verification/review_claim.py thm:central-proportion --types
 python3 -B lean/verification/review_claim.py thm:division-degree --types
 python3 -B lean/verification/test_formal_artifact.py
 ```

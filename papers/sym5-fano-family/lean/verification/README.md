@@ -335,6 +335,8 @@ Run from the paper root with Python 3.11 or later.
 python3 -B lean/verification/review_claim.py thm:cofinite --types
 python3 -B lean/verification/review_claim.py thm:division-degree --types
 python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
+python3 -B lean/verification/review_claim.py thm:cofinite/inertia --types
+python3 -B lean/verification/review_claim.py thm:central-proportion --types
 ```
 
 The reader checks the sources before showing the paper and Lean conclusions,
@@ -352,7 +354,10 @@ records the use of residual independence on the fibres retained in the
 proof of Theorem 1.1. It does not assert that the first Lean fragment
 proves this input. The graph has one node per theorem. The saturation
 passage uses independence from earlier in the same proof and has no
-additional labelled input. These abstract arguments call for no separate
+additional labelled input. The three edges to `thm:central-proportion`
+record the sign calculation (`prop:root-number`), cofinite specialization
+(`thm:z-cofinite`) and Fricke identification (`prop:zline-fricke`).
+These abstract arguments call for no separate
 literature or computation registry entries. The external arithmetic and
 geometric inputs are described in the rows.
 
@@ -445,6 +450,10 @@ calculation, cofinite specialization and rational classes are
 external inputs. The transfer hypothesis supplies the central
 product after restriction and the Fricke comparison. The functional
 equation supplies the parity implication. Lean uses predicates for
-the open set, order at least two and existence of a nonzero class.
+the eligible parameters, order at least two and existence of a nonzero
+class. Take the eligibility predicate to mean membership in U′(ℚ)
+outside B. Full residual image excludes CM there, so the parity
+hypothesis applies throughout this domain. Each success then belongs
+to U′(ℚ).
 No fixed factor is selected across the sample. No exact order,
 density limit or count for the double cover follows.

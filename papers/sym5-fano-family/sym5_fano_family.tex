@@ -198,8 +198,8 @@ root number \(+1\) and
 Martin and Watkins report 569 apparent zeros of order two among
 46,105 non-CM isogeny classes tested for the fifth power
 \cite[Table~6]{MartinWatkins}. Here we count parameters of one family
-by height. The proof in Section~\ref{sec:central} counts both orientations of
-each Fricke pair. When \(\delta(z)<0\), quadratic transfer at 29
+by height. The proof in Section~\ref{sec:central} counts disjoint Fricke pairs
+and uses one qualifying member of each. When \(\delta(z)<0\), quadratic transfer at 29
 forces the product of the two central values to vanish under the
 local and image hypotheses there. We arrange that both signs are
 positive, so either choice of vanishing factor suffices. The count
@@ -1982,11 +1982,21 @@ For each pair use \(x=rt\) or \(x=p_3t\). Both choices meet the
 coprimality and squarefreeness conditions and give
 \(1/2\le x/y\le4\). Exactly one gives two positive signs by
 \eqref{eq:paired-signs}. Both heights are at most \(108rX\).
-The fraction \(x/y\) determines the chosen multiplier by divisibility
-and hence determines \((t,y)\). Each unordered Fricke pair occurs
-at most twice. Take \(X=H/(108r)\). Discard pairs with either
-parameter outside \(U'\) or exceptional for specialization. This
-costs \(o(H^2)\) pairs.
+
+The resulting Fricke pairs are disjoint. Indeed, dividing \(z\)
+by 27 recovers the reduced fraction \(x/y\). Since \(p_3\nmid t\),
+divisibility of \(x\) by \(p_3\) identifies the multiplier and hence
+recovers \(t\). If \(x/y=y'/x'\) for any two samples, uniqueness
+of reduced fractions gives \(x=y'\), which is impossible.
+Every numerator has a prime factor dividing \(rp_3\), whereas every
+denominator is coprime to \(rp_3\).
+
+Take \(X=H/(108r)\). Let \(B\) consist of the rational parameters
+outside \(U'\) and the exceptions at 29 in
+Theorem~\ref{thm:z-cofinite}. This set is finite. Discarding
+pairs that meet \(B\) leaves at least \(cX^2-|B|\) disjoint
+pairs for all sufficiently large \(H\), where \(c>0\) is a lower
+bound for the sieve count divided by \(X^2\).
 
 \filbreak
 \emph{The central product.}
