@@ -33,3 +33,29 @@ checked English metadata, titles, author, footer, page order, counts,
 and ran =visual_accordion.py= on both READMEs and =check_labels.py=
 on these two PDFs (20 panels). Local authority checks only. Mirror,
 summary and publication checks remain with the owning session.
+
+* Local mirror checks on 17 December
+Both exports used =79c2d5b51f493c2083fbabce1fb9b9d2039af313=. Before
+sync, normalized disclosure text for both READMEs and all four manuscripts
+matched the standard or approved formal-proof form in the style guide.
+All 10 Fano matrix and 7 universal residue manifest inputs were tracked.
+Both scoped exporter plans and audits passed with no findings. Compared
+source blobs against the prior verified manifests. Only the two guide
+surfaces and one README changed, plus generated provenance and manifest
+files. No private source entered the cubic export.
+
+- =transversal-survival= v0.4.1 at =a766f2539fcf33ec4fd255c6764eabc2fda91e8a=.
+  Mirror =make check guide-check= passed. Exporter verified 29 tracked files,
+  content SHA-256 =f317e5d4820d7cc7dc9d3efba2bbb0fb201ffd09dc1871ecd542dd5f364e0c43=.
+- =cubic-stabilization-m1= v0.25.3 at =d0ebd33434e93e22fd6545a947ac5bffd3662f21=.
+  Mirror =make manuscript warnings= passed with the unchanged manuscript
+  already up to date. Repeated the pinned =supplement.mk check= in isolation
+  against copies of the mirror PDF and PNGs with private authority source.
+  Exporter verified 387 tracked files, content SHA-256
+  =82b7c0a04315e46610b8198bbc65a36eb0d88d5b7b54a23a1bc6925f1d76596c=.
+  Scoped presentation checks only. No formal inventory, independent
+  research computations or other manuscript builds were run here.
+
+Both mirror trees were clean before and after validation. All tracked
+PDFs and affected page images matched the authority byte for byte.
+Both lightweight tags resolve to their verified local commits. No push.
