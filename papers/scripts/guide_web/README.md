@@ -30,8 +30,10 @@ cp papers/scripts/guide_web/compare.html "$out/index.html"
 Open /native-guides/#clebsch-rigidity/9 over HTTP. The arrows change both
 panes. Plate 1 matches PNG page 2 because the cover occupies page 1.
 Click the PNG to zoom about a point. Click a native diagram to inspect it.
-Fit scales the entire landscape sheet. Both panes zoom from 50% to 400%
-of Fit, including when expanded. Zoom carries across plate changes.
+Fit caps the HTML sheet at 75% (1080 CSS pixels wide) and shrinks it further when needed. The HTML
+percentage shows the scale relative to the 1440 × 1018 CSS pixel sheet.
+Click the percentage for 100%. Manual zoom carries across plate changes
+and expansion.
 Expand either pane and press
 Escape to return. Standalone articles reflow with the screen width. The original image retains
 its print colors. The HTML uses the Atlas and Carbon variables copied from

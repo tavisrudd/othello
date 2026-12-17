@@ -47,7 +47,8 @@ img{display:block;margin:auto;cursor:zoom-in;box-shadow:0 1px 5px #0002;max-widt
 <div id="panes">
 <section>
 <div class="row">HTML <div class="group">
-<button id="smaller" aria-label="Smaller HTML">−</button><button id="reset">Fit</button><button id="larger" aria-label="Larger HTML">+</button>
+<button id="reset" title="Fit up to 75%">Fit</button>
+<button id="smaller" aria-label="Smaller HTML">−</button><button id="native" title="Show at native size (100%)">100%</button><button id="larger" aria-label="Larger HTML">+</button>
 <button class="expand">Expand</button></div></div>
 <iframe title="Native guide plate"></iframe>
 </section>
@@ -63,7 +64,7 @@ const el=id=>document.getElementById(id),guide=el('guide'),num=el('number');
 const frame=document.querySelector('iframe'),box=el('scroll');
 let img=box.querySelector('img'),generation=0,loaded,ready;
 frame.style.visibility='hidden';
-let plate,alias,items,zoom=1,factor=1,child,sheet;
+let plate,alias,items,zoom=1,factor=null,ratio=1,child,sheet;
 function theme(name){
   document.documentElement.dataset.theme=name;
   if(child)child.documentElement.dataset.theme=name;
@@ -91,23 +92,29 @@ box.onclick=e=>{
   scale(zoom>1?1:2.5);
   box.scrollTo(x*img.width-box.clientWidth/2,y*img.height-box.clientHeight/2);
 };
-function resize(n){
-  factor=Math.max(.5,Math.min(4,n));
-  el('reset').textContent=factor===1?'Fit':Math.round(factor*100)+'%';
-  el('smaller').disabled=factor===.5;
-  el('larger').disabled=factor===4;
+function resize(){
   if(!child||!sheet||frame.clientWidth<=24||frame.clientHeight<=24)return;
   const main=child.querySelector('main');
-  const ratio=factor*Math.min((frame.clientWidth-24)/main.offsetWidth,
-                              (frame.clientHeight-24)/main.offsetHeight);
+  const fit=Math.min(.75,(frame.clientWidth-24)/main.offsetWidth,
+                       (frame.clientHeight-24)/main.offsetHeight);
+  ratio=factor??fit;
+  el('native').textContent=Math.round(ratio*100)+'%';
+  el('smaller').disabled=ratio<=.05;
+  el('larger').disabled=ratio>=4;
   sheet.style.width=main.offsetWidth*ratio+'px';
   sheet.style.height=main.offsetHeight*ratio+'px';
+  sheet.style.marginTop=Math.max(12,(frame.clientHeight-main.offsetHeight*ratio)/2)+"px";
   main.style.transform='scale('+ratio+')';
 }
-new ResizeObserver(()=>resize(factor)).observe(frame);
-el('smaller').onclick=()=>resize(factor/1.25);
-el('larger').onclick=()=>resize(factor*1.25);
-el('reset').onclick=()=>resize(1);
+function setZoom(value){
+  factor=value;
+  resize();
+}
+new ResizeObserver(resize).observe(frame);
+el('smaller').onclick=()=>setZoom(Math.max(.05,ratio/1.25));
+el('larger').onclick=()=>setZoom(Math.min(4,ratio*1.25));
+el('native').onclick=()=>setZoom(1);
+el('reset').onclick=()=>setZoom(null);
 for(const btn of document.querySelectorAll('.expand'))btn.onclick=()=>{
   btn.textContent=btn.closest('section').classList.toggle('only')?'Compare':'Expand';
 };
@@ -164,7 +171,7 @@ function displayPage(doc,wrap,n){
     main.style.fontSize=size+'px';
     if(main.offsetHeight<=1018)break;
   }
-  resize(factor);
+  resize();
   frame.style.visibility='visible';
 }
 guide.onchange=()=>location.hash=guide.value+'/1';
