@@ -125,8 +125,22 @@ for(const btn of document.querySelectorAll('.expand'))btn.onclick=()=>{
 function go(n){
   if(n>=1&&n<=items.length) location.hash=alias+'/'+n;
 }
+let activePane=frame.closest('section');
+for(const pane of document.querySelectorAll('#panes > section')){
+  for(const event of ['pointerenter','pointerdown','focusin'])
+    pane.addEventListener(event,()=>{activePane=pane});
+}
 function key(e){
   if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||child?.querySelector('dialog[open]'))return;
+  const keys={'+':1,'=':1,'-':-1,'0':0};
+  if(Object.hasOwn(keys,e.key)){
+    if(e.currentTarget===child)activePane=frame.closest('section');
+    const pane=document.querySelector('#panes > .only')||activePane;
+    const ids=pane.contains(box)?['less','fit','more']:['smaller','reset','larger'];
+    e.stopImmediatePropagation();e.preventDefault();
+    el(ids[1+keys[e.key]]).click();
+    return;
+  }
   if(e.key==='Escape')document.querySelector('.only .expand')?.click();
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.stopImmediatePropagation();e.preventDefault();

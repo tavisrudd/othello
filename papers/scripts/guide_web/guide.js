@@ -86,7 +86,15 @@ byId('next').onclick=()=>go(+select.value+1);
 window.onhashchange=show;
 document.fonts.ready.then(show);
 window.addEventListener('keydown',e=>{
-  if(dialog.open||e.target===select||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(dialog.open){
+    const keys={'+':'more','=':'more','-':'less','0':'fit'};
+    if(Object.hasOwn(keys,e.key)){
+      e.preventDefault();
+      byId(keys[e.key]).click();
+    }
+    return;
+  }
   if(e.key==='ArrowRight')go(+select.value+1);
   if(e.key==='ArrowLeft')go(+select.value-1);
 });

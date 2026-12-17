@@ -37,8 +37,11 @@ addEventListener('load',async()=>{
        btn.click();
        check(dialog.open&&view.querySelector('svg'),'zoom '+btn.id);
        const w=view.firstElementChild.getBoundingClientRect().width;
-       byId('more').click();
+       const press=key=>dialog.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));
+       press('+');
        check(view.firstElementChild.getBoundingClientRect().width>w,'size '+btn.id);
+       press('-');
+       check(view.firstElementChild.getBoundingClientRect().width===w,'zoom out '+btn.id);
        byId('close').click();
        check(btn.querySelector('svg'),'restore '+btn.id);
      }

@@ -34,8 +34,9 @@ At 100% the HTML plate is 1152 CSS pixels wide. Fit shrinks it only
 when needed. Click the percentage for 100%. Both panes zoom in steps
 of five percentage points. Manual zoom carries across plate changes
 and expansion.
-Expand either pane and press
-Escape to return. Standalone articles reflow with the screen width. The original image retains
+Use + (or =), − and 0 to enlarge, reduce and fit the expanded pane or
+the last pane hovered or focused. The same keys operate an open diagram.
+Press Escape to return. Standalone articles reflow with the screen width. The original image retains
 its print colors. The HTML uses the Atlas and Carbon variables copied from
 the summary site's CSS at conversion time. KaTeX uses the Reader's inline
 and display color mixes. The Clebsch adapter recognizes its Unicode display
