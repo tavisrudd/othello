@@ -53,3 +53,36 @@ theorems. Link the ground graph and rates to plate 1 and the published
 proof. Show how moving along the same arc preserves the ground energy
 but changes the normal spectrum. Distinguish full and fragment coverage.
 Build on C942, C1312 and the established annotation conventions.
+
+** Local pilot · 2026-12-16
+:PROPERTIES:
+:ID: org:01a28188-d660-7427-9487-567621290335
+:ADDED: [2026-12-16 Wed 18:05]
+:END:
+
+Run after the C1799 preview generator, with the same output directory.
+=uv run --no-project --with pypdf python -B notes/C1804/build.py OUTPUT=
+The preview paper links to its proof/ child. No public files changed.
+Serve readerQA.html beside the math-papers-summary/ directory in the
+temporary document root. Chromium checks with ?320, ?375 and ?1260
+returned zero failures for 30 arcs, 58 declaration views including proof
+text and 33 dependency nodes. The site checker passed 100 pages and
+711 local URLs. Browser widths only. Reviewed Atlas and Carbon.
+See ecosystem.org for the web survey.
+
+Sources are the paper's dependency graph, PDF destinations, body, claims,
+import and evidence registries and published Lean text. Seven modules
+matched mirror origin/main 10e8735525316909377218b90db103b51f65d2e5.
+The Lean text reader assumes the two selected rows' declaration layout.
+No elaboration, axiom audit or fresh proof replay. Name links in the
+proof are lexical. The paper graph alone supplies the logical edges.
+The rate figure uses the paper's formula, with endpoint limits marked.
+A uv probe from the paper directory temporarily changed the lockfile
+timestamp setting. The exact line was restored and the file verified clean.
+
+Second case check. cubic-stabilization-m1 has a compatible claim structure
+and graph. The 79 claim rows include all four coverage types, including
+26 conditional deductions. Preserve their premises in any second pilot.
+Next test one example of that boundary beside a complete lemma before
+deciding on a shared build. Cross-paper theorem and citation index
+integration is open. This version uses the pilot paper's own sources.
