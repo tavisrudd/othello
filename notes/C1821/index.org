@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1821
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a portfolio audit after kuramoto-split-square-barrier.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 12:29]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 12:31]
+  Note: Ranked ten guides with 30 checked examples. Private audit only.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -33,17 +37,22 @@ Rank ten visual guides for clearer covers and plate headings
 :ADDED: [2026-12-17 Thu 12:29]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Read tracked guide PDFs under papers/*/visual_proof and papers/summary/guides.
+Write only the card, private audit and CLI status records. Rank ten guides
+with a verified cover and two numbered examples each.
 
-* TODO Rank ten visual guides for clearer covers and plate headings
+* DONE Rank ten visual guides for clearer covers and plate headings
 :PROPERTIES:
 :ID: org:01a2857b-156f-738c-b783-f96e789891f0
 :ADDED: [2026-12-17 Thu 12:29]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-17 Thu 12:30] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- State "DONE"       from "STARTED" [2026-12-17 Thu 12:31] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+[[file:2026-12-17-audit.org][Ranked audit and proposed wording]]. No guide edits or exports.

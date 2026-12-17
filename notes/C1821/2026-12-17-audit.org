@@ -1,0 +1,138 @@
+#+title: Ten visual guides whose headings hide the result
+
+* Scope and judgment
+
+At 8faaa2708 I read the displayed titles and headings in the tracked PDFs
+under papers/*/visual_proof, including subdirectories. Excluding the revised
+kuramoto-split-square-barrier leaves 54 covers and 363 numbered plates.
+I also screened the four guide PDFs under papers/summary/guides separately.
+The atlas, blog abstracts and private drafts are outside this comparison.
+
+147 of the 363 plate headings contain a question mark. That count measures
+punctuation only. I ranked by how hard it is to identify the subject from
+the cover, how often the headings withhold the result, and how much the
+reader gains from seeing the result in the heading. I checked the suggested
+changes against the corresponding plate text. Read each pair below as a
+private suggestion. Line fit and final wording remain open.
+
+* Ranked shortlist
+
+** 1. skewness-k3-five
+=five.pdf= · 6 of 8 headings ask questions.
+
+Cover “What fixes the scale?” → “The skewness density at zero for five normal observations”
+
+- 07 “How close can two possible answers be?” → “The period ratio must be a multiple of 1/8”
+- 08 “How many digits do we need?” → “Only one multiple of 1/8 fits the bounds, so the ratio is 1”
+
+The last two plates make a particularly good pair. The arithmetic spacing
+explains why a coarse integral estimate proves an exact identity.
+
+** 2. symplectic-graph-reconstruction
+=recognition-guide.pdf= · 4 of 7.
+
+Cover “When do the pieces fit?” → “Recognizing symplectic graphs from affine matchings”
+
+- 05 “Can every arrow become a translation?” → “The graph passes exactly when shifts with linear defects describe the matchings”
+- 07 “How many graphs pass?” → “For n ≥ 3 each rule gives two types over odd fields, four over F₂ and five over F₄”
+
+The boxes, pieces and arrows change from plate to plate. Naming the matchings
+gives the reader one object to follow. Keep the field sizes on 07.
+
+** 3. ordered-reconstruction
+=ordered.pdf= · 1 of 7.
+
+Cover “What can one law cover?” → “One distribution minimizes worst-case error across an ordered family”
+
+- 02 “Insert the fair row” → “Adding the fair bias raises the error bound to 7/12”
+- 04 “Cut where the winner changes” → “The same distribution attains 7/12 across all biases”
+
+Keep the three erased signs in the setup. The example has a lower bound
+and a matching construction. The current instructions obscure that pairing.
+
+** 4. clebsch-rigidity
+=visual_proof/guide.pdf= · 0 of 9. The golden-ratio guide is separate.
+
+Cover “Geometry from absence” → “A conic of missed points determines the six-point configuration”
+
+- 02 “What fifteen lines miss” → “The fifteen lines in this example miss twelve points on a conic”
+- 05 “The shadow forces an extremum” → “The conic forces exactly ten triple concurrences”
+
+Keep the plane over F₁₁ and projective equivalence in the cover explanation.
+The example on 02 and the necessity on 05 play different roles.
+
+** 5. transversal-survival
+=guide.pdf= · 5 of 5.
+
+Cover “How much of a code survives?” → “Exponential survival bounds for transversal paths in stabilizer LDPC codes”
+
+- 02 “Can another route keep one input safe?” → “At one instant every input has exponentially small survival”
+- 05 “What can a fixed encoded qubit keep?” → “Equal Pauli costs can hide an exponential survival advantage”
+
+Promote the working note’s title. Keep the large-distance and bounded-locality
+conditions and the change of logical action on 02. Plate 05 compares two
+codes and a fixed encoded qubit, a different optimization.
+
+** 6. ame_lu
+=guide.pdf= · 4 of 6.
+
+Cover “How close is close enough?” → “When approximate local gates give exact conversions between stabilizer AME states”
+
+- 03 “Getting the labels right is only half the problem” → “Within distance 1/4 an exact Clifford conversion exists”
+- 04 “Can an average hide a bad input?” → “One exact conversion approximates the gate on every encoded input”
+
+The threshold answers the cover. The same conversion and phase work for
+all inputs on 04. Keep the hypotheses and distance convention visible.
+
+** 7. cubic-stabilization-m1
+=afterwards/guide.pdf= · 2 of 5.
+
+Cover “Two steps, many partners” → “Two stabilizations make this family of cubic threefolds rational”
+
+- 01 “When does the first door open?” → “Smooth cubics in this family need exactly two extra variables”
+- 03 “The second step forgets what the first remembers” → “Infinitely many distinct birational classes become rational after one further stabilization”
+
+Plate 03 starts with the once-stabilized varieties.
+Keep that starting point explicit to avoid contradicting 01.
+
+** 8. private-multisampling
+=simulation.pdf= · 1 of 7.
+
+Cover “Why does one ball break into shells?” → “Extra observations change the optimal noise for private simulation”
+
+- 03 “Move a little mass” → “The optimal local density takes only two values”
+- 04 “Try to stop at a last radius” → “One ball is optimal at C = 1. Every fixed C > 1 needs infinitely many shells”
+
+The geometry is memorable. Keep it on 04 where the sample ratio and
+Gaussian limit give it meaning. A central ball can still occur above one.
+
+** 9. sym5-fano-selmer
+=selmer_visual_proof.pdf= · 7 of 8.
+
+Cover “Can two cycles fill the whole lattice?” → “Two Fano cycles span the 7-adic Selmer lattice”
+
+- 03 “How much room is left for another class?” → “The units allow only two independent directions”
+- 08 “Which of the four factors vanishes?” → “For 176c2 the central zero has order two, matching the Selmer rank”
+
+The subtitle already helps. Prioritize the plate sequence. The class group
+still needs checking on 03, so reserve the lattice conclusion for 04.
+
+** 10. cycle-power-cusps
+=guide.pdf= · 2 of 5.
+
+Cover “Which way does the pentagon bend?” → “Rational cusps of Lovász theta for powers of cycles”
+
+- 01 “Which pentagon does a circle see?” → “A closed cutoff at 2/5 puts every regular sample below the ratio 5/2”
+- 04 “Divide by the distance to the rational” → “Lovász theta has a vertical tangent on the left and a horizontal tangent on the right”
+
+Promote the paper title. The pentagon illustrates one ratio. The tangent
+conclusion holds at every fixed rational ratio greater than two.
+
+* Where to stop
+
+Start with the first four. They cover a missing subject, shifting metaphors,
+instructions that hide a sharp bound and a declarative heading that still
+reads like a riddle. For comparison, radial-moment-inversion asks “How many
+radial moments identify a walk?” and answers the three-path case on 07.
+A reader can already identify the measurement and the unknown from the cover.
+Keep questions that do that work when the answer needs several cases.

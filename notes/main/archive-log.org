@@ -78,4 +78,5 @@
 :KIND: lane-archive
 :ID: org:01a21a11-34f7-7287-98b1-4ddf82554df1
 :ADDED: [2026-11-26 Thu 15:54]
+- [2026-12-17 Thu 12:31] [[file:../C1821/index.org][C1821]] — Ranked ten guides with 30 checked examples. Private audit only.
 :END:
