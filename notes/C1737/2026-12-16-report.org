@@ -582,3 +582,42 @@ is a further deduction, with a separate pole hypothesis.
   extending the shift table. Identify which of those hypotheses
   can actually be supplied before inferring an upper bound.
 All findings arose in the targeted obstruction test.
+
+* Dihedral rank growth
+:PROPERTIES:
+:ID: org:01a28272-89c1-71f8-bc25-8fe23f0297b4
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+[[file:dihedral.org][Residual norm parity]]. For one admissible cyclic layer over
+ℚ(√−11), parity of the rank of corestriction on discrete
+29-torsion is exactly the desired rational parity. Every
+nonfree Jordan block occurs with even multiplicity. The key
+additional step after the length-28 twist comparison is to
+apply the alternating pairing over the full cyclic field.
+Terra checked the augmentation comparison independently.
+Sol identified the finite quotient consequence corrected in
+[[file:aa.org][aa.org]]. This work uses the inherited pairing, propagation,
+companion and geometric inputs. No new arithmetic certification.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28272-89c1-71f8-bc25-8fe1aa4be0c2
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+- Settled (ej). Even with no parity seed, a residual upper bound
+  three over ℚ kills the finite quotient. The apparent remaining
+  one-dimensional finite possibility violates alternation.
+- Settled (ej). The norm rank also bounds the twisted rational
+  rank via the elementary lattice index. At bottom dimension
+  three over M, odd rational rank forces either three regular
+  blocks or one regular block plus a matched shorter pair.
+- Settled (tt). Growth cannot contradict the available local
+  budget by itself. The regular rank-three example satisfies
+  the full family of dimension constraints. A parity test by
+  corestriction still needs global image control. A companion
+  of rational rank zero may have residual torsion.
+- Open. Neither ρ≥a nor parity is established. An efficient
+  successor would have to exploit arithmetic omitted from the
+  regular example. Prioritize the bottom strict-at-29 group
+  over building the larger dihedral ray field. The targeted
+  growth test gave no incidental discovery to log.

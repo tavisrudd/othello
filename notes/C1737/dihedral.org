@@ -1,0 +1,156 @@
+#+title: C1737 | Residual norm parity and paired Jordan blocks
+#+date: 2026-12-16
+
+* What would suffice
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef3da92250f8
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+Write R for the rational Bloch–Kato rank over ℚ, and ρ for
+the rank called r in [[file:three.org][three.org]]. Keep the saturated plane at
+29 and the local and pairing inputs of [[file:../C1690/lower.org][C1690]]. For the original
+T put A=V/T, and S_K equal to the discrete Selmer group over K
+with image conditions. Write X_K for its quotient by the
+maximal divisible subgroup. Then
+  3+a−ρ = dim S_ℚ[p] = R + dim X_ℚ[p],   p=29.
+Use the group before detector restrictions. Global invariants
+vanish by residual irreducibility. For the comparison at p use
+[[file:../C1733/ray.org][the propagated local calculation]], elsewhere the unramified
+and acyclic checks there. Apply the alternating pairing argument
+of C1690 to T itself. The last term is even, and R≥2.
+
+Thus ρ≥a by itself implies X_ℚ=0, since the last term is at
+most one. Equality ρ=a forces R=3. Strict inequality forces
+R=2 and ρ=a+1. With independent evidence of even parity it suffices
+to prove only ρ≥a. In particular a=0 and even parity would
+settle both conclusions without an explicit unit witness.
+None of these bounds on a or ρ is assumed proved here.
+
+* A finite parity test
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef3cfae74d67
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+Take the ring-class case of C1690 with M=ℚ(√−11), ξ of
+order p, L/M its cyclic field, H=⟨σ⟩ its Galois group.
+In particular p splits completely in L/M, new ramification
+is at acyclic primes and complex conjugation inverts H.
+Companion vanishing gives rank R over M. Put
+  B=S_L[p],   t=σ−1,   d_j=dim ker(t^j on B),   d_0=0.
+Then every block of size below p has even multiplicity and
+  rank(cor:B→S_M[p]) = d_p−d_{p−1} ≡ R (mod 2).
+In fact every d_j−d_{j−1} has this parity. A certified even
+rank of any one of these maps or successive quotients supplies
+the parity input above. No bound on the companion's finite
+quotient is necessary. Traces of a few classes give only a
+lower bound on the rank of corestriction.
+
+** Identification through length p−1
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef3b7d7ed51a
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+Let κ=𝔽_p, O=ℤ_p[ζ_p], λ=ζ_p−1. Identify the regular
+representation with κ[t]/t^p. By Shapiro B is the Selmer
+group over M for T/p tensored with this module, with the
+transported local conditions. For 1≤j≤p−1 the ideal
+t^(p−j) is isomorphic as H-module to O/λ^j with action
+by ξ, choosing σ compatibly. Use λ↦t and send the module
+generator to t^(p−j). Here p is zero in O/λ^j.
+
+The preimage in cohomology from this submodule gives exactly
+ker t^j. Indeed the quotient identifies via t^j with the
+image submodule, whose cohomology injects into that of the
+regular module. All global H⁰ obstructions vanish since
+every successive factor after tensoring is T/p with no
+M-invariants. For the same reason passing to the discrete
+twist A_ξ=(V⊗ℚ_p(ζ_p)(ξ))/(T⊗O(ξ)) identifies cohomology
+of its λ^j-torsion with λ^j-torsion in cohomology.
+
+The local conditions agree under these identifications.
+At p all coefficient systems split locally. In the untwisted
+residual condition tensored with O/λ^j one can check this
+by embedding via multiplication by λ^(p−1−j) into O/p,
+up to a unit. The latter is a direct sum in a ℤ_p-basis
+of O, and the finite image commutes with this direct sum.
+At the acyclic places use the filtration by T/p. Elsewhere
+unramified conditions pull back exactly by injectivity on
+inertia cohomology for these unramified modules. They are
+the propagated ones by divisibility under Frobenius minus
+one on the discrete coefficient module, as in C1690.
+Consequently
+  d_j = length_O Sel_M(A_ξ)[λ^j].
+With j=p−1 the inclusion is the augmentation ideal and
+the quotient map is corestriction under Shapiro. Thus
+d_{p−1} is the dimension of the kernel of corestriction.
+No surjectivity on Selmer groups is needed.
+
+** Pairing and the last step
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef3a2709088a
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+Use induction to ℚ with the bilinear off-diagonal form of
+C1690. The O-balanced alternating pairing pairs the finite
+elementary divisors of Sel_M(A_ξ). If their lengths, counted
+once per pair, are b_i, and s is the twisted rank over
+ℚ_p(ζ_p), then for 1≤j≤p−1
+  d_j = js + 2 Σ_i min(j,b_i).
+The divisible part contributes js by divisibility, and the
+finite torsion lifts for the same reason. At j=1 the residual
+conditions are those over M for T/p, so s≡R by the ordinary
+pairing over M. At j=p apply the ordinary pairing over L.
+Here global residual invariants still vanish by the filtration
+and Shapiro. The rational rank is R+(p−1)s by restriction
+and character decomposition, with equal multiplicities for
+all nontrivial characters by coefficient conjugation. Hence
+d_p≡R. This proves the parity of every first difference.
+The difference between two consecutive first differences
+counts blocks of the corresponding exact size. This proves
+the assertion including size 28, where the twist calculation
+alone would not suffice.
+
+* How far can the rank drop?
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef39e411ffbb
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+Put n=d_1 and h=d_p−d_{p−1}. We also have
+  R+s ≤ n+h.
+To see this take Y=T_p S_L, Y₀=Y^H, Y₁=ker N on Y for
+N=Σ σ^i. Then Y₀ has rank R, Y₁ is free of rank s over
+O via σ, and Y/p embeds into B. Put b=rank of N on Y/p.
+By saturation, NY ∩ pY = pY₀ since N acts by p on Y₀. Thus
+  Y/(Y₀+Y₁) ≅ NY/pY₀
+has dimension b. Also tY/tY₁ is the same quotient, whereas
+Y₁/tY₁ has dimension s. Thus Y/tY has free rank R and
+torsion Y₁/tY of dimension s−b over κ. Modulo p, invariants
+and coinvariants have equal dimension. Hence R+s−b≤n,
+and b≤h since N=t^(p−1) on B.
+
+If n=3 and R is odd, R=3. Then B has either three full
+blocks or one full block and a pair of equal shorter ones.
+The second case forces s=1. The condition n=3 concerns M,
+so one cannot substitute 3+a−ρ for n without controlling
+the companion. In general odd R forces rank at least 31
+over L, and at least 17 over L fixed by complex conjugation.
+Indeed the trivial H-part descends to ℚ by companion
+vanishing, and conjugation exchanges inverse nontrivial
+eigenspaces, retaining exactly half their dimension.
+
+* Limit of the argument
+:PROPERTIES:
+:ID: org:01a28272-89b5-770d-8ae1-ef38975311dd
+:ADDED: [2026-12-16 Wed 22:21]
+:END:
+All these dimension tests permit R=3. For example take the
+abstract discrete module (ℚ_p/ℤ_p)[H]^3 with conjugation
+acting by inversion on H, zero finite quotient and the usual
+restriction and trace. It has n=h=R=s=3, and its residual
+module embeds into three copies of the regular module even
+with zero strict kernel. This is a consistency example for
+the bounds, without an arithmetic realization claim.
+Consequently the growth inequality cannot supply its own
+contradiction. Computing h requires an upper bound on a
+global image. There is no reason yet that this is cheaper
+than testing the bottom residual dimension directly.

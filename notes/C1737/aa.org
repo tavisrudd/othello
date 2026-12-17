@@ -195,8 +195,9 @@ choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B adapti
   the standing comparisons, makes the rational rank even. Then
   a≥0 and r≥a in [[file:three.org][the dimension formula]] give rational rank at most
   three, hence exactly two using the saturated plane. If a=0
-  no explicit witness is needed for this implication. This
-  argument alone says nothing about the finite quotient. The
+  no explicit witness is needed for this implication. Under
+  the pairing inputs, r≥a alone kills the finite quotient
+  by [[file:dihedral.org][the residual dimension argument]]. The
   missing even-rank twist and the ordinary bound are distinct
   inputs. Odd-order characters pulled back from the rationals
   cannot be both nontrivial and inverted by conjugation.

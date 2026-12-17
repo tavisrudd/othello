@@ -96,3 +96,8 @@ Taylor order six for simple prime obstructions.
 [[file:tri.org][Exact obstruction for the first three shifts]] and
 [[file:thin.org][finiteness for fixed moving patterns]] settle the planned
 triangle test. See [[file:2026-12-16-report.org][report]] for scope and remaining rank gates.
+
+[[file:dihedral.org][Paired Jordan blocks and the parity test]]. The rank-growth
+test alone permits rank three. A bottom residual upper bound
+of three already suffices for the finite quotient under the
+standing inputs.
