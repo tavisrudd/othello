@@ -1,0 +1,57 @@
+#+title: C1804 · Lean proof readers and reusable data
+#+date: 2026-12-16
+
+Primary documentation and public examples inspected online. No tools installed,
+projects built or exports tested. The three proposals below are ordered by
+value for the static reader. They assume published inputs only.
+
+* 1. Show what a claim uses and what uses it
+
+[[https://teorth.github.io/pfr/blueprint/][PFR]] pairs chapter prose with a [[https://teorth.github.io/pfr/blueprint/dep_graph_document.html][dependency graph]] whose legend distinguishes
+a formalized proof from one whose ancestors are all formalized.
+[[https://github.com/PatrickMassot/leanblueprint][Leanblueprint]] associates LaTeX labels with qualified declarations via
+=\lean= and distinguishes statement and proof dependencies via the location
+of =\uses=. Its declaration check establishes name existence only.
+
+For each selected claim show a short list of direct prerequisites and a
+reverse list. Link each to its reader fragment. Preserve many-to-many
+correspondence and distinguish a citation, an explicit paper dependency
+and a Lean reference. Use ordinary cross-references as “mentions” unless
+a stronger relation is documented. Leave missing coverage unknown.
+
+[[https://github.com/hanwenzhu/LeanArchitect][LeanArchitect]] can derive edges from constants in annotated statements
+and proofs. Its annotation route needs source changes outside this card.
+[[https://github.com/cameronfreer/LeanDepViz][LeanDepViz]] offers declaration dependency extraction and an interactive
+report. Its default project filtering can hide library dependencies.
+Neither establishes agreement with the paper or justifies propagating
+verification badges across paper edges.
+
+* 2. Put the declaration beside the paper
+
+[[https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Module/Basic.html#NormedSpace.ext][Mathlib's NormedSpace.ext entry]] shows linked types, binders and a source
+jump. [[https://github.com/leanprover/doc-gen4][doc-gen4]] infers GitHub locations by default. Verify each destination
+against the release before using it as evidence.
+
+Show the published signature, fully qualified name, precise line range
+and commit permalink for each mapped declaration. Offer a copy-name
+button and an optional current library reference link. Keep rolling
+docs separate from release evidence. When only a file is known, label
+the jump accordingly. Preserve the mapped scope and any explicit gaps
+even when the names look identical.
+
+* 3. Pilot recorded proof states for one branching proof
+
+[[https://verso.lean-lang.org/][Verso]] renders goals, hovers and definition links. [[https://github.com/leanprover/subverso][SubVerso]] supports
+named proof-state anchors and its [[https://github.com/leanprover/subverso/blob/main/src/SubVerso/Highlighting/Highlighted.lean#L368][highlight representation]] carries tactic
+ranges and goals. [[https://github.com/Paper-Proof/paperproof][Paperproof]] illustrates branch trees for tactic proofs
+beginning with =by=. A single split with two subgoals would explain
+more to a reader than a full file of tactic traces.
+
+Only if a matched public export exists, open a keyboard-accessible
+“Goals at this step” disclosure showing hypotheses and targets.
+Record toolchain, source revision and position. Otherwise keep source
+links and defer extraction to separately authorized Lean work. Check
+position encoding on Unicode and remove local paths before publication.
+A snapshot records elaboration at a revision. It cannot recheck edits.
+[[https://github.com/leanprover-community/lean4web][lean4web]] runs Lean server-side, beyond a static Pages deployment.
+[[https://github.com/leanprover/LeanInk][LeanInk]] exported Alectryon fragments but was archived in 2024.
