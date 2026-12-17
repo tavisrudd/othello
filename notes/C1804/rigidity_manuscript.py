@@ -8,6 +8,7 @@ import clebsch_series as series
 from clebsch_series import KINDS
 
 ROOT = Path.home() / 'src/math-papers/clebsch-rigidity'
+SYMBOLS = Path(__file__).resolve().parents[2] / 'papers/clebsch-rigidity/notation/symbols.tex'
 PDF = ROOT / 'clebsch_rigidity.pdf'
 JOINT = 'thm:conference-two-graphs'
 COROLLARY = 'cor:conference-cubic-geometry'
@@ -74,7 +75,7 @@ def petersen(body):
 def article(dest):
     main, source = source_text()
     html = series.article(dest,main,source,extract(source),feedback='Clebsch-Rigidity',
-                          symbol_file='rigidity_symbols.tex', counts=(26,17),own_papers=1,
+                          symbol_file=SYMBOLS, counts=(26,17),own_papers=1,
                           diagrams={'fig:synthematic-petersen':petersen})
     assert f'id="proof-{JOINT}"' in html
     html = html.replace(f'id="{COROLLARY}" data-for=', f'id="{COROLLARY}" data-proof="{JOINT}" data-for=')
