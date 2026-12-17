@@ -1,0 +1,114 @@
+#+title: kuramoto-split-square-barrier — positioning and disposition
+#+date: 2026-12-16
+
+* Coverage
+Two external full texts and ten partial primary reads across the
+three positioning searches. The source cards below give the access,
+versions, hashes, exact queries, screening and exclusions. Additional
+metadata leads are marked separately. No citation-graph negative.
+- [[file:strogatz.org][Strogatz comparisons]] TSS full text, KST, WSG and ZS partial.
+- [[file:threshold.org][Threshold papers]] D full text, A, B, C and E partial.
+- [[file:escape.org][Escape comparisons]] three partial reads including BMS.
+- [[file:geometry.org][Other exact surfaces and physical analogues]] is a separate
+  positive comparison, excluded from the above counts.
+
+The following comparisons are our inferences. The earlier C1810
+search was bounded and remains historical. This audit makes no
+absence claim. Other versions, other literature and priority remain
+open. No claim on external certificate verification or journal status.
+
+* Claim, proof and positioning ledger
+- Square instability and timing. TSS §III.A gives the example,
+  degeneracy and random-start numerics in Fig. 3. The rigid orbit
+  in §5 at 11bdcdacf gives a specified deterministic initial family
+  with the same exponent, including the time normalization of (2).
+  It does not evaluate the random-start law. D Fig. 5 displaces
+  transversely from an incoming orbit. That parameter has a different
+  meaning. No priority claim for the orbit.
+- Cubic. D (6)–(8), Fig. 4 and Appendix D already supply the exact
+  product and four angular minima. E (G1) goes beyond one component
+  per group. A Lemma 11 uses two opposed rotations. E (B1) gives
+  the outer ray. Do not claim any of these here. In particular the
+  frozen manuscript's coordinate crosswalk was wrong even though the
+  referee accepted it. The page 4 image of D fixes the order as
+  (−x,y,−z). The product is unchanged.
+- Main result. B Appendix A supplies the corrected branch and
+  stiffness orders. Theorem 1 and §§2–3 derive the coefficient,
+  uniform crossover, lower bound for every path and continuation
+  reaching synchrony. D Appendix C eliminates internal degrees of
+  freedom at an unsplit state. Here the negative quartic comes from
+  optimizing a collective rotation. The displayed outputs of these
+  sources differ. BMS Proposition 4.12 excludes the quarter-turn
+  ring. No assertion of firstness.
+- Skewness. The barrier proof does not use a prior statistical law.
+  In §4 the restored quadratic cost defines the metric in which the
+  third moment singles out the four passes. In §5 the physical orbit
+  leaves in a different direction. On general graphs a flow-weighted
+  cubic is a Taylor coefficient. The eight-cycle example rules out
+  a skewness-only sign test even at zero quadratic cost.
+- No earlier public priority verdict changed. Checked paper and README,
+  summary README, ABSTRACTS, THREADS, C1811 brief and the snapshot.
+  Attribution updated in paper and README. The summary describes
+  results without a priority claim. The snapshot has no matching
+  split-square entry. No changes to public novelty claims elsewhere.
+
+* Evidence for version-dependent references
+Partial local reads by git tag, PDF text checked against the exact
+formula and section numbers. The Zenodo API for 24986562 identifies
+conference-noise-metastability v0.1.0. Its local PDF SHA-256
+598573f26a2ec7ac55d6eb8867f5dea0f88eec82ba8992659eaf7c641bb94c8d
+has the Gram formula at (6), not (7), and its release title differs.
+For 25256487 the metadata identifies v0.17.5. The corresponding
+tagged PDF and current local main.pdf match, SHA-256
+2f1f6ec59d23eb2b86c17482201ce0db28ca9920d97531349aca1ec4a32b950f,
+cache 10.5281/zenodo.25256487, partial, (7) and Theorem 3.1.
+The revised bibliography points there. For skewness-k3 v0.1.0
+cache 10.5281/zenodo.25111167, partial, introduction and §2 opening,
+SHA-256 2d5aa28e174bac85fbddbd787f4fb1bcc9d4cfbb5299cdff6a32b94b719579a2.
+Cache input was local tagged content. No inference of a byte audit
+of the remote Zenodo ZIP from metadata alone.
+
+* Independent reports
+Verified gpt-6.3-astra from session metadata and turn_context.model.
+- Directed Strogatz 01a282b9-05d8-73e0-a5e0-7329dfc0da77, escape
+  01a282b9-214e-7101-83ed-7ea97cbf68b7, threshold
+  01a282b9-4197-75a3-a43a-d99a4ef6f7c6. Deepened reads belong to
+  the same runs. Checked source markers against opening counts.
+- [[file:referee.org][Hostile cold referee]] 01a282be-784d-7982-9e55-a50917c79fb1 and
+  [[file:literary.org][literary cold reader]] 01a282be-8cd8-7890-b3af-c9f4dd925ca9.
+  Reviewed frozen main.tex e4e92d235cf7ccc94f24ca88e7dfb75d7e8aa8858e1b8597e1a1356ff66af184.
+  No blocking finding. Accepted M1–2, clarified full cycle operator
+  and limiting cubic. Moved stiffness constants after the two
+  diagonals, introduced the binary array, clarified the README,
+  removed a forced page break. Later changes include the coordinate
+  correction, conference version, quartic distinction and eight-cycle.
+- [[file:dynamics.org][Second cold mathematical report]] 01a282c3-0bf4-77d3-b847-7a7636f64d2a
+  on revised 11bdcdacf, gpt-6.3-astra verified separately. Minor
+  revision. Incorporated D1–4 in 53324dbdc. The all-path statement
+  follows by taking first contact with a compact boundary where equality
+  occurs only at the four passes. No fresh read claimed for that addition.
+
+* Mystery ledger and bounded extraction
+The ej and tt pass asked whether the four directions are forced,
+whether an orbit chooses one, and whether third moments detect every
+descent. The compact-boundary equality proves localization for
+asymptotically optimal paths. D already treats product directions.
+Following its Fig. 5, §V and the later E Appendix G gives two useful
+tests. The rigid orbit has z/b tending to −√2 rather than −1.
+The eight-cycle direction sums to zero with zero cube sum and fifth
+power sum −12600, so no universal sign criterion survives. Both tests
+are in §5. The surviving barrier task succeeds and no new research
+card is allocated. The random-start time law and which finite-split
+saddle is lowest remain open. Neither is needed to identify the
+leading cost. No incidental findings outside the requested scope.
+
+* Validation and release
+The final authority 53324dbdc and mirror 6d6ef11 passed make check,
+disclosure checks, summary check, accordion check, exporter audit
+and verification. All 15 payload files matched. Inspected pp. 1–9
+and guide references. Final PDF SHA-256
+cbeae064483cba4129a129f6974f337396c5f7013f6e685efdd68bc2b43e4ee2.
+Local v0.3.0 includes previous corrections. The release package
+passed its SHA-256 checks. [[file:release.md][Release notes]] and
+[[file:strogatz.txt][outreach draft]] remain local. Publication, sending and remote
+verification after deployment are outstanding.

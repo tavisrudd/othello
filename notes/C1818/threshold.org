@@ -1,0 +1,127 @@
+#+title: C1818 — What the density-threshold proofs already give
+#+date: 2026-12-16
+
+* Summary
+One source read at full text [D]. Four other primary preprints read in part.
+The closest source for Section 4 is O’Keeffe [D], equations (6)–(8),
+Figure 4, Section IV and Appendix D. Credit both the exact product
+and the four minimizing directions. The question to distinguish is
+the cost of leaving a restored minimum and continuing to synchrony.
+This is evidence for the author, without a priority verdict.
+
+* Direct comparison and citation recommendations
+The comparison is my inference against kuramoto-split-square-barrier
+at 3acbd463f (partial, local TeX, theorem and Sections 3–4).
+
+- [A] Lemma 11 removes opposite edges by a Hessian test, balances
+  the four link counts, then rotates two adjacent groups by opposite
+  amounts. The change is m(2 sin t − sin 2t). [C] uses this argument.
+  [E] Appendix B (B1) shifts group j by jt, producing the 3-to-1
+  pattern and 4Ω sin³ t. This is the outer ray used in Section 3
+  after choosing sign, cyclic ordering and adjacent weight. Cite (B1)
+  there. Continuing from the split state requires extra control
+  between the local chart and this ray and of the residual offsets.
+- [D] Section III already gives the exact three-sine identity.
+  Its directed gap changes are the negatives of ours, hence its
+  (x₁,x₂,x₃) = (−x,y,−z) by (7). The product is unchanged.
+  Verified on page 4 of the PDF image. With g = −d, the three
+  numerators in (7) are g₀+g₁, g₁+g₂ and g₀+g₂, in that order.
+  This corrects the earlier transcription from interleaved PDF text.
+  Section IV already classifies the four negative extrema on a
+  unit sphere. Appendix D proves uniqueness in each open octant
+  for a general ellipsoidal metric by strict concavity of log |P|.
+  Cite [D] before the identity and again for the four directions.
+  Skewness normalizes that very product. In our application the
+  sphere measures the restoring cost in rescaled coordinates.
+  The minima of the angular cubic become saddle passes at finite
+  scaled radius because of the added positive quadratic term.
+  The physical skewness tends to zero.
+- [D] Appendix C, p. 10 already computes a nonpositive quartic
+  correction −a₂ᵀK⁻¹a₂/2 from the deformations inside flat square
+  groups. Distinguish those fast variables from our third rotation.
+  His correction can vanish, while ours comes from minimizing
+  w²+2uvw within the three rotations, giving −u²v². The coordinate
+  eliminated there is still a neutral rotation at the unsplit
+  square. Figure 5 and Section V discuss transit durations and
+  closest approach under deterministic flow on the four-cycle.
+  Neither measures our minimax over continuous paths. In particular
+  our radial test paths need not be his incoming or outgoing orbits.
+- [E] Appendix G (G1) even gives the exact sine times a weighted
+  difference of cosine sums when groups have disconnected pieces.
+  Lemma 5 treats ζ times an indefinite quadratic on any inner-product
+  sphere. With multiple pieces the cubic need not factor into three
+  linear forms. Here pieces mean components within *exactly* coincident
+  phase groups, distinct from seven clusters with small nonzero angular
+  separation. Avoid a blanket claim that one ordinary four-sample
+  skewness governs frustrated networks.
+- [B] supplies the seven-cluster family, its two dipoles and the
+  endpoint stiffness. Its Appendix A fixes w, varies q and uses
+  u₁₃(q,w). The remark following Lemma 3 reports gap of order t+s
+  for the scaled form. [E] Theorem 1 states the sharp graph threshold
+  and almost-global conclusion. Its formal-proof discussion expressly
+  separates the front end from the remaining region checks. I have
+  not replayed certificates or verified the global theorem.
+- C1810 (local partial, notes/C1810/2026-12-16-search.org opening and
+  first two source cards) already distinguished [B] and [C] from the
+  two-target height. Add [D] and [E] to the attribution record.
+  Neither a negative-energy ray from a flat saddle nor classification of
+  angular extrema alone supplies the positive minimax height of the
+  corrected split minimum. This distinction requires no absence claim.
+
+* Primary sources and access
+Access via shared lit-search PDF text extractions. Within each listed
+section the ranges below identify the passages checked. Latest versions
+according to direct GET https://arxiv.org/abs/<id> submission histories
+at the time of this pass. Cache IDs below include version when the
+cache uses it. SHA-256 values are for the PDFs.
+- [A] Lepsveridze and Zhang, arXiv:2608.20010 v1, partial,
+  introduction on cubic perturbation and Lemma 11 through its
+  energy calculation, lines 110–114 and 1582–1601.
+  3f5fa46882f8dc9266deecd85e40bd1528b8c9a3b0d3c094105a05865d412d09
+- [B] O’Keeffe, arXiv:2610.21271v2, partial, square discussion
+  lines 407–416, dipoles 584–606, Appendix A parameter choice,
+  threshold check and gap remark 1139–1155, 1260–1268, 1341–1356.
+  700680b07fed00a3265812718759390572b4c6311b2540bf5367cca2f8a613cb
+- [C] O’Keeffe, arXiv:2611.40684 v1, partial, abstract and
+  square-state energy perturbation lines 938–947.
+  bce5f92bcb43a79a198ba676a22b6f895eaee2076f74dc3060f93a5a1bf427af
+- [D] O’Keeffe, arXiv:2612.02130 v1, full text, all 13 cached PDF
+  pages rendered by pdftoppm at 117 dpi and read including Appendix
+  A through F. Relied on Sections III–V, p. 4 equations (6)–(8)
+  and Fig. 4, p. 5 spherical classification, pp. 6–7 transit,
+  Appendix C p. 10 and Appendix D Step 2 p. 11. Separate supplements
+  and simulation scripts outside scope. No computational replay.
+  2911a9f5f2c051b79b3893c31f9121cacdaa76a07aba7e4e7f0f6eacbf073cd0
+- [E] O’Keeffe, arXiv:2612.25900v1, partial, abstract, Theorem 1,
+  square discussion, formal-proof scope, Appendix B Lemma 2,
+  Appendix G exact cubic, Lemma 5 statement and signature discussion,
+  reference list (lines 1–15, 137–145, 415–425, 719–746,
+  941–969, 1463–1498, 1540–1549, 1705–1731).
+  195d41022a5898813077ced15982ec39c71ac14594bb8acb6663dcc069c024f5
+
+* Search and limits
+Pinned [B],[E] from the manuscript, [C] from C1810, [A],[D] from
+[E] refs 12 and 3. Queried all five local text extractions with
+rg -ni 'skewness|metastab|mountain.pass|energy barrier|communication height|escape height|Cayley cubic|Segre cubic'
+and followed positive leads via cubic, sphere, saddle, dipole and
+linear-forms searches. One mountain-pass metaphor in [D] line 28.
+Exact keyword screening misses paraphrases and broken PDF words.
+
+Web search, short responses. Counts are returned title/URL lines
+containing “(http”, including duplicates, screened by title for
+split-square dynamics, competing thresholds and explicit barrier results.
+1. 20 — O'Keeffe Kuramoto critical connectivity 0.6929077 Kuramoto 2612.25900
+2. 11 — "split square" Kuramoto connectivity O'Keeffe energy barrier skewness synchronization
+3. 10 — site:arxiv.org Kuramoto threshold connectivity 2026 O'Keeffe dense square
+
+Search results lagged the direct arXiv record for [E]. Two formal
+threshold leads remain unverified. Read depth for each is
+abstract/metadata only, web search Q2 titles and snippets from
+hexagonmath.org/pdf/2612.00552v2 (0.707) and
+hexagonmath.org/pdf/2612.00800v1 (0.699). These are site-specific
+identifiers. Direct arXiv metadata checks for 2612.00800 and another
+aggregator result 2612.00627 returned unrelated titles (both v1,
+abstract/metadata only, citation_title on arXiv). Do not substitute
+arXiv IDs for aggregator IDs. No judgment on those formal proofs.
+No negative based on citation counts or a complete search of competitors.
+MathSciNet, Scholar, zbMATH and citation graphs NOT COVERED in this slice.

@@ -1,0 +1,126 @@
+#+TITLE: C1818 | kuramoto-split-square-barrier | Cold referee report, nonlinear dynamics
+#+DATE: 2026-12-16
+
+* Source and coverage
+I opened zero external full texts. I read the supplied revised manuscript in full
+(main.tex, §§1–5 and bibliography) and sampled the rendered text of all eight
+pages of main.pdf, including the disclosure page. This is an internal mathematical
+review. I did not audit typography, external attribution, priority or supporting
+repositories. No earlier reviews, calibration or author brief supplied.
+
+- Run 01a282c3-0bf4-77d3-b847-7a7636f64d2a, gpt-6.3-astra, verified from the local rollout session_meta and turn_context.
+- /tmp/kss1818/revised/main.tex SHA-256 9cc1310037da33a1f7fecd0ed99e48375ed54a3939e95ba62572b948943e4cd3
+- /tmp/kss1818/revised/main.pdf SHA-256 e881d749d2c91ee7234293d202cb707fdc0a23075d4011e05a83e9bc7c78b489
+
+* Summary and contribution
+The title and first paragraph address researchers in synchronization and
+nonlinear dynamics. The question in §1 concerns the energetic obstruction to
+synchronizing a dense network with a stable competing state. The abstract and
+Theorem 1 give a joint asymptotic with coefficient for the weighted seven-phase
+branch. The cost of reaching any lower energy already pays, to leading order,
+for reaching synchrony. Two weak rotations have no cubic gain on their plane.
+The paragraph after the theorem shows how the third rotation supplies it.
+Optimizing that rotation gives an effective negative quartic and an escape
+scale set by the product of the weak stiffnesses. The full path estimate in
+§3 is essential. A local saddle calculation alone would leave the second
+target open.
+
+* Significance and scope
+What stands out is that a rotation with greater stiffness controls the escape
+from the two weakest directions. At the endpoint this yields an eighth-order
+barrier, and the paper follows the escaping configuration all the way to
+synchrony. This is a useful, sharply delimited result for a specialist journal.
+The qualification in §1 about degree and the definition of continuous paths
+are important. The result gives neither a law in the actual degree deficit nor
+a dynamical transition rate. The exact orbit in §5 lives on a different,
+unsplit invariant manifold. That distinction survives the discussion of
+escape times.
+
+* Correctness and evidence
+- §1. Synchrony has strictly lower energy for the specified connected network.
+  Thus the comparison of the two targets has the required direction. The
+  limiting cubic surface concerns the three rotations with the breathing
+  variables minimized, as §4 makes explicit.
+- §2. I checked balance independently. In units of a² the leading adjacent
+  block flow per half at A is ρ on either side. The first-order outgoing
+  minus incoming differences there are −2 and +2, canceled by the internal
+  link. At B they are −(g+j) and +(g+j), with g+j=2ω. Reflection and total
+  balance settle C and W. The spanning path gives an invertible correction
+  after dropping one redundant balance row. The second-order forcing is
+  invariant under the half swap even though the first derivatives need
+  not be. This justifies dropping the unknown second-order correction in
+  the stiffness derivative.
+- §2. For z=0 the minimizing vector has outer entries
+  (α+ρ)x ± (α−ρ)y and central entry 2βx. Contracting the displayed block
+  sums with d gives 2(U−W₀)(α+ρ)x² + 4Vβx² + 2(U+W₀)(α−ρ)y².
+  This checks the Taylor factor and endpoint coefficients. The yz term
+  can lower the weak stiffness by only O(t²) in the scaled quadratic form.
+  The implicit minimization is local and uniform, sufficient for §3.
+- §3. Substitution gives cubic coefficient J/√(KC₀)=2. On bounded scaled
+  sets the cubic remainder is O(√τ) relative to D, including when s is
+  much smaller than t. The Hessian argument near zero closes the only
+  place where uniform convergence of values alone could fail. The cap on Q
+  prevents exits in breathing or the third rotation at small planar radius.
+  At λ=τ^(−1/2) the three physical rotations all have order s² and L has
+  negative order s⁶ uniformly. The radial comparison then has a fixed
+  negative margin after division by radius cubed. The final rigid ray and
+  removal of offsets are valid modulo common rotation.
+- §4. The determinant, Hessian indices, scaled sign triples, and homogeneous
+  cubic substitution check out. At finite splitting the physical skewness
+  vanishes in the limit because z/x has order √τ. Equality of the individual
+  finite saddle heights does not follow. The conference block multiplication
+  gives 8/9 assuming the stated array normalization and matrix square.
+- §5. The alternating sign column has eigenvalue four, so retaining the
+  mobility factor in the third equation matters. Direct differentiation on
+  x=y=b gives d(cos z−cos² b)/dt = 4g sin² b sin z (cos z−cos² b).
+  The proposed orbit and inverse-displacement coefficient follow. The
+  weighted first moment cancels by equilibrium. I checked the eight-cycle
+  sums and the sign of the fifth-order term.
+
+These checks use the displayed data. Identification with the cited branch,
+the connectivity threshold, historical comparisons, the external network
+specifications and the interpretation of the restoring rates remain
+unverified imports. I make no independent novelty determination.
+
+* Exposition and organization
+The cancellation in the opening square, the completed square after Theorem 1
+and the continuation in §3 give a coherent route through the calculation.
+The switch from an optimal path to an actual orbit in §5 is especially useful.
+The last two applications in §4 interrupt that route. They share the four
+signs but supply no additional information about the seven-phase barrier.
+
+* Major comments
+No blocking or substantive proof defect found. The most valuable optional
+improvement is to bring the following consequence into §3.
+
+D1 (preference, §3 lower bound and §4 passes). Every sequence of paths
+to either target with height at most (1+o(1))D has first exits from the
+displayed compact region whose scaled distance to the set of four passes
+tends to zero. Indeed Q=2 costs at least two in the limit. On p₀=2 equality
+at one requires u²=v²=1, w=−uv and R=0. Compactness and uniform convergence
+give the claim. This ties the four saddles to every asymptotically optimal
+escape and explains why a dynamical reader should care about them.
+It does not select a unique pass or imply that a trajectory follows the
+constructed curve.
+
+* Minor comments
+- D2 (minor, §4, “Why there are four passes”). Qualify the sentence about
+  every path to negative energy with “for F”. That sphere argument applies
+  directly to the limiting potential. The compact-region argument above
+  transfers the near-optimal statement to the original problem.
+- D3 (preference, end of §4). Move the Segre substitution and the conference
+  application together to a short appendix if space permits. Keep the
+  physical skewness estimate next to the orbit discussion. It explains
+  precisely why the rescaled 3:1 pattern cannot be read as an observed
+  direction of departure.
+- D4 (preference, §3 upper bound). Point out that the parabolic continuation
+  makes all three rotations comparable at its far end. A straight scaled
+  radial pass from §4 would retain a small physical ratio |z/x| and lose
+  the uniform angular margin used in the dilation argument.
+
+* Recommendation
+Minor revision. The main theorem is supported by a convincing uniform
+argument and a genuine global continuation. D2 is a local clarification.
+D1 would sharpen the specialist takeaway at very low cost. D3 and D4 are
+organizational suggestions. I see no reason to require simulation, stochastic
+analysis or a classification of finite-parameter saddles for this claim.

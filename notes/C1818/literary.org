@@ -1,0 +1,114 @@
+#+title: Cold literary referee report on kuramoto-split-square-barrier
+
+* Source and coverage
+Independent first read. The rollout turn_context at ordinal 8 records
+gpt-6.3-astra, thread 01a282be-8cd8-7890-b3af-c9f4dd925ca9,
+turn 01a282be-8cf0-7aa3-8752-52e0192efe74.
+I read the entire frozen main.pdf (pp. 1–9, including both ends of the
+proof and the references), then README.md, and checked page layout at
+thumbnail size. Snapshot SHA-256 values in that order are
+=f0c68ba9aaaffffb787f5274db50aff4f17392c18f7e52d7693217dd56d857b4=
+and =76bcf38ea1b6847ba953f431fbbd64d5f796c2fd526494526384ac48ab8b9029=.
+No source files, visual guide, prior reviews, charter, venue calibration,
+external literature or independent mathematical audit entered this read.
+
+* Summary and contribution
+A perturbation of the quarter-turn square creates a strict local minimum.
+How expensive is the trip from that minimum to equal phases? Theorem 1
+identifies the leading path height on O’Keeffe’s path-corrected weighted
+branch. Even the weaker goal of reaching any lower energy requires the
+same leading payment. Two cheap rotations taken alone miss the cubic.
+Letting the third adjust gives a negative quartic, a sharp circle bound
+and an explicit way through. The continuation outside the shrinking
+neighbourhood is what earns the word “synchrony” in the title.
+
+* Significance, scope and audience
+For readers of Kuramoto dynamics and variational stability the surprise
+is the eighth power at zero baseline shortfall together with a global
+destination for such a cheap local escape. The actual degree still misses
+the threshold. The seven phases move independently within this model.
+There is no universal degree law, transition time or finite-splitting
+equality of saddle heights here. These distinctions are legible. A reader
+interested in dynamics has a second reason to stay through §5, where an
+actual unsplit orbit leaves in a different direction from the extremal
+skewness ray. Charter comparison is unavailable in this cold phase.
+
+* Correctness and attribution
+Provisionally assuming the computations, I see no internal obstacle to
+the central claim. The compact region on p. 5 addresses both the unbounded
+transverse directions and the possibility of a lower target inside the
+region. The separate continuation handles the loss of uniformity beyond
+bounded scaled sets. The abstract’s three rotations and §4’s R = 0
+restriction agree. The README tracks these distinctions well.
+
+The literature paragraph on p. 2 gives [2] credit even for the endpoint
+orders, and [7] for the angular minimizers. The normalization check on
+pp. 3–4 and credit for the outer ray on p. 5 make clear where prior
+calculations enter. I could distinguish these inputs from the coefficient
+calculation and matching argument. I did not verify source priority or
+the derivations against the cited originals. No suspected mathematical
+defect to refer on this reading.
+
+* Exposition and organization
+Scores use 7 for good specialist prose and 9 for exceptional writing.
+- Structure 8. The theorem appears early and the three proof headings
+  on p. 5 answer the questions raised immediately after it.
+- Spine 8. The local versus global question survives the technical middle.
+  The conference example briefly displaces it.
+- Clarity 8. The square is easy to imagine. The stiffness constants
+  precede the coordinates needed to interpret them.
+- Elegance 9. One completed square supplies both the obstruction and
+  a way through, then returns as a determinant.
+- Precision of expression 9. Rescaled and physical skewness part company
+  explicitly, and the single orbit stays distinct from random starts.
+- Surprise 9. The third rotation looks costly and proves indispensable.
+- Rhythm 7. The quick alternation of question and calculation resumes
+  on p. 5 after a long run of definitions.
+- Economy 8. The proof occupies unusually little space for the number of
+  scales involved. The shift to a second network costs more than its length.
+
+Protect the opening instruction to rotate one group, “Let it adjust instead”
+and the display that follows on p. 2, the negative sine cube on p. 5,
+and the final two sentences of §5. Together they let a reader reconstruct
+why a local sign calculation alone could never have answered the question.
+
+* Major comments
+No major revision required. The two highest-value editorial changes are
+local and independent.
+
+1. Moderate reader cost, pp. 2–4. At (1) I could check signs but had no
+   reason yet to retain the pairings U ± W₀. Move the “Constants” block
+   to just after the diagonal coefficients and mixed term on p. 4.
+   The reader would then have x, y, z and the vanishing diagonals in
+   view as the derivatives acquire names. Keep the early verbal key
+   and Theorem 1’s reference to (1). Risk is a longer lookup from the
+   theorem, so preserve the equation number and check page breaks.
+2. Moderate reader cost, end of §4. The determinant explains the well.
+   The Segre section explains the signs. At “Switch the rows” I had to
+   infer the array and why I should now compute a restoring rate. The
+   README gives the missing orientation in one phrase about two binary
+   states agreeing. Use that orientation at the start of the example
+   and mark the comparison as optional, with [11] supplying the network.
+   Retain the constant-energy last sentence. Cutting it could suggest
+   the barrier transfers along with the sign pattern.
+
+* Minor comments
+- Low severity, p. 7 and README §5 synopsis. The PDF names the unsplit
+  example and separates the random statistic. Give the README orbit
+  the same “unsplit” qualifier so a skimmer cannot assign it to the
+  seven-cluster branch. No further dynamics background is needed.
+- Low severity, pp. 8–9. The references would appear to fit below the
+  disclosure. If layout permits, remove the intervening page break,
+  preserving all text. Leave pagination alone if references would split.
+
+* Opening architecture and recommendation
+Keep the concrete rotation experiment first. Let the zero quadratic
+cost motivate stabilization, credit the split construction, then ask
+how far the local escape buys passage toward synchrony. The present
+opening already follows this order closely. Resist adding an inventory
+of the later geometric connections.
+
+I recommend acceptance after minor editorial revision for a specialist
+audience, subject to mathematical review. The local-to-global proof and
+the physical versus rescaled distinction justify publication on the
+stated scope. I would make the two orientation changes above and stop.

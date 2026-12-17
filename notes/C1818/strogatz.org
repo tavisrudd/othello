@@ -1,0 +1,139 @@
+#+title: C1818 · What the Strogatz papers establish about escape
+#+date: 2026-12-16
+
+* Scope and decision
+
+1 full text, 3 partial. The complete TSS article and selected passages
+in three other primary PDFs were read. The closest overlap is the exact unsplit example and the
+observation of algebraically slow escape in TSS. Our comparison object
+is kuramoto-split-square-barrier at 3acbd463f, §§1,3–4. The selected
+passages do not supply its two-parameter minimax law. This is a
+passage-level comparison only. No priority claim or ledger change.
+
+* Sources and read depths
+
+Shared lit-search cache, pdftotext extractions. Line locators refer to
+those text files. DOI keys below are the published versions. Preprint
+readings cover only the specified version. No OCR scan-set sources.
+
+** TSS · full text
+Townsend, Stillman and Strogatz, Dense networks that do not synchronize
+and sparse ones that do. Published PDF from the author's site.
+Key 10.1063/5.0018322, SHA-256 962af858f58d76390511aa3d7fae1f57b4f35c138d02fab168c3473e596d8839.
+https://static1.squarespace.com/static/5436e695e4b07f1e91b30155/t/60d2359155e15a4ec213b42b/1624389009854/dense-networks-that-do-not-synchronize.pdf
+Read all eight pages of the cached PDF as rendered page images, including
+the cover, article pp. 083142-1 through 083142-7, figures and references.
+Relied on §I equations (1)–(2), §II (5)–(6), §III.A and Fig. 3,
+§V closing discussion and acknowledgments (104–135, 480–493, 530–573,
+747–772). For n=8m the forbidden differences are 2 mod 4. Their 2m-twist
+gives four equally spaced groups, and four Jacobian zero modes. They
+credit Eduardo Canale for pointing out weak instability. Figure 3 reports
+numerics for n=8 from random starts near the twist, with a time scale
+inverse in the size of the perturbation. They explicitly contemplate
+perturbations to stabilize the state. Credit that question to them.
+Our inference is that residue classes give exactly the four corners,
+each with 2m oscillators. Their measured time and the positive split
+barrier are different observables. The numerical exponent concerns an
+unstable state, not escape from the strict minimum by a minimizing path.
+
+Citation advice for §1 of kuramoto-split-square-barrier. Cite TSS
+§III.A and Fig. 3 specifically for the degeneracy and numerical slow
+escape. In their normalization (2), a unit edge has coupling one and
+there is no division by n. Equation (5) with p=2m gives angle jπ/2,
+so corner j minus its successor has phase −π/2 modulo 2π. There are
+2m−1 internal and 4m adjacent neighbors, giving (6m−1)/(8m−1)
+connectivity. The four zero modes include common rotation. Their
+§III.B strict lower-bound example instead uses a 22-vertex ring
+with 85-fold twinning and added edges. §IV studies sparse networks.
+Neither is the four-cluster example. TSS does not derive a skewness
+criterion or the split-state barrier. Their 75% value was a conjecture.
+
+** KST · partial
+Kassabov, Strogatz and Townsend, Sufficiently dense Kuramoto networks
+are globally synchronizing. Preprint arXiv:2105.11406v1 via
+https://arxiv.org/abs/2105.11406, cache arXiv:2105.11406,
+SHA-256 cb25a266410f4be91663f2ba0e515164fb55e1c3170a83bd5b8984cbfad9223d.
+Opening overview 18–43 and §VI 658–736. They sketch near-antipodal
+pairs and approximate quarter-turn clustering in the very dense regime,
+explicitly distinguishing that sketch from a proof. The first two
+trigonometric moments of oscillator phases constrain possible equilibria.
+Our third centered moment uses changes in consecutive angular differences.
+The two moment calculations have different variables and objectives.
+
+** WSG · partial
+Wiley, Strogatz and Girvan, The size of the sync basin. Published PDF
+from the author's site. Key 10.1063/1.2165594,
+SHA-256 8f631289d2f511754ef29f632f8a7124c43138a5d520776a09df408ff9a466d4.
+https://static1.squarespace.com/static/5436e695e4b07f1e91b30155/t/54e26b1ce4b054179790e8e7/1424124700702/the-size-of-the-sync-basin.pdf
+Abstract 40–49, §III gradient argument around (3) at 305–329 and 350–360,
+end §III.C and opening §IV 744–783. They already connect the symmetric
+ring to a spin potential, discuss stability of twists and distinguish
+local results from global basin sizes. Their caveat on other equilibria
+matters when interpreting the abstract. A path height gives neither a
+basin volume nor a proof that all stable states have uniform twist.
+
+** ZS · partial
+Zhang and Strogatz, Basins with Tentacles, preprint arXiv:2106.05709v3
+via https://arxiv.org/pdf/2106.05709, key arXiv:2106.05709,
+SHA-256 c63de8d575df490ed4f5c5d54855260f26b11972688fbe0dc0b0d780aad8034b.
+Abstract, comparison on p. 2 and closing discussion (13–20, 106–140,
+400–418). They contrast sampling the basin with estimating volume using
+distance to a nearby saddle, and identify the role of saddles in shaping
+tentacles as a research question. Neither a distance nor the probability
+of basin membership is the maximum potential along an optimal path.
+
+* Additional calculation by the auditor, independent of the literature
+
+Here is an explicit orbit addressing the phenomenon in TSS Fig. 3.
+In the equal-phase subspace of each residue class, invariant because
+each oscillator sees the same adjacent classes, let g=2m in TSS (2).
+Orient the differences as in our paper, with baseline −π/2. If D is
+the four-cycle oriented incidence matrix, then d=Dη and
+d'=g DDᵀ cos d componentwise inside the matrix product. Indeed the
+rigid potential per unit coupling is −Σ sin d. In the three sign
+columns for x,y,z of §2, DDᵀ has eigenvalues 2,2,4 respectively.
+Projecting cos d gives
+  x'=−2g cos x sin y sin z, y'=−2g sin x cos y sin z,
+  z'=−4g sin x sin y cos z.
+Thus x=y=a, z=−arccos(cos² a) is invariant for 0<a<π/2.
+Differentiate cos z−cos² a to verify. On this curve
+  a'=2g cos a sin² a sqrt(1+cos² a).
+As a increases to π/2 the four changes approach (π/2,π/2,−3π/2,π/2),
+giving synchrony modulo full turns. The time from a₀ to any fixed
+a₁ strictly between zero and π/2 equals 1/(2√2 g a₀)+O(1) as a₀→0,
+by subtracting the leading inverse-square integrand. Norms of the
+initial displacement modulo phase are comparable to a₀. This is one
+orbit, not a random-initialization estimate. Its leading z/a is −√2.
+Extremizing skewness on a sphere and following the flow select different
+directions because the edge metric has unequal eigenvalues.
+
+Normalization check. The columns of the change of coordinates in d
+have squared lengths four. Thus the minimum squared norm of a vector
+of four corner offsets lifting d is 2x²+2y²+z² by the three Laplacian
+eigenvalues. Repeating each offset 2m times, the Euclidean perturbation
+modulo global phase is ε=√(12m) a₀+O(a₀³). In this specific convention
+the leading time is √6/(4√m ε). TSS Fig. 3 uses n=8, p=2 and 100
+random starts per size, with stopping at machine precision. The figure
+does not specify this quotient-norm convention. No fitted prefactor
+is being identified with the one-orbit coefficient.
+
+* Search record and gaps
+
+Web search on 2026-12-16, medium responses. Counts below are returned
+citation records including duplicate pages. Discovery only. Mechanically
+extracted the first nine URL occurrences of each response and inspected
+candidate hits and selected title, author and snippet fields. Promoted
+direct Strogatz collaborations on the four-cluster network or twisted-ring
+basin geometry. Counts describe the raw pool, not an exhaustive screen.
+- 28 records, =Strogatz Townsend Stillman dense networks arxiv nonlinear instability quartic=
+- 20 records, =Wiley Strogatz Girvan size basins twisted states pdf=
+- 18 records, =Steven Strogatz Kuramoto potential energy barriers twisted states saddles skewness oscillator ring site:stevenstrogatz.com=
+- 10 records, ="Strogatz" "Townsend" Kuramoto networks stable 3/4 nonlinear instability dense networks twists 2026 site:arxiv.org=
+- 10 records, ="Strogatz" Kuramoto basins twists stability oscillator cycles phase slips energy barriers nonlinear "Strogatz" site:arxiv.org=
+- 18 records, ="Strogatz" author phase oscillators nonsynchronous equilibrium loops energy saddles phase slips synchronization 2026 site:stevenstrogatz.com/research=
+- 25 records, ="Strogatz" "basin" twisted states Kuramoto frequencies "Strogatz" authors winding Zhang Kuramoto basins sizes swing=
+
+All four promoted PDFs reached, including a successful retry for ZS.
+No citation graph negative, no comprehensive author bibliography or
+claim of absent predecessors. MathSciNet, Google Scholar and zbMATH
+not covered here. Unread portions and other versions remain open.

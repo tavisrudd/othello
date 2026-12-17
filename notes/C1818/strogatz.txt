@@ -1,0 +1,12 @@
+Subject: Escape time for the square in your Figure 3
+
+Dear Professor Strogatz,
+
+Your post led me back to Figure 3 of your paper with Townsend and Stillman. I found a trajectory in the four-group subspace that reaches synchrony asymptotically and takes time proportional to the reciprocal of the initial displacement to reach a fixed neighbourhood of synchrony. It gives one exact example of the scaling you observed from random starts.
+
+I was also curious how deep the well becomes when O’Keeffe splits the square. For his corrected seven-cluster family the leading energy cost to reach synchrony is the same as the cost to reach any lower energy. At the critical baseline link density the barrier vanishes as the eighth power of the splitting.
+
+Section 5 gives the orbit. Section 3 shows why every nearly optimal path must pass close to one of four saddles in rescaled coordinates. Plate 3 of the guide shows the path argument for the barrier. I’d be interested to hear whether you’ve encountered that orbit or a related calculation.
+
+Best,
+Tavis Rudd

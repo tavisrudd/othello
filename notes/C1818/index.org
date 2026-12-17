@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1818
+:LANE:     conference-networks
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested parallel deeper audit under literature-audit-conventions
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:ID: org:01a282b8-e47e-73f7-9eab-3555599ddc2b
+:ADDED: [2026-12-16 Wed 23:38]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 23:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+- Card state STARTED → DONE [2026-12-16 Wed 23:56]
+  Note: Reviewed attribution and limits, localized near-optimal escapes. Local v0.3.0 ready for author.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+#+title: C1818 — Audit split-square escape and skewness against Strogatz and related literature
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a282b8-e47e-73f7-9eab-355456d3c2ff
+:ADDED: [2026-12-16 Wed 23:38]
+:END:
+
+Audit split-square escape and skewness against Strogatz and related literature
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a282b8-e47e-73f7-9eab-35535f5567f1
+:ADDED: [2026-12-16 Wed 23:38]
+:END:
+
+Review primary sources and revise attribution and interpretation in kuramoto-split-square-barrier. Check isolated report and mirror.
+
+* DONE Audit split-square escape and skewness against Strogatz and related literature
+:PROPERTIES:
+:ID: org:01a282b8-e47e-73f7-9eab-355298475cd0
+:ADDED: [2026-12-16 Wed 23:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 23:56] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2827d-ea21-79f0-a6ad-2f1fcc7e971f
+:END:
+
+See [[file:brief.org][approved scope]], [[file:report.org][disposition]] and [[file:referee.org][isolated report]].

@@ -1,0 +1,10 @@
+#+title: Literature and scope revision, 2026-12-16
+Tavis requested deeper positioning against Strogatz, asked about
+the explanatory direction of skewness, and requested an isolated
+hostile read after revision. Carry forward [[file:../C1817/brief.org][the approved brief]]
+and 3acbd463f main.pdf. Preserve the theorem and existing weighted
+scope. Show the antecedents at the points of use. Distinguish an
+unsplit trajectory from a split minimax path, and a local third
+variation from a global criterion. The additional example is the
+direct calculation in [[file:strogatz.org][the comparison]]. Preserve the protected blocks.
+See [[file:report.org][disposition]] and [[file:referee.org][referee]].

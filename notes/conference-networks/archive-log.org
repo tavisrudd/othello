@@ -27,6 +27,7 @@
 - [2026-12-16 Wed 23:20] [[file:../C1815/index.org][C1815]] — Concept 25317096 and first release 25317097 verified on Zenodo. README and summary synchronized locally.
 - [2026-12-16 Wed 23:26] [[file:../C1816/index.org][C1816]] — Two Section 2 corrections verified. Local v0.1.1 ready at 46b63f1 with release notes.
 - [2026-12-16 Wed 23:41] [[file:../C1817/index.org][C1817]] — Section 4, reciprocal README, portfolio and quantum note ready. C1818 owns citation additions before publication.
+- [2026-12-16 Wed 23:56] [[file:../C1818/index.org][C1818]] — Reviewed attribution and limits, localized near-optimal escapes. Local v0.3.0 ready for author.
 * COMMENT meta
 :PROPERTIES:
 :LANE: conference-networks

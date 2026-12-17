@@ -1,0 +1,52 @@
+#+title: The same cubic in physics and the limits of the analogy
+#+date: 2026-12-16
+
+Zero full texts in this comparison. Two primary partial reads and two
+abstract/metadata only examples. This is a positive comparison, with
+no absence claim. The changes of variables are ours.
+
+* Two exact identities
+- Partial. Janas, Cuffaro and Janssen, Putting probabilities first,
+  shared cache arXiv:1910.10688 v2, PDF text abstract and §2.5
+  Eq. (2.42) and Fig. 17, lines 1858–1884.
+  SHA-256 9af164d102649bb62dceed3afcac84ffabab4349c18dd475d19c0e96023fa871.
+  https://arxiv.org/abs/1910.10688v2
+  Their triplet of singlet anti-correlations can be taken as
+  (u,v,−w). The determinant inequality is exactly 1−F≥0 at R=0
+  in the cube. The elliptope is the closure of the origin component
+  of F<1. At a node all three directions are collinear. These four
+  rank-one points are also classical. The identification concerns
+  the allowed correlations, not the generator of a quantum motion.
+- Partial. Damanik, Gorodetski and Yessen, The Fibonacci Hamiltonian,
+  shared cache arXiv:1403.7823 v1, PDF text trace map and (7)–(8)
+  through the spectral criterion, lines 405–439 and footnote 3.
+  SHA-256 c599adb829e48e2a73bf6542a5b9bcd5bd6be19cb2fb58209eb7971a3403f519.
+  https://arxiv.org/abs/1403.7823v1
+  Substituting (x,y,z)=(u,v,−w) gives F=1+λ²/4 with R=0.
+  The Cayley level is precisely zero coupling. Nonzero coupling
+  smooths the level. The trace iteration preserves it, unlike the
+  oscillator flow. The Vieta involution w ↦ −2uv−w exchanges
+  the two roots for fixed u,v. Its fixed point in each w fibre,
+  w=−uv, is exactly the minimizer used on the trial path. In
+  three variables the fixed locus is a surface.
+
+* Physical analogues
+- Abstract/metadata only. Deterministic phase slips in mesoscopic
+  superconducting rings. Publisher abstract excerpt via web search
+  https://www.nature.com/articles/ncomms13551
+  Query “Josephson ring phase slip saddle point one junction N-1 persistent current energy barrier”.
+- Abstract/metadata only. Driving Phase Slips in a Superfluid Atom
+  Circuit with a Rotating Weak Link. NIST abstract via web search
+  https://www.nist.gov/publications/driving-phase-slips-superfluid-atom-circuit-rotating-weak-link
+  Query “persistent currents phase slips ultracold atoms ring experiment phase slip weak link quantized circulation NIST”.
+Neither example is evidence for an eighth power or a skewness law.
+No PDF was used for these two. The closest mathematical comparison
+for phase slips is the ring analysis in [[file:escape.org][the escape comparison]].
+
+* Discovery
+The two exact examples were selected by the occurrence of a three
+correlation elliptope or an explicit trace invariant. Queries included
+“quantum elliptope Janas Cuffaro Janssen probability anti correlations elliptope arxiv spin singlet 3”
+and “Fibonacci Hamiltonian trace map Cayley cubic four singularities Damanik Gorodetski site:arxiv.org”.
+No exhaustive literature or citation-set inference. See also
+[[file:../C1817/quantum.org][the five-mode calculation]] for the distinct K3 connection.

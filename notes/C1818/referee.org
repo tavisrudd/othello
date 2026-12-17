@@ -1,0 +1,65 @@
+#+TITLE: C1818 · Independent mathematical referee report · 2026-12-16
+
+* Recommendation and coverage
+
+No further required changes for mathematical correctness. I would accept as a short specialist article in nonlinear dynamics, with two optional clarifications below. Full texts read include the submission and zero external works. Seven external works were consulted in part. This is a cold assessment of the frozen manuscript, with no claim of priority clearance.
+
+Run 01a282be-784d-7982-9e55-a50917c79fb1, role /root/astra_hostile. Model identity unverified by this reader. No model-specific gate discharged here.
+I read The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators in /tmp/kss1818/frozen/ in full, including the disclosure, bibliography, and PDF pages 1–9 via layout text extraction. SHA-256 of main.tex is e4e92d235cf7ccc94f24ca88e7dfb75d7e8aa8858e1b8597e1a1356ff66af184 and of main.pdf is f0c68ba9aaaffffb787f5274db50aff4f17392c18f7e52d7693217dd56d857b4. No pixel-level typography review. No charter, venue, prior reports, evidence map or calibration supplied. The review covers all mathematical sections, with imports delimited below.
+
+* Summary and contribution
+
+The abstract asks how much energy a stable, nearly square configuration must gain to synchronize. Section 1 makes this a minimax question on six independent relative phases. Theorem 1 on p. 2 gives the constant and the joint limit, including the eighth-order endpoint. The strongest assertion is that requiring actual synchrony adds no leading cost beyond reaching any strictly lower energy. The square completion just below the theorem explains why the third, stiffer rotation matters. The scope paragraph on the same page rules out extrapolation to other networks or transition times.
+
+* Significance and scope
+
+For readers studying weak stability in oscillator networks, knowing two small stiffnesses and knowing a cubic descent at the degenerate limit still leave a genuine problem. One must exclude cheaper paths using unequal half displacements and exclude a second, higher pass outside the local chart. The manuscript does both. I give credit for the uniform coefficient and continuation. The underlying split family, stiffness orders and unsplit descent already appear in the cited literature. The geometric observations are useful interpretations of the limit. The agreement block calculation is a correspondence with an existing calculation, without any implied transfer of a dynamical barrier.
+
+* Correctness and evidence
+
+** Section 2
+
+I checked the branch against [2]. Expanding twice the displayed U0 gives
+(4+2q²)ω²+2(q²−1)ω+3−q²−6q, as in (A3). Keeping ω fixed matters. For a local check of the root, ω² = 1+4q/(1+q)² increases on this interval, and its derivative is below 0.32. The second equation's left side decreases and its right side increases, with opposite residual signs at the two endpoints. At first order the weighted AW row corrections minus the AB row sums are +2 and −2, cancelled by the internal sines. For B the two column/row imbalances have magnitude g+j=2ω. Reflection handles C and total balance handles W. The incidence argument therefore gives an analytic correction uniformly even at t=0. The tight complete-link test g+2−2κ<0 follows already from U0>3.2 and ω<1.399. The A+ degree has negative derivative in s at fixed q, sufficient for the stated degree shortfall.
+
+The breathing block has the asserted normalization since each internal difference changes by r, and the neighbouring cosines vanish at s=0. Rigid rotations preserve equality of half pulls there. Analyticity and the two vanishing restrictions imply the product bound on h. In the scaled Hessian the cross part on AB is −2d₀(αζ_A+βζ_B), with the W terms contributing the opposite ρ sign in b. Completing the square gives exactly the reduced form, with a further half for energy. In particular b_A and b_C have common x coefficient α+ρ and opposite y,z coefficients ±(α−ρ), ±(α+ρ). This yields the stated yz term and no xy or xz. The endpoint equations annul both soft coefficients and differentiation at fixed ω gives (1).
+
+The potentially dangerous order-s derivative survives only through p′. At second order swapping halves preserves the path as an undirected set and preserves block orientation in the divergence equations. The forcing depends on ℓ², so the unique supported solution is invariant even though p′ need not be. Both odd terms therefore cancel. On AB the extra B coefficient is ((ω−1)g+(ω+1)j)/2=U0/2, and uniform thinning contributes −2ωκ. On WA the half sum gives (g+j−4κ)/2. Together with the A coefficient shown and reflection these give, on z=0, twice (U−W0)(α+ρ) plus 4Vβ for x² and twice (U+W0)(α−ρ) for y². The interval bounds suffice for strict positivity. This check uses no external interval certificate.
+
+** Section 3
+
+The signed cubic follows from 24xyz and the common adjacent weight. Analyticity controls differentiated remainders since there is a fixed chart and the scaled quadratic coefficients extend after removal of s². Changing a² to its endpoint value costs O(tτ) on the soft plane. The yz error after scaling is O(√τ), even if s is much smaller than t. The cubic factor is J/√(KC0)=2. The recentered breathing error is controlled by integrating the Hessian, so even paths with large breathing relative to the local escape scale must first cross the compact boundary. The interior argument uses stationarity in addition to convergence and is sound. The compact set embeds in the quotient chart for each sufficiently small positive s.
+
+For the upper bound the bounded-set approximation alone would be inadequate. The explicit continuation keeps |z|/|ξ| bounded with |z| of order s²τλ². The mixed and cubic errors divided by Dλ⁴ are O(√τ/λ), and the quartic is O(s²). At λ=τ^(−1/2) all three coordinates have order s² with signs fixed, giving a uniform negative margin after division by |ξ|³. Only the exact positive quadratic divided by radius cubed decreases along dilation, which is enough because the higher remainder is uniformly small. Fixing δ first preserves the margin on interpolation and return of r. The final ray has increment −8a²ρ sin³θ at the limit and closes all four gaps modulo a turn. The strict negative margin survives removal of the offsets. Synchrony itself has lower energy by positivity on the connected support, completing the sandwich.
+
+** Sections 4 and 5
+
+I verified the directed change of coordinates in [7], the sign product and the AM–GM equality conditions. The stationarity equations u=−vw and cyclic permutations have only zero and the four stated triples. The negative Hessian eigenvalue is simple. C² stability of nondegenerate critical points applies locally to each, without selecting a finite-parameter minimax saddle. Physical skewness has magnitude of order √τ by dividing s⁶τ² by s⁶τ^(3/2). The determinant and convex component agree, with w=−uv witnessing the projection. Expanding the six cubes cancels the linear term and leaves 12h₀³−12h₀p−24uvw. The balanced sign classes with the last signs equal give exactly four projective points. Their Gram matrix gives the stated cut eigenvalue, corroborated by [11]. The arc stays in the positive eigenspace at constant norm.
+
+For the orbit the full cycle difference operator has Gram matrix the cycle Laplacian. Differentiating the sine product along its three orthogonal columns of squared norm four gives the displayed unequal rates. On x=y=b, the derivative of cos z−cos²b is 4g sin²b sin z times that same difference. The negative branch thus gives the claimed increasing solution and the reciprocal speed has no 1/b term. The result concerns one orbit only. For general edges the expansion of −k cos(φ_j−φ_i−d) contributes −fd and +fd³/6. Summed linear cancellation centers the moment. Zero flows cause no issue.
+
+* Exposition and organization
+
+The short preview after Theorem 1 and the separate outer continuation are especially effective. The split between rescaled and physical skewness prevents a misleading interpretation of the four equal-magnitude sign triples. Section 4's conference digression is the least central material, but the explicit block calculation is brief enough to stand.
+
+* Major comments
+
+None. No unsupported necessary inference found. The sharp connectivity theorem is imported context and its global certificates were not audited. The proof of the barrier uses the local algebra directly.
+
+* Minor comments
+
+1. M1, preference, p. 7, definition of D₄. Section 2 fixes W. Deleting its column in the dynamical calculation would change D₄D₄ᵀ and invalidate the rates. The natural reading here is the full four-corner map, which is correct. Saying “all four corner displacements” would remove the possible misreading.
+2. M2, preference, p. 2, preview of the soft plane. The cubic that vanishes identically there is the endpoint cubic. Equation (2) leaves room for parameter-dependent cubic corrections. Adding “limiting” to the preview would make the quantifier immediately clear.
+
+* Source record
+
+Numbers refer to the frozen bibliography. Entries [1]–[7] consulted directly below used shared lit-search cache text extractions with SHA-256 measured on the corresponding PDF bytes. Only the indicated passages were consulted. No global search or inference from missing sources.
+
+- [1] partial, published version, key 10.1063/5.0018322, 962af858f58d76390511aa3d7fae1f57b4f35c138d02fab168c3473e596d8839. Equation (2), III.A circulant definition and Fig. 3 with discussion. Confirms time convention, counts and numerical scope.
+- [2] partial, key arXiv:2610.21271v2, 700680b07fed00a3265812718759390572b4c6311b2540bf5367cca2f8a613cb. Table II opening, (9)–(11), Appendix A normalization, first-order entries, (I1)–(I4), (A2)–(A3), Lemma 3 balance and threshold remark. The endpoint order is credited appropriately.
+- [3] partial, key arXiv:2612.25900v1, 195d41022a5898813077ced15982ec39c71ac14594bb8acb6663dcc069c024f5. Abstract, Appendix B around (B1), Appendix G Part 2 opening. Confirms the ray up to conventions and the meaning of pieces.
+- [5] partial, key arXiv:2412.15136, v2, acd805aaa31d8599882dc66d261b20908e75e80ed8195b42315b4268ca2c4096. Proposition 4.12 statement and proof opening, §5.1 opening. The strict n/4 restriction is correctly reported.
+- [6] partial, key arXiv:2608.20010, v1, 3f5fa46882f8dc9266deecd85e40bd1528b8c9a3b0d3c094105a05865d412d09. Lemma 11 and proof. Confirms opposite rotations.
+- [7] partial, key arXiv:2612.02130, v1, 2911a9f5f2c051b79b3893c31f9121cacdaa76a07aba7e4e7f0f6eacbf073cd0. Equations (6)–(8) and Fig. 4 with immediate discussion. Matches product and directions.
+- [11] partial, local manuscript papers/conference-noise-metastability/main.pdf via text extraction, 2f1f6ec59d23eb2b86c17482201ce0db28ca9920d97531349aca1ec4a32b950f. Section 2 around (6)–(7), §3 Theorem 3.1 and proof. Matches signs and rates. Cache key 10.5281/zenodo.24986562 absent. Identity with deposited bytes unverified.
+- [4], [8], [9], [10] secondary only via the frozen submission (full text, §1 for [4], §4 for the others, versions as listed on p. 9). No independent check of those bibliographic attributions. The geometric identities were checked directly above.
