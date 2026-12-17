@@ -170,7 +170,7 @@
 \foreach \x/\lab in {0/{1 second},3/{17 minutes},6/{12 days},9/{32 years},12/{32,000 years},15/{32 million years},18/{32 billion years}}{
 \draw[secondary!32] (\x,.4)--(\x,3.76);
 \node[secondary,font=\sizeat{9.5}{11.5}] at (\x,.03){\lab};}
-\foreach \y/\what/\last/\time in {3.34/{Four moves}/2.9304/{14 minutes},2.14/{Seven moves}/11.4169/{over 8,200 years},.94/{One prime}/16.9176/{2.6 billion years}}{
+\foreach \y/\what/\last/\time in {3.34/{Four moves}/2.9304/{14 minutes},2.14/{Seven moves}/11.4169/{over 8,200 years},.94/{One case at 71}/16.9176/{2.6 billion years}}{
 \node[anchor=east] at (-.42,\y){\what};
 \ifdim\y pt>1pt
 \draw[blue,line width=2.6pt] (0,\y)--(\last,\y);
@@ -196,8 +196,8 @@ Give us three more turns. There are 812 fifths, 703 sixths and at least 537 seve
 Now we need \textbf{over 8,200 years}. Yet one change of coordinates reduces those 852 billion four-move openings to \textbf{one}.
 \end{panel}\hfill
 \begin{panel}
-\sub{One prime. A longer wait}
-At one place above 71 we had 14 coefficients to choose, each with 71 possible residues. Trying all $71^{14}$ choices at the same pace would take about \textbf{2.6 billion years}.
+\sub{One local calculation at 71}
+Fix one prime ideal above 71. In this example we had 14 coefficients to choose, each with 71 possible residues. Trying all $71^{14}$ choices at the same pace would take about \textbf{2.6 billion years}.
 \gap
 We skipped that entire enumeration. The condition we wanted gave us 14 linear equations. We proved the matrix invertible, so \textbf{one linear solve} picked out the unique answer.
 \gap
