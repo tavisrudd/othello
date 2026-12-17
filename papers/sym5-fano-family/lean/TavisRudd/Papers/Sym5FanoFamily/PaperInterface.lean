@@ -39,3 +39,6 @@ import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.ChainAction
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.Quintic
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.QuinticAction
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.QuinticDegree
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.QuinticInertia
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.AffineInertia
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.FourInertia

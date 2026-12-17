@@ -144,6 +144,10 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticAction.criteria
 #print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.dimension
 #print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic
+#print axioms TavisRudd.Papers.Sym5FanoFamily.QuinticInertia.linear
+#print axioms TavisRudd.Papers.Sym5FanoFamily.AffineInertia.order
+#print axioms TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds
 
 set_option pp.deepTerms true
 
@@ -284,3 +288,7 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.QuinticAction.criteria
 #check @TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.dimension
 #check @TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic
+#check @TavisRudd.Papers.Sym5FanoFamily.QuinticInertia.linear
+#check @TavisRudd.Papers.Sym5FanoFamily.AffineInertia.order
+#check @TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed
+#check @TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds

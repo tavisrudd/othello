@@ -1,5 +1,7 @@
 # Fully qualified terminal: exact kernel-reported axiom list
 TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.AffineInertia.fixed: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.AffineInertia.order: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.continuous: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.family: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.BasisTransport.joint: propext, Classical.choice, Quot.sound
@@ -41,6 +43,7 @@ TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_pair: propext, Classical.ch
 TavisRudd.Papers.Sym5FanoFamily.FifthAction.Compatible: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FifthAction.minus: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FifthAction.trivial: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.FourInertia.bounds: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.descend: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.grow: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.FullChain.ranks: propext, Classical.choice, Quot.sound
@@ -95,6 +98,7 @@ TavisRudd.Papers.Sym5FanoFamily.Quintic.weyl: propext, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.QuinticAction.criteria: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.dimension: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.QuinticInertia.linear: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Realization.Divided: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.card_dvd_index: propext, Classical.choice, Quot.sound

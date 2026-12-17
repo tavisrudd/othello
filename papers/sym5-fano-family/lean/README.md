@@ -33,9 +33,20 @@ one number field of degree |M/N|⁶ realizing exactly M in the resulting
 coordinates. Its degree divides that of every finite intermediate
 field where the divided pair is integral.
 
-Of 3 selected proof passages, 3 are fragments. The companion concerns
+Of 4 selected proof passages, 4 are fragments. The companion concerns
 the algebraic steps in the proofs of `thm:cofinite` and
 `thm:division-degree`. Neither conclusion is formalized in full.
+
+## Fixed points of affine inertia
+
+For each of the four multiplicative fibres, choose coordinates in which
+the transvection fixes e₁ and sends e₂ to e₁ + e₂. Supply the action
+on fivefold products in these coordinates separately for each fibre.
+Each multilinear map must take five copies of e₁ to a nonzero vector.
+For a prime p ≥ 7, `FourInertia.bounds` in `PaperFacing/FourInertia.lean`
+gives exact order p on p⁶ points and either zero or p fixed points for
+each affine lift. The geometric identifications and the passage from
+ramification to genus remain outside this result.
 
 ## Saturation in global cohomology
 
@@ -339,16 +350,16 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the 137 declarations. The diagonal example uses no axioms.
-Three declarations use `propext` and `Quot.sound` alone. The other
-133 use `propext`,
-`Classical.choice` and `Quot.sound`. See `verification/README.md` for the
+each of the 141 declarations. The diagonal example uses no axioms.
+The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+See `verification/expected_axioms.txt` for the exact list per declaration. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
 ```bash
 python3 -B lean/verification/check_formal_artifact.py --source-only
 python3 -B lean/verification/review_claim.py thm:cofinite --types
 python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
+python3 -B lean/verification/review_claim.py thm:cofinite/inertia --types
 python3 -B lean/verification/review_claim.py thm:division-degree --types
 python3 -B lean/verification/test_formal_artifact.py
 ```

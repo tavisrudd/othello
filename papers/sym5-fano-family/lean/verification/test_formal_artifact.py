@@ -26,7 +26,8 @@ class Correspondence(unittest.TestCase):
          self.plane, self.plane_classes, self.field_restriction, self.overlattice,
          self.minus_power, self.tate_image, self.fifth_action, self.tate_lift,
          self.product_difference, self.full_chain, self.chain_action,
-         self.quintic, self.quintic_action, self.quintic_degree) = (
+         self.quintic, self.quintic_action, self.quintic_degree,
+         self.quintic_inertia, self.affine_inertia, self.four_inertia) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -156,7 +157,10 @@ class Correspondence(unittest.TestCase):
                 self.reject(self.quintic_degree, before, after, "terminal_digest changed for thm:division-degree")
 
     def test_distinct_passages_on_same_theorem(self):
-        first, _, third = self.data["claims"]
+        first, _, third, fourth = self.data["claims"]
+        self.assertEqual(first["statement_digest"], fourth["statement_digest"])
+        for field in ("context_digest", "passage_digest", "terminal_digest"):
+            self.assertEqual(len({r[field] for r in (first, third, fourth)}), 3)
         self.assertEqual(first["statement_digest"], third["statement_digest"])
         for field in ("context_digest", "passage_digest", "terminal_digest"):
             self.assertNotEqual(first[field], third[field])
@@ -175,7 +179,7 @@ class Correspondence(unittest.TestCase):
                                                    "relation. Changed local conditions", 1)})
 
     def test_single_passage_selection(self):
-        for key in ("thm:cofinite", "thm:cofinite/saturation"):
+        for key in ("thm:cofinite", "thm:cofinite/saturation", "thm:cofinite/inertia"):
             with self.subTest(key=key), patch("sys.argv", ["refresh_claim_digests.py", key]), \
                     patch.object(audit, "digests", return_value={"passage_digest": "mocked"}) as digest, \
                     patch.object(Path, "write_text") as write:
@@ -188,6 +192,45 @@ class Correspondence(unittest.TestCase):
                         self.assertEqual(row["passage_digest"], "mocked")
                     else:
                         self.assertEqual(row, original)
+
+    def test_inertia_passage(self):
+        key = "thm:cofinite/inertia"
+        row = self.data["claims"][3]
+        self.assertEqual(audit.passage_key(row), key)
+        proof = audit.passage(key)[1]
+        self.assertTrue(proof.startswith(r"On the \(d=\ell^6\) affine points"))
+        self.assertTrue(proof.endswith(r"even when \(\ell=7\)."))
+        self.reject(audit.MANUSCRIPT, r"\label{lem:four-inertia}", r"\label{other}", "lem:four-inertia")
+        # The same text also enters the saturation context. Isolate this row.
+        source = audit.MANUSCRIPT.read_text()
+        changed = source.replace("each of the four inertia generators", "one inertia generator", 1)
+        signatures = audit.terminal_signatures(audit.reviewer_sources(self.data))
+        with patch.object(Path, "read_text", return_value=changed):
+            self.assertNotEqual(audit.digests(row, signatures)["passage_digest"], row["passage_digest"])
+
+    def test_inertia_registration(self):
+        for field, value, error in [
+                ("coverage", "complete", "proof fragment"), ("uses", [], "proof dependencies"),
+                ("passage_key", "thm:cofinite", "passage selector"),
+                ("manuscript_label", "thm:division-degree", "passage selector"),
+                ("declarations", self.data["claims"][3]["declarations"][:-1], "terminal assignment")]:
+            with self.subTest(field=field):
+                data = json.loads(audit.CLAIMS.read_text())
+                data["claims"][3][field] = value
+                self.check({audit.CLAIMS: json.dumps(data)}, error=error)
+
+    def test_inertia_hypotheses(self):
+        for path, before, after in [
+                (self.quintic_inertia, "7 ≤ p", "7 < p"),
+                (self.affine_inertia, "L ≠ 1", "L = 1"),
+                (self.affine_inertia, "Nat.card {x : V // L x + b = x}", "Nat.card {x : V // L x = x}"),
+                (self.four_inertia, "∀ i, a i", "∃ i, a i"),
+                (self.four_inertia, "∀ i, FifthAction.Compatible", "∃ i, FifthAction.Compatible"),
+                (self.four_inertia, "∀ i : Fin 4", "∃ i : Fin 4"),
+                (self.four_inertia, "Nat.card V = p ^ 6", "Nat.card V ≤ p ^ 6"),
+                (self.four_inertia, "L i x + b i) = p", "L i x + b i) ≤ p")]:
+            with self.subTest(before=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:cofinite/inertia")
 
     def test_saturation_registration(self):
         for field, value, error in [

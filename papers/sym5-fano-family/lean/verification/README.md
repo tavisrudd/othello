@@ -1,6 +1,6 @@
 # Restriction to a monodromy kernel
 
-Of 3 selected proof passages, 3 are fragments. The labels refer to the
+Of 4 selected proof passages, 4 are fragments. The labels refer to the
 parent theorems in `sym5_fano_family.tex`. This inventory covers only the
 selected arguments. It makes no coverage assessment of the remaining
 manuscript.
@@ -10,11 +10,11 @@ manuscript.
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
 | 1.2, `thm:division-degree` | Two specified residual matrices give irreducibility, a fixed line and residual −I. Lifting −I yields the central element needed for the argument on the **full** Tate kernel. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Occurrence of the residual matrices, the product laws and nonvanishing input, specialization, residual independence and comparison with continuous cohomology. |
 | 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
+| 1.1, `thm:cofinite/inertia` | Each affine inertia map has order p and fixes zero or p of the p⁶ points. | The geometric action, comparison in each basis, ramification and genus estimates, and rational points. |
 
-The third selector points to the same theorem as the first. The
-`manuscript_label` field records the TeX label. A separate `passage_key`
-selects the saturation argument. The original two passages keep their
-labels as selectors.
+Three selectors refer to the same theorem. The `manuscript_label`
+field records its TeX label. A separate `passage_key` distinguishes
+the saturation and inertia arguments from the translation argument.
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -28,6 +28,30 @@ its declarations once under Theorem 1.2. Theorem 1.1 uses them through
 This combines joint residual surjectivity and the integral lifting
 argument on the same kernel. The conclusion still depends on supplying
 the arithmetic objects and their comparison maps.
+
+## Four affine actions
+
+The inertia passage starts at “On the” introducing the affine points
+and ends with the identity at ℓ = 7. Write p for ℓ. For each of the
+four transvections in `lem:four-inertia` one can choose a basis e₁, e₂
+with e₁ fixed and e₂ sent to e₁ + e₂. Indeed take e₂ outside the
+fixed line and let e₁ be its displacement. The four bases may differ.
+In `FourInertia.bounds` the fivefold product in each such basis
+takes values in a common six-dimensional space V. Its compatibility
+with that transvection and its nonzero value on five copies of e₁
+are hypotheses for each of the four indices.
+
+Write L for one linear part. By `QuinticInertia.linear` the successive
+differences of the pure e₂ product fill V. The fifth is 5! times
+the pure e₁ product and the sixth vanishes. Hence N = L − 1 has a
+one-dimensional kernel and N⁶ = 0. For any translation b the
+homogeneous difference sends (x,t) to (Nx + tb,0). Its seventh
+power vanishes, so the augmented map raised to p is the identity.
+Since L differs from the identity, `AffineInertia.order` gives
+exact order p. If a fixed point exists, subtracting it identifies
+the fixed set with the kernel of N. Thus `AffineInertia.fixed`
+gives either zero or p fixed points. The genus inequality following
+the passage uses additional geometric information.
 
 ## Residual action on quintics
 
@@ -55,7 +79,7 @@ difference along the orbit and hence the full chain. This gives the
 spanning conclusion of `QuinticAction.criteria`.
 
 The motivation is the binary quintic calculation in
-`sym5_fano_family.tex` at lines 1076–1085. Absolute simplicity in
+`sym5_fano_family.tex` immediately after the proof of `lem:four-inertia`. Absolute simplicity in
 that passage lies outside this comparison. The audited proof of
 Theorem 1.2 uses irreducibility over the prime field together with
 the fixed line. In `Joint.full_image_of_fixed_line`, an equivariant
@@ -321,7 +345,8 @@ The TeX source has no formal annotations. The checker uses the existing
 labels and named detached proofs, with the passage boundaries recorded
 in `check_formal_artifact.py`. The claim map records the logical inputs for
 these passages. In `dependency-graph.dot`, the edge from `lem:content`
-records the independence input to the first argument. The second edge
+records the independence input to the first argument. The edge from `lem:four-inertia`
+records the geometric transvections. The edge to `thm:division-degree`
 records the use of residual independence on the fibres retained in the
 proof of Theorem 1.1. It does not assert that the first Lean fragment
 proves this input. The graph has one node per theorem. The saturation
