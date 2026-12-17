@@ -1,0 +1,202 @@
+#+title: C1737 | Sharp local reconstruction and the prime orbit argument
+#+date: 2026-12-16
+
+* A sharp local theorem
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-385dac6a27f1
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Let U/D here denote a totally tamely ramified cyclic extension
+of local fields of characteristic zero of degree 2ℓ, ℓ an odd
+prime. Assume residue characteristic p>ℓ. Write τ for the
+involution, γ for a generator of J of order ℓ, F for the
+τ-fixed field, and \(M=(\ell+1)/2\). In our application these
+are the completions in [[file:seven.org][the seven-conjugate test]] at 29.
+Choose an eigenuniformizer t by projecting a uniformizer to
+the character of its leading term (average with Teichmüller
+weights). Thus τt=−t and γt=ξt for a primitive ℓth root ξ.
+
+For \(Y\ne1\) with \(\tau Y=Y^{-1}\) and \(N_JY=1\), put
+\(z=(Y+Y^{-1})/2,\ w=z-\operatorname{Tr}_{F/D}(z)/\ell\).
+For each w there are at most M choices of z. The bound is
+attained locally, and all monic depressed residue polynomials
+of degree M occur in the first-digit test, up to scaling.
+Depressed means the coefficient of degree M−1 vanishes.
+
+** Bound without a subset assumption
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-385c030f267c
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Y has valuation zero and residue 1 by the two norm conditions.
+As in seven.org, n=v_U(Y−1) is odd and prime to ℓ by the
+leading terms. Thus \(v_F(w)=n\) since the average minus 1
+has valuation >n. Write
+\[
+ 2z=2+t^{2n}(a+V),\qquad a=2w/t^{2n},\quad
+ V=2(\operatorname{Tr}_{F/D}(z)/\ell-1)/t^{2n}.
+\]
+The residue of a is a nonzero square. Define the integral series
+\[
+ R(V)=1+t^{2n}(a+V)/2+
+ t^n\sqrt{a+V+t^{2n}(a+V)^2/4}.
+\]
+Choose a square root of the constant term, with residue b.
+For each i form R_i by conjugating the coefficients by γ^i
+and replacing V by ξ^(−2ni)V. At a possible value of V the
+R_i are the coherent conjugates of R(V), which is Y or Y⁻¹.
+Consequently \((\prod_i R_i-1)/t^n\) must vanish. Its reduction
+is the sum of \(\xi^{ni}\sqrt{b^2+\xi^{-2ni} V}\), choosing
+constant b inside every radical. The first nonzero term is at
+degree M: the geometric sum is zero until ℓ divides 1−2j,
+and the binomial numerator through M uses only nonzero factors
+modulo p. Thus at most M roots lie in the open unit disk.
+For example this follows by successively dividing by V−v
+for each such root v: the integral quotient has coefficient
+at j given by \(\sum_{k>j} a_k v^{k-1-j}\) for input coefficients
+a_k. Each division lowers the reduction order by one.
+
+This proof uses only the coherent branch. It removes the
+zero-subsum restriction of the argument for all roots of P.
+It counts possible completions, with one inverse pair per z.
+
+** Sharpness and realization
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-385b45f447db
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Choose any positive odd n prime to ℓ, put d=ℓ−(n mod ℓ),
+and require n>2dM. Such n exist arbitrarily large. Put
+\(x=t^{2d}\) and choose coefficient lifts A_j in the base.
+Take
+\[
+ 2w=t^{2n}(1+\sum_{j=2}^{M}A_j x^j),\qquad
+ 2z=2+2w+t^{2n}ux,\quad u\in\mathcal O_D.
+\]
+The missing term at j=1 is precisely the unique J-invariant
+monomial in this range, so w is the projection. Choose b=1.
+For \(R=R(ux)\), put \(B=N_J R\). The integral restricted series
+\[
+        \frac{2}{t^{n+2dM}}\frac{B-1}{B+1}
+\]
+has coefficients in D. Indeed B is J-fixed and τ inverts it
+since τ interchanges the two roots. The exponent is odd and
+divisible by ℓ. To verify divisibility and compute the reduction,
+products of two differences from 1 lie beyond degree n+2dM
+since 2n>n+2dM. The linear terms sum to zero except at
+j=M, the first index with ℓ dividing n+2dj. Hence the reduction is
+\[
+       \ell [x^M]\sqrt{1+ux+\sum_{j=2}^M A_j x^j}.
+\]
+The expansions converge coefficientwise and on the closed unit
+disk since x has positive valuation and the square root at 1
+has integral coefficients for odd p.
+
+The leading coefficient is \(\ell\binom{1/2}M\).
+For 2≤j≤M the coefficient of u^(M−j) involves A_j linearly
+with multiplier \(\ell(M-j+1)\binom{1/2}{M-j+1}\);
+all other terms use smaller indices. These multipliers are
+units. Triangular solution gives every depressed polynomial
+after leading normalization. There are M distinct residue
+elements with sum zero, e.g. opposite pairs with zero added
+when M is odd. Each simple root lifts by Hensel in D and
+gives B=1. The resulting z are distinct and have the same w.
+
+* The case at 29 with a nonzero label
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-385a27c8df53
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Use the eigenparameter of dlog.org. Set ℓ=7, n=57, d=6. The norm test after dividing by the
+common leading power has reduction
+\[
+ 7(-5u^4/128+3A_2u^2/16-A_3u/4+A_4/2-A_2^2/8).
+\]
+For (0,0,25) this is 14(u⁴−1) modulo 29. The four simple
+roots ±1,±12 yield four actual local completions. For each
+one, Y starts with 1+t^57, giving logarithmic coefficient
+57≡−1 at depth 57 in [[file:dlog.org][the label]]. Indeed all four branches have the same full label (0,−1,0).
+Modulo t^86 the only possible positive degrees of Y are
+57,69,81,83 from expanding the square root: u varies in steps
+of 14 and the coefficient lifts A_j are taken in the integers.
+The logarithmic derivative has no product corrections through
+85 since twice 57 exceeds 85. Opposite choices negate
+this coefficient. Thus even imposing a nonzero label does
+not improve the bound. Replacing 25 by 21 requires u⁴=2,
+which is impossible modulo 29. The zero triple gives a
+multiple root where this first test alone is inconclusive.
+No global element has been produced by these local examples.
+
+* Scope of the global mechanism
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-3859ab5a5272
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+For a cyclic tower U/D of degree 2ℓ over number fields, the
+unordered-root argument in seven.org works for
+integral half-traces other than 0,±1. For any lift h of γ,
+take g=h^(ℓ+1), since h^ℓ has order dividing two. The sign polynomial
+has odd value at 1 and irreducibility of Φℓ gives coherence.
+Uniqueness up to inversion gives a simple root in each variable.
+The same gradient proof reduces the prescribed quadratic lift
+to testing \(G_0^2(X_0^2-4)/\delta\) in D, where δ defines
+the quadratic subextension. The further descent to K in
+seven.org uses an additional quadratic base step. The cycle
+polynomial and degree formula belong to the earlier literature,
+as recorded in [[file:position.org][the positioning note]]. These local and global
+arguments make no assertion of bibliographic priority.
+
+* Controlled computation
+:PROPERTIES:
+:ID: org:01a2822d-408e-73ba-9e60-3858f09622ff
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+[[file:four.py][The implementation]] works in the eigenparameter of dlog.org
+with truncated coefficients in F₂₉, valid below depth 840.
+Pass sieve the polynomial 2Qz with the stated absolute
+precision in t. Here 2β=t^(2n+2d). It checks the leading
+conditions for an individual nonzero label, takes square
+roots by Newton iteration, multiplies the seven conjugates,
+and interpolates the first nonzero coefficient in the five
+values. The return is a valuation after division by t^n
+and a nonzero polynomial. None denotes early rejection.
+A residue root alone does not certify higher lifting.
+The circuit cycle evaluates P and its last derivative on
+seven rational traces. It is a reference implementation,
+without arithmetic in the global degree-420 field.
+
+Exact tested domains and stops:
+- One monomial 2Qz=t^(2n) at every odd depth through 85
+  prime to seven. Of the 37 tests, 35 gave degree four
+  and two gave degree zero.
+- At depth 57 loop over (A₂,A₃,A₄) in lexicographic order
+  in {0,...,28}³. All 24389 normalized outputs have degree
+  four. Counts with 0,1,2,3,4 distinct first digits are
+  respectively 8939,8527,5726,378,819. The last group gives
+  four genuine local completions by simple lifting. The
+  digest uses five ascending residue bytes per output before
+  dividing by the leading coefficient. No higher digit search.
+- For the cycle take roots 2,3,5,7,11,13,1/30030. Check
+  vanishing and the common nonzero gradient scale at every
+  coordinate, rejection on adding one to the last trace,
+  and the singular all-two input. Hash the common scale as
+  a reduced ASCII rational. These are formal rational tests,
+  not Galois orbits in the target field.
+
+[[file:four_check.py][The independent replay]] uses rational inverse pairs for the
+derivative, integer convolution and finite differences for
+the depth probes, and the explicit coefficient formula for
+all quartics. Ergodis and Evolve lack this truncated local
+norm and cycle-polynomial operation. The generator uses
+python-flint and the replay uses standard Python arithmetic.
+The [[file:four.sha256][manifest]] binds both scripts and [[file:four.json][the compact certificate]].
+All checks passed with assertions enabled.
+
+#+begin_src sh
+cd notes/C1737
+sha256sum -c four.sha256
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B four.py --check
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B four_check.py
+#+end_src
+
+Omit --check to regenerate the record on stdout.

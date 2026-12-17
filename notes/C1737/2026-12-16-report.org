@@ -434,3 +434,34 @@ quartic and exact product test on controlled inputs before a
 global search. The ordinary character bound is independent and
 still missing. The unit result alone does not cover nonunit
 relations or give a Bloch–Kato upper bound.
+
+* Sharpness and implementation
+:PROPERTIES:
+:ID: org:01a2822d-4071-77b3-ac99-e45e7abcf88f
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+[[file:sharp.org][Prime-orbit theorem, explicit family and exact runs]] ·
+[[file:four.sha256][replay manifest]] · [[file:position.org][bounded literature comparison and DOI decision]].
+Terra proposed the depth-57 family, Sol the prime-orbit
+scope test. A fresh cold referee accepted the mathematics with
+minor clarifications. We specified the general order-ℓ lift
+and showed that all four positive branches can share the full
+label. The independent computation reproduced the 37 depth
+probes, all 24389 quartics and the rational cycle fixture.
+It does not evaluate the global arithmetic on a candidate.
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a2822d-4070-773d-8c16-ad8623055df8
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Settled: four is locally sharp even for a prescribed nonzero
+label. The coherent branch alone proves the prime-orbit bound,
+and its leading polynomial can be any depressed polynomial of
+the expected degree. The geometric polynomial has direct prior
+art. See position.org for the sources and scope. Hold release.
+Open: local sharpness says nothing about the existence of a
+global unit with nonzero label. Next construct a global test
+orbit by normalizing a known principal element and validate
+the sieve against it, retaining the signed divisor obstruction.
+The ordinary bound is still missing. No incidental lead arose.

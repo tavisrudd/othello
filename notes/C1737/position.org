@@ -1,0 +1,103 @@
+#+title: C1737 | Release decision and bounded comparison for reconstruction
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2822d-409b-740a-84b0-f9a98c03c5e1
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Zero sources read at full text. Three preprints read in part.
+Hold the DOI. The exact cyclic descent and the sharp local
+completion theorem make a coherent possible methods result,
+but the existing polynomial is a substantial precedent. The
+comparison here gives no negative priority verdict. The editorial
+decision does not depend on the absence of other predecessors.
+
+The current sym5-fano-selmer brief (notes/C1748/selmer-brief.org,
+lines 19–27, internal planning scope) explicitly excludes the
+29 upper bound, field search and height quotient. Keep this
+private until a certified global example demonstrates the
+method, preferably a nonzero projected unit label or rank gain.
+Reconsider an integrated revision if it advances the paper's
+main question. Reconsider a separate paper only if the general
+local theory and a worked application justify the different
+audience. No public novelty sentence, ledger change or release.
+
+* Positive overlap
+:PROPERTIES:
+:ID: org:01a2822d-409b-740a-84b0-f9a8f8173d50
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+1. Laurent, Mascarin and Telen, The Algebraic Boundary of Graph
+   Elliptopes, partial. arXiv:2605.02484v1, cached PDF text,
+   abstract and introduction excerpts, §3 equation (16),
+   Theorem 3.1 statement and opening proof, Definition 3.2,
+   Theorem 3.12 statement. Key arXiv:2605.02484,
+   SHA-256 04e6e59a10f04586b76b3bbc6c7a13d9f9466f54efddb92a6155d738ecbc89da.
+   https://arxiv.org/abs/2605.02484
+2. Mascarin and Telen, Lissajous Varieties, partial.
+   arXiv:2509.06844v2, cached PDF text, cycle polynomial
+   passage in §2, Proposition 2.6 statement and start of proof.
+   Key arXiv:2509.06844,
+   SHA-256 9f6a84cac266cfba89b9006b260ae6e2a98e0bc6c79d47ad70e5cd8aa66e033d.
+   https://arxiv.org/abs/2509.06844
+3. Mascarin, Intersections, Equations, and Singularities of
+   Lissajous Varieties, partial. arXiv:2611.15725v1, cached
+   PDF text, introductory roadmap excerpts, opening statements
+   of Theorems 4.3 and 5.3 (coordinate degree, root description
+   and singular-locus inclusions). Key arXiv:2611.15725,
+   SHA-256 53af0a51bcad1e69c2d8380d777a421bbf5c18e4d3b570331f6d587d0e01b9d8.
+   https://arxiv.org/abs/2611.15725
+
+My comparison: setting x_i=X_i/2 in (16) of source 1 gives
+the squared product in seven.org. Monicity fixes the normalization
+P(X)=2^32 Γ₇(X/2). Source 2 gives total degree 70 and source 1
+gives the chord resultant recursion. The diagonal shift calculation
+in seven.org checks that the special direction attains this
+degree. Do not lead with the polynomial, the degree, the basic
+root parametrization or the recursion. Source 3 also makes
+geometric assertions about special fibers worth reading fully
+before positioning the gradient argument. No inference about
+the publications from these preprint extracts.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a2822d-409b-740a-84b0-f9a7436dc2cb
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+Three web search batches. Screened the first 18, 20 and 14
+returned blocks respectively, including duplicates, by displayed
+title or first line for an explicit cycle/Lissajous polynomial
+or a cyclic norm-one unit reconstruction from conjugate traces.
+Promoted the three direct comparisons above. Exact queries by batch:
+#+begin_example
+cycle polynomial cosine hypersurface elliptope degree 2^(n-2) Sturmfels
+summation polynomials trace zero subgroup compression torus roots inversion product conjugates
+cyclic extension relative units norm one trace reconstruction gradient conjugates torus
+
+"Lissajous varieties" Mascarin Telen cosine singularities gradient
+"cycle polynomial" elliptope singular gradient norm traces cyclic extension "conjugates"
+
+"relative units" "half-trace" cyclic extensions trace norm torus reconstruction p-adic
+"norm-one torus" local field "trace" fibers ramified extension projection trace zero
+#+end_example
+This is a targeted comparison, with no citation-graph counts
+or claim of closure. All three targeted PDFs were reached.
+MathSciNet, zbMATH, Google Scholar and forward citation graphs
+NOT COVERED. Coverage of the arithmetic and local theorem is
+insufficient for any priority wording. Future audit should
+search specifically for projection of a norm-one torus by
+subtracting the relative trace, its local multiplicities and
+recovery of prescribed quadratic twists.
+
+* Bounded extraction
+:PROPERTIES:
+:ID: org:01a2822d-409b-740a-84b0-f9a62c1a1b3b
+:ADDED: [2026-12-16 Wed 21:05]
+:END:
+The invariant polynomial is background. Two adjacent questions
+were tested directly. The prescribed quadratic twist is recognized
+by the common gradient scale in seven.org. The true local fiber
+can attain four even with nonzero label in sharp.org. Both belong
+to C1737. No new task or paper allocated. The arithmetic target
+of C1737 was not pre-empted by the polynomial identity.

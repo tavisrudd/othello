@@ -69,6 +69,8 @@ For independent variables X_i (0≤i≤6) introduce formal roots
  \left(X_6-\prod_{i<6}r_i^{\epsilon_i}-
                  \prod_{i<6}r_i^{-\epsilon_i}\right).
 \]
+This is the known cycle polynomial in trace coordinates. See
+[[file:position.org][the comparison]] for the normalization, degree and resultant sources.
 These are 32 factors, each using an opposite pair of sign vectors.
 The product is in ℤ[X] by invariance under each inversion
 (use the recurrence for r^m+r^(−m) one variable at a time).

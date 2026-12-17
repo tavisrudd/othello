@@ -80,3 +80,7 @@ Keep the ordinary character bound separate.
 Next implement the local quartic and inverse-pair product test
 on controlled inputs. Still need an actual witness and the
 ordinary bound.
+
+[[file:sharp.org][Sharp local bound and sieve replay]] · [[file:position.org][DOI assessment]].
+Next validate against a global principal orbit with known
+label and track its signed divisor. This need not be a unit.
