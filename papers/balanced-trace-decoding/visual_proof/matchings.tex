@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={What Can Half the Vertices Tell Us?},
+\hypersetup{pdftitle={Recovering sign matrices from balanced fourth traces},
  pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Robust Recovery of Sign Matrices from Balanced Fourth Traces},pdflang={en-US}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -81,7 +81,7 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL PROOF / BALANCED TRACES}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}What can half the\\vertices tell us?\par}
+{\sizeat{36}{40}Recovering sign\\matrices from\\balanced fourth traces\par}
 \vspace{14pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{28pt}
@@ -107,7 +107,7 @@ contains both ends of the single negative edge.}
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in thirteen plates}
 
-\plate{1}{FOUR STEPS}{A fourth trace comes in steps of 32}
+\plate{1}{FOUR STEPS}{The fourth trace determines the number of aligned four-sets}
 {Let $S$ be symmetric on $n=2d$ labels, zero on the diagonal and $\pm1$ elsewhere. Each reading is $\tr(S[Y]^4)$ for $|Y|=d$.}
 \begin{panel}
 \sub{Count the walks with four vertices}{visual proof}
@@ -167,7 +167,7 @@ strictly below 16 preserves the count.
 \end{panel}
 \takeaway{We can read an integer from the trace. Only its parity will be needed.}
 
-\plate{2}{THE PARITY SIGNAL}{Why choose a half of size one modulo four?}
+\plate{2}{THE PARITY SIGNAL}{For $d\equiv 1\pmod 4$, the count reveals the parity of negative edges}
 {Write $S_{ij}=(-1)^{x_{ij}}$ off the diagonal. Work with bits from now on, so equal terms cancel in pairs.}
 \begin{panel}
 \sub{Make one star positive}{local argument}
@@ -222,7 +222,7 @@ The bit below therefore counts negative edges modulo two.
 \end{panel}
 \takeaway{For $d\equiv1\pmod4$, read $f(Y)=c(Y)+\binom d4=\sum_{\{i,j\}\subset Y}x_{ij}$ in $\F_2$.}
 
-\plate{3}{FOUR HALVES}{Change two choices and add the four answers}
+\plate{3}{FOUR HALVES}{Four balanced readings give one bilinear measurement}
 {A perfect matching splits the labels into $d$ pairs. Choose one endpoint per pair. The resulting set always has the required size.}
 \begin{panel}
 \sub{Keep the other three choices fixed}{exact example}
@@ -272,7 +272,7 @@ Thus $A=P^\top XP$ is symmetric with zero diagonal.
 \end{panel}
 \takeaway{A square of balanced readings gives a bilinear measurement independent of its starting corner.}
 
-\plate{4}{MATCHINGS ONE TO FOUR}{Tile the cross edges by adjacent rectangles}
+\plate{4}{MATCHINGS ONE TO FOUR}{Four matchings give every adjacent rectangle sum}
 {Split the $2d$ labels into ordered rows $a_1,\ldots,a_d$ and $b_1,\ldots,b_d$. Take $d\equiv1\pmod4$, $d\ge5$.}
 \begin{panel}
 \sub{Two choices of path edges per row}{visual proof}
@@ -319,7 +319,7 @@ In general these four matchings give all $(d-1)^2$ adjacent sums.
 \end{panel}
 \takeaway{Four matchings give every adjacent rectangle sum, even when the paths have thousands of edges.}
 
-\plate{5}{THE INVISIBLE DIFFERENCE}{What remains after all adjacent sums agree?}
+\plate{5}{THE INVISIBLE DIFFERENCE}{Switching removes the cross-block difference after four matchings}
 {Compare two signings with identical matching matrices $A$. From here through plate 6, $X$ and its cross block $C$ denote their bitwise difference.}
 \begin{panel}
 \sub{Cancel every interior entry}{visual proof}
@@ -372,7 +372,7 @@ every matching.
 \end{panel}
 \takeaway{The first four matchings let us assume the difference is entirely inside the two groups.}
 
-\plate{6}{MATCHINGS FIVE TO SEVEN}{One swap breaks the symmetry of a cycle}
+\plate{6}{MATCHINGS FIVE TO SEVEN}{Seven matching matrices determine the signs up to switching and reversal}
 {Use all pairs $a_i b_{\pi(i)}$. With the cross block cleared, zero restriction says $U_{ij}=V_{\pi(i)\pi(j)}$.}
 \begin{panel}
 \sub{Three ways to join the two rows}{visual proof}
@@ -431,7 +431,7 @@ $P^\top P=0$ for disjoint even pairs and $\one^\top P=0$.
 \end{panel}
 \takeaway{Exactly the switches and a global reversal are invisible to these seven matching matrices.}
 
-\plate{7}{CLEAN RECOVERY}{Seven matchings give a quadratic list}
+\plate{7}{CLEAN RECOVERY}{Seven matchings need only $O(n^2)$ clean readings}
 {We return to the unknown edge bits $X$. The half-size is $d\equiv1\pmod4$, $d\ge5$. Every query is chosen before seeing any reply.}
 \begin{panel}
 \sub{Solve for any representative}{visual proof}
@@ -479,7 +479,7 @@ we now protect the same quadratic order against arbitrary bad replies.
 \end{panel}
 \takeaway{To contain damage we need two things, redundant equations and fresh halves for each square.}
 
-\plate{8}{A BINARY CODE}{A spoiled symbol costs many bit errors}
+\plate{8}{A BINARY CODE}{The binary decoder corrects fewer than $N/64$ bit errors}
 {We need a binary linear encoder $G$ taking $d$ bits to $N=O(d)$ bits. Its decoder must recover from fewer than $N/64$ bit errors.}
 \begin{panel}
 \sub{Build a block for each field value}{local argument}
@@ -536,7 +536,7 @@ most $2^L$ words cost polynomial time in $d$.
 \end{panel}
 \takeaway{The same encoder can now protect the two directions of a square separately.}
 
-\plate{9}{TWO DIRECTIONS}{Give every coded entry its own four halves}
+\plate{9}{TWO DIRECTIONS}{Distinct halves limit each bad reply to one coded entry}
 {For each matching use all ordered pairs of rows $s^\top,t^\top$ of $G$ as directions. Plate 3 returns $s^\top A t$ at any base.}
 \begin{panel}
 \sub{Decode across, then down}{visual proof}
@@ -590,7 +590,7 @@ therefore suffices. All choices precede the answers.
 \end{panel}
 \takeaway{With fresh halves throughout the list, each arbitrary reply can damage at most one coded entry.}
 
-\plate{10}{THE ERROR BUDGET}{Let every bad answer hit one matching}
+\plate{10}{THE ERROR BUDGET}{The error budget holds even if one matching takes every bad reply}
 {Use distinct labelled halves. Outside the arbitrary errors, require absolute trace error strictly below 16 on each reading.}
 \begin{panel}
 \sub{A bound on the whole list}{visual proof}
