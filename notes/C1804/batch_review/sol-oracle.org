@@ -1,0 +1,116 @@
+#+title: C1804 | Three Reader pilots, independent acceptance oracle
+#+date: 2026-12-17
+
+Source-side directed check, before comparison with generated HTML.
+Line spans are one-based inclusive TeX lines. Use main.tex unless a
+different stem is given. In the tables p is the physical statement
+page in main.pdf. Compare the statement, proof jump and its end,
+including embedded content. A distributed argument may use several
+links. Guide numbers refer to printed plates. In all three PDFs
+the cover is physical page 1, so link plate j to page j+1.
+No proof ownership follows from proximity alone.
+
+* balanced-trace-decoding
+:PROPERTIES:
+:ID: org:01a2861b-9c79-746c-ad81-fe5a281a2f13
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+Input order after main: observable, clean, matchings, protection,
+checks, disclosure, trace-refs. The paper's matchings.tex differs
+from visual_proof/matchings.tex, which itself inputs basis, checks
+and extension at the end.
+
+| Key | Display | p | Statement | Argument |
+|-----+---------+---+-----------+----------|
+| thm:robust | Theorem 1.1 | 1 | main 52–61 | protection 3–68 plus code 70–122 |
+| thm:clean | Theorem 3.1 | 3 | clean 7–14 | clean 21–81 |
+| lem:seven | Lemma 4.1 | 4 | matchings 28–33 | matchings 35–74 |
+| thm:checks | Theorem 6.1 | 6 | checks 10–16 | checks 18–126 through “This proves” |
+| prop:vote | Proposition 6.2 | 8 | checks 136–141 | checks 143–156 |
+
+The robust and fixed-error arguments are unwrapped. Keep the
+small-size fallback in §5 and the binary-only lower bound in §6.
+After checks:126 the text discusses more trace information. The
+vote is separate. Section keys clean, matchings, protection, checks
+have prefix sec: and numbers 3–6. Equations (1),(2),(3) are
+eq:trace, eq:bit, eq:cube at observable:4,44 and matchings:17.
+
+Guide matchings.pdf, plates 1–2 trace and bit, 3 cube, 4–6
+seven-matchings lemma, 7 recovery via that lemma, 8 linear-length
+code, 9 fresh halves and 10 robust error budget. Plate 11 alone
+is the clean basis, 12 fixed t and 13 complete vote. Keep odd d
+in Lemma 4.1 distinct from d congruent to 1 mod 4 for trace
+recovery. Preserve strict error below 16 on honest readings and
+strict corrupted fraction below 1/(28·4096). The ten-vertex
+vote corrects nine errors. Clean D and code length N differ.
+
+* ordered-allocation-tests
+:PROPERTIES:
+:ID: org:01a2861b-9c79-746c-ad81-fe5932b3eab2
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+| Key | Display | p | Statement | Argument |
+|-----+---------+---+-----------+----------|
+| thm:precision | Theorem 1.1 | 2 | 93–110 | §§2–5, 189–483 |
+| thm:lists | Theorem 1.2 | 2 | 130–147 | prior bounds and §6, 492–569 |
+| lem:run | Lemma 3.1 | 4 | 253–260 | 261–267 |
+| lem:axes | Lemma 3.2 | 4 | 271–274 | 275–290 |
+| lem:row | Lemma 4.1 | 5 | 348–359 | 360–367 |
+| prop:columns | Proposition 6.1 | 7 | 506–510 | 511–535 |
+| prop:queries | Proposition 7.1 | 8 | 577–581 | 582–589 |
+| rem:scale | Remark 7.2 | 8 | 591–597 | none |
+
+Precision splits into fixed lower (§2), adaptive lower (§3),
+fixed upper (§4), adaptive upper (§5). Exclude the subsequent
+separation paragraph 485–490. Keep all five rows of the table
+inside Theorem 1.2. Prop 6.1 is only part of its proof. Section
+labels sec:fixed and sec:walk are 2 and 5. Equation suffixes of
+eq: are reading, witness, gap, offset, probe, decode in that
+order at 66,197,256,294,331,354. Gap and decode belong inside
+their lemma statements.
+
+Guide walk.pdf plates 1 and 2 show §5, diagonal and staircase,
+then the high option and the turn (437–483). Plate 3 links
+§2 and Theorem 1.1. Its square has q=n and four adaptive lists
+versus at least n/4 fixed. Lines 485–490 instead have q=2n,
+three versus at least n/8. Distinguish adaptive A and fixed D,
+and number of lists from prefix readings in §7.
+
+* edit-robust-summaries
+:PROPERTIES:
+:ID: org:01a2861b-9c79-746c-ad81-fe58658d6bb6
+:ADDED: [2026-12-17 Thu 15:24]
+:END:
+
+| Key | Display | p | Statement | Argument |
+|-----+---------+---+-----------+----------|
+| thm:sharp | Theorem 1.1 | 1 | 82–87 | 499–503 |
+| thm:one | Theorem 1.2 | 2 | 89–97 | 507–549 |
+| thm:scores | Theorem 1.3 | 2 | 111–118 | 258–346 including Lemma 3.1 |
+| thm:sharpscores | Theorem 1.4 | 2 | 130–138 | 632–653 |
+| prop:states | Proposition 2.1 | 3 | 195–200 | 205–249 |
+| lem:boxes | Lemma 3.1 | 4 | 287–293 | 295–314 |
+| prop:upper | Proposition 4.1 | 5 | 356–361 | 363–446 |
+| lem:lower | Lemma 4.2 | 7 | 453–457 | 459–497 |
+| thm:fixed | Theorem 6.1 | 8 | 557–562 | 564–591 |
+| lem:ck | Lemma 7.1 | 9 | 620–624 | 626–630 |
+
+Section suffixes of sec: in order are intro, states, order,
+sharp, one, fixed, few, questions. Section 4 sec:sharp and
+Theorem 1.1 thm:sharp are different destinations. Equation
+suffixes of eq: are first, weighted, super, gf at 211,401,462,530.
+Keep fig:hidden (72, Figure 1 p.1), fig:hook (390, Figure 2 p.6,
+inside the upper proof), tab:constants (612, Table 1 p.9,
+outside the fixed-k proof). Lines 202–203 define thinness
+between statement and proof. Theorem 1.3 has an unwrapped
+proof ending in explicit QED. Theorem 1.1 combines upper and
+lower after the latter's own proof. Do not swallow §8 questions.
+
+Guide grid-guide.pdf plates 1 states, 2 one predecessor and
+fixed-k extension, 3 band construction in §3, 4–5 upper path
+and estimate, 6 lower and sharp asymptotic, 7 general scores,
+8 few scores. Preserve natural logs versus base-two storage,
+the difference between fixed k and growing k, and the hypothesis
+S√(k+1)/R tending to zero for the sharp score asymptotic.
