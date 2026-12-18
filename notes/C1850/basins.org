@@ -1,0 +1,72 @@
+#+title: C1850 • Links to "The size of the sync basin" and "Basins with tentacles"
+#+date: 2026-12-18
+
+Asked by Tavis, looking for surprises. Unreviewed. Labels: PROVED (argument
+here), NUMERIC, HEURISTIC.
+
+* Sources
+- Wiley, Strogatz and Girvan, Chaos 16 (2006) 015103: not opened, known through
+  the papers below. Basins of q-twisted states on a ring scale like exp(−kq²).
+- Zhang and Strogatz, PRL 127 (2021) 194101, arXiv:2106.05709v3: first pages read.
+  Nearly all the volume of those basins is in tentacles.
+- Groisman, arXiv:2604.20541v2: opening and theorem list read. Proves the octopus
+  picture for the cycle, with k = 6/n, and calls itself the first rigorous instance.
+
+* 1. Structural balance is an exactly solvable octopus
+Setting: the flow of C1850 on the unit sphere of dimension N − 1, N = n(n−1)/2,
+with balanced attractors Z_s.
+
+PROVED, given the theorem of the note:
+1. Every basin has volume share exactly 2^{1−n}.
+2. No round cap about Z_s of angular radius φ lies in its basin unless
+   sin φ ≤ √(2/n). Let D flip node 1. A start with node 1 isolated is fixed by
+   switching with D, and so is its whole path. It cannot tend to Z_s, which D
+   moves. The nearest such point to Z_s is its normalized projection, at cosine
+   √((n−1)(n−2)/(n(n−1))) = √(1 − 2/n).
+3. A cap of radius φ < π/2 has share at most ½ sin^{N−1} φ. So the largest round
+   head holds at most a fraction 2^{n−2} (2/n)^{(N−1)/2} of the basin, which is
+   exp(−(n²/4) log(n/2) (1+o(1))).
+4. A uniform start is nearly at a right angle to every balanced state. The inner
+   product with each Z_s has variance 1/N, and a union bound over 2^{n−1} states
+   gives a maximum of at most (√(4 log 2)+o(1))/√n with high probability.
+
+| n  | bound on head share of basin | mean angle, start to attractor |
+|----+------------------------------+--------------------------------|
+| 5  | 4.1e-2                       | 54.8°                          |
+| 10 | 1.4e-14                      | 66.2°                          |
+| 20 | 5e-91                        | 73.4°                          |
+| 80 | not computed                 | 82.0°                          |
+NUMERIC, =checks/basin_head.py=, using the exact cap share.
+
+Why it matters: Zhang and Strogatz argue for octopus basins when attractors are
+few compared with exponential growth. Here there are exponentially many in n,
+though not in the dimension n²/2, and the conclusion is exact at every n.
+
+Observation: at n = 80 the mean cosine is about 1.245/√n. Rounding the leading
+eigenvector of a Gaussian matrix gives (4/π)/√n = 1.273/√n, and the best sign
+vector about 1.526/√n (recalled). LEAD: which does the flow track as n grows?
+
+* 2. O'Keeffe's trapped state has long thin arms, in only three variables
+Reduced energy in units s² = 1: E = τ(x²+y²) + z² + xyz, equal mobilities.
+HEURISTIC. From height z₀ > 0, x+y shrinks by e^{−z₀/2} and x−y grows by e^{z₀/2}
+while z relaxes. The map preserves area. So the cross-section of the basin
+keeps constant area, while being stretched and squeezed, until z₀ reaches about
+log(1/τ). The basin volume is then about 2 log(1/τ) times the core area.
+NUMERIC, =../C1849/checks/tentacle.py=. Cross-section over the core area:
+| τ    | z₀=2 | z₀=6 | z₀=10 | z₀=14 | effective arm length |
+|------+------+------+-------+-------+----------------------|
+| 1e-2 | 1.01 | 0.75 | 0.34  | 0.09  | 17.7                 |
+| 1e-3 | 1.01 | 0.92 | 0.59  | 0.22  | 22.4                 |
+| 1e-4 | 1.00 | 1.00 | 0.84  | 0.44  | 27.5                 |
+The length grows by 4.7 and 5.1 per decade of τ, against 4.6 predicted.
+Not tested on the full seven-cluster system or with its true mobilities.
+
+* 3. What does not transfer
+- Equal basins use switching symmetry. The ring has no symmetry between twisted
+  states of different |q|, so nothing here reproduces exp(−kq²).
+- No link found to sample skewness or the Fisher volume law.
+
+* 4. Next
+1. Add items 1 to 4 of section 1 to the balance note as a short section, after
+   review. Search first for earlier basin-shape results in balance models.
+2. Section 2: repeat in the full seven-cluster system, then prove the log law.
