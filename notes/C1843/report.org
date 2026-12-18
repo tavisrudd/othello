@@ -1,0 +1,151 @@
+#+title: C1843 • Information geometry and the portfolio • reconciled report
+#+date: 2026-12-18
+
+Supersedes the rankings in [[file:draft.org][draft.org]] and [[file:ejtt.org][ejtt.org]], which stay as records.
+Independent read: [[file:fable-review.org][Fable review]], [[file:fable-independent.org][its own list]] and [[file:fable-priority.org][priority findings]].
+The run record shows claude-fable-5-2 for that read, agent a00e11bd472f8fd19.
+The scope message named three claims of ejtt.org before Fable wrote its
+quantum section, so that section is not blind. Sections 1 and 2 below were
+finished after Fable's read and no one has reviewed them.
+
+Labels: PROVED (argument given, unreviewed), EXACT (modular or rational
+arithmetic over a finite range), NUMERIC (high precision), LEAD.
+
+* 1. New: skewness for quantum states
+Let G_β be √n Σx_i³/(Σx_i²)^{3/2} for centred x with weight ∏|x_i−x_j|^β. β = 0
+is sample skewness of n normal readings. β = 2 is the eigenvalue skewness of a
+random traceless Hermitian direction, which is the third-order asymmetry of
+quantum relative entropy at the maximally mixed state.
+
+** 1.1 n = 4, every β
+PROVED. Write x = (a+b+c, a−b−c, −a+b−c, −a−b+c). Then Σx_i³ = 24abc and the
+Vandermonde product is proportional to (a²−b²)(a²−c²)(b²−c²). Selberg's
+integral in the Laguerre form gives
+  E (G/G_max)^{2k} = (1/2)_k ((1+β)/2)_k / [ (5/6+β)_k (7/6+β)_k ].
+So G² is, up to scale, a product of two independent beta variables, and the
+density has a second-order equation for every β. β = 0 is McKay's case (1933).
+EXACT check at β = 0 and 2 for 61 moments.
+
+** 1.2 Even β stays in the classical system
+PROVED in outline. The Gaussian generating function is an n-fold product of
+one-variable integrals μ_a = ∫ x^a exp(sx³ − x²/2 + ux) dx. Integration by
+parts writes each μ_a through μ_0 and μ_1 with rational coefficients, an Airy
+system. For even β the weight is a polynomial, so the β law stays in the n-th
+symmetric power that governs β = 0. For β = 2 it is a Hankel determinant of
+the μ_a, as in the cubic random matrix model (Bleher and Deaño,
+arXiv:1011.6338). Fable reached the same structural prediction independently.
+
+EXACT for β = 0 and 2 (tested range, modulo a 61-bit prime). Both even-moment
+sequences have the same least recurrence width found: 1, 2, 2, 3 for
+n = 4, 5, 6, 7. The β = 2 moments are combinations, with rational function
+coefficients, of that many shifted β = 0 moments.
+
+** 1.3 Closed forms at zero
+Let d be the classical density of G at zero, known from =skewness-k3-five= and
+=skewness-k3=, and d₂ the β = 2 density at zero. Continuing the relation in 1.2
+to exponent −1 gives d₂ as a rational combination of d and E|G|. High-precision
+search then found E|G| itself.
+
+| n | classical mean absolute skewness | residual of relation | quantum density at zero |
+|---+----------------------------------+----------------------+-------------------------|
+| 5 | E abs(G) = 9d/20 + 4/(3π²d)      | below 10⁻¹³⁷         | d₂ = 71680/(8721 π² d)  |
+| 6 | E abs(G) = 67d/160 + 9/(64d)     | below 10⁻¹²⁴         | d₂ = A d + B/d          |
+
+Here A = −26064727076185571059/9499780463984640000 and
+B = 1009467841466686063/422212465065984000. NUMERIC, not proved. The rational
+relations for d₂ were reconstructed modulo four primes. Simulation agrees:
+β = 2 density of Σx³ at zero is 3.061 ± 0.010 against 3.072 at n = 5, and
+3.873 ± 0.011 against 3.867 at n = 6.
+
+At n = 5 the term in d cancels exactly, so classical and quantum central
+densities are reciprocal: d·d₂ = 71680/(8721π²).
+
+Proof route: both relations have the shape of a period relation of Legendre
+type on the complex multiplication K3 surfaces already used in the two papers.
+E|G| should be the quasi-period. Identify it there.
+
+* 2. New: the Fisher length law
+Fable found that the π in the binomial constant of =ordered-reconstruction= is
+the Fisher–Rao length of the Bernoulli family, and that our paper never says
+so. The path theorem extends this to one parameter.
+
+Claim. For m draws from a regular one-parameter exponential family on a
+compact interval of Fisher–Rao length L, the best worst-case overlap is
+asymptotic to 2√(log m)/(L√m).
+
+Argument (outline). The m-fold law is again an exponential family, so the path
+theorem applies. Its overlap is the minimum over paths of
+(1 + Σ adjacent overlaps)/(number of vertices). Adjacent overlaps at Fisher
+distance δ are 2Φ(−δ√m/2), up to relative error o(1) in the moderate deviation
+range. Convexity gives equal spacing. With z = δ√m/2 the minimum of
+2z/(L√m) + 2Φ(−z) sits at z ~ √(log m). To write out: uniformity of the normal
+approximation.
+
+NUMERIC on the family with values 0, 1, 3 and parameter in [−1,1]. Computed
+with equal Fisher spacing, which bounds the minimum over paths from above:
+| m     | computed overlap | Gaussian formula |
+|-------+------------------+------------------|
+| 100   | 0.19545          | 0.19580          |
+| 1000  | 0.08109          | 0.08110          |
+| 10000 | 0.03034          | 0.03033          |
+
+LEAD, from Fable: in d parameters, overlap ~ ω_d (d log m)^{d/2}/(V m^{d/2}) with
+V the Fisher–Rao volume. Gate: Torgersen (Ann. Statist. 9, 1981, 638–657)
+studies the same deficiency under replication. Its abstract covers
+exponential rates for finite parameter sets. The full text is unread.
+
+* 3. Other bridges after review
+1. Weighted skewness is the Amari–Chentsov cubic on Fisher-unit directions.
+   Correct. The identity is elementary. The value law, its singularities and
+   its inversion are our content. Fable adds the statistician's form: it is the
+   limit law of the first-order gap between Pearson's and the likelihood ratio
+   statistic.
+2. Chordal member of the A₅ pencil and Gaussian covariances. Correct. The
+   uniform law is classical, through Cartan's isoparametric cubic.
+3. Constant curvature. Now settled in the pencil s + tc: the squared deviation
+   of the commutator from a scalar fits (20/27)t⁴ + (10/3)t², a quartic by
+   degree. It vanishes for real t only at the Segre member, and the conference
+   cubic at t = ∞ also fails. Coefficients are from floating point.
+4. Box counts and Funk Voronoi diagrams. A fair dictionary, not a theorem. The
+   draft wrongly called unweighted sites normalized probability vectors. They
+   have constant Σ log p_i. Fable credits 3/8 to Agnarsson, Felsner and
+   Trotter (recalled, not opened).
+5. α-geodesic circumcentres. Correct, but a remark inside section 2.
+6. Quantum codes. Distance and k-uniformity as orders of agreement are
+   classical (Knill–Laflamme, Scott, Delsarte). The trade problem is linear
+   programming duality, which =transversal-leakage-cost= already uses. Retired.
+
+* 4. Priority and citations
+No confirmed pre-emption. In order of urgency:
+1. =attention-subset-cost= cites none of the attention coreset and streaming
+   papers: arXiv:2606.07205, 2605.05602, 2609.06327, and two 2025 papers named
+   by Fable. Its subject overlaps theirs, with a different cost model and
+   regime. Read the first two in full, then add a comparison.
+2. =ordered-reconstruction=: read Torgersen 1981.
+3. =radial-moment-inversion=: check Heinrich–Kahn (arXiv:1504.03506) and Wu–Yang.
+4. =transversal-leakage-cost= and =transversal-survival=: cite arXiv:2004.11893 and
+   arXiv:2005.11918 or record why not.
+5. =chordal-conference-reconstruction=: credit Cartan.
+Lawford (arXiv:2609.29976), close to the skewness papers, is already cited.
+
+* 5. Proposed order
+1. Citation repair for =attention-subset-cost=.
+2. Prove 1.3 and write the quantum skewness note, after an audit of random
+   matrix and skewness literature.
+3. Torgersen, then write out section 2.
+
+* 6. Mystery ledger
+- Settled: what survives at β = 2. The whole differential system does.
+- Settled: the only constant-curvature member of the pencil.
+- Open: why the d term cancels at n = 5 and not at n = 6.
+- Open: why π² appears at n = 5 but not at n = 6. Parity of the fibre dimension
+  is the natural suspect.
+- Open: β = 1. The weight is not a polynomial, so 1.2 does not apply.
+- Open: E|G| at n = 7.
+
+* 7. Replay
+From =checks/=, with python-flint, mpmath, gmpy2, numpy and scipy through uv:
+=beta_moments.py n S=, =beta_transfer.py=, =zero_relation.py=, =beta_mc.py=,
+=abs_moment.py=, =abs6_long.py= (writes =x6.txt=), =n5_identity.py=, =final_checks.py=.
+Ergodis was not used: these were quick power-series and integer-relation
+probes. A paper-facing version needs a proper certificate bundle.

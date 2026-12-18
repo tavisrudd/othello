@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1843
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked for a draft report, then a Fable pass for what we missed
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 14:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state STARTED → DONE [2026-12-18 Fri 14:56]
+  Note: Bridges reconciled with Fable read. New: beta=2 skewness closed forms (numeric), Fisher length law (outline). Attention citation gap.
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
@@ -38,11 +42,17 @@ refreshed snapshot, find bridges and imports between the portfolio and Nielsen's
 2026 survey, and watch for missed prior work. Complete when an independent Fable
 read has been reconciled with the draft in a final report.
 
-* TODO Information geometry bridges: review of the portfolio against Nielsen's programme
+* DONE Information geometry bridges: review of the portfolio against Nielsen's programme
 :PROPERTIES:
 :ID: org:01a28b0f-19be-718b-9563-038c96db7f81
 :ADDED: [2026-12-18 Fri 14:29]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 14:56] \\
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
 
-- [[file:draft.org][Draft report]], with numerical checks in =checks/=.
+- [[file:report.org][Reconciled report]]. Read this first.
+- [[file:draft.org][Draft report]] and [[file:ejtt.org][ej and tt pass]], with numerical checks in =checks/=.
 - [[file:fable-brief.org][Brief for the Fable read]], which writes =fable-*.org= here.

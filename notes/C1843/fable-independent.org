@@ -1,0 +1,302 @@
+#+title: C1843 • Fable independent list of bridges and imports (written before opening draft.org and ejtt.org)
+#+date: 2026-12-18
+
+Reader: Claude Fable 5.2 (model id claude-fable-5-2), sub-agent of the C1843 session.
+Written before opening =draft.org=, =ejtt.org= or the existing scripts in =checks/=.
+One caveat on independence: the coordinator's scope message named three headline
+claims of =ejtt.org= (a beta-ensemble family, total variation circumcentres on
+alpha-geodesics, distance as the order of the first separating moment tensor)
+before I wrote the quantum section. Items B3 and Q5 below touch those themes and
+are not blind.
+
+Status tags: [P] proved here by a short argument, [N] checked numerically by a
+script in =checks/=, [L] recalled from the literature and not opened, [C] conjecture
+or heuristic.
+
+Sources read: THREADS.md in full; ABSTRACTS.md (probability, statistics and
+approximation areas in full, the other areas as truncated abstracts); the
+snapshot's December 18 update; the three named papers' introductions and
+theorems; C1724 bayes, batches, skewness; C1726, C1728, C1729, C1732 reports
+(first sixty lines each); Nielsen's note, body text in full, reference list not read.
+
+* Top bridges
+
+** B1. The weighted-sphere cubic is the Amari–Chentsov tensor of the simplex
+- Object. In =weighted-sphere-moments= the sphere is {Σ w_i X_i = 0, Σ w_i X_i² = 1}
+  with metric Σ w_i dX_i², and T = Σ w_i X_i³. Put u_i = w_i X_i. Then Σ u_i = 0,
+  Σ u_i²/w_i = 1 and T = Σ u_i³/w_i². These are the Fisher metric and the
+  Amari–Chentsov cubic (skewness tensor, E[score³]) of the categorical family at
+  the point p = w. [P, one line; the formulas for g and T are textbook, L]
+- So the paper determines the law of the Amari–Chentsov cubic over a uniformly
+  random unit Fisher direction at an arbitrary point of the simplex: singular
+  support, the least differential order D − 2, recurrence width, and recovery
+  of p up to relabelling from the first n − 1 even moments. By Chentsov's theorem
+  (g, T) are the only invariants, so "the orthogonal invariants of (g, T) at one
+  point recover the point up to permutation, in quasi-linear time" is a statement
+  in information geometry. I do not know it in that literature. [C on novelty]
+- Critical points. The critical directions are the scores of the binary events A,
+  X = (1_A − p_A)/√(p_A(1−p_A)), and the critical value is the skewness of a
+  Bernoulli(p_A) variable, (1−2p)/√(p(1−p)). This is h(λ) of the paper with
+  λ = 1 − 2p. [N: =checks/fable-ac-cubic.py=, Lagrange residual 4e-14]
+- Tensor eigenvectors. The critical points are the eigenvectors of the symmetric
+  cubic tensor in the sense of Lim and Qi. The number of antipodal pairs is
+  2^(n−1) − 1, which is the Cartwright–Sturmfels count for a generic cubic in
+  n − 1 variables [L: Cartwright, Sturmfels, "The number of eigenvalues of a
+  tensor", 2013]. So the simplex cubic attains the generic count with every
+  eigenvector real, indexed by subsets, as for Robeva's orthogonally decomposable
+  tensors [L] restricted to a hyperplane. [N for the count at n = 5]
+- Second statistical reading. For multinomial counts O with expectations E,
+  √N Σ(O−E)³/E² / (X²)^{3/2} converges in law to the weighted-sphere law, and so
+  does 3√N (X² − G²)/(X²)^{3/2}, where X² is Pearson's statistic and G² the
+  likelihood ratio statistic. The law of T is therefore the first-order
+  disagreement between any two Cressie–Read power-divergence statistics, i.e.
+  between any two α-divergences, given the Pearson radius. [N: two-sample KS
+  p = 0.42 and 0.38 at n = 5, N = 4e6, 4e4 draws; control rejects]
+- What each side gains. Information geometry gains an exact distribution theory
+  for its cubic tensor. The paper gains a canonical reason for the statistic, a
+  second application (goodness-of-fit statistics), and a programme: the same
+  question for the cubic ∂³ψ of any exponential family.
+- First decisive test. Search the literature for the distribution or eigenvectors
+  of the Amari–Chentsov tensor on the Fisher sphere and for the X² − G² limit law
+  given X². If nothing, state the dictionary in the paper's introduction.
+
+** B2. The chordal cubics of the A₅ pencil are Cartan's isoparametric cubic
+- Map x in the sum-zero module to M(x) = Σ x_ω a_ω a_ωᵀ over the six icosahedral
+  axes. This is an isometry up to scale onto traceless symmetric 3×3 matrices,
+  tr M(x)² = (4/5)|x|², and tr M(x)³ = (2/25)(5s + 3√5 c). [N, exact to 1e-15:
+  =checks/fable-cartan.py=]. THREADS already says the chordal members are
+  5s ± 3√5 c and are "frame determinants".
+- det on traceless Sym₃(ℝ) is Cartan's isoparametric cubic on S⁴ (1938): it
+  satisfies |∇F|² = 9|y|⁴ and ΔF = 0. [P symbolically in the script; L for the
+  attribution: É. Cartan, Math. Z. 45 (1939); Münzner 1980]. No paper or clebsch
+  note in the repository contains the word "isoparametric" (bounded search of
+  papers/ and notes/clebsch).
+- Consequences that are immediate and, as far as I can see, unstated:
+  1. On the unit sphere the chordal cubic is exactly uniformly distributed on
+     its range. [N: KS p = 0.28 with 2e5 points; P from the eigenvalue angle:
+     F = cos 3φ with weight |sin 3φ|^β dφ, β = 1]. The Segre cubic on the same
+     sphere has the corner at zero and the K3 period. So the A₅ pencil joins a
+     flat density to the six-observation skewness density.
+  2. Its level sets on S⁴ are the homogeneous isoparametric hypersurfaces
+     SO(3)/(ℤ₂×ℤ₂) and the two focal sets are Veronese surfaces.
+  3. The same cubic is the Amari–Chentsov cubic tr H³ of the centred trivariate
+     Gaussian family at Σ = I on volume-preserving directions [L: Skovgaard 1984
+     for the Gaussian tensor]. With B1: the Segre cubic is the skewness tensor of
+     a fair six-sided die and the chordal cubic that of a trivariate Gaussian,
+     and the two Fisher spheres are identified by the six equiangular lines.
+  4. Cartan's cubic exists over ℝ, ℂ, ℍ, 𝕆 (spheres S⁴, S⁷, S¹³, S²⁵), the norm
+     cubics of the Jordan algebras of 3×3 Hermitian matrices. The eigenvalue
+     skewness √6 Σλ³ then has law Beta((β+1)/2, (β+1)/2) on [−1, 1] for
+     β = 1, 2, 4, 8, and β = 0 is the arcsine law of sample skewness at n = 3.
+     [N at β = 2, KS p = 0.58]. At n = 3 a "beta-ensemble family" is therefore
+     classical and elementary.
+- What each side gains. The Clebsch series gains an identification with a
+  classical object and its literature (isoparametric hypersurfaces, Jordan
+  algebras, the Hsiang–Lawson cones). The skewness series gains an exactly
+  solvable member in the same pencil. I see no new theorem for information
+  geometry here.
+- First decisive test. Compute the density of s + t c on S⁴ along the pencil,
+  starting from the order of its differential equation as a function of t. The
+  prediction is a drop to order one at the two chordal members and nowhere else.
+  Also check whether the logical cubic of =clebsch-cubic-phase= over 𝔽₁₁ is
+  det on traceless Sym₃(𝔽₁₁), which would make its symmetry group SO₃(𝔽₁₁).
+
+** B3. One Fisher–Rao volume in three "information radius" problems
+- =ordered-reconstruction= computes the total variation circumradius of a family
+  (minimise over q the worst TV(P_t, q)). Nielsen's programme treats smallest
+  enclosing balls in information spaces; the Kullback–Leibler circumradius is
+  channel capacity (Gallager, Ryabko; Csiszár's information radius) with
+  Clarke–Barron asymptotics (d/2) log(m/2πe) + log ∫√det I [L]. The max-divergence
+  (order ∞) radius is Shtarkov's sum, (d/2) log(m/2π) + log ∫√det I [L: Rissanen
+  1996], and is the zero-error known-law case of =private-multisampling=.
+- Observation. The paper's binomial constant, best overlap ~ 2√(log m)/(π√m),
+  has π = ∫₀¹ dp/√(p(1−p)), the Fisher–Rao length of the Bernoulli family. The
+  Jeffreys (arcsine) mixture attains the leading term: its overlap is
+  ≈ q·(window) with q = 1/(πm√(pq)) and window 2√(mpq log m). [N:
+  =checks/fable-tv-rao.py=; the no-fit refined formula 2x/(π√m) + 2Φ(−x),
+  x² = log(πm/2), matches the computed minimum overlap to four digits for
+  m = 10³..10⁶; ratio to the leading term 1.16, 1.12, 1.10, 1.08, consistent
+  with a log log correction]
+- Conjecture (TV analogue of Clarke–Barron). For a regular d-parameter family
+  with m independent observations and compact parameter set of Fisher–Rao
+  volume V, the best worst-case overlap is asymptotic to
+  ω_d (d log m)^{d/2} / (V m^{d/2}), ω_d the volume of the unit d-ball. [C]
+  - Upper bound on overlap, sketch: average the overlap against the Jeffreys
+    prior; G(a, b) = ∫ min(a g(θ), b/V) dθ is concave and 1-homogeneous, hence
+    superadditive, so the average is at most G(1,1). [P given local asymptotic
+    normality with uniform control, which is the real work]
+  - A family-free lower bound on the radius: for any k laws,
+    Σ_j overlap(P_j, q) ≤ 1 + k − |∪H_j|, since at each x at most one term needs
+    q. So R ≥ (|∪H| − 1)/k without the paper's order condition; the order
+    condition is what turns |∪H| into the path sum and makes it tight. [P]
+  - Poisson(mθ), θ in [1/2, 2]: interior overlap of the Jeffreys mixture matches
+    the refined formula with L = 2(√b − √a) to four digits at m = 10⁴. [N] At a
+    finite endpoint the Jeffreys mixture has half the overlap, so the optimal
+    centre adds boundary mass of lower order.
+- What each side gains. The paper gains a coordinate-free reading of its
+  constant and a d-dimensional conjecture; information geometry gains a third
+  member of the radius family, with √log m in place of log m.
+- First decisive test. Prove the d = 1 statement for one-parameter exponential
+  families on a compact interval using the paper's path theorem (they satisfy
+  the order condition when the likelihood ratio is monotone, to be checked) and
+  check d = 2 on the trinomial by linear programming at small m.
+- Priority risk is high: "universal" approximation in total variation is an old
+  topic. See fable-priority.org.
+
+** B4. Singular models: radial moment inversion and noise selection
+- =radial-moment-inversion= has minimax rate N^{−1/(2(n+3))}. This is the
+  shape of the finite-mixture rates of Heinrich and Kahn (Ann. Statist. 2018)
+  and Wu and Yang (Ann. Statist. 2020): rate N^{−1/(2k)} where k is the first
+  moment order that separates. [L] The paper cites neither (bounded grep).
+  Whether its theorem follows from theirs is the test: near zero step lengths
+  the model is a Gaussian location-free mixture in the squared radius.
+- In information geometry the same phenomenon is the degenerate Fisher metric of
+  Nielsen's "lightlike neuromanifolds" and Watanabe's real log canonical
+  threshold. For =conference-noise-metastability= ("noise chooses six states"),
+  selection among equal minima by basin flatness is the statement that the
+  minimum with the smallest threshold wins as temperature tends to zero. [C]
+  Test: compute the threshold and multiplicity at the six binary states and on
+  the arcs; compare with the paper's selection exponent.
+
+** B5. Softmax attention is the mean map of an exponential family
+- Attention with keys k_j, masses m_j, values v_j at query x is E_{μ_x}[v],
+  where μ_x is the exponential tilt of Σ m_j δ_{k_j}. With values equal to keys
+  it is ∇F(x), F = log Σ m_j e^{⟨x,k_j⟩}, the map from natural to expectation
+  coordinates. [P, classical]
+- The offline cost dR versus streaming (d+1)R is ratio versus numerator and
+  denominator: normalised family (cumulant F) versus unnormalised measure
+  (partition function Z), which Nielsen treats as two Bregman geometries. The
+  ratio is a point of a projectivised cone, for which the Hilbert metric is the
+  natural error measure. [C: interpretive; I do not see a theorem]
+- Import worth trying: state the theorem in the Hilbert projective metric of
+  the weight simplex, where Birkhoff contraction gives composition over layers.
+
+** B6. Smaller items
+- =phasor-moments=: the moment of order j is Σ_k Mult(k; j, p)², the collision
+  probability (order-2 Rényi entropy) of the multinomial. With lengths
+  √(p_i q_i) it is the inner product of two multinomial count laws, so the
+  algorithm computes Cauchy–Schwarz divergences and probability product kernels
+  (Jebara, Kondor, Howard 2004 [L]) between bag-of-counts laws in quasi-linear
+  time. [P for the identity; novelty of the use unknown]
+- =edit-robust-summaries=: k-thin sets are k-skybands; the paper says so once.
+  Nielsen's thesis work on maximal layers is the adaptive-algorithm side. The
+  EHVI notes (C1724, C1729, C1732) count local upper bounds; the tropical
+  reading (Joswig and Loho, "Monomial tropical cones for multicriteria
+  optimization", 2020 [L]) and the Hilbert simplex metric, which is the tropical
+  projective metric, join this to Nielsen's Hilbert-geometry section. [L, C]
+- C1726 (anisotropic contrasts from one skewness law): the angular density
+  f(u) is the projected normal (angular Gaussian) family of directional
+  statistics [L: Mardia and Jupp; Wang and Gelfand 2013]. A citation, not a threat.
+- =limited-independence-leakage=: k-wise independent laws with given marginals
+  form a mixture-flat family whose entropy maximiser is the product law; the
+  bound is a statement about the worst point of that flat (Amari's hierarchy of
+  interactions, 2001 [L]). Interpretive.
+- =skewness-peaks=: biasing by G^{2m} is motion along an exponential arc
+  (Nielsen's likelihood ratio exponential family); the two peaks are a
+  first-order phase transition of its cumulant function. Interpretive.
+- =channel-information-profiles=: contraction coefficients are the classical
+  information-geometric monotonicity invariants; for operator-convex f they all
+  equal the χ² coefficient [L: Raginsky 2016], so one can ask for the profile
+  polytope of other f-informations and of the Birkhoff contraction ratio. [C]
+- Rejected: Kuramoto on the Poincaré disk (Watanabe–Strogatz reduction) needs
+  identical all-to-all coupling and does not apply to conference coupling.
+- Speculative: Hessian metrics −∂² log f of cubic forms (Totaro 2004, Wilson)
+  along the A₅ pencil. No test proposed until B2 is absorbed.
+
+* Quantum section (added on the coordinator's scope message, before opening ejtt.org)
+
+** Q1. Leakage and survival against the metrological approximate Eastin–Knill bounds
+- =transversal-leakage-cost= (mean leakage ~ πd/L for a sum of one-site
+  generators of half-width L on a distance-d code) and =transversal-survival=
+  are quantitative Eastin–Knill statements. The quantum Fisher information of
+  the path generated by H is 4 Var(H), a monotone (Petz) metric; Kubica and
+  Demkowicz-Dobrzański (arXiv:2004.11893) and Zhou, Liu, Jiang
+  (arXiv:2005.11918) bound code inaccuracy for covariant codes by exactly such
+  quantities. =transversal-survival= cites Kubica and Zhou;
+  =transversal-leakage-cost= has "Zhou" only (bounded grep).
+- Bridge to test: the Knill–Laflamme conditions give P H^j P ∝ P for j < d, so
+  the two logical spectral measures of H agree in d − 1 moments on [−L, L] and
+  the leakage problem is an extremal moment problem; the covariant-code bounds
+  are its d = 2, small-angle end. Decisive test: put the paper's model in the
+  notation of 2005.11918 and compare scaling in d and L. If theirs gives d/L
+  with a worse constant, cite as overlap; if it gives π, the theorem is theirs.
+- The speed-limit reading (Mandelstam–Tamm in Fubini–Study length) explains a π
+  but I have not derived πd/L from it. [C]
+
+** Q2. AME states, k-uniformity and the moment map
+- A state is k-uniform when its k-body marginals are maximally mixed, i.e. it is
+  a zero of the moment map of the local unitary group on k-subsets; by
+  Kempf–Ness these are the minimal vectors of the local SL orbits (Klyachko;
+  Gour and Wallach; =ame_lu= cites Kempf and Wallach, so the paper knows this).
+  The uniform gap of =ame_lu= says stabilizer AME orbits are uniformly isolated
+  in Fubini–Study distance on that zero set. Import: ask the same for the Bures
+  distance between the families of reduced states, which is the monotone-metric
+  version and may extend to mixed inputs. [C]
+- k-uniform ⇔ pure code of distance k + 1 (Scott 2004 [L], cited by =ame_lu=),
+  and classically dual distance ⇔ strength of an orthogonal array ⇔ vanishing
+  Fourier coefficients up to that weight (Delsarte 1973 [L]). Any statement that
+  "distance is the order of the first non-vanishing moment or cumulant" is this
+  classical fact; quantum weight enumerators (Shor–Laflamme, Rains) are the
+  moment sequence.
+
+** Q3. =limited-independence-leakage= as the classical shadow of Q2
+- The expectation of a product operator in a code state is E ∏ X_i under a
+  (d−1)-wise independent law; the ⌊k/2⌋ power is the order to which cumulants
+  are forced to vanish. In information-geometric terms the hierarchy is Amari's
+  orthogonal decomposition by interaction order. The quantum analogue is the
+  hierarchy of irreducible k-body correlations (Linden, Popescu, Wootters 2002;
+  Zhou 2008 [L]). Possible import: a sharp ⌊k/2⌋ law for quantum k-uniform
+  states with non-product test operators.
+
+** Q4. =clebsch-cubic-phase=: the logical cubic as a third moment tensor
+- A strength-two trade is a signed measure with vanishing first and second
+  moment tensors; the logical cubic is its third moment tensor. On the
+  five-dimensional constituent it is a chordal member, hence by B2 Cartan's
+  cubic over 𝔽₁₁, det on traceless Sym₃. Test as in B2. If it holds the gate is
+  a "determinant phase" with orthogonal symmetry, and its magic may be
+  computable from Gauss sums of a cubic norm form.
+- Resource theory: relative entropy of magic is a Kullback–Leibler projection
+  onto the stabilizer polytope, and mana is an ℓ₁ quantity on the discrete
+  Wigner simplex. The paper cites Bravyi; I did not check what it computes.
+
+** Q5. Quantum cubic tensor and a beta family (not blind, see caveat)
+- At the maximally mixed state every Petz monotone metric is the same multiple
+  of tr H² and the third-order term of every quantum f-divergence is a multiple
+  of tr H³ [L: Petz; Lesniewski and Ruskai 1999]. So the unit sphere of
+  traceless Hermitian matrices with cubic tr H³ is the quantum analogue of B1 at
+  the uniform point, and its law under the unitarily invariant measure is the
+  skewness of eigenvalues with Vandermonde weight β = 2. β = 1 is the centred
+  Gaussian family at Σ = I, β = 0 is ordinary sample skewness. At matrix size 3
+  this is the Beta law of B2 and is classical. For size n ≥ 4 the law of
+  Σλ³ under |Δ(λ)|^β on the sphere is a Selberg-type integral family; the
+  moments are classical (Aomoto, Kadell; Jack polynomial averages [L]) but
+  I do not know a treatment of its singularities or differential order. Away
+  from the maximally mixed state the quantum cubic depends on the operator
+  monotone function, so a "quantum weighted-sphere" theorem needs a choice.
+
+** Q6. Smaller quantum items
+- =local-circuit-traversal= sharpens the traversal lemma (Gharibian and Sikora;
+  Gosset, Mehta, Vidick), which the paper cites. Geometrically it is a lower
+  bound on an occupation-time integral, not a length; the Bures-angle triangle
+  inequality gives bounds in amplitudes, so the natural comparison is whether
+  the sharp ℓ₁ statement implies or is implied by the angle statement. [C]
+- =ame-verification=: "two allocations suffice" is Carathéodory on a
+  one-constraint Neyman–Pearson problem. Import: quantum Chernoff and Hoeffding
+  exponents for the many-copy version; Chernoff information is where Nielsen's
+  bisector construction lives.
+- =css-local-equivalence=: prior work to check is Sarvepalli and Raussendorf
+  (Phys. Rev. A 82, 022304, 2010), whose abstract I recall as addressing local
+  unitary versus local Clifford equivalence for CSS states [L, not opened here;
+  see fable-priority.org]. The paper cites Van den Nest and Rains but not
+  Sarvepalli (bounded grep).
+
+* What information geometry could export to us (ranked)
+1. Chentsov invariance as a selection principle: ask of every cubic or quartic
+   statistic in the skewness series which invariant tensor it is (B1, B2).
+2. Information radius and capacity theory as the frame for
+   =ordered-reconstruction= and =private-multisampling= (B3).
+3. Singular-model asymptotics for the non-regular rates and for noise
+   selection (B4).
+4. Hilbert and Birkhoff projective metrics for ratio-type errors (B5).
+5. Monotone metrics and quantum Fisher information as the common language of
+   the transversal-gate papers and the covariant-code literature (Q1).

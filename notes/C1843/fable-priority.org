@@ -1,0 +1,162 @@
+#+title: C1843 • Fable priority and citation watch
+#+date: 2026-12-18
+
+Reader: Claude Fable 5.2 (claude-fable-5-2). Searches were run on 2026-12-18
+with generic queries (no author or project names). "Read" below states exactly
+what was opened. Sources dated after mid-2026 are known to me only through
+these fetches. Nothing here is a confirmed pre-emption of a theorem. Classes:
+PRE-EMPTS, OVERLAPS, CITATION (missing citation only), CLEARED (already handled).
+
+* Ranked findings
+
+| # | Our paper                    | Class                | Prior source                                                        |
+|---+------------------------------+----------------------+---------------------------------------------------------------------|
+| 1 | attention-subset-cost        | OVERLAPS + CITATION  | arXiv:2606.07205, 2605.05602, 2609.06327, and two 2025 papers       |
+| 2 | ordered-reconstruction       | UNRESOLVED, read it  | Torgersen, Ann. Statist. 9 (1981) 638–657                           |
+| 3 | transversal-leakage-cost     | CITATION             | arXiv:2004.11893, arXiv:2005.11918                                  |
+| 4 | radial-moment-inversion      | CITATION, maybe more | Heinrich–Kahn 2018; Wu–Yang 2020                                    |
+| 5 | chordal-conference-reconstr. | CITATION             | Cartan 1939; Tape and Tape 2015                                     |
+| 6 | ejtt.org section 4.2 lead    | OVERLAPS (classical) | Bogdanov–Ishai–Viola–Williamson 2016; Delsarte 1973; Scott 2004     |
+| 7 | css-local-equivalence        | CLEARED              | arXiv:2612.11944 (already cited as the qubit case)                  |
+| 8 | weighted-sphere-moments      | none found, thin     | one search on the Amari–Chentsov tensor on the sphere               |
+
+* 1. attention-subset-cost
+- Our claim: sharp asymptotic support counts min(N, dR) offline and
+  min(N, (d+1)R) streaming, R = (L/log L)^h/h!, L = log(1/ε), for reweighted
+  subsets of original key–value pairs, uniformly over a ball of queries, at
+  fixed dimensions as ε → 0. The paper has three references (Bayer–Teichmann,
+  He–Yu, WildCat).
+- Prior work found, none cited:
+  1. Chen, Feng, Indyk, Kapralov, Kochetkova, Prokhorov, "Towards Tight Bounds
+     for Streaming Attention", https://arxiv.org/abs/2606.07205 (5 June 2026).
+     Read: abstract, and a machine summary of the first 100k characters of the
+     HTML (theorems 2.1, 2.2, overview). Model: space of an arbitrary summary (a
+     linear sketch of low-degree moments plus a weighted key coreset), keys and
+     queries of norm at most r, dimension at least log n. Bounds polynomial in
+     1/ε. The overview counts Greengard–Rokhlin moments, C(d+t, t) with
+     t ≈ log(1/ε)/log d. That is the same counting idea as our R, in a regime
+     (d ≥ log n) disjoint from ours (fixed h). It also names Haris et al.
+     (COLT 2025) and Kochetkova et al. (NeurIPS 2025) as earlier streaming
+     attention bounds; I did not open those two.
+  2. Liberty, Andoni, Kleiner, "Nearly Optimal Attention Coresets",
+     https://arxiv.org/abs/2605.05602 (7 May 2026). Read: abstract only.
+     Unweighted subsets of original pairs, uniform over queries of norm ≤ ρ,
+     size Θ(√d e^ρ/ε) up to e^{o(ρ)}. Same output contract as ours except for
+     reweighting; the 1/ε versus polylog(1/ε) contrast is the point a referee
+     will ask us to explain.
+  3. Cohen, https://arxiv.org/abs/2609.06327 (the draft's item). Read: abstract.
+- Verdict. No pre-emption: nobody states sharp constants, the d versus d+1
+  separation, or the fixed-dimension reweighted regime. But the title's
+  "Streaming Softmax Attention" now names an active line with a different cost
+  model (bits of an arbitrary sketch versus eligible original pairs). The paper
+  must cite all five and say in the introduction how its model differs. This is
+  the most exposed paper I touched.
+
+* 2. ordered-reconstruction
+- Our claim: exact path formula for min_q sup_t TV(P_t, q) under the
+  quasi-concavity order condition; binomial overlap ~ 2√(log m)/(π√m).
+- Torgersen, "Measures of information based on comparison with total
+  information and with total ignorance", Ann. Statist. 9 (1981) 638–657,
+  https://doi.org/10.1214/aos/1176345468. Not read: Project Euclid returned an
+  empty page. The search summary says it studies exactly the deficiency of the
+  totally uninformative experiment relative to E, which for unrestricted
+  decision spaces is our radius, "and their behaviour under replications".
+  The paper cites Raginsky (ISIT 2011) for the deficiency link but not
+  Torgersen. Whether Torgersen has the binomial rate or a path-type formula is
+  unknown. Read this before any extension (draft 2.4, ejtt section 2, and my
+  Fisher–Rao volume conjecture) is written up.
+- One search for a total variation analogue of Clarke–Barron (Jeffreys prior,
+  √(log n/n), Chebyshev centre) found nothing. That is thin; the draft's own
+  search was also one query.
+
+* 3. transversal-leakage-cost and transversal-survival
+- Kubica and Demkowicz-Dobrzański, https://arxiv.org/abs/2004.11893 (PRL 126,
+  150503). Read: abstract via search summary. Zhou, Liu, Jiang,
+  https://arxiv.org/abs/2005.11918. Read: abstract. Both bound the recovery
+  infidelity of exactly covariant, approximately correcting codes by quantum
+  Fisher information. Our papers take the opposite corner: exact codes of
+  distance d whose one-site-generated path leaves the code space. Both our
+  papers already cite Liu and Zhou, arXiv:2111.06355, which treats the
+  trade-off between the two corners and is the nearest work (confirmed by grep;
+  =transversal-leakage-cost= uses its distance-three example). Neither cites
+  2004.11893 or 2005.11918. Class: citation only, on abstract-level reading. I
+  did not check whether Liu–Zhou's bounds, specialised to exact codes, give a
+  d/L law; that comparison is the real test and belongs to the paper's card.
+- Also seen: Alexander, "A new approximate Eastin–Knill theorem",
+  https://arxiv.org/abs/2505.00427. Read: abstract. Single-shot min-entropy
+  condition; no distance or leakage. Optional citation.
+
+* 4. radial-moment-inversion
+- Our claim: minimax error N^{−1/(2(n+3))} near zero, with n + 3 moments
+  necessary and sufficient.
+- Heinrich and Kahn, Ann. Statist. 46 (2018) 2844–2870,
+  https://arxiv.org/abs/1504.03506: local minimax rate n^{−1/(4(m−m₀)+2)} for
+  finite mixtures. Read: search summary only. Wu and Yang, Ann. Statist. 48
+  (2020), denoised method of moments: recalled, not opened. Same mechanism
+  (rate set by the first moment order that separates). The paper cites neither
+  (grep for the names). Class: citation; possibly overlap if our model near
+  zero reduces to a Gaussian mixture in the squared radius, which I did not
+  check.
+
+* 5. chordal-conference-reconstruction (and draft 2.2, ejtt section 1)
+- det on traceless Sym₃ is Cartan's isoparametric cubic (É. Cartan, Math. Z. 45
+  (1939) 335–367; recalled, not opened). No file under papers/ or
+  notes/clebsch contains "isoparametric". The uniform law of the normalised
+  cubic on S⁴ is the isoparametric volume formula with multiplicity one, and in
+  seismology it is the uniform lune-longitude coordinate of Tape and Tape,
+  "A uniform parametrization of moment tensors", Geophys. J. Int. 202 (2015),
+  https://doi.org/10.1093/gji/ggv262 (search summary only; the exact
+  deviatoric statement was not confirmed from the text). In plasticity the same
+  quantity is the Lode parameter. So "uniform at the Gaussian end" and the
+  n = 3 Beta family are classical; cite, do not claim.
+
+* 6. ejtt.org section 4
+- "Distance d ⇔ agreement of the first d − 1 moments of every sum of one-site
+  operators" is the Knill–Laflamme condition; "k-uniform ⇔ pure distance k+1"
+  is Scott, Phys. Rev. A 69, 052330 (2004), which =ame_lu= cites; the classical
+  form is Delsarte's dual distance and orthogonal arrays (1973). All recalled.
+- The proposed "trade extremal problem" is, by linear programming duality,
+  best polynomial approximation: Bogdanov, Ishai, Viola, Williamson, "Bounded
+  indistinguishability and the complexity of recovering secrets" (CRYPTO 2016,
+  https://eccc.weizmann.ac.il/report/2015/182/), search summary read. Expect
+  κ_r of =transversal-leakage-cost= to be this dual value.
+
+* 7. css-local-equivalence
+- Wang, https://arxiv.org/abs/2612.11944 (7 December 2026) proves that
+  LU-equivalent qubit CSS codes are local Clifford equivalent. Read: abstract
+  and a machine summary of the first 100k characters of the HTML (Theorem II.1,
+  qubits only, projector-purification proof). Our paper (deposit 15 December)
+  cites it as the qubit case and says it uses his projector reduction. Cleared.
+  Our abstract does not say that the qubit case is Wang's; a referee may want
+  that in the abstract or first paragraph.
+- Sarvepalli and Raussendorf, https://arxiv.org/abs/0911.1571: surface-code and
+  cluster-state classes admit no LU–LC counterexample. Search summary only.
+  Not cited by our paper; optional.
+
+* 8. weighted-sphere-moments
+- Our claim (draft 2.1 reading): the law of the Amari–Chentsov cubic on the
+  Fisher sphere of the simplex. One search found no such study. Related and
+  worth citing if the dictionary is written up: Cartwright and Sturmfels, "The
+  number of eigenvalues of a tensor" (Linear Algebra Appl. 2013, recalled);
+  Kozhasov, "On fully real eigenconfigurations of tensors",
+  https://arxiv.org/abs/1707.04005 (title and snippet only). The paper's
+  critical points are a fully real eigenconfiguration attaining the generic
+  count. For C1726, cite the projected normal family (recalled).
+
+* Draft section 5, checked
+1. Cohen: confirmed as a missing citation, but the list is too short; see 1.
+2. EHVI counts against Boissonnat et al. and Comăneci–Joswig
+   (https://arxiv.org/abs/2206.09163, Algebr. Comb. 6 (2023); abstract-level):
+   neither was opened by me. The leading constant 3/8 in four objectives is
+   already Agnarsson–Felsner–Trotter (1999, recalled); only the exact formula
+   is ours, as C1732 itself says.
+3. Holonomic gradient method: =weighted-sphere-moments= already cites
+   Marumo–Oaku–Takemura, which is that school. Low priority.
+4. Cartan: agreed, see 5 above.
+5. Total variation centres: see 2 above. Torgersen is the paper to read.
+
+* Not searched
+The algebraic-geometry, arithmetic, finite-geometry and Kuramoto papers; the
+k-skyband counting literature for =edit-robust-summaries=; the phasor papers;
+=ame-verification=, =local-circuit-traversal=, =limited-independence-leakage=,
+=clebsch-cubic-phase= and =ame_lu= beyond a grep of who they cite.

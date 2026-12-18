@@ -1,0 +1,199 @@
+#+title: C1843 • Fable review of draft.org and ejtt.org
+#+date: 2026-12-18
+
+Reader: Claude Fable 5.2 (claude-fable-5-2), fresh context. My own list was
+saved first as [[file:fable-independent.org][fable-independent.org]]; priority findings are in
+[[file:fable-priority.org][fable-priority.org]]. Tags: [P] proved here, [N] numerical (scripts
+=checks/fable-*.py=), [L] recalled literature, [C] conjecture.
+
+* Verdict in five lines
+1. Draft 2.1 and 2.2 are correct. I found both independently, with the same
+   constants. The dictionary is elementary; only the value-distribution
+   theorems are ours. 2.2's uniform law and the n = 3 family are classical.
+2. Draft 2.4 and ejtt section 2 are correct and nearly content-free: they are
+   one-line corollaries of the paper's hypothesis. The information geometry in
+   =ordered-reconstruction= is elsewhere: its constant π is a Fisher–Rao
+   length. Both documents missed this.
+3. ejtt section 4 is classical coding theory in new words.
+4. The largest practical risk is not in either document's ranking:
+   =attention-subset-cost= omits a 2025–2026 literature on attention coresets
+   and streaming attention.
+5. Draft 2.3 is a fair dictionary with one misattributed constant and one
+   wrong identification of "unweighted".
+
+* What the drafts missed
+
+** M1. The Fisher–Rao volume governs the total variation centre
+Details in fable-independent.org B3.
+- The binomial theorem's π is ∫₀¹ dp/√(p(1−p)). The Jeffreys mixture attains
+  the leading overlap 2√(log m)/(π√m). [N: a no-fit formula matches the
+  computed overlap to four digits for m = 10³ to 10⁶; Poisson with
+  L = 2(√b − √a) likewise at m = 10⁴]
+- Conjecture: best overlap ~ ω_d (d log m)^{d/2}/(V m^{d/2}) for a regular
+  d-parameter family of Fisher–Rao volume V. The averaging upper bound is a
+  superadditivity argument [P modulo uniform local asymptotic normality]. The
+  inequality R ≥ (|∪H_j| − 1)/k holds for any k laws with no order condition
+  [P], so the paper's lower-bound mechanism is general and only its tightness
+  uses the order.
+- This puts =ordered-reconstruction= beside Clarke–Barron (Kullback–Leibler
+  radius) and the Shtarkov/regret constant already used in
+  =private-multisampling= (which names the Fisher volume V and cites
+  Takeuchi–Barron). Three radii, one volume.
+- First decisive test: read Torgersen 1981 (fable-priority.org item 2). If it
+  is clear, prove d = 1 for one-parameter exponential families from the path
+  theorem and run the trinomial by linear programming.
+
+** M2. A second statistical meaning for the weighted-sphere law
+- √N Σ(O−E)³/E² /(X²)^{3/2} and 3√N (X² − G²)/(X²)^{3/2} converge to the law of
+  T. [N: KS p = 0.42, 0.38; control rejects]. So the paper describes the
+  first-order disagreement between Pearson's statistic and the likelihood
+  ratio statistic, and between any two Cressie–Read statistics. This is the
+  form in which a statistician meets the Amari–Chentsov cubic, and it is a
+  better advertisement than "leading asymmetry of KL".
+- The critical points are a fully real tensor eigenconfiguration with the
+  generic Cartwright–Sturmfels count 2^(n−1) − 1. [N at n = 5]
+- First test: one literature pass on the limit law of X² − G² given X².
+
+** M3. Structure behind the ejtt "best question" (β = 2)
+- For even β the weight ∏|x_i − x_j|^β is a polynomial. The β-law is the β = 0
+  sphere integral with a polynomial inserted, so it lives in the same local
+  system as =skewness-distribution=: same singular points, same monodromy
+  representation, a different cohomology class. [P as stated; consequences C]
+  Predictions: the differential order is at most the rank of the full β = 0
+  system (not of the density's cyclic submodule); the value at zero for n = 6,
+  β = 2 is a period or quasi-period of the same K3 surface.
+- Nondegeneracy normal to the critical orbit, left "expected" in ejtt, is a
+  two-line computation: the constrained Hessian of tr H³ at a two-valued
+  spectrum (a on A, c off A) is 3(a − c) on the A block, −3(a − c) on the
+  complementary block and 0 exactly on the cross block, which is the orbit
+  tangent. [P] The normal index is therefore (k−1+βk(k−1)/2,
+  n−k−1+β(n−k)(n−k−1)/2), and the singularity type depends on both parities,
+  not only on m. ejtt's "order m/2 − 1" needs that refinement (logarithms when
+  both are even).
+
+** M4. The commutator observation is curvature, and is classical
+Draft 2.2 and ejtt section 3 report that [C_x, C_y] is scalar at the Segre
+member and has eigenspaces 3 + 7 at the chordal members. Both models are
+dually flat, so R^(α) = (1−α²)/4 · (−[C_x, C_y]) up to convention and the
+commutator is the Fisher curvature operator [L: Amari–Nagaoka]. The simplex is
+a sphere (scalar). SL₃/SO₃ has curvature operator supported on so(3) inside
+Λ²ℝ⁵, hence 3 + 7. Constant-curvature statistical manifolds are characterised
+by Kurose (1994) [L]. I did not rerun the script; the numbers are what the
+theory predicts. Drop "constant-curvature member of the pencil" as a finding
+unless it is proved that no other member has scalar commutator; a grid is not
+a proof, and the statement is a polynomial identity in t that can be decided
+exactly.
+
+** M5. Smaller misses (see fable-independent.org)
+Singular-model reading of =radial-moment-inversion= and of noise selection
+(B4); collision-probability reading of =phasor-moments= (B6); the moment-map
+reading of k-uniformity is already in =ame_lu=.
+
+* Bridge-by-bridge audit of draft section 2
+
+| Bridge | Correct?                  | Classical?                                   | New theorem for a side?                     |
+|--------+---------------------------+----------------------------------------------+---------------------------------------------|
+| 2.1    | yes [P, N]                | identity yes; value law apparently not       | IG gains the law; paper gains M2            |
+| 2.2    | yes [N, P]                | Cartan cubic, uniform law: yes               | none yet; pencil law is a lead              |
+| 2.3    | dictionary yes            | tropical Voronoi yes; 3/8 is AFT 1999        | exact counts only (already ours)            |
+| 2.4    | yes [P]                   | hypothesis check is trivial                  | no; a remark, not a paper                   |
+| 2.5    | yes [P]                   | attention = ∇F yes; count idea in 2606.07205 | weak; lower bound for divergences open      |
+| 2.6    | plausible, unchecked      | yes                                          | no                                          |
+
+Specific corrections.
+1. 2.1, "the skewness papers are therefore already theorems of information
+   geometry": overstated. One substitution relates the objects; nothing in
+   information geometry was used or proved. Say "restate as".
+2. 2.2, "as Chentsov's theorem leads one to expect": the uniqueness of Σx³
+   under S₆ is elementary invariant theory (e₁ = 0 leaves e₃). Chentsov's
+   theorem concerns Markov embeddings across all n and is not what is used.
+3. 2.2: the constant is tr M(x)³ = (2/25)(5s + 3√5 c), tr M² = (4/5)|x|². [N]
+4. 2.3, "our results would supply leading constants": in four objectives the
+   leading constant 3/8 follows from Agnarsson–Felsner–Trotter [L]; ours is the
+   exact formula. In five objectives 35/36 comes from C1729's M(n,5) asymptotic,
+   whose status against the literature I did not check.
+5. 2.3, "unweighted sites, that is, normalized probability vectors": wrong
+   identification. In this dictionary the additive weight of a site is the
+   mean of its log-coordinates. Unweighted sites are those with Σ log p_i
+   constant (centred log-ratio normalisation), not Σ p_i = 1. A probability
+   vector has weight (1/d) Σ log p_i. [P]
+6. 2.4, "exact … with a finite certificate" and "cheapest publishable
+   extension": on an interval the theorem gives the radius as a maximum over
+   paths and bounds the witness length; it does not construct the centre
+   outside the binomial case. On mixture arcs the answer is the midpoint. As a
+   corollary it is a sentence in the paper. M1 is the extension worth writing.
+7. 2.5, "optimal deterministic counterpart to Nielsen's Monte Carlo
+   information geometry": the settings differ (he samples an intractable
+   integral; here the measure is a known finite sum). The moment-count
+   mechanism is the Greengard–Rokhlin count that arXiv:2606.07205 also uses.
+8. Section 5 is too short; see fable-priority.org.
+
+* Audit of ejtt.org
+
+| Claim                                   | Correct?      | Classical?                                                    |
+|-----------------------------------------+---------------+---------------------------------------------------------------|
+| 1. β family, n = 3 Beta laws            | yes [N β=2]   | yes: Cartan/Münzner volume formula; Lode parameter; Tape–Tape |
+| 1. critical values and normal dimension | yes [P]       | two-valued spectra as critical orbits: standard               |
+| 1. β = 2 relative-entropy cubic         | yes           | yes at the maximally mixed state; not canonical away from it  |
+| 1. general n, β > 0 law of Σλ³          | lead          | singularity structure: I know no source                       |
+| 2. α-geodesics satisfy the hypothesis   | yes [P]       | geodesic formula is Amari–Nagaoka; corollary trivial          |
+| 3. Segre is the only scalar member      | grid only     | it is Fisher curvature (M4)                                   |
+| 4.1 k-uniform moments                   | yes           | yes: k-wise independence                                      |
+| 4.2 distance = first separating order   | yes           | yes: Knill–Laflamme, Scott 2004, Delsarte 1973                |
+| 4.2 trade extremal problem              | lead          | yes: LP duality with polynomial approximation (BIVW 2016)     |
+| 4.4 citation watch                      | yes (grep)    | —                                                             |
+
+Notes.
+- Section 2. I checked the geodesic claim: the simplex normal in the Fisher
+  metric is radial, the radial field is proportional to θ in the
+  α-coordinates θ_i = p_i^{(1−α)/2}, so a geodesic stays in a plane through
+  the origin and is a normalised segment. The quasi-concavity argument is
+  right. But "one proposition covering Amari's whole α-family" covers it with
+  a hypothesis check. It computes no centre and no radius.
+- Section 1 at β = 2 away from I/n: the cubic depends on the operator monotone
+  function (Petz), so there is no canonical "quantum weighted-sphere" law.
+  State the family at the maximally mixed point only, or pick the metric.
+- Section 4.2 table: the three rows are one row. All are instances of "a
+  signed measure annihilating polynomials of degree below r", i.e. a design
+  difference. The accurate claim is that the portfolio uses this classical
+  notion in three places.
+- ejtt ranking: I would not put the α-geodesic proposition first.
+
+* What I would drop
+1. Draft 2.4 and ejtt section 2 as standalone deliverables (fold into M1).
+2. ejtt section 4.1–4.2 as findings (keep one sentence and the citations).
+3. "Constant-curvature member" until decided exactly.
+4. Draft 2.6 holonomic-gradient import, and import 2 (software), as
+   priorities.
+5. The Funk/Hilbert framing of the box counts as an information-geometry
+   bridge: it is a tropical-geometry dictionary. Keep it as a citation map.
+
+* Ranked next moves, each with a first decisive test
+1. Repair =attention-subset-cost= against the streaming-attention and
+   attention-coreset literature. Test: open arXiv:2606.07205 section 7 and
+   arXiv:2605.05602 in full and write the two-sentence model comparison;
+   if the comparison cannot be written cleanly, retitle.
+2. M1, the Fisher–Rao volume law for total variation centres. Test: read
+   Torgersen 1981; then the d = 1 exponential-family proof and a trinomial
+   linear programme at m ≤ 60.
+3. One note on the law of the Amari–Chentsov cubic: 2.1, M2, 2.2 with Cartan
+   credited, and the β = 2, n = 4 computation as the only new calculation.
+   Test: derive the β = 2, n = 4 density and its differential order, and
+   compare with the M3 prediction (order at most the rank of the β = 0, n = 4
+   system).
+4. Citations only: Heinrich–Kahn and Wu–Yang in =radial-moment-inversion=;
+   Kubica–Demkowicz-Dobrzański and Zhou–Liu–Jiang in the two transversal
+   papers; Cartan in =chordal-conference-reconstruction=.
+5. Decide exactly whether κ_r in =transversal-leakage-cost= is the dual
+   polynomial-approximation constant.
+
+* Limits of this read
+- Sources: abstracts outside probability and statistics were read truncated;
+  the catalogue tables of the snapshot were not read; C1726–C1732 reports were
+  read to sixty lines each; Nielsen's reference list was not read.
+- I did not rerun =checks/ig_check.py=, =ig_curv.py=, =ejtt_check.py= or
+  =quantum_check.py=.
+- Literature items tagged [L] were not opened. Read depths are in
+  fable-priority.org.
+- Model identity: I am told I run as claude-fable-5-2; the run record, not
+  this line, establishes it.
