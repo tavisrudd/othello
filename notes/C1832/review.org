@@ -1,0 +1,86 @@
+#+title: Fourth ten visual guides · 17 December 2026
+#+date: 2026-12-17
+
+* Editorial disposition
+:PROPERTIES:
+:ID: org:01a2867c-6da7-74f3-8e57-70e10d90abda
+:ADDED: [2026-12-17 Thu 17:10]
+:END:
+For a reader scanning the covers and plate headings, lead with the
+mathematical objects and the conclusion the plate supports. The approved
+presentation pass includes no new research claims. Compared against
+803ac800b, ten covers and 69 of 72 numbered headings changed. All 37
+question headings now state conclusions or subjects. Kept the already
+direct headings on sunset-monodromy level-guide plates 02 and 04 and
+skewness-distribution plate 02. Text below the heading region matches
+on all numbered pages, including the questions in the body. No change
+to manuscripts, illustrations or mandatory blocks.
+
+The [[file:sol.org][first three guides]] and [[file:terra.org][next three guides]] include
+their own checks and local commits. See [[file:next-ten.org][the remaining candidates]].
+No incidental mathematical findings.
+
+* Last four guides
+:PROPERTIES:
+:ID: org:01a2867c-6da7-74f3-8e57-70e0e191e412
+:ADDED: [2026-12-17 Thu 17:10]
+:END:
+- cubic-stabilization-m1 · a1dd0de91. The main guide names smooth
+  complex cubic threefolds and one stabilization. Its last two plates
+  distinguish the nine irrational families in the rank-one classification
+  and the rational Hodge structure on third cohomology. The private
+  builder now checks each numbered README link against the existing
+  Pages URL and fragment. Only the main guide was rebuilt.
+- limited-independence-leakage · 29482240e. The gate path and pure-code
+  hypotheses remain visible on plate 01. The last comparison is about
+  arbitrarily small leakage at distance four.
+- radial-moment-inversion · 9b99409be. Five moments can agree for distinct
+  models. The sixth separates the local branches before the global argument.
+  Keep the range of step counts and the deterministic assumption on 10.
+  The minimax rate on 11 names the three-step case.
+- icosahedral-cubic-pencil · c25fd3e0d. Distinguish degree three from
+  the number of presentations over a particular field. Restrict the
+  4,965-point identification to the three candidates in the example.
+  Uncommitted Lean work stayed outside the export.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a2867c-6da7-74f3-8e57-70df79049da1
+:ADDED: [2026-12-17 Thu 17:10]
+:END:
+All 82 pages inspected in colour and grayscale. The final four guides
+passed the label check (73 panels) and the README accordion check. Built
+the two private HTML editions with their pinned Firefox tools, update
+and byte comparison, and the two public TeX editions with visual-update
+and visual or the visual_proof update and check targets. Temporary
+storage pressure interrupted a print with only six of twelve pages.
+The builder rejected it. Moved temporary work to home storage. Verified
+the final PDFs, PNG checksums and end markers, titles, links and numbering.
+
+Standard disclosures matched. Checked tracking of all 47 manifest entries,
+audited the committed export sources and compared local mirror files with
+the authority. The catalogue at 7bd4e61e6 matches local mirror 18b6146
+and check_summary.py passed. No remote writes.
+
+The last four mirrors passed make check, including both manuscript
+companions in cubic-stabilization-m1, plus the applicable public visual
+targets. All ten mirrors passed manifest verification and file comparisons
+at clean tagged commits.
+
+* Local revisions
+:PROPERTIES:
+:ID: org:01a2867c-6da7-74f3-8e57-70de505349c1
+:ADDED: [2026-12-17 Thu 17:10]
+:END:
+| Guide | Revised cover | Plates | Mirror tag |
+|-------+---------------+--------+------------|
+| =strand-deletion-images= | Braid matrices under strand deletion | 4 | =v0.3.2= |
+| =sunset-monodromy= | The fixed-mass sunset group has level 48 | 7 | =v0.1.7= |
+| =skewness-k3= | The density of sample skewness at zero for six observations | 6 | =v0.1.4= |
+| =skewness-distribution= | The distribution of sample skewness at fixed sample size | 8 | =v0.8.5= |
+| =phasor-recurrences= | Recurrence widths for planar walk moments | 7 | =v0.1.3= |
+| =sym5-fano-heights= | Finite height contributions of two Fano cycles | 6 | =v0.23.1= |
+| =cubic-stabilization-m1= | Smooth complex cubic threefolds remain irrational after one stabilization | 11 | =v0.25.5= |
+| =limited-independence-leakage= | Leakage along product paths in pure quantum codes | 6 | =v0.2.1= |
+| =radial-moment-inversion= | Recovering path powers from radial moments | 11 | =v0.1.3= |
+| =icosahedral-cubic-pencil= | Pfaffian presentations of the icosahedral cubic pencil | 6 | =v0.4.1= |
