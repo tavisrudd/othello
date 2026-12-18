@@ -16,6 +16,24 @@ from urllib.parse import unquote, urljoin, urlsplit
 HERE = Path(__file__).resolve().parent
 BASE = '/math-papers-summary/'
 
+# Keep these expectations independent of the manuscript converter. The same
+# theorem label can denote different arguments in different papers.
+SECTION_PROOFS = {
+    'counting-grid-sets-with-few-predecessors': {'thm:scores': ['sec:order']},
+    'minimax-reconstruction-of-ordered-families-in-total-variation': {
+        'thm:path': ['sec:path'], 'thm:binomial': ['sec:binomial'],
+        'thm:precision': ['sec:precision']},
+    'robust-recovery-of-sign-matrices-from-balanced-fourth-traces': {
+        'thm:robust': ['sec:protection'], 'thm:checks': ['sec:checks']},
+    'sharp-support-bounds-for-offline-and-streaming-softmax-attention': {
+        'thm:finished': ['sec:finished'], 'thm:stream': ['sec:stream']},
+    'two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius': {
+        'thm:access': ['sec:batches', 'sec:limits']},
+    'when-adaptation-saves-lists-in-two-resource-allocation': {
+        'thm:precision': ['sec:fixed', 'sec:3', 'sec:4', 'sec:walk'], 'thm:lists': ['sec:6']},
+}
+WIDTH_PAPER = 'minimum-cost-spanning-families-resilient-to-one-subspace-loss'
+
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -25,6 +43,11 @@ class Page(HTMLParser):
         self.refs = []
         self.statements = {}
         self.proofs = {}
+        self.parts = {}
+        self.div_owners = []
+        self.passages = {}
+        self.sections = set()
+        self.equations = set()
         self.data = {}
         self.script = None
         self.base = None
@@ -47,12 +70,24 @@ class Page(HTMLParser):
         if 'data-ref' in a:
             self.refs.append(a['href'])
         classes = a.get('class','').split()
+        if tag == 'h2' and key:
+            self.sections.add(key)
+        if 'equation' in classes:
+            self.equations.add(key)
+        if tag == 'div':
+            parent = self.div_owners[-1] if self.div_owners else None
+            self.div_owners.append(key if 'statement' in classes else parent)
+        if tag == 'a' and 'data-passage' in a and self.div_owners:
+            self.passages.setdefault(self.div_owners[-1], []).append(a.get('href', ''))
         if 'statement' in classes:
             self.statements[key] = a
         if 'written' in classes:
-            self.proofs[key] = a['data-for']
+            self.proofs[key] = a.get('data-for')
+            self.parts[key] = a.get('data-part')
 
     def handle_endtag(self, tag):
+        if tag == 'div' and self.div_owners:
+            self.div_owners.pop()
         if tag == 'script':
             self.script = None
 
@@ -95,8 +130,27 @@ def check(site, path):
     for ref in book.refs:
         url = urlsplit(urljoin(BASE,ref))
         require(not url.netloc and url.path == route and unquote(url.fragment) in book.ids, f'broken ref {ref}')
+    slug = path.parents[1].name
+    routes = SECTION_PROOFS.get(slug, {})
+    for key, anchors in routes.items():
+        require(key in book.statements, f'missing section-proved statement {key}')
+        actual = [urljoin(BASE, href) for href in book.passages.get(key, [])]
+        require(actual == [route+'#'+anchor for anchor in anchors], f'{key} proof destinations {actual}')
+        require(all(anchor in book.sections and anchor in nodes for anchor in anchors),
+                f'{key} missing proof section')
+        require(key not in book.proofs.values() and 'data-proof' not in book.statements.get(key, {}),
+                f'{key} conflicting inline proof')
+    if slug == WIDTH_PAPER:
+        parts = [(anchor, book.parts[anchor]) for anchor, owner in book.proofs.items()
+                 if owner == 'thm:width']
+        require(parts == [('proof-thm:width', '1'), ('proof-eq:paired', '2')],
+                f'thm:width proof parts {parts}')
+        require('eq:paired' in book.equations and 'eq:paired' in nodes, 'missing second bound')
+        require('data-proof' not in book.statements.get('thm:width', {}), 'redirected width proof')
     for key, attrs in book.statements.items():
         require(key in nodes and attrs.get('data-for') == key, f'unindexed statement {key}')
+        if key in routes:
+            continue
         target = attrs.get('data-proof',key)
         # The two opening summaries are proved through later results.
         summary = (path.parents[1].name,key) in {
@@ -105,7 +159,8 @@ def check(site, path):
         if 'data-proof' in attrs or not (summary or key.startswith(('def:','rem:'))):
             require(book.proofs.get('proof-'+target)==target, f'{key} missing proof {target}')
     for anchor,key in book.proofs.items():
-        require(key in book.statements and anchor.startswith('proof-'+key), f'orphan proof {anchor}')
+        second = slug == WIDTH_PAPER and key == 'thm:width' and anchor == 'proof-eq:paired'
+        require(key in book.statements and (second or anchor.startswith('proof-'+key)), f'orphan proof {anchor}')
     for key,node in nodes.items():
         if node.get('page'):
             require(key in book.ids, f'missing passage {key}')

@@ -222,23 +222,26 @@ site="$work/stage/math-papers-summary"
 python3 papers/scripts/check_summary.py
 python3 notes/C1804/check_batch_readers.py "$site"
 uv run papers/scripts/reader_audit.py --site "$site" --json --contexts > "$work/notation.json"
+python3 notes/C1804/test_check_readers.py "$site"
 python3 notes/C1804/check_readers.py "$site" --browser
 #+end_src
 
-The last command stops during static checking. The existing browser suite
-was run separately with check_readers.browser(site). All eleven existing
-fixtures passed. The batch fixture also passed at desktop and phone widths.
+The extended static checker passed on the nine installed Readers and all
+17 staged Readers. Three unchanged controls passed and ten deliberately
+broken copies failed for the expected reasons. All eleven existing browser fixtures passed.
+The batch browser fixture
+also passed at desktop and phone widths.
 The staging run checked 135 pages. The 104 changed files comprise 56 new
 Reader assets and pages, eight new Reader entry pages, nine rebuilt shared
 Reader scripts and 31 further pages with guide title or alt text changes.
 Review the latter separately. Catalogue and local summary mirror trees
 agreed before staging.
 
-- [ ] Resolve the static proof checks with approval. Eleven results link
-  to sections. In surviving-block-loss the second proof of thm:width uses
-  proof-eq:paired. Verify the ordered section destinations and both proof
-  owners and part numbers. The exact expectations are in
-  batch_one/browserQA.html. Preserve ordinary single-proof checks.
+- [X] Tavis approved extending the static proof checks. For eleven results
+  check_readers.py checks the ordered section links within the corresponding
+  statement against a paper-specific list. In surviving-block-loss it checks
+  that thm:width owns proof-thm:width and proof-eq:paired in order, numbered
+  1 and 2. Ordinary single-proof checks remain in place.
 - [ ] Follow the export conventions for the eight paper mirrors before
   taking a provenance snapshot. Among sync_readers.inputs the only missing
   mirror file in each case was notation/symbols.tex.
