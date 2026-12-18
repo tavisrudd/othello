@@ -426,3 +426,29 @@
   {Number of distinct lines in $S$ probed on the reference transcript.}
   {}
   {sec:7.2}
+
+% Coordinate proof for three pencils.
+\ReaderSymbol{proof-lem:plane}{e_1}
+  {Pencil center}{Basis vector}
+  {The three centers supply a basis $e_1,e_2,e_3$ of the plane's vector space.}
+  {Subtracting an endomorphism makes the heights zero at these points.}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{e_1}{e_2,e_3,e_k}
+\ReaderSymbol{proof-lem:plane}{x_i}
+  {Point coordinate}{Field element}
+  {The point representative $x$ is expressed in the basis of pencil centers.}
+  {The difference of normalized heights uses two nonzero coordinates.}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{x_i}{x_j,x_k}
+\ReaderSymbol{proof-lem:plane}{h_i(x)}
+  {Height coordinate}{Field element}
+  {This is one component of a representative of the height at $x$.}
+  {Adding a multiple of $x$ shifts both normalized components by the same scalar. Their difference is unchanged.}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{h_i(x)}{h_j(x)}
+\ReaderSymbol{proof-lem:plane}{f_{ij}}
+  {Normalized height difference}{Function on nonzero field elements}
+  {The difference $h_i(x)/x_i-h_j(x)/x_j$ depends only on the ratio $x_j/x_i$.}
+  {After the diagonal correction the three functions agree and give a homomorphism from the multiplicative group to the additive group.}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{f_{ij}}{f_{12},f_{23},f_{13}}

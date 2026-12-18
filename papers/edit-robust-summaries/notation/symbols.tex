@@ -475,3 +475,31 @@
 \ReaderUse{sec:computation}{paper-start}{k}
 \ReaderUse{sec:computation}{paper-start}{n}
 \ReaderUse{sec:computation}{sec:intro}{m}
+
+% Local indices in the boundary-path proof.
+\ReaderAlias{sec:sharp}{v}{v_{j-1}}
+\ReaderSymbol{proof-prop:upper}{i}
+  {First step index}{Path index}
+  {In a pair $i<j$, step $i$ comes first. The pair specifies a cell when $i$ is east and $j$ is south.}
+  {The weighted sums run over all pairs. The signs select the pairs that give cells.}
+  {fig:hook}
+\ReaderSymbol{proof-prop:upper}{j}
+  {Second step index}{Path index}
+  {For the cell determined by an east step $i$ and a later south step $j$, the hook length is $j-i$.}
+  {The last vertex counted is $v_{j-1}$.}
+  {fig:hook}
+\ReaderSymbol{proof-prop:upper}{r}
+  {Step separation}{Nonnegative integer}
+  {The sampled weight at separation $r$ is $f_r=f(\alpha r)$.}
+  {The diagonal of the matrix uses $r=0$.}
+  {prop:upper}
+\ReaderSymbol{proof-prop:upper}{q}
+  {Summation index}{Integer}
+  {The partial sum $F_q$ ends at $q$. In the convexity expansion, $q$ is the length of each of two intervals.}
+  {The partial sums start with $F_0=0$. The interval lengths start at one.}
+  {prop:upper}
+\ReaderSymbol{proof-prop:upper}{(i,j)}
+  {Cell coordinates}{Grid point}
+  {The lower left corner of the unit square representing this cell has coordinates $(i,j)$.}
+  {The proof then reuses $i$ and $j$ to number steps along the boundary path.}
+  {prop:upper}
