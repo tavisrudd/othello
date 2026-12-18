@@ -1,0 +1,454 @@
+% paper-start
+\ReaderSymbol{paper-start}{r}
+  {Ambient rank}{Positive integer}
+  {The chosen blocks must span an $r$-dimensional space, even after a whole block is lost.}
+  {This counts independent directions across the purchases.}
+  {sec:question}
+
+% sec:question
+\ReaderUse{sec:question}{paper-start}{r}
+\ReaderSymbol{sec:question}{V}
+  {Target space}{Vector space}
+  {All offered subspaces lie in $V=\mathbb F_q^r$.}
+  {A robust selection spans $V$ before and after any single deletion.}
+  {sec:question}
+\ReaderSymbol{sec:question}{q}
+  {Field size}{Prime power}
+  {The scalars belong to the finite field with $q$ elements.}
+  {The simplified running time holds for fixed $q$ and bounded block dimension.}
+  {sec:question}
+\ReaderSymbol{sec:question}{x}
+  {Two independent directions}{Basis vectors}
+  {The example offers the same four binary vectors $x,y,x,y$ in two groupings.}
+  {Deleting a whole pair can destroy one direction if its two copies occur together.}
+  {sec:question}
+\ReaderAlias{sec:question}{x}{y}
+\ReaderSymbol{sec:question}{W}
+  {Offered block}{Subspace}
+  {A purchase supplies the row space $W$ of its input vectors at one price.}
+  {Two indices offering equal spaces remain distinct purchases.}
+  {sec:question}
+\ReaderSymbol{sec:question}{m}
+  {Number of offers}{Integer}
+  {Count the indexed blocks remaining after removing zero spaces.}
+  {With no such blocks a positive rank target is infeasible.}
+  {sec:question}
+\ReaderSymbol{sec:question}{b}
+  {Block dimension bound}{Positive integer}
+  {Each individual purchase has dimension at most $b$.}
+  {In the algorithm take the largest dimension among the nonzero offers.}
+  {sec:question}
+\ReaderSymbol{sec:question}{K}
+  {Cut dimension cap}{Integer}
+  {The algorithm considers cut spaces of dimension at most $\min\{r,b+\lfloor\log_q(1+r/b)\rfloor\}$.}
+  {If feasible, some optimum admits these cuts in the given order.}
+  {thm:algorithm}
+\ReaderSymbol{sec:question}{S}
+  {Possible cuts}{Count}
+  {Count every subspace of $V$ of dimension at most the chosen cap, including the zero space.}
+  {One layer retains at most $S2^r$ labels.}
+  {thm:algorithm}
+\ReaderSymbol{sec:question}{D}
+  {Purchase attempts}{Upper bound}
+  {For a fixed cut and a proposed purchase, this bounds how many candidate next cuts the algorithm generates, including repetitions.}
+  {The count precedes the choice of independent rows.}
+  {thm:algorithm}
+
+% sec:paths
+\ReaderUse{sec:paths}{sec:question}{V}
+\ReaderUse{sec:paths}{sec:question}{W}
+\ReaderSymbol{sec:paths}{W_i}
+  {Selected block}{Subspace}
+  {The list records purchases in the order of the input. Its $i$th entry supplies $W_i$.}
+  {Repeated spaces at different positions can replace one another.}
+  {sec:paths}
+\ReaderAlias{sec:paths}{W_i}{W_1,W_\ell}
+\ReaderSymbol{sec:paths}{\ell}
+  {List length}{Integer}
+  {The path has one step for each of the $\ell$ selected blocks.}
+  {It has $\ell+1$ cuts including both ends.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{U_i}
+  {Cut after a purchase}{Subspace}
+  {At step $i$, any two of $U_{i-1},W_i,U_i$ together span the third.}
+  {Both end cuts are zero. Width measures the largest cut dimension.}
+  {eq:path}
+\ReaderAlias{sec:paths}{U_i}{U_0,U_\ell,U_{i-1}}
+\ReaderSymbol{sec:paths}{R}
+  {Block relations}{Kernel}
+  {A tuple in $R$ chooses one vector from each selected block with total sum zero.}
+  {Deleting any one block preserves the span exactly when all coordinate projections are onto.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{w_i}
+  {Relation entry}{Vector}
+  {This vector belongs to block $W_i$ and participates in a sum that vanishes.}
+  {Only the full sum must vanish. Partial sums give cut vectors.}
+  {sec:paths}
+\ReaderSymbol{sec:paths}{\tau}
+  {Dimension needed for replacement}{Minimum dimension}
+  {Choose the smallest subspace of $R$ projecting onto every $W_i$. Its dimension is $\tau$.}
+  {One subspace must serve every deletion. It can require more dimensions than a path.}
+  {lem:partial}
+\ReaderSymbol{sec:paths}{w}
+  {Minimum width}{Integer}
+  {Minimize the largest cut dimension over all paths for the given block order.}
+  {Partial sums of relations show $w\le\tau$.}
+  {lem:partial}
+
+% proof-lem:path
+\ReaderSymbol{proof-lem:path}{A}
+  {Earlier span}{Subspace}
+  {Take the span of the blocks strictly before $W$.}
+  {The intersection $U=A\cap(W+B)$ gives the cut on the left.}
+  {proof-lem:path}
+\ReaderSymbol{proof-lem:path}{B}
+  {Later span}{Subspace}
+  {Take the span of the blocks strictly after $W$.}
+  {The intersection $T=(A+W)\cap B$ gives the cut on the right.}
+  {proof-lem:path}
+\ReaderSymbol{proof-lem:path}{U}
+  {Left intersection}{Subspace}
+  {These vectors lie both in the earlier span and in the span of $W$ with the later blocks.}
+  {This path can be wider than necessary.}
+  {proof-lem:path}
+\ReaderSymbol{proof-lem:path}{T}
+  {Right intersection}{Subspace}
+  {These vectors lie both in the later span and in the span of $W$ with the earlier blocks.}
+  {The two intersections together contain $W$ by redundancy.}
+  {proof-lem:path}
+\ReaderSymbol{proof-lem:path}{w}
+  {Block vector}{Vector}
+  {In a decomposition $w=a+b$, the vector $w$ belongs to $W$.}
+  {Here $a$ is supplied by earlier blocks and $b$ by later ones.}
+  {proof-lem:path}
+
+% sec:width
+\ReaderUse{sec:width}{paper-start}{r}
+\ReaderUse{sec:width}{sec:question}{b}
+\ReaderUse{sec:width}{sec:question}{q}
+\ReaderUse{sec:width}{sec:question}{V}
+\ReaderUse{sec:width}{sec:paths}{w}
+\ReaderUse{sec:width}{sec:paths}{\tau}
+\ReaderUse{sec:width}{sec:paths}{R}
+\ReaderSymbol{sec:width}{W_i}
+  {Primal block}{Subspace}
+  {The coordinate projection from relations onto $W_i$ is surjective.}
+  {Its dual embeds $W_i^*$ in $E$.}
+  {sec:3.1}
+\ReaderAlias{sec:width}{W_i}{W_j}
+\ReaderSymbol{sec:width}{N_j}
+  {Projective point count}{Integer}
+  {A vector space of dimension $j$ contains $(q^j-1)/(q-1)$ one-dimensional subspaces.}
+  {Each point comprises $q-1$ nonzero vectors. In dimension zero the count vanishes.}
+  {sec:width}
+\ReaderAlias{sec:width}{N_j}{N_\tau,N_b,N_d,N_a,N_s}
+\ReaderSymbol{sec:width}{d_*}
+  {Sharp singleton cap}{Integer}
+  {Take the largest positive $d$ satisfying $2N_d-d\le r$.}
+  {This bound applies to an inclusion-minimal optimum with one-dimensional blocks.}
+  {thm:width}
+\ReaderSymbol{sec:width}{E}
+  {Dual relation space}{Vector space}
+  {The dual $R^*$ is spanned by the images of the block duals.}
+  {The sum of their dimensions exceeds $\dim E$ by the rank $r$.}
+  {eq:excess}
+\ReaderSymbol{sec:width}{S_i}
+  {Dual block}{Subspace}
+  {This is the image of $W_i^*$ in $E$ under the dual of coordinate projection.}
+  {A nonzero intersection with $S_j$ means deleting both blocks loses rank.}
+  {sec:3.1}
+\ReaderAlias{sec:width}{S_i}{S_j}
+\ReaderSymbol{sec:width}{H}
+  {Smallest restriction}{Subspace of the dual}
+  {Minimize the dimension of $H$ while the intersections $S_i\cap H$ still require $\tau$ linear coordinates.}
+  {The restricted blocks span $H$ but some original intersections may disappear.}
+  {sec:3.2}
+\ReaderSymbol{sec:width}{T_i}
+  {Restricted block}{Subspace}
+  {Intersect $S_i$ with $H$.}
+  {If the dimension stays at $b$, the full block and its shared points remain.}
+  {sec:3.2}
+\ReaderSymbol{sec:width}{a_i}
+  {Restricted dimension}{Integer}
+  {Measure the dimension of $T_i$.}
+  {The sum of these dimensions is at most $r+\dim H$.}
+  {eq:restricted}
+\ReaderSymbol{sec:width}{f}
+  {Test form}{Linear functional}
+  {A nonzero form on $H$ takes value one on at least $q^{\tau-1}$ distinct vectors of the restricted union.}
+  {Each such vector forbids an image in the extension argument.}
+  {lem:support}
+\ReaderSymbol{sec:width}{T_h}
+  {Another restricted block}{Subspace}
+  {A point shared with $S_i$ by another dual block $S_h$ remains in $T_h$ whenever that point lies in $H$.}
+  {A full-dimensional restricted block retains its original shared point.}
+  {sec:3.3}
+\ReaderSymbol{sec:width}{bN_\tau}
+  {Scaled point count}{Integer}
+  {Multiply the number of points in dimension $\tau$ by the maximum block dimension.}
+  {The sharper bound divides by the discounted capacity $N_b-1/2$ before subtracting $\tau$.}
+  {eq:paired}
+\ReaderSymbol{sec:width}{A}
+  {Blocks set aside}{Subspace}
+  {Adjoin whole restricted blocks until their span has codimension at most $\tau$ in $H$.}
+  {Only points outside $A$ receive weight in the sharper count.}
+  {sec:3.3}
+\ReaderSymbol{sec:width}{I}
+  {Outside indices}{Index set}
+  {Take the indices whose restricted blocks are not contained in $A$.}
+  {Their dimensions sum to at most $r+d$, where $d$ is the codimension of $A$.}
+  {eq:outside}
+\ReaderSymbol{sec:width}{u}
+  {Full parts}{Quotient}
+  {In the integer refinement write $r+\tau=ub+s$.}
+  {Each full part receives weight $N_b-1/2$.}
+  {cor:integer}
+\ReaderSymbol{sec:width}{s}
+  {Remaining dimension}{Remainder}
+  {The last part of the integer refinement has size $s$ and weight $N_s$.}
+  {Take $0\le s<b$.}
+  {cor:integer}
+
+% proof-lem:support
+\ReaderSymbol{proof-lem:support}{u}
+  {Extension vector}{Vector}
+  {Choose $u$ with $f(u)=1$ to extend the map from $\ker f$.}
+  {The image of this one vector determines the extension.}
+  {proof-lem:support}
+
+% proof-eq:paired
+\ReaderSymbol{proof-eq:paired}{d}
+  {Outside dimension}{Codimension}
+  {Stop at the first span $A$ of whole blocks with $d=\dim H-\dim A$ at most $\tau$.}
+  {The last step adds at most $b$ dimensions, so $d\ge1$.}
+  {sec:3.3}
+\ReaderSymbol{proof-eq:paired}{j}
+  {Gap at the stopping step}{Integer}
+  {The difference $\tau-d$ measures how far the codimension fell below the stopping threshold.}
+  {It lies between zero and $b-1$.}
+  {sec:3.3}
+
+% sec:selection
+\ReaderUse{sec:selection}{paper-start}{r}
+\ReaderUse{sec:selection}{sec:question}{V}
+\ReaderUse{sec:selection}{sec:question}{W}
+\ReaderUse{sec:selection}{sec:question}{m}
+\ReaderUse{sec:selection}{sec:question}{q}
+\ReaderUse{sec:selection}{sec:question}{b}
+\ReaderUse{sec:selection}{sec:question}{K}
+\ReaderUse{sec:selection}{sec:question}{S}
+\ReaderUse{sec:selection}{sec:question}{D}
+\ReaderSymbol{sec:selection}{mSD}
+  {Search count factor}{Product}
+  {Multiply the number of offers, the number of possible cuts and the bound on attempts per purchase.}
+  {The operation bound also includes an exponential factor in the rank and polynomial overhead.}
+  {sec:4.3}
+\ReaderSymbol{sec:selection}{k}
+  {Working cap}{Dimension bound}
+  {During the search no cut may exceed dimension $k$. Start with $k=K$.}
+  {A smaller cap can replace $K$ in both counts if some optimum admits it.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{U}
+  {Current cut}{Subspace}
+  {This is the cut before processing the next block. Skipping leaves it unchanged.}
+  {Start at zero and require zero again at the terminal layer.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{T}
+  {Next cut}{Subspace}
+  {Buying $W$ replaces $U$ by a space $T$ with $T+W=T+U=U+W$.}
+  {The projection test alone enforces only the first sum with $W$.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{A}
+  {Complement in the cut}{Subspace}
+  {Choose $A$ complementary to $U\cap W$ in $U$. This splits $U+W$ as $A\oplus W$.}
+  {A legal next cut projects onto $A$ along $W$.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{J}
+  {Intersection with the purchase}{Subspace}
+  {The kernel of projection from $T$ to $A$ is $J=T\cap W$.}
+  {The sum of the dimensions of $A$ and $J$ must be at most $k$.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{f}
+  {Lift modulo the intersection}{Linear map}
+  {For $a\in A$ choose $a+w\in T$ and put $f(a)=w+J$ in $W/J$.}
+  {The pair $J,f$ determines a candidate cut. The algorithm also checks $T+U=U+W$.}
+  {sec:4.1}
+\ReaderSymbol{sec:selection}{h}
+  {Rows kept in a label}{Integer}
+  {The label has an ordered list of $h$ independent rows from purchased blocks.}
+  {A purchase can add no row and still incur its full price. A successful terminal label has $h=r$.}
+  {sec:4.2}
+\ReaderSymbol{sec:selection}{(i,U,h)}
+  {Search state}{Triple}
+  {After processing $i$ offers, group labels by the current cut $U$ and number $h$ of independent rows.}
+  {Only compare exterior products within the same state.}
+  {sec:4.2}
+\ReaderSymbol{sec:selection}{v}
+  {Product of chosen rows}{Exterior vector}
+  {Wedge the ordered rows to obtain a vector in $\bigwedge^h V$. The empty list gives one.}
+  {A candidate survives if this vector increases the span of previously retained products at its state.}
+  {sec:4.2}
+\ReaderSymbol{sec:selection}{d_h}
+  {Capacity per state}{Dimension}
+  {The $h$th exterior power of $V$ has dimension $\binom rh$.}
+  {At most this many independent products survive for a given cut and row count.}
+  {sec:4.2}
+\ReaderSymbol{sec:selection}{z}
+  {Product of completing rows}{Exterior vector}
+  {Wedge the $r-h$ suffix rows together. Wedging a prefix product with $z$ tests completion to a basis.}
+  {A nonzero value on a discarded product forces a nonzero value on a retained product of no greater cost.}
+  {proof-lem:completion}
+\ReaderSymbol{sec:selection}{v_a}
+  {Stored product}{Exterior vector}
+  {The replay test uses the product of the row list at stored label $a$.}
+  {Only labels at the same destination with cost at most $c$ may contribute.}
+  {sec:replay}
+\ReaderSymbol{sec:selection}{c}
+  {Candidate price}{Integer}
+  {This is the accumulated cost of the candidate under review.}
+  {More expensive labels cannot certify that this candidate may be discarded.}
+  {sec:replay}
+
+% sec:extremal
+\ReaderUse{sec:extremal}{paper-start}{r}
+\ReaderUse{sec:extremal}{sec:question}{V}
+\ReaderUse{sec:extremal}{sec:question}{b}
+\ReaderUse{sec:extremal}{sec:question}{q}
+\ReaderUse{sec:extremal}{sec:question}{K}
+\ReaderUse{sec:extremal}{sec:paths}{\tau}
+\ReaderUse{sec:extremal}{sec:paths}{w}
+\ReaderUse{sec:extremal}{sec:paths}{R}
+\ReaderUse{sec:extremal}{sec:width}{d_*}
+\ReaderUse{sec:extremal}{sec:width}{E}
+\ReaderSymbol{sec:extremal}{b_0}
+  {Actual largest block}{Dimension}
+  {Take the largest dimension attained among the selected blocks.}
+  {The exceptional extra dimension in the transport bound can arise only for $q=2$ and $b_0=w$.}
+  {prop:transport}
+\ReaderSymbol{sec:extremal}{S_i}
+  {Dual input to the construction}{Subspace}
+  {The spaces $S_i$ span $E$ after any one omission. Quotienting the direct sum of their duals by the image of $E^*$ gives the target $V$.}
+  {If each block shares a point with another, the resulting robust list is minimal.}
+  {proof-thm:sharp}
+\ReaderSymbol{sec:extremal}{W_i}
+  {Block of the list}{Subspace}
+  {At a path step the two cuts together span a space containing $W_i$.}
+  {In the lower examples $W_i$ is the image of $S_i^*$ in the quotient.}
+  {proof-thm:sharp}
+\ReaderSymbol{sec:extremal}{t}
+  {Target binary width}{Positive integer}
+  {For binary blocks of dimension at most two, the least rank forcing this width in every order is $4(2^t-1)/5-t$.}
+  {The formula is proved for positive multiples of four among minimal robust lists.}
+  {prop:paired-threshold}
+
+% proof-prop:transport
+\ReaderSymbol{proof-prop:transport}{L}
+  {Local relation space}{Vector space}
+  {A local triple $(u,v,z)$ consists of an incoming cut vector, a block vector and an outgoing cut vector with $u+v=z$.}
+  {All three projections are onto. The goal is to keep them onto in a smaller space.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{A}
+  {Incoming cut}{Subspace}
+  {Write $A=U_{i-1}$ at this step.}
+  {The local relation projects onto this cut.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{B}
+  {Current purchase}{Subspace}
+  {Write $B=W_i$ for the space supplied at this step.}
+  {The block coordinate is the difference of the outgoing and incoming vectors.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{C}
+  {Outgoing cut}{Subspace}
+  {Write $C=U_i$ for the cut after this step.}
+  {Its parametrization must agree with the incoming cut of the next step.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{p}
+  {Largest local dimension}{Integer}
+  {Take the maximum of the dimensions of $A,B,C$.}
+  {An onto projection to each of these spaces requires at least $p$ dimensions.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{h}
+  {Local excess}{Integer}
+  {Subtract $p$ from the dimension of $L$. Each coordinate kernel has dimension at least $h$.}
+  {When $h=0$ the full local relation space already has the desired size.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{H_i}
+  {Chosen kernel subspace}{Subspace}
+  {For each coordinate choose an $h$-space in the kernel of its projection.}
+  {The three spaces meet pairwise only at zero.}
+  {proof-prop:transport}
+\ReaderAlias{proof-prop:transport}{H_i}{H_1,H_2,H_3}
+\ReaderSymbol{proof-prop:transport}{F}
+  {Common codomain}{Vector space}
+  {Seek a linear map from $L$ to this $h$-space that restricts to an isomorphism on each $H_i$.}
+  {Its kernel then supplies a $p$-space projecting onto all three coordinates.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{t}
+  {Choice in the extension field}{Scalar}
+  {Use $x+ty$ to combine the first two summands after identifying each with the extension field.}
+  {Choose $t$ different from zero and minus one. This requires $q^h>2$.}
+  {proof-prop:transport}
+\ReaderSymbol{proof-prop:transport}{a}
+  {Common parameter dimension}{Integer}
+  {Take the largest dimension of the local spaces chosen along the path.}
+  {Matching their maps at adjacent cuts yields a global witness of dimension at most $a$.}
+  {proof-prop:transport}
+
+% proof-thm:sharp
+\ReaderSymbol{proof-thm:sharp}{j}
+  {Logarithmic contribution}{Integer}
+  {The quantity $\lfloor\log_q(1+r/b)\rfloor$ governs the larger-block examples.}
+  {The binary case $j=2$ uses a separate construction with four hyperplanes.}
+  {proof-thm:sharp}
+\ReaderSymbol{proof-thm:sharp}{H}
+  {Common part}{Subspace}
+  {In the larger-block construction take $H$ of dimension $b-1$ in $E=H\oplus F$.}
+  {Every dual block $H\oplus X$ contains this space.}
+  {proof-thm:sharp}
+\ReaderSymbol{proof-thm:sharp}{F}
+  {Complementary space}{Vector space}
+  {Take $F$ of dimension $j$ and use its points to index the dual blocks.}
+  {For $j\ge2$ the remaining points still span after any one omission.}
+  {proof-thm:sharp}
+\ReaderSymbol{proof-thm:sharp}{X}
+  {Indexing point}{Line}
+  {Each one-dimensional subspace $X$ of $F$ gives the dual block $H\oplus X$.}
+  {The resulting blocks cover $E$.}
+  {proof-thm:sharp}
+\ReaderSymbol{proof-thm:sharp}{N_d}
+  {Number of projective points}{Integer}
+  {A space of dimension $d$ has $(q^d-1)/(q-1)$ lines.}
+  {The singleton construction uses two copies of each line, giving rank $2N_d-d$ before padding.}
+  {sec:width}
+\ReaderSymbol{proof-thm:sharp}{bN_j}
+  {Total dimension of the dual blocks}{Integer}
+  {The larger-block construction uses $N_j$ blocks of dimension $b$.}
+  {Subtract $b+j-1$ to obtain the rank before padding.}
+  {proof-thm:sharp}
+\ReaderSymbol{proof-thm:sharp}{u_i}
+  {Cut representative}{Binary vector}
+  {For a putative width-one path, take the unique nonzero vector of the cut or zero for a zero cut.}
+  {This argument treats the exceptional singleton case $q=d=2$.}
+  {proof-thm:sharp}
+\ReaderAlias{proof-thm:sharp}{u_i}{u_{i-1}}
+\ReaderSymbol{proof-thm:sharp}{v_i}
+  {Block representative}{Binary vector}
+  {This is the unique nonzero vector of the singleton block at step $i$.}
+  {The path rule forces either addition or equality of all three vectors.}
+  {proof-thm:sharp}
+
+% proof-cor:equality
+\ReaderUse{proof-cor:equality}{sec:width}{A}
+\ReaderUse{proof-cor:equality}{sec:width}{I}
+\ReaderUse{proof-cor:equality}{sec:width}{T_i}
+\ReaderUse{proof-cor:equality}{sec:width}{a_i}
+\ReaderUse{proof-cor:equality}{sec:width}{H}
+\ReaderUse{proof-cor:equality}{proof-eq:paired}{d}
+\ReaderUse{proof-cor:equality}{proof-eq:paired}{j}
+
+% proof-prop:paired-threshold
+\ReaderSymbol{proof-prop:paired-threshold}{L}
+  {Distinguished binary plane}{Subspace}
+  {Fix a space of dimension two inside a binary four-space and assign its three points to the three spaces of dimension three through it.}
+  {In each of those spaces use the two planes through the assigned point other than $L$.}
+  {proof-prop:paired-threshold}
