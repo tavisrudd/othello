@@ -9,6 +9,31 @@ def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
+def mark_readers(site):
+    """Use the Readers built in this release, including newly added papers."""
+    index = site/'papers/index.html'
+    readers = {p.parent.parent.relative_to(site).as_posix() + '/'
+               for p in (site/'paper').glob('*/read/index.html')}
+
+    def mark(match):
+        path, title = match.groups()
+        if path not in readers:
+            return match[0]
+        readers.remove(path)
+        return (f'<div class="reader-entry">{match[0]}'
+                f'<a class="reader-sigil" href="{path}read/" title="Open Interactive Reader" '
+                f'aria-label="Open Interactive Reader for {title}">'
+                '<svg aria-hidden="true" viewBox="0 0 20 18" fill="none" stroke="currentColor" '
+                'stroke-linejoin="round" stroke-width="1.5">'
+                '<path d="M10 4Q6 1 1.5 2.5v12Q6 13 10 16q4-3 8.5-1.5v-12Q14 1 10 4v12"/>'
+                '</svg></a></div>')
+
+    html = re.sub(r'<a class="row" href="(paper/[^"]+/)"[^>]*>([^<]*)</a>', mark, index.read_text())
+    if readers:
+        raise ValueError(f'Readers missing from Papers list: {sorted(readers)}')
+    index.write_text(html)
+
+
 def reading(text):
     # Keep both sorts of TeX delimiters out of Markdown's emphasis and escape rules.
     formulas = []
