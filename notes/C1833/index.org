@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1833
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the four worst remaining offenders after C1832.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 17:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+- Card state STARTED → DONE [2026-12-17 Thu 17:19]
+  Note: Four covers and 16 headings revised. Verified all 22 pages and four local tagged mirrors. End of the requested guide pass.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
 :END:
@@ -35,10 +39,17 @@ Continue the approved four-guide shortlist after C1832. Keep the questions in ex
 
 Only the comparison guide of cubic-stabilization-m1, the Fano proof of symplectic-graph-reconstruction, arcs_complete_outside_conic and q13-passant-code, plus catalogue links and matching local mirrors.
 
-* TODO Revise the four remaining visual guides with obscured subjects
+* DONE Revise the four remaining visual guides with obscured subjects
 :PROPERTIES:
 :ID: org:01a28680-49aa-73fd-a7b4-c6819e4353e8
 :ADDED: [2026-12-17 Thu 17:14]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 17:19] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
 
 Check hypotheses, page fit, body preservation, metadata, links, renders and local mirror parity. Stop after these four.
+
+[[file:review.org][Editorial disposition, checks and local mirror tags]].

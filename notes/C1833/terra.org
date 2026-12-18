@@ -1,0 +1,44 @@
+#+title: C1833 — q13-passant-code
+
+* Reader and scope
+:PROPERTIES:
+:ID: org:01a28684-ce4f-7653-9d40-253713c8b717
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+“Recovering the plane of order 13 from a conic code” names the input
+and output. Four headings distinguish the even intersection rule, 78
+checks, parity versus full counts, and the recovered conic and polarity.
+Compared the private HTML against 38a8147c7 with only title and h1 removed.
+The body, questions and diagrams match exactly.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a28684-ce4f-7653-9d40-253619155012
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+The existing private build.py expected relative links, so it rejected
+the existing README on the first update. Matched the current Pages URL
+and exact fragments in the same order, following the private
+cubic-stabilization-m1 check. Used the actual README throughout. Tested
+rejection of wrong page fragments, wrong image order and private HTML.
+Ran notes/main/visual-guide-sources/render.py update and check for
+q13-passant-code. Inspected all five pages in colour and grayscale,
+checked their links, numbers, headings, title, author, subject and
+language, and verified the README accordion. The label checker found
+eight panels. No manuscript, Lean or certificate work.
+
+* Local revisions
+:PROPERTIES:
+:ID: org:01a28684-ce4f-7653-9d40-253512932bc9
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+- Authority =5bf89387dced79040d563761f81344b709f82912=.
+- Mirror =03d5403aedc754138aa031248ff701461e2cc7e6=, local v0.6.4.
+- Compared the formal disclosure in the README and manuscript against
+  the approved form. The previous mirror verified and matched the
+  materialized pre-edit export, including the registry Makefile rewrite
+  and separate companion exclusion. Both committed plans and audits had
+  zero findings. Sync changed the guide, five previews and two metadata
+  files. Compared the manuscript PDF and all six guide files byte for
+  byte. Verified the 41-file manifest, clean mirror and local tag at HEAD.
+  No remote writes.

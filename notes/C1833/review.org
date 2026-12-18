@@ -1,0 +1,56 @@
+#+title: Final four visual guides · 17 December 2026
+#+date: 2026-12-17
+
+* Editorial disposition
+:PROPERTIES:
+:ID: org:01a28684-ce39-7706-b91a-5dfc4e2509c6
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+Tavis approved the four remaining guides where the subject or the
+conclusion was hardest to identify by scanning. No further round planned.
+Changed four cover titles and 16 of 18 numbered plate headings. Kept
+“At equality every collision is maximal” and “Seven lines give a
+contradiction”. Compared with 38a8147c7, all numbered pages retain the
+same text below the headings, including questions. No manuscript changes.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a28684-ce39-7706-b91a-5dfb63de5518
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+Inspected all 22 pages in colour and grayscale. Checked 36 panel labels,
+heading fit, numbering, PDF metadata and links, README accordions and
+preview reproduction. Each guide PDF and the other tracked PDF files
+match the local mirror. The catalogue a02455b64 matches 652dd30 in the
+local summary mirror. check_summary.py passed. No remote writes.
+
+- cubic-stabilization-m1 · comparison/guide.pdf only. The first two
+  plates distinguish equal ranks from different exponents and compare
+  the tests used in the two proofs. The last example concerns a product
+  of a variety with itself. The README retains the prior section anchor.
+  Pinned supplement.mk update and check for the comparison directory,
+  then make check for all three manuscripts in the mirror.
+  Authority bfdf3b451, local mirror c7ada8d.
+- arcs_complete_outside_conic · the first two moments count incidences
+  and collisions. The defect bounds a deletion count. The private TeX
+  and interactive editions agree. Pinned make update and check, checksum
+  verification, byte-for-byte manuscript rebuild and witness verifier.
+  Authority 0e340dc41, local mirror a8f9a47.
+- [[file:sol.org][symplectic-graph-reconstruction]] · fano-proof.pdf only.
+- [[file:terra.org][q13-passant-code]] · current Pages links and fragments checked.
+
+Standard disclosures and export scope checked. No incidental research
+findings. The four approved guides finish this pass at 44 of the original
+54 paper companions. The other ten remain unchanged.
+
+* Local revisions
+:PROPERTIES:
+:ID: org:01a28684-ce39-7706-b91a-5dfad2a3d682
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+| Guide | Revised cover | Plates | Mirror tag |
+|-------+---------------+--------+------------|
+| =cubic-stabilization-m1= | Two proofs of irrationality after one stabilization of a cubic threefold | 5 | =v0.25.6= |
+| =symplectic-graph-reconstruction= | Two nonisomorphic symplectic graphs on 120 vertices | 5 | =v0.2.5= |
+| =arcs_complete_outside_conic= | Secant coverage with prescribed holes | 4 | =v0.7.4= |
+| =q13-passant-code= | Recovering the plane of order 13 from a conic code | 4 | =v0.6.4= |

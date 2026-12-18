@@ -1,0 +1,37 @@
+#+title: C1833 symplectic-graph-reconstruction Fano proof
+#+date: 2026-12-17
+
+* Scope
+:PROPERTIES:
+:ID: org:01a28684-6f50-729b-a6f8-a4927ef70fec
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+“Two nonisomorphic symplectic graphs on 120 vertices” now appears on the
+cover, in the PDF title and in the README. The first four plates state
+what the two rings change, how 76 common neighbours identify a pair in
+one fibre, why a residue-preserving isomorphism acts by translation on
+each fibre, and how height evaluations sum to the carry. Retained “Seven
+lines give a contradiction” and the questions in the explanation and
+diagrams. No changes to the recognition guide or manuscript.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a28684-6f50-729b-a6f8-a49117bf188b
+:ADDED: [2026-12-17 Thu 17:19]
+:END:
+Ran the pinned manuscript-pdf environment's =python3 verification/build.py
+--update= followed by =python3 verification/build.py=. The full rebuild
+reproduced the manuscript, both guides and all page images. Inspected
+the six Fano pages in colour and grayscale. Confirmed that extracted
+text outside the title and headings is unchanged. Checked metadata,
+numbering, repository links, the ten panel labels and README accordion.
+The thumbnail and expanded image links point to pages 2 through 6 in order.
+
+Compared all 34 source blobs with the original mirror before editing.
+Checked the standard disclosure in the manuscript and README. The scoped
+exporter plan and audit passed before sync. Authority 92c014bc2 and local
+mirror 6cec494. No remote writes.
+
+Clean mirror =make check= and export verification passed. The 34 source
+blobs, tracked PDFs and Fano PNGs matched. Confirmed v0.2.5 at mirror HEAD.
+Manifest content SHA-256 36a52e06c40ca8eae81bf9555f4048b9f796f2df25d1fca5897c3f45082ae8a9.
