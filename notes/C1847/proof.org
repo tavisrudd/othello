@@ -16,10 +16,11 @@ The value of d is the theorem of =skewness-k3-five=.
 1. Equation. The even moments satisfy a three-term recurrence with cubic
    coefficients P_0, P_1, P_2. By duality f satisfies an equation of order three
    on each interval between critical values 0 < b < M, where b = 1/√30 and
-   M = 3/√20. Zero is a regular point. The recurrence was reconstructed from
-   exact moments modulo primes. Its existence, width and degree are covered by
-   =skewness-distribution= (moments theorem). Remaining step: derive these
-   coefficients from that paper's system, or bound the check.
+   M = 3/√20. Zero is a regular point. The moments theorem of
+   =skewness-distribution= guarantees a recurrence of this width and degree. Exact
+   rational moments leave one candidate up to scale (=checks/odd_n.py=), so this
+   is it. Duality: applying the dual operator to f gives an even, compactly
+   supported distribution with all moments zero, which vanishes.
 2. First integral. The equation is exactly a symmetric square. With
    w = (20t²−9)(30t²−1), p = w'/(2w) and q = 5(100t²−9)/(6w), the quantity
      Q(f) = w (2ff'' − f'² + 2pff' + 4qf²)
@@ -30,7 +31,8 @@ The value of d is the theorem of =skewness-k3-five=.
    decreasing directions. They contribute a one-sided term h ~ −A_b√(t−b) just
    above b, so f = g + h above and f = g below with g analytic at b. In the local
    basis g is a combination of the squares y_1², y_2² and h is a multiple of
-   y_1y_2. These are orthogonal for the quadratic form Q, so on (b,M) we have
+   y_1y_2: by the Morse lemma the defect is √(t−b) times a smooth function
+   (referee report, M3). These are orthogonal for the form Q, so on (b,M) we have
    Q(f) = Q(g) + Q(h) with Q(h) = 8000/(9π²). Hence Q = −4000/(9π²) on (−b,b).
 5. At zero, f'(0) = 0, so Q = 9(2f(0)f''(0) − (10/3)f(0)²).
 6. Continue the recurrence in k to k = −3/2. The moment E|T|^{2k} has poles at
@@ -49,8 +51,7 @@ the monodromy preserves a nondegenerate quadratic form on the quotient by its
 radical. At n = 5 that form is Q. For every odd n ≥ 5 evaluating the form on the
 germ at zero should give one quadratic relation among f(0), f''(0), and so on,
 or among the first odd absolute moments. Its constant is a sum of explicit
-contributions from critical points, so a rational multiple of a power of π.
-LEAD. First test: n = 7, where the relation would involve three quantities.
+contributions from critical points. Done: see [[file:odd.org][the odd sample size theorem]].
 
 * 3. n = 6 is different
 The relation E|G| = 67d/160 + 9/(64d) is still NUMERIC, below 10⁻¹²⁴.

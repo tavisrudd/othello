@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1846
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1843 follow-up; Tavis asked to push further in new cards
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 15:11]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state STARTED → WAITING [2026-12-18 Fri 15:38]
+  Note: Proof refereed and repaired. Needs Torgersen 1981 full text before any priority statement.
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
@@ -41,5 +45,5 @@ Private notes only. Prove the volume law, obtain an independent proof read, and 
 :ADDED: [2026-12-18 Fri 15:07]
 :END:
 
-[[file:volume.org][Statement and proof]]. Referee report to follow in =fable-referee.org=.
+[[file:volume.org][Statement and proof]] with the repairs from the [[file:fable-referee.org][referee report]]. Waiting on the full text of Torgersen 1981.
 

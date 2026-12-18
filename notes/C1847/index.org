@@ -41,5 +41,5 @@ Private notes only. Prove the closed forms found in C1843, starting with five re
 :ADDED: [2026-12-18 Fri 15:07]
 :END:
 
-[[file:proof.org][Proof at five readings and status of the rest]]. Referee report to follow in =fable-referee.org=.
+Done: [[file:proof.org][five readings]], [[file:odd.org][every odd sample size]], [[file:fable-referee.org][referee report]] on the first. Open: six readings, the even repulsion transfer, and a literature audit.
 

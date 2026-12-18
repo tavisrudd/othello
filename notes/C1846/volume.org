@@ -6,8 +6,7 @@ Private. Written out from [[file:../C1843/probabilistic.org][the C1843 outline]]
 * Statement
 Let X be a finite set and U an open set in R^d. Let p_θ, θ in U, be strictly
 positive probability vectors on X, smooth in θ, with θ ↦ p_θ injective and
-Fisher information I(θ) positive definite. Let K ⊂ U be compact, the closure of
-its interior, with boundary of measure zero. Let
+Fisher information I(θ) positive definite. Let K ⊂ U be compact with
   V = ∫_K √det I(θ) dθ > 0
 be its Fisher–Rao volume, P_θ = p_θ^{⊗m}, and
   c_m = max_q min_{θ∈K} Σ_x min(P_θ(x), q(x)),
@@ -26,16 +25,17 @@ volume. All statements are uniform for θ in a compact neighbourhood of K.
 2. Moderate deviations. Let t̂ be the maximum likelihood estimate over a compact
    neighbourhood K' of K. If r_m = √(a log m/m) with a fixed, then
      P_θ(ρ(θ,t̂) > r_m) = m^{−a/2+o(1)}.
-   Only the upper bound is used. Near θ, t̂ − θ is a linear average plus a term
-   quadratic in the empirical error. The linear average has Gaussian
-   exponential bounds at this scale. Injectivity and compactness make far
-   values of t̂ exponentially unlikely.
-3. Likelihood expansion. If ρ(θ,t̂(x)) ≤ C√(log m/m) and t̂(x) is interior, then
+   Only the upper bound is used. Let F_θ be the event that the empirical
+   frequencies are within C√(log m/m) of p_θ. Its complement has probability
+   below any fixed power of 1/m for C large. On F_θ, t̂ − θ is a linear average of
+   the score plus O(log m/m), by injectivity and compactness of K'. Apply the
+   scalar Chernoff bound to the bounded score in each direction of a
+   (1/log m)-net of the unit sphere. The net costs only a factor m^{o(1)}.
+3. Likelihood expansion. On F_θ,
      log P_t̂(x) − log P_θ(x) = (m/2) ρ(θ,t̂)² + o(1).
-   The cubic error is of order m (log m/m)^{3/2}. This needs the observed
-   information at t̂ to be close to I(t̂), which holds for empirical frequencies
-   within C√(log m/m) of p_θ. Outside that event the probability is below any
-   fixed power of 1/m, for C large.
+   The event is needed for curved families, where a small ρ(θ,t̂) alone does not
+   make the observed information close to I(t̂). Moreover, on F_θ, by injectivity on
+   K', P_s(x) ≤ e^{−c'm} P_t̂(x) for s in K' at a fixed positive distance from θ.
 
 * Upper bound: a random adversary
 Fix η > 0 and r² = (1+η) d log m/m. Draw θ from ν = vol/V on K. For every q, the
@@ -52,7 +52,8 @@ Fix ε > 0 and let K_ε be the closed ε-neighbourhood of K in ρ, inside U. Its
 V_ε tends to V as ε → 0, since K is closed. Let q be the mixture of P_s under
 vol/V_ε on K_ε. Put r² = (1−η) d log m/m and fix θ in K.
 
-On the event A that ρ(θ,t̂(x)) ≤ r and the expansion holds, Laplace's method gives
+Choose ε, then K' containing K_ε in its interior, then C, then m. On the event
+A = {ρ(θ,t̂(x)) ≤ r} ∩ F_θ, Laplace's method near t̂ and the last bound in tool 3 give
   q(x) ≤ C m^{−d/2} P_t̂(x),   P_θ(x) ≥ c m^{−d(1−η)/2} P_t̂(x).
 Hence P_θ(x) ≥ q(x) on A for large m, and
   Σ_x min(P_θ,q) ≥ q(A) = (1/V_ε) ∫_{K_ε} P_s(A) dvol(s).

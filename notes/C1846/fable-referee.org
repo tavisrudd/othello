@@ -1,0 +1,141 @@
+#+title: C1846 • Referee report on the Fisher volume law
+#+date: 2026-12-18
+
+Model: Claude Fable 5.2 (=claude-fable-5-2=), as named by this session's system
+prompt. Fresh sub-agent context; no run ID is visible from inside the session,
+so the supervisor should record it. Read: =volume.org= only. Not read: the C1843
+outline it links to (not needed for the proof as written).
+
+* Summary and contribution
+The note claims that for a smooth, injective, strictly positive d-parameter
+family on a finite alphabet, restricted to a compact K of Fisher–Rao volume V,
+the best worst-case overlap c_m = max_q min_θ Σ min(P_θ, q) of one law q on X^m
+with all m-sample laws satisfies c_m ~ ω_d (d log m)^{d/2} / (V m^{d/2}). The
+upper bound averages θ over normalised Fisher volume and splits on a ball around
+the maximum likelihood estimate. The lower bound uses a Jeffreys mixture on an
+enlarged set K_ε and shows that P_θ ≥ q on a ball of radius just below
+√(d log m/m).
+
+* Significance and scope
+1 − c_m is (up to the norm convention) Le Cam's deficiency of the totally
+uninformative experiment with respect to m replications, i.e. Torgersen's
+second information measure. A sharp leading constant given by Fisher–Rao volume
+is a clean total-variation analogue of the Clarke–Barron / Xie–Barron
+capacity asymptotics, with radius √(d log m/m) in place of the O(1/√m) cells of
+the relative-entropy theory. If new, it is a worthwhile short theorem. Novelty
+is NOT established; see Prior work.
+
+* Correctness
+Verdict: the theorem is correct as stated and the proof is correct in outline.
+I rederived every step; all gaps are routine and listed below with repairs. No
+step uses exponential-family structure, so curved families are covered,
+provided the event A is defined as in M2.
+
+What I checked by hand:
+1. Upper bound. min_θ ≤ ν-mean; min(P_θ,q) ≤ q·1[ρ(θ,t̂)≤r] + P_θ·1[ρ>r];
+   Fubini gives Σ_x q(x) ν(B(t̂(x),r)) + ∫ P_θ(ρ>r) dν. With r² = (1+η)d log m/m
+   the tail is m^{−(1+η)d/2+o(1)}, smaller than the main term by m^{−ηd/2+o(1)}.
+   Result: limsup c_m/main ≤ (1+η)^{d/2} for each fixed η. Correct. Any
+   measurable selection of t̂ works, including boundary or tied values, because
+   only ν(B(t,r)) ≤ ω_d r^d(1+o(1))/V uniformly in t ∈ K' is used.
+2. Tool 2 (moderate deviations), derived independently: on
+   |p̂ − p_θ| ≤ C√(log m/m), the implicit function theorem gives
+   t̂ − θ = I(θ)^{-1} S̄ + O(|p̂−p_θ|²), hence √m ρ(θ,t̂) = |I^{-1/2}√m S̄| + O(log m/√m).
+   For a unit vector u the bounded score gives the Chernoff bound
+   P(u·I^{-1/2}√m S̄ > x) ≤ exp(−x²/2 + O(x³/√m)) for x = O(√log m). A
+   (1/log m)-net of directions has polylog size, so P(√m ρ > √(a log m)) ≤
+   m^{−a/2+o(1)}, uniformly on compacts. Far values of t̂ are exponentially
+   unlikely by compactness and injectivity. Correct.
+3. Tool 3 (likelihood expansion). With L(t) = Σ p̂ log p_t and ∇L(t̂) = 0:
+   m(L(t̂) − L(θ)) = (m/2) Δᵀ J Δ + O(m|Δ|³), J = I(t̂) − Σ (p̂−p_t̂) ∂² log p_t̂.
+   On the frequency event J = I(t̂) + O(√(log m/m)), and ρ² = Δᵀ I(t̂) Δ + O(|Δ|³),
+   so the error is O((log m)^{3/2}/√m). Correct.
+4. Laplace bound. On A, splitting K_ε at |s−t̂| = log m/√m and at a fixed δ
+   gives q(x) ≤ (2π/m)^{d/2}(1+o(1)) P_t̂(x)/V_ε (the √det I Jacobian cancels
+   against the Gaussian integral). With P_θ(x) ≥ e^{−o(1)} m^{−d(1−η)/2} P_t̂(x)
+   the ratio P_θ/q ≥ c m^{dη/2} → ∞. The constants are irrelevant; only the
+   power gap matters. Correct.
+5. Coverage. For ρ(θ,s) ≤ r − δ_m, P_s(ρ(s,t̂) ≤ δ_m) → 1 by the uniform central
+   limit theorem since √m δ_m → ∞; the frequency event has P_s-probability → 1
+   because |p_s − p_θ| = O(r). vol B(θ, r−δ_m) = ω_d r^d(1−o(1)) since δ_m/r → 0.
+   Result: liminf c_m/main ≥ (1−η)^{d/2} V/V_ε. Correct.
+6. Limits. Both bounds are limsup/liminf statements for fixed η, ε, followed by
+   η, ε → 0; there is no genuine interchange. V_ε ↓ V because ∩K_ε = K (K closed)
+   and vol is finite on K_{ε₀}. Correct.
+7. Boundary. Enlarging to K_ε gives every θ ∈ K a full ball inside the mixture
+   support once r < ε. Correct, and the remark that the plain Jeffreys mixture
+   on K loses a constant at the boundary is right (half balls).
+
+Numerical sanity (binomial, K = [0.2, 0.8] in p, mixture on K_ε with ε = 0.15 in
+arc-length, m up to 10⁵, min over a θ grid): the mixture's worst overlap agrees
+to three or four digits with the Gaussian prediction
+(2/V_ε)·r* + 2(1−Φ(√m r*)), r*² = log(m V_ε²/2π)/m. This confirms the mechanism
+and the 1/V_ε factor. It also shows the leading law is approached only at
+relative rate 1/log m (ratio to the leading term ≈ 0.85 at these sizes with
+ε fixed).
+
+* Major comments
+M1. Tool 2 needs a proof, not a description. The sharp exponent a/2 for the
+   norm of a d-vector is the point; the scalar Cramér bound plus a net of
+   directions (item 2 above) suffices. State uniformity in θ ∈ K explicitly and
+   that only the upper bound is claimed and used.
+M2. Tool 3 as worded is false for curved families: ρ(θ,t̂) ≤ C√(log m/m) does
+   not imply that the observed information is near I(t̂), since p̂ can be far
+   from the model in a normal direction with t̂ still near θ. The note half-says
+   this. Repair: state Tool 3 on the event F_θ = {|p̂ − p_θ| ≤ C√(log m/m)} and
+   define A = {ρ(θ,t̂) ≤ r} ∩ F_θ. Then every later step is as checked above.
+M3. The Laplace bound needs (a) K_ε ⊂ K' so that P_s(x) ≤ P_t̂(x) on the whole
+   mixture support, and (b) a far-zone bound P_s(x) ≤ e^{−cm} P_t̂(x) for
+   |s − t̂| ≥ δ on F_θ, from injectivity on the compact K'. Neither is stated.
+   Fix the order of choices: ε, then K' ⊇ K_ε compact in U, then C, then m.
+M4. Priority gate remains open (see Prior work). Do not make a novelty
+   statement.
+
+* Minor comments
+1. Hypotheses are stronger than needed: "closure of its interior" and "boundary
+   of measure zero" are never used. Compact K with V > 0 suffices. Either weaken
+   or say why they are kept.
+2. Say that ρ is the geodesic distance of (U, Fisher metric) and that for small
+   ε the closed ε-neighbourhood is compact in U (the metric is comparable to the
+   Euclidean one near K).
+3. "Interior t̂" is automatic on A once K' is a neighbourhood of K_ε; say so.
+4. δ_m: any δ_m with √m δ_m → ∞ and δ_m = o(r) works; say so.
+5. Add the rate remark: the relative error is of order 1/log m, and for d = 1
+   the Gaussian heuristic suggests the refinement
+   c_m ≈ (2/V)√(log(m V²/2π)/m). A second-order theorem would make the result
+   far more usable and would settle whether the maximiser is asymptotically the
+   Jeffreys mixture at that order.
+6. Scope, simplex: the claim that the upper bound survives by exhaustion is
+   right in the form limsup c_m/rate ≤ 1/V(K_j) → 1/V(full) because min over a
+   larger set is smaller. Spell that out. "The paper's constant" should name the
+   paper by alias.
+7. The interpretation as a confidence-set statement (ν(B(t̂,r)) is the prior
+   volume of a confidence ball of level 1 − m^{−d/2}) is worth one sentence and is
+   probably how the classical literature would phrase it.
+
+* Prior work: what I searched and what I read
+- Torgersen, Ann. Statist. 9 (1981) 638–657. NOT read. Project Euclid returned
+  an anti-bot HTML page for the PDF and for the article page; zbMATH and
+  core.ac.uk returned 403; Google Books redirected to a captcha. I did not work
+  around these. What I saw is only search-engine summaries of the abstract and
+  keyword list: two deficiency measures (with respect to total information, and
+  of total ignorance with respect to the experiment), inequalities, behaviour
+  under replications; keywords include replications, risk, exponential
+  convergence, confidence sets, translation experiments.
+- Consequence: the quantity c_m is Torgersen's. Whether he has the smooth-family
+  asymptotics is unknown. The keyword "confidence sets" is a warning, since the
+  present proof is a confidence-ball argument. Someone must read the paper and
+  the deficiency chapters of his 1991 book before any priority statement.
+- Neighbouring literature surfaced by search summaries only (not opened):
+  Jeffreys-mixture minimax regret (Clarke–Barron, Xie–Barron and successors);
+  Rényi redundancy; tensorisation of total variation. Nothing found stating a
+  total-variation radius law with a Fisher volume constant. Also worth checking
+  by hand: Le Cam (1974), Helgeland (1982) and Mammen (1986) on the information
+  in additional observations.
+- Search depth: a handful of generic web queries. This is not an audit under
+  =notes/literature-audit-conventions.md=.
+
+* Recommendation
+Accept the mathematics after minor revision (M1–M3 written out). Hold any
+novelty or priority wording until Torgersen (1981) and the 1991 book are read in
+full.

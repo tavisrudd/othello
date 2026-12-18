@@ -1,0 +1,85 @@
+#+title: C1847 • A quadratic relation at zero for every odd sample size
+#+date: 2026-12-18
+
+Private. Extends [[file:proof.org][the five-reading proof]]. This file is new since the
+[[file:fable-referee.org][Fable referee report]] and has not been reviewed.
+
+* 1. Theorem
+Let n ≥ 5 be odd and w = (n−1)/2. Let W, B and V_k be the solution space, the
+invariant symmetric form and the vanishing cycle sums of =skewness-distribution=.
+Let y_0 in W be the germ at zero of the vector of densities Y. Then
+  B(y_0, y_0) = 2c_n [1 − (−1)^w C(n−1, w)],
+where c_n ≠ 0 is the universal constant that converts the physical local
+solutions K_k h^ν Z_k into the V_k. In particular y_0 is never isotropic.
+
+** Proof
+All references are to =skewness-distribution=.
+1. Normalization. Put V'_k = e^{iπ(k−1)/2} K_k h^ν Z_k, the correction in the jump
+   formula (Reconstruction theorem). Up to one constant these are the V_k, so
+   B(V'_k, V'_k) = 2c_n C(n,k), by the cycle intersection proposition with n − 3 even.
+2. One-sided defects. Here ν = (n−4)/2 is half an odd integer. On the left of
+   t_k the density is the real part of Y⁺ + V'_k. A real multiple of |h|^ν on one
+   side continues to an imaginary multiple on the other.
+   - k odd: V'_k is real. The density is g on the right and g + V'_k on the left.
+   - k even: V'_k is imaginary. The density is g on the left and g + D on the
+     right, where D is real and its continuation is cancelled by V'_k. So
+     D continues to −V'_k and B(D,D) = 2c_n C(n,k).
+   In both cases g is single valued at t_k.
+3. Orthogonality. The local monodromy T_k fixes g and T_k x = x − B(V_k,x)V_k/C(n,k).
+   Hence B(V_k, g) = 0.
+4. Crossing t_k from right to left therefore adds (−1)^{k−1} 2c_n C(n,k) to the
+   self-pairing. Start from zero beyond the maximum and cross t_1, …, t_w:
+     B(y_0,y_0) = 2c_n Σ_{k=1}^{w} (−1)^{k−1} C(n,k) = 2c_n [1 − (−1)^w C(n−1,w)]. ∎
+
+To check in review: that the constant in step 1 is the same for all k. The
+direct computation in section 2 confirms the ratios 1:2 at n = 5 and 1:3:5 at
+n = 7, which are C(5,k) and C(7,k).
+
+* 2. Explicit forms
+For n = 5 and 7 the density f of T = Σx_i³ solves an equation of order n−2 that is
+exactly skew-adjoint after multiplying by w(t) = ∏(critical factors). So B is
+its bilinear concomitant, a polynomial in f and its derivatives. Continuing
+the moment recurrence to k = −3/2, −5/2, … replaces derivatives at zero by odd
+absolute moments. With d the density of G at zero:
+
+- n = 5, with a = E|G|:
+    d(20a − 9d) = 80/(3π²).
+- n = 7, with a = E|G| and b = E|G|³:
+    [5(9289a − 10010b) − 5442d]² = 1575 d(100a − 39d) + 2016000/π².
+
+Checks for n = 7: the general concomitant computation agrees with independent
+high-precision values to 31 digits, and this simplified form to 18 digits.
+Simulation gives a = 0.48568 and b = 0.36854 against 0.485610 and 0.368569.
+Scripts: =checks/odd_n.py=, =checks/odd_relation.py=, =checks/seven_relation.py=.
+
+At n = 9 and 11 the order of the equation for f falls below n−2, so the form must
+be read on the full vector Y. The theorem covers these cases. No explicit
+relation was computed.
+
+* 3. The recurrence is now exact
+=checks/odd_n.py= computes rational moments and solves for a recurrence of the
+width w and degree r that the moments theorem guarantees. At n = 5 the rational
+rank is 11 in 12 unknowns, and at n = 7 it is 23 in 24. The solution is unique up
+to scale, so it is the guaranteed recurrence. This closes step 1 of the
+five-reading proof. The referee reached the same conclusion independently.
+
+* 4. What it means
+The paper records that for odd n the squared length gives a quadratic relation
+between derivatives, which saves one differential order. The new content is
+the value of that relation, and the consequence that central density and odd
+absolute moments are algebraically dependent. At n = 5 one determines the
+other. At n = 7 the pair (d, a) determines b up to a choice of sign.
+
+* 5. Mystery ledger
+- Settled: the ratios of the critical contributions. They are binomial.
+- Settled: the π² at odd n. K_k is π⁻¹ times an algebraic number.
+- Settled, conditionally on n = 6 remaining numeric: no analogue by this route for
+  even n, where the form is alternating and every self-pairing is zero.
+- Open: the n = 6 relation, which must come from complex multiplication.
+- Open: whether d at n = 7 has a closed form.
+- Open: a closed form for c_n in terms of derivatives.
+
+* 6. Prior work
+Not audited. The referee's searches found exact densities at n = 3 (Fisher) and
+n = 4 (McKay) and nothing on exact absolute moments. Lawford (arXiv:2609.29976),
+Mulholland 1977 and Geary 1947 must be checked before any claim.

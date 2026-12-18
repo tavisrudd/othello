@@ -1,0 +1,197 @@
+#+title: C1847 • Referee report on mean absolute skewness at five readings
+#+date: 2026-12-18
+
+Model: Claude Fable 5.2 (=claude-fable-5-2=), as named by this session's system
+prompt. Fresh sub-agent context; no run ID is visible from inside the session,
+so the supervisor should record it. Read: =proof.org= sections 1–5, both scripts
+in =checks/=, the statement of the density theorem in =skewness-k3-five= and the
+statements of the orders, moments and algebraic monodromy theorems in
+=skewness-distribution=. Not read: their proofs, nor the C1843 report.
+
+* Summary and contribution
+For five normal readings, with d the density of the sample skewness G at zero,
+the note proves E|G| = 9d/20 + 4/(3π²d). The density f of T = Σx_i³ on the
+centred unit sphere satisfies an order-three equation that is a symmetric
+square; it has a quadratic first integral Q. Q is evaluated from the
+square-root behaviour at the maximum M, transported across the saddle value b
+by an orthogonality argument, and read at zero as a relation between f(0) and
+f''(0). The moment recurrence continued to k = −3/2 gives E|T| as a linear
+combination of f(0) and f''(0). Elimination gives the theorem.
+
+* Significance and scope
+A closed form for an absolute moment of a classical statistic at a sample size
+where even the density has no elementary form is a nice result, and the
+mechanism (the monodromy-invariant form evaluated on the germ at zero) is the
+real content: it explains why a quadratic relation exists for odd n and not for
+even n. Sections 2–5 are leads or conditional statements and are labelled so.
+
+* Correctness
+Verdict: the theorem is correct, and the proof is correct given the two imported
+theorems. Three points are stated without proof (M1–M3); each has a short
+repair, and I closed M1 computationally subject to the imported existence
+statement.
+
+What I rederived by hand (independent of the scripts):
+1. Critical points: only two-valued points. k = 1 gives the maxima at
+   M = 3/√20, k = 2 the saddles at b = 1/√30. Tangent Hessians are ∓λ·Id with
+   λ(1) = 3√5/2, and (+λ, −λ, −λ) with λ(2) = √30/2. So at b there is one
+   increasing and two decreasing directions, as claimed.
+2. Amplitudes: A = (10/(πλ))√(2/λ) at M and A_b = (20/(πλ))√(2/λ) at b, from the
+   quadratic models and vol S³ = 2π². Match the script.
+3. Q(y²) = 0 and Q(y₁y₂) = −wW² for the order-two equation y'' + py' + qy = 0,
+   with wW² constant. Hence Q(a y₁² + c y₁y₂ + e y₂²) = wW²(4ae − c²), and
+   y₁y₂ is orthogonal to span(y₁², y₂²). Local exponents at a simple zero of w
+   are 0 and 1/2, no logarithms.
+4. Constants: Q = (A²/4) w'(M) = 4000/(9π²) on (b, M);
+   Q(h) = −(A_b²/4) w'(b) = 8000/(9π²). Both by hand.
+5. At zero: w(0) = 9, q(0) = −5/6, f'(0) = 0, so
+   2f(0)f''(0) − (10/3)f(0)² = −4000/(81π²).
+6. Residues: P_0'(−3/2) = 3/400, P_1(−3/2) = 0, P_1'(−3/2) = −1/80,
+   P_2(−3/2) = 5/72, giving E|T| = 9f(0)/50 − 27f''(0)/500. No other term
+   contributes: the poles of the Mellin transform at −1/2 and −3/2 are simple
+   (f is analytic and even at 0), P_0 and P_1 have simple zeros there, and the
+   finite parts are multiplied by zero. The third term is regular.
+7. Elimination and scaling f(0) = √5 d, E|G| = √5 E|T| give the theorem.
+8. Section 4 arithmetic: the d terms cancel exactly (8064/2907 = 896/323), so
+   d₂ = 71680/(8721π²d) follows from the stated transfer relation.
+9. Section 5: the negative linear term gives P(|G| ≤ h) ≤ 2dh for small h.
+
+What I ran:
+- Both scripts in =checks/= reproduce the stated outputs (symmetric-square
+  residual 0, dQ/dt = 0, constants, saddle signatures).
+- The leading coefficient of the reconstructed operator is t³·w and the
+  normalised coefficients are regular at 0, so zero is an ordinary point.
+- Independent exact moments (see M1): recurrence holds for k = 0..12 and the
+  solution space of the shape is one-dimensional.
+- Monte Carlo, 4·10⁶ samples: E|G| = 0.49574 ± 0.00018 against 0.495638;
+  density at zero 0.6035 ± 0.003 against d = 0.606115.
+- The same recurrence at k = −1/2 predicts
+  E|G|³ = (17/22)E|G| − (9/154)d = 0.34757; Monte Carlo gives 0.34789 ± 0.00030.
+  This is an independent check of the residue mechanism and of the P_i.
+
+* Major comments
+M1. Step 1, the recurrence. The coefficients were reconstructed modulo primes
+   and the note leaves "derive or bound the check" open. Repair, now done: the
+   moments theorem of =skewness-distribution= asserts that at n = 5 a recurrence
+   of width 2 and coefficient degree 3 holds for every k ≥ 0. The space of
+   triples (P_0,P_1,P_2) of degree ≤ 3 annihilating a_k for all k contains that
+   recurrence. I computed a_0..a_14 exactly by an independent method (Gaussian
+   moments of the integer cubic in Helmert-type coordinates, divided by
+   E R^{6k} = 2^{3k}(3k+1)!). The 13 equations k = 0..12 in the 12 unknown
+   coefficients have rank 11, and the note's P_i lie in the kernel. Hence the
+   note's recurrence is the true one up to scale. This is a proof conditional
+   only on the existence clause of the moments theorem. Rescaling T does not
+   change width or degree. Action: commit such a script as a check and cite
+   the theorem clause. Script used (run with
+   =uv run --no-project --with sympy python mom.py=, a few seconds):
+   #+begin_src python
+from fractions import Fraction as F
+from math import factorial
+from sympy import Matrix, Rational, symbols
+n=5; K=14
+h=[[1]*j+[-j]+[0]*(n-1-j) for j in range(1,n)]
+def mul(a,b):
+    r={}
+    for ea,ca in a.items():
+        for eb,cb in b.items():
+            e=tuple(x+y for x,y in zip(ea,eb)); r[e]=r.get(e,0)+ca*cb
+    return r
+c={}
+for i in range(n):
+    lin={tuple(1 if jj==j else 0 for jj in range(4)):h[j][i] for j in range(4) if h[j][i]}
+    for e,v in mul(mul(lin,lin),lin).items(): c[e]=c.get(e,0)+v
+c2=mul(c,c)
+def df(a):
+    r=1
+    for i in range(1,a,2): r*=i
+    return r
+def gauss(p):   # v_j ~ N(0, 1/(j(j+1)))
+    s=F(0)
+    for e,v in p.items():
+        if any(x%2 for x in e): continue
+        t=F(v)
+        for j,x in enumerate(e): t*=F(df(x),((j+1)*(j+2))**(x//2))
+        s+=t
+    return s
+a=[F(1)]; p={(0,0,0,0):1}
+for k in range(1,K+1):
+    p=mul(p,c2); a.append(gauss(p)/(2**(3*k)*factorial(3*k+1)))
+k=symbols('k')
+P=[(12*k**3+36*k**2+33*k+9)/800,-(58*k**3+261*k**2+393*k+198)/120,(9*k**3+54*k**2+107*k+70)/9]
+R=lambda x:Rational(x.numerator,x.denominator)
+print(all(sum(R(a[kk+i])*P[i].subs(k,kk) for i in range(3))==0 for kk in range(K-1)))
+M=Matrix([[R(a[kk+i])*kk**j for i in range(3) for j in range(4)] for kk in range(K-1)])
+print(M.rows,M.cols,M.rank())   # True / 13 12 11
+   #+end_src
+M2. Step 1, "by duality", and step 6, "continue the recurrence in k". Both need
+   one argument. Let L be the formal adjoint operator. L f is an even,
+   compactly supported distribution whose pairing with t^{2k} is the recurrence,
+   so all its moments vanish and L f = 0 as a distribution on R. This gives the
+   equation on each open interval between critical values. For Re k > 3/2 the
+   function |t|^{2k} is C³, so it is an admissible test function (cut off
+   outside the support), and the recurrence holds for the Mellin transform
+   μ(k) = E|T|^{2k} on that half-plane. Both sides are meromorphic, so it holds
+   everywhere. Without this the passage from integer k to k = −3/2 is unproved
+   (a relation valid at integers need not extend).
+M3. Step 4, the structure at b. Orthogonality is correct, but it needs more
+   than the leading asymptotic h ~ −A_b√(t−b). If f_above − g contained any
+   y₂² component (order t − b), then Q(f) = Q(g) + Q(h) would fail through the
+   cross term between y₁² and y₂². What is needed and true:
+   (a) f below b is smooth up to b, hence has no y₁y₂ component and continues
+   analytically to g; (b) f_above − g = √(t−b)·ψ with ψ smooth, i.e. only
+   half-integer powers. Proof sketch: by the Morse lemma the local contribution
+   is ½∫ ã(x, x²−s) 1[x² ≥ s] dx with ã smooth in (x, u = y²+z²). For s < 0 this
+   is smooth in s. For s > 0 it equals the same smooth function minus
+   ½√s ∫_{−1}^{1} ã(√s v, s(v²−1)) dv, and odd powers of √s v integrate to zero.
+   Then a solution with a purely half-integer expansion is a multiple of y₁y₂.
+   Add this lemma or a citation (Gelfand–Shilov; Arnold–Gusein-Zade–Varchenko,
+   fibre integrals at Morse points in odd dimension).
+   By contrast, step 3 needs only f ~ A√(M−t) undifferentiated: f → 0 kills the
+   y₁² component, and then Q(c y₁y₂ + e y₂²) = Q(c y₁y₂) for every e.
+M4. Imported results. The theorem rests on the density theorem of
+   =skewness-k3-five= (value of d) and the existence clause of the moments
+   theorem of =skewness-distribution=. I read their statements only. The
+   relation E|G| = 9d/20 + 4/(3π²d), with d defined as the density at zero, does
+   not depend on the Gamma value of d. Say so, and present the Gamma value as a
+   separate import.
+
+* Minor comments
+1. The side of the defect is not load-bearing. If the defect sat below b, then
+   Q(h) would be evaluated where w > 0 and equal −8000/(9π²) (the script prints
+   this), and Q on (−b, b) would again be −4000/(9π²). So
+   =saddle_directions.py= confirms the geometry but the theorem does not depend
+   on it. Worth saying; it removes one failure mode.
+2. "Q(f) = Q(g) + Q(h) on (b, M)": add that Q(g) is analytic near b and locally
+   constant on both sides, hence the same constant on both sides.
+3. State conventions once: G = m₃/m₂^{3/2} with divisor n, so G = √5 T, and
+   f(0) = √5 d. State μ(k) = E|T|^{2k} = 2∫₀^M t^{2k} f dt and the recurrence
+   Σ P_i(k) μ(k+i) = 0 explicitly; the P_i appear only in the script.
+4. The script comment "Q(A sqrt|t−c|) = −(A²/4) lim w/|t−c| up to the sign of w"
+   is the whole computation; put it in the note.
+5. Free corollary: the residue at k = −1/2 gives
+   E|G|³ = (17/22)E|G| − (9/154)d, and the recurrence then gives every odd
+   absolute moment in closed form. Checked by Monte Carlo above.
+6. Section 4: with section 1 the transfer relation reads
+   d₂ = (17920/2907)(E|G| − 9d/20), so d₂ is proportional to the constant of the
+   first integral alone. That exact cancellation is unexplained and suggests a
+   direct proof of the transfer relation through Q. The relation itself is
+   still a modular reconstruction, as the note says.
+7. Section 2: consistent with the monodromy theorem at n = 5 (no radical,
+   three-dimensional orthogonal quotient, matching the symmetric square).
+   Correctly labelled a lead.
+8. Section 3 was not checked numerically here. It is labelled NUMERIC.
+9. =saddle_directions.py= carries an unused variable and a misleading header
+   ("simulation-free" is fine, "(a)" has no "(b)").
+
+* Prior work
+A few generic searches. Summaries only; no source opened in full. A 2021 arXiv
+paper on Fourier cosine approximations to the null distribution of √b₁ states
+that exact densities are known for n = 3 (Fisher) and n = 4 (McKay) and unknown
+otherwise; Mulholland (Biometrika 1977) tabulates n ≤ 25 numerically. Nothing
+found on an exact mean absolute skewness at n = 5 or on a relation of this
+shape. This is a shallow check, not a literature audit.
+
+* Recommendation
+Accept after minor revision: write out M2 and M3, add the rank check of M1 as a
+committed script with the cited existence clause, and state the dependence on
+the two imported theorems. The mathematics of section 1 is sound.
