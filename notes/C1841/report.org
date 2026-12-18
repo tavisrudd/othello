@@ -1,0 +1,138 @@
+#+title: C1841 · Source note for the December 18 results snapshot
+#+date: 2026-12-18
+
+Target is [[file:../work-summary-results-snapshot.md][the snapshot]]. Baseline is its last refresh, 28c950b88 (C1637).
+Paths below are relative to the repository root unless they start with notes/.
+
+* How changes were found
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-960694765a13
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+- Section and table-row comparison of papers/summary/README.md and
+  ABSTRACTS.md between 28c950b88 and 81355b776, then diffs of THREADS,
+  GUIDES and VERIFICATION.
+- Cards closed since the baseline, from notes/*/archive-log.org, including
+  the uncommitted lines for C1380 and C1658.
+- Added and removed lines in every manuscript TeX file under papers/,
+  excluding guides and notation files. This found the one paper the
+  catalogue lags, sym5-griffiths-density.
+- Theorem statements were read in the manuscripts listed below. Proofs
+  were not rechecked and no computation was rerun.
+- Deposit state. Latest Zenodo version of each concept record compared on
+  2026-12-18 with the latest tag of the local mirror.
+
+* Source of each changed claim
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-9605116a0daf
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+| Snapshot entry                 | Source                                                                                                                              |
+|--------------------------------+-------------------------------------------------------------------------------------------------------------------------------------|
+| Counts 84, 83 and 10 areas     | papers/summary/README.md and papers/scripts/check_summary.py, which passes                                                          |
+| 60 guides, 50 papers           | papers/summary/GUIDES.md header, checked by the same script                                                                         |
+| sym5-fano-selmer               | sections/01 thm:selmer-basis, thm:analytic-order; 06a thm:saturated-29; 06d thm:sha-seven; 06f thm:quadratic-transfer              |
+| sym5-fano-selmer reviews       | notes/C1690/fable.org, editorial recommendation                                                                                     |
+| sym5-fano-family               | sym5_fano_family.tex thm:cofinite, thm:division-degree, thm:central-proportion, thm:fixed-field, thm:family-griffiths               |
+| sym5-fano-rigidity             | sym5_fano_rigidity.tex thm:rank, thm:local, thm:window; README, inputs section                                                      |
+| sym5-fano-second-fibre         | sym5_fano_second_fibre.tex thm:order, thm:comparison (H1), cor:shape and the input table                                            |
+| sym5-fano-heights              | sym5_fano_heights.tex abstract; sections/cm-graph.tex prop:cm-graph                                                                 |
+| sym5-griffiths-density         | sym5_griffiths_density.tex thm:explicit, thm:relative-intro, thm:quadratic-family; notes/C1380/report.md                            |
+| odd-symmetric-nonvanishing     | odd_symmetric_nonvanishing.tex thm:common-tail, thm:cyclic-count; README for the open proportion                                    |
+| sym3-bst-selmer                | sym3_bst_selmer.tex thm:uniform-descent, thm:bst-selmer-basis                                                                       |
+| edit-robust-summaries          | main.tex thm:sharp, thm:one, thm:scores                                                                                             |
+| ordered-allocation-tests       | main.tex thm:precision and abstract                                                                                                 |
+| kuramoto-split-square-barrier  | main.tex thm:barrier and the scope paragraph after it                                                                               |
+| repair-prices                  | order.tex thm:order; repair_prices.tex thm:ambiguity; depth.tex thm:depth; abstract                                                 |
+| channel-information-profiles   | main.tex thm:profiles, cor:two; abstract for witness length                                                                         |
+| ame-verification               | main.tex thm:two-allocations and abstract                                                                                           |
+| paired-division-fields         | main.tex thm:joint, thm:cutoff, thm:fields                                                                                          |
+| strand-deletion-images         | abstract; labels.tex thm:labels; selection.tex thm:selection                                                                        |
+| transvection-paths             | main.tex thm:paths; count.tex thm:fibres; orders.tex thm:separation                                                                 |
+| transversal-leakage-cost       | main.tex thm:budgets and abstract                                                                                                   |
+| local-circuit-traversal        | main.tex thm:traversal; transition.tex thm:transition; abstract                                                                     |
+| transversal-survival           | transversal_survival.tex thm:distance, thm:updates; cylinders.tex thm:cylinders; abstract                                           |
+| compositional-recovery         | sections/03-positive-density.tex thm:minimal-support-confinement; 09-contextual-refinement.tex cor:bounded-contextual-state         |
+| icosahedral-cubic-pencil       | icosahedral_cubic_pencil.tex thm:marked-period, thm:one-prime, abstract                                                             |
+| Parallel proofs and Voisin     | cubic-stabilization-m1 sections/01-introduction.tex, 07-torelli.tex and ledger row D1                                               |
+| Long                           | sym3_griffiths_cofinite.tex, related work                                                                                           |
+| four-order-edges               | main.tex abstract; notes/complete-ports/archive-log.org, C1734                                                                      |
+| He precedence                  | notes/C1783/2026-12-16-audit.org, claim disposition 1                                                                               |
+| Projective cap rules           | notes/C1838/2026-12-18-report.org, results 1 to 3                                                                                   |
+
+* Superseded or corrected in the snapshot
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-96043c3b4063
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+1. Order zero or two for 176c2, with order two conditional on (P) or (D).
+   Corrected in the December 14 update, the catalogue row and three
+   historical passages.
+2. Density-one Selmer rank in sym5-fano-family. Now cofinite for each
+   fixed prime at least 7.
+3. The private C1555 paragraph. Its cofinite statement and fixed-field
+   product result are now manuscript theorems.
+4. The second-fibre comparison at 1.13e-6 as the main result, and its
+   assumed local factors at 2 and 3. The manuscript now establishes that
+   local data in sections/order.tex, sec:local.
+5. Six descriptions in the December 14 list, and the rows for
+   compositional-recovery and icosahedral-cubic-pencil.
+
+* Discrepancies between sources
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-960318a9b4b7
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+The snapshot follows the manuscript in each case. Nothing under papers/ was
+changed.
+
+1. sym5-fano-selmer/claim-proof-novelty-ledger.md. Rows B14, B18, B19 and
+   B20 still make order two conditional on (P) or (D). The manuscript
+   states it without them. The ledger header also says there is no Lean
+   formalization, while lean/ exists and the theorem is marked a fragment.
+2. papers/summary/VERIFICATION.md says sym5-fano-selmer has no
+   proof-assistant formalization. The paper README describes partial Lean
+   coverage.
+3. papers/summary README and ABSTRACTS omit the certificate at 53 in
+   sym5-griffiths-density. The mirror is six commits past tag v0.8.5 and
+   Zenodo's latest is v0.8.5.
+4. sym5-fano-heights README and abstract treat central vanishing as
+   undecided. The README cites sym5-fano-selmer v0.7.0 with (P) and (D),
+   and its link for sym5-fano-family goes to the sym5-griffiths-density
+   repository.
+5. The related-papers section of the sym5-fano-selmer README still
+   describes sym5-fano-family as a density-one result.
+6. The sym3-bst-selmer README and catalogue summary state the descent
+   bound for surjective residual image alone. Theorem 1.1 needs (H1)–(H3)
+   for the Selmer bound.
+7. C1380's gate named a fresh Fable read. The recorded read ran on another
+   model, and the card says Tavis authorized export on that basis.
+8. C1840 is open on whether "two" and "four" cubics in sym5-fano-selmer
+   need a clarifying clause. It affects no statement here.
+
+* Not verified
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-96028dee8ba2
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+- The imports behind the order-two theorem and quadratic transfer. No
+  external referee report is recorded.
+- The finite height coefficients at u = 3/2, proved in no manuscript.
+- Priority of the new papers beyond what their own records state.
+
+* Checks
+:PROPERTIES:
+:ID: org:01a28b10-6f96-73f5-a29d-9601810e1a8d
+:ADDED: [2026-12-18 Fri 14:30]
+:END:
+
+Every relative link and anchor in the snapshot resolves. The catalogue has
+54 table rows and 29 list entries covering all 83 abstract headings, plus
+the nested companion. DOIs in the new rows match the catalogue. The six
+catalogue tables were padded by a whitespace-only formatter; review with
+=git diff -w=.
