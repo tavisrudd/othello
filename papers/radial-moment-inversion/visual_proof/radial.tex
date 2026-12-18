@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Many Radial Moments Identify a Walk?},
+\hypersetup{pdftitle={Recovering path powers from radial moments},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise},pdflang={en}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -62,9 +62,9 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \mono{VISUAL GUIDE / INVERSE PROBLEMS}\par\vfill
 \begin{minipage}{.467\linewidth}
-{\sizeat{36}{40}How many radial\\moments identify\\a walk?\par}
+{\sizeat{36}{40}Recovering path\\powers from\\radial moments\par}
 \vspace{18pt}
-{\sizeat{15}{19}A visual guide to the proof\par}
+{\sizeat{15}{19}Planar walks with unknown Gaussian noise\par}
 \vspace{30pt}
 {\sizeat{13}{16}Sharp Radial Moment Counts for Planar Random\\Walks with Unknown Gaussian Noise\par}
 \vspace{13pt}\mono{Tavis Rudd / December 2026}
@@ -79,7 +79,7 @@ whether the weakest path clears a power threshold.}
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in eleven plates}
 
-\plate{1}{POWER WITHOUT PHASE}{What can a receiver learn from power alone?}
+\plate{1}{POWER WITHOUT PHASE}{Three path powers and two noise parameters give five unknowns}
 {A radio receiver sees a sum of three paths plus noise. In a chosen power unit, does the weakest path contribute more than one on its own? Assume exact population moments.}
 \begin{panel}
 \sub{Lose the direction}{illustration}
@@ -140,7 +140,7 @@ rows give $s$ and $t$.
 \end{panel}
 \takeaway{Three path powers and two noise parameters make five unknowns. Why can five observations still fail?}
 
-\plate{2}{A CRITICAL FIT}{Move the paths while four observations stay fixed}
+\plate{2}{A CRITICAL FIT}{Four moments stay fixed as the path powers vary}
 {Start at $(x_1,x_2,x_3)=(1,2,3)$, $s=6$, $t=\tau=11/12$. Both noise eigenvalues are positive. Vary $t$ near $\tau$, keeping $Y_1,\ldots,Y_4$ constant. Dots mean derivatives along this curve.}
 \begin{panel}
 \sub{Find the only possible velocities}{local argument}
@@ -199,7 +199,7 @@ strictly increasing nearby.
 \takeaway{A zero derivative alone would prove too little. The positive curvature produces a second fit.}
 
 
-\plate{3}{A FOLD}{Two regular fits give opposite answers}
+\plate{3}{A FOLD}{Two three-path models agree on the first five moments}
 {The first four observations stay fixed. Put $F(t)=Y_5$ on this curve. At $t=\tau$ the two branches meet. We need two distinct inputs with exactly the same five observations.}
 \begin{panel}
 \sub{Straighten the local coordinate}{local argument}
@@ -251,7 +251,7 @@ $n+2$ moments for each $n\ge2$.
 \end{panel}
 \takeaway{The sixth moment distinguishes the nearby branches. Could a distant third fit agree with all six?}
 
-\plate{4}{ALL POSSIBLE FITS}{Count how often the two lists can trade places}
+\plate{4}{ALL POSSIBLE FITS}{For two triples, the difference in counts changes sign at most twice}
 {Compare any two sorted triples of nonnegative powers $x,y$, including repeats and zeros. For $z>0$ put $D(z)=\#\{i:x_i>z\}-\#\{i:y_i>z\}$.}
 \begin{panel}
 \sub{Sweep a threshold through both lists}{exact example}
@@ -306,7 +306,7 @@ Use the empty product for no changes, including $D=0$.
 \end{panel}
 \takeaway{A polynomial of degree at most two makes the integral nonnegative. Multiplying it by any real square keeps that sign.}
 
-\plate{5}{THE NOISE TERM}{Make the noise account for every remaining difference}
+\plate{5}{THE NOISE TERM}{A quadratic tests whether two noise anisotropies can fit six moments}
 {Suppose two fits agree through order six. Order them by $t\ge t'$. First take $t>t'$ and put $\beta=\sqrt{t+t'}$ and $w_0=tt'/(t+t')^2\in[0,1/4]$.}
 \begin{panel}
 \sub{Subtract the two moment columns}{local argument}
@@ -369,7 +369,7 @@ must be nonnegative in every direction $(u,v)$.
 \takeaway{To rule out different anisotropies, it suffices to find one direction where that quadratic is negative.}
 
 
-\plate{6}{FOUR REAL DIRECTIONS}{Differentiate twice and keep two distinct roots}
+\plate{6}{FOUR REAL DIRECTIONS}{Two distinct zero lines force the quadratic to change sign}
 {A homogeneous polynomial in $u,v$ has one projective root for each line through the origin on which it vanishes. We will start with four such lines and finish with two.}
 \begin{panel}
 \sub{Check just three signs}{visual proof}
@@ -424,7 +424,7 @@ infinity. Repeat from four to three to two.
 \end{panel}
 \takeaway{A real quadratic with two distinct zero lines changes sign. The required nonnegativity is impossible.}
 
-\plate{7}{GLOBAL IDENTIFICATION}{Six settle the three-path question}
+\plate{7}{GLOBAL IDENTIFICATION}{Six moments identify the weakest of three paths}
 {The sign contradiction rules out $t>t'$. The two fits have the same anisotropy, even if one was initially allowed to have equal noise eigenvalues.}
 \begin{panel}
 \sub{Remove the remaining ambiguity}{visual proof}
@@ -482,7 +482,7 @@ The exact threshold above seven is outside this guide.
 \end{panel}
 \takeaway{Five power moments can produce opposite decisions. Six identify the weakest path globally. How sensitive is that answer?}
 
-\plate{8}{STABILITY}{Shrink the entire signal and watch which difference survives}
+\plate{8}{STABILITY}{The gap in the sixth moment can shrink as the sixth power of the scale}
 {For three paths in a bounded box, let $\delta$ be the largest absolute error between two lists of six population moments. Constants below may depend on the box.}
 \begin{panel}
 \sub{Keep the middle half of a gap}{from the paper}
