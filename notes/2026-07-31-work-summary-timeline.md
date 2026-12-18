@@ -1,7 +1,7 @@
 # Work Summary — Week-by-Week Timeline
 
 Companion to [`2026-07-31-work-summary.md`](2026-07-31-work-summary.md) (the timeless scope report).
-Dated entries span **2026-06-14 → 2026-12-07**, with quiet stretches Jun 28–30, Jul 27, and Aug 16–17. The December entries are a selective update; the intervening period is not yet reconstructed here.
+Dated entries span **2026-06-14 → 2026-12-18**, with quiet stretches Jun 28–30, Jul 27, and Aug 16–17. The December entries are a selective update; the period from Sep 18 to Nov 30 is not yet reconstructed here. The December 8–18 entries rest on card-closing dates in the lane archive logs and on the first-deposit dates recorded in `papers/summary/ABSTRACTS.md` (Zenodo dates, which are UTC and can be a day later than the local date a card closed).
 This is the *chronological* view; the scope report is the *state* view.
 
 ## Content split between the two documents — binding rule
@@ -1598,10 +1598,96 @@ campaign's sibling task had just rediscovered.
   passed two cold reads with fixes, and was unified with C1393 in that paper. These are
   distinct conclusions and exceptional-set bounds.
 
-- **Frontier.** The cubic-threefolds lane retains the ten-slot integral Hodge problem and
-  arithmetic follow-ups, including the Fricke-seed mirror-field residues at 349 and the
-  local test at seven. The lane's live Org cards, rather than this historical snapshot,
-  determine their current scheduling.
+- **Dec 8–10 — replays folded into three Griffiths papers, an A₅-pencil paper, and order 26.**
+  C1397 replayed the symmetric-fifth packets 06–08 byte for byte and folded them, with qualifiers
+  and cold referee revisions, into `sym5-griffiths-exceptional` and `sym5-griffiths-level3`. C1398
+  completed a literature audit and cold referee read of `optimal-selmer-fields` (all eleven comments
+  resolved). C1406 built `sym5-griffiths-all-depth` v0.1.0 with two independent verifiers (a C and a
+  Rust implementation), two cold referees (Astra and Opus) and one resolved arithmetic comment,
+  and exported it; the first public deposit is dated Dec 8, as is that of `optimal-selmer-fields`
+  and `conference-noise-metastability`. On Dec 9 C1422 released `icosahedral-cubic-pencil`
+  (v0.1.0/v0.1.1; first public deposit Dec 10) after two cold reads, `chordal-conference-reconstruction`
+  was rewritten and exported at v0.5.0 (C1418), and the metastability paper took an attribution
+  and referee revision (C1407, C1411). C1427 found part (b) of its question pre-empted by Hartlieb's
+  Theorem 0.4 and sharpened part (a). A symmetric-seventh packet (C1416, C1423) was reviewed: the
+  mathematics was correct with gaps listed, the screens are forced by orthogonal parity, and the obstruction was
+  folded into `sym5-griffiths-all-depth` v0.1.6. At order 26, C1404 (Dec 9) and C1417 (Dec 10)
+  recorded the selection headline as a theorem modulo one hypothesis (H3a), with Conjecture U refuted;
+  C1403 decided against a standalone order-26 paper because the statics theory is largely pre-empted.
+
+- **Dec 12–13 — a private result sweep, and a first deposit wave.** Cards C1449–C1461 closed the
+  sunset-pencil series (order, monodromy, arithmeticity and congruence images); C1462 and C1463
+  prepared `sunset-order` v0.2.0 and `sunset-monodromy` v0.1.0 locally, and the sunset, skewness,
+  `cubic-theta-notes` and `symplectic-graph-reconstruction` papers have first public deposits dated
+  Dec 12. `punctured-conic-reconstruction` was deposited (C1468), and Dec 13 deposits include
+  `skewness-k3-five`, `skewness-peaks`, `weighted-sphere-moments`, `phasor-moments`,
+  `radial-moment-inversion`, `private-multisampling`, `attention-subset-cost`, `balanced-trace-decoding`,
+  `ordered-reconstruction`, `sym5-griffiths-certificates` and `projective-nine-signs`. About seventy
+  cards closed on Dec 13, most of them private proof, review and visual-guide packets (C1481–C1553)
+  that explicitly leave author, release and priority decisions with Tavis or with the charter card
+  C1480. C1471 removed all startup folding directives from Org files (Dec 12).
+
+- **Dec 14 — verification and qualification, catalogue audits, and quantum-code exports.** C1554
+  completed its independent verification of the 176c2 central-vanishing proof only at the
+  conditional level, and C1567/C1568 qualified `sym5-fano-selmer` (v0.8.0) and `sym5-fano-heights`
+  (v0.21.0) locally, with the analytic hypotheses stated. The skewness trio was closed as published and pushed (C1445). On the AME side
+  C1571/C1574 corrected the two-state threshold to 1/6, and C1586 exported `ame_lu` v0.12.0 with the
+  uniform `ε ≤ 1/4` gap; local exports followed for `limited-independence-leakage`,
+  `transversal-survival`, `css-local-equivalence`, `cycle-power-cusps`, `transversal-leakage-cost`
+  and `local-circuit-traversal` (C1590–C1633). C1569 reviewed 66 manuscripts at catalogue level,
+  C1570 audited 149 READMEs and updated 15 paper links in eight repositories, and C1637 refreshed
+  the results snapshot to 75 preprints. Priority audit C1585 found no pre-emption and added verified citations to
+  `sunset-order`, `radial-moment-inversion` and `weighted-sphere-moments`; C1596 found uncited prior
+  literature (Mukai 1988 among it) while verifying twelve imported statements for `skewness-k3` (zero math errors).
+
+- **Dec 15 — the cubic-threefolds lane reorganises around hypothesis inventories.** C1641 and C1643
+  verified local `sym5-fano-family` v0.10.0 (cofinite specialization and an exact degree law) and the
+  new `sym5-fano-rigidity` v0.1.0; C1690 revised and refereed `sym5-fano-selmer`. C1555 recorded a conditional family
+  transfer. Cards in the C1680–C1727 range record directed reviews and clean guarded replays of the
+  Lean companions of `sym5-fano-selmer` and `sym5-fano-family` (declaration counts are on the cards);
+  the C1750 report states that manuscript statuses were left unchanged and that arithmetic
+  comparisons remain inputs. The complete-ports lane closed
+  some thirty cards on exact summaries, ordered allocation tests, and Pareto, skyline and tie
+  thresholds; many carry the phrase "priority open", so none of them is a priority claim. First
+  public deposits dated Dec 15 include `edit-robust-summaries`, `repair-prices`, `sym5-fano-rigidity`,
+  `odd-symmetric-nonvanishing`, `paired-division-fields`, `strand-deletion-images`, `transvection-paths`,
+  `css-local-equivalence` and several quantum-code papers.
+
+- **Dec 16 — selmer papers revised in parallel; first deposits for the allocation line.** Local
+  releases were prepared for `sym5-fano-heights` v0.23.0, `sym5-fano-family` v0.13.0 and
+  `sym5-fano-second-fibre` v0.5.0 (C1798–C1805), and two earlier articles were revised and tagged
+  v0.10.0 and v0.11.0 (C1748). `sym5-fano-selmer` took repeated revisions through the day (the direct
+  order-two argument at 29 and a quadratic transfer to varying primes), after which its abstract
+  states order two without a Riemann hypothesis, while its claim ledger (last edited Dec 14) still
+  lists B14, B18 and B19 as conditional. Four citation revisions were verified (C1792–C1795).
+  First deposits: `ame-verification`, `ordered-allocation-tests` and `channel-information-profiles`.
+  The clebsch lane closed C1102 (`clebsch-cubic-phase` published as 10.5281/zenodo.22666173),
+  proved that cubic equality forces GRS codes (C1770), recorded Prakash's proof as subsuming a logical
+  budget (C1373), and retired a rigidity headline after He's Theorem 2 (C1783). The conference-networks
+  lane prepared the Kuramoto split-square barrier paper (C1806–C1819); its Zenodo record is verified
+  as of Dec 16 (C1815), and the README dates the first deposit Dec 17.
+
+- **Dec 17–18 — sym3-bst-selmer, visual-guide passes, and cap-game transfer experiments.** C1332
+  published `sym3-bst-selmer` (DOI 10.5281/zenodo.25368541; README first-deposit date Dec 18 UTC). C1380
+  exported `sym5-griffiths-density` with `thm:relative-intro` and `thm:quadratic-family` extended to
+  the pair (53, 2) on Tavis's go-ahead; the card records its cold read as run on a
+  `gemini-4-neon-medium` session with no separate Fable run, and no model identity beyond that
+  label has been verified. C1821–C1833 ranked and revised the guide covers and plate headings in
+  batches of up to ten, verifying local mirrors and tags, and the build-system lane prepared
+  `finitegeom` 4150bab for `ame_lu` (210 axiom-set comparisons, C1825). The cap lane closed
+  C1834–C1838: transfer across two inequivalent order-23 arcs, minimum reply-table widths
+  (six first-legal entries per row; five with a parity clock), geometric signals that select a
+  shared reply, and a negative result for short invariant rules beyond order 13 (none of 33,762
+  wins at order 17). On Dec 18 C1839 recast the "Two Hard Problems" guide as fifteen plates in
+  four parts; Tavis pushed it and the live site was verified byte for byte. The fact-check's
+  two-versus-four cubics question is settled: `X_s` is isomorphic to `X_{-s}` (lemma
+  `lem:marking-swap` in `sym5-fano-selmer`), so the abstract's "two cubic threefolds" is right up
+  to isomorphism.
+
+- **Frontier.** Cards still open at Dec 18 in the cubic-threefolds lane include the symmetric-seventh
+  rank-14 Frobenius test at p = 13 (C1425, started, stale) and the theta-reconstruction packet
+  audit (C1439, started, stale); the family-transfer verification (C1555) was written while `sym5-fano-selmer` was conditional. The lane's live Org cards,
+  rather than this historical snapshot, determine their current scheduling.
 
 ---
 

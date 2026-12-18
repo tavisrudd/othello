@@ -1,0 +1,73 @@
+#+title: C1842 source note — work summary and timeline refresh to 2026-12-18
+#+date: 2026-12-18
+
+* Scope and method
+
+Refreshed =notes/2026-07-31-work-summary.md= (new "Current update — 2026-12-18" section, the
+2026-12-08 section kept as "Earlier update") and =notes/2026-07-31-work-summary-timeline.md=
+(header range, new December 8–18 entries, rewritten frontier bullet). Last refresh of both
+files was dc8fdef39 (2026-12-08); the timeline's own log gives the same commit.
+
+Dates in the timeline are lane archive-log closing dates (local time) or the "First public
+deposit" dates in =papers/summary/ABSTRACTS.md= (Zenodo, UTC).
+
+* Source for each new or changed claim
+
+** Work summary
+
+- Counts (84 preprints, ten areas, 60 guides, 50 papers): =papers/summary/README.md= line 3 and
+  section list, =papers/summary/GUIDES.md= line 3. December 8 count (34, five areas):
+  =git show dc8fdef39:papers/summary/README.md= line 3.
+- =sym5-fano-selmer= order two, four imports, 29-adic argument: =papers/sym5-fano-selmer/sym5_fano_selmer.tex=
+  abstract, =sections/01-introduction.tex= (Theorem thm:analytic-order), =sections/06-analytic-order.tex=
+  lines 155–170. Conditional audit: =notes/C1554/= closeout and =c 1554=. Lean coverage:
+  =notes/C1750/2026-12-16-report.org= ("fragment" for =thm:selmer-basis=, "absent" for
+  =thm:analytic-order=).
+- =sym5-fano-heights=, =sym5-fano-family=, =sym5-fano-second-fibre=, =sym5-fano-rigidity=,
+  =odd-symmetric-nonvanishing=, =sym3-bst-selmer=, =sym5-griffiths-all-depth=,
+  =sym5-griffiths-certificates=, =paired-division-fields=, =projective-nine-signs=, =sunset-order=,
+  =sunset-monodromy= (two papers), =skewness-distribution=, =strand-deletion-images=, =ame_lu=,
+  =css-local-equivalence=, =transversal-survival=, =ame-verification=, =channel-information-profiles=,
+  =edit-robust-summaries=, =ordered-allocation-tests=, =repair-prices=,
+  =conference-noise-metastability=, =kuramoto-split-square-barrier=, =icosahedral-cubic-pencil=: the
+  verbatim abstracts in =papers/summary/ABSTRACTS.md= (headings matched by title). Statements
+  were copied with their hypotheses (ERH for the =sym3-bst-selmer= basis, companion hypotheses
+  for =sym5-griffiths-all-depth=, finite height coefficients unproved for the second fibre).
+- Cap game: =notes/C1836/2026-12-17-report.org=, =notes/C1837/2026-12-17-report.org=,
+  =notes/C1838/2026-12-18-report.org=; card closings in =notes/cap/archive-log.org=.
+- Corrected: the December 8 paragraph's task IDs were removed (the scope report may not carry
+  them); the "34 manuscripts" count is marked as the December 8 figure; the dimension-only =8ε=
+  rounding corollary in the AME section is marked superseded by the uniform =ε ≤ 1/4= gap
+  (=ABSTRACTS.md= entry "Robust Local-Unitary Rigidity of Stabilizer AME States").
+
+** Timeline
+
+Card closing texts in =notes/*/archive-log.org= for every C-ID cited; deposit dates from
+=ABSTRACTS.md=; C1832-style guide batches from the =main= log; C1380's recorded cold-read
+label from the card text (model identity not verified, stated as such in the entry).
+
+* Discrepancies between sources
+
+1. =sym5-fano-selmer=: the manuscript (abstract, Theorem thm:analytic-order, README, last
+   edited 2026-12-16/17) states central order two without a Riemann hypothesis. The paper's own
+   =claim-proof-novelty-ledger.md= (last edited 2026-12-14) still has B14 "order zero or two,
+   exactly two under (P) or (D)" and B18/B19 "conditional on (D)", and the C1554 verification
+   (2026-12-14) is conditional. The 2026-12-14 results snapshot ("order zero or two") reflects the
+   intermediate revision. Both new texts follow the manuscript and flag the unresolved ledger.
+2. =sym3-bst-selmer=: card C1332 closed 2026-12-17 (22:03 local); README and ABSTRACTS give
+   first deposit 2026-12-18 (UTC). Timeline states both.
+3. =kuramoto-split-square-barrier=: Zenodo record verified on C1815 (2026-12-16), README deposit
+   date 2026-12-17. Timeline states both.
+4. Dec 8 text said =sym5-fano-selmer= "proves central analytic order two"; consistent with the
+   manuscript but not with the 2026-12-14 snapshot.
+
+* Unverified or not covered
+
+- The September 18 to November 30 period remains unreconstructed in the timeline (stated in its header).
+- Sections 5–9 of the work summary (frontier, tools, Lean ledger, publication track, gates) were
+  not refreshed; Ergodis and Lean-ledger changes since 2026-09-17 are not covered. Older task IDs
+  in the Ergodis paragraph near the performance-chain text remain.
+- Results were taken at abstract/ledger level from the portfolio files, not re-proved; the
+  December 12–16 private cards (complete-ports and ame-lu lanes, "priority open") were summarised
+  only by card text and are not stated as results in the work summary.
+- Website, Reader and guide work is summarised in one sentence.

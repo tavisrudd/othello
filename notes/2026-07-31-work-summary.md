@@ -4,12 +4,103 @@ A cross-thread synthesis of scope, agenda, results, dead ends, frontier, and too
 
 ---
 
-## Current update — 2026-12-08
+## Current update — 2026-12-18
 
-The portfolio has expanded well beyond its game-theory origins into algebraic and arithmetic
-geometry. The current `papers/summary/README.md` counts **34 manuscripts including companions**
-across five areas; they are not externally refereed, and verification is claim-specific. The
-September material below is a historical account, not a current release or gate inventory.
+As of December 18 `papers/summary/README.md` lists **84 preprints including companions** in ten
+areas, with 60 visual guides covering 50 distinct papers (December 8: 34 manuscripts in five areas).
+None is externally refereed, and verification is claim-specific. A "first public deposit" is a
+Zenodo record and can be a working draft; a local revision is a newer version in the repository or
+its local mirror that has not been deposited. The December 8 update and the September material below
+are historical accounts, not a current release or gate inventory. The full catalogue and the
+results snapshot (`work-summary-results-snapshot.md`) give each paper's stated
+hypotheses; this section records only what changed.
+
+- **The 176c2 symmetric-fifth line (corrected and extended).** The current `sym5-fano-selmer`
+  manuscript proves, computer-assisted and without a Riemann hypothesis, that the central order of
+  `L(Sym⁵E,s)` and the seven-adic Selmer dimension are both two, using one cycle at 29 and
+  reciprocity for central vanishing. The proof imports four cited theorems (symmetric powers of
+  non-CM elliptic curves, local–global compatibility, local Langlands, and analytic properties of
+  twisted L-functions), and its Lean companion covers only fragments of the Selmer-basis and order
+  arguments. An independent audit of December 14 verified the central-vanishing step only
+  conditionally on stated arithmetic inputs, and the proof was revised afterwards; the manuscript's
+  own claim ledger still lists those steps as conditional. Treat the order-two statement as the
+  manuscript's claim with its independent verification incomplete. The December 14 weakening to
+  "order zero or two" in the results snapshot describes an intermediate revision and is itself
+  superseded by the manuscript. `sym5-fano-heights` is unchanged in its claim (the 5.08 × 10⁻⁴⁵
+  comparison with `1/(2¹³·11³)` needs no central vanishing; exact equality, rationality and the
+  power 2¹³ remain open). `sym5-fano-second-fibre` proves, computer-assisted, order two at `s = 3`
+  for a second curve (`y² = x³ − 3024x − 26136`) from a Fano cycle modulo 89 and one quadratic twist;
+  its leading-term comparison with `405/29³` holds only to relative error below 9 × 10⁻¹⁰, with the
+  finite height coefficients unproved. `sym5-fano-family` now also proves a least-degree law for
+  enlarging the Selmer lattice and, on `X₀(3)`, a positive lower proportion of parameters with root
+  number +1 and central vanishing order at least two.
+- **Generic cohomology and growing primes.** `sym5-fano-rigidity` proves that the two Fano classes
+  generate the whole first Galois cohomology of the twisted symmetric fifth Tate module over every
+  number field, for every prime ℓ ≥ 7, with joint specialization at a growing set of coefficient
+  primes for density one of parameters. `odd-symmetric-nonvanishing` constructs one sequence of
+  cyclic fields preserving nonvanishing of all odd symmetric powers of a fixed finite family of
+  non-CM elliptic curves over ℚ. `sym3-bst-selmer` proves a uniform residual line-field descent
+  bound and applies it to three Buhler–Schoen–Top curves: independence of the two cycles modulo 5
+  and `dim Sel₅/5 ≤ 2 + dim Cl(M)[5]^θ` are unconditional, while the integral rank-two basis with
+  trivial 5-primary Tate–Shafarevich group assumes the Extended Riemann Hypothesis.
+- **Griffiths groups and division fields.** `sym5-griffiths-all-depth` removes the divisible-by-three
+  depth restriction for 176c2, conditional on the companion papers' Fano-cycle, trace and transport
+  hypotheses. `sym5-griffiths-certificates` extends the cofinite statement to algebraic j-invariants
+  over fields with a real place or a place of odd local degree above 3 (working notes).
+  `paired-division-fields` and `projective-nine-signs` give the exact common field of two division
+  towers for paired-branch hyperelliptic Jacobians and the exact condition for full degree of
+  square roots over projective 9-division fields. The December 8 statements for
+  `sym5-griffiths-tower`, `-density`, `-exceptional`, `-level3` and `sym3-griffiths-cofinite` are
+  unchanged.
+- **Sunset integrals and sample skewness.** `sunset-order` proves the order formula conjectured by
+  Lairez and Vanhove for closed periods of the two-dimensional sunset pencil with unit propagator
+  powers. `sunset-monodromy` proves finite index of the monodromy for generic masses and a
+  Zariski closure equal to the full symplectic or orthogonal group for every positive mass list;
+  its companion determines the congruence image for odd edge counts (five edges: least level 48).
+  `skewness-distribution` gives the density of sample skewness across critical values, with K3
+  periods at six observations and a an infinite-index monodromy group at seven whose congruence closure has index 480; the
+  K3-period, peak-recovery and singularity-survival papers are deposited as separate preprints.
+  `strand-deletion-images` and `transvection-paths` classify the integral images of Burau-type
+  braid subgroups and transvection-generated symplectic groups, with NP-completeness and
+  #P-completeness results when the label set varies.
+- **Quantum codes.** The revised `ame_lu` proves a gap independent of party count and local
+  dimension: for additive stabilizer AME(2m,q) states with `m ≥ 2`, vector distance `ε ≤ 1/4`
+  forces exact product-Clifford equivalence with summed squared errors at most `4ε²/3`, replacing the
+  dimension-dependent `8ε` rounding bound described in the historical section below.
+  `css-local-equivalence` proves that local-unitary equivalence of CSS codes of prime dimension can
+  always be replaced by local Clifford equivalence, with a cubic-time canonical form.
+  `transversal-survival` proves exponentially small survival in the code distance along continuous
+  transversal paths for qubit stabilizer LDPC codes. `ame-verification` proves that at most two
+  allocations of a total site budget suffice for optimal detection when verifying an AME state.
+- **Allocation, summaries and information.** `channel-information-profiles` characterizes the
+  mutual-information fractions finite channels can realize (the closure is the polytope cut out by
+  the less-noisy order; for two channels the characterization is complete, with shortest witnesses
+  that can grow exponentially). `edit-robust-summaries` gives the growth rate
+  `exp((1+o(1))πR√(k/3))` for `k`-thin grid subsets and the matching summary size, and
+  `ordered-allocation-tests` proves worst-case list counts of deterministic adaptive and fixed
+  strategies for identifying a two-resource table. `repair-prices` classifies the implications
+  among nine observations of a linear repair system.
+- **Conference matrices and Kuramoto oscillators.** `conference-noise-metastability` is publicly
+  deposited (December 8) with the `ε^(−3/2)` switching result for ten oscillators.
+  `kuramoto-split-square-barrier` proves that the barriers to escaping and to reaching synchrony
+  in the split square of seven weighted clusters agree to leading order, of order `s⁶(s+t)²`.
+  `icosahedral-cubic-pencil` proves that the three equivariant Pfaffian presentations of every
+  smooth member form a torsor under the fixed part of the intermediate Jacobian.
+- **Projective cap game (private).** At order 23 two inequivalent eight-cell arcs share one
+  first-legal reply table: six entries per row suffice and five cannot (five with a parity clock).
+  Short invariant reply rules computed from projectively invariant features win the whole empty
+  game through order 13 (none of 33,762 rules wins at order 17), and fail on larger order-23
+  to 43 boards. These are exact or computer-assisted results for stated policy models with no
+  manuscript and no bound uniform in `q`.
+
+Several of these results were released as working notes or drafts. Visual-guide and site work
+also continued; it adds no mathematical claims.
+
+## Earlier update — 2026-12-08 (superseded where marked)
+
+At that date `papers/summary/README.md` counted **34 manuscripts including companions** across five
+areas; the current count is in the update above. The September material below is a historical
+account, not a current release or gate inventory.
 
 Since December 1, twelve new paper directories have been added: `cm-divisor-threshold`,
 `elliptic-integral-hodge`, `sym5-fano-selmer`, `sym5-fano-heights`, `sym5-fano-family`,
@@ -22,7 +113,7 @@ all twelve have the same maturity or publication status. See `papers/summary/REA
 - **Integral Hodge theory.** `elliptic-integral-hodge` proves algebraicity in codimension or
   dimension at most four on every product of complex elliptic curves, and in all degrees when
   each non-CM isogeny class occurs at most nine times. The first unresolved unrestricted block
-  has ten factors in one non-CM isogeny class, in codimension five (C1320). The separate
+  has ten factors in one non-CM isogeny class, in codimension five. The separate
   `cm-divisor-threshold` determines the ramification criterion for primes dividing the ordinary
   divisor-product index under its maximal-order and Hodge-group hypotheses.
 - **Fano cycles and Selmer groups.** For 176c2, `sym5-fano-selmer` gives a computer-assisted
@@ -31,16 +122,16 @@ all twelve have the same maturity or publication status. See `papers/summary/REA
   a draft. The height and leading-term comparison papers give conditional and numerical results:
   the 176c2 height comparison matches its proposed rational value to relative error below
   5.08 × 10⁻⁴⁵, but exact equality and rationality remain open. The dyadic volume remains
-  undetermined (C1348); the registered third-fibre prediction awaits a costly certified test
-  and authorization (C1368).
+  undetermined; the registered third-fibre prediction awaits a costly certified test
+  and authorization.
 - **Griffiths groups.** Draft papers `sym5-griffiths-tower`, `sym5-griffiths-density`, and
   `sym5-griffiths-exceptional` progress from an explicit 176c2 construction to density one and
   then all but finitely many rational j-invariants, with an ineffective exceptional set. The
-  `sym5-griffiths-level3` paper reduces eight level-three exceptional curves to three (C1392).
+  `sym5-griffiths-level3` paper reduces eight level-three exceptional curves to three.
   `sym3-griffiths-cofinite` proves infinite-dimensionality for all but finitely many
-  j-invariants of each bounded degree and gives an explicit example (C1394). C1391 separately
-  certified coefficient primes 31 and 43 for a proposed subsequent revision of
-  `sym5-griffiths-exceptional`; that card is not itself a paper release.
+  j-invariants of each bounded degree and gives an explicit example. Coefficient primes 31 and 43
+  were separately certified for a proposed subsequent revision of
+  `sym5-griffiths-exceptional`; that certification is not itself a paper release.
 
 Other areas have advanced too. `high_weight_grs_cosets` now classifies the high-weight
 GRS/EGRS shells for arbitrary redundancy in its stated large-field range;
@@ -2108,7 +2199,7 @@ uniform semilinear, split-torus or Desarguesian-spread upgrade *even at zero err
 structural obstruction rather than a loss of precision. No manuscript wording was adopted from it.
 
 The referee-repaired quantitative bridge closes the printed `m = 2` proof scope without losing the
-headline radius or constant. A dimension-only `8ε` rounding corollary is now adopted in Paper I:
+headline radius or constant. A dimension-only `8ε` rounding corollary was adopted in Paper I at that point (since superseded by the uniform `ε ≤ 1/4` gap in the current update):
 the physical Pauli correction remains globally uncontrolled, but stabilizer cancellation removes it
 on one chosen logical input leg. A second external review repaired the phase convention, restored
 the exact qubit and AME–QMDS literature boundary, added the missing related-work scope, and
