@@ -223,6 +223,44 @@ The pentad led us to the counterexample at 31. It also exists at 29, where you w
 \takeaway{Both boards have the pentad, and only one has my win. Can a symmetry ever settle a board by itself?}
 #+end_src
 
+* From the game to the arithmetic
+
+The turn happens in three places: the last line of plate 10, the opening
+page of part II, and the first lines of plate 11. It uses one idea the
+reader already has from plate 08. A single good move shows that you win,
+but to prove a loss you must answer every move. Finding two classes is the
+first kind of task and excluding a third is the second.
+
+** Last line of plate 10
+
+Plate 10 is approved text, so this is a proposal. The present closing
+question moves to the end of the right panel, and the new line looks ahead.
+
+#+begin_src latex
+% append to the last paragraph of the right panel
+Could four pairs close both lines by move 14, even with both of us helping? Our example leaves six holes.
+% replace the closing line
+\takeaway{We found patterns and had no reason to expect them to last. What if a problem came with a reason?}
+#+end_src
+
+** Opening page of part II
+
+Replaces the whole page, all four rows and the closing paragraph.
+
+#+begin_src latex
+\sectionheading{2}{II. Bloch-Kato}{II / THE BLOCH--KATO RANK CONJECTURE}
+\roadtitle{A pattern we have reason to expect}
+\resultrow{11}{Once bitten}{You won on the small boards we checked, and then I won at 31. So when we prove something about an elliptic curve using the prime 7, how much should we expect at 29?}
+\resultrow{11}{A reason}{Here we have more than small cases. The \wiki{Symmetric_algebra}{symmetric fifth power} of the curve has an \wiki{L-function}{$L$-function}, built from point counts. Bloch and Kato predict that its order of vanishing at the centre equals the dimension of a \wiki{Selmer_group}{Selmer group}. The order is two, and no choice of prime enters into it. So the dimension should be two at every prime.}
+\resultrow{11}{The easy half}{To show that you can win, I need only one good move. To show that the dimension is at least two, we need only two independent classes. We have them at 7 and at 29.}
+\resultrow{11}{The hard half}{To show that you've lost, I must answer every move you could make. To show that the dimension is exactly two, we must rule out every possible third class. We've done that at 7. At 29 we haven't.}
+\roadend{2}{The number 29 was a board size, and now it's a prime used for coefficients. That's a coincidence. The difficulty is the same in kind. We can find examples, and we need to exclude everything else.}
+#+end_src
+
+The first row says "the small boards we checked" because the guide shows
+only some sizes. The comparison concerns the shape of the two proofs and
+claims no theorem passing between the problems.
+
 * Plate 11 · The rank prediction
 
 - Running title: =THE RANK PREDICTION=
@@ -235,16 +273,16 @@ The pentad led us to the counterexample at 31. It also exists at 29, where you w
 \begin{panel}
 \sub{A double zero at the centre}
 % FIGURE: current plate 8, left panel, unchanged
-This time a conjecture tells us what pattern to expect. Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The completed function is symmetric about $s=3$, so its order of vanishing there is even. The paper proves that it vanishes and that $L''(3)$ lies between $40.146611$ and $40.146971$. The order is exactly two.
+Start with the count that doesn't depend on a prime. Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The completed function is symmetric about $s=3$, so its order of vanishing there is even. The paper proves that it vanishes and that $L''(3)$ lies between $40.146611$ and $40.146971$. The order is exactly two.
 \gap
-Bloch and Kato predict that this order equals a dimension in \wiki{Galois_cohomology}{Galois cohomology}, whichever prime $\ell$ we use for coefficients. So we expect two every time.
+Bloch and Kato predict that this order equals a dimension in \wiki{Galois_cohomology}{Galois cohomology}, whichever prime $\ell$ we use for coefficients. That's our reason to expect two every time.
 \end{panel}\hfill
 \begin{panel}
 \sub{Count independent global classes}
 % FIGURE: current plate 8, right panel, unchanged
 The \wiki{Tate_module}{Tate module} $T_\ell E$ packages the $\ell$-power torsion points. Put $V_\ell=\mathrm{Sym}^5(T_\ell E\otimes\mathbf Q_\ell)(-2)$. The dimension in question is that of $H^1_f(\mathbf Q,V_\ell)$, whose classes pass a local test at every place.
 \gap
-Two cycles built from lines on cubic threefolds give two independent classes. At $\ell=7$ they fill the space. At 29 they are still independent, but to rule out a third we need an input that we don't have.
+Two cycles built from lines on cubic threefolds give two independent classes. That's the easy half. At $\ell=7$ we also have the hard half, so they fill the space. At 29 we need an input that we don't have.
 \gap
 We'd been stuck like this in the game. We got out by looking for target positions instead of trying one move after another. So let's keep the curve and the cycles, and ask something else about them.
 \gap
@@ -562,10 +600,8 @@ and the size-5 pairs, the size-7 game lengths, a_23, a_47 and a_53 of
 
 * Where the story is still weakest
 
-- The step from plate 10 to plate 11 is still a change of subject. Plate 11
-  looks back to the target positions of plate 06, but the part II opening
-  page has to carry the turn. Its current rows need rewriting for this, and
-  they were not among the assigned plates.
+- The turn from plate 10 to part II now has its own text. It depends on a
+  proposed change to the closing line of plate 10, which is approved text.
 - On plate 12 the reader can count the curves but has to take independence
   from the paper. The right-hand figure illustrates the statement and does
   no work towards proving it.
