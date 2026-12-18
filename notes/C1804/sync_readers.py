@@ -45,7 +45,9 @@ BATCH_GUIDES = {
 }
 
 
-READERS.update({alias: ('--batch', 'main', None) for alias in BATCH_GUIDES})
+BATCH_STEMS = {'repair-prices': 'repair_prices'}
+READERS.update({alias: ('--batch', BATCH_STEMS.get(alias, 'main'), None)
+                for alias in BATCH_GUIDES})
 
 
 def build_command(alias, site):
@@ -66,6 +68,26 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def batch_sources(root, stem):
+    """Follow literal, same-directory inputs, including nested sections."""
+    pending = [stem + '.tex']
+    files = set()
+    while pending:
+        name = pending.pop()
+        if name in files:
+            continue
+        path = root / name
+        if path.is_symlink() or path.resolve().parent != root.resolve():
+            raise ValueError(f'Unexpected source path {path}')
+        files.add(name)
+        text = re.sub(r'(?m)(?<!\\)%.*', '', path.read_text())
+        for part in re.findall(r'\\(?:input|include)\s*\{([^{}]+)\}', text):
+            if not re.fullmatch(r'[\w-]+(?:\.tex)?', part):
+                raise ValueError(f'Unsupported Reader input {part!r}')
+            pending.append(part.removesuffix('.tex') + '.tex')
+    return files
+
+
 def inputs(alias, root):
     flag, stem, pdf = READERS[alias]
     paths = {stem+'.tex', (pdf or stem)+'.pdf', 'visual_proof/'+(
@@ -74,7 +96,7 @@ def inputs(alias, root):
         'guide.pdf' if flag else 'noise_visual_proof.pdf')}
     if flag=='--batch':
         paths.update(('README.md', 'notation/symbols.tex'))
-        paths.update(name+'.tex' for name in re.findall(r'\\input\{([\w-]+)\}', (root/'main.tex').read_text()))
+        paths.update(batch_sources(root, stem))
     if flag=='--skewness':
         paths.update(p.name for p in root.glob('*.tex'))
         paths.update(('README.md','verification/evidence.json','verification/bound.json','verification/bound.py'))
