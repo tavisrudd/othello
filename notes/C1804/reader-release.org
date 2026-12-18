@@ -14,7 +14,7 @@ python3 notes/C1804/sync_readers.py --paper skewness-k3
 python3 notes/C1804/sync_readers.py --rebuild --browser
 #+end_src
 
-The first command compares the eight releases with reader_sources.json,
+The first command compares the 17 releases with reader_sources.json,
 their local paper repositories and the local portfolio mirror. It checks
 the printed Lean excerpts at the exact commits and lines linked in the
 reader. Differences between the pinned finitegeom files and the current
@@ -209,7 +209,7 @@ and ame_lu remain for their owners. Only output hashes were updated for
 those three. The portfolio dry run found seven unrelated catalogue pages
 awaiting regeneration. None is a Reader or proof explorer page.
 
-* Pending eight-Reader export, 2026-12-17
+* Eight additional Readers exported locally, 2026-12-17
 
 Stage privately from the repository root with Pandoc and BibTeX on PATH.
 The stage flag excludes installation. Its argument must be a new directory.
@@ -220,7 +220,6 @@ work=$(mktemp -d)
 uv run --no-project --with markdown python -B notes/C1799/preview/release.py --stage-batch "$work/stage"
 site="$work/stage/math-papers-summary"
 python3 papers/scripts/check_summary.py
-python3 notes/C1804/check_batch_readers.py "$site"
 uv run papers/scripts/reader_audit.py --site "$site" --json --contexts > "$work/notation.json"
 python3 notes/C1804/test_check_readers.py "$site"
 python3 notes/C1804/check_readers.py "$site" --browser
@@ -242,13 +241,37 @@ agreed before staging.
   statement against a paper-specific list. In surviving-block-loss it checks
   that thm:width owns proof-thm:width and proof-eq:paired in order, numbered
   1 and 2. Ordinary single-proof checks remain in place.
-- [ ] Follow the export conventions for the eight paper mirrors before
-  taking a provenance snapshot. Among sync_readers.inputs the only missing
-  mirror file in each case was notation/symbols.tex.
-- [ ] Move the pending BATCH_GUIDES registrations into the regular release
-  and synchronization paths at promotion. The rebuild command must pass
-  both --batch and the alias. Reconcile guide titles before installation.
-  Rebuild the candidate manifest only after local mirror verification.
+- [X] The eight paper mirrors received notation/symbols.tex and generated
+  export metadata. All eight local paper checks passed and each lightweight
+  tag resolves to its verified commit.
+- [X] The normal generator and the provenance replay now share build_command.
+  The desktop and mobile batch fixture runs with the original browser tests.
+  All 40 revised guide titles matched GUIDES.md and the printed covers.
+  The 25 changed alt texts contain the corresponding title substitutions.
+
+The catalogue and Reader export at 1f02cd06f matches the local summary
+commit d271cca. Both trees have Git ID 74fcd63f122ef49190b944df13034e6eabdf6190.
+The eight-paper [[file:batch_one/checklist.org][review record]] covers the proof routes, scope decisions
+and examples. The approved paper claims, disclosures and PDF bytes were
+unchanged. The source for five metadata exports was d3a604365. Three
+others use the existing paper release branches plus only that revision's
+notation map, keeping subsequent Lean work separate.
+
+| Paper | Source | Mirror | Local tag |
+|-------+--------+--------+-----------|
+| balanced-trace-decoding | d3a604365 | fb1ee42 | v0.1.3 |
+| ordered-allocation-tests | 02d89b927 | 4f87892 | v0.2.2 |
+| edit-robust-summaries | dd4d18275 | 3ea6347 | v0.1.3 |
+| surviving-block-loss | d3a604365 | a9a8096 | v0.1.3 |
+| attention-subset-cost | d3a604365 | f110d3d | v0.1.3 |
+| projective-block-recovery | d3a604365 | 299052d | v0.1.3 |
+| ordered-reconstruction | d3a604365 | ad1ba26 | v0.1.5 |
+| channel-information-profiles | 01b5063db | ffa109a | v0.3.2 |
+
+The first full provenance pass also found two earlier Reader maps absent
+from their paper repositories. The conference-noise-metastability export
+at 49f8c17 (v0.17.6) carries notation/symbols.tex and the visual guide map
+from 1f02cd06f. Evidence replays and export verification passed.
 
 The eight additions used all 1,087 mapped definitions and 1,314 spellings
 across 6,713 matches. Coverage counts check usage of authored entries.
