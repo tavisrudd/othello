@@ -5,8 +5,8 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Does the Density Cross a Critical Value?},
- pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}}
+\hypersetup{pdftitle={The distribution of sample skewness at fixed sample size},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Reconstructing the Distribution of Sample Skewness at Fixed Sample Size}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -51,7 +51,7 @@
 \mono{VISUAL PROOF / SAMPLE SKEWNESS}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}How does the density\\cross a critical value?\par}
+{\sizeat{36}{40}The distribution of\\sample skewness at\\fixed sample size\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
@@ -91,7 +91,7 @@ spread sideways. Plate 2 explains why there are only two heights.}
 \hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in eight plates}
 
-\plate{1}{THE SPHERE}{What remains when we remove location and scale?}
+\plate{1}{THE SPHERE}{A normal sample reduces to a uniform direction on a sphere}
 {A normal sample gives a uniform direction. The fraction of directions between two levels of skewness is a probability.}
 \begin{panel}
 \sub{Project and fix the length}{local argument}
@@ -234,7 +234,7 @@ local coordinates in which
 \end{panel}
 \takeaway{The $t_k$ decrease from maximum to minimum. Each of the $\binom nk$ critical points at level $t_k$ has the same local model.}
 
-\plate{3}{RECONSTRUCTION}{Why does crossing a critical value require a correction?}
+\plate{3}{RECONSTRUCTION}{Crossing a critical value adds a local correction to the solution}
 {The differential equations take us around a singularity. On the far side, the integral includes a piece that no real sample can reach.}
 \begin{panel}
 \sub{Start at the maximum}{local argument}
@@ -309,7 +309,7 @@ $\cos(\pi\alpha)$.
 \end{panel}
 \takeaway{For $2\le k\le n-2$ and small $h>0$, \quad $Y(t_k-h)=Y^+(t_k-h)+e^{i\pi(k-1)/2}K_kh^\nu Z_k(h)$.}
 
-\plate{4}{SIX OBSERVATIONS}{A corner at zero and two vertical tangents}
+\plate{4}{SIX OBSERVATIONS}{At six observations the density has a corner and two vertical tangents}
 {At $k=2$ the correction is imaginary, so we keep the real part. At $k=3$ the density correction is real and changes the slope.}
 \begin{panel}
 \sub{Match across the saddle}{from the paper}
@@ -381,7 +381,7 @@ It makes the left slope exceed the right slope by $K_3=5/6$.
 \end{panel}
 \takeaway{Symmetry makes the two slopes at the corner equal and opposite. Thus $f'(0-)=5/12$ and $f'(0+)=-5/12$.}
 
-\plate{5}{MONODROMY}{What is the lowest possible order of an equation for the density?}
+\plate{5}{MONODROMY}{For $n=7$ the least linear and polynomial orders are five and four}
 {Plate 3 took a half-turn around a critical value. A full turn leads back to the same input, but it can change the solution.}
 \begin{panel}
 \sub{Continue around a loop}{from the paper}
@@ -451,7 +451,7 @@ Thus no polynomial relation can constrain the shorter list.
 \end{panel}
 \takeaway{At six observations the least orders are both three. At seven the least linear order is five and the least polynomial order is four.}
 
-\plate{6}{SEVEN OBSERVATIONS}{Can two finite tests see different things?}
+\plate{6}{SEVEN OBSERVATIONS}{The subgroups shrink to the identity but keep every modular image}
 {At seven observations the loop actions have integer matrices. In the subgroup $G$ of determinant one we can test these actions in two ways.}
 \begin{panel}
 \sub{Vary the second result}{local argument}
@@ -517,7 +517,7 @@ It cannot lift closed twice. Thus the shortest length grows every
 two steps and no fixed essential loop survives all the covers.
 \end{panel}
 \takeaway{Every nonidentity element eventually leaves the tower, yet every $G_j$ has the full image of $G$ at every modulus.}
-\plate{7}{THREE LETTERS}{Why can two attainable matrices be incompatible?}
+\plate{7}{THREE LETTERS}{Each word gives the same permutation modulo three and five}
 {For seven observations, the same word acts on three letters at two different primes. The permutations have to agree.}
 \begin{panel}
 \sub{Follow the same swaps twice}{local argument}
@@ -589,7 +589,7 @@ the extra factor of three when $15$ divides the modulus.
 \end{panel}
 \takeaway{A single word gives the same permutation twice. Matching only the signs loses a factor of three.}
 
-\plate{8}{THE INTEGRAL TEST}{How can one modulus decide all of them?}
+\plate{8}{THE INTEGRAL TEST}{Matching modulo 30 suffices for a match at every modulus}
 {Take an integral isometry at seven observations. For each modulus we may choose a different word to match it.}
 \begin{panel}
 \sub{First remove a matching word}{local argument}
