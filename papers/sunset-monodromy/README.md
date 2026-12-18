@@ -80,11 +80,11 @@ The [first guide](https://tavisrudd.github.io/sunset-monodromy/visual_proof/inte
 
 </details>
 
-## Why the level is forty-eight
+## The fixed-mass sunset group has level 48
 
 The [second guide](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf) follows the five-edge calculation from the sphere lattice back to the full lattice. The local tests at two and three require moduli 16 and 3.
 
-[![Cover. Why the level is forty-eight.](visual_proof/level-pages/page-1.png)](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf)
+[![Cover. The fixed-mass sunset group has level 48.](visual_proof/level-pages/page-1.png)](https://tavisrudd.github.io/sunset-monodromy/visual_proof/level-guide.pdf)
 
 <p>
 <a id="level-thumbnails" name="level-thumbnails"></a><a name="user-content-level-thumbnails"></a>
