@@ -9,7 +9,10 @@ import tempfile
 here = Path(__file__).resolve().parent
 root = here.parents[2] / 'papers/summary'
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--install', action='store_true', help='write changed site files to papers/summary')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--stage-batch', type=Path, metavar='NEW_DIR',
+                  help='keep an isolated preview with the pending Reader batch')
+mode.add_argument('--install', action='store_true', help='write changed site files to papers/summary')
 args = parser.parse_args()
 fixed = ['index.html', 'docs/index.html', 'site.css', 'site.js', 'absence.js', 'repair.js', 'clocks.js']
 sections = ['discover', 'papers', 'investigate', 'explore', 'visual-guides', 'ergodis', 'paper', 'subject']
@@ -21,6 +24,11 @@ with tempfile.TemporaryDirectory() as work:
     reader = here.parents[1]/'C1804/build.py'
     for flags in ([], ['--m1'], ['--recovery'], ['--ame'], ['--chordal'], ['--rigidity'], ['--barrier'], ['--skewness'], ['--cycle']):
         subprocess.run(['uv', 'run', '--no-project', reader, site, *flags], check=True)
+    if args.stage_batch:
+        sys.path.insert(0, str(reader.parent))
+        from sync_readers import BATCH_GUIDES
+        for alias in BATCH_GUIDES:
+            subprocess.run(['uv', 'run', '--no-project', reader, site, '--batch', alias], check=True)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]
     for section in sections:
@@ -42,6 +50,12 @@ with tempfile.TemporaryDirectory() as work:
             raise SystemExit(f'Private reference: {rel}')
         if not dest.is_file() or data != dest.read_bytes():
             changes.append(rel)
+    if args.stage_batch:
+        args.stage_batch.mkdir(parents=True, exist_ok=False)
+        shutil.copytree(site, args.stage_batch/site.name)
+        (args.stage_batch/'changes.txt').write_text(''.join(str(rel)+'\n' for rel in changes))
+        print(f'{len(files)} files checked, {len(changes)} differences staged for review')
+        raise SystemExit(0)
     if changes and not args.install:
         raise SystemExit(f'{len(changes)} stale files, starting with {changes[:3]}')
     for rel in changes:

@@ -32,6 +32,19 @@ READERS = {
 LINK = re.compile(r'https://github.com/tavisrudd/([^/]+)/blob/([0-9a-f]{40})/(.+\.lean)#L(\d+)(?:-L(\d+))?')
 
 
+# Pending Readers stay outside the public baseline until export.
+BATCH_GUIDES = {
+    'balanced-trace-decoding': 'matchings.pdf',
+    'ordered-allocation-tests': 'walk.pdf',
+    'edit-robust-summaries': 'grid-guide.pdf',
+    'surviving-block-loss': 'width.pdf',
+    'attention-subset-cost': 'support.pdf',
+    'projective-block-recovery': 'access.pdf',
+    'ordered-reconstruction': 'ordered.pdf',
+    'channel-information-profiles': 'guide.pdf',
+}
+
+
 def git(repo, *args):
     return subprocess.check_output(['git','--no-lazy-fetch','-C',repo,*args],stderr=subprocess.PIPE)
 
@@ -41,10 +54,14 @@ def digest(data):
 
 
 def inputs(alias, root):
-    flag, stem, pdf = READERS[alias]
+    flag, stem, pdf = ('--batch','main',None) if alias in BATCH_GUIDES else READERS[alias]
     paths = {stem+'.tex', (pdf or stem)+'.pdf', 'visual_proof/'+(
+        BATCH_GUIDES[alias] if flag=='--batch' else
         'skewness_visual_proof.pdf' if flag=='--skewness' else
         'guide.pdf' if flag else 'noise_visual_proof.pdf')}
+    if flag=='--batch':
+        paths.update(('README.md', 'notation/symbols.tex'))
+        paths.update(name+'.tex' for name in re.findall(r'\\input\{([\w-]+)\}', (root/'main.tex').read_text()))
     if flag=='--skewness':
         paths.update(p.name for p in root.glob('*.tex'))
         paths.update(('README.md','verification/evidence.json','verification/bound.json','verification/bound.py'))

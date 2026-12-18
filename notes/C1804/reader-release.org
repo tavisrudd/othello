@@ -208,3 +208,50 @@ inputs. Existing guide differences in cycle-power-cusps, clebsch-rigidity
 and ame_lu remain for their owners. Only output hashes were updated for
 those three. The portfolio dry run found seven unrelated catalogue pages
 awaiting regeneration. None is a Reader or proof explorer page.
+
+* Pending eight-Reader export, 2026-12-17
+
+Stage privately from the repository root with Pandoc and BibTeX on PATH.
+The stage flag excludes installation. Its argument must be a new directory.
+The difference inventory stays outside the generated site.
+
+#+begin_src sh
+work=$(mktemp -d)
+uv run --no-project --with markdown python -B notes/C1799/preview/release.py --stage-batch "$work/stage"
+site="$work/stage/math-papers-summary"
+python3 papers/scripts/check_summary.py
+python3 notes/C1804/check_batch_readers.py "$site"
+uv run papers/scripts/reader_audit.py --site "$site" --json --contexts > "$work/notation.json"
+python3 notes/C1804/check_readers.py "$site" --browser
+#+end_src
+
+The last command stops during static checking. The existing browser suite
+was run separately with check_readers.browser(site). All eleven existing
+fixtures passed. The batch fixture also passed at desktop and phone widths.
+The staging run checked 135 pages. The 104 changed files comprise 56 new
+Reader assets and pages, eight new Reader entry pages, nine rebuilt shared
+Reader scripts and 31 further pages with guide title or alt text changes.
+Review the latter separately. Catalogue and local summary mirror trees
+agreed before staging.
+
+- [ ] Resolve the static proof checks with approval. Eleven results link
+  to sections. In surviving-block-loss the second proof of thm:width uses
+  proof-eq:paired. Verify the ordered section destinations and both proof
+  owners and part numbers. The exact expectations are in
+  batch_one/browserQA.html. Preserve ordinary single-proof checks.
+- [ ] Follow the export conventions for the eight paper mirrors before
+  taking a provenance snapshot. Among sync_readers.inputs the only missing
+  mirror file in each case was notation/symbols.tex.
+- [ ] Move the pending BATCH_GUIDES registrations into the regular release
+  and synchronization paths at promotion. The rebuild command must pass
+  both --batch and the alias. Reconcile guide titles before installation.
+  Rebuild the candidate manifest only after local mirror verification.
+
+The eight additions used all 1,087 mapped definitions and 1,314 spellings
+across 6,713 matches. Coverage counts check usage of authored entries.
+Inspect individual contexts for ambiguous meanings and unmapped tokens.
+Each context has a formula, UTF-16 offset, token, symbol index (null for
+a gap) and location [block number, section, paragraph scope, block ID].
+The grid proof uses the pair (i,j) for cell coordinates before reusing the
+letters for steps. The projective pencil proof uses u for a vector and
+later a scalar. The map leaves bare u unassigned there.
