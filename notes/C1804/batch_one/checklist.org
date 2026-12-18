@@ -130,3 +130,14 @@ to their production counterparts. The new pair added 141 indexed nodes
 and 17 visual guide links. These checks cover conversion, formula rendering,
 map usage and local link targets. Browser interaction belongs to the separate
 trial fixture. No production registration or publication was made here.
+
+The final ten-paper preview passed =python3 notes/C1804/check_batch_readers.py SITE --trial=
+at 1440 and 390 CSS pixels. Running the trial against the old eight-paper
+preview first detected both missing Readers. Static checks on the new pair
+verified all six section routes, the example and the written proofs.
+All 787 map spellings and tooltip expressions tested with the portfolio
+KaTeX library rendered. Bare m in section 5 and v in section 7 of
+radial-moment-inversion have several meanings, so the map leaves those
+letters unbound. The manuscript and guide PDFs and all page images for both
+papers matched the local preview. Both read and proof routes served the
+checked bytes on port 42965.
