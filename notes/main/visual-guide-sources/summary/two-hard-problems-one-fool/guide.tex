@@ -688,9 +688,9 @@ Could four pairs of moves clear the row and the column by move 14, even with bot
 \roadtitle{A pattern with a reason behind it}
 \storyrow{Once bitten}{The small boards fooled us. Now we have an elliptic curve and a number that we've proved is two when we work with the prime 7. Should we believe it at 29?}
 \resultrow{12}{The reason}{The number is the dimension of a \wiki{Selmer_group}{Selmer group}. Bloch and Kato predict it from an \wiki{L-function}{$L$-function} of the curve's \wiki{Symmetric_algebra}{symmetric fifth power}, whichever prime we use. So we expect two again. At 29 we have two independent elements, called classes, and can't rule out a third.}
-\resultrow{13}{A new question}{The two classes come from geometric objects called cycles. Stuck at 29, we take one of those cycles. How many independent classes can we make from it? This is a different count, in a different group, and it has no limit.}
+\resultrow{13}{A new question}{The two classes come from geometric objects called cycles. Stuck at 29, we reuse the same construction on other curves and carry the results back to ours. How many independent classes does that give? This is a different count, in a different group, and it has no limit.}
 \resultrow{14}{Other curves}{Is our curve special? You can test another one by counting points.}
-\resultrow{15}{What's left}{The answer is the same for almost every curve. We can't list the exceptions.}
+\resultrow{15}{What's left}{The answer is the same for almost every curve. We can't list the possible exceptions.}
 \roadend{4}{The number 29 was a board size, and now it's a prime. That's a coincidence. The hard part is the same. Finding examples doesn't rule out everything else.}
 
 \plate{12}{THE RANK PREDICTION}{Two independent classes, and perhaps a third}
@@ -716,7 +716,7 @@ Bloch and Kato predict that this order equals the dimension of the Selmer group,
 \begin{panel}
 \sub{Count independent global classes}
 \begin{fig}
-\node at (6,4.94){Two Fano surfaces of lines on cubic threefolds};
+\node at (6,4.94){Fano surfaces of lines on cubic threefolds};
 \draw[solidline,->] (3.3,4.54)--(3.3,3.83);\draw[solidline,->] (8.7,4.54)--(8.7,3.83);
 \node at (3.3,3.4){cycle $A$ on $E^5$};\node at (8.7,3.4){cycle $B$ on $E^5$};
 \node at (6,2.56){$\ell$-adic Abel--Jacobi map};
@@ -726,17 +726,17 @@ Bloch and Kato predict that this order equals the dimension of the Selmer group,
 \node[anchor=west] at (5.1,1.6){a basis};
 \node[anchor=west] at (5.1,.58){independent, possibly more};
 \end{fig}
-Each cycle is a surface inside $E^5$, five copies of $E$. The Abel--Jacobi map sends it to its class in a Selmer group, one group for each prime $\ell$.
+Each cycle is a combination of surfaces inside $E^5$, five copies of $E$, chosen so that it vanishes in ordinary cohomology. The Abel--Jacobi map sends it to its class in a Selmer group, one group for each prime $\ell$.
 \gap
 Finding two independent classes is the easy half. The hard half is to rule out a third. We've done both at 7, and only the easy half at 29.
 \gap
-When we got stuck in the game, we changed the question from your reply to mine. Let's keep a cycle and change the question again.
+When we got stuck in the game, we changed the question from your reply to mine. Let's keep the construction and change the question again.
 \gap
 \href{https://tavisrudd.github.io/math-papers-summary/paper/fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve/}{\textcolor{blue}{Tavis Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}.}}
 \end{panel}
-\takeaway{At 7 the dimension is two. At 29 it's at least two. What else can one of these cycles tell us?}
+\takeaway{At 7 the dimension is two. At 29 it's at least two. What else can this construction tell us?}
 
-\plate{13}{THE TOWER}{One cycle gives new classes at every depth}
+\plate{13}{THE TOWER}{One construction gives new classes at every depth}
 {Divide $E$ by a subgroup of order three to get a new curve. Repeat without turning back. Follow the red chain outwards.}
 \begin{panel}
 \sub{Count the curves at each depth}
@@ -764,6 +764,8 @@ The points of order dividing three form a plane over $\F_3$. A subgroup of order
 Every new curve also has four such subgroups. One leads back. The other three go on, so each new ring is three times as large.
 \gap
 Since $E$ is defined over $\mathbf Q$, Galois conjugation permutes the curves in each ring.
+\gap
+The curve at the end of a chain has a Fano cycle of its own. Carry it back along the chain to $E$ and collect its Galois conjugates.
 \end{panel}\hfill
 \begin{panel}
 \sub{Every depth adds something new}
@@ -777,10 +779,11 @@ Since $E$ is defined over $\mathbf Q$, Galois conjugation permutes the curves in
 \node at (1.9,.65){$\vdots$};
 \node[red,anchor=west] at (9.1,1.5){new piece};
 \node[secondary] at (6.6,.45){Box sizes carry no information.};
+\node[secondary,anchor=east] at (11.8,4.5){from the second paper};
 \end{fig}
-Carry one of our cycles along a chain and collect its Galois conjugates. We count them in the \wiki{Griffiths_group}{Griffiths group}. It consists of cycles that ordinary cohomology can't detect. Two count as the same if one can be deformed into the other.
+We count these cycles in the symmetric-fifth part of the \wiki{Griffiths_group}{Griffiths group}, with rational coefficients. From here on that's the group we mean. It consists of cycles that ordinary cohomology can't detect. Two count as the same if one deforms into the other.
 \gap
-The papers prove that each depth gives a piece independent of all the earlier ones. A later argument, under its hypotheses, covers every depth. So this group is infinite-dimensional.
+The first paper proves that every third depth gives a piece independent of all the earlier ones. That already makes the group infinite-dimensional. A second paper covers every depth, assuming results from the papers before it.
 \gap
 That doesn't conflict with two on plate 12. This is a different group, and the curves further out need larger number fields.
 \gap
@@ -821,7 +824,7 @@ The number $a_p$ measures how far the count falls from $p+1$. The curve stays sm
 \end{fig}
 The ticks show every value $a_p$ can take. Suppose a curve over $\mathbf Q$ has good reduction at one of these primes and lands on a red ring. Then its Griffiths group is infinite-dimensional, as ours is. The paper explains these three values. Ours hits at 23. It misses at 47 and 53, but that doesn't matter.
 \gap
-These tests catch about 29 in 100 choices of coefficients modulo the three primes. Missing them all proves nothing. The paper goes further and shows that the same conclusion holds for curves of density one. Put the curves in order of size, and the share for which it holds tends to 100\%.
+These tests catch about 29 in 100 choices of coefficients modulo the three primes. Missing them all proves nothing. The paper goes further and shows that the same conclusion holds for curves of density one. Put the curves in order of the size of their coefficients, and the share for which it holds tends to 100\%.
 \gap
 \href{https://tavisrudd.github.io/math-papers-summary/paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q/}{\textcolor{blue}{\emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\mathbf Q$}.}}
 \end{panel}
@@ -844,13 +847,13 @@ These tests catch about 29 in 100 choices of coefficients modulo the three prime
 \node[anchor=west] at (.2,1.4){Elliptic curves, by $j$-invariant};
 \draw[secondary] (.5,.75)--(11.5,.75);
 \foreach \x in {.9,1.5,2.3,2.9,3.6,4.4,5.1,5.7,6.6,7.2,8,8.7,9.4,10.2,11}{\dotat{\x}{.75}}
-\node at (6,.2){finitely many may be missing, positions unknown};
+\node at (6,.2){finitely many may be missing, thirteen of them known};
 \end{fig}
-For paths we compute the values up to length 174, and an argument covers the rest. For the cap game you win at the blue sizes and I win at 31. Nothing we know carries over to the next odd board, which has size 37.
+For paths we compute the values up to length 174, and an argument covers the rest. For the cap game you win at the blue sizes and I win at 31. Nothing we know settles the next odd board, size 37.
 \gap
-Whether a curve's Griffiths group is infinite-dimensional depends only on its \wiki{J-invariant}{$j$-invariant}, a rational number that fixes the curve up to isomorphism over the complex numbers. All but finitely many are settled. The third row is schematic because we can't mark the rest.
+Whether a curve's Griffiths group is infinite-dimensional depends only on its \wiki{J-invariant}{$j$-invariant}, a rational number that fixes the curve up to isomorphism over the complex numbers. All but finitely many are settled. Thirteen of the rest are known. They are the curves with complex multiplication, which the method doesn't reach. We can't mark the others.
 \gap
-So when does an early pattern mean something? Each time we could trust one, we had an argument that said why it must continue. The pattern alone was never enough.
+So when does an early pattern mean something? When an argument says why it must continue. The pattern alone was never enough.
 \end{panel}\hfill
 \begin{panel}
 \sub{A finite set without a list}
@@ -866,15 +869,15 @@ So when does an early pattern mean something? Each time we could trust one, we h
 \node[anchor=west] at (.4,.75){your curve fails them all};
 \draw[other,->] (5.8,.75)--(7,.75);\node[anchor=west] at (7.3,.75){no verdict};
 \end{fig}
-The proof shows that the possible exceptions are finite in number. It gives no bound that would let us search for them and know when we had finished.
+The proof shows that the possible exceptions have only finitely many $j$-invariants. It gives no bound that would let us search for them and know when we had finished.
 \gap
-We can still work on one source of exceptions at a time. The obstruction at level three led to eight auxiliary curves. We've dealt with five.
+Where could they come from? Our method looks at how Galois conjugation moves the subgroups of order three and nine of $E$. This is level three. If it moves them in too few ways, the method can fail, and then $E$ gives a rational point on one of eight auxiliary curves. Five of them give no exceptions beyond complex multiplication.
 \gap
-Now bring us a curve that fails every test we have. It may be an exception. Or we may not have found the right test. We can't yet tell you which.
+Now bring us a curve that fails every test we have. It may be an exception, or we may not have found the right test. We can't tell which.
 \gap
-\href{https://tavisrudd.github.io/math-papers-summary/paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants/}{\textcolor{blue}{\emph{All but Finitely Many Rational $j$-Invariants}}} and \href{https://tavisrudd.github.io/math-papers-summary/paper/three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem/}{\textcolor{blue}{\emph{Three-Adic Images and the Level-Three Exceptional Curves}}}.
+\href{https://tavisrudd.github.io/math-papers-summary/paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants/}{\textcolor{blue}{\emph{All but Finitely Many Rational $j$-Invariants}}} and \href{https://tavisrudd.github.io/math-papers-summary/paper/three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem/}{\textcolor{blue}{\emph{Three-Adic Images}}}.
 \end{panel}
-\takeaway{Who wins at size 37? Is there a third class at 29? Which curves are exceptions? We still can't say.}
+\takeaway{Who wins at size 37? Is there a third class at 29? Which other curves, if any, are exceptions? We still can't say.}
 
 \newpage
 \pdfbookmark[1]{One Fool?}{closing}
@@ -913,7 +916,7 @@ Now bring us a curve that fails every test we have. It may be an exception. Or w
 {\sizeat{14}{17}The \wiki{Griffiths_group}{Griffiths group} records cycles that vanish in cohomology, modulo algebraic equivalence. The two cycles in our story suggest a new question. How many independent classes can we build by moving between isogenous curves?\par}
 \vspace{15pt}\hr\vspace{19pt}
 \bookrow{07}{induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve}{Induced Galois Representations in the Symmetric-Fifth Griffiths Group of an Elliptic Curve}{Start with 176c2. Follow Fano cycles along chains of 3-isogenies and organize their Galois conjugates.}
-\bookrow{08}{all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power}{All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power}{Under the companion hypotheses, the construction reaches every depth and gives growth in 17-adic Selmer groups.}
+\bookrow{08}{all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power}{All-Depth Griffiths Classes and Selmer Growth in a Symmetric Fifth Power}{Assuming results from the companion papers, the construction reaches every depth and gives growth in 17-adic Selmer groups.}
 \bookrow{09}{infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q}{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\mathbf Q$}{Move from one curve to a density-one result for curves over the rationals.}
 \bookrow{10}{infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants}{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational $j$-Invariants}{What can still go wrong? Over the rationals the possible exceptional $j$-invariants form a finite set.}
 \bookrow{11}{three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem}{Three-Adic Images and the Level-Three Exceptional Curves of the Symmetric-Fifth Griffiths Problem}{Look inside the exceptional set. A level-three obstruction leads to eight auxiliary curves, then three.}
