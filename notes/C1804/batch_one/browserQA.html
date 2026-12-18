@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>Eight Reader checks</title>
+<!doctype html><meta charset="utf-8"><title>Reader batch checks</title>
 <script type="module">
 // Independent expected addresses, proof boundaries and printed plate numbers.
 // Each row names a slug, its paper, statement count, illustrated passage,
@@ -21,6 +21,14 @@ const cases=[
  ['which-information-profiles-can-finite-channels-realize','channel-information-profiles',17,
   'thm:ties',6,'thm:deletion',{}]
 ];
+if(location.pathname==='/trialQA.html') cases.push(
+ ['sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise',
+  'radial-moment-inversion',9,'thm:main',7,'thm:risk',
+  {'thm:main':['sec:upper'],'thm:fold':['sec:fold'],'thm:uniform':['sec:long'],
+   'thm:list':['sec:inverse'],'thm:settings':['sec:settings','sec:adaptive']}],
+ ['repair-prices-and-subspace-containment-in-linear-codes','repair-prices',21,
+  'thm:order',3,'thm:ambiguity',{'thm:depth':['sec:depth']}]
+);
 const errors=[], delay=()=>new Promise(resolve=>setTimeout(resolve,100));
 for(const [slug,alias,count,start,plate,proof,routes] of cases){
  for(const width of [1440,390]){
@@ -41,6 +49,14 @@ for(const [slug,alias,count,start,plate,proof,routes] of cases){
    const statements=all('#paperText .statement'),written=all('#paperText .written');
    const data=JSON.parse(id('sources').textContent),profile=data.profile;
    test(profile.directory==='../'+alias+'/','paper directory');
+   if(alias==='repair-prices'){
+    test(profile.pdf==='repair_prices.pdf','manuscript filename');
+    for(const key of ['thm:ambiguity','thm:order']){
+     const heading=id('proof-'+key)?.querySelector('h4');
+     test(heading?.textContent.startsWith('Completion of the proof'),key+' completion heading');
+     test(heading?.querySelector('a')?.hash==='#'+key,key+' statement backlink');
+    }
+   }
    test(statements.length===count,'statement count');
    const visible=el=>{const top=el.getBoundingClientRect().top,box=paper.getBoundingClientRect();
      return top>=box.top-1&&top<box.bottom};
@@ -56,7 +72,7 @@ for(const [slug,alias,count,start,plate,proof,routes] of cases){
       link.href===url.href+'#'+sections[i]&&paper.contains(id(sections[i]))),key+' section destinations');
     const jumps=[...statement.querySelectorAll('button')].filter(btn=>btn.textContent.startsWith('Proof'));
     const parts=key==='thm:width'?['proof-thm:width','proof-eq:paired']:
-      sections.length||key==='rem:scale'?[]:['proof-'+key];
+      sections.length||key==='rem:scale'||(alias==='repair-prices'&&key==='ex:axes')?[]:['proof-'+key];
     test(jumps.length===parts.length,key+' proof button count');
     for(const [i,anchor] of parts.entries()){
      expected.push(anchor);
