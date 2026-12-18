@@ -33,7 +33,7 @@ Paths below are relative to the repository root unless they start with notes/.
 |--------------------------------+-------------------------------------------------------------------------------------------------------------------------------------|
 | Counts 84, 83 and 10 areas     | papers/summary/README.md and papers/scripts/check_summary.py, which passes                                                          |
 | 60 guides, 50 papers           | papers/summary/GUIDES.md header, checked by the same script                                                                         |
-| sym5-fano-selmer               | sections/01 thm:selmer-basis, thm:analytic-order; 06a thm:saturated-29; 06d thm:sha-seven; 06f thm:quadratic-transfer              |
+| sym5-fano-selmer               | sections/01 thm:selmer-basis, thm:analytic-order; 06a thm:saturated-29; 06d thm:sha-seven; 06f thm:quadratic-transfer               |
 | sym5-fano-selmer reviews       | notes/C1690/fable.org, editorial recommendation                                                                                     |
 | sym5-fano-family               | sym5_fano_family.tex thm:cofinite, thm:division-degree, thm:central-proportion, thm:fixed-field, thm:family-griffiths               |
 | sym5-fano-rigidity             | sym5_fano_rigidity.tex thm:rank, thm:local, thm:window; README, inputs section                                                      |
