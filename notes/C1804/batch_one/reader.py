@@ -182,9 +182,12 @@ class Reader:
         start = next(iter(self.steps))
         return dict(directory=f'../{self.alias}/', pdf='main.pdf',start=start,macros={},
                     sections={'paper-start':start,**self.sections,**{k:k for k in visuals if k.startswith('sec:')}},
-                    notationScopes=['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1']
-                    if self.alias == ms.COST else ['sec:4.2','subsec:coloring']
-                    if self.alias == ms.PROFILES else [],
+                    notationScopes={
+                        ms.LOSS: ['sec:4.1','sec:5.2'],
+                        ms.COST: ['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1'],
+                        ms.PROFILES: ['sec:4.2','subsec:coloring'],
+                    }.get(self.alias, []),
+                    products={ms.TRACE: ['hk'], ms.LISTS: ['kq','nq','Lr']}.get(self.alias, []),
                     visuals=visuals,guidePDF=self.guide,guidePages=[name for _,name in labels])
 
     def claims(self,nodes):
