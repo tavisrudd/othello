@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Why distance five forces leakage},pdflang={en},
+\hypersetup{pdftitle={Leakage along product paths in pure quantum codes},pdflang={en},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -61,9 +61,9 @@
 \mono{VISUAL GUIDE / QUANTUM CODES AND LIMITED INDEPENDENCE}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Why distance five\\forces leakage\par}
+{\sizeat{36}{40}Leakage along\\product paths in\\pure quantum codes\par}
 \vspace{15pt}
-{\sizeat{15}{19}A visual guide to the working note\par}
+{\sizeat{15}{19}The threshold at distance five\par}
 \vspace{32pt}
 {\sizeat{13}{16}Sharp Product Bounds under Limited Independence\\and a Distance-Five Threshold for Quantum Codes\par}
 \vspace{11pt}
@@ -88,7 +88,7 @@
 \end{minipage}
 \vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
 
-\plate{1}{THE THRESHOLD}{Can a product of local gates keep every input in the code?}
+\plate{1}{THE THRESHOLD}{One operator norm bounds survival for every input}
 {On a pure code of distance at least five, join two exact physical gates that differ by more than a phase. Use only continuous product paths.}
 \begin{panel}
 \sub{Test the original code once}{local argument}
@@ -134,7 +134,7 @@ Theorem~1.3 forces leakage on every such path from distance five on. For a pure 
 \end{panel}
 \takeaway{It is enough to bound one operator norm. The same instant then works for every input.}
 
-\plate{2}{LIMITED INDEPENDENCE}{Four sites pay for two levels}
+\plate{2}{LIMITED INDEPENDENCE}{Four sites suffice to pair functions of two sites each}
 {Two functions can each use two sites and still have an inner product determined by four-site data.}
 \begin{panel}
 \sub{Cover the coordinates you use}{local argument}
@@ -177,7 +177,7 @@ Choose an eigenbasis at each site of $U$. On independent uniform basis indices, 
 \end{panel}
 \takeaway{With $k$ trusted sites, the largest level covered by this pairing argument is $h=\lfloor k/2\rfloor$.}
 
-\plate{3}{THE RETURN TRIP}{Why a round trip costs two powers of the standard deviation per level}
+\plate{3}{THE RETURN TRIP}{Each extra pair of sites adds a factor of the variance}
 {Write each unit phase as $e^{L_j}$ with $L_j$ imaginary. Evolving the constant $1$ under $L=\sum_jL_j$ for one unit of time gives the product.}
 \begin{panel}
 \sub{Stop just before level two}{local argument}
@@ -229,7 +229,7 @@ Bounded logarithms with nonpositive real parts work too.
 \end{panel}
 \takeaway{Each additional pair of sites buys one more factor of the variance.}
 
-\plate{4}{SHARPNESS}{Can one extra site improve the power?}
+\plate{4}{SHARPNESS}{Four-wise and five-wise independence give the same power}
 {Start with independent fair signs. Move some probability while leaving every test on a small set of sites unchanged.}
 \begin{panel}
 \sub{Hide a change from five sites}{exact example}
@@ -279,7 +279,7 @@ over $k$-wise independent families with total variance $v$, with absolute consta
 \end{panel}
 \takeaway{Four-wise and five-wise independence both give power two. Power three requires six-wise independence.}
 
-\plate{5}{THE FORCED CROSSING}{How far must an exact gate move from a scalar?}
+\plate{5}{THE FORCED CROSSING}{At distance five, exact gates avoid a whole interval of variances}
 {For $U=\bigotimes_j U_j$ write $a_j=\tr(U_j)/q_j$ with local dimension $q_j$. The local eigenvalues have total variance $v=\sum_j(1-|a_j|^2)$.}
 \begin{panel}
 \sub{Watch the linear loss win}{local argument}
@@ -333,7 +333,7 @@ At $d\ge31$ the minimum is below both $e^{-k_e/7}$ and $1/100$. The logical acti
 \end{panel}
 \takeaway{The bound becomes linear at distance four. Can a path really escape?}
 
-\plate{6}{DISTANCE FOUR}{Hide an exact sign change in two residue classes}
+\plate{6}{DISTANCE FOUR}{At distance four, a logical sign change can cost arbitrarily little leakage}
 {The construction encodes one logical qubit. A large share of each basis state's probability travels with a single phase.}
 \begin{panel}
 \sub{Match three moments, then stop}{from the paper}
