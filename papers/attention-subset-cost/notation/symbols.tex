@@ -1,0 +1,586 @@
+% Shared parameters
+\ReaderSymbol{paper-start}{N}
+  {Input length}{Positive integer}
+  {The input contains $N$ original tokens.}
+  {Identical tokens can occupy different positions.}
+  {sec:finished}
+\ReaderSymbol{paper-start}{h}
+  {Key dimension}{Positive integer}
+  {Keys and queries have $h$ coordinates.}
+  {Fixed as the error tends to zero.}
+  {sec:finished}
+\ReaderSymbol{paper-start}{d}
+  {Value dimension}{Positive integer}
+  {An attention answer has $d$ coordinates.}
+  {The tied model uses the key itself as the value.}
+  {sec:finished}
+\ReaderSymbol{paper-start}{\varepsilon}
+  {Uniform tolerance}{Positive real}
+  {One summary must attain this Euclidean error bound for every allowed query.}
+  {The asymptotic counts concern small positive tolerances.}
+  {sec:finished}
+\ReaderSymbol{paper-start}{L}
+  {Logarithmic accuracy}{Real number}
+  {The natural logarithm of $1/\varepsilon$.}
+  {It grows as the tolerance shrinks.}
+  {thm:finished}
+\ReaderSymbol{paper-start}{R}
+  {Leading monomial count}{Asymptotic scale}
+  {At fixed key dimension this is $(L/\log L)^h/h!$.}
+  {The available input length caps the support count.}
+  {thm:finished}
+\ReaderSymbol{sec:finished}{B}
+  {Query radius}{Positive real}
+  {The query ball has Euclidean radius $B$.}
+  {Fixed throughout the asymptotics.}
+  {sec:finished}
+
+% Seven original tokens
+\ReaderSymbol{sec:game}{e_i}
+  {Coordinate vector}{Unit vector}
+  {Pair $i$ points along coordinate $i$ in three dimensions.}
+  {The coordinates here start at zero.}
+  {sec:game}
+\ReaderAlias{sec:game}{e_i}{e_0,e_1,e_2}
+\ReaderSymbol{sec:game}{c}
+  {Ending vector}{Scaled value}
+  {The last token carries $c/32$ for a cyclic permutation of $(20,-19,0)$.}
+  {The ending is chosen before the random bits.}
+  {sec:game}
+\ReaderSymbol{sec:game}{c_i}
+  {Ending coordinate}{Scalar}
+  {The component of the scaled ending along pair $i$.}
+  {It sets the adjustment to both weights in the pair.}
+  {sec:game}
+\ReaderSymbol{sec:game}{w_j}
+  {Retained weight}{Nonnegative scalar}
+  {The summary assigns this weight to original token $j$.}
+  {At least one weight must be positive.}
+  {sec:game}
+\ReaderSymbol{sec:game}{k_j}
+  {Token key}{Scalar}
+  {An ordinary key is a sign and the special key is zero.}
+  {Keys stay attached to their original values.}
+  {sec:game}
+\ReaderSymbol{sec:game}{v_j}
+  {Token value}{Vector}
+  {The original value at token $j$ enters the weighted numerator.}
+  {The special token reveals the ending.}
+  {sec:game}
+\ReaderSymbol{sec:game}{A_w}
+  {Summary answer}{Vector function}
+  {The weighted average using masses $w_j e^{u k_j}$.}
+  {One set of weights must work on the entire interval.}
+  {sec:game}
+\ReaderSymbol{sec:game}{A}
+  {Full answer}{Vector function}
+  {All seven original tokens have unit weights.}
+  {The tolerance before scaling is $1/8000$.}
+  {sec:game}
+\ReaderSymbol{sec:game}{u}
+  {Query}{Real number}
+  {The query tilts the mass of each ordinary sign by an exponential.}
+  {Its absolute value is at most $\log(6/5)$.}
+  {sec:game}
+\ReaderSymbol{sec:game}{t}
+  {Pair mass}{Scalar}
+  {The two signs together contribute $e^u+e^{-u}$ before normalization.}
+  {It ranges from $2$ to $61/30$.}
+  {sec:game}
+\ReaderSymbol{sec:game}{a}
+  {Scaled answer}{Vector function}
+  {The full answer multiplied by $32$ depends only on pair mass $t$.}
+  {Scaling also multiplies the error budget by $32$.}
+  {sec:game}
+\ReaderSymbol{sec:game}{s}
+  {Midpoint}{Scalar}
+  {At $s=121/60$ the reweighting preserves the answer exactly.}
+  {This is the midpoint of the pair mass interval.}
+  {sec:game}
+\ReaderSymbol{sec:game}{\rho}
+  {Weight adjustment}{Real parameter}
+  {Use $1+\rho s$ on the special token and $1-\rho c_i$ on pair $i$.}
+  {Two choices drop different pairs after relabelling.}
+  {sec:game}
+\ReaderSymbol{sec:game}{w}
+  {Special weight}{Normalized mass}
+  {The share assigned to the special token when all weights sum to one.}
+  {The endpoint test uses $w>1/9$.}
+  {sec:game}
+\ReaderSymbol{sec:game}{f}
+  {Third coordinate test}{Linear functional}
+  {Reads coordinate two of the scaled vector.}
+  {Vanishing on the ending isolates pair two.}
+  {sec:game}
+\ReaderSymbol{sec:game}{g}
+  {Combined coordinate test}{Linear functional}
+  {Weights coordinates zero and one by $19/39$ and $20/39$.}
+  {It also vanishes on the relabelled ending.}
+  {sec:game}
+\ReaderSymbol{sec:1.1}{H}
+  {Requests}{Positive integer}
+  {The server handles $H$ labelled streams.}
+  {Requests share slots but each retains its own tokens.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{M}
+  {Shared capacity}{Integer}
+  {The server can retain at most $M$ tokens after each arrival.}
+  {The theorem treats $5H\le M\le6H$.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{s}
+  {Failure budget}{Integer}
+  {At most $s$ requests may fail the accuracy test.}
+  {The probability is evaluated against fixed endings.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{b}
+  {Initial shortfall}{Integer}
+  {The ordinary tokens exceed capacity by $6H-M$ slots.}
+  {Sacrificing one entire request can free six slots.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{z}
+  {Sacrificed requests}{Integer}
+  {The policy allows $z$ certain failures to free capacity.}
+  {The maximum ranges from zero through the failure budget.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{k_z}
+  {Requests still at risk}{Integer}
+  {After the sacrifices each vulnerable request can save two more slots.}
+  {The required number is the positive part of the ceiling of $(b-6z)/2$.}
+  {thm:shared-slots}
+\ReaderSymbol{sec:1.1}{j}
+  {Additional failures}{Binomial index}
+  {Counts failed requests among the $k_z$ vulnerable ones.}
+  {The sum stops when $j+z$ exceeds the budget.}
+  {eq:shared-probability}
+
+% Finished inputs
+\ReaderUse{sec:finished}{paper-start}{N}
+\ReaderUse{sec:finished}{paper-start}{h}
+\ReaderUse{sec:finished}{paper-start}{d}
+\ReaderUse{sec:finished}{paper-start}{\varepsilon}
+\ReaderUse{sec:finished}{paper-start}{L}
+\ReaderUse{sec:finished}{paper-start}{R}
+\ReaderSymbol{sec:finished}{x_i}
+  {Original key}{Vector}
+  {Token $i$ has a key in the Euclidean unit ball.}
+  {The same key enters both exponential sums.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{x_i}{x_j}
+\ReaderSymbol{sec:finished}{v_i}
+  {Original value}{Vector}
+  {The values have diameter at most one in the general model.}
+  {Tied values equal their keys and allow diameter two.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{v_i}{v_j}
+\ReaderSymbol{sec:finished}{\rho}
+  {Input masses}{Probability vector}
+  {Normalize all positive input masses to sum to one.}
+  {Normalization preserves the answer.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{\rho}{\rho_i}
+\ReaderSymbol{sec:finished}{\nu}
+  {Summary masses}{Probability vector}
+  {Reweight original tokens and assign zero to discarded ones.}
+  {The support counts the positive entries.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{\nu}{\nu_j}
+\ReaderSymbol{sec:finished}{u}
+  {Query}{Vector}
+  {The inner product with a key determines its exponential tilt.}
+  {All queries of norm at most $B$ are tested.}
+  {sec:finished}
+\ReaderSymbol{sec:finished}{Z_\rho}
+  {Normalizer}{Scalar function}
+  {Sum the exponentially tilted token masses.}
+  {The subscript selects input or summary weights.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{Z_\rho}{Z_\nu}
+\ReaderSymbol{sec:finished}{V_\rho}
+  {Numerator}{Vector function}
+  {Sum the original values with their exponentially tilted masses.}
+  {Dividing by the normalizer gives the answer.}
+  {sec:finished}
+\ReaderSymbol{sec:finished}{A_\rho}
+  {Attention answer}{Vector function}
+  {The numerator divided by the normalizer.}
+  {The subscript specifies the mass vector.}
+  {sec:finished}
+\ReaderAlias{sec:finished}{A_\rho}{A_\nu}
+\ReaderSymbol{sec:finished}{S_N}
+  {Worst support}{Integer function}
+  {For each input minimize support at tolerance $\varepsilon$, then take the worst input of length $N$.}
+  {All tokens are available before selection.}
+  {sec:finished}
+\ReaderSymbol{sec:finished}{p}
+  {Matching order}{Nonnegative integer}
+  {Match all output derivatives at zero through total order $p$.}
+  {Order zero includes the answer itself.}
+  {thm:finished}
+\ReaderSymbol{sec:finished}{M_p}
+  {Monomial count}{Integer}
+  {There are $\binom{h+p}{h}$ monomials of total degree at most $p$.}
+  {The constant monomial is included.}
+  {thm:finished}
+\ReaderAlias{sec:finished}{M_p}{M_{p+1}}
+\ReaderSymbol{sec:finished}{H}
+  {Cleared error}{Vector function}
+  {Multiply the difference between answers by both normalizers.}
+  {Vanishing through order $p$ becomes linear in the summary weights.}
+  {sec:2.1}
+\ReaderSymbol{sec:finished}{\alpha}
+  {Multi-index}{Integer tuple}
+  {Nonnegative exponents index monomials and derivatives by total order.}
+  {The total order is the sum of the entries.}
+  {sec:2.1}
+\ReaderAlias{sec:finished}{\alpha}{\beta}
+\ReaderSymbol{sec:finished}{\gamma}
+  {Newton index}{Integer tuple}
+  {Each entry records the degree of a coordinate factor of a Newton basis polynomial.}
+  {Only total degrees up to $p$ enter the expansion.}
+  {eq:newton}
+\ReaderSymbol{sec:finished}{\delta}
+  {Polynomial error}{Relative tolerance}
+  {Bound the relative error in approximating the exponential on $[-2B,2B]$.}
+  {Two keys enter each cleared exponential.}
+  {sec:2.1}
+\ReaderSymbol{sec:finished}{\delta_p}
+  {Taylor error bound}{Positive real}
+  {The degree $p$ certificate is $e^{4B}(2B)^{p+1}/(p+1)!$.}
+  {The tied guarantee uses twice this bound.}
+  {sec:2.1}
+\ReaderSymbol{sec:finished}{x_\alpha}
+  {Lattice key}{Vector}
+  {The lower bound places keys at $\alpha/p$ for positive degree.}
+  {At degree zero use the origin.}
+  {sec:2.2}
+\ReaderSymbol{sec:finished}{a_j}
+  {Label probability}{Scalar function}
+  {Multiply component $j$ of the answer by $\sqrt2$ to read the tilted mass fraction of label $j$.}
+  {The anchor contributes no value.}
+  {eq:anchor}
+\ReaderSymbol{sec:finished}{a_0}
+  {Anchor probability}{Scalar function}
+  {Subtract the sum of the label probabilities from one.}
+  {This is the denominator in the calibration identity.}
+  {eq:anchor}
+\ReaderSymbol{sec:finished}{\rho_0}
+  {Anchor mass}{Probability}
+  {The zero key and zero value mark a reference token.}
+  {Relative weights can be recovered against this mass.}
+  {eq:anchor}
+\ReaderSymbol{sec:finished}{\rho_{j,\alpha}}
+  {Type mass}{Probability}
+  {The mass with label $j$ at lattice key $x_\alpha$.}
+  {Its ratio to the anchor mass is an exponential coefficient.}
+  {eq:anchor}
+\ReaderSymbol{sec:finished}{K_p}
+  {Interpolation factor}{Positive real}
+  {Controls the sum of absolute coefficients from the largest sampled error.}
+  {The growth of this factor limits usable degrees.}
+  {eq:newton}
+\ReaderSymbol{sec:finished}{c_\alpha}
+  {Exponential coefficient}{Scalar}
+  {Weight on the exponential associated with lattice point $\alpha$.}
+  {The interpolation estimate permits signed coefficients.}
+  {eq:newton}
+\ReaderSymbol{sec:finished}{u_\beta}
+  {Test query}{Vector}
+  {Sample at $B\beta/p$ to turn the exponentials into polynomial evaluations.}
+  {The query lies within the allowed ball.}
+  {eq:newton}
+\ReaderSymbol{sec:finished}{\eta}
+  {Degree margin}{Real parameter}
+  {A fixed fraction between zero and one separates lower and upper degrees.}
+  {It can shrink after taking the accuracy limit.}
+  {thm:finished}
+\ReaderSymbol{sec:finished}{p_-}
+  {Lower degree}{Integer}
+  {For the lower bound choose degree near $(1-\eta)L/\log L$.}
+  {The interpolation estimate can still distinguish missing types.}
+  {thm:finished}
+\ReaderSymbol{sec:finished}{p_+}
+  {Upper degree}{Integer}
+  {For the upper bound choose degree near $(1+\eta)L/\log L$.}
+  {The Taylor error fits within the target tolerance.}
+  {thm:finished}
+\ReaderSymbol{sec:finished}{z_l}
+  {Interpolation node}{Positive scalar}
+  {The node at index $l$ is $\exp(Bl/p^2)$.}
+  {Adjacent nodes differ by at least $B/p^2$.}
+  {eq:newton}
+\ReaderAlias{sec:finished}{z_l}{z_b}
+\ReaderSymbol{sec:finished}{X_i}
+  {Polynomial variable}{Indeterminate}
+  {Coordinate $i$ in the tensor Newton basis.}
+  {The factors subtract individual interpolation nodes.}
+  {eq:newton}
+\ReaderSymbol{sec:finished}{t}
+  {Sample bound}{Nonnegative real}
+  {At each sampled query the absolute exponential sum is at most $t$.}
+  {Multiplication by $K_p$ bounds the total absolute coefficient mass.}
+  {eq:newton}
+
+% Streaming inputs
+\ReaderUse{sec:stream}{paper-start}{N}
+\ReaderUse{sec:stream}{paper-start}{h}
+\ReaderUse{sec:stream}{paper-start}{d}
+\ReaderUse{sec:stream}{paper-start}{\varepsilon}
+\ReaderUse{sec:stream}{paper-start}{L}
+\ReaderUse{sec:stream}{paper-start}{R}
+\ReaderUse{sec:stream}{sec:finished}{B}
+\ReaderUse{sec:stream}{sec:finished}{p}
+\ReaderUse{sec:stream}{sec:finished}{M_p}
+\ReaderUse{sec:stream}{sec:finished}{\alpha}
+\ReaderUse{sec:stream}{sec:finished}{\delta_p}
+\ReaderUse{sec:stream}{sec:finished}{\eta}
+\ReaderUse{sec:stream}{sec:finished}{p_-}
+\ReaderUse{sec:stream}{sec:finished}{p_+}
+\ReaderSymbol{sec:stream}{Z}
+  {Prefix denominator}{Scalar function}
+  {Sum the tilted prefix masses before the ending arrives.}
+  {Two alternative endings can reveal this sum.}
+  {sec:3.1}
+\ReaderSymbol{sec:stream}{V}
+  {Prefix numerator}{Vector function}
+  {Sum the prefix values with their tilted masses.}
+  {Knowing the denominator and one output recovers this numerator.}
+  {sec:3.1}
+\ReaderSymbol{sec:stream}{a}
+  {Alternative endings}{Values}
+  {The hypothetical last token has value $a$ or $b$ and key zero.}
+  {These two values must be distinct.}
+  {sec:3.1}
+\ReaderAlias{sec:stream}{a}{b}
+\ReaderSymbol{sec:stream}{\mathcal I}
+  {Grid indices}{Finite set}
+  {Use nonnegative multi-indices through total degree $p$ with first coordinate below $p$.}
+  {Each index selects one node on either grid.}
+  {sec:3.2}
+\ReaderSymbol{sec:stream}{n_p}
+  {Grid size}{Positive integer}
+  {Each grid contains $M_p-1$ nodes.}
+  {The construction uses one copy of grid A and $d$ labelled copies of grid B.}
+  {sec:3.2}
+\ReaderSymbol{sec:stream}{T_p}
+  {Chebyshev polynomial}{Polynomial}
+  {At $\cos t$ its value is $\cos(pt)$.}
+  {The levels plus and minus one half distinguish the two grids.}
+  {sec:3.2}
+\ReaderSymbol{sec:stream}{s}
+  {Coordinate scale}{Positive scalar}
+  {Divide each exponential increment by $e^{B/(p\sqrt h)}-1$.}
+  {The transformed key coordinates range from zero to one.}
+  {sec:3.2}
+\ReaderSymbol{sec:stream}{Y}
+  {Transformed key}{Vector function}
+  {Each coordinate is an exponential increment divided by $s$.}
+  {The inverse map sends grid tuples into the key ball.}
+  {sec:3.2}
+\ReaderAlias{sec:stream}{Y}{Y_i}
+\ReaderSymbol{sec:stream}{Q}
+  {Grid test}{Polynomial}
+  {A degree at most $p$ test separates the grids or identifies one point within a grid.}
+  {The proof applies these tests separately to preserve the degree budget.}
+  {sec:3.2}
+\ReaderSymbol{sec:stream}{x}
+  {Key argument}{Vector}
+  {The transformed coordinates send a key to a grid point.}
+  {The convolution estimate also evaluates the test at a sum of two keys.}
+  {sec:3.2}
+\ReaderSymbol{sec:3.3}{v_j}
+  {Prefix label}{Vector}
+  {Grid A carries zero and copy $j$ of grid B carries $e_j/4$.}
+  {A type specifies both a key and its label.}
+  {sec:3.3}
+\ReaderAlias{sec:3.3}{v_j}{v_0,v_l,v_k}
+\ReaderSymbol{sec:3.3}{l}
+  {Exceptional label}{Index}
+  {The chosen ending forces all types outside label $l$ to survive.}
+  {Different endings have different exceptional labels.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{k}
+  {Opposite label}{Index}
+  {Use label one when $l=0$ and zero otherwise.}
+  {Its grid is opposite the exceptional grid.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{\tau}
+  {Perturbation size}{Positive scalar}
+  {The ending moves away from the opposite label by a factor $\exp(-p\sqrt{\log(p+1)})$.}
+  {Its inverse cube sets the ending mass.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{H}
+  {Ending mass}{Positive scalar}
+  {The last zero key has mass $\tau^{-3}$ against a unit prefix.}
+  {Rescale the successful summary to the same ending mass.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{c}
+  {Ending value}{Vector}
+  {The last value is $(1+\tau)v_l-\tau v_k$.}
+  {Both affine tests vanish at this value.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{\lambda_j}
+  {Barycentric coordinate}{Affine function}
+  {This coordinate equals one on prefix label $j$ and zero on all other labels.}
+  {The coordinates extend affinely to the ending value.}
+  {sec:3.3}
+\ReaderAlias{sec:3.3}{\lambda_j}{\lambda_k,\lambda_l}
+\ReaderSymbol{sec:3.3}{g}
+  {Prefix mass test}{Affine function}
+  {This test vanishes at the ending and is positive on every prefix label.}
+  {It bounds how much prefix mass the summary can use.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{f}
+  {Label test}{Affine function}
+  {Initially reads label $k$ with a small contribution from label $l$.}
+  {For remaining ordinary labels use their barycentric coordinates.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{\xi}
+  {Accuracy margin}{Positive real}
+  {Assume the tolerance is at most $\exp(-(1+\xi)p\log p)$.}
+  {The margin stays fixed as the degree grows.}
+  {sec:3.3}
+\ReaderSymbol{sec:3.3}{Z}
+  {Original prefix}{Mass measure}
+  {Place the original prefix masses on their keys.}
+  {The prefix has unit total mass.}
+  {eq:test}
+\ReaderSymbol{sec:3.3}{W}
+  {Summary prefix}{Mass measure}
+  {Place the summary prefix weights on their keys after rescaling the ending.}
+  {The total can differ from one.}
+  {eq:test}
+\ReaderSymbol{sec:3.3}{F}
+  {Original test measure}{Measure}
+  {Weight original prefix masses by the affine test $f$.}
+  {The ending contributes zero.}
+  {eq:test}
+\ReaderSymbol{sec:3.3}{G}
+  {Summary test measure}{Measure}
+  {Weight the rescaled summary prefix by the same affine test $f$.}
+  {The grid test compares this measure with $F$.}
+  {eq:test}
+\ReaderSymbol{sec:3.3}{\widehat F}
+  {Exponential transform}{Function of the query}
+  {A hat denotes integration of $e^{u\cdot x}$ against the indicated measure.}
+  {The argument $u$ is suppressed.}
+  {eq:test}
+
+\ReaderAlias{sec:3.3}{\widehat F}{\widehat G,\widehat Z,\widehat W}
+\ReaderUse{sec:3.4}{sec:3.3}{\xi}
+\ReaderUse{sec:3.4}{sec:3.3}{\tau}
+\ReaderSymbol{sec:3.4}{r}
+  {Prefix types}{Positive integer}
+  {At the lower degree each of the $d+1$ labels carries a full grid.}
+  {Equal masses are implemented by repeating each type.}
+  {sec:3.4}
+\ReaderSymbol{sec:3.4}{H_0}
+  {Target ending mass}{Positive real}
+  {The reference mass is $\tau^{-3}$ at the lower degree.}
+  {Integer replication may produce a heavier ending.}
+  {sec:3.4}
+\ReaderSymbol{sec:3.4}{H}
+  {Realized ending mass}{Positive real}
+  {Divide the number of suffix copies by the number of prefix copies.}
+  {This ratio lies between $H_0$ and $2H_0+1$.}
+  {sec:3.4}
+\ReaderSymbol{sec:3.4}{b}
+  {Copies per type}{Integer}
+  {Each prefix type occurs $b$ times before the suffix begins.}
+  {The stated length assumption ensures positive multiplicity.}
+  {sec:3.4}
+\ReaderSymbol{sec:3.5}{c}
+  {Scaled special value}{Vector}
+  {In this heavy ending example the scaled value is $(2,-1,0)$ after relabelling.}
+  {The actual token has value $c/3$ and mass eighteen.}
+  {sec:3.5}
+\ReaderSymbol{sec:3.5}{t}
+  {Pair mass}{Positive scalar}
+  {The two signs contribute $e^u+e^{-u}$.}
+  {Here the query range gives $2\le t\le5/2$.}
+  {sec:3.5}
+\ReaderSymbol{sec:3.5}{u}
+  {Query}{Scalar}
+  {The heavy ending example permits absolute query at most $\log 2$.}
+  {The error tolerance is $1/240$.}
+  {sec:3.5}
+\ReaderSymbol{sec:3.5}{w}
+  {Special probability}{Scalar}
+  {Normalized mass of the special token at query zero.}
+  {Success forces it above one half.}
+  {sec:3.5}
+
+% Exact construction and audit example
+\ReaderUse{sec:cost}{paper-start}{N}
+\ReaderUse{sec:cost}{paper-start}{h}
+\ReaderUse{sec:cost}{paper-start}{d}
+\ReaderUse{sec:cost}{sec:finished}{p}
+\ReaderUse{sec:cost}{sec:finished}{M_p}
+\ReaderUse{sec:cost}{sec:finished}{\delta_p}
+\ReaderUse{sec:cost}{sec:finished}{\alpha}
+\ReaderUse{sec:cost}{sec:finished}{x_i}
+\ReaderSymbol{sec:cost}{b}
+  {Input precision}{Bit count}
+  {Each dyadic input uses at most $b$ bits each for its integer and fractional parts.}
+  {Signs are counted separately.}
+  {thm:bits}
+\ReaderSymbol{sec:cost}{r}
+  {Survivors}{Integer}
+  {The surviving columns are linearly independent.}
+  {Solving on $r$ independent rows recovers their positive weights.}
+  {thm:bits}
+\ReaderSymbol{sec:4.1}{x_i}
+  {Record score}{Scalar}
+  {In the worked example record $i$ has score $(2i+1-N)/N$.}
+  {The final bound allows arbitrary grid scores between minus one and one.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{v_i}
+  {Dispute flag}{Binary value}
+  {A one marks disputed support in the retrieval log.}
+  {The weighted mean gives the flagged share.}
+  {sec:4.1}
+\ReaderAlias{sec:4.1}{v_i}{v_j}
+\ReaderSymbol{sec:4.1}{u}
+  {Slider position}{Real number}
+  {Increasing the query boosts records with higher scores.}
+  {The slider runs from minus one half to plus one half.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{A}
+  {Flagged share}{Scalar function}
+  {The total tilted mass on disputed records divided by all tilted mass.}
+  {The full log supplies the reference answer.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{Q}
+  {Fixed point denominator}{Integer}
+  {The arithmetic grid has spacing $1/Q$ with $Q=2^{28}$.}
+  {Round to nearest with ties to even.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{F}
+  {Weighted flag average}{Scalar function}
+  {Divide the flagged mass by the total mass.}
+  {The comparison permits unnormalized nonnegative weights with positive total.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{a}
+  {Mass vector or rounding bound}{Local notation}
+  {In $F(a)$ the argument is a vector of nonnegative masses.}
+  {In the later power sum calculation $a=1/(2Q)$ bounds one rounding error.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{b}
+  {Perturbed weights}{Mass vector}
+  {Compare these weights with $a$ in the weighted flag average.}
+  {Both totals must be positive.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{k}
+  {Power index}{Integer}
+  {Form the power of degree $k$ by successive rounded products.}
+  {The power sum comparison goes through degree seven.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{E}
+  {Average error}{Upper bound}
+  {Each of the two average approximations incurs at most this much error.}
+  {A separate ratio estimate accounts for division and final rounding.}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{q}
+  {Raw flagged fraction}{Probability}
+  {The fraction of flagged records under the original unit masses.}
+  {Matching the answer at zero preserves it before rounding.}
+  {sec:4.1}
