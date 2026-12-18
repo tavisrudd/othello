@@ -89,10 +89,10 @@
 :ID: org:01a28774-b943-739a-b2d3-4eebc1e44402
 :ADDED: [2026-12-17 Thu 21:41]
 :END:
-- [ ] Freeze review revision and run fresh cold journal-style referee read.
-- [ ] Reveal brief in second pass and log smallest remedies.
-- [ ] Check title, abstract, opening, README, tables and proof against brief.
-- [ ] Resolve correctness blockers.
+- [X] Freeze review revision (=d8760a149=) and run fresh cold journal-style referee read (=44f0100a-efb1-47e7-81ab-2d80f52ea29d=, Gemini 4 Neon Medium; logged in [[file:sym3-bst-selmer-referee-1.org][sym3-bst-selmer-referee-1.org]]; Fable/Astra model-specific gate remains explicitly open).
+- [X] Log smallest remedies and resolve all 5 major + 9 minor comments (including Bach GRH =c2=12= certification, Proposition =prop:graph-detector= Künneth/Selmer/transversality fixes, all 3 Section 2 local proofs, resultant degree 48, and =verify_bst.gp= automorphism/5-splitting checks).
+- [X] Check title, abstract, opening, README, tables, disclosures, and proof against brief.
+- [X] Resolve correctness blockers and re-verify full PDF + =make verify=.
 
 ** Before export
 :PROPERTIES:

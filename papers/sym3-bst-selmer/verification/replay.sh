@@ -18,5 +18,5 @@ run_gp -s 512M verify_bst.gp
 echo "--- Unconditional mod-5 Frobenius-graph cycle independence detector ---"
 run_gp detect_bst.gp
 
-echo "--- ERH class-group replay (PARI bnfinit) ---"
-run_gp -s 512M erh_class.gp
+echo "--- ERH class-group replay (PARI bnfinit with Bach GRH bound c2=12) ---"
+run_gp -s 1G erh_class.gp

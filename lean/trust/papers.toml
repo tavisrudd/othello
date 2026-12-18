@@ -715,3 +715,9 @@ id = "kuramoto_split_square_barrier"
 dir = "papers/kuramoto-split-square-barrier"
 main = "main.tex"
 lane = "conference-networks"
+
+[[paper]]
+id = "sym3_bst_selmer"
+dir = "papers/sym3-bst-selmer"
+main = "sym3_bst_selmer.tex"
+lane = "cubic-threefolds"

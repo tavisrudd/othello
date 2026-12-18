@@ -1,6 +1,6 @@
 \\ Independent mod-5 Frobenius-graph detector for the two Buhler-Schoen-Top
 \\ 1-cycles A = P_* Xi_a and B = psi_* P_* Xi_{-3-a} on E_a^3 for
-\\ t = 5/2 (39a1), t = 4/3 (N=312), and t = 2 (N=2793).
+\\ t = 5/2 (39a4), t = 4/3 (N=312), and t = 2 (N=2793).
 \\ Completely unconditional: uses only finite-field arithmetic over F_p
 \\ and the exact rational degree-4 isogeny phi: E_{-3-a} -> E_a.
 
@@ -14,6 +14,7 @@ det_sum(a_rat, Ea, p) = {
   Eap = ellinit([0, Mod(Ea.a2, p), 0, Mod(Ea.a4, p), 0]);
   sumP = [0];
   c = a^2 - 4;
+  if(c == 0, error("p divides num(a^2 - 4)"));
   for(i = 1, #fa[,1],
     if(fa[i,2] != 1, error("multiple root in P(t)"));
     g = fa[i,1];

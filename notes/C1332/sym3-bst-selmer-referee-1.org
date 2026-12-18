@@ -1,0 +1,40 @@
+#+title: C1332 | sym3-bst-selmer | Cold referee report (round 1, rev. d8760a149)
+#+date: 2026-12-17
+
+* Provenance and attribution
+:PROPERTIES:
+:ID: org:01a2877e-4191-722f-8bdd-508849bdbd22
+:ADDED: [2026-12-17 Thu 21:52]
+:END:
+- Frozen revision: =d8760a149= (=papers/sym3-bst-selmer/=).
+- Run ID: =44f0100a-efb1-47e7-81ab-2d80f52ea29d= (fresh read-only =research= subagent, zero drafting context, private notes withheld).
+- Actual model: Gemini 4 Neon (Medium) (inherited from parent session; NOT Fable or Astra — any Fable/Astra model-specific gate remains explicitly open).
+- Recommendation: *Major Revision* (5 major comments, 9 minor comments).
+
+* Disposition of major comments
+:PROPERTIES:
+:ID: org:01a2877e-4191-722f-8bdd-50878418da02
+:ADDED: [2026-12-17 Thu 21:52]
+:END:
+1. *ERH certification (`erh_class.gp`) & Hilbert-class-field ERH statement:*
+   - Issue: =bnfinit(f, 1)= used PARI's heuristic default =c2=0.3=, not Bach's GRH-proven constant =c2=12=, and Theorem 1.2(2) stated ERH for the Dedekind zeta function of $M$ rather than its Hilbert class field (all unramified Hecke characters of $M$).
+   - Remedy: Upgrade =erh_class.gp= to =bnfinit(f, 1, [0.3, 12])= (Bach's GRH constant $12(\log|D_M|)^2$, citing Bach 1990) and state ERH for the Hilbert class field of $M$ (equivalently, all unramified Hecke characters of $M$) throughout.
+2. *Proposition =prop:graph-detector=(1)–(2) & Selmer membership:*
+   - Issue: Part (1) as stated was false for general cycles $Y\in\mathrm{CH}^2(E_a^3)_{\mathrm{hom}}$ (lower Künneth components can have nonzero $\lambda_p$); Selmer membership $\mathrm{cl}(A),\mathrm{cl}(B)\in\mathrm{Sel}_5(T)$ was unstated; transversality was only in Table 2's caption.
+   - Remedy: Factor $\lambda_p$ through $H^1(\mathbf Q, H^3(\overline{E}_a^3, \mathbf Z_5(2)))/5$ and restrict to cycles whose class lies in the $T$-summand; cite Nekovář/Nizioł for Bloch–Kato crystallinity at $p=5$; state transversality ($P(t)$ squarefree and $2s+at+a\neq 0$) explicitly in Proposition =prop:graph-detector=(2).
+3. *Three local cohomology proofs in Section 2:*
+   - Issue: Multiplicative-prime proof was garbled and delegated to an unpublished preprint; good-ordinary $p=\ell$ proof had nonsensical mod-$\ell$ eigenvalues; Lemma =lem:ordinary-row=(1) omitted $H^0(\mathbf Q_5, W/W^+)=0$; good $p\neq\ell$ omitted $H^1(\mathbf Q_p, T) = H^1_{\mathrm{ur}}(\mathbf Q_p, T)$.
+   - Remedy: Insert the self-contained 4-line multiplicative proof via $H^0(I_p, V/T) = (\mathbf Q_\ell/\mathbf Z_\ell)e_1^n \subset V^{I_p}$; insert the graded-piece character proof $\psi_j = \varepsilon^{j-r}\mu_{a_\ell^{n-2j}}$ of $H^0(\mathbf Q_\ell, W)=0$; check $H^0(\mathbf Q_5, W/W^+)=0$ in Lemma =lem:ordinary-row=(1) and $H^1(\mathbf Q_p, T) = H^1_{\mathrm{ur}}(\mathbf Q_p, T)$ at good $p\neq\ell$.
+4. *Resultant degree and factorization ($R(\alpha)$):*
+   - Issue: Text claimed $\deg R(\alpha) = 24$, whereas $\deg R(\alpha) = 48$ and $R(\alpha) = f_{24}(\alpha)^2$.
+   - Remedy: Correct Section 3.1 and Proposition =prop:bst-upper=(3) to $\deg R(\alpha) = 48$ and $R(\alpha) = f_{24}(\alpha)^2$.
+5. *Automorphism check in =verify_bst.gp= & $\mathrm{Aut}(M/\mathbf Q)=\mathrm{Gal}(M/K)$:*
+   - Issue: =verify_bst.gp= did not assert =subst(f, y, Mod(sig, f)) == 0=, and Proposition =prop:bst-upper=(3) did not note $N_{\mathrm{GL}_2(\mathbf F_5)}(\ker\theta)=B \implies \mathrm{Aut}(M/\mathbf Q)=\mathrm{Gal}(M/K)\cong\mathbf Z/4\mathbf Z$.
+   - Remedy: Add the explicit root check and 5-splitting assertion to =verify_bst.gp=, and state the normalizer fact in Proposition =prop:bst-upper=(3).
+
+* Disposition of minor comments (1–9)
+:PROPERTIES:
+:ID: org:01a2877e-4191-722f-8bdd-50868badf4a8
+:ADDED: [2026-12-17 Thu 21:52]
+:END:
+- Fix =39a1= -> =39a4= in =detect_bst.gp=; assert =c != 0= in =detect_bst.gp=; assert exact 5-splitting types in =verify_bst.gp=; streamline $III^*$ proof via $v_2(\Delta_{\min})=10\not\equiv 0\pmod 4$; note Remark 3.2 auxiliary data are outside =verification/=; disambiguate overloaded symbols ($\mathfrak P$ for the $(2,2)$ prime, $P_0$ for a $5$-torsion point, $\Pi_{\mathrm{BST}} = \mathcal T\circ\mathcal Q$ for the BST projector, $F_p(u)$ for the univariate polynomial, $r_Y$ for $Y(2P_0)/Y(P_0)$); specify arithmetic Frobenius; tighten $L_p$ wording; fix =BlochKato90= to =@incollection= and add Bach (1990), Nekovář, Nizioł, Silverman, Dickson citations.

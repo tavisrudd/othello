@@ -50,12 +50,16 @@ for(idx = 1, #data,
   \\ 3. Build nf only (no bnfinit), check signature (4,10) and order-4 automorphism
   nf = nfinit(f);
   if(nf.sign != [4, 10], error("signature != (4,10)"));
+  if(subst(f, y, Mod(sig, f)) != 0, error("sig is not a field automorphism of M"));
   s2 = nfgaloisapply(nf, sig, sig);
   s4 = nfgaloisapply(nf, sig, nfgaloisapply(nf, sig, s2));
   if(s2 == y || s4 != y, error("sig not order 4"));
 
-  \\ 4. Unique (e=2, f=2) prime P above 5
+  \\ 4. Verify exact 5-splitting type and unique (e=2, f=2) prime P above 5
   pr5 = idealprimedec(nf, 5);
+  ef5 = vecsort(apply(pr -> [pr.e, pr.f], pr5));
+  ef_exp = if(name == "t4-3", [[2, 2], [4, 1], [4, 4]], [[2, 2], [20, 1]]);
+  if(ef5 != ef_exp, error("unexpected 5-splitting type"));
   P = 0; cnt22 = 0;
   for(i = 1, #pr5, if(pr5[i].e == 2 && pr5[i].f == 2, P = pr5[i]; cnt22++));
   if(cnt22 != 1, error("not unique (2,2) prime above 5"));

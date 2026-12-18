@@ -1,0 +1,20 @@
+{
+  "title": "Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "We prove a uniform residual line-field descent bound for the Bloch–Kato Selmer group of Sym^(l-2) T_l(E)(-(l-3)/2) for an elliptic curve E/Q and an odd prime l with surjective mod-l Galois representation, and apply it at l = 5 to three Buhler–Schoen–Top elliptic curves (t = 5/2 = Cremona 39a4, t = 4/3 of conductor 312, and t = 2 of conductor 2793). Unconditionally, the two Buhler–Schoen–Top 1-cycles are linearly independent modulo 5 via a finite-field Frobenius-graph detector and span a saturated rank-2 summand, while explicit unit witnesses in the degree-24 character field M bound the residual Selmer dimension by 2 + dim Cl(M)[5]^(theta). Under the Extended Riemann Hypothesis for the Hilbert class field of M (verified to Bach's prime bound 12 (log |D_M|)^2), Cl(M) = Z/2Z, yielding exact integral Z_5-Selmer bases of rank 2 and trivial 5-primary Tate–Shafarevich groups in all three cases.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Bloch–Kato Selmer group",
+    "symmetric cube",
+    "elliptic curves",
+    "Buhler–Schoen–Top cycles",
+    "Frobenius graph",
+    "line-field descent"
+  ]
+}

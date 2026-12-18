@@ -1293,3 +1293,11 @@ paper_ids = ["kuramoto_split_square_barrier"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "sym3-bst-selmer"
+source = "papers/sym3-bst-selmer"
+paper_ids = ["sym3_bst_selmer"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
