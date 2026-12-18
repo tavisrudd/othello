@@ -6,7 +6,7 @@
 \usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
 \definecolor{ink}{HTML}{282820}\definecolor{cobalt}{HTML}{254C87}\definecolor{vermilion}{HTML}{AD3D28}\definecolor{ochre}{HTML}{94712B}\definecolor{secondary}{HTML}{514F45}\definecolor{quiet}{HTML}{F0F0EF}
 \hypersetup{colorlinks=true,urlcolor=cobalt,linkcolor=cobalt,pdflang={en},
- pdftitle={What a missed point costs},pdfauthor={Tavis Rudd},
+ pdftitle={Secant coverage with prescribed holes},pdfauthor={Tavis Rudd},
  pdfsubject={A visual guide to Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs}}
 \pagestyle{empty}
 \newcommand{\mono}[1]{{\color{cobalt}\ttfamily\fontsize{9}{11}\selectfont #1}}
@@ -34,7 +34,7 @@
 \begin{document}\fontsize{10.5}{12.6}\selectfont
 \mono{VISUAL PROOF / SECANT MOMENTS}\par\vfill
 \begin{minipage}[c]{.466\textwidth}
-{\fontsize{36}{40}\selectfont\raggedright\hyphenpenalty=10000 What a missed\\point costs\par}\vspace{3mm}{\fontsize{15}{19}\selectfont A visual guide to the proof\par}\vspace{5mm}{\fontsize{13}{16}\selectfont Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs\par}\vspace{10pt}\mono{Tavis Rudd / December 2026}\par\vspace{9mm}{\large How much of the gap in a covering bound is forced by individual secant collisions?}
+{\fontsize{36}{40}\selectfont\raggedright\hyphenpenalty=10000 Secant coverage\\with prescribed holes\par}\vspace{3mm}{\fontsize{15}{19}\selectfont A visual guide to the proof\par}\vspace{5mm}{\fontsize{13}{16}\selectfont Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs\par}\vspace{10pt}\mono{Tavis Rudd / December 2026}\par\vspace{9mm}{\large How much of the gap in a covering bound is forced by individual secant collisions?}
 \end{minipage}\hfill\begin{minipage}[c]{.50\textwidth}\centering
 \begin{tikzpicture}[scale=.9]\draw[secondary!22,step=1] (0,0) grid (10,10);\foreach \i in {0,2,4,6,8,10}{\node[below,font=\scriptsize] at (\i,0){\i};\node[left,font=\scriptsize] at (0,\i){\i};}\draw[secondary!30] (-.3,-2) rectangle (11.3,-1);\node[above] at (5,10.25){$[1:Y:Z]$};\node[left] at (-.3,-1.5){$X=0$};\draw[cobalt,fill=white,line width=.8pt] (0,0) circle[radius=2.5pt];
 \fill[secondary!40] (0,1) circle[radius=1.3pt];
@@ -171,7 +171,7 @@
 \draw[cobalt,fill=white,line width=.8pt] (11,-1.5) circle[radius=2.5pt];
 \end{tikzpicture}\par\vspace{4mm}\raggedright\capn{\argument{exact example} Coverage by residues. The Clebsch example over the field of eleven elements. The open circles are the prescribed holes; distinct shapes show collision indices. The guide develops the universal identity and its equality and stability consequences.}\end{minipage}\par\vfill
 \ruleline\vspace{10pt}\atlasfooter{A visual guide in four plates}\newpage
-\header{01}{COVERAGE}{Every secant spends the same budget}{Prescribe the points allowed to remain uncovered; then count every secant incidence.}\leftcol
+\header{01}{COVERAGE}{Two moments count secant incidences and collisions}{Prescribe the points allowed to remain uncovered; then count every secant incidence.}\leftcol
 \sub{An exact six-arc over $\F_{11}$}{exact example}
 \begin{atlasfigure}\begin{tikzpicture}[x=.49cm,y=.43cm]\draw[secondary!22,step=1] (0,0) grid (10,10);\foreach \i in {0,2,4,6,8,10}{\node[below,font=\scriptsize] at (\i,0){\i};\node[left,font=\scriptsize] at (0,\i){\i};}\draw[secondary!30] (-.3,-2) rectangle (11.3,-1);\node[above] at (5,10.25){$[1:Y:Z]$};\node[left] at (-.3,-1.5){$X=0$};\draw[cobalt,fill=white,line width=.8pt] (0,0) circle[radius=2.5pt];
 \fill[secondary!40] (0,1) circle[radius=1.3pt];
@@ -329,7 +329,7 @@ These identities use only projective-plane incidence, not coordinates or a conic
 
 \finishcols\take{The two moments count incidences and collisions, independently of the shape of the prescribed holes.}
 \newpage
-\header{02}{LOCAL DEFECT}{The missing coverage has a shape}{Subtract the second moment with exactly the coefficient that makes the endpoint cases sharp.}\leftcol
+\header{02}{LOCAL DEFECT}{The coverage defect is a sum of nonnegative local terms}{Subtract the second moment with exactly the coefficient that makes the endpoint cases sharp.}\leftcol
 \sub{One occupied required point}{visual proof}
 Write $N=\binom k2$, $\mathcal X_{\mathcal H}=\{x\notin A\cup\mathcal H:r(x)>0\}$ and $I_{\mathcal H}=\sum_{y\in\mathcal H}r(y)$. Subtract the collision and hole costs from the incidence budget:
 \[
@@ -389,7 +389,7 @@ for each secant $\ell$. The second formula counts its disjoint partner secants, 
 
 \finishcols\take{Equality converts every concurrence into a block of a maximum-matching design.}
 \newpage
-\header{04}{STABILITY}{Remove a few secants, not the whole geometry}{The defect pays for deleting all nonmaximum collisions.}\leftcol
+\header{04}{STABILITY}{The defect bounds how many secants we need to remove}{The defect pays for deleting all nonmaximum collisions.}\leftcol
 \sub{The local deletion move}{visual proof}
 At a bad concurrence of index $2\le r<m$, its clique in $KG(k,2)$ has $r$ vertices. Keep one secant and mark the other $r-1$ for deletion. No Kneser edge of the bad clique survives.
 \begin{atlasfigure}\begin{tikzpicture}[x=1cm,y=.88cm]
