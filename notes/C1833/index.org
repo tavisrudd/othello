@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1833
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the four worst remaining offenders after C1832.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:ID: org:01a28680-49aa-73fd-a7b4-c6849c5e729f
+:ADDED: [2026-12-17 Thu 17:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 17:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28578-2ebd-73e1-97ab-28596a6337c1
+:END:
+#+title: C1833 — Revise the four remaining visual guides with obscured subjects
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28680-49aa-73fd-a7b4-c683feeba902
+:ADDED: [2026-12-17 Thu 17:14]
+:END:
+
+Continue the approved four-guide shortlist after C1832. Keep the questions in explanations and diagrams.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28680-49aa-73fd-a7b4-c682e3d835a1
+:ADDED: [2026-12-17 Thu 17:14]
+:END:
+
+Only the comparison guide of cubic-stabilization-m1, the Fano proof of symplectic-graph-reconstruction, arcs_complete_outside_conic and q13-passant-code, plus catalogue links and matching local mirrors.
+
+* TODO Revise the four remaining visual guides with obscured subjects
+:PROPERTIES:
+:ID: org:01a28680-49aa-73fd-a7b4-c6819e4353e8
+:ADDED: [2026-12-17 Thu 17:14]
+:END:
+
+Check hypotheses, page fit, body preservation, metadata, links, renders and local mirror parity. Stop after these four.
