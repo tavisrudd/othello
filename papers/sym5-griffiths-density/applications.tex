@@ -593,8 +593,8 @@ through its class modulo seven, and the curve \(E_0\) only through its
 reduction at \(23\). A certificate \((p,\bar w)\) with a rational lift
 \(t_0\) of \(\bar w\) supplies the same data, with \(R_{t_0}\) and the
 direct cycle \(X_{t_0}\) in place of \(E_0\) and \(B\), under three
-conditions that the certificates \((23,9)\) and \((47,40)\) of
-Section~\ref{sec:twenty-three} satisfy. This subsection propagates
+conditions that all three certificates of Section~\ref{sec:twenty-three}
+satisfy. This subsection propagates
 such a certificate, proves a density-one theorem for the curves with
 \(j=f(v)\), and applies it to the certificate \((47,40)\) and the families
 \(j=1728-dv^2\).
@@ -835,12 +835,14 @@ The density statement is Chebotarev's theorem
 \cite[\S2.1, Th\'eor\`eme~1]{SerreChebotarev}, since \(S\) is finite.
 \end{proof}
 
-The certificates \((23,9)\) and \((47,40)\) of Section~\ref{sec:twenty-three}
-satisfy \((\mathrm G0)\)--\((\mathrm G2)\): \((\mathrm G0)\) is
-Theorems~\ref{thm:cert23}(2) and~\ref{thm:cert47}(2); the trace \(3\) at
-\(23\) is odd, and \(47\equiv3\pmod4\); and \(J_1(9)\equiv15\),
-\(J_1(5)\equiv14\pmod{23}\), \(J_1(40)\equiv12\),
-\(J_1(5)\equiv24\pmod{47}\) (Appendix~\ref{app:evidence}). For \((23,9)\)
+All three certificates of Section~\ref{sec:twenty-three} satisfy
+\((\mathrm G0)\)--\((\mathrm G2)\): \((\mathrm G0)\) is
+Theorems~\ref{thm:cert23}(2), \ref{thm:cert47}(2) and~\ref{thm:cert53}(2);
+the trace \(3\) at \(23\) is odd, \(47\equiv3\pmod4\), and at \(53\) one has
+\(a^2-4p=12^2-4\cdot53=-68\equiv2\not\equiv0\pmod7\); and
+\(J_1(9)\equiv15\), \(J_1(5)\equiv14\pmod{23}\), \(J_1(40)\equiv12\),
+\(J_1(5)\equiv24\pmod{47}\), \(J_1(2)\equiv44\), \(J_1(5)\equiv13\pmod{53}\)
+(Appendix~\ref{app:evidence}). For \((23,9)\)
 and \(t_0=w\), the argument is that of Proposition~\ref{prop:chebotarev},
 written there with \(E_0\) and \(B\) in place of \(R_w\) and \(X_w\).
 Both also satisfy the last alternative of \((\mathrm G1)\), as
@@ -979,19 +981,20 @@ constant, \(g\) is \(G-j_0H\) divided by its greatest common divisor with
 
 Simplicity of the root is what makes the condition independent of the
 lift; for a fixed lift, any root of \(g\) in \(\Q_p\) suffices. With the
-certificates \((23,9)\) and \((47,40)\) of Section~\ref{sec:twenty-three} this
-gives the criterion of Theorem~\ref{thm:relative-intro}, read off from \(f\)
-modulo \(23\) or \(47\).
+three certificates of Section~\ref{sec:twenty-three} this gives the
+criterion of Theorem~\ref{thm:relative-intro}, read off from \(f\)
+modulo \(23\), \(47\) or \(53\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:relative-intro}]
 At \(23\), take the certificate \((23,9)\) and its \(23\)-integral lift
 \(t_0=w\); at \(47\), the certificate \((47,40)\) and its \(47\)-integral
-lift \(t_0=-1323\). Both certificates satisfy
+lift \(t_0=-1323\); at \(53\), the certificate \((53,2)\) and its
+\(53\)-integral lift \(t_0=2\). All three certificates satisfy
 \((\mathrm G0)\)--\((\mathrm G2)\) (the paragraph after
 Proposition~\ref{prop:propagation}), and \(J_3(9)\equiv12\pmod{23}\),
-\(J_3(40)\equiv15\pmod{47}\) (Appendix~\ref{app:evidence}). So
-Lemma~\ref{lem:lift-criterion}, Lemma~\ref{lem:loc-gal} and
-Theorem~\ref{thm:relative} apply.
+\(J_3(40)\equiv15\pmod{47}\), \(J_3(2)\equiv37\pmod{53}\)
+(Appendix~\ref{app:evidence}). So Lemma~\ref{lem:lift-criterion},
+Lemma~\ref{lem:loc-gal} and Theorem~\ref{thm:relative} apply.
 \end{proof}
 
 The family \(j=1728-3v^2\) has a special role (Remark~\ref{rem:square-class}).
@@ -1030,8 +1033,8 @@ Here \(\Q(\sqrt{t_0})=\Q(\sqrt{-3})\) lies in both \(\Q(R_{t_0}[2])\) and
 \(q\in\mathcal P_{t_0}\), are conjugate, as at \(47\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:quadratic-family}]
-\emph{The local condition.} Let \((p,\bar w,t_0)\) be \((23,9,w)\) or
-\((47,40,-1323)\); both certificates satisfy
+\emph{The local condition.} Let \((p,\bar w,t_0)\) be \((23,9,w)\),
+\((47,40,-1323)\) or \((53,2,2)\); all three certificates satisfy
 \((\mathrm G0)\)--\((\mathrm G2)\), by the paragraph after
 Proposition~\ref{prop:propagation} and Lemma~\ref{lem:lift-47}. Put
 \(j_0=J_3(t_0)\) and \(e=t_0^2+18t_0-27\), which is nonzero as this
@@ -1044,7 +1047,9 @@ is a square in \(\Q_p\). At \(23\), \(t_0=w=(27/11)^2\cdot(-11)\) and
 \(-11\equiv12\equiv9^2\pmod{23}\) is a square in \(\Q_{23}\), so the
 condition is \(-d\in\Q_{23}^{\times2}\). At \(47\),
 \(-t_0=3\cdot21^2\) and \(3\equiv12^2\pmod{47}\) is a square in
-\(\Q_{47}\), so the condition is \(d\in\Q_{47}^{\times2}\). In either case
+\(\Q_{47}\), so the condition is \(d\in\Q_{47}^{\times2}\). At \(53\),
+\(-t_0=-2\) and \(-1\equiv23^2\pmod{53}\) is a square in \(\Q_{53}\), so the
+condition is \(2d\in\Q_{53}^{\times2}\). In all three cases
 Lemma~\ref{lem:loc-gal} and Theorem~\ref{thm:relative} give the
 density-one statement. The condition depends on \(d\) only modulo squares.
 
@@ -1073,10 +1078,11 @@ without complex multiplication. Among the thirteen rational CM
 
 For \(d\) a unit at \(p\), Theorem~\ref{thm:relative-intro} gives the same
 conditions at the residue level: \(1728-\bar dv^2=12\) has a simple root in
-\(\F_{23}\) exactly when \(-\bar d\) is a square modulo \(23\), and
+\(\F_{23}\) exactly when \(-\bar d\) is a square modulo \(23\),
 \(1728-\bar dv^2=15\) one in \(\F_{47}\) exactly when \(\bar d\) is a square
-modulo \(47\); both criteria are also checked directly for every unit
-\(\bar d\) (Appendix~\ref{app:evidence}).
+modulo \(47\), and \(1728-\bar dv^2=37\) one in \(\F_{53}\) exactly when
+\(2\bar d\) is a square modulo \(53\); all three criteria are also checked
+directly for every unit \(\bar d\) (Appendix~\ref{app:evidence}).
 
 At \(q=47\) the argument above uses only the residues
 \(\pm v_0\equiv\pm17\); Theorem~\ref{thm:explicit}(3) uses the whole cycle

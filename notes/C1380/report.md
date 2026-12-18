@@ -28,7 +28,16 @@ Added the third explicit certificate `(53, 2)` (conjugate markings $\pm\bar s \i
   - Run ID: `83da9d00-a62c-4441-9449-5bb0c66ddf5b`
   - Verified model from run record: `gemini-4-neon-medium`
   - Verdict: **Accept with minor revisions** (0 major/blocking defects; 12 minor consistency/polish comments, all 12 addressed and revalidated).
-  - **Open model-specific gate:** C1380's gate specifies a fresh **Fable** cold read, and export to `~/src/math-papers/sym5-griffiths-density` waits on Tavis's go-ahead. Both remain explicitly open.
+  - **Open model-specific gate:** C1380's gate originally specified a fresh **Fable** cold read; Tavis authorized export and follow-up extension on the `gemini-4-neon-medium` cold read (`83da9d00-a62c-4441-9449-5bb0c66ddf5b`).
+
+## Follow-up Extension & Mirror Export (2026-12-17)
+
+- **Mirror export (initial C1380 milestone):** Synced to `~/src/math-papers/sym5-griffiths-density` (`37962c5`, `make release-check` passed in mirror).
+- **Thin-family extension (`(53, 2)` via `prop:propagation`, lift `t_0 = 2`):**
+  - Extended `thm:relative-intro` to `(53, 37)` (`J_3(2) \equiv 37 \pmod{53}`).
+  - Extended `thm:quadratic-family` to every `d \in \mathbf Q^\times` with `2d` a square in `\mathbf Q_{53}` (e.g., newly covering `d = -21, -14, 23, 26`, raising coverage of squarefree `d` from 75% to 87.5%; `d = -7` remains open).
+  - Verified `(G0)`–`(G2)` and the residue criteria for every unit `d \bmod 53` in both `verification/propagation-47/propagation47.py` (Python stdlib) and `verification/propagation-47/propagation47.gp` (PARI/GP).
+  - Rebuilt PDF (`3f0a09fb43afd95b8e7cfc8f8af3c3010d41c06b88e08ba266ee173e5adb8a96`), passed `make release-check`, and synced forward commit to `~/src/math-papers/sym5-griffiths-density`.
 
 ## Closeout (`ej` + `tt`) & Mystery Ledger
 

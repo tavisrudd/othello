@@ -472,10 +472,12 @@ theorem on the families j = 1728 − dv². It establishes:
   46 = 729/23 of Q_{J₁(40)}, trace 6 of R₄₀ with one root of its cubic, 40 and −3
   non-squares, 1728 − 3v² ≡ J₃(40) = 15 exactly for v ≡ 17, 30, the two factors
   (+1, −1) of the sibling sign and the sibling count (a₄₇² = 58);
-- at 23: J₁(9) ≡ 15, J₁(5) ≡ 14, J₃(9) ≡ 12, trace 3 of R₉;
-- for every unit d modulo 23 (with w̄ = 9) and modulo 47 (with w̄ = 40), whether
-  1728 − dv² = J₃(w̄) has a simple root, and that this happens exactly when −d is
-  a square modulo 23, respectively a non-square modulo 47 (11 and 23 values of d);
+- at 23: J₁(9) ≡ 15, J₁(5) ≡ 14, J₃(9) ≡ 12, trace 3 of R₉; at 53: J₁(2) ≡ 44,
+  J₁(5) ≡ 13, J₃(2) ≡ 37, trace 12 of R₂, and 12² − 4·53 ≡ 2 (mod 7);
+- for every unit d modulo 23 (with w̄ = 9), modulo 47 (with w̄ = 40), and modulo
+  53 (with w̄ = 2), whether 1728 − dv² = J₃(w̄) has a simple root, and that this
+  happens exactly when −d is a square modulo 23, a non-square modulo 47, or a
+  non-square (equivalently 2d a square) modulo 53 (11, 23 and 26 values of d);
 - the rational CM j-invariants of the form 1728 − 3v², v ∈ ℚ: 1728, 0 and
   −12288000, at v = 0, ±24, ±2024 (exact integer square roots);
 - the discriminant −2⁴·11³ of the cubic of 176c2, with squarefree part −11.
@@ -590,7 +592,7 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-53/solve53.py` | 2519 |
 | `value-table/value-table.json` | 3278 |
 | `value-table/value_table.py` | 19372 |
-| `propagation-47/propagation47-gp.txt` | 1315 |
-| `propagation-47/propagation47.gp` | 3946 |
-| `propagation-47/propagation47.json` | 2808 |
-| `propagation-47/propagation47.py` | 10802 |
+| `propagation-47/propagation47-gp.txt` | 1566 |
+| `propagation-47/propagation47.gp` | 4220 |
+| `propagation-47/propagation47.json` | 3292 |
+| `propagation-47/propagation47.py` | 11108 |

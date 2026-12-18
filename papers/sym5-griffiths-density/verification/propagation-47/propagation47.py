@@ -12,8 +12,8 @@ Traces are a = q + 1 - #points. F_{q^2} = F_q[i]/(i^2+1) for q = 3 mod 4.
 
 Certifies: the polynomial identities (as identities of integer polynomials), the
 exact rational values attached to t0 = -1323 with their factorizations, the residues
-at 47 and at 23 listed in the output, the members of j = 1728 - 3v^2 among the
-thirteen rational CM j-invariants, and, for every unit d modulo 23 and modulo 47,
+at 47, 23 and 53 listed in the output, the members of j = 1728 - 3v^2 among the
+thirteen rational CM j-invariants, and, for every unit d modulo 23, 47 and 53,
 that 1728 - d v^2 = J_3(w) has a simple root modulo p exactly under the stated
 Legendre condition. Does not certify anything about Chebotarev classes, the field
 cut out by the reduced cycle class, or condition (4) at any prime other than 47.
@@ -276,11 +276,24 @@ def at_23():
     }
 
 
+def at_53():
+    q, w = 53, 2
+    a = trace(w, q)
+    return {
+        "J1_2": j1(w, q),
+        "J1_5": j1_5(q),
+        "J3_2": j3(w, q),
+        "a_squared_minus_4p_mod_7": (a * a - 4 * q) % 7,
+        "p_mod_4": q % 4,
+        "trace_R2": a,
+    }
+
+
 def residue_criteria():
-    """For p, w = (23, 9), (47, 40) and every unit d mod p: 1728 - d v^2 = J_3(w)
-    has a simple root in F_p exactly when (-d/p) = +1 (p = 23), -1 (p = 47)."""
+    """For (p, w) = (23, 9), (47, 40), (53, 2) and every unit d mod p: 1728 - d v^2 = J_3(w)
+    has a simple root in F_p exactly when (-d/p) = +1 (p = 23), -1 (p = 47, 53)."""
     out = {}
-    for q, w, sign in ((23, 9, 1), (47, 40, -1)):
+    for q, w, sign in ((23, 9, 1), (47, 40, -1), (53, 2, -1)):
         target = j3(w, q)
         agree = True
         good = []
@@ -324,6 +337,7 @@ def compute():
     return {
         "at_23": at_23(),
         "at_47": at_47(),
+        "at_53": at_53(),
         "cm_members_of_j_1728_minus_3v2": cm_members(),
         "e0_two_division_field": e0_discriminant(),
         "exact": exact_values(),

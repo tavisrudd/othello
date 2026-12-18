@@ -897,14 +897,15 @@
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "8514b97b5ceed9c4aa530e00e91287f08258aefc81d89ad34aebedfa1d725748",
+    "statement_sha256": "f52d6eeb006a51aba0dfc7eab08f1a68dcfdb60c1085fecc62b77a1d587d5583",
     "uses": [
       "prop:propagation",
       "thm:per-prime-lift",
       "thm:relative",
       "lem:loc-gal",
       "lem:lift-47",
-      "prop:certificate-23"
+      "prop:certificate-23",
+      "prop:certificate-53"
     ]
   },
   "thm:relative": {
@@ -932,14 +933,15 @@
       "chebotarev"
     ],
     "kind": "theorem",
-    "statement_sha256": "761b95b5a66662c423a62e62597440e564d446622644e400bc402fe6daca2cef",
+    "statement_sha256": "ea5521e59fba93c5f91af033f4bdf5e7ef2d7dedbc31e71d61da32f1604114e0",
     "uses": [
       "thm:relative",
       "lem:loc-gal",
       "lem:lift-criterion",
       "prop:propagation",
       "prop:certificate-23",
-      "prop:certificate-47"
+      "prop:certificate-47",
+      "prop:certificate-53"
     ]
   }
 }

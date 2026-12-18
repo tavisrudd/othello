@@ -54,6 +54,8 @@ print("v0 mod 47: ", lift(Mod(numerator(v0),p)/denominator(v0)));
 
 q = 23;
 print("at 23: J1(9), J1(5), J3(9), a_23(R_9), 23 mod 4: ", [lift(Mod(J1(9),q)), lift(Mod(J15,q)), lift(Mod(J3(9),q)), ellap(R(9), q), q % 4]);
+q = 53; a53 = ellap(R(2), q);
+print("at 53: J1(2), J1(5), J3(2), a_53(R_2), 53 mod 4, (a^2-4p) mod 7: ", [lift(Mod(J1(2),q)), lift(Mod(J15,q)), lift(Mod(J3(2),q)), a53, q % 4, (a53^2 - 4*q) % 7]);
 
 \\ For each unit d mod p: does 1728 - d v^2 = J3(w) have a simple root mod p?
 crit(p, w, sgn) = {
@@ -67,6 +69,7 @@ crit(p, w, sgn) = {
 }
 print("criterion at 23 (-d square): ", crit(23, 9, 1));
 print("criterion at 47 (-d non-square): ", crit(47, 40, -1));
+print("criterion at 53 (-d non-square, i.e. 2d square): ", crit(53, 2, -1));
 
 cm = [0, 1728, -3375, 8000, -32768, 54000, 287496, -884736, -12288000, 16581375, -884736000, -147197952000, -262537412640768000];
 print("CM j of the form 1728-3v^2, v rational: ", select(j -> issquare((1728-j)/3), cm));

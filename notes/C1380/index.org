@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1380
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1379 closeout: (53,2) re-verified in C1378; one certificate covers the whole 53-cycle (Tavis 2026-12-06: queue after the C1379 export)
 :CREATED_BY: opus-5.5-medium
@@ -13,6 +13,9 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-17 Thu 22:05]
   Note: Starting C1380: add certificate (53,2) to sym5-griffiths-density using conjugate-47 template
+  User: tavis
+- Card state STARTED → DONE [2026-12-17 Thu 22:43]
+  Note: Exported to ~/src/math-papers/sym5-griffiths-density and extended thm:relative-intro + thm:quadratic-family to (53,2) per Tavis go-ahead (cold read 83da9d00-a62c-4441-9449-5bb0c66ddf5b on gemini-4-neon-medium; no separate Fable run)
   User: tavis
 :END:
 #+title: C1380 — sym5-griffiths-density: certificate (53,2) covering the 53-cycle; extend the explicit theorem to a third prime
@@ -43,7 +46,7 @@ README, claim ledger in step; make release-check and detector-check pass;
 fresh Fable cold read with no blocking defect; export after Tavis's go-ahead.
 Start only after the C1379 export (Tavis 2026-12-06).
 
-* TODO sym5-griffiths-density: certificate (53,2) covering the 53-cycle; extend the explicit theorem to a third prime
+* DONE sym5-griffiths-density: certificate (53,2) covering the 53-cycle; extend the explicit theorem to a third prime
 :PROPERTIES:
 :ID: org:01a24e65-6fbe-74b5-881c-bbbe9afa34f2
 :ADDED: [2026-12-06 Sun 19:46]

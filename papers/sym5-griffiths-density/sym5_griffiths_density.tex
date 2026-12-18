@@ -205,21 +205,22 @@ has degree one, the family is all of \(\mathbf P^1(\Q)\) but one point, and
 the statements below differ from Theorem~\ref{thm:density-one} only in the
 ordering. They order the parameter \(v\in\Q\) by height. The general
 statement is Theorem~\ref{thm:relative}; its residue-level form for the
-certificates \((23,9)\) and \((47,40)\) is the following.
+three certificates of this paper is the following.
 
-\begin{theorem}\label{thm:relative-intro}\coverage{absent}\uses{thm:relative,lem:loc-gal,lem:lift-criterion,prop:propagation,prop:certificate-23,prop:certificate-47}\imports{chebotarev}\evidence{propagation47}
+\begin{theorem}\label{thm:relative-intro}\coverage{absent}\uses{thm:relative,lem:loc-gal,lem:lift-criterion,prop:propagation,prop:certificate-23,prop:certificate-47,prop:certificate-53}\imports{chebotarev}\evidence{propagation47}
 Let \(f\in\Q(v)\), written \(f=G/H\) with \(G,H\in\Z[v]\), and suppose that
-for \((p,\bar\jmath)=(23,12)\) or \((p,\bar\jmath)=(47,15)\), \(H\not\equiv0\pmod p\) and
-\(\bar G-\bar\jmath\bar H\in\F_p[v]\) has a simple root at which \(\bar H\) does
-not vanish. Then the set of \(v\in\Q\), not poles of \(f\), such that
-every elliptic curve
+for \((p,\bar\jmath)=(23,12)\), \((47,15)\) or \((53,37)\),
+\(H\not\equiv0\pmod p\) and \(\bar G-\bar\jmath\bar H\in\F_p[v]\) has a
+simple root at which \(\bar H\) does not vanish. Then the set of \(v\in\Q\),
+not poles of \(f\), such that every elliptic curve
 \(E\) over a number field with \(j(E)=f(v)\) and without complex
 multiplication has \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and
 \(\Pi\Griff^3(E^5_\C)_\Q\) infinite-dimensional has natural density one in
 \(\Q\), ordered by height.
 \end{theorem}
 
-The values \(12\) and \(15\) are \(J_3(9)\bmod23\) and \(J_3(40)\bmod47\).
+The values \(12\), \(15\) and \(37\) are \(J_3(9)\bmod23\),
+\(J_3(40)\bmod47\) and \(J_3(2)\bmod53\).
 The hypothesis says that the reduction of \(f\) modulo \(p\) is regular at
 a point of \(\F_p\) and takes the value \(\bar\jmath\) there with multiplicity one.
 It forces \(f\) to be nonconstant, so \(f(v)\) is one of the thirteen
@@ -227,11 +228,11 @@ rational CM \(j\)-invariants for only finitely many \(v\); for \(v\) in a
 set of density one, therefore, every elliptic curve over a number field
 with \(j\)-invariant \(f(v)\) has the property. The families \(j=1728-dv^2\) show what the general statement adds.
 
-\begin{theorem}\label{thm:quadratic-family}\coverage{absent}\uses{prop:propagation,thm:per-prime-lift,thm:relative,lem:loc-gal,lem:lift-47,prop:certificate-23}\imports{chebotarev,cm-list}\evidence{propagation47}
-Let \(d\in\Q^\times\) be such that \(-d\) is a square in \(\Q_{23}\) or
-\(d\) is a square in \(\Q_{47}\). Then the set of \(v\in\Q\) such that
-every elliptic curve \(E\) over a number field with \(j(E)=1728-dv^2\) and
-without complex multiplication has
+\begin{theorem}\label{thm:quadratic-family}\coverage{absent}\uses{prop:propagation,thm:per-prime-lift,thm:relative,lem:loc-gal,lem:lift-47,prop:certificate-23,prop:certificate-53}\imports{chebotarev,cm-list}\evidence{propagation47}
+Let \(d\in\Q^\times\) be such that \(-d\) is a square in \(\Q_{23}\), or
+\(d\) is a square in \(\Q_{47}\), or \(2d\) is a square in \(\Q_{53}\). Then
+the set of \(v\in\Q\) such that every elliptic curve \(E\) over a number
+field with \(j(E)=1728-dv^2\) and without complex multiplication has
 \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and \(\Pi\Griff^3(E^5_\C)_\Q\)
 infinite-dimensional has natural density one in \(\Q\), ordered by
 height. For \(d=3\) this set contains every \(v\in\Q\) that is
@@ -256,7 +257,7 @@ satisfies three further local conditions propagates from any rational lift
 \(t_0\) of \(\bar w\) to a set of primes of positive density, and density
 one follows whenever \(f(v)=J_3(t_0)\) has a solution \(v\in\Q_p\);
 for \(f=1728-dv^2\) this is the condition on \(d\). The theorem says
-nothing for the \(d\) that satisfy neither hypothesis, such as
+nothing for the \(d\) that satisfy none of the three hypotheses, such as
 \(d=-7\).
 
 \paragraph{The key idea.}
@@ -322,13 +323,12 @@ Chebotarev set diverges.
 
 \subsection{Proof map}\label{subsec:proof-map}
 The proof runs from one computer-assisted local nonvanishing, at \(23\),
-to the five theorems above; a second, at \(47\), enters only
-Theorems~\ref{thm:explicit}, \ref{thm:relative-intro}
-and~\ref{thm:quadratic-family}, and a third, at \(53\), enters only
-Theorem~\ref{thm:explicit}. There are three stages: a certificate gives infinite dimension for
+to the five theorems above; two further ones, at \(47\) and at \(53\), enter
+only Theorems~\ref{thm:explicit}, \ref{thm:relative-intro}
+and~\ref{thm:quadratic-family}. There are three stages: a certificate gives infinite dimension for
 every curve it reaches (Theorem~\ref{thm:certificate}); the certificates
 at \(23\), \(47\) and \(53\) give the explicit theorems; and Chebotarev's theorem
-carries \((23,9)\) and \((47,40)\) to sets of primes of positive density, which gives the
+carries them to sets of primes of positive density, which gives the
 density-one theorems. Figure~\ref{fig:proof-map} shows the dependencies.
 The difficulty is not the amplification, which is formal once the tower
 is in place, but the two local inputs at \(p\). The nonvanishing of the
@@ -452,8 +452,8 @@ divergence of \(\sum_{p\in\mathcal P}1/p\).
 Section~\ref{subsec:families} repeats the propagation from a rational
 lift \(t_0\) of the residue of a certificate that satisfies three further
 conditions \((\mathrm G0)\)--\((\mathrm G2)\), among them \((\mathrm G0)\),
-nonvanishing modulo seven, which Theorems~\ref{thm:cert23}(2)
-and~\ref{thm:cert47}(2) supply
+nonvanishing modulo seven, which Theorems~\ref{thm:cert23}(2),
+\ref{thm:cert47}(2) and~\ref{thm:cert53}(2) supply
 (Proposition~\ref{prop:propagation}, with Lemma~\ref{lem:spread-lift} in
 place of Lemma~\ref{lem:spread}; Lemmas~\ref{lem:seven-split}
 and~\ref{lem:T-at-ell} carry the clause of \((\mathrm T)\) on \(j=1728\) when
@@ -463,8 +463,8 @@ a root of \(f(v)=J_3(t_0)\) at a propagated prime into a congruence class
 of \(v\), and Lemma~\ref{lem:sieve}, applied to \(v\), gives density one.
 Lemmas~\ref{lem:loc-gal} and~\ref{lem:lift-criterion} reduce its
 hypothesis to a simple root modulo \(p\), which proves
-Theorem~\ref{thm:relative-intro} with the lifts \(w\) of \(9\) and
-\(-1323\) of \(40\). Lemma~\ref{lem:lift-47} shows that \(-1323\) lies in
+Theorem~\ref{thm:relative-intro} with the lifts \(w\) of \(9\),
+\(-1323\) of \(40\) and \(2\) of \(2\). Lemma~\ref{lem:lift-47} shows that \(-1323\) lies in
 the family \(j=1728-3v^2\), and the proof of
 Theorem~\ref{thm:quadratic-family} ends Section~\ref{sec:chebotarev}.
 Section~\ref{sec:trust} lists every imported result and how each finite
@@ -499,7 +499,7 @@ statement is checked.
 \node[box] (ex) at (4.6,-4.8) {Theorems~\ref{thm:explicit}
   and~\ref{thm:family}};
 \node[box] (pr) at (9.2,-4.8) {Proposition~\ref{prop:propagation}\\
-  certificates from a lift \(t_0\), at \(23\) or \(47\)};
+  certificates from a lift \(t_0\), at \(23\), \(47\) or \(53\)};
 \node[box] (d1) at (0,-7.2) {Theorem~\ref{thm:per-prime}\\
   \(\Rightarrow\) Theorem~\ref{thm:density-one}};
 \node[box] (rel) at (9.2,-7.2) {Theorems~\ref{thm:per-prime-lift},
@@ -526,9 +526,7 @@ statement is checked.
 computer-assisted statements; the dashed arrow is the one dependence of the
 certificates at \(47\) and \(53\) on the computation at \(23\). What the Chebotarev
 step propagates is the nonvanishing modulo seven of the top row, which is
-more than condition~(4) of a certificate; only \((23,9)\) and \((47,40)\) are
-propagated by Proposition~\ref{prop:propagation}, while \((53,2)\) enters
-only Theorem~\ref{thm:explicit}. The statements of
+more than condition~(4) of a certificate. The statements of
 Sections~\ref{sec:cycles} and~\ref{sec:machinery} enter the two Chebotarev
 propositions directly, not only through Theorem~\ref{thm:certificate}, which
 is applied in each of the three bottom boxes. The certificate \((23,9)\) also
@@ -761,9 +759,8 @@ imported. The inputs fall into five groups.
   through the enumeration of fixed lines at \(23\); the value
   \(\varepsilon=-1\) (Corollary~\ref{cor:cert-swap-sign}) follows from the
   certificate at \(23\) and enters only the Lefschetz checks at \(47\) and
-  \(53\). The certificate at \(47\) is used for Theorems~\ref{thm:explicit},
-  \ref{thm:relative-intro} and~\ref{thm:quadratic-family}; that at \(53\) is
-  used only for Theorem~\ref{thm:explicit}.
+  \(53\). These certificates are used for Theorems~\ref{thm:explicit},
+  \ref{thm:relative-intro} and~\ref{thm:quadratic-family}.
 \item \emph{Classical results.} The proofs cite results on Fano surfaces of
   cubic threefolds, the N\'eron property of abelian schemes, the
   compatibility of cycle classes with transversal pullback, and Bertini's
@@ -909,7 +906,7 @@ effective: the \(3\)-adic level, the finite sets of excluded primes in
 Propositions~\ref{prop:chebotarev} and~\ref{prop:propagation}, and the
 Chebotarev densities of the sets of good primes are not computed. The
 certificates exhibited are \((23,9)\), \((47,40)\) and \((53,2)\); every other
-certificate used is obtained from \((23,9)\) or \((47,40)\) by
+certificate used is obtained from one of them by
 Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. All of them are
 \(7\)-certificates; no \(\ell\)-certificate with \(\ell\ne7\) is exhibited, and
 Remark~\ref{rem:coefficient-primes} shows that the three exhibited residues
@@ -933,9 +930,8 @@ in \(F\), and the method gives nothing over \(F\).
 
 \paragraph{Open problems.}
 \begin{enumerate}
-\item The density-one theorems rest on two local computations, at \(23\)
-  and at \(47\), each propagated by Chebotarev's theorem; a third, at
-  \(53\), enters only Theorem~\ref{thm:explicit}. Decide whether
+\item The density-one theorems rest on three local computations, at \(23\),
+  \(47\) and \(53\), each propagated by Chebotarev's theorem. Decide whether
   one of the eight residues of Proposition~\ref{prop:653}(2) is a
   certificate, which requires conditions~(2) and~(4) there. The detector
   of~\cite{RuddSelmer} gives the value zero on \(B\) at \(97\)
@@ -945,7 +941,7 @@ in \(F\), and the method gives nothing over \(F\).
   conjugate markings, and Theorem~\ref{thm:quadratic-family} reaches those
   with \(v\) in a set of density one. Decide whether every such curve
   without complex multiplication is reached by some certificate. For the
-  \(d\) that satisfy neither hypothesis of
+  \(d\) that satisfy none of the three hypotheses of
   Theorem~\ref{thm:quadratic-family}, such as \(d=-7\), a certificate
   satisfying \((\mathrm G0)\)--\((\mathrm G2)\) with a rational lift
   \(t_0\) of its residue such that \(-t_0d\) is a square in \(\Q_p\) would
@@ -1294,12 +1290,16 @@ polynomials. It computes \(t_0=-1323\), \(v_0=191832/7\),
 with one root of its cubic, that \(40\) and \(-3\) are non-squares, and
 that \(1728-3v^2\equiv J_3(40)=15\) exactly for \(v\equiv17,30\); at
 \(23\), \(J_1(9)\equiv15\), \(J_1(5)\equiv14\), \(J_3(9)\equiv12\) and
-trace \(3\) for \(R_9\). For every unit \(\bar d\) modulo \(23\) and
-modulo \(47\) it decides whether \(1728-\bar dv^2=J_3(\bar w)\), with
-\(\bar w=9\) and \(40\), has a simple root, and finds that this happens
-exactly when \(-\bar d\) is a square modulo \(23\), respectively when
-\(\bar d\) is a square modulo \(47\), equivalently \(-\bar d\) a non-square,
-as \(-1\) is not a square modulo \(47\). It lists the rational CM \(j\)-invariants of the
+trace \(3\) for \(R_9\); and at \(53\), \(J_1(2)\equiv44\),
+\(J_1(5)\equiv13\), \(J_3(2)\equiv37\), trace \(12\) for \(R_2\), and
+\(12^2-4\cdot53\equiv2\pmod7\). For every unit \(\bar d\) modulo \(23\),
+\(47\) and \(53\) it decides whether \(1728-\bar dv^2=J_3(\bar w)\), with
+\(\bar w=9\), \(40\) and \(2\), has a simple root, and finds that this happens
+exactly when \(-\bar d\) is a square modulo \(23\), when \(\bar d\) is a
+square modulo \(47\) (equivalently \(-\bar d\) a non-square, as \(-1\) is not
+a square modulo \(47\)), and when \(2\bar d\) is a square modulo \(53\)
+(equivalently \(-\bar d\) a non-square, as \(-1\) is a square and \(2\) is not
+a square modulo \(53\)). It lists the rational CM \(j\)-invariants of the
 form \(1728-3v^2\), namely \(0\), \(1728\) and \(-12288000\), and
 computes the discriminant \(-2^4\cdot11^3\) of the cubic of \(E_0\). The
 PARI/GP script \texttt{propagation47.gp} shares no code with it and

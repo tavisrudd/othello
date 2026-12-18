@@ -33,6 +33,14 @@
   ],
   "y0_residue_729_over_23": 46
  },
+ "at_53": {
+  "J1_2": 44,
+  "J1_5": 13,
+  "J3_2": 37,
+  "a_squared_minus_4p_mod_7": 2,
+  "p_mod_4": 1,
+  "trace_R2": 12
+ },
  "cm_members_of_j_1728_minus_3v2": [
   {
    "j": 0,
@@ -247,6 +255,39 @@
     42
    ],
    "legendre_of_1728_minus_J3_w": 1
+  },
+  "53": {
+   "1728_minus_J3_w": 48,
+   "criterion_agrees_for_every_unit_d": true,
+   "d_with_simple_root": [
+    2,
+    3,
+    5,
+    8,
+    12,
+    14,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    39,
+    41,
+    45,
+    48,
+    50,
+    51
+   ],
+   "legendre_of_1728_minus_J3_w": -1
   }
  },
  "schema": "sym5-griffiths-density/propagation47/v1"
