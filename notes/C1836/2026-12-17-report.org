@@ -1,0 +1,247 @@
+#+title: How much information does a transferable cap strategy need?
+#+date: 2026-12-17
+
+* Two boards, one policy
+:PROPERTIES:
+:ID: org:01a28725-c29d-719f-a240-fb0d701c1ebe
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+Use the two eight-cell parents from [[file:../C1835/2026-12-17-report.org][C1835]]. In the order-23 affine
+grid encode (x,y) by 23x+y. Both axis points at infinity are already
+selected. A legal cell repeats neither coordinate and makes no
+collinear triple. The last player to move wins.
+
+  A = {0,24,58,77,98,237,333,410}
+  B = {0,24,58,77,237,410,423,496}
+
+A single table plays the responder's entire game from either parent.
+Look up the opponent's latest cell and play the first currently legal
+entry in its row. Six entries per row suffice and five cannot work.
+Allow a bit starting at zero and flipped after each response. Five
+entries now suffice. Even the full move count cannot bring this to four.
+
+These are exact computer-assisted results for this policy model on
+two interior boards. It uses fixed coordinates. No board identifier,
+history-dependent clock, minimax or overload test is available to the
+ordered policy at play time. Legality still depends on the whole arc.
+Nothing here forces entry or proves a bound uniform in q.
+
+* The information experiment
+:PROPERTIES:
+:ID: org:01a28725-c29d-719f-a240-fb0c071d58df
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+A row is indexed by the opposing point and optionally a clock symbol.
+Width means the largest number of entries in any row. In the ordered
+experiment take the first legal entry, losing if none is legal. In
+the set experiment any legal member may be chosen with full knowledge
+of the position. This measures how many candidate answers must remain
+available, without charging for the decision among them.
+
+The only responding levels are 8, 10 and 12 selected affine cells
+before the opponent moves. A binary clock is any fixed two-colouring
+of these levels, shared across all rows and both boards. A full clock
+can distinguish all three. Each column gives the exact minimum width.
+
+| Starting positions | Selection | No clock | Binary | Full |
+|--------------------+-----------+----------+--------+------|
+| A alone            | either    |        4 |      3 |    3 |
+| B alone            | either    |        4 |      4 |    3 |
+| A and B together   | set       |        5 |      5 |    4 |
+| A and B together   | ordered   |        6 |      5 |    5 |
+
+The shared ordered policies are explicit in [[file:policies.json][policies.json]]. Each
+row gives clock, opposing cell and list. For example the clockless
+row for 131 reads 423,199,496,171,98. At A it selects 423. At B that
+point is already selected and the same row selects 199.
+
+The clockless policy uses 51 rows and 178 entries, covering 371
+response obligations at 189 distinct positions including leaves.
+The alternating policy uses 98 rows and 235 entries for 370 obligations
+at 194 positions. The smaller maximum width costs more total entries
+in these witnesses. No optimality for total storage is claimed.
+
+* Where the recursion happens
+:PROPERTIES:
+:ID: org:01a28725-c29d-719f-a240-fb0bbd63f435
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+Of fourteen opposing points legal at both roots only four have a
+common winning answer. The entire common winning-pair graph on them
+is the complete bipartite graph {164,171} × {389,476}, with the other
+ten vertices isolated. Thus a rule prescribing one fixed reply to
+each common challenge already fails at the first exchange.
+
+The alternating policy answers 171 by 389 at both roots. The two
+successors have nine and ten moves. Their five common challenges
+131,199,255,304,476 receive the same replies 199,131,199,476,304
+respectively. The extras include 423 and 496 on the A side and 98
+and 333 on the B side. On each side answer one of the pair with
+the other. These two histories join at the identical position
+  A ∪ B ∪ {171,389}
+with legal menu {131,199,255,304}. Hence an extra can leave an
+actual shared continuation. Full replay includes every other extra.
+
+There is also unavoidable recursion for particular challenges. At A
+after 496 and B after 98 no legal reply ends the game. Both tables
+choose 171 and 333 respectively, entering the inequivalent X and Y
+of C1835. On the B branch the alternating table answers the new
+defect 199 by 171, leaving four collinear moves. These marked choices
+were required of the indicated witnesses only. The lower bounds give
+the responder complete freedom within the specified policy model.
+
+For both shared ordered tables, every response from positive overload
+strictly decreases it (158 and 144 obligations respectively). Here
+overload sums the excess above two legal points on empty nonaxis
+lines. The replay follows play to completion even at zero overload.
+
+* A general transfer criterion
+:PROPERTIES:
+:ID: org:01a28725-c29c-7274-bec2-847a00bbc26c
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+Fix any family of finite hereditary placement games on a common label
+set. Consider winning response trees with a shared clock convention.
+At each row collect the actual answers used anywhere in the trees.
+Draw an arrow y → z whenever the strategy chose y while a different
+collected answer z was legal in that same context.
+
+The trees can be implemented by a shared first-legal table of width w
+exactly if every collected set has size at most w and every row graph
+is acyclic. Necessity follows from the order in the list, after
+removing unused entries and duplicates. Conversely topologically sort
+each row. All legal competitors of the intended answer then occur
+later. Induct over play to recover the entire strategy. For sets the
+cardinality condition alone suffices. To decide existence one must
+range over strategies, since a different winning reply can change
+both the collected set and the later contexts.
+
+In particular at the optimal clockless set width five, every joint
+winning strategy using that width creates a precedence cycle somewhere.
+At width five with the alternating clock all rows can be ordered. This
+is a concrete obstruction to combining independently valid proofs
+of play. A cycle in one proposed strategy would not suffice to prove
+the obstruction for all strategies.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a28725-c29c-7274-bec2-8479cbc510d5
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+[[file:replay.py][The determinant replay]] exhausts both residual games by extending
+only previously legal cells, which is exact by heredity. It finds
+1,903 distinct states, 708 losing for the player to move. Native
+Ergodis evaluates the Boolean rules for these values in reverse-size
+batches. A terminal state is P, a state with a P child is N, and all
+children N imply P. Earlier results are inputs on batch boundaries.
+The replay checks the equations again across every transition and
+checks both ordered policies by playing every challenge, with no
+solver choosing replies. It checks [[file:sets.json][the shared sets]] by backward
+induction restricted to the listed replies.
+
+The shared row choices across different histories are existential
+constraints. Ergodis rules evaluate fixed choices. The Evolve shortcut
+interface supplies no synthesis or impossibility certificate for these
+ordered tables. We used Z3 for that part and the existing C1835
+bitset geometry for synthesis.
+
+- [[file:transfer.py][Integer encoding]]. Starting from the roots, allow all moves and
+  retain every reply reaching a P state. This cannot discard a winning
+  strategy. At a required state, for each challenge the first legal slot
+  must point to such a child and require its policy recursively. Empty
+  slots are available via integers outside the menu. An earlier legal
+  but losing answer blocks all later ones. The two shared lower bounds
+  use no marked moves. For upper bounds retain only used entries.
+- [[file:lower.py][Independent Boolean encoding]]. Use the determinant game with every
+  child, without P pruning. A slot has at most one cell. Every challenge
+  at a required state must select a witness slot, demand the corresponding
+  child and forbid every earlier legal entry. This gives 38,133 Boolean
+  variables and 422,739 clauses at clockless width five, and 34,047
+  variables and 301,778 clauses at full-clock width four. Both are UNSAT.
+- [[file:palette.py][Set encoding]]. Give each row membership variables and an at-most-w
+  constraint. Each required challenge needs some legal member leading
+  to another required state. The two roots are required together for
+  shared tests. Only one is required for individual tests. Test each
+  of the three singleton-versus-pair splits for the binary lower bounds
+  at B and jointly. A constant clock is weaker. All upper bounds follow
+  from the recorded witnesses, dropping order or refining clocks as
+  needed. Lower bounds propagate to narrower rows and less information.
+
+Both ordered encodings use the same solver. The set lower bounds use
+one encoding. UNSAT relies on Z3 and the translations. There is no
+independent proof trace or Lean formalization. Positive witnesses can
+be replayed without Z3. Coordinates, roots and models above delimit
+every negative. Runs stop at a model or complete refutation.
+
+** Replay commands
+:PROPERTIES:
+:ID: org:01a28725-c29c-7274-bec2-84780be836be
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+From the repository root, CPython 3.13.18 with assertions enabled,
+Ergodis 0.2.0 and Z3 4.16.0. The scripts use only the standard library.
+[[file:SHA256SUMS][Checksums]] and [[file:bytes.txt][sizes]] pin the sources and evidence. See
+[[file:tools.txt][tool fingerprints]] for the local executables. No random sampling.
+
+#+begin_src sh
+export ERGODIS="$HOME/src/ergodis/target/release/ergodis"
+export Z3=/nix/store/r0dgjhpljx4yffppj8ml9fnq1wshwaqz-z3-4.16.0/bin/z3
+sha256sum --quiet -c notes/C1836/SHA256SUMS
+python3 -B notes/C1836/replay.py
+python3 -B notes/C1836/transfer.py --check
+python3 -B notes/C1836/palette.py --check
+python3 -B notes/C1836/lower.py
+#+end_src
+
+Use --write in place of --check for regeneration with the pinned solver.
+Different solver versions may select different optimal witnesses.
+
+* Closeout · ej + tt
+:PROPERTIES:
+:ID: org:01a28725-c29c-7274-bec2-8477fb1e3fc5
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a28725-c29c-7274-bec2-8476a71358e4
+:ADDED: [2026-12-17 Thu 20:15]
+:END:
+
+- Settled. In both saved shared sets, after 164 the two answers 131
+  and 389 are legal on both boards. Only 389 continues within the
+  sets on A and only 131 on B. This forces opposite precedence on
+  the first turn. The ordinary game also permits 389 on B. Its
+  failure arises from future restrictions. The replay checks this
+  two-cycle directly. The particular row need not be the same in other strategies.
+- Settled. Separate boards pay no ordering penalty at any clock
+  resolution tested. Sharing costs two extra ordered slots without
+  a clock and one with a binary clock relative to the worse single
+  board. With a binary clock the shared set and ordered optima agree.
+  A second clock distinction helps only the shared set policy among
+  the two joint models.
+- Settled. Every optimal joint set strategy at clockless width five
+  or full-clock width four forces a two-cycle somewhere. To check
+  this, [[file:palette.py][the set solver]] orients each pair of candidates independently
+  in each row. It permits an answer only if it beats every other
+  legal member. A tree without opposite demands on the same pair
+  admits such orientations by extending its required arrows arbitrarily.
+  Conversely a successful orientation excludes all two-cycles even
+  if it contains longer cycles. Both tests are UNSAT. Hence even
+  allowing nontransitive comparisons cannot save a slot here.
+  The geometry forcing these reversals in larger games remains open.
+- Open. The C1834 growth bound concerns concrete strategy positions.
+  Here a clockless table has at most w times the number of possible
+  opponent labels in stored replies, independent of tree depth.
+  Even the trivial width of the entire plane gives polynomial storage
+  if a static ordering exists. Existence across larger fields or
+  even at the empty order-23 plane is unproved.
+
+The extra tests of clock partitions, ordering and separate boards
+are part of this transfer comparison. No incidental log entry arose.

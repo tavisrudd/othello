@@ -1,0 +1,4 @@
+ergodis 0.2.0
+Z3 version 4.16.0 - 64 bit
+624d975b7b43fe22272393f32fb20169c85bd828f32b08156e6207b44d732d1c  /home/tavis/src/ergodis/target/release/ergodis
+9d864f53188ddc26eae4aa915b515d50885d4481f1d97e1503b225b5a5ee7824  /nix/store/r0dgjhpljx4yffppj8ml9fnq1wshwaqz-z3-4.16.0/bin/z3

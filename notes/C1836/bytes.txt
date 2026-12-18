@@ -1,0 +1,9 @@
+ 5446 notes/C1836/transfer.py
+ 2051 notes/C1836/lower.py
+ 7555 notes/C1836/replay.py
+ 3398 notes/C1836/palette.py
+ 8353 notes/C1836/policies.json
+ 4566 notes/C1836/sets.json
+ 1646 notes/C1835/scout.py
+15006 notes/2026-08-30-c80-hall-helper.py
+48021 total

@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1836
+:LANE:     cap
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued C1835 to the recursive transfer test
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:ID: org:01a28717-54a6-73dd-873e-4b2afd50d124
+:ADDED: [2026-12-17 Thu 19:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 19:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+- Card state STARTED → DONE [2026-12-17 Thu 20:16]
+  Note: One policy wins recursively from both q=23 parents. Exact first-legal widths six static and five alternating. All optimal clockless sets force a pair reversal.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:END:
+#+title: C1836 — Recursive strategy transfer through nonterminal extra replies
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28717-54a6-73dd-873e-4b291d8730aa
+:ADDED: [2026-12-17 Thu 19:59]
+:END:
+
+Follow [[file:../C1835/2026-12-17-report.org][C1835]] through the entire residual game on both parents.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28717-54a6-73dd-873e-4b2874e46d4e
+:ADDED: [2026-12-17 Thu 19:59]
+:END:
+
+Own notes/C1836/ and card lifecycle. Require joint response policies,
+nonterminal extra branches, independent geometric replay and exact
+scope for any lower bounds.
+
+* DONE Recursive strategy transfer through nonterminal extra replies
+:PROPERTIES:
+:ID: org:01a28717-54a6-73dd-873e-4b271613cf11
+:ADDED: [2026-12-17 Thu 19:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 20:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:END:
+
+[[file:2026-12-17-report.org][Joint policy width, recursive transfers and precedence cycles]].
+[[file:replay.py][Replay]] checks the shared and individual strategies on the full games.
