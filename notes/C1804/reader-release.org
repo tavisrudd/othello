@@ -37,6 +37,16 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
   first. Review mandatory text, the exact disclosure, release evidence
   and the paper's own checks. Record the standalone forward commit.
   Distinguish a local commit from a published one.
+- [ ] For clebsch-rigidity notation alone, check the clean exported mirror
+  against the pinned full replay. Run the Reader audit separately. Use the
+  full release gate if the change extends beyond eligible notation files.
+  The native guide map currently lives beside interactive.html under
+  notes/main/visual-guide-sources/clebsch-rigidity. Its authoring checks are
+  documented in papers/scripts/guide_web/README.md.
+  #+begin_src sh
+  python3 papers/scripts/check_clebsch_metadata.py
+  uv run papers/scripts/reader_audit.py --paper clebsch-rigidity
+  #+end_src
 - [ ] Compare TeX, included sections, bibliography, PDF and figures.
   Keep unresolved drafts separate. For kuramoto-split-square-barrier
   the --barrier build uses main.tex, disclosure.tex and main.pdf. It

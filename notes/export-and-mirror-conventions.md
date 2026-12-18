@@ -149,7 +149,8 @@ python3 papers/scripts/export-paper-repos.py sync  --source-ref HEAD \
   --repository <name> --root ~/src/math-papers/<name>
 ```
 
-After a sync, replay the paper's own release gate inside the mirror (its
+Except for the `clebsch-rigidity` notation check below, after a sync
+replay the paper's own release gate inside the mirror (its
 verification README gives the command; supply the pinned Lean package
 checkout where required) and require agreement with the authority's release
 identity before the result is called synchronized. Agreement means the
@@ -157,6 +158,21 @@ recorded hashes match, including the canonical release-surface hash, not
 merely that the mirror's gate passes. Run that gate on a clean tree, confirm
 the tree is still clean afterwards, and confirm the mirror's tracked PDF equals
 the authority's byte for byte.
+
+For a notation-only refresh of `clebsch-rigidity`, run
+`python3 papers/scripts/check_clebsch_metadata.py` from the monorepo root
+after the guarded sync and export verification. A pass carries forward the
+fully verified release identity for this metadata refresh. Record the
+baseline and current commits and describe the result as an identity check.
+Only `notation/symbols.tex`, `visual_proof/notation.json` and the corresponding
+exporter-generated provenance and manifest updates qualify. Continue to
+audit the maps against the rendered Reader or guide. The check does not
+certify the meanings of symbols.
+
+If the mirror differs from its expected export, resolve that mismatch
+first. For any change outside this narrow scope, including changes to
+the guide itself, use the full release gate above. Updating the trusted
+baseline requires a successful full replay and review of the new identity.
 
 Two refusals have no tool-side workaround and must be resolved deliberately:
 
