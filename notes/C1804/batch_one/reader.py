@@ -9,6 +9,46 @@ from reader_notation import glossary
 
 # Each step selects a printed illustration. The guide's cover is page one.
 PAPERS = {
+    ms.LOSS: ('minimum-cost-spanning-families-resilient-to-one-subspace-loss',
+        'Surviving One Subspace Loss', 'width.pdf', {
+            'thm:algorithm': (1,'Cost','How the surviving rank changes the price'),
+            'lem:path': (2,'Path','A spanning family after every deletion'),
+            'eq:path': (3,'Cuts','The constraint at a single step'),
+            'lem:completion': (4,'Prefixes','Which completions remain possible?'),
+            'lem:support': (5,'Extension','When a coordinate map cannot extend'),
+            'thm:width': (6,'Support','A threshold for deletion'),
+            'eq:paired': (7,'Incidences','Charging a shared point once'),
+            'sec:4.1': (8,'Selection','Generating the next cut'),
+            'prop:transport': (10,'Transport','Matching local maps for singleton blocks'),
+            'thm:sharp': (13,'Sharpness','Doubling each projective direction'),
+        }, {'sec:question':'thm:algorithm','sec:paths':'lem:path','sec:width':'lem:support',
+            'sec:selection':'sec:4.1','sec:extremal':'thm:sharp'}),
+    ms.COST: ('sharp-support-bounds-for-offline-and-streaming-softmax-attention',
+        'Softmax Attention', 'support.pdf', {
+            'thm:seven-tokens': (1,'Endings','Which pair can the cache lose?'),
+            'thm:finished': (2,'Offline','Matching derivatives of a ratio'),
+            'sec:3.1': (3,'Denominator','What a final token can reveal'),
+            'sec:3.2': (4,'Grids','Separating two grids at low degree'),
+            'sec:3.4': (5,'Randomness','One random tape across the endings'),
+            'thm:stream': (6,'Stream','The extra family of moments'),
+        }, {'sec:game':'thm:seven-tokens','sec:finished':'thm:finished',
+            'sec:stream':'thm:stream','sec:cost':'thm:stream'}),
+    ms.ACCESS: ('two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius',
+        'Projective Line Records', 'access.pdf', {
+            'eq:record': (1,'Records','Reading a quotient on a line'),
+            'sec:3.2': (2,'Prediction','A false prediction from a punctured plane'),
+            'prop:star': (3,'Distance','How many differences survive projection?'),
+            'prop:integration': (5,'Frame','Putting diagonal differences in a common frame'),
+            'lem:votes': (7,'Votes','How much can two candidates share?'),
+            'prop:lift': (8,'Digits','Charging a fault across successive corrections'),
+            'lem:sample': (9,'Sample','A random change of basis'),
+            'lem:threshold': (10,'Scores','One sample across the precision digits'),
+            'lem:overlap': (11,'Stars','A heavy pencil at the intersection'),
+            'thm:access': (12,'Batches','Choosing the stars for the second batch'),
+            'prop:verification': (13,'Promise','The cost of checking the promise'),
+        }, {'sec:question':'thm:access','sec:records':'eq:record','sec:planes':'prop:star',
+            'sec:integration':'prop:integration','sec:lift':'prop:lift','sec:batches':'thm:access',
+            'sec:limits':'prop:verification'}),
     ms.TRACE: ('robust-recovery-of-sign-matrices-from-balanced-fourth-traces',
         'Balanced Fourth Traces', 'matchings.pdf', {
             'thm:robust': (10,'Errors','Recovery from corrupted readings'),
@@ -48,6 +88,13 @@ PAPERS = {
 
 # Direct dependencies checked against the written arguments.
 USES = {
+    ms.LOSS: {'thm:width': ['lem:support','lem:partial'], 'eq:paired': ['lem:support'],
+              'thm:algorithm': ['thm:width','lem:completion'], 'prop:transport': ['lem:partial'],
+              'thm:sharp': ['thm:width','prop:transport'], 'prop:paired-threshold': ['prop:transport']},
+    ms.COST: {'thm:stream': ['thm:finished']},
+    ms.ACCESS: {'lem:plane-distance': ['lem:plane'], 'lem:extract': ['lem:votes'],
+                'prop:star': ['lem:votes','lem:extract'], 'prop:integration': ['lem:plane'],
+                'prop:lift': ['prop:integration','prop:star'], 'lem:threshold': ['lem:votes']},
     ms.TRACE: {'thm:robust': ['lem:seven'], 'thm:checks': ['thm:clean']},
     ms.LISTS: {'thm:precision': ['lem:axes', 'lem:row'], 'lem:axes': ['lem:run'],
                'thm:lists': ['lem:row'], 'prop:queries': ['prop:columns']},
@@ -95,6 +142,8 @@ class Reader:
         start = next(iter(self.steps))
         return dict(directory=f'../{self.alias}/', pdf='main.pdf',start=start,macros={},
                     sections={'paper-start':start,**self.sections,**{k:k for k in visuals if k.startswith('sec:')}},
+                    notationScopes=['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1']
+                    if self.alias == ms.COST else [],
                     visuals=visuals,guidePDF=self.guide,guidePages=[name for _,name in labels])
 
     def claims(self,nodes):
