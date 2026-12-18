@@ -45,5 +45,5 @@ Private notes only. Prove the volume law, obtain an independent proof read, and 
 :ADDED: [2026-12-18 Fri 15:07]
 :END:
 
-[[file:volume.org][Statement and proof]] with the repairs from the [[file:fable-referee.org][referee report]]. Waiting on the full text of Torgersen 1981.
+[[file:volume.org][Statement and proof]] with the repairs from the [[file:fable-referee.org][referee report]]. [[file:torgersen.org][Torgersen 1981 read in full]]: no pre-emption. Novelty wording still waits on the 1991 book, Chapters 6, 7 and 10.
 

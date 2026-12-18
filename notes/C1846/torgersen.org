@@ -1,0 +1,304 @@
+#+title: C1846 • Torgersen on total ignorance: reading notes and verdicts
+#+date: 2026-12-18
+
+Reader: Claude Opus 5.5 (=claude-opus-5-5=), sub-agent. No run ID is visible from
+inside the session, so the supervisor should record it.
+
+Two sources were read at full text (Torgersen 1981 and 1980). The rest are
+partial, secondary or metadata only, as marked under Sources. All formulas quoted
+from Torgersen 1981, Torgersen 1980 and the 1976 report were checked on page images.
+
+* Outcome
+1. The volume law is not in Torgersen 1981, nor in the parts read of the fuller
+   1976 Oslo report. He has no polynomial rate, no Fisher information constant
+   and no volume for this quantity.
+2. The path theorem is not there either. He has the two-point case, general
+   bounds through the diameter, and one worked three-point example that our
+   theorem reproduces.
+3. The quantity itself is his (after Le Cam), and so is the two-point bound. Both
+   need citing in =ordered-reconstruction=.
+4. The union bound R ≥ (|∪H| − 1)/k is not stated, but follows in one line from
+   two facts in the 1976 report. Do not claim it.
+5. In dimension one, his inequality (2.11) with a grid and a moderate deviation
+   bound already gives the sharp upper half of the volume law. In higher dimension
+   that route loses a packing constant, which our averaging removes.
+6. His 1991 book is unread. No statement of the form "first" or "new" is licensed.
+
+* Dictionary
+Torgersen writes ‖μ‖ = sup{∫ f dμ : −1 ≤ f ≤ 1} (1981, p. 640). For probability
+laws ‖P − Q‖ = Σ|P − Q| = 2 TV(P,Q). M_i is the totally uninformative experiment,
+M_a the totally informative one, E = (P_θ), and E^n is n independent copies.
+
+| Ours                               | Torgersen                                    |
+|------------------------------------+----------------------------------------------|
+| radius R = min_q sup_θ TV(P_θ,q)   | δ_i(E)/2, where δ_i(E) = δ(M_i,E), eq. (2.6) |
+| overlap c = 1 − R                  | 1 − δ_i(E)/2                                 |
+| c_m of =volume.org=                | 1 − δ_i(E^m)/2                               |
+| TV(P,Q)                            | ‖P − Q‖/2                                    |
+| two-law overlap ω(P,Q)             | ‖P ∧ Q‖                                      |
+| union area of k rows, divided by k | ‖∨ λ_θ P_θ‖ for λ uniform on k points        |
+| 1 − (union area)/k                 | b(λ given E), λ uniform, eq. (2.8)           |
+| least worst-case error guessing θ  | δ_a(E)/2, where δ_a(E) = δ(E,M_a), eq. (2.6) |
+| number of settings k               | m = #Θ                                       |
+| number of trials m                 | n                                            |
+
+Check on factors: for two laws he gives δ_i = 1 − 2b(1/2), p. 644. Here
+2b(1/2) = ‖P₁ ∧ P₂‖, so δ_i = TV(P₁,P₂) and R = TV/2, as in our paper.
+For k mutually singular laws δ_i = 2 − 2/k, so R = 1 − 1/k.
+
+* What Torgersen 1981 contains
+1. (2.6), p. 641: "δ_i(E) = min_Q sup_θ ‖P_θ − Q‖". Page 642: it "is the minimax
+   risk in the estimation problem where no observations are available and loss is
+   measured by statistical distance." This is our problem, with attainment, for any
+   parameter set.
+2. (2.7), p. 642: ½ sup‖P_θ₁ − P_θ₂‖ ≤ δ_i(E) ≤ sup‖P_θ₁ − P_θ₂‖. In our units,
+   half the total variation diameter ≤ R ≤ the diameter.
+3. (2.9), p. 642: ½δ_a(E) = sup_λ b(λ given E) = 1 − inf_λ ‖∨ λ_θ P_θ‖.
+4. (2.11), p. 642: "2 − 2/m ≤ δ_i(E) + δ_a(E)", from the triangle inequality. In our
+   units, R ≥ 1 − 1/k − (least worst-case error in guessing which of k rows).
+5. p. 642, on infinite Θ: "it may easily happen that δ_i(E^n) → 2 while
+   δ_a(E^n) ≥ 1 for all n." This is the only statement about δ_i for infinite Θ
+   under replication in the article. No rate is given.
+6. Corollary 3.6, p. 645: for two laws, [1 − δ_i(E^n)]^{1/n} → C(E), the Chernoff
+   number (Theorem 3.8 identifies it as inf_t H(t), H the Hellinger transform).
+7. Remark after Theorem 4.2, p. 650: for finite Θ with m points,
+   [2 − 2/m − δ_i(E^n)]^{1/n} → C(E), the largest pairwise Chernoff number. So for
+   k fixed distinct laws R tends to 1 − 1/k exponentially fast.
+8. Theorem 4.3, p. 651: the exponential rate of the minimax probability κ_r of
+   missing θ with an r-point confidence set, Θ finite. Confidence sets occur only
+   in this form. No confidence balls, and no link from κ_r to δ_i.
+9. Section 5 (infinite Θ) concerns δ_a only. Corollary 5.4, p. 654: δ_a(E^n) tends
+   to zero exponentially fast or not at all. Remark to Proposition 5.6, p. 654:
+   "δ_a(E^n) ≡ 2 when the sample space of E is finite and Θ is infinite." This is
+   exactly our setting, so there δ_a carries no information and (2.11) is trivial
+   unless applied to finite subfamilies.
+10. Example 5.7, p. 655: Blackwell's three coins with success probabilities 0, ½, 1,
+    replicated n times. These are the three rows of our three-sign example. He
+    compares them with another experiment and does not compute δ_i. From our path
+    theorem, δ_i(E^n)/2 = (2/3)(1 − 2^{−n}), which is 7/12 at n = 3.
+11. Example 5.8, p. 655: a closed formula for δ_a for translations on the integers.
+    δ_i does not appear.
+12. p. 644: ‖P₁ ∧ P₂‖ ≤ γ ≤ √(‖P₁ ∧ P₂‖ ‖P₁ ∨ P₂‖), γ the affinity. This is our
+    eq. (overlap-bounds) in =windows.tex=, since ‖P₁ ∨ P₂‖ = 2 − ω. He calls the
+    equivalence of the two distances a "known fact" and cites Le Cam.
+
+Absent from the article: the rate log m/m, any power rate for δ_i, Fisher
+information, volume, Jeffreys mixtures, monotone likelihood ratio, unimodality,
+an algorithm for the centre, and a general formula for δ_i with three or more laws.
+Exponential families appear only through the Efron–Truax expansion for two laws.
+
+* What the 1976 report adds
+Statistical Research Report 3 (February 1976) is the fuller version, with proofs.
+The 1980 paper (p. 315) refers to it: "Anyone interested will find proofs and other
+information on the subject in [14]." The 1981 article cites the conference version
+for the inequalities between δ_i and δ_a (pp. 642, 650), but the printed 1980 paper
+drops δ_i: "we shall, from here on, restrict ourselves to δ_a" (p. 319).
+The inequalities are in the report.
+
+1. Theorem 4.1 and Corollary 4.2, p. 4.1:
+   ½ diam ≤ δ_i(E) ≤ (1 − 1/#Θ) diam, with diam in ‖·‖.
+2. p. 4.2: the average of the P_θ as a centre "may, as we now shall see, be very
+   inaccurate."
+3. Example 4.3, pp. 4.2–4.4: rows (1,0,0,0), (0,1−ε,0,ε), (0,0,1−ε,ε) have
+   δ_i = 4/3 − 2ε/3 for ε ≤ ½ and 1 for ε ≥ ½, with the centre written out.
+   These rows satisfy our order condition. Our formula gives
+   R = max(½, (2 − ε)/3), which agrees. This is the only closed formula for δ_i
+   beyond two laws that I found.
+4. Proposition 4.7, p. 4.6: for finite Θ, δ_i(E) = sup_γ [γ(E) − γ(1,…,1)] over
+   normalised sublinear γ. This is the general dual problem. Our path theorem
+   evaluates it under the order condition. He does not evaluate it.
+5. Section 5, p. 5.1: the inequalities between δ_i and δ_a "are all discouraging
+   trivial when Θ is infinite."
+6. p. 2.7: weighted deficiencies satisfy δ(E,G|λ) ≤ δ(E,F|λ) + δ(F,G|λ) and
+   δ(·,·|λ) ≤ δ(·,·). Theorem 3.1, p. 3.2: δ(E,M_a|λ) = 2b(λ given E).
+7. Proposition 8.12, p. 8.20, stated for countable Θ:
+     inf γ(θ₁,θ₂)² ≤ liminf [1 − ½δ_i(E^n)]^{1/n} ≤ limsup [1 − ½δ_i(E^n)]^{1/n} ≤ σ(E),
+   introduced as "a few simple facts on the deviation from total ignorance" (p. 8.19).
+   This is the nearest statement to the volume law. It bounds our c_n^{1/n}. For a
+   finite alphabet and infinite Θ, σ(E) = 1, so the upper bound is trivial and the
+   lower bound is exponentially small. It leaves the true order undetermined.
+   Our law gives c_n^{1/n} → 1 and the polynomial order with its constant.
+   (By continuity our radius is unchanged on a countable dense set of θ.)
+
+* How much of our work follows from his
+** The union bound
+Take λ uniform on k rows. Then δ(M_i,M_a|λ) = 2 − 2/k. The weighted triangle
+inequality through E and Theorem 3.1 give
+  2 − 2/k ≤ δ_i(E) + 2b(λ given E), with b = 1 − |∪H|/k,
+which is R ≥ (|∪H| − 1)/k. I did not find this line written by him. My inference.
+
+The published (2.11) uses the worst prior in place of the uniform one and is weaker.
+For the three-sign rows, b(uniform) = 1/12 gives 7/12, the true value. The worst
+prior is (1,8,1)/10 with b = 1/5, so (2.11) gives only 7/15.
+
+** The upper half of the volume law
+Let K have Fisher volume V and put r² = (1+η) d log m/m. Choose k points of K at
+mutual distance at least 2r. Guessing the point nearest the maximum likelihood
+estimate errs with probability at most m^{−d(1+η)/2+o(1)}, so (2.11) on this finite
+subfamily gives c_m ≤ 1/k + m^{−d(1+η)/2+o(1)}.
+- d = 1, K an interval of length L: k ~ L/(2r), so
+  c_m ≤ (1+o(1)) 2√(log m)/(L√m). This is the sharp constant.
+- d ≥ 2: k is at most a packing number, so the bound exceeds ours by the reciprocal
+  of the sphere packing density. The averaged confidence ball in =volume.org=
+  removes that factor.
+He does not make this argument, and his finite-Θ theorems hold Θ fixed as n grows.
+The matching lower half (the Jeffreys mixture on an enlarged set) has no counterpart
+in what I read.
+
+** A discrete form of our averaging step
+For a k-point family, an r-point confidence set with average miss probability κ
+under the uniform prior gives c ≤ r/k + κ, by the argument of =volume.org=. His κ_r
+is the minimax form of κ. He does not connect κ_r with δ_i. The step is short and
+should be presented as a tool, not a result.
+
+* Verdicts
+"Not addressed" covers Torgersen 1981, Torgersen 1980 and the parts read of the
+1976 report. It says nothing about the 1991 book.
+
+| Our claim                                           | Torgersen                     | Where                                                                  |
+|-----------------------------------------------------+-------------------------------+------------------------------------------------------------------------|
+| The minimax problem min_q sup_θ TV, with attainment | states                        | 1981 (2.6), pp. 641–642; 1976 Thm 4.1                                  |
+| It is the deficiency of a constant experiment       | states                        | 1981 pp. 638–641                                                       |
+| Two settings give half their distance               | states                        | 1981 (2.7) p. 642 and p. 644; 1976 Thm 4.5                             |
+| Radius at least half the diameter                   | states                        | 1981 (2.7), p. 642                                                     |
+| Lower bound from any finite subfamily               | implies, weaker form stated   | 1981 (2.11), p. 642; restriction lowers δ_i                            |
+| R ≥ (union area − 1)/k                              | implies in one line           | 1976 p. 2.7 with Thm 3.1                                               |
+| Union area = 1 + sum of adjacent distances          | not addressed                 | needs the order condition                                              |
+| Path theorem, equality under the order condition    | special cases only            | two laws: 1981 p. 644; three laws: 1976 Ex. 4.3                        |
+| Witness with at most one vertex per outcome         | not addressed                 |                                                                        |
+| Greedy scan, binomial centre, bit complexity        | not addressed                 | centre written out only in 1976 Ex. 4.3                                |
+| Limit (k−1)/k for k fixed laws, many trials         | states, with exponential rate | 1981 Remark p. 650; 1976 Thm 7.1(ii)                                   |
+| Binomial overlap ~ 2√(log m)/(π√m)                  | not addressed                 | (2.11) plus a grid yields the upper half on compact interior intervals |
+| Bounded and growing binomial windows                | not addressed                 | affinity bounds used there: 1981 p. 644                                |
+| Volume law, rate (log m/m)^{d/2}                    | not addressed                 | nearest: 1976 Prop. 8.12, nth-root bounds only                         |
+| Volume law, constant ω_d d^{d/2}/V                  | not addressed                 | d = 1 upper half follows from (2.11) as above                          |
+| Near-optimal Jeffreys mixture on K_ε                | not addressed                 |                                                                        |
+
+* His open problems
+1. The behaviour of δ(E^n,F^n) when σ(E) < σ(F) (1981 p. 655; 1980 p. 322). Not
+   answered by us. With E = M_i we have σ(E) = 1, the largest value.
+2. An expression for σ(E) for infinite Θ in terms of E alone, even for translations
+   on the integers (1980 p. 321). Not answered by us.
+3. Other situations with δ(E^n,F^n)^{1/n} → 0 (1980 p. 322). Not answered by us.
+He does not pose the order of 1 − δ_i(E^n)/2 for infinite Θ as a problem.
+Proposition 8.12 leaves it undetermined, and our law settles it for regular compact
+families. Say "leaves undetermined", never "asked" or "open problem of Torgersen".
+
+* Wording we could defend
+** For ordered-reconstruction
+Add at the definition of the radius in Section 1, beside the Raginsky citation:
+
+#+begin_quote
+Up to a factor of two this is Le Cam's deficiency of a constant experiment relative
+to the given family, which Torgersen studied as a measure of information
+\cite[(2.6)]{torgersen}. He shows that the radius lies between half the diameter and
+the diameter, and that for two laws it is half their distance
+\cite[(2.7) and Section 3]{torgersen}.
+#+end_quote
+
+The sentence about two settings giving half their distance then needs no separate
+claim. Optional, in Section 3 at the affinity bounds: "see \cite[p.~644]{torgersen}".
+Optional, after the corollary on the full interval:
+
+#+begin_quote
+For finitely many fixed laws the radius under repeated trials approaches its limit
+exponentially fast \cite[Section 4]{torgersen}. For the full binomial family the
+overlap decays only like $\sqrt{\log m/m}$.
+#+end_quote
+
+Bibliography entry, with volume, issue and pages confirmed on the scan and in Crossref:
+
+#+begin_src latex
+\bibitem{torgersen} Erik N. Torgersen.
+\href{https://doi.org/10.1214/aos/1176345468}{Measures of information based on comparison with total information and with total ignorance}.
+\emph{Annals of Statistics} 9 (1981), 638--657.
+#+end_src
+
+No theorem, proof or constant in that paper has to change. The lower bound in
+Section 1 is presented as a proof step, which is the right status for it.
+
+** For a note on the volume law
+#+begin_quote
+Torgersen (1981) introduced the deficiency of a totally uninformative experiment as
+a measure of information. For finite parameter sets he found the exponential rate at
+which it approaches its limit under replication. We treat regular families with a
+compact parameter set of positive volume. There the approach is polynomial, and
+the leading constant is determined by the Fisher–Rao volume.
+#+end_quote
+
+Cite the 1976 report for Proposition 8.12 if the note discusses nth-root bounds.
+Say that the one-dimensional upper bound also follows from Torgersen's inequality
+(2.11) applied to a grid.
+
+Do not write "first", "new" or "to our knowledge" until the gaps below are closed
+and a ledger row exists. Do not claim the union bound or the averaging step.
+
+* Sources
+Cache root: =/tmp/persistent/tavis/lit-search=. Oslo reports came from the Norwegian
+research archive (NVA), where the files are listed as open for download.
+
+| Source                                                                 | Read depth             | Cache key and SHA-256, or access                                                                                   |
+|------------------------------------------------------------------------+------------------------+--------------------------------------------------------------------------------------------------------------------|
+| Torgersen, Ann. Statist. 9 (1981) 638–657, published version           | full text              | =10.1214/aos/1176345468=, 53cf073b365a7160fd3498088fc0406dbb3ac42121dbbf79c2d8bf787f1d8ba2; all pages as images    |
+| Torgersen, Banach Center Publ. 6 (1980) 315–322, published version     | full text              | =10.4064/-6-1-315-322=, 9d8bb096a11fea512f1c89a0f070c8667e1495880b464f9e46811e4726b50637; publisher's open PDF     |
+| Torgersen, Oslo Statistical Research Report 3 (1976)                   | partial                | =oslo-srr-1976-3=, 9952981c8091afbbe8e9429318aff585035f82d2f3638743e53561e5c2cc9dee; sections below                |
+| Torgersen, Z. Wahrsch. verw. Geb. 16 (1970) 219–249                    | partial                | =10.1007/bf00534598=, 81cf3c7d9e86d94a4ab9fde15ec27030c8a4607587f68c8bf043bd0643b7469d; sections below             |
+| Torgersen, Comparison of translation experiments, Oslo report version  | partial                | =oslo-srr-torgersen-translation=, 3d13e25cb7fcd9d220c4ae42b3096da457180d1a02cb699eb2b1a5388a6f00e9; sections below |
+| Torgersen, Asymptotic behaviour of powers of dichotomies, Oslo report  | partial                | =oslo-srr-torgersen-powers-dichotomies=, f899c0353b99be319b723c74aa9e130fdfa92cc1a31ef3e01c5e3fbb7a34317b          |
+| Torgersen and Lindqvist, Notes, Chapters 0–8, 1975                     | partial                | =oslo-memoir-torgersen-lindqvist-1975=, 87d4309d21711a65448cfeed45458b0a46e74137e4933ff6db5955d0c81f29e7           |
+| Torgersen, Functionals of experiments, Oslo report                     | partial                | =oslo-srr-torgersen-functionals=, 2fdff30d724df313e389919b9c4511493357b5abe57c0b5de2db96947c29e90b                 |
+| Lindqvist, How fast does a Markov chain forget, Oslo report 2 (1976)   | partial                | =oslo-srr-lindqvist-markov-forget=, a7c77052dc5ac79f9e4f1435470a8f65afc6508c5a623839a9b2360fb20a23f7               |
+| Helgeland, Additional observations, Oslo report (June 1979)            | partial                | =oslo-srr-helgeland-additional-observations=, 7a6381391dc6bb47dea91674ca9d3f0df7dd6e30271c59ce6459f25a3558e387     |
+| Torgersen, Comparison of Statistical Experiments, Cambridge, 1991      | abstract/metadata only | publisher's page for Chapter 6 (pp. 222–328) and chapter titles                                                    |
+| Torgersen, Comparison of statistical experiments, Scand. J. Statist. 3 | secondary only         | as cited in Torgersen 1981 (full text), pp. 640–644 and 657                                                        |
+| Torgersen, Mixtures and products, Ann. Statist. 5 (1977)               | secondary only         | as cited in Torgersen 1981 (full text), pp. 638, 640 and 657                                                       |
+| Le Cam, Ann. Math. Statist. 35 (1964) 1419–1455                        | secondary only         | as used in Torgersen 1981 (full text), pp. 638–641                                                                 |
+| Le Cam, Ann. Statist. 2 (1974) 630–649                                 | secondary only         | as cited in Torgersen 1980 (full text), p. 322                                                                     |
+
+Sections relied on in the partial sources:
+- 1976 report. Page images: 2.6–2.9, 3.1, 3.2, 3.12, 3.13, all of Sections 4 and 5,
+  6.1, 7.3, 7.4, 8.19, 8.20. Machine text: Section 1, 2.1–2.5 and scattered pages of
+  Sections 3, 7 and 8. The rest of Sections 6–9 was not read. The contents page and
+  introduction say those sections treat dichotomies, finite Θ, countable Θ and
+  integer translations. On p. 8.19 he says Sections 8 and 9 are limited to
+  the deviation from total information apart from the facts quoted above.
+- 1970. Machine text of pp. 219, 220, 234, 237 and 238, and word searches. It covers
+  finite parameter sets and has a rough exponential bound for convergence to total
+  information.
+- Translation report. Abstract and pp. 1.1–1.2, with word searches. The abstract
+  promises the value of additional observations, not δ_i. The published 1972
+  article was not read.
+- Powers, Notes, Functionals, Lindqvist. Summaries or introductions and
+  word searches. Lindqvist's abstract concerns convergence of X_n-experiments
+  to a limit, for a finite state space.
+- Helgeland. Summary, pp. 14, 24, 31, 32. For compact one-parameter exponential
+  families he treats δ(E^n,E^{n+1}), of order 1/n. That is a different quantity.
+Word searches ran on poor machine text, so a missing word there proves little.
+
+* Coverage
+- 1981 article: forward citations. Counts on 2026-12-18 for DOI
+  10.1214/aos/1176345468: Crossref 15, OpenAlex 24 in the work record (W1987191870)
+  but 22 returned by =filter=cites:W1987191870=, Semantic Scholar 25. The
+  OpenAlex and Semantic Scholar lists were screened together by title only,
+  for a rate, a radius or the uninformative deficiency of a parametric family.
+  No title matched. No member was read for this purpose. This is a thin screen.
+- Two general web searches for a total variation radius law with a Fisher
+  volume constant returned nothing relevant. This is also thin.
+- Could not access: the 1991 book; the published 1972 translation article (Project
+  Euclid returned an HTML page, not pursued); copies at core.ac.uk (refused, not
+  pursued).
+- Not attempted: the 1976 Scandinavian paper, the 1977 Annals paper, Le Cam 1964 and
+  1974, Le Cam's 1986 book, Mammen 1986, and the published Lindqvist 1977 paper.
+- MathSciNet: NOT COVERED. zbMATH was not searched in this pass.
+
+Most likely to contain more, in order: the 1991 book (Chapters 6, 7 and 10, "Further
+examples, problems and comments"); Le Cam's 1986 book; the unread pages of
+the 1976 report; Mammen 1986 on additional observations.
+
+* Gate
+1. The condition on the card, to settle Torgersen 1981 before any priority statement,
+   is met. He does not pre-empt the volume law.
+2. =volume.org= sets a stricter condition, which also names the 1991 book. That is not
+   met. Keep the priority gate open for any novelty wording.
+3. The mathematics and a description of Torgersen's results can be used now, with the
+   wording above.

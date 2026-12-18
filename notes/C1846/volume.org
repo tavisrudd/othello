@@ -78,7 +78,8 @@ would lose a constant factor at boundary points.
 * Gate
 Torgersen, Ann. Statist. 9 (1981) 638–657, studies this deficiency under
 replication. His abstract reports exponential rates for finite parameter sets.
-The full text was not obtained: Project Euclid returned an HTML page to two
-automated requests. No priority statement until someone reads it, with
-Torgersen's 1991 book. The information-theoretic relatives are Clarke–Barron
+Now [[file:torgersen.org][read in full]]: it has the quantity, diameter bounds and exponential rates for
+finite parameter sets, and no polynomial rate or Fisher volume. Inequality (2.11)
+there, applied to a grid, already gives our upper bound on the overlap when d = 1. No
+novelty wording until the 1991 book is checked. The information-theoretic relatives are Clarke–Barron
 and Xie–Barron for relative entropy and regret.
