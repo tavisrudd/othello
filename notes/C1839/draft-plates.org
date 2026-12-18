@@ -1,6 +1,13 @@
 #+title: C1839 | Draft plates for the recast guide
 #+date: 2026-12-18
 
+* Superseded by the guide source
+
+The drafts below were integrated on 18 December and then reordered at
+Tavis's request into one linear story in four parts. =guide.tex= is the
+authority for text, plate numbers and order. The numbers below are the old
+ones.
+
 * Status
 
 Complete drafts of plates 01, 03, 04, 09, 11, 12, 13 and 14, and of a new

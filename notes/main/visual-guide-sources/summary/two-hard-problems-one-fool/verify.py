@@ -102,25 +102,34 @@ row = re.search(r"newcommand\{\\inversepoints\}.*? in \{([\d/,-]+)\}", src)[1]
 points = {tuple(map(int, s.split("/"))) for s in row.split(",")}
 assert len(points) == 30 and all(x*y % 31 == 1 and max(abs(x), abs(y)) < 16 for x, y in points)
 assert all({(y, x), (-x, -y)} <= points for x, y in points)
+assert src.count("\\inversepoints{") == 2
 years = 993*992*961*900*812*703*537/1e9/31557600
 assert 8200 < years < 8300 and 2.9e6 < years*(993-7-21*30) < 3e6
 print("rule counts, point counts, test share, closing points and search times")
 pdf = pymupdf.open(sys.argv[1])
-assert len(pdf) == 23
-assert [item[2] for item in pdf.get_toc() ] == list(range(1, 24))
+assert len(pdf) == 24
+assert [item[2] for item in pdf.get_toc() ] == list(range(1, 25))
 assert pdf.metadata["author"] == "Tavis Rudd"
 assert pdf.metadata["title"] == "Two Hard Problems, One Fool? The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
 assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
-    ("Looking for structure",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",15), ("III. How far?",18), ("One Fool?",21),
-    ("Reading further: Selmer groups and L-functions",22), ("Reading further: Griffiths groups",23)]
-plates = [4,5,6,7,8,9,10,11,12,13,15,16,18,19]
-sections = {1:[1,8,3,4], 3:[1,2,5,6,9], 14:[11]*4, 17:[12,13,14]}
+    ("Looking for structure",2), ("I. The guess",3), ("II. Size 31",7), ("III. Why?",13), ("IV. Arithmetic",17), ("One Fool?",22),
+    ("Reading further: Selmer groups and L-functions",23), ("Reading further: Griffiths groups",24)]
+plates = [3,4,5,7,8,9,10,11,13,14,15,17,18,19,20]
+sections = {2:[1,2,3], 6:[4,5,6,7,8], 12:[9,10,11], 16:[12,13,14,15]}
+# Each section page lists its own plates, all of them, in order.
+pages = re.split(r"(?m)^\\sectionheading", src)
+for page, own in zip([src[src.index("{prologue}"):src.index("\\sectionheading{1}")]] + pages[1:], ([], [1, 2, 3], [4, 5, 6, 7, 8], [9, 10, 11], [12, 13, 14, 15])):
+    page = page[:page.index("\\roadend")]
+    listed = []
+    for m in re.finditer(r"(?m)^\\(?:resultrow\{(\d+)\}|rangerow\{(\d+)\}\{(\d+)\})", page):
+        listed += [int(m[1])] if m[1] else range(int(m[2]), int(m[3])+1)
+    assert listed == own, (listed, own)
 wiki = {0: ['Projective_plane', 'Combinatorial_game_theory', 'Special_values_of_L-functions', 'Arithmetic_geometry', 'Elliptic_curve'],
-        1: ['Alpha-beta_pruning', 'Minimax', 'Transposition_table', 'NP-completeness'], 3: ['Cap_set', 'Arc_(projective_geometry)'],
-        8: ['Projective_frame'], 14: ['Symmetric_algebra', 'L-function', 'Selmer_group'], 15: ['Galois_cohomology', 'Tate_module'],
-        16: ['Griffiths_group'], 19: ['J-invariant'], 22: ['Griffiths_group']}
-cited = {15: [0], 16: [6, 7], 18: [8], 19: [9, 10]}
+        1: ['Alpha-beta_pruning', 'Minimax', 'Transposition_table', 'NP-completeness'], 2: ['Cap_set', 'Arc_(projective_geometry)'],
+        8: ['Projective_frame'], 16: ['Symmetric_algebra', 'L-function', 'Selmer_group'], 17: ['Galois_cohomology', 'Tate_module'],
+        18: ['Griffiths_group'], 20: ['J-invariant'], 23: ['Griffiths_group']}
+cited = {17: [0], 18: [6, 7], 19: [8], 20: [9, 10]}
 site = "https://tavisrudd.github.io/math-papers-summary/paper/"
 summary = root.parents[4] / "papers/summary"
 papers = [
@@ -144,10 +153,10 @@ assert [slug for _, slug in papers] == re.findall(r"\\bookrow\{\d+\}\{([\w-]+)\}
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
-    assert {link.get("page") for link in page.get_links() if "page" in link} == {0:{3,14,17,21}, 20:set(), 21:{15,22}, 22:{21,0}}.get(n, {3,14,17}) | {plates[i-1] for i in sections.get(n, [])}, n
+    assert {link.get("page") for link in page.get_links() if "page" in link} == {0:{2,6,12,16,22}, 21:set(), 22:{17,23}, 23:{22,0}}.get(n, {2,6,12,16}) | {plates[i-1] for i in sections.get(n, [])}, n
     expected = {"https://en.wikipedia.org/wiki/" + slug for slug in wiki.get(n, [])}
-    if n in (21, 22):
-        start = 6 * (n - 21)
+    if n in (22, 23):
+        start = 6 * (n - 22)
         expected.update(site + slug + "/" for _, slug in papers[start:start+6])
     expected.update(site + papers[i][1] + "/" for i in cited.get(n, []))
     assert links == expected, (n, links ^ expected)
@@ -166,16 +175,16 @@ for n, page in enumerate(pdf):
         assert " ".join(" ".join(s["text"] for s in byline).split()) == "Tavis Rudd / December 2026"
         assert abs(author["size"] - 9) < .18 and "mono" in author["font"].lower()
         assert author["color"] == 0x254C87 and abs(author["origin"][0] - 15*page.rect.width/297) < 1
-    if n in (0, 20):
+    if n in (0, 21):
         assert "One Fool?" in text
         assert "Cap\ngame" in text and "Bloch–\nKato" in text
         assert "every game reply" in text and "every curve" in text
-    if n == 20:
+    if n == 21:
         assert " ".join(text.split()).endswith("One Fool?")
     if n in plates:
         i = plates.index(n)+1
         left = next(link for link in page.get_links() if link["from"].x0 < 50)
-        assert left["page"] == (3 if i < 11 else 14 if i < 13 else 17)
+        assert left["page"] == (2 if i < 4 else 6 if i < 9 else 12 if i < 12 else 16)
         assert all(s["color"] == 0x254C87 for s in spans if s["origin"][1] < 55)
-        assert f"{i:02d} /" in text and f"{i}/14" in text
-print("PDF dimensions, language, title, byline, 14 plate numbers and destinations OK")
+        assert f"{i:02d} /" in text and f"{i}/15" in text
+print("PDF dimensions, language, title, byline, 15 plate numbers and destinations OK")

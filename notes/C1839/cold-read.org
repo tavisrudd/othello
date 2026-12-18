@@ -1,0 +1,376 @@
+#+title: C1839 | Cold read of the recast guide
+#+date: 2026-12-18
+
+Read of the 23-page version before the four-part restructure. Plate and page numbers refer to that version. Self-reported model claude-fable-5-2, agent run a1a0bcfa90c90ee00.
+
+#+begin_src markdown
+# Cold read: "Two Hard Problems, One Fool?" (23-page guide)
+
+Reader model ID, as shown in my environment information: `claude-fable-5-2` (Fable 5.2).
+Read: all 23 pages as images (h-01 to h-23), plus papers/style-guide.md and the Voice
+section of notes/visual-proof-design.md. Nothing under notes/C1839, notes/C1737, the TeX
+source or the cited papers was opened. No repository files were edited.
+
+Page numbers below are PDF pages; "plate N" is the guide's own numbering (plate N = page N+4
+for plates 1–10, page 16–17 for plates 11–12, page 19–20 for plates 13–14).
+
+Checks I ran myself (script: /tmp/claude-1000/s/409063244271/scratchpad/chk.py, plain
+Python, no repository input):
+
+- Plate 7 table: all 23 entries decode to 7-arcs with the common frame and (20,19); the
+  pentad reordered ∞,1,14,0,13 does land its fifth point on (20,19); transporting the 23
+  targets in all ways covers exactly 703 sixth points, 667 once and 36 twice, and these are
+  exactly the 703 legal sixth points. The plate's claims about *reach* are correct. (I did
+  not check that the 23 targets are losing; that is the computer proof of plate 8.)
+- Plate 9: the ten listed moves are legal on both boards after the pentad plus (2, 2/λ²);
+  after move 16 size 29 has no legal move and size 31 has exactly (6,19), (11,21), (16,14),
+  (17,19), each of which ends play. 12x − 13y + 91 = 0, 319 = 11·29, 319 ≡ 9 mod 31: correct.
+- By hand: every number on page 3 (851,974,934,400; 812; 703; 537; 14 minutes; 8,200 years;
+  2.9 million years; the log axis and dot positions); the Kayles rows and the five boxes on
+  plate 1; the F_3 game on plate 2; the three pairs on plate 4 and 33,762; (q−2)(q−3), the
+  cycle ∞,0,1,λ,λ² and λ = 6, 13 on plate 5; 703 by inclusion–exclusion on plate 6; the
+  bit table on plate 8; the half-turn and 10k + 4·C(k,2) on plate 10; (9−1)/2 = 4 and
+  4·3^(n−1) on plate 12; all 23 values, the ten square columns and a_23 = 3 on plate 13; the
+  discriminant −2^8·11^3 of the stated curve (consistent with conductor 176). All correct.
+
+## 1. The story as I understood it
+
+The author invented a game on a finite projective plane (take turns adding points, no three
+collinear, last mover wins), believed from small boards that the second player always wins
+on odd boards, spent months looking for the rule, and then found that the first player wins
+at size 31. The game half shows why a symmetry or an early pattern can reduce the search
+enormously and still not decide who wins: the same pentad opening exists at 29 and 31 with
+opposite winners. The arithmetic half takes a case where there *is* a reason to expect a
+pattern (Bloch–Kato predicts a Selmer dimension of two at every prime; it is proved at 7,
+only "at least two" at 29), and then follows the same two cycles into a tower where an
+argument, not a pattern, gives new classes at every depth and for almost every curve. The
+question is "when a pattern turns up early, how can we tell whether it means anything?", and
+the answer (page 20) is: only when an argument says why it must continue; both quests end
+with structure in hand and an unanswered question (who wins at 37, which curves are
+exceptions). The title's doubt is whether seeing structure everywhere is insight or
+tilting at windmills.
+
+## 2. Page by page
+
+| Page | What it does                                                                                   | Turn the page?                                                                 |
+|------|------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| 1    | Cover: both quests in six short paragraphs; "we'd been wrong"; "those two words, at least"    | Yes, strongly. Best page of prose in the guide                                 |
+| 2    | Prologue: queens solvers, solver habits as proof habits, "I've been fooled by one"            | Yes. The closing question is the guide's question                              |
+| 3    | Scale: 852 billion openings, speed buys one move, structure removes four                      | Yes. "Speed buys a move. Structure removes four" is the hook                   |
+| 4    | Part I opener: arcs, maximal arcs, parity decides                                              | Yes, but it previews five plates in a list I could not use yet                 |
+| 5    | Plate 1: Kayles on a path, mirror strategy, period 34 as "pattern plus reason"                | Yes. The right-hand proof paragraph is the densest text in part I              |
+| 6    | Plate 2: a full game over F_3, projectivity carries the win                                    | Yes. I played it and it works                                                  |
+| 7    | Plate 3: late positions become Kayles, except for lines of three                              | Yes, with one sentence I could not parse (see 5)                               |
+| 8    | Plate 4: size 5 by pairing; 33,762 rules die by size 17                                        | Yes. "The perfect scores at 5 and 7 told us nothing about the rules" is sharp  |
+| 9    | Plate 5: the fifth move is the first real choice; regular pentad                               | Yes, but the motive for the pentad is muddled                                  |
+| 10   | Plate 6: the conjecture breaks; targets                                                        | Yes. The climax of part I, slightly underplayed by pronoun trouble             |
+| 11   | Plate 7: the 23-entry table as a strategy                                                      | Yes. "That's two moves covered. How do we get from 23 pairs to 703 replies?"   |
+| 12   | Plate 8: what the computer proved; a bitset trick                                              | Weakest of part I. The right panel is an implementation aside                  |
+| 13   | Plate 9: same ten moves, opposite winners at 29 and 31                                         | Yes. The best plate. I checked 319 = 11·29 and felt the point                  |
+| 14   | Plate 10: half-turn strategy at 61, exceptions vanish, but only with cooperation               | Yes; left panel is a real proof. Right-hand counting paragraph is very dense   |
+| 15   | Part II opener: "Once bitten", easy half / hard half                                           | Yes. The turn works here                                                       |
+| 16   | Plate 11: double zero, two cycles, 7 versus 29                                                 | Left panel yes. Right panel: I lost the thread (jargon wall)                   |
+| 17   | Plate 12: isogeny tree; new classes at every depth                                             | Tree yes. Right panel: I no longer knew which question we were answering       |
+| 18   | Part III opener                                                                                | Yes, short and clear                                                           |
+| 19   | Plate 13: count points mod 23; "one hit is enough"                                             | Left yes (I did the count). Right: the red rings come from nowhere             |
+| 20   | Plate 14: where checking can stop; finite set without a list; the answer                       | Yes. The three-row figure is the guide's thesis in one picture                 |
+| 21   | Closing drawing: knight sees structure in thirty points, villagers see scatter                 | Lands (see 4)                                                                  |
+| 22   | Appendix: Selmer papers                                                                        | Reference                                                                      |
+| 23   | Appendix: Griffiths papers                                                                     | Reference; first place the Griffiths question is stated plainly                |
+
+Lost the thread: page 16 right panel, page 17 right panel, page 19 right panel.
+Lost interest: page 12 right panel only.
+
+## 3. The turn (pages 14–17), and whether parts II and III are the same story
+
+The turn itself is earned. Three things do it: the closing line of plate 10 ("We found
+patterns and had no reason to expect them to last. What if a problem came with a reason?"),
+"Once bitten" on page 15, and the easy-half/hard-half pairing ("To show that you can win, I
+need only one good move ... we need only two independent classes"; "To show that you've
+lost, I must answer every move ... we must rule out every possible third class"). The
+sentence "The number 29 was a board size, and now it's a prime used for coefficients. That's
+a coincidence" is exactly the right thing to say and pre-empts a suspicion I had.
+
+One caution: the one-move/every-move analogy is true of any lower-bound/upper-bound problem,
+so it carries the page but not the whole part. The stronger bridge is "pattern with a reason
+versus pattern without one", and that is the one plate 12's closing line uses well ("This
+pattern has an argument behind it, as Kayles on a path did").
+
+Parts II and III do not quite feel like the same story, for one specific reason: **the
+Bloch–Kato question is dropped after plate 11 and replaced, without announcement, by a
+different question about Griffiths groups.**
+
+- The cover says "We've been working hard for weeks on those two words, 'at least'." Plate 11
+  ends "At 7 the dimension is two. At 29 it's at least two. What else can one of these
+  cycles tell us?" After that the guide never returns to 29, never says what the missing
+  input is ("At 29 we need an input that we don't have"), and never says how 7 was done.
+- Plate 12 moves to "Record the result in the Griffiths group". Part III is entirely about
+  Griffiths groups. The final line asks "Which curves are exceptions?", exceptions to an
+  unstated theorem (that the Griffiths group is infinite-dimensional), not "is it exactly
+  two at 29?".
+- The second windmill is labelled "Bloch–Kato" with "every curve" beneath it, but "every
+  curve" is the Griffiths problem. Bloch–Kato's "every" is "every possible third class".
+- A generalist will see an apparent contradiction and get no help: page 15 says "the
+  dimension should be two at every prime"; page 17 says "No finite number of these
+  independent pieces exhausts the group". Two, or infinitely many? The guide never says
+  these are different groups (and, I infer, over different fields). Appendix item 08
+  ("growth in 17-adic Selmer groups") hints at the relation but only an expert can decode it.
+
+So the story I can retell is "game → Bloch–Kato at 29 → (silent swerve) → Griffiths tower →
+almost every curve". The swerve is motivated in one clause ("So let's keep the cycles and
+change the question", plate 11), which is good, but the new question is never stated and the
+old one is never closed. See change 1 in section 7.
+
+## 4. The ending
+
+Page 20 lands. "So when does an early pattern mean something? Each time we could trust one,
+we had an argument that said why it must continue. The pattern alone was never enough"
+answers the prologue's question in its own words, and the three-row figure (Kayles: a stop
+at 140; cap game: dots then "?"; curves: "finitely many may be missing, positions unknown")
+is the whole guide in one picture. "A finite set without a list" is a good panel title and
+the paragraph under it ("It gives no bound that would let us search for them and know when
+we had finished") is the clearest statement of ineffectivity I have seen for this audience.
+The final bold line is candid and I believed it.
+
+What weakens it: the final line lists two open questions and omits the one the cover made
+me care about (exactly two at 29?).
+
+The closing drawing works. I checked that the two bubbles hold the same point set and that
+the knight's lines are the real symmetries of xy = 1 (the two diagonals, chords of slope −1,
+the rectangle as a four-point orbit). The joke is precise: the structure is really there,
+and the guide has just spent twenty pages showing that real structure still may not decide
+anything. Two small things:
+
+- "every game reply" and "every curve" under the mills are never explained. By page 21 I
+  could guess (the giants are the universal quantifiers, the hard half). One sentence on
+  page 20 or a caption on page 21 would let every reader get it, e.g. "Both giants are the
+  word *every*."
+- "the same thirty points, xy = 1 modulo 31": say "the conic of plate 5 at size 31" so the
+  reader connects it to the counterexample.
+
+## 5. Undefined terms, pronouns, doubtful or unsupported claims
+
+### Pronouns
+
+- Cover: "In June **we** made up a game", single author, then page 2 "How **I** got into
+  this". Who is "we" on the cover? If it is the author and collaborators or assistants, say
+  so once; otherwise use "I" on the cover too.
+- Page 10 subtitle: "At size 31 **we** could beat **you** on all 27 moves on the conic. That
+  left 676 ways to step off it. **We** turned the search around." From plate 1, "I" is the
+  first player and "we" has been the researchers. Here "we could beat you" means the first
+  player beats the second, so it should be "I". And "turned the search around" needs its
+  object: from looking for your winning reply to looking for mine.
+- Page 9: "**We** hoped symmetry would help **you**" is right but hard on first read because
+  the sentence before is "**I** can match its first four points to our moves and play the
+  fifth." The reader cannot tell why the first player would choose a move the researchers
+  hoped would help the second player.
+- Page 14: "But I helped you get there. Would I have to let you?" Good, and clear.
+- Page 15: "You won on the small boards we checked, and then I won at 31" is a nice reuse.
+
+### Undefined or under-glossed terms (for the stated audience)
+
+- "Kayles" (pages 2, 4) before plate 1 defines it. More seriously: the game on plate 1
+  (choose a vertex, it and its neighbours disappear) is *node Kayles*, equivalently Dawson's
+  Kayles on a path, period 34. Classical Kayles (the bowling game) has period 12. A reader
+  who looks up "Kayles" will find the wrong sequence. Say "node Kayles" at least once, on
+  plate 1.
+- The small numbers beside section-page labels (page 2: 01, 08, 03, 04; page 4: 01, 02, 05,
+  06, 09; page 15: 11, 11, 11, 11; page 18: 12, 13, 14) are, I eventually worked out, plate
+  references. Nothing says so. On page 2 they look like a mis-numbered list (01, 08, 03,
+  04); on page 15 four identical "11"s look like a bug.
+- Page 7: "In general this works once no empty line holds three legal points that can be
+  played in pairs." I could not parse this until the right panel showed an example. "Empty
+  line" and "played in pairs" are both undefined.
+- Page 7: why do two points in the same column clash? Because the vertical point at infinity
+  has been played. The text states the fact ("The horizontal and vertical points at infinity
+  have been played too") and the consequence ("Neighbours on the staircase share a row or a
+  column") but not the link.
+- Page 10: "10 projective types": types of what, under which group?
+- Page 13: "they have the same sixty symmetries": of what kind? (Projectivities preserving
+  the six points, I assume.)
+- Page 15: "a prime used for coefficients": coefficients of what? The generalist needs one
+  clause: the Selmer group is a vector space over the ℓ-adic numbers, one for each prime ℓ.
+- Page 15: "at the centre": centre of what? Explained only on the next page.
+- Page 16 right panel: "cycle", "Fano surface", "ℓ-adic Abel–Jacobi map", the twist "(−2)",
+  "H^1_f" all arrive in a few lines with no gloss. The diagram's message (two geometric
+  objects give two classes; a basis at 7, independent at 29) survives, but the paragraph
+  beginning "The Tate module" gives the stated audience nothing they can use.
+- Page 17: "cycles that vanish in cohomology, modulo algebraic equivalence" is a definition
+  only for someone who already knows it. And the conclusion is never stated in plain words:
+  the Griffiths group is infinite-dimensional. (It appears only inside paper titles.)
+- Page 19: the red rings (±3 at 23, ±6 at 47, ±12 at 53). Where do they come from? Nothing
+  lets the reader see why 3 is special at 23. "Now you can do the same for your own curve"
+  invites me to test my curve, and I cannot, because I am not told the target values at any
+  prime other than these three.
+- Page 20: "level three", "auxiliary curves".
+- "holes" (page 14) for what was "free points" one sentence earlier.
+
+### Claims that look wrong, overstated or unsupported
+
+- **Board sizes.** Page 8: "You can win at sizes 3, 5, 7, 11, 13 and 17. So we conjectured
+  that you win on every odd board". Size 9 is an odd board (page 3 defines size as field
+  size q). Later 19, 23, 25, 27 are skipped; page 20's figure hides them in "···" and the
+  text says "you win at the blue sizes and I win at 31". Is 31 the first counterexample, or
+  the first one found? Are 9, 19, 23, 25, 27 unknown or known? Plate 3 uses a position at
+  size 23, so the reader assumes 23 was studied. Also: what happens on even boards? One
+  clause each would do.
+- **Page 18 versus page 17 and page 23.** Page 17: "A first argument reached some depths.
+  Under its hypotheses, a later one reaches them all." Page 23, item 08: "Under the
+  companion hypotheses, the construction reaches every depth". Page 18 then says, with no
+  condition: "For 176c2 we have new classes at every depth of the tower. An argument covers
+  all the depths at once". Either the hypotheses are verified for 176c2 (then say so) or
+  page 18 overstates. As written the reader cannot tell which hypotheses, or whose.
+- **Page 20, "For paths the stopping point is 140".** Plate 1 says "We check lengths 52 to
+  140 against the lengths 34 further on", so the values needed run to length 174. Either
+  figure is defensible, but the figure's "140" then "proved" should match what plate 1 lets
+  me verify. Suggest: "we compare up to length 140 (values up to 174)".
+- **Page 16.** "The completed function is symmetric about s = 3, so its order of vanishing
+  there is even." Fine if the sign is +1, which "symmetric" asserts silently. "The paper
+  proves that it vanishes": which paper (first mention; the citation is at the foot of the
+  other column), and a reader with any L-function background will want one clause on how
+  exact vanishing is proved, since an interval for L''(3) is given but L(3) = 0 cannot come
+  from an interval.
+- **Page 3.** "over 8,200 years" is a lower bound (uses "at least 537"); "2.9 million years"
+  beside it is also a lower bound but is not marked as one. Also "It checks one whole game
+  history in each nanosecond" sits oddly with rows called "Four moves": these are openings.
+- **Page 8.** "Every game ends on move six, so you can't lose" uses the fact that every
+  four-move opening is equivalent to this frame, which is stated on page 3 and proved on
+  plate 5 but not recalled here. Add "by the change of coordinates, every opening looks like
+  this".
+- **Page 13.** "Both players finish as well as they can in the play shown" is vague. Does it
+  mean the play is optimal for both, or only from some move on?
+- **Page 19.** "These tests catch about 29 in 100 choices of coefficients modulo the three
+  primes": I cannot check this without the rule for the rings.
+- **Page 12.** "The search records are unpublished" appears in the bold closing line, fused
+  with an unrelated question. It is a trust boundary and belongs in the body, next to "We
+  wrote one program to find replies and another to check them".
+- Page 2: "Finding one is NP-complete in general" is fine with n given in unary; no change
+  needed, but "in general" is doing that work.
+
+### Figures and the step they claim
+
+- Plates 1, 2, 4, 5, 7, 9, 10 (left), 13 (left): the reader can do the step. I did.
+- Plate 3 (left): the board has no coordinate labels, so I had to count grid lines to
+  confirm (6,4), (6,3), (8,3), (8,2). And I cannot confirm that only four legal points
+  remain; that is fine if the text says "a computer check" or shows the two played points
+  at infinity in the figure.
+- Plate 6 (right): the two targets are given as pairs, but the reader cannot test "both
+  six-point targets leave me lost". Say that this is the computer result.
+- Plate 8 (right): correct, but it is not a step in the story.
+- Plate 12 (right): "Box sizes carry no information" is a good disclaimer; the figure itself
+  only restates "each depth adds one".
+- Plate 13 (right): cannot do the step (rings unexplained).
+
+## 6. Visual defects
+
+- Page 9: the label "q = 29" sits inside the pentagon across the dashed diagonals; the
+  dashes run through the text.
+- Page 12: the two struck-through "1"s in the "on xy" row are hard to read; the red slash
+  hides the digit. Strike the box, or put the slash beside the digit.
+- Page 14: the subtitle wraps to two lines, so the rule and both panel headings sit about
+  20 px lower than on every other plate. Flipping between plates 9, 10 and 11 the layout
+  jumps. Shorten the subtitle to one line.
+- Pages 16 and 19: the top rule is a couple of pixels lower than on the other plates
+  (superscripts in the subtitle). Barely visible; fix if cheap.
+- Section pages (2, 4, 15, 18): the small monospace plate numbers at the left are low
+  contrast and tiny, and unexplained (see 5).
+- Page 7: no axis labels on the 13 × 13 board, while plates 2, 4 and 5 have them.
+- Page 19: the "ours" dot at p = 47 and p = 53 is very small against the tick marks; at 23
+  it is hidden inside the ring (which is the point, but a reader has to look twice).
+- Page 1 and 21: "every game reply" and "every curve" are small grey text on the ground
+  line; legible, but they read as stray labels because nothing refers to them.
+- Page 5: fine. Page 3: fine; the "×1,000" bracket is a nice touch.
+- No text collisions or overflow found elsewhere. Colour use is consistent (blue played or
+  settled, red legal or open, ochre for symmetry).
+
+## 7. The five changes that would most improve it
+
+**1. State the second question when it changes, and close the first one.** Three edits.
+
+- Plate 11, replace "We got stuck like this in the game, until we stopped trying one move
+  after another and looked for targets. So let's keep the cycles and change the question."
+  with: "We're still stuck there. In the game we got unstuck when we stopped trying one move
+  after another and looked for targets. So let's keep the two cycles and ask a different
+  question. Over **Q** we expect exactly two classes. What happens over larger fields, where
+  the cycles have room to move?"
+- Plate 12, right panel, add one plain sentence after the Griffiths-group gloss: "This is a
+  different group from the Selmer group of plate 11, and it lives over larger and larger
+  fields. There the prediction is no longer two. The classes never stop coming." (Adjust to
+  the true relation; I am inferring it.) And end the paragraph with the conclusion in
+  words: "So the Griffiths group is infinite-dimensional."
+- Plate 14, final line, replace with: "Who wins at size 37? Is the dimension exactly two at
+  29? Which curves are exceptions? We've found plenty of structure, and we can't answer any
+  of them." Then either relabel the caption under the second mill from "every curve" to
+  "every third class", or add to page 21 the caption: "Both giants are the word *every*."
+
+**2. Give the generalist a handhold on plate 11's right panel and plate 13's rings.**
+
+- Plate 11: replace the paragraph "The Tate module ... H^1_f(Q, V_ℓ)." with: "For each prime
+  ℓ the curve gives a vector space over the ℓ-adic numbers, and the Selmer group is a
+  subspace cut out by local conditions at every prime. (In symbols it is H^1_f(**Q**, V_ℓ)
+  with V_ℓ = Sym^5(T_ℓE ⊗ **Q**_ℓ)(−2).) A cycle is a combination of surfaces inside E^5.
+  The Abel–Jacobi map turns a cycle into a class." And say in one clause what made 7
+  possible and what is missing at 29.
+- Plate 13: say where the rings are: "The test is a condition on a_p alone: at p = 23 it
+  asks for a_p = ±3, at 47 for ±6, at 53 for ±12, because ..." with the actual rule, so that
+  "Now you can do the same for your own curve" is true.
+
+**3. Fix the pronouns and motive around the counterexample (plates 5 and 6).**
+
+- Plate 5, replace "I can match its first four points to our moves and play the fifth. We
+  hoped symmetry would help you. Unless the rotation fixes your winning reply, it gives you
+  five for the price of one." with: "Our first four moves are a frame, so I can always make
+  them the first four points of a pentad and play its fifth. We tested this fifth move first
+  because we expected you to win against it easily: the rotation turns one winning reply
+  into five."
+- Plate 6 subtitle, replace with: "At size 31 I could beat you on all 27 replies on the
+  conic. That left 676 replies off it. We stopped looking for your winning reply and started
+  looking for mine."
+
+**4. Say what is known about board sizes, once, and name the game correctly.**
+
+- Plate 4 subtitle: "You can win at the prime sizes 3, 5, 7, 11, 13 and 17 (sizes 9, 25 and
+  27 are [state status]). So we conjectured ..."
+- Plate 14: replace "you win at the blue sizes and I win at 31" with "you win at the blue
+  sizes and I win at 31. Sizes 19 and 23 are [state status]."
+- Plate 1 subtitle: "This is node Kayles. Take turns choosing a vertex ..." and on page 2
+  "This is node Kayles, the game on plate 1, played on the queen's-move graph of a
+  chessboard."
+- Reconcile page 18's unconditional "For 176c2 we have new classes at every depth" with
+  "Under its hypotheses" on page 17: either "The hypotheses hold for 176c2, so ..." or "Under
+  those hypotheses we have ...".
+
+**5. Trim what does not carry the story, and explain the furniture.**
+
+- Plate 8: cut or shrink the right panel ("Delete the line through the new pair"); use the
+  space to say what was and was not checked and move "The search records are unpublished"
+  there. Closing line becomes just: "Can we see why the winner changes between 29 and 31?"
+- Plate 3, replace "In general this works once no empty line holds three legal points that
+  can be played in pairs. Every clash then comes from a point already played." with: "In
+  general this works as long as every clash comes from a point already played. It fails when
+  three legal points lie on a line with no played point on it, any two of which could still
+  be played together."
+- Section pages: either drop the small numbers or add "plate" once ("plate 01").
+- Plate 10: shorten the subtitle to one line, and split the right-hand paragraph "After k
+  pairs ..." into the claim and its three reasons as a short list.
+- Nearly every bold closing line is a question. They work as page-turners, but the uniform
+  shape shows by plate 8. Let two or three end on the statement alone, for instance plate 9:
+  "Both boards have the pentad, and only one has my win."
+
+## What works and should be kept
+
+- The cover prose and the prologue: plain, personal, exact. "We'd settled our conjecture,
+  and we'd been wrong." "I've been fooled by one."
+- Page 3's "Speed buys a move. Structure removes four", with numbers a reader can check.
+- Plate 2: a whole game the reader can play, then the projectivity argument.
+- Plate 4's rule census and its closing line.
+- Plate 7's "That's two moves covered. How do we get from 23 pairs to 703 replies?" and the
+  fact that the table is real, printed data that checks out.
+- Plate 9 in full. Same integers, two moduli, one line that closes at 29 and misses at 31.
+  This is the plate that made me believe the thesis.
+- Plate 10's left panel: a complete, checkable symmetry argument with its two exceptions
+  named.
+- "That's a coincidence" on page 15.
+- Plate 14's three-row figure and "A finite set without a list".
+- The closing drawing, which uses a true picture for a wry point.
+#+end_src
