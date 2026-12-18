@@ -17,9 +17,13 @@ PAPERS = Path(__file__).resolve().parents[3] / 'papers'
 sys.path.insert(0, str(PAPERS / 'scripts'))
 import reader_batch as batch
 
-TRACE, LISTS, GRID = PAPERS_IN_BATCH = (
-    'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries')
+TRACE, LISTS, GRID, LOSS, COST, ACCESS = PAPERS_IN_BATCH = (
+    'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries',
+    'surviving-block-loss', 'attention-subset-cost', 'projective-block-recovery')
 PROOFS = {
+    LOSS: 'lem:path lem:partial lem:support thm:width eq:paired cor:integer lem:completion thm:algorithm prop:transport thm:sharp cor:equality prop:paired-threshold',
+    COST: 'thm:seven-tokens thm:shared-slots thm:bits',
+    ACCESS: 'lem:plane lem:plane-distance lem:votes lem:extract prop:star prop:integration prop:lift lem:sample lem:threshold lem:overlap prop:verification',
     TRACE: 'thm:clean lem:seven prop:vote',
     LISTS: 'lem:run lem:axes lem:row prop:columns prop:queries',
     GRID: 'prop:states lem:boxes prop:upper lem:lower thm:sharp thm:one thm:fixed lem:ck thm:sharpscores',
@@ -27,6 +31,9 @@ PROOFS = {
 # Reading routes for results proved across sections. Do not wrap intervening
 # statements or change the scope of their proofs.
 ROUTES = {
+    LOSS: {},
+    COST: {'thm:finished': (2,), 'thm:stream': (3,)},
+    ACCESS: {'thm:access': (6, 7)},
     TRACE: {'thm:robust': (5,), 'thm:checks': (6,)},
     LISTS: {'thm:precision': (2, 3, 4, 5), 'thm:lists': (6,)},
     GRID: {'thm:scores': (3,)},
@@ -51,8 +58,8 @@ FIGURES = {
 BIB = re.compile(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', re.S)
 CITE = re.compile(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}')
 HEAD = re.compile(r'\\(section\*?|subsection)\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?')
-BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|remark)\}\s*\\label\{([^}]+)\}')
-PROOF = re.compile(r'\\begin\{proof\}(?:\[Proof of Theorem~\\ref\{([^}]+)\}\])?')
+BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|remark)\}\s*\\label\{([^}]+)\}')
+PROOF = re.compile(r'\\begin\{proof\}(?:\[Proof of (?:the first bound in Theorem~\\ref|Theorem~\\ref|\\eqref)\{([^}]+)\}\])?')
 MATH = re.compile(r'\$([^$]+)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]|\\begin\{align\*\}(.*?)\\end\{align\*\}', re.S)
 EQ = re.compile(r'\\begin\{equation\}\\label\{([^}]+)\}(.*?)\\end\{equation\}', re.S)
 FLOAT = re.compile(r'\\begin\{(figure|table)\}\[ht\](.*?)\\caption\{(.*?)\}\\label\{([^}]+)\}\s*\\end\{\1\}', re.S)
@@ -93,7 +100,13 @@ def prepare(alias, full, disclosure, pdf):
     require(stats['aligned'] and stats['labeled'], 'statement labels')
     names = pdf.resolve_names()
     pages = [compact(p.get_text()) for p in pdf]
+    if alias == COST:
+        title = re.search(r'\\selectfont\s+([^\\]+)\\par\}', body)[1]
+        full += r'\title{' + title + '}'
+        body = body.replace(r'\textbf{Abstract.}', r'\begin{abstract}').replace(
+            r'\subsection*{What does a slot buy?}', r'\end{abstract}\paragraph{What does a slot buy?}')
     meta = [re.search(r'\\'+k+r'\{([^}]+)\}', full)[1] for k in ('title','author','date')]
+    meta[0] = meta[0].replace(r'\\', ' ')
     require(all(compact(t) in pages[0] for t in meta), 'metadata')
     require(compact(disclosure) in ''.join(pages), 'PDF disclosure')
     intro, rest = body.split(r'\begin{abstract}')[1].split(r'\end{abstract}')
@@ -128,7 +141,7 @@ def prepare(alias, full, disclosure, pdf):
         if kind == 'section':
             sections[sec] = key
         headings[m[2]] = key
-        add(key, kind.rstrip('*'), n, (n+' '+m[2]).strip(), kind+'.'+(n or '5'))
+        add(key, kind.rstrip('*'), n, m[2] if alias == COST and kind == 'subsection' else (n+' '+m[2]).strip(), kind+'.'+(n or '5'))
     for kind, _, _, key in FLOAT.findall(main):
         n = 2 if key == 'fig:hook' else 1
         add(key, kind, n, kind.title()+' '+str(n), kind+'.'+str(n))
@@ -141,20 +154,28 @@ def prepare(alias, full, disclosure, pdf):
     require(expected == links, (expected-links, links-expected))
     urls = {l['uri'] for p in pdf for l in p.get_links() if l.get('uri')}
     require(urls == set(re.findall(r'\\(?:href|url)\{([^}]+)\}', body)), 'URLs')
-    proof_pages = [(p.number+1, m[1]) for p in pdf for m in
-                   re.finditer(r'Proof(?: of Theorem (\d+\.\d+))?\.', p.get_text())]
+    proof_pages = [(p.number+1, m[0]) for p in pdf for m in
+                   re.finditer(r'^Proof(?: of (?:(?:the first bound in )?Theorem [\d.]+|\(\d+\)))?\.', p.get_text(), re.M)]
     keys = PROOFS[alias].split()
-    require(set(keys) | ROUTES[alias].keys() == {r['label'] for r in rows if r['kind'] != 'remark'}, 'proof coverage')
+    require((set(keys) - {'eq:paired'}) | ROUTES[alias].keys() == {r['label'] for r in rows if r['kind'] != 'remark'}, 'proof coverage')
     for k, nums in ROUTES[alias].items():
-        name, first, last, prior = ARGUMENTS[k]
         idx[k]['route'] = [sections[n] for n in nums]
+        if k not in ARGUMENTS:
+            continue
+        name, first, last, prior = ARGUMENTS[k]
         idx[k]['prior'] = [sections[n] for n in prior]
         idx[k]['argument'] = [name, first, last]
     for k, m, (page,n) in zip(keys, PROOF.finditer(main), proof_pages, strict=True):
         previous = list(BEGIN.finditer(main[:m.start()]))[-1][2]
-        require((m[1] or previous) == k and (idx[k]['number'] if m[1] else None) == n, k)
+        require((m[1] or previous) == k, (k, previous))
+        expected_title = 'Proof.'
+        if m[1]:
+            expected_title = re.sub(r'~?\\(eqref|ref)\{[^}]+\}',
+                lambda ref: '('+idx[k]['number']+')' if ref[1]=='eqref' else ' '+idx[k]['number'],
+                m[0].split('[')[1][:-1]) + '.'
+        require(n == expected_title, (k, n, expected_title))
         idx['proof-'+k] = dict(kind='proof', page=page, number='', proof=k,
-                               title='Proof of Theorem '+n+'.' if n else 'Proof.')
+                               title=expected_title)
     return idx, headings, meta, intro, main
 
 
@@ -230,7 +251,7 @@ def article(alias):
     raw += token('</ol>')
     raw = HEAD.sub(heading, raw)
     raw = BEGIN.sub(statement, raw)
-    raw = re.sub(r'\\end\{(?:theorem|lemma|proposition|remark)\}',lambda _: token('</div>'), raw)
+    raw = re.sub(r'\\end\{(?:theorem|lemma|proposition|corollary|remark)\}',lambda _: token('</div>'), raw)
     raw = PROOF.sub(proof, raw)
     qed = '<span class="qed" aria-label="End of proof">□</span>'
     raw = re.sub(r'\\end\{proof\}', lambda _: token(qed+'</div>'),raw)
@@ -259,6 +280,9 @@ def article(alias):
             tex = r'\begin{aligned}'+tex+r'\end{aligned}'
         return (r'\('+tex+r'\)') if m.lastindex <= 2 else (r'\['+tex+r'\]')
 
+    # A trailing equation label denotes the same display as a leading one.
+    raw = re.sub(r'(\\begin\{equation\})((?:(?!\\end\{equation\}).)*?)(\\label\{[^}]+\})\s*(\\end\{equation\})',
+                 r'\1\3\2\4', raw, flags=re.S)
     expected_math = [math(m) for m in MATH.finditer(EQ.sub(lambda m:r'\['+m[2]+r'\]',raw))]
     raw = EQ.sub(equation,raw)
     # The desk and the offline matcher both walk element children of the paper.
@@ -278,11 +302,11 @@ def article(alias):
         html = html.replace(key,block)
     fragments = batch.Fragments()
     fragments.feed(html)
-    require(all(fragments.ids[k]==1 for k in idx), 'fragment ids')
+    require(all(fragments.ids[k]==1 for k in idx), ('fragment ids', [k for k in idx if fragments.ids[k]!=1]))
     require(not fragments.links.keys()-fragments.ids.keys(), 'broken links')
     links = Counter(batch.REF.findall(full))
     links.update('bib-'+k.strip() for _, ks in CITE.findall(full) for k in ks.split(','))
-    links.update(k for k,v in idx.items() if v['kind'] in ('equation','theorem','lemma','proposition','remark'))
+    links.update(k for k,v in idx.items() if v['kind'] in ('equation','theorem','lemma','proposition','corollary','remark'))
     require(links == fragments.links, (links-fragments.links,fragments.links-links))
     require(expected_math == [m[0] for m in MATH.finditer(unescape(html))], 'math payload')
     require(html.count('<table')==full.count(r'\begin{tabular}'), 'table count')
