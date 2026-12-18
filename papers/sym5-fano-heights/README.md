@@ -30,7 +30,7 @@ What can 44 digits of agreement tell us? [These six plates](https://tavisrudd.gi
 
 The [guide to exceptional rational j-invariants](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=2) uses the same cycle B on 176c2. Its class modulo 7 stays nonzero at 23, independently of the height calculation.
 
-[![Cover. Two Fano cycles and 44 digits of agreement. The relative error lies between −0.508 and 0.508 in units of ten to the minus 44.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf)
+[![Cover. Finite height contributions of two Fano cycles. The relative error lies between −0.508 and 0.508 in units of ten to the minus 44.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
