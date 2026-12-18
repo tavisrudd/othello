@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1839
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked to refocus the guide from a bridge between problems to the possibly foolish search for structure, with Node Kayles as base case
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 11:34]
+  Agent: opus-5.5-medium
+  Session-ID: 52f8344b-eb85-4784-aa3c-bc4b61e1a449
+- Card state STARTED → DONE [2026-12-18 Fri 14:15]
+  Note: Recast as 15 plates in four parts, synced to the summary mirror, pushed by Tavis and verified live byte for byte on 2026-12-18. The fact-check's two-versus-four cubics question is settled: X_s is isomorphic to X_{-s} by lem:marking-swap in sym5-fano-selmer, so the abstract's 'two cubic threefolds' is right up to isomorphism.
   Agent: opus-5.5-medium
   Session-ID: 52f8344b-eb85-4784-aa3c-bc4b61e1a449
 :END:
@@ -48,10 +52,15 @@ Acceptance: 14 plates in three sections reading as one argument, the
 build and repeat comparison passing, every page inspected in colour
 and grayscale, and no excluded material anywhere in the source.
 
-* TODO Recast Two Hard Problems, One Fool? around the search for structure
+* DONE Recast Two Hard Problems, One Fool? around the search for structure
 :PROPERTIES:
 :ID: org:01a28a50-654d-7506-8448-1ac358bf8e67
 :ADDED: [2026-12-18 Fri 11:00]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 14:15] \\
+  Agent: opus-5.5-medium
+  Session-ID: 52f8344b-eb85-4784-aa3c-bc4b61e1a449
 :END:
 
 Blocked on three decisions in [[file:plan.org][the plan]]: the change of arithmetic

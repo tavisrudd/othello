@@ -88,3 +88,4 @@
 - [2026-12-17 Thu 16:37] [[file:../C1831/index.org][C1831]] — Ten covers and 81 headings revised. All 92 pages checked, ten clean tagged mirrors and portfolio updated locally.
 - [2026-12-17 Thu 17:10] [[file:../C1832/index.org][C1832]] — Ten covers and 69 headings revised. All ten local mirrors verified and tagged. Ranked the remaining candidates.
 - [2026-12-17 Thu 17:19] [[file:../C1833/index.org][C1833]] — Four covers and 16 headings revised. Verified all 22 pages and four local tagged mirrors. End of the requested guide pass.
+- [2026-12-18 Fri 14:15] [[file:../C1839/index.org][C1839]] — Recast as 15 plates in four parts, synced to the summary mirror, pushed by Tavis and verified live byte for byte on 2026-12-18. The fact-check's two-versus-four cubics question is settled: X_s is isomorphic to X_{-s} by lem:marking-swap in sym5-fano-selmer, so the abstract's 'two cubic threefolds' is right up to isomorphism.
