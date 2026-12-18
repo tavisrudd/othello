@@ -14,7 +14,7 @@ from selenium.webdriver.common.print_page_options import PrintOptions
 from selenium.webdriver.firefox.service import Service
 
 HERE = Path(__file__).resolve().parent
-TITLE = "Three presentations of one cubic"
+TITLE = "Pfaffian presentations of the icosahedral cubic pencil"
 URL = "https://github.com/tavisrudd/icosahedral-cubic-pencil"
 COUNT = 7  # Includes the cover
 
