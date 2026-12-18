@@ -1,0 +1,65 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1840
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-18: review later. The C1839 fact-check read the four cubics in section 2 as conflicting with 'two cubic threefolds' in the abstract.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 52f8344b-eb85-4784-aa3c-bc4b61e1a449
+:ID: org:01a28b04-dd3e-7736-8894-ff64e2dd7df9
+:ADDED: [2026-12-18 Fri 14:18]
+:END:
+#+title: C1840 — Clarify in sym5-fano-selmer that the four cubics are two up to isomorphism
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b04-dd3e-7736-8894-ff6307d2d5e5
+:ADDED: [2026-12-18 Fri 14:18]
+:END:
+
+The abstract of =sym5-fano-selmer= says the Fano surfaces of two cubic
+threefolds give the Selmer basis. Subsection =subsec:two-cycles= in
+=sections/02-fano-cycles.tex= then introduces "the four cubics"
+X_{±s_0}, X_{±r_0}, one pair for each cycle.
+
+Both are right. Lemma =lem:marking-swap=, earlier in the same section,
+gives an isomorphism from X_s to X_{-s}, so the four are two up to
+isomorphism. The subsection does not recall this, and the fact-check in
+[[file:../C1839/arith-check.org][C1839]] read the two counts as a conflict.
+The abstract needs no change.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b04-dd3e-7736-8894-ff62116d7b92
+:ADDED: [2026-12-18 Fri 14:18]
+:END:
+
+For Tavis to review later. Not urgent, and no release is needed for it
+alone. Take it up with the next revision of the paper.
+
+If approved, the only path is =sections/02-fano-cycles.tex= and the rebuilt
+PDF, under the paper's usual release checks. The abstract, README and Zenodo
+description stay as they are.
+
+* TODO Clarify in sym5-fano-selmer that the four cubics are two up to isomorphism
+:PROPERTIES:
+:ID: org:01a28b04-dd3e-7736-8894-ff6156f1fde9
+:ADDED: [2026-12-18 Fri 14:18]
+:END:
+
+Decide whether to add one clause where the four cubics are introduced.
+Proposed wording:
+
+#+begin_src latex
+The four cubics \(X_{\pm s_0}\), \(X_{\pm r_0}\), two up to
+isomorphism by Lemma~\ref{lem:marking-swap}, are smooth: ...
+#+end_src
+
+Before using it, confirm that X_{s_0} and X_{r_0} are not isomorphic to
+each other. "Two" needs that, and C1839 did not check it.
+
+Done when the clause is added and the paper's checks pass, or when Tavis
+declines it.
