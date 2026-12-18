@@ -1,0 +1,63 @@
+#+title: C1832 visual guide revisions, entries 1–3
+#+date: 2026-12-17
+
+* strand-deletion-images
+:PROPERTIES:
+:ID: org:01a28675-3308-73bc-956d-a988c5e54af7
+:ADDED: [2026-12-17 Thu 17:02]
+:END:
+“Braid matrices under strand deletion” (5 pages). All four headings changed.
+The five-strand example shows how the fifth test selects one coset in 32.
+The complexity claim concerns existence for variable k. The quadratic lift
+length is specific to circuit images.
+Authority 9e6ade102, local mirror cb97c91, v0.3.2.
+Manifest content SHA-256 cfda6a5ee88d40bc04f8e6f3f27e8b19eb6e22ccac9f262832b414294c009745.
+
+* sunset-monodromy
+:PROPERTIES:
+:ID: org:01a28675-3308-73bc-956d-a987fafaa69c
+:ADDED: [2026-12-17 Thu 17:02]
+:END:
+“The fixed-mass sunset group has level 48” (8 pages). Only the second
+guide changed. Plate 01 separates lattice index 192 from level 48 and
+retains the assumptions on the five masses directly below the heading.
+Plates 03 and 05–07 identify the modulus, missing direction, factor in the
+local index and ambient lattice. Updated the README heading and cover text.
+Authority 7451e64b4, local mirror 7b91fcb, v0.1.7.
+Manifest content SHA-256 8aeaa8b5c289ea8c6d0db43be880732df609ad0a68da66538fb544a07d48ee60.
+
+* skewness-k3
+:PROPERTIES:
+:ID: org:01a28675-3308-73bc-956d-a986e5ed8f69
+:ADDED: [2026-12-17 Thu 17:02]
+:END:
+“The density of sample skewness at zero for six observations” (7 pages).
+All six headings changed. Plate 01 names the normal model, plate 04 keeps
+the sign ambiguity and plate 06 gives the scale factor. Added the missing
+English language field to the PDF metadata.
+Authority 9f43e4be3, local mirror c470d14, v0.1.4.
+Manifest content SHA-256 83227599c057c03e9cf55e614e21ae1343aabf28d5378f9aa3cc86f3c89b16db.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a28675-3308-73bc-956d-a9857fedb03d
+:ADDED: [2026-12-17 Thu 17:02]
+:END:
+Inspected all 20 pages in colour and grayscale. Compared extracted text
+against the prior PDFs outside the cover titles and plate headings.
+Explanatory questions and diagrams unchanged. Checked title, author,
+language, page numbering, repository links, all 34 panel labels and the
+README accordions. Checked the page image files through the final PNG
+chunk, including checksums, after temporary storage came under pressure.
+
+Ran =make visual-update= for strand-deletion-images and the pinned
+=verification/build.py visual --update= for the other two. Both authority
+and clean local mirrors passed =make check visual-check= for
+strand-deletion-images and =make check= for sunset-monodromy and skewness-k3.
+
+Compared the prior manifests with the authority files and checked standard
+disclosures before export. Confirmed all verification checksum inputs tracked.
+Ran the scoped exporter plan, audit, sync and verify commands. All source
+blobs matched after sync (26, 37 and 31 respectively), as did all tracked
+PDFs and the guide page images. Confirmed each tag points at the clean
+verified local mirror commit. No remote writes.

@@ -1,0 +1,83 @@
+#+title: C1832 — Guides 4–6
+
+* Editorial scope
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e253ffcb05f7
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+
+For readers scanning the guides, the covers now identify the objects under
+study and the plate titles state the local conclusions. All three PDF
+titles match their covers. Updated 20 of 21 plate headings and retained
+the clear two-height conclusion on skewness-distribution plate 2. Added
+the missing PDF language tag there. Updated the sym5-fano-heights README
+cover alt text. Compared the TeX changes against bf3aecdda. All diagrams,
+body questions, formal paper titles, proofs and mandatory blocks remain
+unchanged.
+
+* Checks
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e2521921a310
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+
+- skewness-distribution used =verification/build.py visual --update= in
+  the manuscript-pdf shell and =make check=. Distinguished density shape
+  at six observations from differential orders at seven, and congruence
+  matching from membership in the thin group.
+- phasor-recurrences used =make -C visual_proof update check= and
+  =make check=. Distinguished width eight from nine terms, and stated the
+  rank bound for minimum width.
+- sym5-fano-heights used =make visual-update visual= and
+  =python3 verification/check-manuscript.py= in the manuscript shell.
+  The finite contribution is specific to the self-pairing at 11. The
+  denominator bound singles out a candidate, and exact agreement remains
+  open. No certificate replay or Lean work.
+- Inspected all 24 guide pages in colour and grayscale, including final
+  revisions. Checked metadata, numbering, PDF links against mirror origins,
+  README page fragments, preview order and regenerated previews.
+  =visual_accordion.py= passed and =check_labels.py= found 16, 14 and
+  12 panels respectively. After space pressure on /tmp switched to
+  home-backed scratch, checked PDF EOF markers and verified every PNG
+  chunk CRC and end marker.
+- Verified prior manifests and compared source blobs against previous
+  mirrors. Checked the committed README and manuscript disclosures against
+  sym5-fano-selmer with the allowed Ergodis sentence on sym5-fano-heights.
+  All selected immutable plans and audits had zero findings. Synced the
+  local paper mirrors and checked the changed paths against the explicit
+  guide and export metadata lists. Repeated the guide and manuscript
+  checks without updates in each mirror. Verified the resulting manifests,
+  matching source blobs, clean trees and local tags at HEAD. No pushes.
+
+* Revisions
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e251a56089bf
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+
+** skewness-distribution
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e2509d388f72
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+The distribution of sample skewness at fixed sample size
+- Authority =3760956dffd1a8258be5b623fe56415fe8fff7cf=
+- Mirror v0.8.5 =c9c873f27297cc2a8ea59dda716e79ac5c7e557d=
+
+** phasor-recurrences
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e24fc302883f
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+Recurrence widths for planar walk moments
+- Authority =b3151816519d73f1c23d7ce62e0aaecc7996f163=
+- Mirror v0.1.3 =0becc3318460c9bf27e3d0bfa376e8dee57dd965=
+
+** sym5-fano-heights
+:PROPERTIES:
+:ID: org:01a28678-0c50-7510-96ce-e24e04bef2e7
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+Finite height contributions of two Fano cycles
+- Authority =e0851597f5f9f86deb96cd91c335db6a232363ca=
+- Mirror v0.23.1 =0f7d3e2fb2decd18c3b5d7615aedbed84e47761d=

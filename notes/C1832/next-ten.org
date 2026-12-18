@@ -1,0 +1,63 @@
+#+title: Remaining visual guides after the fourth round
+#+date: 2026-12-17
+
+* What remains
+:PROPERTIES:
+:ID: org:01a28678-0c23-7378-ae43-b73d62415d24
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+Fourteen of the original 54 paper guides remain outside the four rounds.
+Only seven of their 84 plate headings ask questions, all in two guides.
+The larger opportunity is now on covers. Keep existing conclusions where
+they already tell a reader what to look for. These suggestions are private.
+Check mathematical scope and fit before adopting any wording.
+
+* Priority order
+:PROPERTIES:
+:ID: org:01a28678-0c23-7378-ae43-b73cb3d1e170
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+
+1. =symplectic-graph-reconstruction= · fano-proof.pdf only. “Two
+   nonisomorphic symplectic graphs on 120 vertices”. Plate 05 could read
+   “The seven line equations force a contradiction”.
+2. =cubic-stabilization-m1= · comparison/guide.pdf only. “Two proofs
+   of irrationality after one stabilization of a cubic threefold”.
+   On 01, “The residue distinguishes blocks of the same rank”.
+   This guide compares two proofs. Keep that purpose distinct from
+   the main guide and the other two companions.
+3. =q13-passant-code= · “Recovering the plane of order 13 from a conic
+   code”. On 02, “Weighted pairs recover all 78 parity checks”.
+4. =clebsch-factorization= · “Quadratic and cubic data for matchings
+   on a conic”. On 01, “Switching four endpoints preserves the
+   product on the conic”.
+5. =arcs_complete_outside_conic= · “Secant coverage with prescribed
+   holes”. On 01, “The first two moments count incidences and
+   collisions”.
+6. =conference-noise-metastability= · “Noise selects six states in a
+   network of ten Kuramoto oscillators”. On 03, “The limiting measure
+   gives equal weight to the six junctions”. Keep the limit explicit.
+7. =cubic-theta-notes= · “Reconstructing cubic threefolds from theta
+   data”. On 01, “A double-pole period detects the node”. Preserve
+   the scope of the working notes.
+8. =skewness-peaks= · “Rare peaks of sample skewness from graph
+   moments”. On 01, “Each peak probability gets its own relative
+   error bound”. Keep the specified regime next to the heading.
+9. =sunset-monodromy= · integral-guide.pdf only. “Integral monodromy
+   of the two-dimensional sunset pencil”. On 01, “A unit intersection
+   makes both cycles primitive”. Distinguish the lattice index from
+   the group level in the separate guide.
+10. =chordal-conference-reconstruction= · “Chordal and conference cubics
+    from six rank-one operators”. On 02, “Squared volumes give the
+    cubic coefficients”.
+
+* Lower priority
+:PROPERTIES:
+:ID: org:01a28678-0c22-72c9-b933-74373e01ef4d
+:ADDED: [2026-12-17 Thu 17:05]
+:END:
+The golden-ratio guide in clebsch-rigidity, clebsch-passages, sunset-order
+and sym5-griffiths-density each have a subject or a result on the cover
+and no question-form plate headings. Revisit individual titles only where
+the mathematical objects still need naming. The five portfolio companions
+and the reference kuramoto-split-square-barrier remain outside this count.
