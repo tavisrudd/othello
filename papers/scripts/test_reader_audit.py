@@ -49,6 +49,14 @@ class Notation(unittest.TestCase):
         payload = dict(symbols=[dict(scope=s, forms=["x"]) for s in "abc"],
                        profile={"notationScopes":["b"]}, items=items)
         data = json.loads(matcher()(json.dumps(payload)))
+        self.assertNotIn("contexts", data)
+        traced = json.loads(matcher(contexts=True)(json.dumps(payload)))
+        contexts = traced.pop('contexts')
+        self.assertEqual(data, traced)
+        self.assertEqual([c['id'] for c in contexts if c['id'] is not None], [0,1,2,1,0])
+        self.assertEqual(contexts[1]['source'], r'x + x_i + \operatorname{x}')
+        self.assertEqual(contexts[1]['offset'], 4)
+        self.assertIsNone(contexts[1]['id'])
         self.assertEqual(data["hits"], [[0,0,1],[1,0,3],[2,0,3],[1,0,3],[0,0,5]])
 
 

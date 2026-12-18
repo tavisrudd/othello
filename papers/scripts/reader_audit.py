@@ -17,7 +17,7 @@ PAPERS = Path(__file__).resolve().parents[1]
 DESK = PAPERS.parent / "notes/C1804/desk.js"
 
 
-def matcher():
+def matcher(contexts=False):
     # Use only the trusted local matcher. Never evaluate scripts from an input page.
     js = DESK.read_text()
     def between(start, end):
@@ -30,6 +30,12 @@ def matcher():
     # With an empty scope the UI skips decoration. Still inventory those tokens.
     body = body.replace("if(!scope.size)continue;", "")
     body = body.replace(needle, 'missed.push(token);' + needle)
+    if contexts:
+        hit = 'const id=scope.get(form);'
+        if body.count(hit) != 1:
+            raise ValueError('Review the context probe against desk.js')
+        body = body.replace(hit, hit + 'record(source,i,form,id);').replace(
+            'missed.push(token);', 'missed.push(token);record(source,i,token,null);')
     code = r"""(input=>{
       const {symbols,profile,items}=JSON.parse(input);
       const paper={children:[]}, NodeFilter={SHOW_TEXT:4}, missed=[];
@@ -48,9 +54,14 @@ def matcher():
       }
     """ + between('const definitions=new Map()', 'function identify(') + body + between(
         'const blocks=[...paper.children]', 'function renderBlock(') + r"""
-      const hits=[], gaps=[];
+      const hits=[], gaps=[], occurrences=[];
+      let location;
+      function record(source,offset,token,id){
+        if(id===null&&!/^[A-Za-z]+$|^\\[A-Za-z]+$/.test(token))return;
+        occurrences.push({location,source,offset,token,id});
+      }
       for(const [i,block] of blocks.entries()){
-        const location=[i,sections.get(block),paragraphScopes.get(block),block.id];
+        location=[i,sections.get(block),paragraphScopes.get(block),block.id];
         missed.length=0;
         markNotation(block,sections.get(block));
         for(const node of block.nodes){
@@ -59,7 +70,7 @@ def matcher():
         }
         gaps.push([location,missed.filter(x=>/^[A-Za-z]+$|^\\[A-Za-z]+$/.test(x))]);
       }
-      return JSON.stringify({hits,gaps});
+      return JSON.stringify(occurrences.length?{hits,gaps,contexts:occurrences}:{hits,gaps});
     })"""
     return quickjs.Context().eval(code)
 
@@ -141,9 +152,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--paper')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--contexts', action='store_true',
+                        help='include formula, JS offset, token, symbol index (null for gaps) and block location in JSON')
     parser.add_argument('--site', type=Path, default=PAPERS / "summary")
     args = parser.parse_args()
-    run = matcher()
+    if args.contexts and not args.json:
+        parser.error('--contexts requires --json')
+    run = matcher(args.contexts)
     reports = []
     for page in sorted((args.site / 'paper').glob('*/read/index.html')):
         report = audit(page, run, args.paper)
