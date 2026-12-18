@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1332
 :LANE:     cubic-threefolds
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
@@ -16,6 +16,11 @@
   Session-ID: 01a225d9-3af7-79d0-a9a8-0c56c05e90ad
 - Card state STARTED → WAITING [2026-12-07 Mon 14:08]
   Note: Scoping report and l=5 conductor-37 test (Selmer rank <= 2 under GRH) complete; paused on unconditional class-group certification and full theorem write-up
+  User: tavis
+- Card state WAITING → NEXT [2026-12-17 Thu 21:10]
+  User: tavis
+- Card state NEXT → STARTED [2026-12-17 Thu 21:10]
+  Note: Resuming C1332 under Dedekind/Hecke ERH: extending l=5 descent to Buhler-Schoen-Top Sym^3 rank-2 curves
   User: tavis
 :END:
 #+title: C1332 — General descent theorem for Sym^(l-2) T_l(E)(-(l-3)/2)
@@ -60,3 +65,5 @@ marking each step as reused from Paper B or new, and a test on one more case
 Derive the uniform residual sequence and test the local descent on an additional curve or coefficient prime.
 
 The scoping report gives the odd-prime residual descent under full image and an arithmetic test at five. For the conductor-37 curve the integral local group at 37 has order five and the residual group has dimension two. The [[file:report--five-character-field.org][degree-24 calculation]] now constructs the field and proves the ordinary unit row has rank one using exact witnesses. PARI gives class group C2 x C2 under GRH, yielding Selmer rank at most two under GRH. Unconditional class certification remains open. [[file:report--uniform-line-descent.org][Feasibility report]] (0d26352e5).
+
+[[file:report--bst-sym3-rank2.org][BST Sym^3 rank-two applications]] extend the certified l=5 descent to three Buhler-Schoen-Top empirical order-two curves (t=5/2 = 39a1, t=4/3 = N=312, t=2 = N=2793): unconditional rank-1 ordinary row witnesses and local hypothesis checks pass via =bst/verify_bst.gp=, and PARI =bnfinit= gives Cl(M) = C2 under Dedekind/Hecke ERH for all three, yielding rank Sel_5(Sym^3 T_5(E)(-1)) <= 2 under ERH. Next: 5-adic cycle independence on 39a1 (to upgrade <= 2 to exact rank 2 and Sha[5^inf]=0) and/or general-theorem write-up.
