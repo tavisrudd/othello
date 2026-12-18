@@ -1,0 +1,435 @@
+% paper-start
+\ReaderSymbol{paper-start}{n}
+  {Matrix order}{Positive integer}
+  {The signing has $n=2d$ labelled rows and columns.}
+  {The recovery theorems assume $d\ge5$ and $d\equiv1\pmod4$.}
+  {sec:1}
+\ReaderSymbol{paper-start}{d}
+  {Half size}{Positive integer}
+  {Each query keeps exactly $d$ of the $2d$ labels.}
+  {The trace formula holds more generally than the parity reduction, which uses $d\equiv1\pmod4$.}
+  {sec:1}
+\ReaderSymbol{paper-start}{D}
+  {Clean binary cost}{Dimension}
+  {The $2^D$ classes under switching and global reversal require $D=\binom n2-n$ bits in the worst case.}
+  {The clean decoder attains this bound. Counting full trace values gives a weaker lower bound on queries.}
+  {thm:clean}
+
+% sec:1
+\ReaderUse{sec:1}{paper-start}{n}
+\ReaderUse{sec:1}{paper-start}{d}
+\ReaderSymbol{sec:1}{S}
+  {Signing}{Symmetric matrix}
+  {The diagonal is zero and each off-diagonal entry is $+1$ or $-1$.}
+  {Switching negates all signs incident to a chosen vertex. Global reversal negates every sign.}
+  {sec:1}
+\ReaderSymbol{sec:1}{Y}
+  {Queried half}{Set of labels}
+  {Choose $d$ labels and retain the corresponding rows and columns of $S$.}
+  {The labels are known to the decoder.}
+  {sec:1}
+\ReaderSymbol{sec:1}{T(Y)}
+  {Fourth trace}{Integer measurement}
+  {The trace of $S[Y]^4$ is the sum of the fourth powers of the eigenvalues of the principal submatrix.}
+  {For an answer with absolute error strictly below $16$, rounding after rescaling recovers the aligned count.}
+  {eq:trace}
+
+% sec:2
+\ReaderUse{sec:2}{paper-start}{n}
+\ReaderUse{sec:2}{paper-start}{d}
+\ReaderUse{sec:2}{paper-start}{D}
+\ReaderUse{sec:2}{sec:1}{S}
+\ReaderUse{sec:2}{sec:1}{T(Y)}
+\ReaderUse{sec:2}{sec:1}{Y}
+\ReaderSymbol{sec:2}{c(Y)}
+  {Aligned four-sets}{Count}
+  {Count the four-element subsets of $Y$ on which all four triangle sign products agree.}
+  {Every additional aligned four-set adds $32$ to the fourth trace at fixed $d$.}
+  {eq:trace}
+\ReaderSymbol{sec:2}{X}
+  {Edge bits}{Symmetric binary matrix}
+  {Encode a negative sign by one and a positive sign by zero. Set the diagonal to zero.}
+  {All additions of edge bits are modulo two.}
+  {sec:2}
+\ReaderSymbol{sec:2}{x_{ij}}
+  {Sign of an edge}{Bit}
+  {For distinct labels $i,j$, the sign is $S_{ij}=(-1)^{x_{ij}}$. An edge subscript names the same bit by its unordered endpoints.}
+  {The diagonal bits vanish.}
+  {sec:2}
+\ReaderAlias{sec:2}{x_{ij}}{x_e,x_f,x_{12},x_{14},x_{24}}
+\ReaderSymbol{sec:2}{S_{ij}}
+  {Matrix entry}{Sign}
+  {This is the sign attached to the unordered edge with endpoints $i,j$.}
+  {The sign encoding applies when $i\ne j$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{e\sim f}
+  {Incident edges}{Relation}
+  {The edges $e$ and $f$ are distinct and share one endpoint.}
+  {Count each unordered pair once within the four-set.}
+  {sec:2}
+\ReaderSymbol{sec:2}{a}
+  {Three remaining bits}{Binary coordinates}
+  {After making the three edges to label four positive, the remaining bits $a,b,c$ must agree for alignment.}
+  {These are local bits on one four-set. The first is $x_{12}+x_{14}+x_{24}$.}
+  {sec:2}
+\ReaderAlias{sec:2}{a}{b,c}
+\ReaderSymbol{sec:2}{f(Y)}
+  {Reading bit}{Linear function of the edge bits}
+  {Add $\binom d4$ to $c(Y)$ modulo two to obtain the parity of the negative edges inside $Y$.}
+  {This identity uses $d\equiv1\pmod4$.}
+  {eq:bit}
+
+% sec:clean
+\ReaderUse{sec:clean}{paper-start}{n}
+\ReaderUse{sec:clean}{paper-start}{d}
+\ReaderUse{sec:clean}{paper-start}{D}
+\ReaderSymbol{sec:clean}{A}
+  {Base half}{Set of labels}
+  {The clean design starts from $A=\{a_1,\ldots,a_d\}$.}
+  {Every query differs from $A$ by at most two exchanges.}
+  {proof-thm:clean}
+\ReaderSymbol{sec:clean}{B}
+  {Other half}{Set of labels}
+  {The complement $B=\{b_1,\ldots,b_d\}$ supplies the incoming vertices.}
+  {A query inserts as many labels from $B$ as it removes from $A$.}
+  {proof-thm:clean}
+\ReaderSymbol{sec:clean}{a_i}
+  {Base vertex}{Label}
+  {The index $i$ selects a vertex of $A$ and a row of the cross matrix.}
+  {The clean decoder uses the last row for normalization.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{a_i}{a_1,a_2,a_d,a_j,a_{d-1}}
+\ReaderSymbol{sec:clean}{b_k}
+  {Incoming vertex}{Label}
+  {The index $k$ selects a vertex of $B$ and a column of the cross matrix.}
+  {The clean decoder uses the last column for normalization.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{b_k}{b_1,b_2,b_d,b_\ell}
+\ReaderSymbol{sec:clean}{U}
+  {Edges inside the base}{Symmetric binary matrix}
+  {The entry $U_{ij}$ records the edge between $a_i$ and $a_j$ in the chosen representative.}
+  {Set $U_{12}=0$ using the remaining reversal freedom.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{U}{U_{ij},U_{12},U_{13},U_{id}}
+\ReaderSymbol{sec:clean}{V}
+  {Edges inside the other half}{Symmetric binary matrix}
+  {The entry $V_{k\ell}$ records the edge between $b_k$ and $b_\ell$.}
+  {Removing $a_1,a_2$ and inserting each pair from $B$ determines this block.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{V}{V_{k\ell},V_{12}}
+\ReaderSymbol{sec:clean}{C}
+  {Cross edges}{Binary matrix}
+  {The entry $C_{ik}$ records the edge between $a_i$ and $b_k$.}
+  {Switching clears the last row and column.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{C}{C_{ik},C_{id},C_{dk},C_{dd},C_{jk},C_{i\ell}}
+\ReaderSymbol{sec:clean}{f_0}
+  {Base reading}{Bit}
+  {The bit $f(A)$ is the parity of the internal edges of $A$ carrying a negative sign.}
+  {This reading also determines the omitted entry $U_{13}$ once the other terms are known.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{f_0}{f(A)}
+\ReaderSymbol{sec:clean}{f_{ik}}
+  {One exchange}{Bit}
+  {Read the half obtained by replacing $a_i$ with $b_k$.}
+  {Only $i<d$ is queried. The decoder recovers the last row by column parity.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{f_{ik}}{f_{dk},f_{j\ell}}
+\ReaderSymbol{sec:clean}{E_{ik}}
+  {Change after one exchange}{Bit}
+  {The entry $f_0+f_{ik}=u_i+c_k+C_{ik}$ records the change in parity.}
+  {Each column of $E$ sums to zero.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{E_{ik}}{E,E_{dk},E_{id}}
+\ReaderSymbol{sec:clean}{u_i}
+  {Internal row parity}{Bit}
+  {Sum the entries in row $i$ of $U$ modulo two.}
+  {The zero last column of $C$ gives $u_i=E_{id}$.}
+  {proof-thm:clean}
+\ReaderAlias{sec:clean}{u_i}{u_d}
+\ReaderSymbol{sec:clean}{c_k}
+  {Cross column parity}{Bit}
+  {Sum the entries in column $k$ of $C$ modulo two.}
+  {The zero last row of $C$ gives $c_k=E_{dk}+u_d$.}
+  {proof-thm:clean}
+\ReaderSymbol{sec:clean}{g_{ij,k\ell}}
+  {Two exchanges}{Bit}
+  {Replace $a_i,a_j$ by $b_k,b_\ell$ and read the resulting half.}
+  {Take $i<j$ and $k<\ell$. Adding three simpler readings isolates the four edges between the exchange pairs.}
+  {proof-thm:clean}
+
+% sec:matchings
+\ReaderUse{sec:matchings}{paper-start}{d}
+\ReaderUse{sec:matchings}{paper-start}{n}
+\ReaderUse{sec:matchings}{sec:2}{X}
+\ReaderUse{sec:matchings}{sec:2}{f(Y)}
+\ReaderSymbol{sec:matchings}{a_i}
+  {First path}{Vertex label}
+  {The first path runs from $a_1$ to $a_d$.}
+  {Taking alternate edges leaves one endpoint free because $d$ is odd.}
+  {proof-lem:seven}
+\ReaderAlias{sec:matchings}{a_i}{a_1,a_d,a_{i+1}}
+\ReaderSymbol{sec:matchings}{b_j}
+  {Second path}{Vertex label}
+  {The second path runs from $b_1$ to $b_d$.}
+  {The first four matchings join the two free vertices after selecting path edges.}
+  {proof-lem:seven}
+\ReaderAlias{sec:matchings}{b_j}{b_1,b_d,b_{\pi(i)}}
+\ReaderSymbol{sec:matchings}{u_i}
+  {First endpoint}{Label}
+  {Order matching pair $i$ as $(u_i,v_i)$. The initial half contains $u_i$.}
+  {The choice of order fixes the cube coordinates.}
+  {sec:matchings}
+\ReaderSymbol{sec:matchings}{v_i}
+  {Second endpoint}{Label}
+  {Changing coordinate $i$ from zero to one replaces $u_i$ by $v_i$.}
+  {Each half on this cube contains one endpoint of every pair.}
+  {sec:matchings}
+\ReaderSymbol{sec:matchings}{e_{u_i}}
+  {Coordinate vector}{Binary vector}
+  {The subscript selects the only nonzero coordinate among $n$ vertex positions.}
+  {Adding the two endpoint vectors toggles both vertices of one pair.}
+  {sec:matchings}
+\ReaderAlias{sec:matchings}{e_{u_i}}{e_{v_i}}
+\ReaderSymbol{sec:matchings}{a}
+  {Initial half}{Incidence vector}
+  {Sum the coordinate vectors of the first endpoints of all matching pairs.}
+  {The cube address zero represents this half.}
+  {sec:matchings}
+\ReaderSymbol{sec:matchings}{P}
+  {Matching matrix}{Binary matrix}
+  {Column $i$ has ones at the two endpoints of pair $i$ and zeros elsewhere.}
+  {The columns have disjoint supports of even size, so $P^\top P=0$.}
+  {sec:matchings}
+\ReaderSymbol{sec:matchings}{z}
+  {Base address}{Binary vector}
+  {The half at address $z$ has incidence vector $a+Pz$.}
+  {The four-corner sum is independent of this choice of base.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{F}
+  {Bit on the cube}{Binary function}
+  {Evaluate the reading bit on the half with incidence vector $a+Pz$.}
+  {The function has degree at most two in the $d$ address bits.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{s}
+  {First direction}{Binary vector}
+  {Add $s$ to the address to exchange the endpoints of selected pairs.}
+  {The four-corner sum is $s^\top A t$ over $\mathbb F_2$.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{t}
+  {Second direction}{Binary vector}
+  {The two directions give offsets $0,s,t,s+t$.}
+  {The sum vanishes when either direction is zero or the directions coincide.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{A}
+  {Restricted matrix}{Alternating binary matrix}
+  {The matrix $P^\top X P$ records the four-corner sums for pairs of coordinate directions.}
+  {It depends on the matching. Its diagonal vanishes.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{Pz}
+  {Address offset}{Binary vector}
+  {Toggle both endpoints of pair $i$ whenever $z_i=1$.}
+  {Adding the result to $a$ gives a half.}
+  {sec:matchings}
+\ReaderSymbol{sec:matchings}{Ps}
+  {First toggle vector}{Binary vector}
+  {Expand direction $s$ from $d$ matching coordinates to $n$ vertex coordinates.}
+  {Each selected pair contributes both endpoints.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{Pt}
+  {Second toggle vector}{Binary vector}
+  {Expand direction $t$ to the same vertex coordinates as $Ps$.}
+  {Only terms using both directions survive the four-corner sum.}
+  {eq:cube}
+\ReaderSymbol{sec:matchings}{I}
+  {Identity matrix}{Binary matrix}
+  {Adding the identity to the all-ones matrix gives the reversal mask with zero diagonal.}
+  {Disjoint pairs of even size give $P^\top I P=0$.}
+  {proof-lem:seven}
+\ReaderSymbol{sec:matchings}{\pi}
+  {Matching permutation}{Permutation}
+  {Join $a_i$ to $b_{\pi(i)}$ for each $i$.}
+  {The three choices are the identity, a full cycle and the transposition of the first two indices.}
+  {proof-lem:seven}
+\ReaderSymbol{sec:matchings}{C_{ij}}
+  {Cross block of a difference}{Bit}
+  {The entry $X_{a_i b_j}$ compares the two signings across the two paths.}
+  {Zero sums on adjacent rectangles let switching clear the block using the first row and column.}
+  {proof-lem:seven}
+\ReaderAlias{sec:matchings}{C_{ij}}{C_{i+1,j},C_{i,j+1},C_{i+1,j+1},C_{i1},C_{1j},C_{11}}
+\ReaderSymbol{sec:matchings}{h}
+  {Switch indicators}{Binary vector}
+  {A one at a vertex reverses the signs incident to it. The net change on edge $ij$ is $h_i+h_j$.}
+  {Every matching restriction kills this change.}
+  {proof-lem:seven}
+\ReaderSymbol{sec:matchings}{U}
+  {First diagonal block}{Binary matrix}
+  {After clearing the cross block, $U$ is the difference on the first path's vertices.}
+  {The identity matching gives $U=V$.}
+  {proof-lem:seven}
+\ReaderAlias{sec:matchings}{U}{U_{ij}}
+\ReaderSymbol{sec:matchings}{V}
+  {Second diagonal block}{Binary matrix}
+  {This is the difference on the second path's vertices after switching.}
+  {The three permutation matchings force every off-diagonal entry to agree.}
+  {proof-lem:seven}
+\ReaderAlias{sec:matchings}{V}{V_{\pi(i)\pi(j)}}
+
+% proof-lem:seven
+\ReaderSymbol{proof-lem:seven}{X}
+  {Difference in the kernel}{Binary matrix}
+  {Subtract two edge matrices that agree on all seven restrictions.}
+  {The proof clears this difference by switching and, if needed, reversing every edge.}
+  {proof-lem:seven}
+\ReaderAlias{proof-lem:seven}{X}{X_{a_i b_j}}
+
+% sec:protection
+\ReaderUse{sec:protection}{paper-start}{n}
+\ReaderUse{sec:protection}{paper-start}{d}
+\ReaderUse{sec:protection}{sec:2}{X}
+\ReaderUse{sec:protection}{sec:matchings}{A}
+\ReaderUse{sec:protection}{sec:matchings}{z}
+\ReaderUse{sec:protection}{sec:matchings}{s}
+\ReaderUse{sec:protection}{sec:matchings}{t}
+\ReaderSymbol{sec:protection}{G}
+  {Binary encoder}{Matrix}
+  {Multiplication by the $N$ by $d$ matrix $G$ encodes $d$ bits as $N$ bits. Its rows supply directions on the matching cube.}
+  {The decoder corrects strictly fewer than $N/64$ bit errors.}
+  {sec:protection}
+\ReaderSymbol{sec:protection}{N}
+  {Code length}{Positive integer}
+  {The construction uses $N=2hL\le64d$ output bits per encoded vector.}
+  {Each matching has an $N$ by $N$ array. Across seven matchings the query count is at most $28N^2$.}
+  {sec:protection}
+\ReaderSymbol{sec:protection}{G A G^\top}
+  {Product codeword}{Binary array}
+  {Each entry is a four-corner sum for two rows of $G$. Translating the base protects distinct entries from sharing a query.}
+  {In the large cube case fewer than $N^2/4096$ damaged entries suffice for row and column decoding.}
+  {sec:protection}
+\ReaderSymbol{sec:protection}{GA}
+  {Intermediate array}{Binary matrix}
+  {Decoding the rows of the product codeword should return the $N$ by $d$ matrix $GA$.}
+  {Fewer than $N/64$ failed rows allow each column to decode correctly.}
+  {sec:5.1}
+\ReaderSymbol{sec:protection}{k}
+  {Bits per symbol}{Positive integer}
+  {Take $k=\lceil\log_2(2d)\rceil$ so that the field with $2^k$ elements supplies enough evaluation points.}
+  {The construction fixes a binary basis of this field.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{h}
+  {Input symbols}{Positive integer}
+  {Pad $d$ bits to $hk$ bits, where $h=\lceil d/k\rceil$, and group them into $h$ coefficients.}
+  {Evaluate the outer polynomial at $2h$ distinct points.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{L}
+  {Inner code length}{Positive integer}
+  {Each field symbol becomes $L=16k$ bits with minimum distance at least $L/8$.}
+  {A wrong nearest-word decision costs at least $L/16$ bit errors.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{p}
+  {Message polynomial}{Polynomial over the extension field}
+  {Read the padded input as the coefficients of $p$ in increasing degree.}
+  {Its degree is below $h$. Decoding recovers it as $Q/E$.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{t_i}
+  {Evaluation point}{Field element}
+  {The outer code evaluates $p$ at $2h$ distinct field elements.}
+  {The index runs from one to $2h$.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{y_i}
+  {Received symbol}{Field element}
+  {The inner decoder returns $y_i$ for the block at evaluation point $t_i$.}
+  {Under the bit error guarantee fewer than $h/2$ symbols are wrong.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{Ep}
+  {Product with the locator}{Polynomial}
+  {Multiplication by $E$ masks errors at evaluation points where $E$ vanishes.}
+  {The degree bound and the correct evaluations force $Q=Ep$ under the error guarantee.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{e}
+  {Locator degree}{Nonnegative integer}
+  {Use $e=\lfloor h/2\rfloor$ for the degree of the monic polynomial $E$.}
+  {The actual number of wrong symbols can be smaller.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{E}
+  {Error locator}{Monic polynomial}
+  {A degree $e$ polynomial vanishing at every wrong symbol position permits the solution $Q=Ep$.}
+  {Extra factors can raise the degree to $e$.}
+  {sec:5.3}
+\ReaderSymbol{sec:protection}{Q}
+  {Decoder numerator}{Polynomial}
+  {Solve $Q(t_i)=E(t_i)y_i$ with degree below $h+e$.}
+  {Under the error bound, $Q-Ep$ has enough distinct roots to vanish identically.}
+  {sec:5.3}
+
+% sec:checks
+\ReaderUse{sec:checks}{paper-start}{n}
+\ReaderUse{sec:checks}{paper-start}{d}
+\ReaderUse{sec:checks}{paper-start}{D}
+\ReaderUse{sec:checks}{sec:matchings}{A}
+\ReaderSymbol{sec:checks}{A_{ij}}
+  {Mixed coefficient}{Bit}
+  {The entry of $A$ counts the parity of the four edge bits between matched pairs $i$ and $j$.}
+  {When this bit is one, at least one of the four corners detects the difference.}
+  {sec:6.1}
+\ReaderSymbol{sec:checks}{t}
+  {Error budget}{Positive integer}
+  {The binary list must correct any $t$ faulty bits. A distance of at least $2t+1$ suffices.}
+  {Keep $t$ fixed as $n$ grows. The construction assumes sufficiently large $n$.}
+  {thm:checks}
+\ReaderSymbol{sec:checks}{M}
+  {Differences requiring checks}{Count}
+  {Count nonzero words of weight at most $2t$ in the $D$ clean basis positions.}
+  {This uses $2t\le D$. The remaining nonzero differences already have sufficient weight.}
+  {sec:6.1}
+\ReaderSymbol{sec:checks}{T}
+  {Checks per occupied class}{Positive integer}
+  {Take the smallest positive $T$ with $16^T\ge2^{2t+1}M\,15^T$.}
+  {At most seven classes need checks. The construction also requires $(D+7T)/2^d\le1/16$.}
+  {sec:6.1}
+\ReaderSymbol{sec:checks}{W}
+  {Current class weight}{Dyadic number}
+  {Each difference starts with weight one. Every detection in its assigned class halves that weight.}
+  {A used half incurs charge $W$. Conditional expectations find a fresh half with charge at most $15W/16$.}
+  {sec:6.1}
+\ReaderSymbol{sec:checks}{G}
+  {Detection bit after fixing a prefix}{Binary polynomial}
+  {Evaluate the difference on the remaining free cube coordinates.}
+  {Its degree is at most two. Count all detecting completions before subtracting used halves.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{b}
+  {Free coordinates}{Nonnegative integer}
+  {A fixed prefix leaves $b$ address bits to choose.}
+  {The counting denominator includes all $2^b$ completions.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{y}
+  {Free address}{Binary vector}
+  {The argument of $G$ runs over all completions of the current prefix.}
+  {To eliminate a mixed term, sum first over one coordinate and then its partner.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{y_i}
+  {Eliminated pair}{Binary variables}
+  {Choose a term $y_i y_j$ with nonzero coefficient in $G$.}
+  {Summing the sign over $y_i$ forces $y_j=L$.}
+  {sec:6.2}
+\ReaderAlias{sec:checks}{y_i}{y_j}
+\ReaderSymbol{sec:checks}{L}
+  {Coefficient of the first variable}{Affine function}
+  {After separating $y_i y_j$, the remaining terms in $y_i$ are $y_i L$.}
+  {The function depends only on the other $b-2$ variables.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{H}
+  {Coefficient of the second variable}{Affine function}
+  {The term $y_j H$ becomes $LH$ when $y_j=L$.}
+  {Reduce squares to first powers in the binary field.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{Q}
+  {Remaining terms}{Binary polynomial}
+  {Collect the terms independent of $y_i$ and $y_j$ in $Q$.}
+  {After summing out both variables the new exponent $Q+LH$ still has degree at most two.}
+  {sec:6.2}
+\ReaderSymbol{sec:checks}{s}
+  {Redundancy}{Number of bits}
+  {A binary list of length $D+s$ uses $s$ more readings than the clean optimum.}
+  {Disjoint Hamming balls require $s\ge t\log_2(D/t)$ for the stated nonadaptive model.}
+  {sec:6.3}
