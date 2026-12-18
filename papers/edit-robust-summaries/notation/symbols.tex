@@ -1,0 +1,477 @@
+% paper-start
+\ReaderSymbol{paper-start}{k}
+  {Predecessor budget}{Nonnegative integer}
+  {Each member of a thin set has at most $k$ other members below it. A summary must survive up to $k$ updates.}
+  {For scores, only predecessors with at least the current score count.}
+  {sec:intro}
+\ReaderSymbol{paper-start}{R}
+  {Square side}{Grid size}
+  {The planar grid has $R$ rows and $R$ columns.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{d}
+  {Dimension}{Integer}
+  {Each cell has $d$ coordinates ordered componentwise.}
+  {The uniform estimate fixes $d\ge2$.}
+  {thm:scores}
+\ReaderSymbol{paper-start}{S}
+  {Score ceiling}{Positive integer}
+  {Each cell holds a score in $\{0,\dots,S\}$. Zero means empty.}
+  {The binary case has $S=1$.}
+  {sec:intro}
+\ReaderSymbol{paper-start}{n}
+  {Grid side}{Integer}
+  {The grid has $n$ positions per axis in dimension $d$. In a rectangle $[m]$ by $[n]$, this is the second side.}
+  {}
+  {sec:intro}
+% sec:intro
+\ReaderSymbol{sec:intro}{h}
+  {Band depth}{Level count}
+  {A band of $h$ coordinate-sum levels contains at most order $h^d$ predecessors of any one of its cells.}
+  {}
+  {sec:intro}
+\ReaderUse{sec:intro}{paper-start}{k}
+\ReaderUse{sec:intro}{paper-start}{R}
+\ReaderUse{sec:intro}{paper-start}{d}
+\ReaderUse{sec:intro}{paper-start}{S}
+\ReaderUse{sec:intro}{paper-start}{n}
+\ReaderSymbol{sec:intro}{[n]}
+  {Coordinate range}{Finite chain}
+  {The allowed values are $0,\dots,n-1$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{m}
+  {First side}{Nonnegative integer}
+  {The rectangle has $m$ columns and $n$ rows.}
+  {}
+  {thm:one}
+\ReaderSymbol{sec:intro}{b}
+  {Query cell}{Grid point}
+  {A query at $b$ examines all cells coordinatewise at or below it.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{A}
+  {Thin set}{Grid subset}
+  {Every member has at most $k$ strict predecessors within the set.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{N_k}
+  {Thin subsets}{Count}
+  {$N_k(m,n)$ counts the $k$-thin subsets of $[m]\times[n]$, including the empty set.}
+  {The sharp constant uses $\ln N_k$, while storage uses $\log_2 N_k$.}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{N_1}
+  {One-predecessor subsets}{Count}
+  {Each point has at most one predecessor in the selected set.}
+  {}
+  {thm:one}
+\ReaderSymbol{sec:intro}{\rho}
+  {Growth root}{Real number}
+  {The unique real solution of $(1-\rho)^2(1-2\rho)=\rho^2$ is approximately $0.35220$.}
+  {The square growth rate in bits per side is $-2\log_2\rho$.}
+  {thm:one}
+\ReaderSymbol{sec:intro}{s}
+  {Score function}{Grid data}
+  {The score $s(a)$ is the value stored at cell $a$ before the updates.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{C^d_{k,S}(n)}
+  {Distinguishable states}{Count}
+  {Two functions share a class if every common sequence of at most $k$ updates leaves their query answers equal.}
+  {Storage takes $\lceil\log_2 C^d_{k,S}(n)\rceil$ bits.}
+  {thm:scores}
+\ReaderSymbol{sec:intro}{C^2_{k,S}(R)}
+  {Planar states}{Count}
+  {The number of equivalence classes on the square grid with scores up to $S$.}
+  {}
+  {thm:sharpscores}
+\ReaderSymbol{sec:intro}{c_k}
+  {Binary growth rate}{Bits per unit side}
+  {For fixed $k$, this is the limit of $\log_2 N_k(R,R)/R$ as $R$ grows.}
+  {The corresponding rate in natural logarithms is $c_k\ln 2$.}
+  {thm:fixed}
+\ReaderSymbol{sec:intro}{b_i}
+  {Row occupancy}{Count}
+  {The number of selected cells in row $i$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\mu}
+  {Depth penalty}{Positive real number}
+  {At depth $z$ the inclusion probability is $1/(1+e^{\mu z})$.}
+  {}
+  {lem:lower}
+% sec:states
+\ReaderSymbol{sec:states}{a}
+  {Cell under consideration}{Grid point}
+  {Visibility at $a$ depends on the scores of its strict predecessors.}
+  {}
+  {prop:states}
+\ReaderSymbol{sec:states}{x}
+  {Answer after updates}{Positive score}
+  {The proof fixes a query whose largest remaining score is $x$ and locates a witness for that score.}
+  {}
+  {prop:states}
+\ReaderSymbol{sec:states}{M'_t}
+  {Second visible threshold set}{Thin subset}
+  {Apply the construction of $M_t$ to the second function $s'$. A minimal point in the symmetric difference supplies a distinguishing query after deletions.}
+  {Any threshold with unequal sets suffices.}
+  {prop:states}
+\ReaderUse{sec:states}{paper-start}{k}
+\ReaderUse{sec:states}{paper-start}{S}
+\ReaderUse{sec:states}{sec:intro}{b}
+\ReaderUse{sec:states}{sec:intro}{s}
+\ReaderSymbol{sec:states}{v}
+  {Visible part}{Score function}
+  {Keep a positive score when at most $k$ predecessors have at least that score. Replace every other score by zero.}
+  {}
+  {prop:states}
+\ReaderSymbol{sec:states}{t}
+  {Score threshold}{Positive integer}
+  {Retain cells whose score reaches $t$.}
+  {}
+  {prop:states}
+\ReaderSymbol{sec:states}{A_t}
+  {Threshold set}{Grid subset}
+  {The cells $a$ with $s(a)\ge t$.}
+  {}
+  {prop:states}
+\ReaderSymbol{sec:states}{M_t}
+  {Visible threshold set}{Thin subset}
+  {Keep members of $A_t$ with at most $k$ predecessors in $A_t$.}
+  {The maximal retained threshold at a cell is its visible score, with zero for an empty list.}
+  {prop:states}
+\ReaderAlias{sec:states}{M_t}{M_{s(a)}}
+\ReaderSymbol{sec:states}{X}
+  {Threshold query region}{Grid subset}
+  {The cells of $A_t$ at or below $b$.}
+  {}
+  {eq:first}
+\ReaderSymbol{sec:states}{C_t(b)}
+  {Capped count}{Integer}
+  {Count cells meeting the threshold at or below the query cell, stopping at $k+1$.}
+  {}
+  {prop:states}
+\ReaderAlias{sec:states}{C_t(b)}{C_t(a)}
+\ReaderSymbol{sec:states}{P}
+  {Predecessor set}{Grid subset}
+  {The strict predecessors of $a$ in $A_t$ at a minimal disagreement.}
+  {A prime denotes the corresponding set for the other score function.}
+  {prop:states}
+% sec:order
+\ReaderUse{sec:order}{paper-start}{k}
+\ReaderUse{sec:order}{paper-start}{d}
+\ReaderUse{sec:order}{paper-start}{S}
+\ReaderUse{sec:order}{paper-start}{n}
+\ReaderUse{sec:order}{sec:intro}{s}
+\ReaderUse{sec:order}{sec:intro}{[n]}
+\ReaderSymbol{sec:order}{\kappa}
+  {Dimension constant}{Positive constant}
+  {The value may change between estimates and depends only on $d$.}
+  {}
+  {sec:order}
+\ReaderSymbol{sec:order}{\beta}
+  {Band width}{Level count}
+  {Group $\lfloor(k+1)^{1/d}\rfloor$ consecutive coordinate sums into each full band.}
+  {}
+  {sec:order}
+\ReaderSymbol{sec:order}{L}
+  {Band count}{Positive integer}
+  {The number of bands, including the final band if it is shorter.}
+  {}
+  {sec:order}
+\ReaderSymbol{sec:order}{\theta}
+  {Block side}{Cube count}
+  {Each full block spans $\lceil(k+1)^{1/d}\rceil$ cubes along each axis.}
+  {}
+  {lem:boxes}
+\ReaderSymbol{sec:order}{N}
+  {Dyadic side}{Power of two}
+  {The box lemma uses side $N$. The upper bound takes the least power of two at least $n$ and pads the grid with zeros.}
+  {}
+  {lem:boxes}
+\ReaderSymbol{sec:order}{p}
+  {Subdivision count}{Power of two}
+  {Each axis is split into $p$ intervals, so each cube has side $N/p$.}
+  {}
+  {lem:boxes}
+\ReaderSymbol{sec:order}{\ell}
+  {Score classes}{Count}
+  {The positive scores are partitioned into consecutive classes. Some may be empty.}
+  {}
+  {lem:boxes}
+\ReaderSymbol{sec:order}{q}
+  {Blocks per axis}{Count}
+  {The block count is $\lceil p/\theta\rceil$, allowing a truncated last block.}
+  {}
+  {lem:boxes}
+\ReaderSymbol{sec:order}{\Lambda}
+  {Finest score partition}{Power of two}
+  {Choose $N/\theta\le\Lambda<2N/\theta$ and double the class count until it reaches this value.}
+  {}
+  {sec:order}
+\ReaderSymbol{sec:order}{X}
+  {Occupied pairs}{Count}
+  {The number of occupied cube and score-class pairs at the current refinement stage.}
+  {}
+  {sec:order}
+% sec:sharp
+\ReaderSymbol{proof-lem:lower}{z}
+  {Band depth}{Integer}
+  {A cell at depth $z$ lies on the line $x+y=M-1-z$.}
+  {Only depths from $0$ through $Z$ are sampled.}
+  {lem:lower}
+\ReaderUse{sec:sharp}{paper-start}{k}
+\ReaderUse{sec:sharp}{paper-start}{R}
+\ReaderUse{sec:sharp}{sec:intro}{N_k}
+\ReaderUse{sec:sharp}{sec:intro}{A}
+\ReaderUse{sec:sharp}{sec:intro}{m}
+\ReaderUse{sec:sharp}{paper-start}{n}
+\ReaderSymbol{sec:sharp}{f}
+  {Logarithmic weight}{Function}
+  {$f(z)=\ln(1+e^{-z})$ is convex and decreasing. Its integral over the positive half-line is $\pi^2/12$.}
+  {}
+  {sec:sharp}
+\ReaderSymbol{sec:sharp}{D}
+  {Downward closure}{Grid subset}
+  {All cells at or below a member of $A$. Its upper right boundary encodes a path.}
+  {}
+  {prop:upper}
+\ReaderSymbol{sec:sharp}{v}
+  {Boundary vertex}{Lattice point}
+  {The vertex $v_i$ occurs just after step $i$ on the path from $(0,R)$ to $(R,0)$.}
+  {}
+  {fig:hook}
+\ReaderAlias{sec:sharp}{v}{v_i}
+\ReaderSymbol{sec:sharp}{h}
+  {Hook length}{Vertex count}
+  {For the cell below east step $i$ and left of south step $j$, exactly $j-i$ path vertices are strictly northeast of its lower left corner.}
+  {}
+  {fig:hook}
+\ReaderAlias{sec:sharp}{h}{h(c)}
+\ReaderSymbol{sec:sharp}{K}
+  {Local capacity}{Integer}
+  {At most $K=k+1$ selected cells lie strictly below a path vertex in both coordinates.}
+  {}
+  {eq:weighted}
+\ReaderSymbol{sec:sharp}{\alpha}
+  {Exponential weight}{Positive real number}
+  {Each cell contributes a factor $1+e^{-\alpha h(c)}$. Choosing $\alpha=\pi/\sqrt{48K}$ balances the leading bounds.}
+  {}
+  {eq:weighted}
+\ReaderSymbol{sec:sharp}{w_i}
+  {Signed step}{Half integer}
+  {An east step has weight $1/2$ and a south step has weight $-1/2$.}
+  {}
+  {prop:upper}
+\ReaderAlias{sec:sharp}{w_i}{w_j}
+\ReaderSymbol{sec:sharp}{f_r}
+  {Sampled weight}{Sequence}
+  {$f_r=f(\alpha r)$ samples the convex weight at integer step differences.}
+  {}
+  {prop:upper}
+\ReaderAlias{sec:sharp}{f_r}{f_{j-i}, f_{|i-j|}, f_0, f_q, f_{q-1}, f_{q+1}}
+\ReaderSymbol{sec:sharp}{F_q}
+  {Cumulative weight}{Partial sum}
+  {$F_q=\sum_{r=1}^q f_r$. The infinite sum controls boundary corrections.}
+  {}
+  {prop:upper}
+\ReaderAlias{sec:sharp}{F_q}{F_{2R-i}, F_{i-1}, F_\infty}
+\ReaderSymbol{sec:sharp}{\lambda}
+  {Minimum scale}{Positive constant}
+  {The uniform lower estimate applies once $R\ge\lambda\sqrt k$ and $k$ is sufficiently large.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{k_0}
+  {Budget threshold}{Integer}
+  {The lower estimate applies for all budgets at least $k_0$, given the requested relative accuracy.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{B}
+  {Block scale}{Integer}
+  {Partition a large side into lengths between $B=\lfloor k^{3/4}\rfloor$ and $2B$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{M}
+  {Local square side}{Integer}
+  {The random construction works on squares with $\lambda\sqrt{k}\le M\le 2k^{3/4}$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{Z}
+  {Depth cutoff}{Integer}
+  {The band stops at depth $\lfloor(M\sqrt{k})^{1/2}\rfloor$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{\rho_z}
+  {Inclusion probability}{Probability}
+  {Independently retain each eligible cell at depth $z$ with probability $1/(1+e^{\mu z})$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{\mu}
+  {Depth penalty}{Positive parameter}
+  {Tune the decay near $\pi/\sqrt{12k}$ so the expected predecessor count stays below $k-k^{2/3}$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{\delta}
+  {Failure probability}{Probability}
+  {The probability that the sampled set violates thinness.}
+  {The entropy loss is controlled by $\delta M^2=o(1)$.}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{H}
+  {Binary entropy}{Function}
+  {$H(\rho)=-\rho\ln\rho-(1-\rho)\ln(1-\rho)$ gives entropy in natural units.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{\rho}
+  {Bernoulli parameter}{Probability}
+  {The generic input of the entropy function. At depth $z$ use the inclusion probability for that level.}
+  {}
+  {lem:lower}
+% sec:one
+\ReaderSymbol{sec:one}{A}
+  {One-predecessor set}{Grid subset}
+  {The comparable pairs of this set form disjoint stars. Each upper member of a star has just its centre as a predecessor.}
+  {}
+  {thm:one}
+\ReaderUse{sec:one}{paper-start}{R}
+\ReaderUse{sec:one}{paper-start}{n}
+\ReaderUse{sec:one}{sec:intro}{m}
+\ReaderUse{sec:one}{sec:intro}{N_1}
+\ReaderUse{sec:one}{sec:intro}{\rho}
+\ReaderSymbol{sec:one}{p}
+  {Upper members}{Count}
+  {A star consists of a lower centre and $p$ incomparable upper members. A lone centre has $p=0$.}
+  {}
+  {sec:one}
+\ReaderSymbol{sec:one}{u}
+  {Occupied column marker}{Formal variable}
+  {Each nonempty column contributes one factor of $u$.}
+  {}
+  {sec:one}
+\ReaderSymbol{sec:one}{v}
+  {Occupied row marker}{Formal variable}
+  {Each nonempty row contributes one factor of $v$.}
+  {}
+  {sec:one}
+\ReaderSymbol{sec:one}{W}
+  {Single star series}{Generating function}
+  {The series counts a single star by its occupied columns and rows. A sequence of stars has series $1/(1-W)$.}
+  {}
+  {sec:one}
+\ReaderSymbol{sec:one}{x}
+  {Column marker}{Formal variable}
+  {The exponent of $x$ counts all columns, including empty ones.}
+  {}
+  {eq:gf}
+\ReaderSymbol{sec:one}{y}
+  {Row marker}{Formal variable}
+  {The exponent of $y$ counts all rows, including empty ones.}
+  {}
+  {eq:gf}
+\ReaderSymbol{sec:one}{\sigma}
+  {Linear denominator}{Polynomial}
+  {Write $\sigma=1-x-y$ after inserting empty rows and columns.}
+  {}
+  {eq:gf}
+\ReaderSymbol{sec:one}{q}
+  {Product denominator}{Polynomial}
+  {The abbreviation $q=(1-x)(1-y)=\sigma+xy$ simplifies the rational function.}
+  {}
+  {eq:gf}
+\ReaderSymbol{sec:one}{j}
+  {Series index}{Nonnegative integer}
+  {The term indexed by $j$ contributes the corresponding product of binomial coefficients.}
+  {}
+  {eq:gf}
+% sec:fixed
+\ReaderUse{sec:fixed}{sec:one}{x}
+\ReaderSymbol{sec:fixed}{z}
+  {Common series variable}{Formal variable}
+  {Substituting $x=y=z$ makes the exponent count the sum of the two side lengths.}
+  {}
+  {thm:fixed}
+\ReaderUse{sec:fixed}{paper-start}{k}
+\ReaderUse{sec:fixed}{paper-start}{R}
+\ReaderUse{sec:fixed}{paper-start}{n}
+\ReaderUse{sec:fixed}{sec:intro}{m}
+\ReaderUse{sec:fixed}{sec:intro}{N_k}
+\ReaderUse{sec:fixed}{sec:intro}{c_k}
+\ReaderUse{sec:fixed}{sec:one}{u}
+\ReaderUse{sec:fixed}{sec:one}{v}
+\ReaderUse{sec:fixed}{sec:one}{y}
+\ReaderUse{sec:fixed}{sec:one}{\sigma}
+\ReaderSymbol{sec:fixed}{G_k}
+  {Grid series}{Generating function}
+  {The coefficient of $x^my^n$ counts thin subsets with the given budget in a rectangle of those dimensions.}
+  {}
+  {thm:fixed}
+\ReaderSymbol{sec:fixed}{z_k}
+  {First positive pole}{Positive real number}
+  {The least positive pole of $G_k(z,z)$ determines the square growth rate $c_k=-2\log_2 z_k$.}
+  {}
+  {thm:fixed}
+\ReaderSymbol{sec:fixed}{a_i}
+  {Row multiplicity}{State entry}
+  {Count how many of the lowest retained points belong to this row, reading rows from bottom to top.}
+  {}
+  {thm:fixed}
+\ReaderAlias{sec:fixed}{a_i}{a_1, a_j}
+\ReaderSymbol{sec:fixed}{r}
+  {Inserted rows}{Count}
+  {A column insertion introduces $r$ rows and has weight $uv^r$.}
+  {}
+  {thm:fixed}
+\ReaderSymbol{sec:fixed}{\ell}
+  {Total degree}{Integer}
+  {Setting both variables equal to $z$ groups rectangles with side sum $m+n=\ell$.}
+  {}
+  {thm:fixed}
+\ReaderSymbol{sec:fixed}{\tau}
+  {Product marker}{Polynomial}
+  {The table abbreviates $xy$ as $\tau$.}
+  {}
+  {tab:constants}
+% sec:few
+\ReaderUse{sec:few}{paper-start}{k}
+\ReaderUse{sec:few}{paper-start}{R}
+\ReaderUse{sec:few}{paper-start}{S}
+\ReaderUse{sec:few}{sec:intro}{c_k}
+\ReaderUse{sec:few}{sec:intro}{N_k}
+\ReaderUse{sec:few}{sec:intro}{s}
+\ReaderUse{sec:few}{sec:intro}{C^2_{k,S}(R)}
+\ReaderUse{sec:few}{sec:states}{A_t}
+\ReaderSymbol{sec:few}{\lambda}
+  {Uniform scale threshold}{Positive constant}
+  {The growth estimate holds simultaneously for all $k$ when $m\ge\lambda\sqrt{k+1}$.}
+  {}
+  {lem:ck}
+\ReaderSymbol{sec:few}{m}
+  {Block side}{Integer}
+  {The lower construction takes $m/\sqrt{k+1}\to\infty$ and $Sm/R\to0$.}
+  {}
+  {thm:sharpscores}
+\ReaderSymbol{sec:few}{M_t}
+  {Visible threshold set}{Thin subset}
+  {The members of the score threshold set with at most $k$ predecessors in that set. Each threshold gives one binary thin set.}
+  {}
+  {prop:states}
+\ReaderAlias{sec:few}{M_t}{M_1, M_S}
+\ReaderSymbol{sec:few}{q}
+  {Blocks per axis}{Integer}
+  {There are $q=\lfloor R/m\rfloor$ complete blocks along each side.}
+  {}
+  {thm:sharpscores}
+\ReaderSymbol{sec:few}{r}
+  {Assigned score}{Positive integer}
+  {Each selected point in a block of level $q-S-1+r$ receives score $r$.}
+  {}
+  {thm:sharpscores}
+% sec:questions
+\ReaderUse{sec:questions}{paper-start}{k}
+\ReaderUse{sec:questions}{paper-start}{S}
+\ReaderUse{sec:questions}{paper-start}{R}
+\ReaderUse{sec:questions}{paper-start}{d}
+\ReaderUse{sec:questions}{sec:intro}{c_k}
+% sec:computation
+\ReaderUse{sec:computation}{paper-start}{k}
+\ReaderUse{sec:computation}{paper-start}{n}
+\ReaderUse{sec:computation}{sec:intro}{m}
