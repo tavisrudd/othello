@@ -1,0 +1,131 @@
+#+title: C1843 • ej + tt pass, with the quantum papers
+#+date: 2026-12-18
+
+Supplement to [[file:draft.org][the draft]]. Same evidence labels. Arguments are short and
+unreviewed. Literature status is search-level only, with no novelty claim.
+
+* 1. One family: samples, Gaussian covariances, quantum states
+Take the eigenvalues x_1..x_n of a random direction, centred and of unit
+length, with density proportional to ∏|x_i − x_j|^β on the sphere, and let T
+be their skewness.
+- β = 0. Sample skewness of n normal readings, or a random direction at the
+  uniform distribution on n outcomes.
+- β = 1. A random volume-preserving direction at the identity in the centred
+  n-variate Gaussian covariance model.
+- β = 2. A random traceless Hermitian direction at the maximally mixed state
+  I/n.
+PROVED, CHECKED for β = 2. With ρ = I/n and σ = (I + εX)/n, tr X = 0 and
+tr X²/n = 1, everything commutes, so
+  D(ρ‖σ) − D(σ‖ρ) = −(ε³/6) tr X³/n + O(ε⁴).
+
+PROVED, CHECKED for β = 0, 1, 2. At n = 3 the normalized cubic has density
+proportional to (1−x²)^((β−1)/2) on [−1,1]: arcsine for three normal readings,
+uniform for trivariate covariances, semicircle for a qutrit. The proof is the
+angle computation in section 2.2 of the draft with |sin 3θ|^β. For β = 1, 2,
+4, 8 these are Cartan's four isoparametric cubics, in dimensions 5, 8, 14
+and 26. The three-reading case is the classical β = 0 member.
+
+PROVED. For every n and β the critical values of T are the same: the
+skewnesses (1−2p)/√(p(1−p)) with p = k/n. The critical directions are
+two-valued spectra, that is, events classically and rank-k projections in the
+matrix cases. Only the local dimension changes. Normal to the critical orbit
+it is
+  m = n − 2 + β[k(k−1) + (n−k)(n−k−1)]/2,
+so a nondegenerate critical orbit contributes a singularity of order m/2 − 1.
+Nondegeneracy normal to the orbit for β > 0 is expected and was not checked.
+At n = 3 the formula gives the exponent (β−1)/2 above.
+
+LEAD, and the best question here. How much of =skewness-distribution=
+(differential order, corner at zero, arithmetic at zero) survives for β = 2?
+First test: n = 4, β = 2, two-qubit maximally mixed state. Compute the density
+and its least differential order.
+
+* 2. Circumcentres on every α-geodesic
+PROVED, CHECKED. For −1 ≤ α < 1 an α-geodesic of the simplex, up to
+parametrization, is p_t ∝ ((1−t)a + tb)^r with r = 2/(1−α) ≥ 1. The r-th root
+of each normalized coordinate is an affine function divided by an r-norm,
+hence quasi-concave in t. The e-geodesic case α = 1 is section 2.4 of the
+draft. So the path formula of =ordered-reconstruction= gives the exact total
+variation circumcentre of every α-geodesic segment for −1 ≤ α ≤ 1. This
+includes mixture, Fisher–Rao and exponential segments. The hypothesis fails in
+random tests at α = −2 and −3.
+
+This upgrades the cheapest extension: it is one proposition covering Amari's
+whole α-family.
+
+* 3. The constant-curvature member of the pencil
+CHECKED on a grid. The commutator operator is scalar at the Segre member, and
+its eigenvalue spread stays above 0.045 for normalized angle over 0.1. Near
+zero the spread grows linearly. Within the A₅ pencil the categorical model
+appears to be the only member with that property.
+
+* 4. Quantum papers
+** 4.1 Uniformity is agreement of information tensors
+Already in =ame_lu=, remark "The stability constant is a Fisher metric":
+2-uniformity makes the quantum Fisher form of product generators flat.
+
+PROVED, CHECKED. If ψ is k-uniform and H = Σ H_i is a sum of one-site
+operators, the first k moments of H in ψ equal those in the maximally mixed
+product state, since H^j involves at most j sites. Hence 3-uniformity fixes
+the next tensor as well: for traceless H_i,
+  ⟨H³⟩ = Σ_i tr(H_i³)/q.
+Exact on AME(6,5), which is 3-uniform. It fails on AME(4,3), which is only
+2-uniform. Each local term is the β = 2 cubic of section 1. For qubits it
+vanishes, so every 3-uniform qubit state has zero third moment.
+AME(2m,q) states are m-uniform, so agreement runs to order m.
+
+** 4.2 Code distance is an order of indistinguishability
+PROVED. In a code of distance d, V*H^jV is scalar for j < d. All codewords
+therefore give H the same first d−1 moments. For d ≥ 3 they have equal quantum
+Fisher information along a transversal path. The earliest tensor that can see
+the logical state has order d.
+
+In =transversal-leakage-cost= the spectral laws of logical 0 and 1 sit, after
+a shift, on interleaved grids and have equal moments through degree d−1.
+Their difference is a signed trade of strength d−1. The Clebsch sheets are a
+signed trade of strength two, separated first by a cubic. Three threads thus
+ask one question: what is the first moment tensor that separates two laws?
+| thread                      | agree through | first separated by   |
+|-----------------------------+---------------+----------------------|
+| Clebsch sheets              | degree 2      | cubic                |
+| codes of distance d         | degree d−1    | order d or later     |
+| k-uniform vs. product mixed | degree k      | order k+1 or later   |
+C1726 is a relative, not a row: near equal weights its Fisher eigenvalues have
+orders up to ε^{2(n−1)}.
+
+LEAD: the trade view suggests a common extremal problem, the least total
+variation or cost of a trade of given strength on a given grid. Check first
+whether the polynomial extremal constant κ_r in =transversal-leakage-cost=
+already is that answer by duality.
+
+** 4.3 Other quantum links
+- =local-circuit-traversal= and leakage paths against Fubini–Study length.
+  Speed limits bound length. Our results bound time outside a subspace. No
+  implication found in either direction. LEAD, low.
+- =ame-verification=: hypothesis testing under a constraint on the error
+  count. Possible link to Chernoff information, not examined.
+
+** 4.4 Citation watch
+=transversal-leakage-cost= and =transversal-survival= cite Liu and Zhou
+(arXiv:2111.06355), and =ame_lu= has an approximate Eastin–Knill reference.
+The first two do not cite the metrological proofs by Kubica and
+Demkowicz-Dobrzański (arXiv:2004.11893) or Zhou, Liu and Jiang
+(arXiv:2005.11918). Cards C1592 and C1593 mention at least one of these or
+covariant codes; their reasons were not checked. Likely citation questions,
+not pre-emptions.
+
+* 5. Changed ranking
+1. The α-geodesic proposition (section 2). Nearly free.
+2. A note on the law of the Amari–Chentsov tensor across β = 0, 1, 2
+   (section 1), absorbing sections 2.1 and 2.2 of the draft. Audit first.
+3. The trade extremal problem (section 4.2), starting with the duality check.
+4. The Funk Voronoi dictionary and unweighted constant.
+
+* 6. Mystery ledger
+- Settled: why the chordal law is uniform. It is the β = 1 point of a family.
+- Settled: why critical skewness values depend only on subset sizes. They are
+  the skewnesses of events, and projections replace events in matrix models.
+- Open: whether K3 arithmetic at β = 0, n = 6 has any analogue at β = 2.
+- Open: both five-dimensional models (β = 0, n = 6 and β = 1, n = 3) lie on
+  one A₅ pencil. No structural reason found beyond the shared representation.
+- Open: literature status of sections 1, 2 and 4.2.
