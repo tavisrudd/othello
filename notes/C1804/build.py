@@ -14,7 +14,13 @@ here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
 flags = sys.argv[2:]
 guide = None
-if flags == ['--cycle']:
+batch_preview = len(flags)==2 and flags[0]=='--batch'
+if batch_preview:
+    from batch_one.reader import Reader
+    alias = flags[1]
+    manuscript = network = guide = Reader(alias)
+    title, route = guide.title, guide.route
+elif flags == ['--cycle']:
     from cycle_pilot import cycle_manuscript as manuscript
     import cycle_network as network
     guide = network
@@ -131,7 +137,7 @@ data = json.dumps(dict(claims=claims, nodes=nodes, profile=profile,
                        plateCaptions=[text for text,_ in captions[1:]]), ensure_ascii=False).replace('</', r'<\/')
 template = (here/'reader.html').read_text()
 if guide:
-    assets = getattr(guide, 'ASSETS', guide.__name__)
+    assets = getattr(guide, 'ASSETS', None) or guide.__name__
     template = (here/f'{assets}.html').read_text() + '<section id="formal">' + template.split('<section id="formal">')[1]
     if '@chapters' in template:
         from html import escape
@@ -150,7 +156,8 @@ for asset in ('reader.js','reader.css'):
     if prefix and flags == ['--barrier']:
         prefix = (here/'barrier_saddles.js').read_bytes() + (here/'barrier.js').read_bytes() + prefix
     viewer = here/asset.replace('reader.', 'plate_viewer.')
-    (dest/asset).write_bytes(prefix + (here/asset).read_bytes() + b'\n' + viewer.read_bytes())
+    content = prefix + (here/asset).read_bytes() + b'\n' + viewer.read_bytes()
+    (dest/asset).write_bytes(content)
 # The document base is the portfolio root. Keep native open-in-new-tab
 # navigation pointed at the manuscript even before the reader JS runs.
 article = article.replace('<a href="#',f'<a data-ref href="{reading}#')

@@ -261,7 +261,13 @@ def article(alias):
 
     expected_math = [math(m) for m in MATH.finditer(EQ.sub(lambda m:r'\['+m[2]+r'\]',raw))]
     raw = EQ.sub(equation,raw)
-    raw = MATH.sub(lambda m:token(escape(math(m)),m.lastindex<=2),raw)
+    # The desk and the offline matcher both walk element children of the paper.
+    def expression(m):
+        value = escape(math(m))
+        if m.lastindex <= 2:
+            return token(value, True)
+        return token(f'<div class="expressions"><div>{value}</div></div>')
+    raw = MATH.sub(expression,raw)
     run = subprocess.run(['pandoc','--sandbox','-f','latex','-t','html','--mathjax',
                           '--wrap=none','--fail-if-warnings'], input=raw, text=True,
                          capture_output=True, timeout=20)
