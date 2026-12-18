@@ -1,0 +1,208 @@
+#+title: C1850 • Structural balance note • editorial brief
+#+date: 2026-12-18
+
+Status: PROPOSED. Approval by Tavis: PENDING. Tavis asked for this brief and a first
+draft. Tavis has not approved the audience, claims, scope or title below.
+
+- Proposed alias: =structural-balance-almost-every-start=
+- Owner: Tavis Rudd. Lane: conference-networks. Card: C1850.
+- Source revision: c3b530f34. Baseline PDF: none, this is a first draft.
+- Draft: [[file:draft/main.tex][main.tex]], [[file:draft/main.pdf][main.pdf]]. Private until the brief is approved.
+- Mathematics: [[file:../C1848/report.org][C1848 report]] section 2. Check: [[file:../C1848/referee.org][referee report]]. Priority: [[file:../C1848/literature.org][audit]].
+- Drafted by claude-opus-5-5, a sub-agent of session b4003d5d-bd49-46b1-a293-6e161ec67af0.
+
+* 1. Decisions for Tavis
+1. *Audience.* Recommended: control and network-systems readers first, in the class of
+   IEEE Transactions on Automatic Control, its Letters, and Systems & Control Letters.
+   Physics readers of social balance second. Section 3 gives the reasons.
+2. *Title.* The draft uses the first option in section 7.
+3. *Alias.* As above, or a shorter one.
+4. *Whether to write to the conjecture's authors* before or at release. Nothing has
+   been sent.
+5. *The triad statement and arXiv:1010.1814.* The draft states the correct
+   exceptional set for three individuals. It cites the supporting text of Marvel et al.
+   as an earlier analysis and does not say that their Theorem 1 differs. That theorem
+   assumes only that the three values are unequal. The start (1, −1, 2) is a
+   counterexample. The published supplement has not been opened, so the correction may
+   apply to the preprint only. Choose: tell the authors first, say it in the paper, or
+   leave it as it stands.
+6. *One sentence against a published hypothesis.* Section 4 of the draft says that the
+   2^{1−n} hypothesis recorded in the 2026 review fails for the capped model at n = 9.
+   This follows in one line from Kułakowski's published example. Keep or cut.
+7. *Search gap.* Google Scholar and MathSciNet were not searched. Someone with access
+   should check both before release. The draft says "to our knowledge" once.
+
+* 2. Mathematical identity
+- Object: X' = X² with the diagonal deleted, X symmetric, n ≥ 3.
+- Question: does almost every start reach structural balance?
+- Principal theorem: =thm:main=. Almost every start diverges in finite time and its
+  direction tends to a balanced state with equal magnitudes. The good set is open,
+  dense and of full measure.
+- Decisive idea: at every equilibrium the second variation splits as
+  (α−β)(|A|² − |B|²), with the mixed part cancelling. Its signs can be counted exactly.
+- Hardest inference: every traceless pair (A, B) really occurs. This needs the
+  surjectivity lemma, =lem:onto=.
+- Causal steps:
+  1. The direction X/|X| follows an analytic gradient flow on a sphere.
+  2. So every trajectory converges to one equilibrium.
+  3. Equilibria are blocks with two eigenvalues (known).
+  4. Each unbalanced one has an unstable direction, by the split form if connected
+     and by coupling two blocks if not.
+  5. Starts that converge to any of them are null, even when they form continua.
+  6. Undoing the time change gives divergence of X in finite time.
+- Example: three individuals, with Figure 1.
+- What to remember: deleting self-appraisals makes balance generic at every n, and
+  makes all final magnitudes equal.
+- Supporting results: the count table =thm:landscape=, and equal probability
+  =cor:equal=.
+- Exclusions: asymmetric appraisals (Conjecture 1(i) is untouched), incomplete graphs,
+  global rates, and the rule for which factions form. The draft lists the first and the
+  last as open questions.
+
+* 3. Readers
+*Primary: control and network systems.* The conjecture was posed in their journal. They
+know gradient flows, Łojasiewicz convergence and almost global convergence. They also
+know that unstable equilibria in a continuum can attract a set of positive measure, so
+the proof must say why that does not happen here.
+- They need: the exact model and normalization of the source, the conjecture located by
+  number, the hypotheses of the saddle theorem checked, and local rates.
+- Terms used: appraisal, pure-influence model, dissonance function, unstable direction.
+  "Morse index" does not appear. "Equal-norm tight frame" appears once, as a gloss.
+*Adjacent: physics of social balance* (Kułakowski, Strogatz). They need one bridge: what
+becomes of jammed states when ties are real numbers. Section 4 of the draft does this.
+
+Why not physics first: the theorem answers a question stated in control terms, and the
+proof is a convergence proof. A physics letter would lead with jammed states, which are
+a consequence. Why not optimization or frame theory: the saddle argument is standard
+there and the new content would look small.
+
+Unverified: fit with any particular journal. No venue guidelines were opened.
+
+* 4. Calibration
+All passages below were opened on 2026-12-18.
+| paper                                       | passage                                               | what it settled here                                                                             |
+|---------------------------------------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------|
+| Cisneros-Velarde et al., TAC 2021           | Sections 1, 3 to 6; postprint of the same             | vocabulary; unit Frobenius sphere; λ is minus their dissonance; "generic" as a density statement |
+| Markdahl, Thunberg, Gonçalves, TAC 2018     | Introduction, Section IV, Propositions 18 to 20       | "almost global" needs pointwise convergence plus instability; that warning is in the draft       |
+| Marvel, Kleinberg, Kleinberg, Strogatz 2011 | main text to "The three conditions"; supplement Thm 1 | open with the social question; state exceptional starts plainly                                  |
+| Marvel, Strogatz, Kleinberg 2009            | first three pages                                     | definition of jammed; the six-node example carries the idea for physics readers                  |
+| Traag, Van Dooren, De Leenheer 2013         | introduction and the paragraphs around Eq. (6)        | contrast models by their right-hand sides in one sentence each                                   |
+
+* 5. Placement and cuts
+| item                                        | place                    | reason                                                                |
+|---------------------------------------------+--------------------------+-----------------------------------------------------------------------|
+| almost-sure balance                         | Section 1, Theorem 1     | headline                                                              |
+| three individuals                           | Section 1, Figure 1      | the whole picture in one screen                                       |
+| count table, growth directions, local rates | Section 2                | mechanism, and the part of lasting use                                |
+| neutral directions = frame manifold         | Section 2, one paragraph | explains every zero eigenvalue; uses Dykema and Strawn Theorem 4.6(i) |
+| equal probability                           | Section 3, corollary     | short, and covers the source's own simulations                        |
+| conference-matrix jammed state              | Section 4                | kept: the best example of the table, and the bridge to physics        |
+| capped ties                                 | Section 4, one paragraph | kept: shows that normalization matters; credited to Kułakowski        |
+| model with self-appraisals                  | Section 1, one paragraph | kept as related work only                                             |
+
+Cut from the C1848 material:
+- the erratum to arXiv:1010.1814 (decision 5);
+- node rescaling and the conference cubic, which serve our other papers, not this reader;
+- simulated escape frequencies from the six-node state;
+- Hermitian and scale-symmetric ties, which are outlines only;
+- two-graphs in general: one family is enough;
+- independence of the limit and the starting potential: true but unused;
+- comparison of factions between the two models, which is numerical;
+- any remark on the proof of Lemma 5.4 in the source (section 8 below).
+
+Protected: =thm:main= with "open dense set of full Lebesgue measure"; the sentence that
+Conjecture 1(i) is not addressed; every credit in section 6.
+
+* 6. Attribution, claim by claim
+| claim in the draft                            | whose                                                           | source statement                               |
+|-----------------------------------------------+-----------------------------------------------------------------+------------------------------------------------|
+| balance as two factions                       | classical, cited through the source                             | Cisneros-Velarde et al., Definition 2.3        |
+| quadratic influence law                       | Kułakowski, Gawroński, Gronek                                   | Eq. (1)                                        |
+| flow without self-appraisals, normalized flow | Cisneros-Velarde et al.                                         | Definitions 3.1, 3.4; Theorems 3.3, 3.4        |
+| equilibrium classification and λ              | Cisneros-Velarde et al.                                         | Theorems 4.4, 4.5                              |
+| every trajectory converges to one equilibrium | Łojasiewicz; applied by Cisneros-Velarde et al.                 | their Theorem 5.2(i); Markdahl et al. Prop. 19 |
+| surjectivity lemma                            | Dykema and Strawn                                               | Lemma 4.2                                      |
+| manifold of connected frames                  | Dykema and Strawn                                               | Theorem 4.6(i)                                 |
+| counts, local rates                           | this note                                                       | C1848 2.2(b), (c)                              |
+| unstable direction at each unbalanced state   | this note; partial result in the source                         | their Lemma 5.4 covers potential at most 0     |
+| null set of starts reaching unstable points   | Lee et al.                                                      | arXiv:1710.07406v1, Theorem 2                  |
+| unstable continua can attract                 | Freeman, cited through Markdahl et al.                          | their Section IV and Proposition 18            |
+| almost-sure balance                           | this note; conjectured in the source                            | Conjecture 1(ii)                               |
+| equal probability                             | this note; sign-change symmetry is classical                    | used by Marvel et al. 2011 for their model     |
+| triad analysis                                | Kułakowski et al. and Marvel et al.; exact exceptional set here | Section 2; supplement Theorem 1                |
+| solution of X' = X²                           | Marvel et al. 2011                                              | Eqs. (4), (5), "The three conditions"          |
+| X' = XXᵀ balances generically                 | Traag et al.                                                    | abstract, paragraph after Eq. (6)              |
+| zero-energy jammed states                     | Marvel et al. 2009                                              | Paley construction                             |
+| those states are saddles here                 | this note                                                       | from the count table                           |
+| three cliques of three stay put when capped   | Kułakowski 2025                                                 | Sections 1, 3, 6; Eq. (2)                      |
+| 2^{1−n} hypothesis for the capped model       | Vaccario et al. 2026                                            | Section 4.2.3                                  |
+
+** Novelty ledger row
+This row is the only home of the claim. The draft quotes it once.
+- Claim: "To our knowledge the symmetric case of the conjecture had remained open."
+- Evidence: [[file:../C1848/literature.org][C1848 audit]], sections 1, 4, 5. OpenAlex returned 12 citing works, Crossref a count of
+  9, Semantic Scholar 13. All titles were screened. zbMATH was queried.
+- Not covered: Google Scholar, MathSciNet. The counts look low, so an indexing gap is
+  possible.
+- The draft makes no novelty claim for the counts or for equal probability.
+
+* 7. Titles
+1. Almost Every Symmetric Start Reaches Structural Balance (used)
+2. Structural Balance Without Self-Appraisals
+3. The Pure-Influence Model Balances from Almost Every Symmetric Start
+4. Unbalanced Networks Are Unstable: Convergence of the Pure-Influence Model
+
+* 8. Evidence and sources
+Every mathematical claim in the draft has a hand proof or a citation. No computation is
+used as evidence.
+- The refereed proof covers Theorems 1 and 2, the corollary and the six-node counts.
+- Not in the refereed text: the factored forms of the counts, the reading of the neutral
+  directions as the frame manifold, and the exact exceptional set at n = 3. The referee
+  raised the second as a likely identity. It is now checked against Dykema and Strawn
+  Theorem 4.6(i). These three need the next reviewer's eye.
+- Floating-point check, 2026-12-18, not archived: counts and λ matched for every k at
+  3 ≤ n ≤ 7, from a finite-difference Jacobian. Six triad starts behaved as stated.
+
+Lemma 5.4 of the source, for information. Its proof uses a trace over all zero-diagonal
+matrices. At potential 0 that trace is 0, and a positive eigenvalue might lie outside
+the symmetric sphere. The draft says only that its own proof needs a direction within
+the symmetric matrices.
+
+** Read depth
+None was read cover to cover. All are =partial= at the passages in sections 4 and 6.
+| source                  | version opened                                          |
+|-------------------------+---------------------------------------------------------|
+| Cisneros-Velarde et al. | arXiv v1 and accepted manuscript, shared cache          |
+| Dykema and Strawn       | arXiv v2, shared cache; journal data from zbMATH        |
+| Lee et al.              | arXiv v1, shared cache                                  |
+| Marvel et al. 2011      | arXiv v1 with supplement, shared cache                  |
+| Marvel et al. 2009      | arXiv v2, shared cache                                  |
+| Vaccario et al. 2026    | arXiv v1, shared cache                                  |
+| Kułakowski 2025         | publisher PDF; this upgrades the audit's secondary read |
+| Kułakowski et al. 2005  | arXiv v1                                                |
+| Traag et al. 2013       | arXiv v2                                                |
+| Markdahl et al. 2018    | arXiv v4                                                |
+Journal data for the others came from Crossref. The last four PDFs are not in the shared
+cache.
+
+** Not opened
+- Final typeset versions of both TAC papers, the PNAS paper and its supplement, the PRL
+  paper, the PLoS ONE paper and the 2005 journal paper. Each was read as a preprint or
+  accepted manuscript.
+- Łojasiewicz's original and Freeman (ACC 2013). Neither is in the bibliography. The
+  draft names Łojasiewicz and cites two papers that state the theorem. Freeman's point
+  is cited to Markdahl et al.
+- Absil, Mahony and Andrews (2005): download failed, not cited.
+
+* 9. Checklist record
+Draft stage, 2026-12-18. From =notes/editorial/checklist.md=.
+- [X] Alias, owner, revision, status and links recorded (top of this file).
+- [X] Primary community, adjacent reader and bridge chosen, as a proposal (section 3).
+- [X] Principal theorem, mechanism, steps, example and exclusions (section 2).
+- [X] Calibration against five papers (section 4).
+- [X] Results assigned; cuts and protected passages named (section 5).
+- [ ] Tavis's approval of the charter. PENDING.
+- [ ] Frozen review revision, fresh cold read, second pass against this brief. Not started.
+- [ ] Style-guide item-by-item check for a first release. Not started.
+- [ ] Export checks. Not applicable before approval.
+Visual companion: none planned.

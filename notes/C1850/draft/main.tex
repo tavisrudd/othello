@@ -1,0 +1,256 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,stix2,microtype,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titling}
+\setlength{\droptitle}{-26pt}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdflang={en},pdfsubject={Convergence to structural balance on signed networks}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2em}
+\title{Almost Every Symmetric Start\\Reaches Structural Balance}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the pure-influence model of structural balance, the appraisals within a group evolve by $\dot X=X^2$ with the diagonal deleted, so that nobody appraises themselves. We prove that from Lebesgue-almost every symmetric start the group ends as one friendly faction, or as two factions that are friendly inside and hostile to each other. This is the symmetric case of a conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo. The appraisals diverge in finite time and their magnitudes become equal. The reason is that every unbalanced equilibrium of the normalized gradient flow has an unstable direction. For each equilibrium with a connected network we also find the numbers of unstable, neutral and stable directions. If the random start has a density and its law does not change when one individual's appraisals all reverse sign, then each of the $2^{n-1}$ balanced states is reached with the same probability. The asymmetric case remains open.
+\end{abstract}
+
+\section{Does every group become balanced?}
+
+Let $x_{ij}$ record how individual $i$ regards individual $j$, positive for friendship and negative for hostility. The appraisals are \emph{balanced} when $x_{ij}x_{jk}x_{ki}>0$ for every triad. The group then forms either one friendly faction or two factions that are friendly inside and hostile to each other \cite[Definition~2.3]{CFPB}. How does a group get there?
+
+In the \emph{pure-influence model} of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo \cite{CFPB}, each appraisal responds to the opinions of third parties,
+\begin{equation}\label{eq:flow}
+ \dot x_{ij}=\sum_{k\ne i,j}x_{ik}x_{kj}\quad(i\ne j),
+ \qquad\text{that is,}\qquad \dot X=\off(X^2),
+\end{equation}
+where $\off$ deletes the diagonal. No individual has a self-appraisal, so $x_{ii}=0$ throughout. We study symmetric appraisals, $x_{ij}=x_{ji}$, among $n\ge3$ individuals. Let $\V$ be the space of real symmetric $n\times n$ matrices with zero diagonal, with inner product $\tr(XY)$ and norm $|X|$.
+
+Solutions of \eqref{eq:flow} can diverge in finite time, so what matters is the direction $X/|X|$. The balanced directions are
+\begin{equation}\label{eq:balanced}
+ Z_s=\frac{ss\T-I}{\sqrt{n(n-1)}},\qquad s\in\{-1,1\}^n .
+\end{equation}
+Since $Z_s=Z_{-s}$, there are $2^{n-1}$ of them. From simulations, Cisneros-Velarde et al.\ conjectured that every generic symmetric start tends to balance \cite[Conjecture~1(ii)]{CFPB}.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$. There is an open dense set of full Lebesgue measure in $\V$ such that every solution of \eqref{eq:flow} starting in it diverges at a finite time $T$, and
+\[
+ \frac{X(t)}{|X(t)|}\longrightarrow Z_s\qquad(t\to T)
+\]
+for some sign vector $s$. In particular $X(t)$ is balanced from some time before $T$ onwards, and the ratio of any two appraisal magnitudes tends to one.
+\end{theorem}
+
+The direction $X/|X|$ follows a gradient flow on a sphere. Each of its trajectories converges to an equilibrium, and for $n\ge4$ there are continua of unbalanced equilibria. We show that each of them has an unstable direction. The set of starts that converge to one of them is then null, even though the equilibria need not be isolated.
+
+To our knowledge the symmetric case of the conjecture had remained open. Its other part, Conjecture~1(i), concerns asymmetric starts in large groups. We do not address it.
+
+\paragraph{Three individuals.}
+For $n=3$ the whole picture can be drawn. Write $x,y,z$ for the three appraisals, so that $\dot x=yz$, $\dot y=zx$ and $\dot z=xy$. This triad was already analysed in \cite[Section~2]{KGG} and in the supporting text of \cite{MKKS}. The differences $x^2-y^2$ and $y^2-z^2$ are conserved. Suppose one appraisal is strictly the weakest in magnitude. The other two then stay away from zero and keep their signs for ever. The weakest ends with the sign of their product, which balances the triad. Convergence to balance fails exactly when the two weakest magnitudes are equal and $xyz\le0$. On the unit sphere this exceptional set consists of six arcs (Figure~\ref{fig:triad}).
+
+\begin{figure}[t]
+\centering
+\input{triad}
+\caption{The directions of $(x,y,z)$ for three individuals, in stereographic projection with the all-friendly state at the centre. Trajectories run to the four balanced states (solid discs). In the shaded regions the triad is unbalanced. The thick curves separate the basins. They join the four sources (circles, one of them at infinity) through the six saddles (squares), at which only one appraisal is nonzero.}
+\label{fig:triad}
+\end{figure}
+
+\paragraph{Earlier work.}
+Kułakowski, Gawroński and Gronek \cite{KGG} introduced the quadratic influence law. With self-appraisals included it reads $\dot X=X^2$, and Marvel, Kleinberg, Kleinberg and Strogatz \cite{MKKS} solved it exactly for symmetric starts. Its eigenvectors never move. When the largest eigenvalue is positive and simple, with an eigenvector $\omega$ that has no zero entry, the direction of $X$ tends to $\omega\omega\T/|\omega|^2$ and the signs of $\omega$ give the factions. The probability of balance tends to one as $n\to\infty$. At each fixed $n$, however, negative definite starts form an open set from which $X$ decays to zero. Deleting the diagonal removes this explicit solution, but also the exceptional open set. It also makes all the limiting magnitudes equal. Traag, Van Dooren and De Leenheer \cite{TVD} showed that another rule, $\dot X=XX\T$, leads generically to balance from asymmetric starts too.
+
+For the pure-influence model itself, Cisneros-Velarde et al.\ found all symmetric equilibria and proved that every trajectory of the normalized flow converges to one of them \cite[Theorems~4.4, 4.5 and 5.2(i)]{CFPB}. They proved convergence to balance when $X(0)$ has a single positive eigenvalue and no individual is isolated \cite[Theorem~5.2]{CFPB}. They also gave an instability result for equilibria at which the sum of $x_{ij}x_{jk}x_{ki}$ over triads is at most zero \cite[Lemma~5.4]{CFPB}. The proof below needs an unstable direction at every unbalanced equilibrium, within the symmetric matrices.
+
+\section{The equilibria and their unstable directions}\label{sec:landscape}
+
+Let $\Sph$ be the unit sphere in $\V$. Since $\dd\bigl(\tfrac13\tr X^3\bigr)(H)=\tr(X^2H)=\tr(\off(X^2)H)$ for $H\in\V$, the model \eqref{eq:flow} is the gradient flow of $\frac13\tr X^3$, and the corresponding flow on $\Sph$ is
+\begin{equation}\label{eq:sphere}
+ Z'=\off(Z^2)-\lambda(Z)Z,\qquad \lambda(Z)=\tr Z^3 .
+\end{equation}
+The function $\lambda$ increases along trajectories. Its negative is the dissonance function of \cite{CFPB}. Join $i$ to $j$ when $z_{ij}\ne0$, and call $Z$ \emph{connected} if the resulting graph is connected. In general $Z$ is, after a relabelling, a direct sum of connected blocks. An isolated individual is a $1\times1$ zero block.
+
+\begin{theorem}\label{thm:landscape}
+\begin{enumerate}
+\item[\textup{(a)}] Let $Z$ be a connected equilibrium of \eqref{eq:sphere} with $k$ positive eigenvalues. Then ${1\le k\le n-1}$, $\lambda(Z)=(n-2k)/\sqrt{nk(n-k)}$, and the linearization on the tangent space of\/ $\Sph$ has
+\begin{center}
+\begin{tabular}{lll}
+ unstable & neutral & stable directions\\
+ \midrule
+ $\frac12(k-1)(k+2)$ & $(k-1)(n-k-1)$ & $\frac12(n-k-1)(n-k+2)$
+\end{tabular}
+\end{center}
+\item[\textup{(b)}] The connected equilibria with $k=1$ are the balanced states \eqref{eq:balanced}. Each is a sink. Its rates are $-2/\sqrt{n(n-1)}$ with multiplicity $n-1$ and $-n/\sqrt{n(n-1)}$ with multiplicity $n(n-3)/2$.
+\item[\textup{(c)}] Every other equilibrium, connected or not, has an unstable direction.
+\end{enumerate}
+\end{theorem}
+
+The value of $\lambda$ is from \cite[Theorem~4.4]{CFPB}. At a balanced state the slow perturbations change how strongly each individual is tied to everyone, $H_{ij}=s_is_j(a_i+a_j)$ with $\sum a_i=0$. The fast ones leave these totals fixed.
+
+We first recall the shape of the equilibria \cite[Theorems~4.4 and 4.5]{CFPB}, with a short proof. If $Z\in\Sph$ is an equilibrium with $\lambda=\lambda(Z)$, then
+\begin{equation}\label{eq:equil}
+ Z^2-\lambda Z=D
+\end{equation}
+is diagonal. As a polynomial in $Z$, it commutes with $Z$. Hence $d_i=d_j$ whenever $z_{ij}\ne0$, and $D$ is a scalar $d$ on each block. On a nonzero block $d=\sum_j z_{ij}^2>0$, so the eigenvalues there are the two roots $\alpha>0>\beta$ of $t^2-\lambda t-d=0$. Both occur because the block has trace zero. Let $P$ be the orthogonal projection onto the $\alpha$-eigenspace of the block. Then
+\begin{equation}\label{eq:block}
+ Z=(\alpha-\beta)P+\beta I,\qquad \alpha+\beta=\lambda,
+\end{equation}
+on that block. In particular the diagonal of $P$ is constant. Different blocks may have different $\alpha,\beta$, but always the same sum $\lambda$.
+
+The counts in Theorem~\ref{thm:landscape}(a) depend on one fact about such projections. In the language of frames, it describes when an equal-norm tight frame is a regular point.
+
+\begin{lemma}[Dykema and Strawn {\cite[Lemma~4.2]{DS}}]\label{lem:onto}
+Let $P$ be an orthogonal projection on $\R^n$ and $Q=I-P$. Suppose that the graph joining $i$ to $j$ when $P_{ij}\ne0$ is connected. Then $M\mapsto\diag(M+M\T)$ maps $\{M:M=PMQ\}$ onto the vectors of sum zero.
+\end{lemma}
+\begin{proof}
+The image lies in the vectors of sum zero because $\tr(PMQ)=0$. The inner product of $t\in\R^n$ with $\diag(M+M\T)$ is $2\tr(\diag(t)M)$, so $t$ is orthogonal to the image exactly when $P\diag(t)Q=0$. Taking the transpose gives $Q\diag(t)P=0$ as well, and $\diag(t)$ commutes with $P$. Hence $t_i=t_j$ whenever $P_{ij}\ne0$, and $t$ is constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:landscape}]
+Let $Z$ be any equilibrium and let $H\in\V$ be tangent to $\Sph$ at $Z$, so $\tr(ZH)=0$. By \eqref{eq:equil},
+\[
+ \tr(Z^2H)=\lambda\tr(ZH)+\tr(DH)=0,
+\]
+since $H$ has zero diagonal. The derivative of $\lambda$ along $H$ is $3\tr(Z^2H)=0$, so the linearization of \eqref{eq:sphere} is
+\[
+ L(H)=\off(ZH+HZ)-\lambda H .
+\]
+It maps the tangent space to itself, because $\tr(ZL(H))=2\tr(Z^2H)-\lambda\tr(ZH)=0$. It is self-adjoint there, with quadratic form
+\begin{equation}\label{eq:q}
+ q(H)=\tr(HL(H))=2\tr(ZH^2)-\lambda|H|^2 .
+\end{equation}
+Its eigenvalues are therefore real, and by Sylvester's law of inertia we may count their signs from $q$ in any coordinates.
+
+\emph{Part} (a). Now $Z$ is a single block \eqref{eq:block}, and $P$ has rank $k$. Put $Q=I-P$ and split $H$ into $A=PHP$, $B=QHQ$, $M=PHQ$ and $M\T$. Then
+\[
+ |H|^2=|A|^2+|B|^2+2|M|^2,\qquad
+ \tr(ZH^2)=\alpha\bigl(|A|^2+|M|^2\bigr)+\beta\bigl(|B|^2+|M|^2\bigr),
+\]
+where $|M|^2=\tr(MM\T)$. As $\lambda=\alpha+\beta$, the terms in $M$ cancel in \eqref{eq:q}:
+\begin{equation}\label{eq:split}
+ q(H)=(\alpha-\beta)\bigl(|A|^2-|B|^2\bigr).
+\end{equation}
+The conditions $\tr H=0$ and $\tr(ZH)=0$ read $\tr A+\tr B=0$ and $\alpha\tr A+\beta\tr B=0$, so $\tr A=\tr B=0$.
+
+Conversely, every pair of traceless symmetric $A=PAP$ and $B=QBQ$ occurs. We need $M=PMQ$ with $\diag(M+M\T)=-\diag(A+B)$. The right side has sum zero. Off the diagonal $P_{ij}=z_{ij}/(\alpha-\beta)$, so the graph of $P$ is that of $Z$, and Lemma~\ref{lem:onto} supplies $M$.
+
+Thus $H\mapsto(A,B)$ maps the tangent space onto pairs of traceless symmetric forms on spaces of dimension $k$ and $n-k$. By \eqref{eq:split}, $q$ is positive on the first factor, negative on the second, and zero on the kernel. This gives $\frac12k(k+1)-1$ positive and $\frac12(n-k)(n-k+1)-1$ negative directions, which factor as stated. The kernel consists of the $M$ with $\diag(M+M\T)=0$ and has dimension $k(n-k)-(n-1)=(k-1)(n-k-1)$. Finally $k\alpha+(n-k)\beta=\tr Z=0$ and $k\alpha^2+(n-k)\beta^2=|Z|^2=1$ give $\alpha=\sqrt{(n-k)/(nk)}$ and $\beta=-\sqrt{k/(n(n-k))}$, whose sum is $\lambda$.
+
+\emph{Part} (b). If $k=1$, then $P=vv\T$ with $v_i^2$ constant, so $P=ss\T/n$ for a sign vector $s$ and $Z=Z_s$. Conversely, \eqref{eq:balanced} is an equilibrium of this form. For the rates, the substitution $H_{ij}\mapsto s_is_jH_{ij}$ reduces to $s=(1,\dots,1)$. Let $J$ be the all-ones matrix and $h_i=\sum_jH_{ij}$. Tangency means $\sum h_i=0$, and
+\[
+ \sqrt{n(n-1)}\,L(H)_{ij}=h_i+h_j-nH_{ij}\qquad(i\ne j).
+\]
+This is $-nH_{ij}$ when $h=0$. If $H_{ij}=a_i+a_j$ for $i\ne j$ with $\sum a_i=0$, then $h_i=(n-2)a_i$ and the right side is $-2H_{ij}$. The two families have dimensions $n(n-3)/2$ and $n-1$, which add up to $\dim\Sph$.
+
+\emph{Part} (c). If $Z$ is connected and unbalanced then $k\ge2$, and part (a) gives at least two unstable directions. Suppose $Z$ is not connected. Choose a nonzero block with roots $\alpha>0>\beta$ and a unit $\alpha$-eigenvector $u$ supported on it. Choose a second block, possibly an isolated individual. Let $\alpha'$ be its largest eigenvalue and $v$ a unit eigenvector. Since the block has trace zero, $\alpha'\ge0$. Put $H=uv\T+vu\T$. The supports of $u$ and $v$ are disjoint, so $H$ has zero diagonal. Also $\tr(ZH)=2u\T Zv=0$, $|H|^2=2$ and $H^2=uu\T+vv\T$. By \eqref{eq:q},
+\[
+ q(H)=2(\alpha+\alpha')-2\lambda=2(\alpha'-\beta)>0 .
+\]
+A self-adjoint map whose quadratic form is positive somewhere has a positive eigenvalue.
+\end{proof}
+
+The perturbation in part (c) couples two separate blocks along their leading eigenvectors. It covers the balanced faction with a few isolated bystanders, the case set apart in \cite[Corollary~4.7]{CFPB}.
+
+\paragraph{What the neutral directions mean.}
+Near a connected equilibrium with $k$ positive eigenvalues, the equilibrium set consists of the connected projections of rank $k$ with constant diagonal. It is a manifold of dimension $(k-1)(n-k-1)$ by \cite[Theorem~4.6(i)]{DS}. This equals the number of neutral directions, so near such an equilibrium every neutral direction is tangent to the equilibrium set. These manifolds can meet at disconnected equilibria. For $n=4$ and $k=2$ the projections with constant diagonal form a graph \cite[Theorem~5.3]{DS}.
+
+\section{Almost every start}\label{sec:almost}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{The flow on the sphere.} The function $\lambda$ is analytic and $\Sph$ is compact. By a theorem of Łojasiewicz every trajectory of \eqref{eq:sphere} converges to a single equilibrium. This is \cite[Theorem~5.2(i)]{CFPB}; see also \cite[Proposition~19]{MTG} for analytic gradient flows on manifolds.
+
+Let $g$ be the time-one map of \eqref{eq:sphere}. It is a diffeomorphism of the manifold $\Sph$, so it is a $C^1$ map and $\det Dg$ vanishes nowhere. These are the hypotheses of Theorem~2 of Lee et al.\ \cite{Lee}. It states that the set of points whose iterates under $g$ converge to a fixed point where $Dg$ has an eigenvalue of modulus greater than one is null. At an equilibrium $Dg=e^L$. By Theorem~\ref{thm:landscape}(c), $L$ has an eigenvalue $\mu>0$ at every unbalanced equilibrium, and $Dg$ has the eigenvalue $e^\mu>1$. If a trajectory converges to such an equilibrium, so do the iterates of $g$ along it. The starts of these trajectories form a null set. All other trajectories converge to one of the balanced states $Z_s$.
+
+Let $G\subset\Sph$ be the set of starts that converge to a balanced state. We have shown that it has full measure, so it is dense. It is open because the balanced states are sinks, by Theorem~\ref{thm:landscape}(b), and solutions depend continuously on their starts.
+
+\emph{Return to $X$.} Let $X(0)=r_0Z_0$ with $r_0>0$ and $Z_0\in G$. The cone of such $X(0)$ is open, dense and of full measure in $\V$. Let $Z(\tau)$ be the solution of \eqref{eq:sphere} from $Z_0$, defined for all $\tau\ge0$, and set
+\[
+ r(\tau)=r_0\exp\int_0^\tau\lambda(Z(\sigma))\,\dd\sigma,\qquad
+ t(\tau)=\int_0^\tau\frac{\dd\sigma}{r(\sigma)} .
+\]
+Then $X=rZ$ satisfies
+\[
+ \frac{\dd X}{\dd t}=r\,\frac{\dd}{\dd\tau}(rZ)=r^2\bigl(\lambda Z+Z'\bigr)=\off(X^2),
+\]
+so this is the solution of \eqref{eq:flow}, and it exists for $0\le t<T=t(\infty)$. Along it $\lambda(Z(\tau))$ tends to $(n-2)/\sqrt{n(n-1)}>0$. Hence $r$ grows at least exponentially in $\tau$ for large $\tau$, the integral defining $T$ converges, and $|X(t)|=r\to\infty$ as $t\to T$. The direction $X/|X|=Z$ tends to a balanced state $Z_s$. All off-diagonal entries of $Z_s$ have the same nonzero magnitude, which gives the last two claims.
+\end{proof}
+
+Both ingredients of the first step are needed when equilibria form continua. Markdahl, Thunberg and Gonçalves use the same combination for consensus on spheres and recall the reason. A set of exponentially unstable equilibria can attract a set of positive measure, but only if some trajectories fail to converge to a point \cite[Section~IV and Proposition~18]{MTG}.
+
+The \emph{switching} of $X$ by a diagonal matrix $D$ with entries $\pm1$ is $DXD$. It reverses all appraisals between the individuals with $D_{ii}=-1$ and the rest.
+
+\begin{corollary}\label{cor:equal}
+Suppose that the law of $X(0)$ has a density on $\V$ and is invariant under every switching. Then the limiting direction is each of the $2^{n-1}$ balanced states with probability exactly $2^{1-n}$.
+\end{corollary}
+\begin{proof}
+Since $\off((DXD)^2)=D\off(X^2)D$, switching maps solutions of \eqref{eq:flow} to solutions. It takes $Z_s$ to $Z_{Ds}$, so it permutes the balanced states transitively, and by invariance all have equal probability. The probabilities add up to one by Theorem~\ref{thm:main}.
+\end{proof}
+
+The hypothesis holds when the appraisals are independent, each with a density symmetric about zero. This includes the uniform starts simulated in \cite[Section~6]{CFPB}. Universal friendship then has probability $2^{1-n}$. For $2j<n$, the smaller faction has size $j$ with probability $\binom nj2^{1-n}$. For $2j=n$ the probability is half of this. Marvel et al.\ \cite{MKKS} used the same symmetry to find a binomial split in the model with self-appraisals. With uniform starts on the sphere, the corollary says that the $2^{n-1}$ basins have equal volume.
+
+\section{What happens to jammed states}\label{sec:jammed}
+
+On networks where each appraisal is only a sign, a group can get stuck. A sign pattern $S$ is \emph{jammed} if reversing any single sign never lowers the number of unbalanced triads \cite{MSK}. For a symmetric pattern with zero diagonal, $S_{ij}(S^2)_{ij}$ is the number of balanced minus unbalanced triads containing $\{i,j\}$. Jammed means that this number is never negative.
+
+Marvel, Strogatz and Kleinberg \cite{MSK} constructed jammed states from Paley graphs in which the number is always zero. The smallest has six individuals. Five of them form a ring of friendships and all other pairs are hostile. For all of these $\off(S^2)=0$, so $S^2=(n-1)I$. The direction $S/|S|$ is a connected equilibrium with $k=n/2$ and $\lambda=0$. By Theorem~\ref{thm:landscape} it has $(n-2)(n+4)/8$ unstable directions. The six-person state has five unstable, four neutral and five stable directions. No single reversal helps, but small simultaneous changes of several appraisals do.
+
+This escape depends on how the appraisals are kept bounded. A common alternative to normalization is a cap,
+\begin{equation}\label{eq:cap}
+ \dot x_{ij}=(1-x_{ij}^2)\sum_{k\ne i,j}x_{ik}x_{kj},
+\end{equation}
+which keeps every $x_{ij}$ in $[-1,1]$. Its linearization at a sign pattern $S$ is diagonal with entries $-2S_{ij}(S^2)_{ij}$. Any pattern with a positive number at every pair is therefore an attractor. Kułakowski \cite[Sections~3 and 6]{K25} points out that the pattern of three mutually hostile cliques of three friends is one. There the number is $7$ inside the cliques and $1$ between them. Thus for $n=9$ the capped model \eqref{eq:cap} carries an open set of starts to an unbalanced state, and neither Theorem~\ref{thm:main} nor Corollary~\ref{cor:equal} extends to it. A recent review \cite[Section~4.2.3]{V26} records the hypothesis that each balanced state has probability $2^{1-n}$ in the capped model as well. For nine individuals with uniform starts the probability is strictly smaller.
+
+\section{Open questions}
+
+Theorem~\ref{thm:main} rests on the gradient structure of \eqref{eq:flow} and on the classification of its equilibria. Both are available only for symmetric appraisals. Cisneros-Velarde et al.\ leave the classification of asymmetric equilibria open \cite[Section~4]{CFPB}. Their Conjecture~1(i) then asks: does almost every asymmetric start lead to balance when $n$ is large?
+
+For symmetric starts, which balanced state does a given $X(0)$ reach? With self-appraisals the leading eigenvector of $X(0)$ decides. With three individuals and no self-appraisals the two strongest appraisals decide. We know of no rule for larger groups. By Theorem~\ref{thm:main} the basins fill $\Sph$ up to a closed null set, which contains every unbalanced equilibrium. A description of that set for $n=4$, where the connected equilibria with $k=2$ already form curves, would be a first step.
+
+\input{disclosure}
+\begin{thebibliography}{99}\raggedright
+\bibitem{CFPB} P. Cisneros-Velarde, N. E. Friedkin, A. V. Proskurnikov and F. Bullo,
+Structural balance via gradient flows over signed graphs,
+\emph{IEEE Trans. Automat. Control} 66 (2021), \href{https://doi.org/10.1109/TAC.2020.3018435}{3169--3183}.
+Numbering follows \href{https://arxiv.org/abs/1909.11281v1}{arXiv:1909.11281v1}.
+\bibitem{DS} K. Dykema and N. Strawn, Manifold structure of spaces of spherical tight frames,
+\emph{Int. J. Pure Appl. Math.} 28 (2006), 217--256. Numbering follows
+\href{https://arxiv.org/abs/math/0307367v2}{arXiv:math/0307367v2}.
+\bibitem{KGG} K. Kułakowski, P. Gawroński and P. Gronek, The Heider balance: a continuous approach,
+\emph{Internat. J. Modern Phys. C} 16 (2005), \href{https://doi.org/10.1142/S012918310500742X}{707--716},
+\href{https://arxiv.org/abs/physics/0501073}{arXiv:physics/0501073}.
+\bibitem{K25} K. Kułakowski, Heider balance---a continuous dynamics,
+\emph{Entropy} 27 (2025), \href{https://doi.org/10.3390/e27080841}{841}.
+\bibitem{Lee} J. D. Lee, I. Panageas, G. Piliouras, M. Simchowitz, M. I. Jordan and B. Recht,
+First-order methods almost always avoid saddle points,
+\href{https://arxiv.org/abs/1710.07406v1}{arXiv:1710.07406v1} (2017).
+\bibitem{MTG} J. Markdahl, J. Thunberg and J. Gonçalves, Almost global consensus on the $n$-sphere,
+\emph{IEEE Trans. Automat. Control} 63 (2018), \href{https://doi.org/10.1109/TAC.2017.2752799}{1664--1675}.
+Numbering follows \href{https://arxiv.org/abs/1609.04885v4}{arXiv:1609.04885v4}.
+\bibitem{MKKS} S. A. Marvel, J. Kleinberg, R. D. Kleinberg and S. H. Strogatz,
+Continuous-time model of structural balance,
+\emph{Proc. Natl. Acad. Sci. USA} 108 (2011), \href{https://doi.org/10.1073/pnas.1013213108}{1771--1776},
+\href{https://arxiv.org/abs/1010.1814}{arXiv:1010.1814}.
+\bibitem{MSK} S. A. Marvel, S. H. Strogatz and J. M. Kleinberg, Energy landscape of social balance,
+\emph{Phys. Rev. Lett.} 103 (2009), \href{https://doi.org/10.1103/PhysRevLett.103.198701}{198701},
+\href{https://arxiv.org/abs/0906.2893}{arXiv:0906.2893}.
+\bibitem{TVD} V. A. Traag, P. Van Dooren and P. De Leenheer,
+Dynamical models explaining social balance and evolution of cooperation,
+\emph{PLoS ONE} 8 (2013), \href{https://doi.org/10.1371/journal.pone.0060063}{e60063},
+\href{https://arxiv.org/abs/1207.6588}{arXiv:1207.6588}.
+\bibitem{V26} G. Vaccario, P. J. Górski, G. Andres, M. S. Mariani and J. A. Hołyst,
+Structural balance in complex networks: from measurement to dynamics, emergence and implications,
+\href{https://arxiv.org/abs/2611.21963v1}{arXiv:2611.21963v1} (2026).
+\end{thebibliography}
+\end{document}
