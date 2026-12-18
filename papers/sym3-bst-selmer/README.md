@@ -1,5 +1,7 @@
 # Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25368541-blue.svg)](https://doi.org/10.5281/zenodo.25368541) · Originally published 2026-12-18 ([10.5281/zenodo.25368542](https://doi.org/10.5281/zenodo.25368542))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/sym3-bst-selmer/sym3_bst_selmer.pdf) · [TeX source](sym3_bst_selmer.tex) · [Verification script](verification/replay.sh)
@@ -46,7 +48,8 @@ AI-assisted material, and assumes responsibility for all content.
   author = {Rudd, Tavis},
   title  = {Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves},
   year   = {2026},
-  url    = {https://github.com/tavisrudd/sym3-bst-selmer},
+  doi    = {10.5281/zenodo.25368541},
+  url    = {https://doi.org/10.5281/zenodo.25368541},
 }
 ```
 

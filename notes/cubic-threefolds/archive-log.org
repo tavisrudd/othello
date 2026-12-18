@@ -229,6 +229,7 @@
 - [2026-12-16 Wed 18:31] [[file:../C1736/index.org][C1736]] — Verify affine inertia at all four fibres including characteristic seven
 - [2026-12-16 Wed 18:51] [[file:../C1758/index.org][C1758]] — Proved the conditional quadratic count. The progression rules out reverse collisions. Clean replay and 175-terminal audit passed.
 - [2026-12-16 Wed 19:26] [[file:../C1805/index.org][C1805]] — Sharpen the Fricke count and verify sym5-fano-family v0.13.0 locally
+- [2026-12-17 Thu 22:03] [[file:../C1332/index.org][C1332]] — Published standalone paper sym3-bst-selmer (DOI 10.5281/zenodo.25368541, v1 10.5281/zenodo.25368542): uniform odd-l line-field descent and exact rank-2 Z_5-Selmer bases + Sha[5^inf]=0 on three BST Sym^3 curves (39a4, N=312, N=2793) under Hilbert-class-field ERH (Bach c2=12)
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

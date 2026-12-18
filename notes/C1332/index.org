@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1332
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author research brief 2026-12-03 extending Paper B (papers/sym5-fano-selmer, v0.1.0, DOI 10.5281/zenodo.24802771); brief text recorded in the card.
 :CREATED_BY: opus-5.5-medium
@@ -21,6 +21,9 @@
   User: tavis
 - Card state NEXT → STARTED [2026-12-17 Thu 21:10]
   Note: Resuming C1332 under Dedekind/Hecke ERH: extending l=5 descent to Buhler-Schoen-Top Sym^3 rank-2 curves
+  User: tavis
+- Card state STARTED → DONE [2026-12-17 Thu 22:03]
+  Note: Published standalone paper sym3-bst-selmer (DOI 10.5281/zenodo.25368541, v1 10.5281/zenodo.25368542): uniform odd-l line-field descent and exact rank-2 Z_5-Selmer bases + Sha[5^inf]=0 on three BST Sym^3 curves (39a4, N=312, N=2793) under Hilbert-class-field ERH (Bach c2=12)
   User: tavis
 :END:
 #+title: C1332 — General descent theorem for Sym^(l-2) T_l(E)(-(l-3)/2)
@@ -56,10 +59,14 @@ First deliverable: a precise statement with hypotheses, a proof outline
 marking each step as reused from Paper B or new, and a test on one more case
 (another curve at l = 7, or l = 5 or 11) chosen as the smallest decisive check.
 
-* TODO Identify the local hypotheses for line-field descent
+* DONE Identify the local hypotheses for line-field descent
 :PROPERTIES:
 :ID: org:01a23e7c-30ea-742e-8ffa-d1a232ef7d70
 :ADDED: [2026-12-03 Thu 17:37]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 22:03] \\
+  User: tavis
 :END:
 
 Derive the uniform residual sequence and test the local descent on an additional curve or coefficient prime.
