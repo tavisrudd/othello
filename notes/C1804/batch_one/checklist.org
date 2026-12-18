@@ -1,5 +1,13 @@
 #+title: Reader batch review
 
+From the repository root, build an isolated preview and check rendering, notation,
+navigation targets and guide assets. Inspect the reported spelling coverage separately.
+
+#+begin_src sh
+work=$(mktemp -d)
+bash notes/C1804/batch_one/check_batch.sh "$work/preview"
+#+end_src
+
 * Manual checks for each paper
 :PROPERTIES:
 :ID: org:01a28689-54f0-75f7-bc29-381b497ac5b0

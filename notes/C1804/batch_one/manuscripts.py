@@ -222,7 +222,13 @@ def article(alias):
         n = idx[k]['number']
         if m[1]:
             text = text.replace(n, f'<a href="#{k}">{n}</a>')
-        return token(f'<div class="written" id="proof-{k}" data-for="{k}"><h4>{text}</h4>')
+        # The second bound has an equation-labelled proof. Keep its own
+        # notation scope while exposing both parts from the theorem.
+        owner, part = k, ''
+        if alias == LOSS and k in ('thm:width', 'eq:paired'):
+            owner = 'thm:width'
+            part = ' data-part="1"' if k == owner else ' data-part="2"'
+        return token(f'<div class="written" id="proof-{k}" data-for="{owner}"{part}><h4>{text}</h4>')
 
     def floating(m):
         kind, content, caption, k = m.groups()
@@ -249,6 +255,9 @@ def article(alias):
     for k, content in BIB.findall(full):
         raw += token(f'<li id="bib-{k}">') + content + token('</li>')
     raw += token('</ol>')
+    if alias == COST:
+        # Pandoc otherwise prints the booktabs rule range inside the table.
+        raw = raw.replace(r'\cmidrule(l){2-4}', '')
     raw = HEAD.sub(heading, raw)
     raw = BEGIN.sub(statement, raw)
     raw = re.sub(r'\\end\{(?:theorem|lemma|proposition|corollary|remark)\}',lambda _: token('</div>'), raw)
