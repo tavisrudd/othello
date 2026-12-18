@@ -1,0 +1,572 @@
+#+title: C1839 | Draft plates for the recast guide
+#+date: 2026-12-18
+
+* Status
+
+Complete drafts of plates 01, 03, 04, 09, 11, 12, 13 and 14, and of a new
+closing drawing that Tavis asked for on 18 December. Nothing here has been
+compiled or rendered, as the drafting brief requires, so the new figures
+need a first visual pass at integration.
+
+On Tavis's instruction the Selmer and Griffiths papers were not opened.
+Plates 11 to 14 rest on the drafting brief, the plate plan, and the current
+guide with its appendix. Sentences to compare with a paper carry a =CHECK=
+comment in the TeX and are collected under "Checks before integration".
+
+Argument labels are given beside each panel and are not in the TeX. The
+current guide prints none, and its brief records that evidence badges were
+removed, while the design guide asks for them.
+
+* Corrections to the plan and the drafting brief
+
+1. Plate 03. Kayles removes a point and its neighbours. The graph on which
+   the cap game becomes Node Kayles therefore joins two legal points that
+   *clash*, meaning that they cannot both be played. The plan joins the
+   points that can both be played, which is the complementary graph. The
+   draft uses clashes, so plates 01 and 03 share one rule.
+2. Plate 01. The zeros at 14 and 34 do not recur. The recurring zeros are
+   4, 8, 20, 24 and 28 modulo 34. The five exceptional indices in the brief
+   (14, 16, 31, 34, 51) are right, counting n as exceptional when its value
+   differs from the value at n+34.
+3. Plate 13. Three tests at fixed primes cannot give density one by
+   themselves. About 29 per cent of residue choices pass at least one. The
+   draft separates the tests from the density theorem.
+4. Plate 13. The guide's own curve 176c2 has a_23 = 3, so it passes the
+   first test. The reader counts points on the curve they already know.
+   Its other two values are a_47 = 0 and a_53 = −6, which both miss.
+
+* Plate 01 · The base case of the game
+
+- Running title: =THE BASE CASE=
+- Labels: left /visual proof/, right /local argument/ (the value table is
+  the computed input)
+
+#+begin_src latex
+\plate{1}{THE BASE CASE}{Kayles on a path}
+{Take turns choosing a vertex. It disappears along with its neighbours. If you can't move, you lose.}
+\begin{panel}
+\sub{Open in the middle, then copy}
+\begin{fig}
+\draw[secondary] (3.4,4.6)--(10.6,4.6);
+\foreach \i in {1,...,5}{\ringat{1.6+1.8*\i}{4.6}\node at (1.6+1.8*\i,5.1){$\i$};}
+\node[anchor=west] at (.2,4.6){start};
+\node[anchor=west] at (.2,2.9){I take 3};
+\dotat{7}{2.9}\crossat{5.2}{2.9}\crossat{8.8}{2.9}\ringat{3.4}{2.9}\ringat{10.6}{2.9}
+\draw[other,<->] (3.6,2.65) .. controls (5.2,1.95) and (8.8,1.95) .. (10.4,2.65);
+\node[gold] at (7,1.75){mirror};
+\node[anchor=west] at (.2,.8){you, then I};
+\dotat{3.4}{.8}\dotat{10.6}{.8}\dotat{7}{.8}\crossat{5.2}{.8}\crossat{8.8}{.8}
+\node at (3.4,.25){you};\node at (10.6,.25){I};
+\end{fig}
+The middle move cuts an odd path into two equal halves that no longer touch. Whatever you take in one half, I take its mirror image in the other. I always have a reply, so you run out first.
+\gap
+An even path has no middle vertex. Try four. Whichever vertex you open with, exactly one more move remains, so this time the opener loses. What happens on longer even paths?
+\end{panel}\hfill
+\begin{panel}
+\sub{A finite check that covers every length}
+\begin{fig}
+\foreach \r/\lab in {0/{lengths 0 to 33},1/{34 to 67},2/{68 to 101, and every later row}}{
+\node[secondary,anchor=west] at (.3,4.95-1.7*\r){\lab};}
+\foreach \v [count=\j from 0] in {0,1,1,2,0,3,1,1,0,3,3,2,2,4,0,5,2,2,3,3,0,1,1,3,0,2,1,1,0,4,5,2,7,4}{\node at (.48+.335*\j,4.35){$\v$};}
+\foreach \v [count=\j from 0] in {0,1,1,2,0,3,1,1,0,3,3,2,2,4,4,5,5,2,3,3,0,1,1,3,0,2,1,1,0,4,5,3,7,4}{\node at (.48+.335*\j,2.65){$\v$};}
+\foreach \v [count=\j from 0] in {8,1,1,2,0,3,1,1,0,3,3,2,2,4,4,5,5,9,3,3,0,1,1,3,0,2,1,1,0,4,5,3,7,4}{\node at (.48+.335*\j,.95){$\v$};}
+\foreach \j/\y in {14/4.35,16/4.35,31/4.35,0/2.65,17/2.65}{
+\draw[highlight] (.48+.335*\j-.155,\y-.26) rectangle (.48+.335*\j+.155,\y+.26);}
+\end{fig}
+Give a finished game the value 0. Any other position gets the smallest number missing from the values you can move to. The values of separate paths combine by binary addition without carrying. The player to move loses exactly at 0.
+\gap
+Compare each value with the one below it. Only the five boxes disagree, the last at length 51. We check lengths 52 to 140 against the lengths 34 further on. Beyond that a move takes at most three vertices, so one remaining piece is long enough to shorten by 34 without changing its value. The two lengths have the same moves and the same value. This is the period theorem of Guy and Smith, 1956.
+\end{panel}
+\takeaway{A pattern became a theorem because we could say why it must continue. We wanted the same for the cap game.}
+#+end_src
+
+Arithmetic behind the last step. For n ≥ 141 a move on length n+34 leaves
+at least n+31 ≥ 172 vertices in two pieces. The longer has at least 86,
+which is 52+34, so it can be shortened. A move on length n leaves a piece
+of at least 69 ≥ 52, which can be lengthened. Induction on n finishes.
+
+* Plate 03 · The residual game is Node Kayles
+
+- Running title: =THE RESIDUAL GAME=
+- Labels: left /exact example/, right /exact example/
+
+#+begin_src latex
+\plate{3}{THE RESIDUAL GAME}{Late in the game, Kayles comes back}
+{Join two legal points when they clash, meaning that playing one blocks the other. A move removes a point and everything joined to it.}
+\begin{panel}
+\sub{Eight points leave a path of four}
+\begin{fig}
+\foreach \i in {0,...,12}{
+\draw[secondary!25] (.8+.37*\i,.5)--(.8+.37*\i,4.94) (.8,.5+.37*\i)--(5.24,.5+.37*\i);}
+\draw[highlight] (3.02,1.98)--(3.02,1.61)--(3.76,1.61)--(3.76,1.24);
+\foreach \x/\y in {0/0,1/1,7/11,10/8,11/10,12/9}{\dotat{.8+.37*\x}{.5+.37*\y}}
+\foreach \x/\y in {6/4,6/3,8/3,8/2}{\ringat{.8+.37*\x}{.5+.37*\y}}
+\node at (9.1,4.7){size 13};
+\draw[highlight] (6.6,2.9)--(11.4,2.9);
+\foreach \x/\lab in {6.6/{(6,4)},8.2/{(6,3)},9.8/{(8,3)},11.4/{(8,2)}}{\ringat{\x}{2.9}\node at (\x,2.35){$\lab$};}
+\node[secondary] at (7.4,3.25){column};\node[secondary] at (9,3.25){row};\node[secondary] at (10.6,3.25){column};
+\node at (9.1,1.2){the path of four};
+\end{fig}
+The horizontal and vertical points at infinity have been played too. Only four legal points remain. Neighbours on the staircase share a row or a column. No other two clash.
+\gap
+It's my move. On plate 1 you saw that whoever opens on four loses, so I've lost here too.
+\gap
+In general this works once no empty line holds three legal points that can be played in pairs. Every clash then comes from a point already played. On arbitrary graphs Kayles is PSPACE-complete (Schaefer, 1978), so we have no reason to expect a general rule. Cap positions might still be special.
+\end{panel}\hfill
+\begin{panel}
+\sub{One line of three reverses the winner}
+\begin{fig}
+\node at (6,5){size 23 \qquad $y=3x+12$};
+\draw[highlight,dashed] (1.2,4.1)--(10.8,4.1);
+\foreach \x/\lab in {2.6/{(7,10)},6/{(12,2)},9.4/{(13,5)}}{\ringat{\x}{4.1}\node at (\x,3.55){$\lab$};}
+\draw[secondary!40] (.3,2.95)--(11.7,2.95);
+\node[anchor=west] at (.3,2.1){Kayles};
+\node[anchor=west] at (.3,.9){cap game};
+\foreach \y in {2.1,.9}{\node at (4.2,\y){$(12,2)$};\draw[solidline,->] (5.05,\y)--(5.95,\y);\node at (6.8,\y){$(7,10)$};}
+\draw[solidline,->] (7.65,2.1)--(8.55,2.1);\node at (9.4,2.1){$(13,5)$};
+\draw[secondary] (7.65,.9)--(8.45,.9);\crossat{8.62}{.9}\node[red] at (10,.9){$(13,5)$ blocked};
+\node[secondary] at (4.2,.3){I};\node[secondary] at (6.8,.3){you};\node[secondary] at (9.6,.3){I};
+\end{fig}
+Here twelve points have been played and eleven are legal. I'm to move. Suppose I choose $(12,2)$. Just two legal points survive, and they don't clash.
+\gap
+In Kayles we take both and I finish. In the cap game, put the three points into $y=3x+12$ modulo 23. They share a line. You take either survivor and the line blocks the other.
+\gap
+A computer checked every continuation. In the cap game all eleven of my moves lose. In Kayles on the clash graph $(12,2)$ wins, and it's the only move that does.
+\end{panel}
+\takeaway{Lines of three are exactly what Kayles misses. Could a short rule take them into account?}
+#+end_src
+
+Data for integration. Size 13: affine points (0,0), (1,1), (7,11), (10,8),
+(11,10), (12,9). A separate projective determinant check gives these four
+legal points, these three clashes and a loss for the mover. Size 23: the
+ten affine points and eleven legal cells in the drafting brief, recomputed
+with =notes/C1838/game.py=.
+
+* Plate 04 · Small boards suggest a law
+
+- Running title: =SMALL BOARDS=
+- Labels: left /visual proof/, right /numerical evidence/
+
+#+begin_src latex
+\plate{4}{SMALL BOARDS}{Small boards suggest a law}
+{You won at sizes 3, 5, 7, 11, 13 and 17. We looked for a rule that would tell you how.}
+\begin{panel}
+\sub{At size 5 you win whatever you do}
+\begin{fig}
+\foreach \i in {0,...,4}{
+\draw[secondary!30] (1+.95*\i,.75)--(1+.95*\i,4.55) (1,.75+.95*\i)--(4.8,.75+.95*\i);
+\node[secondary] at (1+.95*\i,.3){$\i$};\node[secondary] at (.5,.75+.95*\i){$\i$};}
+\draw[solidline] (2.9,3.6)--(3.85,4.55);
+\draw[solidline] (3.85,2.65)--(4.8,3.6);
+\draw[other] (2.9,4.55) .. controls (4.15,4.35) and (4.6,3.9) .. (4.8,2.65);
+\dotat{1}{.75}\dotat{1.95}{1.7}
+\foreach \x/\y in {2/3,3/4,2/4,4/2,3/2,4/3}{\ringat{1+.95*\x}{.75+.95*\y}}
+\node at (8.8,4.2){$(2,3)\longleftrightarrow(3,4)$};
+\node at (8.8,3.2){$(2,4)\longleftrightarrow(4,2)$};
+\node at (8.8,2.2){$(3,2)\longleftrightarrow(4,3)$};
+\node[secondary] at (8.8,1.1){move 5 leaves only its partner};
+\end{fig}
+Four moves make a frame, including the two points at infinity. Six legal points remain. Let me play $(2,3)$. It closes its row and column. Its line to $(3,2)$ passes through $(0,0)$, and its line to $(4,2)$ passes through $(1,1)$. Only $(3,4)$ is left.
+\gap
+The other two pairs behave the same way. Every game ends on move six, so you can't lose. At size 7 every game ends on move six or eight. You can't lose there either.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try 33,762 rules on five boards}
+\begin{fig}
+\node[secondary,anchor=east] at (1.3,5.1){size};
+\node[secondary,anchor=west] at (1.7,5.1){rules that always win};
+\foreach \y/\q/\n/\w in {4.4/5/{33,762}/7.5,3.45/7/{33,762}/7.5,2.5/11/{9,416}/2.092,1.55/13/{2,162}/.480,.6/17/{0}/0}{
+\node[anchor=east] at (1.3,\y){$\q$};
+\fill[blue] (1.7,\y-.17) rectangle (1.7+\w,\y+.17);
+\node[anchor=west] at (1.85+\w,\y){\n};}
+\draw[secondary] (1.7,.25)--(1.7,4.75);
+\end{fig}
+We chose 17 counts that don't depend on coordinates, such as the number of legal points you leave me. A rule sorts your replies by one, two or three of them, each in either direction. That gives $34+34\cdot32+34\cdot32\cdot30=33{,}762$ rules. A rule passes only if every way of breaking ties wins.
+\gap
+At size 11 it's enough to leave the fewest legal points. At 17 a separate computation says that you still win, but none of these rules shows you how. Other counts and longer rules remain untested.
+\end{panel}
+\takeaway{The perfect scores at 5 and 7 told us nothing about the rules. How much had the small boards told us about the game?}
+#+end_src
+
+The size-7 statement is an exhaustive enumeration of complete arcs through
+the standard frame. Only sizes 6 and 8 occur. The size-17 sweep rests on
+the C1838 Rust kernel alone. Plate 04 follows plate 02, so size 3 is known
+to the reader.
+
+* Plate 09 · The field changes
+
+- Running title: =THE FIELD CHANGES=
+- Labels: left /exact example/, right /local argument/
+- Figures: copy both unchanged from plate 6 of the current =guide.tex=.
+
+#+begin_src latex
+\plate{9}{THE FIELD CHANGES}{The same opening has opposite winners}
+{Start with the pentads on plate 5. In the chart $Z=1$ play $(2,2/7)$ at size 29 and $(2,2/14)$ at size 31. Now try the same ten moves on both boards.}
+\begin{panel}
+\sub{Play these moves modulo 29 and 31}
+% FIGURE: current plate 6, left panel, unchanged
+You've won on move 16 at size 29. At size 31 I still have four moves, $(6,19),(11,21),(16,14),(17,19)$. Each ends play.
+\gap
+Look back at the first six points. On both boards they have the same sixty symmetries. Yet from there none of my 480 seventh moves wins at 29, while all 572 win at 31. The symmetry gave us no warning.
+\gap
+Both players finish as well as they can in the play shown. The computer proofs check all the other replies.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow one line that closes}
+% FIGURE: current plate 6, right panel, unchanged
+Both boards use the same line and the same integers. Since $319=11\cdot29$, the line passes through my candidate at 29 and blocks it. Modulo 31 the remainder is 9, and the line misses. Checking all $\binom{16}{2}=120$ lines through two played points shows that $(6,19)$ is legal.
+\gap
+That's one line in one game. The winner depends on which lines close in every possible game, and here that differs between the boards.
+\gap
+The pentad led us to the counterexample at 31. It also exists at 29, where you win. It told us where to look. It didn't tell us who would win.
+\end{panel}
+\takeaway{Both boards have the pentad, and only one has my win. Can a symmetry ever settle a board by itself?}
+#+end_src
+
+* Plate 11 · The rank prediction
+
+- Running title: =THE RANK PREDICTION=
+- Labels: left /from the paper/, right /from the paper/
+- Figures: copy both unchanged from plate 8 of the current =guide.tex=.
+
+#+begin_src latex
+\plate{11}{THE RANK PREDICTION}{Two independent classes, and perhaps a third}
+{Fix the elliptic curve $E\colon y^2=x^3-x^2-77x+289$ over $\mathbf Q$, labelled 176c2. We study its symmetric fifth power.}
+\begin{panel}
+\sub{A double zero at the centre}
+% FIGURE: current plate 8, left panel, unchanged
+This time a conjecture tells us what pattern to expect. Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The completed function is symmetric about $s=3$, so its order of vanishing there is even. The paper proves that it vanishes and that $L''(3)$ lies between $40.146611$ and $40.146971$. The order is exactly two.
+\gap
+Bloch and Kato predict that this order equals a dimension in \wiki{Galois_cohomology}{Galois cohomology}, whichever prime $\ell$ we use for coefficients. So we expect two every time.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count independent global classes}
+% FIGURE: current plate 8, right panel, unchanged
+The \wiki{Tate_module}{Tate module} $T_\ell E$ packages the $\ell$-power torsion points. Put $V_\ell=\mathrm{Sym}^5(T_\ell E\otimes\mathbf Q_\ell)(-2)$. The dimension in question is that of $H^1_f(\mathbf Q,V_\ell)$, whose classes pass a local test at every place.
+\gap
+Two cycles built from lines on cubic threefolds give two independent classes. At $\ell=7$ they fill the space. At 29 they are still independent, but to rule out a third we need an input that we don't have.
+\gap
+We'd been stuck like this in the game. We got out by looking for target positions instead of trying one move after another. So let's keep the curve and the cycles, and ask something else about them.
+\gap
+\href{https://tavisrudd.github.io/math-papers-summary/paper/fano-surfaces-of-cubic-threefolds-and-a-rank-two-selmer-group-for-the-symmetric-fifth-power-of-an-elliptic-curve/}{\textcolor{blue}{Tavis Rudd, \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve}.}}
+\end{panel}
+\takeaway{At 7 the dimension is two. At 29 it's at least two. What else can one of these cycles tell us?}
+#+end_src
+
+* Plate 12 · Carry the cycle up the tower
+
+- Running title: =THE TOWER=
+- Labels: left /visual proof/ (of the count), right /from the paper/, with
+  its figure captioned /illustration/
+
+#+begin_src latex
+\plate{12}{THE TOWER}{One cycle gives new classes at every depth}
+{Divide $E$ by a subgroup of order three to get a new curve. Repeat without turning back. Follow the red chain outwards.}
+\begin{panel}
+\sub{Count the curves at each depth}
+\begin{fig}
+\begin{scope}[shift={(3.1,2.7)}]
+\foreach \a in {0,...,3}{
+\draw[blue,line width=.9pt] (0,0)--(45+90*\a:.85);
+\foreach \b in {-1,0,1}{
+\draw[blue,line width=.7pt] (45+90*\a:.85)--(45+90*\a+30*\b:1.65);
+\foreach \c in {-1,0,1}{
+\draw[blue!70,line width=.5pt] (45+90*\a+30*\b:1.65)--(45+90*\a+30*\b+10*\c:2.4);
+\fill[blue] (45+90*\a+30*\b+10*\c:2.4) circle(1.5pt);}
+\fill[blue] (45+90*\a+30*\b:1.65) circle(2pt);}
+\fill[blue] (45+90*\a:.85) circle(2.5pt);}
+\draw[red,line width=1.6pt] (0,0)--(45:.85)--(75:1.65)--(65:2.4);
+\foreach \p in {(45:.85),(75:1.65),(65:2.4)}{\draw[red,fill=white,line width=1.1pt] \p circle(2.6pt);}
+\fill[ink] (0,0) circle(3pt);\node[fill=white,inner sep=1pt] at (0,-.36){$E$};
+\end{scope}
+\node[secondary] at (7.6,4.7){depth};\node[secondary] at (10,4.7){curves};
+\foreach \y/\d/\n in {3.9/1/{4},3.1/2/{4\cdot3=12},2.3/3/{4\cdot3^2=36},1.1/n/{4\cdot3^{n-1}}}{
+\node at (7.6,\y){$\d$};\node at (10,\y){$\n$};}
+\end{fig}
+The points of order dividing three form a plane over $\F_3$. A subgroup of order three is a line through the origin, and there are $(9-1)/2=4$. Each gives a curve joined to $E$ by a 3-isogeny.
+\gap
+Every new curve also has four such subgroups. One leads back. The other three go on, so each new ring is three times as large.
+\gap
+Since $E$ is defined over $\mathbf Q$, Galois conjugation permutes the curves in each ring.
+\end{panel}\hfill
+\begin{panel}
+\sub{Every depth adds something new}
+\begin{fig}
+\foreach \n/\y in {1/4.5,2/3.5,3/2.5,4/1.5}{
+\node[anchor=east] at (2.4,\y){depth $\n$};
+\foreach \k in {1,...,\n}{
+\ifnum\k<\n\draw[blue,fill=blue!8] (1.3+1.5*\k,\y-.3) rectangle (2.6+1.5*\k,\y+.3);
+\else\draw[highlight,fill=red!8] (1.3+1.5*\k,\y-.3) rectangle (2.6+1.5*\k,\y+.3);\fi
+\node at (1.95+1.5*\k,\y){$\k$};}}
+\node at (1.9,.65){$\vdots$};
+\node[red,anchor=west] at (9.1,1.5){new piece};
+\node[secondary] at (6.6,.45){Box sizes carry no information.};
+\end{fig}
+% CHECK transport direction, hypotheses and the exact independence statement
+Carry one of our Fano-surface cycles along a chain and collect its Galois conjugates. Record the result in the \wiki{Griffiths_group}{Griffiths group}, which consists of cycles that vanish in cohomology, modulo algebraic equivalence.
+\gap
+The papers prove that each depth contributes a piece independent of all the earlier ones. A first argument reached some depths. Under its hypotheses, a later one reaches them all. No finite number of these independent pieces exhausts the group.
+\gap
+\href{https://tavisrudd.github.io/math-papers-summary/paper/induced-galois-representations-in-the-symmetric-fifth-griffiths-group-of-an-elliptic-curve/}{\textcolor{blue}{\emph{Induced Galois Representations}}} and \href{https://tavisrudd.github.io/math-papers-summary/paper/all-depth-griffiths-classes-and-selmer-growth-in-a-symmetric-fifth-power/}{\textcolor{blue}{\emph{All-Depth Griffiths Classes}}}.
+\end{panel}
+\takeaway{This pattern has an argument behind it, as Kayles on a path did. Does it depend on our choice of curve?}
+#+end_src
+
+* Plate 13 · Almost every curve
+
+- Running title: =ALMOST EVERY CURVE=
+- Labels: left /exact example/, right /from the paper/
+
+#+begin_src latex
+\plate{13}{ALMOST EVERY CURVE}{Test a curve by counting points}
+{Take our curve $y^2=x^3-x^2-77x+289$ modulo 23. For each $x$, ask whether the right side is a square.}
+\begin{panel}
+\sub{Count the points modulo 23}
+\begin{fig}
+\foreach \v/\n [count=\j from 0] in {13/2,5/0,1/2,7/0,6/2,4/2,7/0,21/0,6/2,14/0,5/0,8/2,6/2,5/0,11/0,7/0,22/0,16/2,18/2,11/0,1/2,17/0,19/0}{
+\node[secondary] at (.55+.5*\j,4.75){$\j$};
+\node at (.55+.5*\j,4.05){$\v$};
+\ifnum\n=2\dotat{.55+.5*\j}{3.5}\dotat{.55+.5*\j}{3.2}\else\crossat{.55+.5*\j}{3.35}\fi}
+\draw[secondary!40] (.3,4.4)--(11.8,4.4);
+\node[secondary,anchor=west] at (.3,5.2){$x$, then the right side, then the points};
+\node at (6,2.45){squares: $1,2,3,4,6,8,9,12,13,16,18$};
+\node at (6,1.5){$10\cdot2+1=21$ points};
+\node[blue] at (6,.6){$a_{23}=23+1-21=3$};
+\end{fig}
+Try $x=2$. The right side is $8-4-154+289=139$, which is 1 modulo 23. It has square roots 1 and 22, so we get two points. Ten columns work this way. Add the point at infinity.
+\gap
+The number $a_p$ measures how far the count falls from $p+1$. The curve stays smooth modulo 23, so this is a case of good reduction. Now you can do the same for your own curve.
+\end{panel}\hfill
+\begin{panel}
+\sub{One hit is enough}
+\begin{fig}
+\foreach \y/\p/\h/\t in {4.4/23/9/3,2.8/47/13/6,1.2/53/14/12}{
+\node[anchor=west] at (.2,\y){$p=\p$};
+\draw[secondary] (6.4-.32*\h,\y)--(6.4+.32*\h,\y);
+\foreach \a in {-\h,...,\h}{\draw[secondary] (6.4+.32*\a,\y-.08)--(6.4+.32*\a,\y+.08);}
+\ringat{6.4-.32*\t}{\y}\ringat{6.4+.32*\t}{\y}
+\node[red] at (6.4-.32*\t,\y+.45){$-\t$};\node[red] at (6.4+.32*\t,\y+.45){$+\t$};}
+\foreach \x/\y in {7.36/4.4,6.4/2.8,4.48/1.2}{\fill[blue] (\x,\y) circle(2.2pt);}
+\node[blue] at (7.36,3.95){ours};\node[blue] at (6.4,2.35){ours};\node[blue] at (4.48,.75){ours};
+\end{fig}
+% CHECK criterion statement, the conclusion it forces, and the ordering used for density
+The ticks show every $a_p$ the Hasse bound allows. Suppose a curve over $\mathbf Q$ has good reduction at one of these primes and lands on a red ring. Then the tower gives infinitely many independent classes. Ours hits at 23. It misses at 47 and 53, but that doesn't matter.
+\gap
+These tests catch about 29 in 100 choices of coefficients modulo the three primes. Missing them all proves nothing. The paper goes further and shows that the same conclusion holds for a set of curves of density one.
+\gap
+\href{https://tavisrudd.github.io/math-papers-summary/paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q/}{\textcolor{blue}{\emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\mathbf Q$}.}}
+\end{panel}
+\takeaway{Density one still leaves room for infinitely many exceptions. Can we say which curves they are?}
+#+end_src
+
+Share of residue pairs (A,B) giving a smooth y² = x³+Ax+B with the required
+trace: 66 of 529 at 23, 276 of 2,209 at 47 and 208 of 2,809 at 53. By the
+Chinese remainder theorem the share passing at least one test is 0.2908.
+
+* Plate 14 · The exceptions we cannot name
+
+- Running title: =THE EXCEPTIONS=
+- Labels: left /illustration/, right /from the paper/
+
+#+begin_src latex
+\plate{14}{THE EXCEPTIONS}{The exceptions we cannot name}
+{In each row, look for the place where we're allowed to stop checking.}
+\begin{panel}
+\sub{Where can the checking stop?}
+\begin{fig}
+\node[anchor=west] at (.2,5){Kayles on a path, by length};
+\draw[solidline] (.5,4.25)--(6.5,4.25);\draw[solidline,->] (6.5,4.25)--(11.5,4.25);
+\draw[highlight] (6.5,3.95)--(6.5,4.55);\node[red] at (6.5,3.65){140};
+\node[blue] at (9.2,3.8){proved};
+\node[anchor=west] at (.2,3.15){Cap game, by board size};
+\foreach \x/\q in {.8/3,1.8/5,2.8/7,3.8/11,4.8/13,5.8/17,7.6/29}{\dotat{\x}{2.5}\node at (\x,2.05){$\q$};}
+\node[secondary] at (6.7,2.5){$\cdots$};
+\node[fill=red,inner sep=3pt] at (8.8,2.5){};\node at (8.8,2.05){$31$};
+\ringat{10}{2.5}\node at (10,2.05){$37$};\node at (10.9,2.5){?};
+\node[anchor=west] at (.2,1.4){Elliptic curves, by $j$-invariant};
+\draw[secondary] (.5,.75)--(11.5,.75);
+\foreach \x in {.9,1.5,2.3,2.9,3.6,4.4,5.1,5.7,6.6,7.2,8,8.7,9.4,10.2,11}{\dotat{\x}{.75}}
+\node at (6,.2){finitely many may be missing, positions unknown};
+\end{fig}
+For paths the stopping point is 140, and an argument covers the rest. For the cap game you win at the blue sizes and I win at 31. Nothing we know carries over to the next odd board, which has size 37.
+\gap
+For curves the conclusion depends only on the \wiki{J-invariant}{$j$-invariant}, a rational number that fixes the curve up to isomorphism over the complex numbers. All but finitely many are settled. The third row is schematic because we can't mark the rest.
+\end{panel}\hfill
+\begin{panel}
+\sub{A finite set without a list}
+\begin{fig}
+\node at (6,4.85){eight auxiliary curves at level three};
+\foreach \i in {0,...,4}{\dotat{1.8+1.2*\i}{3.9}}
+\foreach \i in {5,6,7}{\ringat{1.8+1.2*\i}{3.9}}
+\draw[solidline] (1.6,3.45)--(6.8,3.45);\node[blue] at (4.2,3){five settled};
+\draw[highlight] (7.6,3.45)--(10.4,3.45);\node[red] at (9,3){three remain};
+\draw[secondary!40] (.3,2.45)--(11.7,2.45);
+\node[anchor=west] at (.4,1.75){your curve passes a test};
+\draw[solidline,->] (5.8,1.75)--(7,1.75);\node[anchor=west] at (7.3,1.75){settled};
+\node[anchor=west] at (.4,.75){your curve fails them all};
+\draw[other,->] (5.8,.75)--(7,.75);\node[anchor=west] at (7.3,.75){no verdict};
+\end{fig}
+% CHECK what is ineffective, and what the eight auxiliary curves parametrize
+The proof shows that the possible exceptions are finite in number. It gives no bound that would let us search for them and know when we had finished.
+\gap
+We can still work on one source of exceptions at a time. The obstruction at level three led to eight auxiliary curves. We've dealt with five.
+\gap
+Now bring us a curve that fails every test we have. It may be an exception. Or we may not have found the right test. We can't yet tell you which.
+\gap
+\href{https://tavisrudd.github.io/math-papers-summary/paper/infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants/}{\textcolor{blue}{\emph{All but Finitely Many Rational $j$-Invariants}}} and \href{https://tavisrudd.github.io/math-papers-summary/paper/three-adic-images-and-the-level-three-exceptional-curves-of-the-symmetric-fifth-griffiths-problem/}{\textcolor{blue}{\emph{Three-Adic Images and the Level-Three Exceptional Curves}}}.
+\end{panel}
+\takeaway{Who wins at size 37? Which curves are exceptions? We've found plenty of structure, and we can't answer either question.}
+#+end_src
+
+* Closing sheet · What the knight sees
+
+Tavis asked for Don Quixote seeing symmetry and structure where the
+villagers see noise, next to the windmills and in the same style.
+
+One scene. The knight rides at the windmills as before. Three villagers
+stand on the hill at the right. Each side has a thought above it, and both
+thoughts hold *the same thirty points*, at the same scale: the solutions of
+xy = 1 modulo 31 with coordinates written from −15 to 15. The villagers see
+scattered dots. The knight sees two mirror lines, joins each point to its
+reflection and picks out one rectangle of four. The symmetry is really
+there, since swapping the coordinates or changing both signs preserves
+xy = 1. Size 31 is also the board on which looking for structure paid off.
+The drawing doesn't say whether seeing the symmetry helps.
+
+Replace the =\windmills= picture on the closing sheet only. The cover keeps
+the original drawing.
+
+#+begin_src latex
+% The thirty solutions of xy=1 modulo 31, coordinates from -15 to 15
+\newcommand{\inversepoints}[1]{\foreach \x/\y in {-15/2,-14/11,-13/-12,-12/-13,-11/14,-10/3,-9/-7,-8/-4,-7/-9,-6/5,-5/6,-4/-8,-3/10,-2/15,-1/-1,1/1,2/-15,3/-10,4/8,5/-6,6/-5,7/9,8/4,9/7,10/-3,11/-14,12/13,13/12,14/-11,15/-2}{\fill[#1] (.09*\x,.09*\y) circle(.052);}}
+\newcommand{\thought}[2]{\draw[secondary,fill=white,line width=.7pt,rounded corners=9pt] (#1-1.6,#2-1.6) rectangle (#1+1.6,#2+1.6);}
+% #1 x, #2 y, #3 scale, #4 kerchief or hat colour
+\newcommand{\villager}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]
+\fill[ink] (-.36,0) .. controls (-.3,.6) and (-.27,.95) .. (-.2,1.22) .. controls (-.1,1.33) and (.1,1.33) .. (.2,1.22) .. controls (.27,.95) and (.3,.6) .. (.36,0)--cycle;
+\draw[white,line width=.5pt] (-.24,.72)--(.24,.72);
+\fill[ink] (0,1.5) circle(.17);
+\fill[#4] (-.2,1.5) .. controls (-.2,1.8) and (.2,1.8) .. (.2,1.5)--cycle;
+\end{scope}}
+\newcommand{\twoviews}{%
+\ride
+\draw[secondary,line width=.65pt] (11.84,1.49) .. controls (13,1.4) and (14.6,1.12) .. (16.5,1.3);
+% villagers: one leans on a fork, one shrugs, one carries a basket
+\villager{13.45}{1.3}{.98}{gold}
+\villager{14.6}{1.22}{1.08}{red}
+\villager{15.75}{1.22}{.92}{blue}
+\draw[gold,line width=1.1pt] (12.98,1.36)--(12.98,3.2) (12.83,3.52)--(12.83,3.24)--(13.13,3.24)--(13.13,3.52) (12.98,3.2)--(12.98,3.52);
+\draw[ink,line width=1.8pt] (13.28,2.4)--(12.99,2.2);
+\draw[ink,line width=1.8pt] (14.4,2.48)--(14.12,2.2)--(13.95,2.5) (14.8,2.48)--(15.08,2.2)--(15.25,2.5);
+\draw[ink,line width=1.6pt] (15.92,2.28)--(16.2,1.98);
+\draw[ink,fill=gold!25,line width=.7pt] (16.02,1.96)--(16.42,1.96)--(16.35,1.68)--(16.09,1.68)--cycle;
+% the same points, twice
+\thought{2.2}{6.4}\thought{14.6}{6.4}
+\foreach \x/\y/\r in {2.35/4.2/.06,2.3/4.4/.085,2.25/4.63/.11,14.6/3.4/.06,14.6/3.78/.085,14.6/4.28/.11}{\draw[secondary,fill=white,line width=.6pt] (\x,\y) circle(\r);}
+\begin{scope}[shift={(2.2,6.4)}]
+\foreach \x/\y in {-15/2,-14/11,-13/-12,-11/14,-10/3,-9/-7,-8/-4,-6/5,2/-15,3/-10,4/8,5/-6,7/9,11/-14,12/13}{\draw[blue!55,line width=.5pt] (.09*\x,.09*\y)--(.09*\y,.09*\x);}
+\draw[gold,densely dashed,line width=.9pt] (-1.4,-1.4)--(1.4,1.4) (-1.4,1.4)--(1.4,-1.4);
+\draw[red,line width=1.1pt] (.27,-.9)--(.9,-.27)--(-.27,.9)--(-.9,.27)--cycle;
+\inversepoints{blue}
+\end{scope}
+\begin{scope}[shift={(14.6,6.4)}]\inversepoints{secondary}\end{scope}
+\node at (2.2,8.3){what the knight sees};
+\node at (14.6,8.3){what the villagers see};
+\node[align=center] at (8.4,7.2){the same thirty points\\$xy=1$ modulo 31};
+\node[secondary] at (7.35,.33){every game reply};
+\node[secondary] at (10.43,.83){every curve};} % "every prime" if the label decision goes the other way
+
+% closing sheet
+\newpage
+\pdfbookmark[1]{One Fool?}{closing}
+\vspace*{\fill}
+\begin{center}
+\scalebox{1.5}{\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\twoviews
+\end{tikzpicture}}\par\vspace{24pt}
+{\sizeat{46}{52}One Fool?\par}
+\end{center}
+\vfill\null
+#+end_src
+
+Alt text: Don Quixote rides at two windmills while three villagers look on.
+Above them are two copies of the same thirty points. The knight's copy has
+mirror lines, paired points and a rectangle drawn in. The villagers' copy
+has only the dots.
+
+* Windmill signs · part of the mill
+
+Tavis finds the signs out of keeping with the mills. They are flat
+rectangles wider than the tower, in bold type, hung on two gold straps.
+The replacement is a painted board that wraps the round tower like a hoop.
+Its sides follow the taper, its edges curve, and its ink outline has the
+tower's weight. Two thin blue lines echo the lattice of the sails and two
+red pegs echo the hub. The name sits on two lines in regular type, so the
+board stays within the tower. It lies above the door and below the lowest
+point of the sails at both angles in use.
+
+In =\mill=, delete the line drawing the two gold straps, the line drawing
+their two nails, and the two-line =\node[draw=ink,fill=gold!12,...]=. Put
+this in their place, before the scope that draws the sails.
+
+#+begin_src latex
+\draw[ink,fill=gold!12,line width=.8pt,line join=round]
+ (-.66,.68) .. controls (-.3,.6) and (.3,.6) .. (.66,.68)
+ --(.625,1.34) .. controls (.3,1.26) and (-.3,1.26) .. (-.625,1.34)--cycle;
+\draw[blue,thin] (-.6,.725) .. controls (-.3,.655) and (.3,.655) .. (.6,.725)
+ (-.575,1.285) .. controls (-.3,1.215) and (.3,1.215) .. (.575,1.285);
+\foreach \x in {-.56,.56}{\fill[red] (\x,1) circle(.03);}
+\node[align=center,inner sep=0pt,font=\sizeat{7.5}{7.8}] at (0,.95){#5};
+#+end_src
+
+In =\ride=, break the two names over two lines.
+
+#+begin_src latex
+\mill{10.43}{1.4}{.93}{-32}{Bloch--\\Kato}
+\mill{7.35}{.84}{1.06}{24}{Cap\\game}
+#+end_src
+
+Since =\ride= is shared, this changes the cover and the closing sheet
+together. The lettering is 7.5 pt before the drawing is scaled. Check that
+it reads comfortably on the cover as well as on the closing sheet.
+
+* Checks before integration
+
+Against the papers, which were not opened for this draft:
+
+1. Plate 12. The direction in which the cycle is carried, the hypotheses,
+   whether the first paper's depths are correctly described as "some", and
+   the exact sense in which the pieces are independent.
+2. Plate 13. The wording of the three-prime criterion, that its conclusion
+   is an infinite-dimensional group, and the ordering of curves used for
+   density one.
+3. Plate 14. That the conclusion depends only on the j-invariant, that no
+   bound on the exceptions is known, and what the eight auxiliary curves
+   parametrize. The text avoids saying the last.
+
+Against the game records:
+
+4. Plate 14. That the winner at size 37 is undecided. This draft infers it
+   from the plan and did not search for it.
+
+For =verify.py=, beyond what the plan already lists: the size-13 position
+and the size-5 pairs, the size-7 game lengths, a_23, a_47 and a_53 of
+176c2, the three residue shares, and the symmetry of the thirty points.
+
+* If an open decision goes the other way
+
+- The arithmetic question stays at 29. Plates 12 to 14 fall, along with the
+  last two paragraphs of plate 11 and its closing question.
+- The second windmill keeps "every prime". Change one node in =\twoviews=.
+- Fewer plates. If plate 10 is cut, the closing question of plate 09 loses
+  its answer and needs a new line.
+
+* Where the story is still weakest
+
+- The step from plate 10 to plate 11 is still a change of subject. Plate 11
+  looks back to the target positions of plate 06, but the part II opening
+  page has to carry the turn. Its current rows need rewriting for this, and
+  they were not among the assigned plates.
+- On plate 12 the reader can count the curves but has to take independence
+  from the paper. The right-hand figure illustrates the statement and does
+  no work towards proving it.
+- Plate 14 gives the reader a comparison to make and no calculation.
