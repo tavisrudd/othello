@@ -217,7 +217,7 @@ def browser(site, tests=None):
             else:
                 raise ValueError(f'Missing local {guide} beside SITE or under ~/src/math-papers')
         if tests is None:
-            tests = sorted(HERE.glob('*QA.html'))
+            tests = sorted(HERE.glob('*QA.html')) + [HERE/'batch_one/browserQA.html']
         for test in tests:
             (root/test.name).symlink_to(test)
         handler = partial(LocalHandler, directory=directory)

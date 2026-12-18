@@ -32,7 +32,7 @@ READERS = {
 LINK = re.compile(r'https://github.com/tavisrudd/([^/]+)/blob/([0-9a-f]{40})/(.+\.lean)#L(\d+)(?:-L(\d+))?')
 
 
-# Pending Readers stay outside the public baseline until export.
+# These guides use paper-specific filenames and share a manuscript adapter.
 BATCH_GUIDES = {
     'balanced-trace-decoding': 'matchings.pdf',
     'ordered-allocation-tests': 'walk.pdf',
@@ -45,6 +45,19 @@ BATCH_GUIDES = {
 }
 
 
+READERS.update({alias: ('--batch', 'main', None) for alias in BATCH_GUIDES})
+
+
+def build_command(alias, site):
+    flag = READERS[alias][0]
+    command = ['uv', 'run', '--no-project', str(HERE/'build.py'), str(site)]
+    if flag:
+        command.append(flag)
+    if flag == '--batch':
+        command.append(alias)
+    return command
+
+
 def git(repo, *args):
     return subprocess.check_output(['git','--no-lazy-fetch','-C',repo,*args],stderr=subprocess.PIPE)
 
@@ -54,7 +67,7 @@ def digest(data):
 
 
 def inputs(alias, root):
-    flag, stem, pdf = ('--batch','main',None) if alias in BATCH_GUIDES else READERS[alias]
+    flag, stem, pdf = READERS[alias]
     paths = {stem+'.tex', (pdf or stem)+'.pdf', 'visual_proof/'+(
         BATCH_GUIDES[alias] if flag=='--batch' else
         'skewness_visual_proof.pdf' if flag=='--skewness' else
@@ -196,10 +209,7 @@ def rebuild(chosen):
             target.parent.mkdir(parents=True)
             shutil.copyfile(page,target)
         for alias,route in chosen.items():
-            flag = READERS[alias][0]
-            command = ['uv','run','--no-project',str(HERE/'build.py'),str(site)]
-            if flag:
-                command.append(flag)
+            command = build_command(alias, site)
             result = subprocess.run(command,text=True,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
             if result.returncode:
                 raise ValueError(alias+' build failed: '+result.stderr.strip().splitlines()[-1][:230])

@@ -11,7 +11,7 @@ root = here.parents[2] / 'papers/summary'
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--stage-batch', type=Path, metavar='NEW_DIR',
-                  help='keep an isolated preview with the pending Reader batch')
+                  help='keep an isolated preview of the complete site and a list of changed files')
 mode.add_argument('--install', action='store_true', help='write changed site files to papers/summary')
 args = parser.parse_args()
 fixed = ['index.html', 'docs/index.html', 'site.css', 'site.js', 'absence.js', 'repair.js', 'clocks.js']
@@ -21,14 +21,10 @@ with tempfile.TemporaryDirectory() as work:
     site = Path(work) / 'math-papers-summary'
     shutil.copytree(root/'assets', site/'assets')
     subprocess.run([sys.executable, '-B', here/'build.py', site], check=True)
-    reader = here.parents[1]/'C1804/build.py'
-    for flags in ([], ['--m1'], ['--recovery'], ['--ame'], ['--chordal'], ['--rigidity'], ['--barrier'], ['--skewness'], ['--cycle']):
-        subprocess.run(['uv', 'run', '--no-project', reader, site, *flags], check=True)
-    if args.stage_batch:
-        sys.path.insert(0, str(reader.parent))
-        from sync_readers import BATCH_GUIDES
-        for alias in BATCH_GUIDES:
-            subprocess.run(['uv', 'run', '--no-project', reader, site, '--batch', alias], check=True)
+    sys.path.insert(0, str(here.parents[1]/'C1804'))
+    from sync_readers import READERS, build_command
+    for alias in READERS:
+        subprocess.run(build_command(alias, site), check=True)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]
     for section in sections:
