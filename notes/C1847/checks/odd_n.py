@@ -49,4 +49,4 @@ W=sp.factor(sp.cancel(sp.Rational(2,r)*L[r-1]/L[r])); wt=sp.exp(sp.integrate(sp.
 wt=sp.factor(sp.simplify(wt)); A=[sp.factor(sp.simplify(wt*x/L[r])) for x in L]
 adj=[sp.simplify(sum((-1)**i*sp.binomial(i,j)*sp.diff(A[i],t,i-j) for i in range(j,r+1))+A[j]) for j in range(r+1)]
 print('multiplier',wt,' L*+L =',adj)
-import pickle; pickle.dump((n,w,r,P,A),open('/tmp/claude-1000/s/071458952631/scratchpad/odd%d.pkl'%n,'wb'))
+import pickle; pickle.dump((n,w,r,P,A),open('odd%d.pkl'%n,'wb'))

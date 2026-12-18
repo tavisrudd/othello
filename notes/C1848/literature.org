@@ -1,0 +1,224 @@
+Model: claude-fable-5-2 (Fable 5.2), as stated by this sub-agent's own system prompt; run ID to be attached by the dispatching session.
+#+title: C1848 • Literature audit for the zero-diagonal balance theorem
+#+date: 2026-12-18
+
+Governed by =notes/literature-audit-conventions.md=. Companion: [[file:referee.org][referee.org]].
+Deliverable that depends on absence: the claim that Conjecture 1(ii) of
+Cisneros-Velarde, Friedkin, Proskurnikov and Bullo was open and that the
+signature table 2.2(b) and the basin statement 2.2(e) of [[file:report.org][report.org]] are new.
+
+* 1. Opening summary
+- Verdict: *no proof of Conjecture 1(ii), no computation of the equilibrium
+  indices beyond the source's two partial results, and no exact basin volumes
+  for the unit-sphere model were located.* This is a "to our knowledge"
+  negative: Google Scholar and MathSciNet are NOT COVERED, and the citing sets
+  the three open graphs return are small enough that an indexing gap is
+  plausible.
+- Two attributions change. (i) Section 2.6 of the report (the nine-node jammed
+  state is an attractor of the bounded model) is in print: Kułakowski 2025.
+  (ii) The traceless model with self-ties (report §3 and the "critical
+  Grassmannians" of §2.4) was analysed by Dynnikov and Veselov in 1995.
+- Read depth: no source was read cover to cover, so none is marked
+  =full text=. Nine are =partial= with the sections listed (for those the
+  relied-on statements and proofs were read in the source's own text); the
+  rest are =abstract/metadata only=, =secondary only= or not opened. The
+  verdict on the conjecture rests on the partial reads of the preprint, the
+  accepted manuscript of the journal version and the thesis chapter, plus
+  title screens of the citing sets.
+
+* 2. Sources, with read depth
+| source                                                                              | depth                  | access, version, sections                                                                                                  | what it settles                                                                                                           |
+|-------------------------------------------------------------------------------------+------------------------+----------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------|
+| Cisneros-Velarde et al., arXiv:1909.11281 (arXiv API reports v1 as latest)         | partial                | lit cache =arXiv:1909.11281=, SHA c5794287…; Defs 2.1–2.3, Thm 3.3, Defs 3.4–3.5, Thms 4.4–4.5, Cor 4.7, Rem 4.8, Thm 5.2, Cor 5.3, Lemma 5.4, all of §6, §7 | conjecture text; meaning of generic; what is proved                                                                       |
+| same, IEEE TAC 66(7) 2021, 3169–3183, DOI 10.1109/TAC.2020.3018435                  | partial                | accepted manuscript from the Polito IRIS repository (cover sheet gives the journal data), cache key =10.1109/TAC.2020.3018435=, SHA dfa20e4c…; §VI, Conjecture 1, Lemma V.4, statement list | published conjecture identical to preprint; no added stability result. Final IEEE typeset version NOT opened              |
+| Cisneros-Velarde, PhD thesis, UCSB, July 2021                                       | partial                | =motion.me.ucsb.edu/pdf/phd-pcv-jul21.pdf=, cache key =CISNEROS-VELARDE:thesis-UCSB-2021=, SHA b59698f1…; keyword hits on "conjecture", "open problem" in chapter 1 | repeats the open problem and Conjecture 1                                                                                 |
+| Marvel, Strogatz, Kleinberg, arXiv:0906.2893                                        | partial                | lit cache; jammed-state definitions and existence paragraph (cached text lines 105–120, 182–183)                           | jammed = no lower neighbour; strict jammed at n = 9 and n ≥ 11                                                            |
+| Marvel, Kleinberg, Kleinberg, Strogatz, arXiv:1010.1814v1 (only version)            | partial                | lit cache; supplement "Referenced results", Theorem 1 with proof                                                           | Theorem 1 hypothesis "all unequal" as in the preprint                                                                     |
+| same, PNAS 108(5) 2011, main text                                                   | secondary only         | PMC3033300 HTML through a fetch-and-summarise tool (small model); not read by me                                           | main text says the triangle is "generically" balanced and defers to the SI; no erratum notice on the page                |
+| same, PNAS SI PDF                                                                   | NOT OPENED             | pnas.org 403; PMC file link served an interstitial; Europe PMC has no supplementary bundle                                 | nothing                                                                                                                   |
+| Vaccario et al. review, arXiv:2611.21963                                            | partial                | lit cache, SHA c59f36c9…; §4.2 opening, §4.2.1, §4.2.2 end, §4.2.3, §4.2.4 end, §4.5.1 opening, refs [25],[35],[77],[78],[268]–[270],[274],[276] | hypotheses concern the saturated model; saturated model may have stable jammed states; 2^{1−N} traced to ref. [276]      |
+| Kułakowski, "Heider Balance—A Continuous Dynamics", Entropy 27(8) 841 (2025), DOI 10.3390/e27080841 | secondary only | PMC12385669 HTML through the fetch-and-summarise tool, which returned short quotations; not read by me                     | bounded model with 1−x² and sum over k ≠ i,j; "(3,3,3) … is stable"; "(K,K,K) with odd K also stable"                     |
+| Krawczyk, Kałużny, Kułakowski, EPL 118 (2017) 58005, DOI 10.1209/0295-5075/118/58005 | abstract/metadata only | OpenAlex abstract; not on arXiv under this title (two API queries, empty feed with HTTP 200); journal not opened           | equal probability of balanced states "proved numerically": continuous model N = 3 only; discrete dynamics 3 ≤ N ≤ 7     |
+| Kułakowski, Stojkow, Żuchowska-Skiba, J. Math. Sociol. 44 (2020)                    | secondary only         | cited by Kułakowski 2025 (itself secondary) for the criterion x_ij Σ x_ik x_kj > 0, and by the review as [77]              | origin of the Jacobian criterion; unverified                                                                              |
+| Wongkaew, Caponigro, Kułakowski, Borzì (review ref. [274])                           | secondary only         | review §4.2.3 (partial)                                                                                                    | Jacobian analysis of the saturated model; unverified                                                                      |
+| Dynnikov, Veselov, "Integrable gradient flows and Morse theory", arXiv:dg-ga/9506004v2 | partial             | cache key =arXiv:dg-ga/9506004=, SHA a1f01d77…; abstract, introduction, Prop 3.1, Thm 3.2                                  | tr X³ on traceless unit symmetric matrices: critical set = Grassmannians with the two-valued spectra, flow integrable     |
+| Lee et al., arXiv:1710.07406                                                        | partial                | cache key =arXiv:1710.07406=, SHA dd923478…; §"Stable manifold theorem and unstable fixed points": Defs 3–4, Lemma 1, Thms 1–2 with proof | the saddle-avoidance theorem used in 2.2(d) holds on manifolds and for non-isolated saddles                               |
+| Wang et al., arXiv:2107.05796 (SODA 2022)                                           | partial                | fetched, SHA 3e34d202…, not cached; keyword hits on "conjecture", "Cisneros", "pure-influence"                             | cites the model; its conjectures are about its own co-evolution model                                                     |
+| Mei, Chen, Chen, Bullo, Dörfler, arXiv:2012.10151                                   | abstract/metadata only | search-result snippet and zbMATH title                                                                                     | different (homophily/influence, non-complete) models                                                                      |
+| Dykema, Strawn, arXiv:math/0307367                                                  | abstract/metadata only | arXiv abstract page via fetch tool                                                                                         | spaces of real equal-norm tight frames modulo rotations are manifolds when sizes are coprime; n=4,k=2 a graph; n=5,k=2 a surface |
+| Bodmann, Haas, arXiv:1407.1663 (frame potentials)                                   | abstract/metadata only | search-result snippet                                                                                                      | quadratic-type frame potentials; no cubic trace functional seen                                                           |
+| Fox, Tkachev, arXiv:2611.41364; arXiv:2609.25353                                    | abstract/metadata only | arXiv abstract (first) and search snippet (second)                                                                         | critical points of a cubic on a sphere = idempotents of a metrised algebra; Hessian = Peirce spectrum. No hollow matrices |
+| Lasserre, arXiv:2610.31403                                                          | abstract/metadata only | arXiv abstract via fetch tool                                                                                              | "benign" cubic forms on spheres; no triangle cubic in the abstract                                                        |
+| Arab Mohammadi et al., arXiv:2611.02117                                             | abstract/metadata only | arXiv abstract via fetch tool                                                                                              | Heider triangle energy on Gram matrices of unit vectors, equilibrium statistical mechanics; no flow, no landscape theorem |
+| Rakoto Endor–Waldspurger 2411.03103; Ling 2311.18670; Ling–Xu–Bandeira 1809.11083   | abstract/metadata only | search-result snippets                                                                                                     | quadratic synchronisation landscapes; nothing cubic                                                                       |
+| Panageas, Piliouras, arXiv:1605.00405                                               | secondary only         | the C1848 report's own ledger (abstract, Thms 2–3)                                                                         | not relied on here                                                                                                        |
+
+* 3. Findings that change the report
+** 3.1 Published version of the conjecture
+The accepted manuscript of the IEEE TAC paper states Conjecture 1 with the
+same wording as the preprint, opens §VI with the same sentence calling
+almost-everywhere convergence an open problem, and has the same Lemma V.4
+(instability only for D ≥ 0) and Theorem V.2 (convergence only from starts with
+one positive eigenvalue). Nothing is resolved differently in print. The report's
+statement that the thesis "stands in" for the published version can be
+replaced by this read. Caveat: the IEEE final typeset file was not opened.
+
+** 3.2 Section 2.6 is known
+- The review (arXiv:2611.21963 §4.2.1, read) says of the saturated model:
+  "stable unbalanced configurations may correspond to local energy minima,
+  i.e., jammed states", and §4.2.3 gives the stability criterion
+  x_ij Σ_m x_im x_mj > 0 per link.
+- Kułakowski 2025 (secondary only, quotations as returned by the fetch tool):
+  "the smallest jammed state (3,3,3), identified in [13], is stable" and "all
+  jammed states (K,K,K) with odd values of K are also stable", under
+  ẋ_ij = (1−x_ij²) Σ_{k≠i,j} x_ik x_kj. This is the report's n = 9 example.
+- Auditor's inference: the same literature still says the bounded dynamics
+  "generically drives the network to one of the balanced states" (Kułakowski
+  2025, same depth) and the review hypothesises equiprobability 2^{1−N}. The
+  report's observation that the stable (3,3,3) state contradicts both at n = 9
+  is a correct corollary, not seen stated, but it is one line from published
+  facts and should be presented as such.
+- The 2^{1−N} hypothesis is the review's rendering of Krawczyk, Kałużny and
+  Kułakowski 2017, whose abstract claims a numerical proof for the continuous
+  model at N = 3 only. So for N ≥ 4 neither the bounded nor the unit-sphere
+  model had an equiprobability proof in the sources reached. The report's
+  2.2(e) is new to that extent; the switching (gauge) symmetry itself is
+  classical and should not be claimed.
+
+** 3.3 Prior source for the model with self-ties
+Dynnikov and Veselov 1995 study f = tr X³/3 on {tr X = 0, tr X² = 1}: critical
+set = disjoint Grassmannians G_{n,1},…,G_{n,n−1} with the two-valued spectra of
+the report's §3 (their Prop. 3.1), flow preserving eigenspaces and integrable
+(Thm 3.2). The report's §3 items 1–3 and the "critical Grassmannian" language
+of §2.4 need this citation. Their paper has no zero-diagonal constraint and no
+balance interpretation. I did not check whether they state the indices.
+
+** 3.4 Supplement Theorem 1 of arXiv:1010.1814
+- The preprint supplement reads "…achieves balance when the initial values
+  x12(0), x13(0) and x23(0) are all unequal." The counterexample (1,−1,2) is
+  right: on a = −b the flow is a' = −ac, c' = −a², c² − a² = 3, the limit is
+  (0,0,√3) and the product is −a²c < 0 throughout (numerically: product
+  −1e−26 at t = 40).
+- Unequal absolute values suffice (my two-line proof): (abc)' = a²b² + b²c² + c²a²,
+  and with |a| > |b| > |c| the conserved gaps give a² ≥ a² − c² > 0 and
+  b² ≥ b² − c² > 0, so (abc)' is bounded below by a positive constant and the
+  product becomes positive in finite time. 500 Gaussian starts: none failed.
+- Corrected in print? Not determined. Crossref metadata for
+  10.1073/pnas.1013213108 carries no update or relation field, and the PMC
+  page shows no erratum (secondary only). The published SI itself could not be
+  opened, so whether its wording equals the preprint's is unverified. arXiv has
+  only v1. The "erratum candidate" should be worded as applying to the arXiv
+  supplement until someone reads the PNAS SI.
+
+** 3.5 Frames
+The report's row "tie to frames … read before writing" stands. New pointer:
+Dykema–Strawn (abstract only). The dimensions quoted in its abstract agree with
+the nullity (k−1)(n−k−1) in the two cases given. Read in full, with Strawn's and
+Cahill–Mixon–Strawn's later papers on frame varieties (not searched, named from
+memory, unverified), before claiming the nullity or the surjectivity argument
+as new: the tangent-space computation for the frame variety is likely the same
+linear algebra. The index and coindex, which concern the cubic, are not
+frame-variety statements and were not found anywhere.
+
+* 4. Forward citations of the seed
+Seed pinned as DOI 10.1109/TAC.2020.3018435 = OpenAlex W2976826026 = arXiv:1909.11281
+(OpenAlex resolves the arXiv DOI to the same work). Queries, 2026-12-18:
+- OpenAlex: =works/doi:10.1109/TAC.2020.3018435= → cited_by_count 12;
+  =works?filter=cites:W2976826026&per_page=100= → 12 records (HTTP 200, JSON
+  with meta.count).
+- Crossref: =works/10.1109/TAC.2020.3018435= → is-referenced-by-count 9 (count
+  only; Crossref does not expose the list without membership).
+- Semantic Scholar: =paper/arXiv:1909.11281/citations?fields=title,year,externalIds&limit=200=
+  → 13 records. The DOI lookup returned "not found" and one metadata call was
+  rate-limited (429); the citations call succeeded.
+- Disagreement 12 / 9 / 13 is recorded as such. All three look low for a 2021
+  TAC paper, so an indexing gap is likely; Google Scholar would be the check
+  and is not reachable.
+- Screen: titles (and year) of the union of the OpenAlex and Semantic Scholar
+  lists, 15 distinct works. Discriminator: does the title concern continuous
+  balance dynamics, the pure-influence model, or convergence of an appraisal
+  flow? Promoted: 2107.05796 (row above), 2012.11221 / its journal version
+  (homophily model; title only), 2410.04054 (language models; title only), the
+  IFAC survey 10.1016/j.ifacol.2020.12.2684 (title only), 2008.12398 (title
+  only). None is about proving the conjecture by title; only 2107.05796 was
+  opened.
+- zbMATH Open API: the seed is document 7375081. Free-text queries
+  ="pure-influence"= (1 unrelated hit), ="structural balance" & "almost all initial"=
+  (1 hit, a 2020 paper on perceived sentiment, title only),
+  ="structural balance" & (Kulakowski | Heider) & py:2019-2026= (6 hits, titles
+  screened, none on the conjecture). One query with ="gradient flow"= returned
+  status 404 (treated as an error, not as empty).
+
+* 5. Searches (web search tool, 2026-12-18; queries carried no private details)
+Each returned ten links plus a machine summary; I screened titles and
+summaries and opened what is listed in §2.
+1. "Structural Balance via Gradient Flows over Signed Graphs" conjecture generic symmetric initial conditions proof pure-influence model
+2. "pure-influence model" structural balance convergence "almost all initial conditions" proof saddle points zero diagonal symmetric
+3. Cisneros-Velarde Bullo Proskurnikov structural balance "pure-influence" conjecture proved "generic symmetric initial conditions" 2022 OR … OR 2026
+4. "strict saddle" OR "saddle avoidance" "structural balance" OR "social balance" gradient flow almost all initial conditions triads continuous-time proof
+5. gradient flow trace X^3 symmetric matrices zero diagonal unit sphere critical points "tight frames" Morse index structural balance
+6. cubic form sum over triangles x_ij x_jk x_ki unit sphere hollow symmetric matrices critical points eigenvectors "triangle" tensor "local maxima" complete graph two-graph
+7. commutative nonassociative algebra symmetric matrices zero diagonal product off-diagonal part of Jordan product idempotents Peirce spectrum cubic form triangles complete graph
+8. frames "triple products" OR "Bargmann invariants" sum cubic potential critical points "equal norm tight frames" local maximizers Hessian index
+9. "tight frames" critical points "strict saddle" OR "second-order" cubic OR "third" Gram matrix trace power potential equal-norm "zero diagonal" signature matrix landscape
+10. Burer-Monteiro OR synchronization landscape "triangle" OR "3-cycle" cubic objective signed complete graph benign landscape "all local maxima are global" Z2 gauge
+11. Z2 gauge theory complete graph triangles "social balance" OR "structural balance" spherical model continuous link variables energy landscape no spurious local minima
+12. Heider balance continuous model without self-loops jammed states stable fixed point N=9 Kułakowski differential equations "strict jammed" attractor counterexample (and a shorter variant)
+13. Krawczyk Kaluzny Kulakowski "A small chance of paradise" equivalence of balanced states (two variants)
+14. Marvel Kleinberg Kleinberg Strogatz "Continuous-time model of structural balance" correction OR erratum supporting information Theorem 1
+arXiv API: =au:Kulakowski AND ti:Heider= (14 titles screened), =au:Kulakowski AND abs:jammed=,
+=ti:"chance of paradise"=, =au:Kaluzny AND au:Krawczyk=, =all:"equivalence of balanced states"=
+(last three empty feeds with HTTP 200).
+
+Result by field:
+- Balance dynamics (same authors, Kułakowski school, Marvel et al., the 2026
+  review): searched, nothing found that proves the conjecture or computes the
+  indices. The review's own text treats convergence without self-loops as a
+  hypothesis for the saturated model and does not mention the unit-sphere
+  model's conjecture in the passages read.
+- Frames: searched, nothing found on the cubic tr(off(G)³) or on indices.
+  Frame-variety dimension theory exists and is unread (3.5).
+- Cubics on spheres / tensor eigenvectors / nonassociative algebras: searched,
+  general frameworks found (Fox–Tkachev, Lasserre), nothing on the triangle
+  cubic of the complete graph. All at abstract depth.
+- Synchronisation and Burer–Monteiro: searched, only quadratic objectives.
+- Spin and gauge models: searched, one equilibrium paper on the same triangle
+  energy over Gram matrices (2611.02117, abstract only), no landscape result.
+- Triangle-count or hypergraph energies: only search 6; thin. A hit on a
+  triangle cubic in Hadamard counting (Davis, arXiv:2603.30013, snippet only)
+  is unrelated by its summary.
+
+* 6. Coverage statement
+Searched and found nothing: the items in §5 "Result by field".
+Could not access (open gaps, licence nothing):
+- MathSciNet: NOT COVERED (authentication).
+- Google Scholar: NOT COVERED (blocks automated access); this is the gap that
+  matters most given the low citing counts.
+- IEEE Xplore final version of the seed: not attempted beyond the repository
+  postprint.
+- PNAS SI of Marvel et al. 2011: blocked (403 and an interstitial). Not worked
+  around.
+- EPL 118, 58005 full text: not opened. A slide deck of the same title on an
+  AGH staff page returned 404 to the fetch tool and an HTML page to curl; only
+  a search-engine summary of it was seen (it says N > 7 is open and jammed
+  states appear for N > 8), which I do not rely on.
+- Kułakowski 2025, PNAS main text: reached only through the summarising fetch
+  tool; quotations not verified against the PDF.
+- Not read at all though relevant: Kułakowski, Gawroński, Gronek 2005;
+  Kułakowski–Stojkow–Żuchowska-Skiba 2020; Wongkaew et al.; Traag, Van Dooren,
+  De Leenheer 2013; the IFAC survey by Anderson, Dabbene, Proskurnikov, Ravazzi
+  and Ye (author list from memory, unverified); Dykema–Strawn and successors;
+  Fox–Tkachev; Seidel/Taylor on two-graphs.
+
+* 7. Caching
+Added to the shared cache: =10.1109/TAC.2020.3018435= (postprint),
+=arXiv:dg-ga/9506004=, =arXiv:1710.07406=, =CISNEROS-VELARDE:thesis-UCSB-2021=.
+Fetched but not cached: arXiv:2107.05796 (SHA above). Already cached and
+reused: 1909.11281, 1010.1814, 0906.2893, 2611.21963.
+
+* 8. Surfaces that repeat a novelty verdict
+No paper ledger exists yet for this result. Surfaces to update when one does:
+report.org §1 item 4 and §2.6 (relabel as known), report.org §6 priority ledger
+(add Dynnikov–Veselov, Kułakowski 2025, Krawczyk et al. 2017, the published TAC
+read), report.org §3 erratum paragraph (scope to the arXiv supplement). None was
+edited by this audit, by instruction.

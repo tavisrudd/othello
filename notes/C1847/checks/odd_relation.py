@@ -1,8 +1,9 @@
 # Quadratic relation at zero for odd n, constant from critical points, high-precision test.
 import sys,pickle
+# Run first: odd_n.py n (writes oddN.pkl here). Then: odd_relation.py 5 4000 3/40   or   odd_relation.py 7 6500 3/56,27/3136
 import sympy as sp, mpmath as mp
 n=int(sys.argv[1]); sp_t=sp.symbols('t'); k=sp.symbols('k'); s=sp.symbols('s',positive=True)
-_,w,r,P,A=pickle.load(open('/tmp/claude-1000/s/071458952631/scratchpad/odd%d.pkl'%n,'rb')); t=sp_t
+_,w,r,P,A=pickle.load(open('odd%d.pkl'%n,'rb')); t=sp_t
 def conc(u):                                   # u = list of u^(j) as expressions in t-free jets handled by product rule
     pass
 def concomitant_at(c,jet):                     # sum_i sum_j (-1)^j (A_i u)^(j) u^(i-1-j) at t=c, jet[j]=u^(j)(c)

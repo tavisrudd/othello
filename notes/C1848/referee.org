@@ -1,0 +1,279 @@
+Model: claude-fable-5-2 (Fable 5.2), as stated by this sub-agent's own system prompt; the run ID is not visible from inside the run, so the dispatching session must attach it. Fresh context: the drafting conversation and no earlier review were seen.
+#+title: C1848 • Referee report on report.org sections 2.1–2.6
+#+date: 2026-12-18
+
+Object refereed: [[file:report.org][report.org]] §§2.1–2.6 (the zero-diagonal balance flow).
+Companion: [[file:literature.org][literature.org]]. Checks: =checks/referee_landscape.py=
+(replay: =uv run --no-project --with numpy --with scipy python referee_landscape.py=,
+run from =checks/=; fixed seed; floating point only; every line it printed agreed
+with the report).
+
+* 1. Summary and contribution
+The note studies X' = off(X²) on real symmetric zero-diagonal matrices, n ≥ 3,
+and its normalisation Z' = off(Z²) − tr(Z³)Z on the unit sphere. It claims:
+(a) the known classification of equilibria; (b) a closed formula for index,
+coindex and nullity at every connected equilibrium; (c) every unbalanced
+equilibrium has a direction of growth; (d) Lebesgue-almost every start
+converges to a balanced state, and X blows up in finite time along it; (e) for
+switching-invariant laws each balanced state has probability 2^{1−n}. It adds
+that the 2009 conference jammed state is a saddle (2.5) and that the bounded
+variant fails to balance at n = 9 (2.6).
+
+Verdict in one line: *the theorem is correct and the proof is complete up to
+presentation-level gaps, each with a short repair below.* I rederived every
+step by hand and could not break any of them. The mathematics is short because
+the hard analytic input (Łojasiewicz, centre-stable manifolds) is imported and
+the one new computation, formula (3) with the surjectivity step, is clean.
+
+* 2. Does the theorem match Conjecture 1(ii)?
+Yes. Checked against the arXiv text (cached, SHA c5794287…) and against the
+accepted manuscript of the IEEE TAC version (Polito IRIS postprint, SHA
+dfa20e4c…); the conjecture is word-for-word the same in both and in the 2021
+thesis.
+
+- /Model./ Their (2) is ẋ_ij = Σ_{k≠i,j} x_ik x_kj; their projected model (8)
+  [(9) in the published numbering] is Ż = Z² − diag(Z²) + D(Z)Z with
+  D(Z) = −tr Z³. This is the report's (2). Their time change (Theorem 3.3,
+  Lemma 8.1) is the report's r' = λr².
+- /Generic./ Section 6 opens: "The generic convergence of trajectories to the
+  minima of D (or, equivalently, the convergence from almost all initial
+  conditions) is an open problem." Operationally a generic symmetric start has
+  upper-triangular entries i.i.d. uniform on [−100,100]. Both readings are
+  covered by "Lebesgue-almost every". The report's set of good starts is in
+  addition open and dense (complement closed and null); say so, since a
+  control reader may read "generic" topologically.
+- /Convergence notion./ Conjecture: lim_{t→∞} Z(t) = Z* with Z* symmetric and
+  corresponding to structural balance (Definition 2.3: complete, all triads
+  positive). The report proves convergence to (ss^T − I)/√(n(n−1)), which is
+  stronger: it also identifies the limit and gives equal strengths.
+- /Finite-time claims./ "Z(t) reaches structural balance in finite time" means
+  the sign pattern is balanced from some finite time on; immediate since the
+  limit has no zero off-diagonal entry. "X(t) reaches structural balance in
+  finite time with the same sign structure as Z*, and also diverges in finite
+  time": covered by 2.2(d), see gap G4.
+- /Range of n./ "for any n" with n ≥ 3 implicit in their Definition 2.3. Matches.
+- /What stays open./ Part (i), asymmetric starts, as the report says.
+
+* 3. Correctness, part by part
+| part                          | verdict                                   | how checked                                         |
+|-------------------------------+-------------------------------------------+-----------------------------------------------------|
+| 2.1 setting                   | correct                                   | rederived gradient, r' = λr², count 2^{n−1}         |
+| 2.2(a) classification         | correct (theirs)                          | rederived; matches their Thm 4.4/4.5                |
+| 2.2(b) index, coindex, nullity| correct                                   | rederived; numerics n = 3..10, all k, no mismatch   |
+| 2.2(c) growth direction       | correct                                   | rederived; numerics on disconnected and zero blocks |
+| 2.2(c) balanced rates         | correct                                   | rederived; numerics n = 3, 5, 8                     |
+| 2.2(d) almost-sure balance    | correct; citation and two lines to add    | read Lee et al. Thm 2; rederived time change        |
+| 2.2(e) equal probability      | correct; one phrase to tighten            | rederived; Monte Carlo n = 4, invariant vs shifted  |
+| 2.4 consequences              | correct as stated (outlines not refereed) | hand                                                |
+| 2.5 jammed conference state   | correct; wording                          | rederived; numerics n = 6                           |
+| 2.6 bounded ties, n = 9       | correct, but KNOWN in print               | rederived; numerics; see literature.org             |
+
+** (a) Equilibria
+Z² − λZ = D diagonal with D a polynomial in Z, hence [D,Z] = 0, hence
+d_i = d_j across every nonzero entry. On a connected block t² − λt − d_c = 0
+with d_c = (Z²)_ii = Σ_j z_ij² > 0 unless the block is one isolated node. Roots of
+opposite sign summing to λ; zero diagonal forces P_ii = −β/(α−β). Converse: a
+direct sum with common α_c + β_c = λ₀ has off(Z²) = λ₀Z, and then
+tr Z³ = ⟨Z, off(Z²)⟩ = λ₀ on the sphere. No gap. A zero block is a set of
+isolated nodes; "zero blocks" should say so.
+
+** (b) Second variation
+Linearisation of (2) at an equilibrium, on tangent H (diag H = 0, tr ZH = 0):
+L(H) = off(ZH + HZ) − 3 tr(Z²H) Z − λH. Since Z² = λZ + D, tr(Z²H) = 0, so L maps
+the tangent space to itself, is self-adjoint there, and ⟨H, LH⟩ = 2tr(ZH²) − λ|H|².
+The decomposition into A, B, M and formula (3) check. Tangency gives
+tr A + tr B = 0 and α tr A + β tr B = 0, so both vanish.
+
+/Surjectivity./ The map M ↦ diag(M + M^T) on {M = PMQ} has adjoint
+t ↦ 2P diag(t)Q. If P diag(t) Q = 0 then also Q diag(t) P = 0, so diag(t)
+commutes with P, so t_i = t_j whenever P_ij ≠ 0, and P_ij = z_ij/(α−β) off the
+diagonal, so t is constant on a connected block. Image = sum-zero vectors, and
+−diag(A+B) has sum −tr A − tr B = 0. Correct. The counts then follow from
+Sylvester's law for the pulled-back form (α−β)(|A|² − |B|²), not from an
+eigen-decomposition: the eigenvalues of L are not ±(α−β) in general (at the
+six-node conference state they are ±2√3/√30 while α − β = 2/√6). The dimensions
+add up to n(n−1)/2 − 1. Note nullity = (k−1)(n−k−1), which is the cleaner form.
+
+Numerics: random constant-diagonal projections (frame-potential descent) for
+n = 3..10 and every k; the Hessian of (2) on the tangent space was assembled
+directly, without using (3). All agree with the formula and with λ.
+
+** (c) Growth directions
+Connected, k ≥ 2: index ≥ 2. Disconnected: H = uv^T + vu^T has disjoint supports
+(zero diagonal), tr(ZH) = 2u^T Z v = 0, H² = uu^T + vv^T on the relevant vectors
+so tr(ZH²) = α_c + α', |H|² = 2, q(H) = 2(α' − β_c) > 0 because β_c < 0 ≤ α'. This
+covers a balanced block plus isolated nodes, which is the case their
+Corollary 4.7 leaves as "balanced with isolated nodes". Connected k = 1 forces
+P = ss^T/n. The rates −2c and −nc (c = 1/√(n(n−1))) and their multiplicities
+n−1 and n(n−3)/2 check by hand and numerically.
+
+Numerics: a list of disconnected and zero-block equilibria (including
+balanced-plus-isolated, sums of balanced blocks, λ = 0 and λ < 0 cases) all
+have index ≥ 1. The script prints their full signature for the record; the
+report gives no formula for these and needs none.
+
+** (d) Almost-sure convergence
+Tried to break it at the point the brief names: saddles forming continua of
+varying dimension and varying index (for example the four-vector frames in R²
+at n = 4 pass through the disconnected equilibrium of two disjoint edges). It
+does not break. Lee, Panageas, Piliouras, Simchowitz, Jordan and Recht,
+arXiv:1710.07406, Theorem 2 (read at full statement and proof, with their
+Theorem 1 = Shub III.7): for a C¹ map g of a manifold with det Dg ≠ 0
+everywhere, the set of starts whose iterates converge to a fixed point at
+which Dg has an eigenvalue of modulus > 1 is null. The proof is pointwise in
+the fixed point plus Lindelöf, so neither isolation nor constant dimension nor
+constant index is used. With g the time-one map of (2) on the sphere:
+g is a diffeomorphism; Dg = exp(L) at an equilibrium, with an eigenvalue e^μ > 1
+because L is self-adjoint with q(H) > 0 for some H; a flow orbit that converges
+to Z* gives iterates converging to Z*. Łojasiewicz on a compact analytic
+manifold gives convergence of every orbit. So almost every start converges to
+an equilibrium with no growth direction, and by (c) those are the balanced
+ones. Sound.
+
+Numerics (supporting only; they cannot test a measure-zero claim): uniform
+starts as in the source at n = 3, 4, 5, 7, 9, 10, 16, starts at distance 10^{-4}
+from connected saddles of every k at n = 6, 8, and from disconnected saddles:
+every run ended at an equal-strength balanced equilibrium.
+
+/Passage to X./ Radial projection is a submersion, so the cone over a null set
+is null. With dτ = r dt: dr/dτ = λr and Z runs (2) in τ. Z(τ) exists for all
+τ ≥ 0 and r(τ) = r₀ exp ∫λ is finite for all τ, so the X-solution covers
+τ ∈ [0,∞) on its maximal interval [0,T), T = ∫₀^∞ dτ/r(τ). Since
+λ → (n−2)/√(n(n−1)) > 0, r grows exponentially in τ, T < ∞ and r → ∞ as
+t → T. Direct integration of (1) at n = 6 confirmed blow-up with balanced signs
+and |x_ij| ratios tending to 1.
+
+** (e) Switching symmetry
+(DXD)² = DX²D and off commutes with conjugation by D, so switching is a symmetry
+of (1) and (2), preserves tr X³, preserves Lebesgue measure, and {±1}^n/±1 acts
+simply transitively on the balanced states. With (d), a law with a density
+gives total balanced probability 1, hence 2^{1−n} each. Monte Carlo at n = 4:
+frequencies 0.118–0.132 for Gaussian starts, and 0.017–0.708 for a law shifted
+by a constant (not switching-invariant), so the hypothesis is doing real work.
+
+** 2.4
+Faction-size law C(n,j)2^{1−n} (halved at j = n/2), critical heights
+(n−2k)/√(nk(n−k)): correct. The Hermitian dimension count adds up and the
+surjectivity argument transfers; the k = 1 critical set is then a torus of
+dimension n−1 equal to the nullity (Morse–Bott), and the saddle argument is
+unaffected. The scale-symmetric bullet is correct for fixed positive D since
+off((DSD^{-1})²) = D off(S²) D^{-1}; "almost every" must then be read inside that
+family, and the source normalises by the norm of X, not of S (direction still
+converges). Both remain OUTLINE-grade as labelled.
+
+** 2.5
+- S ±1 with zero diagonal: S² = (n−1)I + off(S²), so off(S²) = μS iff S has two
+  eigenvalues iff its switching class is a regular two-graph (standard; cite
+  Seidel/Taylor rather than leave it bare). μ = S_ij(S²)_ij is the surplus of
+  balanced over unbalanced triangles on each edge. Marvel et al. 2009 define
+  jammed as "no adjacent configuration of lower energy" and strict jammed as
+  "all adjacent higher", which is μ ≥ 0 and μ > 0 here. Correct.
+- Conference matrix: k = n/2, index = coindex = (n−2)(n+4)/8, nullity (n−2)²/4.
+  At n = 6: 5, 5, 4 with rates ±2√3/√30 = ±0.632456 (five each) and 0 (four).
+  Confirmed numerically on the Paley matrix.
+- s^T S s over the 32 balanced states takes values ±10 (six each) and ±6 (ten
+  each). Noise runs from the conference state: 500 of 600 at value 10 and 100
+  at value 6, none elsewhere; consistent with the report's 0.814 / 0.186.
+- Rescaling identity: exact (residual 0 numerically; one line by hand).
+
+** 2.6
+Linearisation of x_ij' = (1 − x_ij²) off(X²)_ij at a ±1 matrix is diagonal with
+entries −2S_ij(S²)_ij: confirmed by finite differences. Three cliques of three:
+7 on inside edges (7 balanced, 0 unbalanced), 1 on between edges (4 balanced,
+3 unbalanced). Strictly jammed, unbalanced, a hyperbolic sink. The bounded
+flow is switching-equivariant and keeps the cube invariant, the basin of S is
+open and meets the open cube, so with positive density the balanced total is
+< 1 and each balanced state gets < 2^{1−n}. Correct. 40 of 40 bounded runs from
+S plus noise of size 0.3 returned to S; 40 of 40 sphere runs from near S/|S|
+balanced. Note S is not an equilibrium of (2) (two values of S_ij(S²)_ij), so on
+the sphere it is not even a rest point; say that, it sharpens the contrast.
+
+*Not new.* See literature.org §3: Kułakowski (Entropy 27 (2025) 841) states that
+the jammed state (3,3,3) is stable under exactly this bounded dynamics, with
+the same Jacobian criterion, and the November 2026 review says in §4.2.1 that
+stable unbalanced configurations of the saturated model are jammed states.
+"PROVED consequences at n = 9" must be relabelled KNOWN plus an immediate
+corollary, with those citations.
+
+* 4. Gaps and repairs
+- G1 (d), citation. "Lee et al.; Panageas and Piliouras" is too loose for the
+  load-bearing step. Repair: cite arXiv:1710.07406 Theorem 2 by number, state
+  its two hypotheses (C¹ map of a manifold, det Dg ≠ 0) and verify them for the
+  time-one map in one sentence. Panageas–Piliouras 1605.00405 is stated for
+  gradient-descent maps on subsets of R^n and is the weaker fit.
+- G2 (b)/(d), self-adjointness. The proof calls q "the quadratic form of the
+  linearization" without showing the linearisation preserves the tangent space
+  and is symmetric there. Repair: one line, tr(Z²H) = λ tr(ZH) + tr(DH) = 0.
+  Without it, q(H) > 0 does not by itself give an eigenvalue of Dg above 1.
+- G3 (b), counting. Say explicitly that the three numbers come from Sylvester's
+  law for the pull-back of (α−β)(|A|²−|B|²) under the surjection H ↦ (A,B), and
+  that the rates themselves are not ±(α−β). Give nullity as (k−1)(n−k−1).
+- G4 (d), time change. Add that the maximal X-interval corresponds to all
+  τ ≥ 0 (argument in §3(d) above); the report asserts finiteness of ∫dτ/r
+  without saying why the X-solution does not stop earlier.
+- G5 (d), genericity. Add "the exceptional set is closed and null, so the good
+  set is open, dense and of full measure".
+- G6 (e), conditioning. "This stays true given the starting potential" is
+  conditioning on a null event. Repair: "the limiting balanced state is
+  independent of the starting potential and uniform", proved by applying the
+  symmetry to events {f(X₀) ∈ E}.
+- G7 (a). "Zero blocks" → "isolated nodes". State the converse's λ₀ = tr Z³.
+- G8 2.5, wording. "All of these except the balanced ones are saddles" is wrong
+  for k = n−1 (the anti-balanced point is a source; at n = 3 this is the
+  all-negative triangle, a two-graph with λ < 0). Say "have a direction of
+  growth", or restrict to the jammed ones (λ ≥ 0, where 2 ≤ k ≤ n/2 and both
+  index and coindex are positive). Also λ is used both for tr Z³ and for the
+  integer triangle surplus; they differ by the factor √(n(n−1)).
+- G9 2.6, attribution. Relabel as KNOWN with the two citations; keep only the
+  contrast sentence and the explicit failure of the 2^{1−N} hypothesis as the
+  note's own remark.
+- G10 scope of "theirs". The report credits λ and (a) to the source correctly.
+  It should also record that their Lemma 5.4 (instability when D ≥ 0) is proved
+  by a trace count in ambient coordinates; at D = 0 the trace vanishes and the
+  argument does not produce a positive eigenvalue (referee's inference, not a
+  claim of the source). 2.2(c) repairs that case; a paper can say so politely.
+
+None of G1–G10 changes a statement of Theorem 2.2.
+
+* 5. Significance and scope
+- The headline, 2.2(d), resolves a conjecture stated as open in a 2021 IEEE TAC
+  paper and repeated in a thesis; no proof was located (literature.org). The
+  proof is short because it is the now-standard strict-saddle argument, and a
+  reader from optimisation will see it at once. That is a reason to publish it
+  briefly and promptly, not a reason to doubt it.
+- 2.2(b) is the durable new mathematics: a complete signature table for a
+  degenerate landscape whose critical set is the space of equal-norm tight
+  frames. 2.2(e) is elementary but gives exact basin volumes, which the
+  simulation literature has been estimating.
+- Opportunity the report misses. The nullity (k−1)(n−k−1) agrees with the
+  dimension of the space of real equal-norm tight frames modulo rotations in
+  the two cases the Dykema–Strawn abstract (arXiv:math/0307367, abstract only)
+  lets me check: n = 4, k = 2 "a graph" (1) and n = 5, k = 2 "a surface" (2).
+  If their dimension count is (k−1)(n−k−1) in general, which is my recollection
+  and is not verified, then the potential is Morse–Bott at every connected
+  equilibrium where that space is a manifold, the kernel of the Hessian is
+  exactly the tangent space of the frame variety, and the surjectivity step of
+  (b) is the transversality statement behind their manifold theorem. A paper
+  should read that source in full and say which.
+- 2.5 is a modest, correct remark. 2.6 is known.
+- Limits to state: symmetric ties only; complete graph only; no rate of
+  convergence beyond the local rates; no description of which faction split a
+  given start selects.
+
+* 6. Exposition
+Major: (i) fix G1–G4 in the proof of (d); (ii) re-attribute 2.6; (iii) separate
+clearly what is the source's (classification, λ) from what is new (signature,
+(c) for disconnected equilibria, (d), (e)). Minor: G5–G8, G10; define
+"switching" at first use; give the formula for the number of balanced states
+with its reason; in 2.2(d) "All ties end with equal strength" should read
+"|x_ij|/|x_kl| → 1".
+
+* 7. Recommendation
+Accept the mathematics after minor revision (G1–G10). The claim "Conjecture
+1(ii) is proved" is supported. Priority wording must follow the coverage limits
+in literature.org: Google Scholar and MathSciNet were not searched, so the
+novelty sentence stays "to our knowledge".
+
+* 8. What was not refereed
+Sections 3–10 of the report, the OUTLINE items of 2.4 beyond a dimension check,
+and the other scripts in =checks/=.

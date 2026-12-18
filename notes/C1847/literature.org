@@ -1,0 +1,331 @@
+#+title: C1847 • Literature audit: central density, absolute moments, and the β = 2 analogue
+#+date: 2026-12-18
+
+Auditor: Claude Fable 5.2 (=claude-fable-5-2=), as named by the session's system
+prompt; fresh sub-agent, no run ID visible from inside the session. Follows
+=notes/literature-audit-conventions.md=. Search queries contain no names or
+project details.
+
+* Opening summary
+- Questions.
+  (Q1) Are exact relations between the central density and absolute moments of
+  normal sample skewness known?
+  (Q2) Is an exact value of E|G| at n = 5 known?
+  (Q3) Is the quadratic relation for odd n (=odd.org=) known?
+  (Q4) Is the β = 2 eigenvalue analogue of =notes/C1843/report.org= section 1 known
+  in the random matrix literature?
+- Read depth. *1 source read at full text in this audit* (Fisher 1930), out of
+  20 individually named external sources: 1 =full text=, 8 =partial=,
+  2 =secondary only=, 9 =abstract/metadata only=. Three of the partial reads
+  (Lawford; Nakagawa, Hashiguchi and Ono 2021 and 2026) were read at full text
+  by earlier audits for other questions; here they were only searched and read
+  in the passages listed.
+- Verdicts.
+  - Q1, Q2, Q3: *no predecessor located.* Keep "to our knowledge". The negative
+    is limited by two unread originals that could in principle bear on it:
+    Mulholland 1977 (abstract only) and McKay 1933 (n = 4 only, metadata and
+    secondary). MathSciNet and Google Scholar are NOT COVERED.
+  - Q3, method: the mechanism is /not/ new. Quadratic relations between periods
+    of a self-dual connection are a general theorem (Fresán, Sabbah and Yu),
+    with the Bessel moment relations of Broadhurst and Roberts as the known
+    worked case. The note's relation is an instance for a different family.
+    Cite this line of work; claim only the specific relation and its constant.
+  - Q4: *no predecessor located* for the law, moment recurrence or central
+    density of the normalized cubic trace at fixed size. The closest paper
+    (Maciążek, Joyner and Smilansky 2015) treats the first two spectral moments
+    of the Gaussian β-ensembles and states that the third is an open
+    difficulty. This rests on partial reads and searches; it is a weaker
+    negative than Q1 to Q3 and should not be called new without "to our
+    knowledge".
+- Internal precedent (not external prior work): the linear identity between
+  p(0), E|X| and E|X|³ at n = 5 already appears in
+  =notes/C1445/2026-12-11-moment-order-and-five.md= section 3, and in
+  =fable-referee.org= minor comment 5.
+
+* Source register
+Cache keys refer to =/tmp/persistent/tavis/lit-search=; hashes are SHA-256 prefixes
+from its manifest.
+
+** Full text
+1. R. A. Fisher, /The moments of the distribution for normal samples of measures
+   of departure from normality/, Proc. R. Soc. A 130 (1930), 16–28 (pagination as
+   printed on the reprint). =full text=. Cache key =10.1098/rspa.1930.0185=,
+   hash =77e67df255bf4054=, the Adelaide reprint scan with the 1950 author's note.
+   The cached extraction is empty (image-only PDF), so all fourteen PDF pages
+   were rendered to images at reduced resolution and read; small subscripts
+   in the long moment formulas were not verified digit by digit. Content:
+   recurrence in n for γ = k₃k₂^{−3/2}; the n = 3 density; "the exact distribution
+   for n > 3 seems not to be expressible simply in terms of known functions"
+   (§4); even moments μ₂, μ₄, μ₆ and cumulant ratios; joint moments with the
+   higher ratios; the operator relation to moments of k-statistics. No absolute
+   moment, no ordinate at zero, no relation between them.
+
+** Partial
+2. S. Lawford, /Exact finite-sample geometry of the Jarque–Bera statistic/,
+   arXiv:2609.29976v1. =partial= here: keyword search of the extraction for
+   "absolute", "marginal", "open problem", "closed", "recurrence"; read §1
+   history, the passage "Checks against exact moments", and §6 with Open
+   problem 1. Key =arXiv:2609.29976=, hash =23469c802029574a=. Full text earlier in
+   =notes/C1445/audit-modern-statistics.md=. Exact product moments are even
+   polynomial moments by spherical integration; the marginal of S₅ is not
+   evaluated in closed form; holonomicity of the Jarque–Bera law is posed as
+   open. No absolute moment of S_n, no central ordinate relation.
+3. S. Nakagawa, H. Hashiguchi and Y. Ono, /Approximation to probability density
+   functions in sampling distributions based on Fourier cosine series/,
+   arXiv:2103.11712v2. =partial= here: keyword search ("absolute", "mean
+   deviation": no hits; "explicit", "recurrence") and the matching lines
+   only. Key =arXiv:2103.11712=, hash =56e93baf83b95211=. Full text
+   earlier in =notes/C1596/audit.org=. States that the density has no explicit
+   expression beyond Fisher and McKay; uses even moments.
+4. S. Nakagawa, H. Hashiguchi and Y. Ono, /Geary-type expectation identities for
+   Mardia's sample skewness and kurtosis/, arXiv:2611.33832v1. =partial= here:
+   keyword search only ("absolute", "mean deviation", "E|": no hits). Key
+   =arXiv:2611.33832=, hash =4a05a4a1ca1feac5=. Full text earlier in
+   =notes/C1445/audit-modern-statistics.md=.
+5. N. Marumo, T. Oaku and A. Takemura, /Properties of powers of functions
+   satisfying second-order linear differential equations with applications to
+   statistics/, arXiv:1405.4451v1. =partial=: keyword search and the passage
+   introducing the sum of cubes of normal variables. Key =arXiv:1405.4451=, hash
+   =99448bf1011fab67=. Treats the unnormalized sum of cubes, not the ratio; no
+   absolute moments of skewness. Already cited by =skewness-distribution=.
+6. T. Maciążek, C. H. Joyner and U. Smilansky, /The probability distribution of
+   spectral moments for the Gaussian β-ensembles/, arXiv:1510.03898v1. =partial=:
+   abstract and §4 "Higher spectral moments". Key =arXiv:1510.03898=, hash
+   =086e6d0756b637b8= (added by this audit). Joint law of the first two spectral
+   moments for every N and β; §4 explains why the third is hard (stratifying
+   the domain; Meymann's multiplier method, whose extrema are the two-valued
+   points) and gives no law for it. The published version (the search results
+   point to Acta Physica Polonica A) was not compared.
+7. P. B. Slater, /Invariance of bipartite separability and PPT-probabilities
+   over Casimir invariants of reduced states/, arXiv:1512.07210v5. =partial=:
+   §IV on cubic Casimir invariants. Key =arXiv:1512.07210=, hash =d987012c079aef0f=
+   (added). Numerical separability probabilities as functions of a cubic
+   Casimir invariant of a reduced state. Not the law of a normalized cubic
+   trace; no overlap.
+8. G. S. Kopp and S. J. Miller, /Spherical matrix ensembles/,
+   arXiv:1501.01848v2. =partial=: abstract, statement of results,
+   keyword search ("cubic", "third": none relevant). Key =arXiv:1501.01848=, hash
+   =481c633f57acf52d= (added). Joint eigenvalue law for uniform measure on
+   Frobenius spheres of Hermitian matrices; no cubic statistic.
+9. C. Sabbah and J.-D. Yu, /Hodge properties of Airy moments/, arXiv:2112.13405v2.
+   =partial=: keyword search for "quadratic relation", "self-dual", and the
+   reference list. Key =arXiv:2112.13405=, hash =34fb598e8a9720c1=. Used only to pin
+   the two references in items 17 and 18. Whether it states quadratic relations
+   for Airy moments was not determined; see gaps.
+
+** Secondary only
+10. R. C. Geary, Biometrika 34 (1947), DOI =10.1093/biomet/34.1-2.68=.
+    =secondary only= via =notes/C1445/audit-geary.md=, which read all printed
+    pages at full text from the public microfilm scan. That audit records
+    four even moments, the integral recursion in n, the critical values, a
+    numerical ordinate 0.6889 at zero for n = 6, and fitted curves. It was not
+    written to answer Q1 or Q2, so the absence of absolute moments in Geary is
+    an inference from that record, not a targeted reading.
+11. A. T. McKay, Biometrika 25 (1933), OpenAlex =W2006452532=, DOI as indexed
+    there =10.2307/2332278= (the DOI =10.1093/biomet/25.1-2.204= recorded in
+    =notes/C1596/audit.org= returned not-found at OpenAlex, Crossref and Semantic
+    Scholar today). =secondary only= via Lawford (item 2; §4 there reproduces
+    McKay's n = 4 density, read at full text in C1445). Sample size four only.
+
+** Abstract or metadata only
+12. H. P. Mulholland, Biometrika 64 (1977), 401–409, DOI
+    =10.1093/biomet/64.2.401=. =abstract/metadata only=: abstract from the OpenAlex
+    record =W2088811332=. Leading singular terms of the density at its
+    singularities, corrections fitted by moments, tables for n ≤ 25, a moment
+    recurrence deduced from Geary's. Body not accessible (paywall; not
+    attempted beyond the record).
+13. H. P. Mulholland, Biometrika 57 (1970), DOI =10.1093/biomet/57.1.155=.
+    =abstract/metadata only= via =notes/C1445/audit-mulholland.md= (which itself had
+    the published summary only).
+14. S. Nakagawa, H. Hashiguchi and N. Niki, Comm. Statist. Theory Methods
+    (2016), DOI =10.1080/03610926.2013.859704=. =abstract/metadata only= (record E
+    of =notes/C1445/sampling-literature.md=), plus Lawford's description of it
+    (recurrences in n for the joint density and product moments).
+15. R. B. D'Agostino and G. L. Tietjen, Biometrika 60 (1973), 169–173, DOI
+    =10.1093/biomet/60.1.169=. =abstract/metadata only= (OpenAlex =W2090662091=). A
+    comparison of approximations for n ≤ 35.
+16. F. Heiser and E.-W. Knapp, /Moments of Gaussian distributions for small and
+    large sample sizes revisited/ (2024), DOI =10.13189/ms.2024.120111=.
+    =abstract/metadata only= (OpenAlex). Unbiased central moments, simulated
+    distributions. Promoted from the McKay citing set; not relevant on its
+    abstract.
+17. J. Fresán, C. Sabbah and J.-D. Yu, /Quadratic relations between periods of
+    connections/, arXiv:2005.11525v4. =abstract/metadata only= (arXiv API).
+    Existence of quadratic relations between periods of meromorphic flat
+    bundles, with methods to compute the pairings in dimension one.
+18. J. Fresán, C. Sabbah and J.-D. Yu, /Quadratic relations between Bessel
+    moments/, arXiv:2006.02702v2. =abstract/metadata only= (arXiv API). Proves
+    quadratic relations of Broadhurst–Roberts type as a period pairing.
+19. L. R. Shenton and K. O. Bowman, /Johnson's S_U and the skewness and kurtosis
+    statistics/, J. Amer. Statist. Assoc. 70 (1975), DOI =10.2307/2285407=.
+    =abstract/metadata only= (Crossref record; a zbMATH hit). Approximation.
+20. P. Bleher and A. Deaño, arXiv:1011.6338, named in =notes/C1843/report.org= for
+    the cubic matrix model. =abstract/metadata only= in the weakest sense: not
+    opened in this audit; identity taken from that report.
+
+* Searches
+An empty result was told apart from an error as stated per service.
+
+** Web search (standard mode), verbatim queries
+1. =exact "mean absolute" OR "absolute moments" "sample skewness" normal samples "n = 5" density at zero closed form=
+2. ="absolute moments" OR "mean deviation" of "sqrt(b1)" OR "√b1" sample skewness normal exact small samples Geary Mulholland=
+3. ="expected absolute" OR "mean absolute" skewness coefficient normal sample exact value small n "E|g1|" OR "E|b1|" finite sample=
+4. =density of sample skewness normal samples differential equation Picard-Fuchs monodromy quadratic relation odd absolute moments central ordinate=
+5. =Mulholland 1977 "On the null distribution of √b1 for samples of size at most 25, with tables" Biometrika abstract singularities moments=
+6. =distribution of normalized cubic trace "tr H^3" "(tr H^2)^{3/2}" traceless GUE random matrix exact density skewness of eigenvalues=
+7. =Gaussian beta ensemble finite N exact distribution third spectral moment "tr H^3" joint distribution first three spectral moments Selberg=
+8. =random traceless Hermitian matrix unit Hilbert-Schmidt norm distribution of "tr X^3" exact density cubic invariant GUE direction third-order relative entropy maximally mixed state=
+9. =moments of cubic power sum p_3 eigenvalues Gaussian beta ensemble on sphere Selberg integral "sum of cubes" of eigenvalues distribution recurrence fixed N holonomic=
+10. =characteristic function of "tr M^3" GUE finite N Hankel determinant Airy functions exact distribution of cubic trace random Hermitian matrix=
+11. ="cubic Casimir" OR "cubic invariant" distribution random element su(N) uniformly on unit sphere traceless Hermitian "tr X^3" density N=4 beta distribution=
+Each returned ten result links; all were screened by title and snippet. Items
+5 to 8 of the register and the D'Agostino–Tietjen paper came from these. The
+search tool reports that it does not honour quotation marks and OR reliably,
+so these are relevance searches, not exact-phrase negatives.
+
+** arXiv API (=export.arxiv.org/api/query=), verbatim =search_query= and total
+A zero is a parsed =totalResults= of 0 on an HTTP 200; controls with hits are
+included. One query returned "Rate exceeded" and is marked.
+| query                                                                                                                    | total |
+|--------------------------------------------------------------------------------------------------------------------------+-------|
+| =all:"sample skewness" AND all:"absolute moment"=                                                                          | 0     |
+| =all:"sample skewness" AND all:"exact" AND all:"density" AND all:normal=                                                   | 0     |
+| =all:"sample skewness" AND all:"closed form" AND all:normal=                                                               | 0     |
+| =ti:skewness AND all:"Picard-Fuchs"=                                                                                       | 0     |
+| =abs:"sample skewness" AND abs:"absolute"=                                                                                 | 1     |
+| =all:"third spectral moment" AND all:"random matri"=                                                                       | 0     |
+| =all:"traceless" AND all:"GUE" AND all:"cubic"=                                                                            | 0     |
+| =all:"beta ensemble" AND all:"power sum" AND all:"exact distribution"=                                                     | 0     |
+| =all:"relative entropy" AND all:"maximally mixed" AND all:"third order" AND all:"random"=                                  | 0     |
+| =all:"cubic" AND all:"Selberg integral" AND all:"sphere" AND all:"moments"=                                                | 0     |
+| =abs:"third moment" AND abs:"traceless" AND abs:"Hermitian"=                                                               | 0     |
+| =abs:"spectral moments" AND abs:"joint" AND abs:"Gaussian" AND abs:"ensembles" AND abs:"distribution" AND abs:"third"=     | 0     |
+| =abs:"skewness" AND abs:"Gaussian unitary ensemble"=                                                                       | 6     |
+| =abs:"eigenvalue" AND abs:"skewness" AND abs:"random matrix" AND abs:"finite"=                                             | 3     |
+| =all:"Gaussian unitary ensemble" AND all:"skewness" AND all:"eigenvalue" AND all:"exact"=                                  | error |
+| =all:"sample skewness" AND all:normal AND all:exact=                                                                       | error |
+The one hit of the fifth query (arXiv:1704.01179) and the nine hits of the two
+controls were screened by title; none concerns the law of a cubic spectral
+statistic or absolute moments of skewness. The arXiv API searches metadata
+and abstracts, not full text.
+
+** zbMATH Open API (=api.zbmath.org/v1/document/_search=), verbatim =search_string=
+An empty result is the response "successful access. No results found." (HTTP 404).
+| query                                                                   | result                                              |
+|-------------------------------------------------------------------------+-----------------------------------------------------|
+| ="sample skewness" & "absolute moment"=                                   | none                                                |
+| ="sample skewness" & normal & exact & density=                            | 2: Zbl 0318.62013 (item 19), Zbl 1381.62042 (item 14) |
+| ="skewness" & "small samples" & normal & "exact distribution"=            | none                                                |
+| ="skewness" & "normal samples" & "mean deviation"=                        | none                                                |
+| ="null distribution" & "b_1" & skewness=                                  | none                                                |
+| ="spectral moments" & "Gaussian" & "beta-ensembles" & "joint"=            | 1: arXiv:1510.03898 (item 6)                        |
+| ="traceless" & "Hermitian" & "cubic" & "random matri*" & distribution=    | none                                                |
+| ="skewness" & "eigenvalue*" & "Gaussian unitary ensemble"=                | none                                                |
+zbMATH withholds titles and reviews for some records ("contents unavailable
+due to conflicting licenses"); those two hits were identified through their
+DOIs.
+
+** Citation graphs
+Seeds resolved by pinned identifier. Counts are recorded per service. The
+OpenAlex figure is the size of the citing list actually retrieved with
+=filter=cites:<id>=.
+| seed                      | identifier                                  | OpenAlex | Crossref  | Semantic Scholar |
+|---------------------------+---------------------------------------------+----------+-----------+------------------|
+| Fisher 1930               | =10.1098/rspa.1930.0185=, =W2044969303=         | 173      | 78        | 170              |
+| McKay 1933                | =10.2307/2332278=, =W2006452532=                | 10       | 5         | 6                |
+| Geary 1947                | =10.1093/biomet/34.1-2.68=, =W2083106092=       | 17       | 0         | 16               |
+| Mulholland 1970           | =10.1093/biomet/57.1.155=, =W1964620715=        | 6        | 3         | 7                |
+| D'Agostino–Tietjen 1973   | =10.1093/biomet/60.1.169=, =W2090662091=        | 26       | 3         | 41               |
+| Mulholland 1977           | =10.1093/biomet/64.2.401=, =W2088811332=        | 21       | 0         | 15               |
+| Nakagawa et al. 2016      | =10.1080/03610926.2013.859704=, =W2003323840=   | 3        | 0         | 3                |
+| Nakagawa et al. 2021      | =arXiv:2103.11712=, =W3135973800=               | 1        | not found | rate-limited     |
+| Lawford 2026              | =arXiv:2609.29976=, =W7214301500=               | 0        | not found | rate-limited     |
+Findings about the graphs themselves: Crossref reports zero for Geary 1947,
+Mulholland 1977 and the 2016 paper while the other two services report
+citations, so Crossref zeros here are indexing gaps. The McKay seed was found
+by one title query at OpenAlex and then pinned; the DOI carried in C1596 did
+not resolve. The OpenAlex record counts for Fisher (184) and Mulholland 1977
+(24) exceed the lists returned (173 and 21). Semantic Scholar returned
+"Too Many Requests" twice for each arXiv seed; that is an error, not a zero.
+
+Screens (title only):
+- Union of the OpenAlex citing sets of every seed except Fisher: 63 distinct
+  titles, all read. Discriminator: any title about the law, moments or exact
+  values of sample skewness. Promoted: items 15 and 16 and works already in
+  the register. Nothing on absolute moments or a central ordinate.
+- Fisher 1930, OpenAlex set of 173: filtered by the regular expression
+  =skew|b_?1\b|√|absolute|mean deviation|departure|exact (distribution|density|moment)|ordinate|small sample|third=
+  (case-insensitive) to 30 titles, all read. Nothing promoted. The other 143
+  titles were not read.
+- Semantic Scholar lists for Mulholland 1970 (7) and D'Agostino–Tietjen (41),
+  the two seeds where that graph is largest: filtered by
+  =skew|b_?1|√|absolute|exact|density|singular|moment|normality= to 4 and 14
+  titles, all read. Nothing promoted.
+A title screen cannot detect an absolute-moment formula inside a paper on
+another topic.
+
+* Verdicts with their limits
+** Q1 and Q2: exact relation between d and absolute moments; exact E|G| at n = 5
+No predecessor located. Evidence: Fisher 1930 at full text has even moments
+only; the three modern papers closest to the subject contain no absolute
+moment (keyword search of their full extractions, earlier full-text reads for
+other questions); Geary 1947 as recorded by the C1445 audit reports even
+moments and numerical ordinates; arXiv and zbMATH phrase searches return
+nothing; citing-set title screens return nothing. Limits: Mulholland 1977 and
+1970 are known only by abstract, McKay 1933 only through Lawford, the Geary
+record was not made for this question, and MathSciNet and Google Scholar are
+not covered. The digits of E|G| at n = 5 were deliberately not put into a
+search engine.
+
+** Q3: the quadratic relation for odd n
+No predecessor located for this relation or its constant
+2[1 − (−1)^w C(n−1, w)]. The same sources and limits as Q1. The general
+principle has clear antecedents (items 17 and 18): a self-dual connection
+gives quadratic relations between its periods, proved in general and worked
+out for Bessel moments. Both are known here by abstract only, so no statement
+is made about how close their one-dimensional computations come to the
+present family. Recommended wording: present the relation as an instance of
+the period-pairing principle for the skewness system, new to our knowledge for
+this family, and cite items 17 and 18 and the Broadhurst–Roberts conjecture
+through them.
+
+** Q4: the β = 2 analogue
+No predecessor located for: the law of √n Σx³/(Σx²)^{3/2} under the Vandermonde
+weight; the n = 4 product-of-two-betas law for every β; the statement that even
+β stays in the classical system; or the central densities. The nearest work
+found treats only the first two spectral moments and names the third as hard
+(item 6). The generating function side (Hankel determinants of Airy-type
+integrals, the cubic matrix model) is established literature and is already
+attributed in the C1843 report; it was not re-read here. This verdict rests
+on searches and three partial reads. The random matrix literature on finite-N
+moments of traces (loop equations, map enumeration, Jack polynomial methods)
+is large and was not surveyed; a result on moments of tr H³ at fixed N would
+bear on the moment claims and could exist there. Keep "to our knowledge" and
+do not write "new" without it.
+
+* Coverage gaps
+Could not access, which licenses nothing:
+- Mulholland 1977, body (paywalled; abstract only). Most likely place for any
+  earlier exact local or central statement.
+- Mulholland 1970 and 1965, bodies.
+- McKay 1933, original (JSTOR; not attempted beyond metadata).
+- Nakagawa, Hashiguchi and Niki 2016, body (publisher paywall).
+- MathSciNet: NOT COVERED. Google Scholar: NOT COVERED.
+- Semantic Scholar counts for the two arXiv seeds (rate-limited).
+Not done, by choice or time:
+- Geary 1947 was not re-read for absolute moments.
+- Fresán–Sabbah–Yu (both papers) and the Broadhurst–Roberts and Zhou papers on
+  Bessel moment relations were not opened; whether Sabbah–Yu state quadratic
+  relations for Airy moments was not determined. These should be read before
+  the related-work paragraph is written.
+- Bleher–Deaño and the finite-N trace-moment literature were not read.
+- 143 of the 173 Fisher citers were excluded by a title filter without being
+  read.
+- No search on the numerical values of the new constants.
+
+* Surfaces
+No verdict of an earlier audit is changed. One record should be corrected by
+its owner: the McKay DOI in =notes/C1596/audit.org= (register entry 24) does not
+resolve at the three services queried; OpenAlex indexes the paper under
+=10.2307/2332278=. No novelty sentence exists yet for C1847; when one is written
+it needs a ledger row first, and =odd.org= section 6 should point to this file.

@@ -2,7 +2,8 @@
 #+date: 2026-12-18
 
 Model: claude-opus-5-5, a sub-agent of session b4003d5d-bd49-46b1-a293-6e161ec67af0.
-Nothing here has been independently reviewed.
+Section 2 has since been refereed ([[file:referee.org][report]], claude-fable-5-2) and found correct. Its
+repairs are applied here. Literature: [[file:literature.org][audit]]. Sections 3 to 5 were not refereed.
 
 Labels: PROVED (full argument below), OUTLINE, NUMERIC, KNOWN, CONJECTURE.
 Brief: [[file:brief.org][brief.org]]. Findings used: [[file:../C1843/report.org][C1843 report]], [[file:../C1843/ejtt.org][ejtt.org]]. Lead 4 belongs to C1849.
@@ -46,7 +47,7 @@ Balanced means Z = (ss^T − I)/√(n(n−1)) with s a sign vector. There are 2^
 
 ** 2.2 Theorem
 (a) Z in S(V) is an equilibrium of (2) iff, after a permutation, Z is a direct
-    sum of zero blocks and blocks Z_c = (α_c − β_c)P_c + β_c I, where P_c is a
+    sum of isolated nodes and blocks Z_c = (α_c − β_c)P_c + β_c I, where P_c is a
     projection with constant diagonal, α_c > 0 > β_c, and α_c + β_c = λ for all c.
 (b) At a connected equilibrium with k positive eigenvalues,
       λ = (n−2k)/√(nk(n−k)),
@@ -61,7 +62,7 @@ Balanced means Z = (ss^T − I)/√(n(n−1)) with s a sign vector. There are 2^
     ties end with equal strength.
 (e) If the law of the start has a density and is invariant under switching
     X ↦ DXD (D diagonal, entries ±1), each balanced state has probability exactly
-    2^{1−n}, and this stays true given the starting potential.
+    2^{1−n}, and the limit is independent of the starting potential.
 
 Part (a), and λ in (b), are due to Cisneros-Velarde et al. (Theorems 4.4 and 4.5). A
 short proof is given for completeness. The frame language is ours.
@@ -73,7 +74,9 @@ connected block. There X satisfies t² − λt − d_c = 0 with d_c = Σ_j x_ij�
 unless the block is zero. The roots have opposite signs and sum to λ. The zero
 diagonal makes the projection's diagonal constant. The converse is direct.
 
-(b) Along a tangent H, the quadratic form of the linearization is
+(b) The linearization at X is H ↦ off(XH + HX) − λH. It is self-adjoint on V. It
+preserves the tangent space: its product with X is 2tr(X²H) − λtr(XH), and
+tr(X²H) = λtr(XH) + tr(DH) = 0 for tangent H. Its quadratic form is
   q(H) = 2 tr(XH²) − λ|H|².
 Let P be the projection for α, Q = I − P, A = PHP, B = QHQ, M = PHQ. Then
   |H|² = |A|² + |B|² + 2|M|²,   tr(XH²) = α(|A|²+|M|²) + β(|B|²+|M|²),
@@ -84,7 +87,8 @@ Tangency means diag H = 0 and tr(XH) = 0, so tr A = tr B = 0.
 −diag(A + B), a vector of sum zero. The adjoint of M ↦ diag(M + M^T) is
 t ↦ 2P diag(t)Q. If that vanishes then diag(t) commutes with P, so t is constant
 because the block is connected. So the image is all vectors of sum zero. The
-fibre has dimension k(n−k) − (n−1). With (3) this gives the three numbers. The
+fibre has dimension k(n−k) − (n−1) = (k−1)(n−k−1). By (3) and Sylvester's law of
+inertia this gives the three numbers. The rates themselves are not ±(α−β). The
 value follows from kα + (n−k)β = 0 and kα² + (n−k)β² = 1.
 
 (c) Connected, k ≥ 2: the index is at least 2. Not connected: take a nonzero block
@@ -103,11 +107,13 @@ unbalanced equilibrium its derivative has an eigenvalue above 1. By the
 centre-stable manifold theorem, the points whose orbits stay near that
 equilibrium lie in a submanifold of positive codimension. Countably many such
 neighbourhoods cover the saddle set, and preimages of null sets under a
-diffeomorphism are null. This is the standard argument that saddles are avoided
-even when not isolated (Lee et al.; Panageas and Piliouras). So almost every
-start reaches a balanced state. For (1), the cone over a null set is null. Since λ
-tends to (n−2)/√(n(n−1)) > 0, r grows exponentially in the time of (2), so the
-original time ∫dτ/r is finite.
+diffeomorphism are null. This is Theorem 2 of Lee et al. (arXiv:1710.07406), which is
+pointwise and so allows continua of saddles of varying dimension. So almost
+every start reaches a balanced state. The good set is also open, since balanced
+states are sinks, and dense. For (1), the cone over a null set is null. The norm r
+is finite at every time τ of (2), so the maximal solution of (1) covers all τ ≥ 0.
+Since λ tends to (n−2)/√(n(n−1)) > 0, r grows exponentially in τ, so the original
+time ∫dτ/r is finite.
 
 (e) Switching commutes with the flow, preserves the potential, and permutes the
 balanced states transitively. ∎
@@ -133,7 +139,8 @@ Let S be a signed complete graph, as a ±1 matrix with zero diagonal. PROVED:
 - S is an equilibrium of (2) up to scale iff S has two eigenvalues, that is, iff
   it is a regular two-graph. Every edge then has λ more balanced than unbalanced
   triangles. It is jammed iff λ ≥ 0 and strictly jammed iff λ > 0.
-- All of these except the balanced ones are saddles of (2), by 2.2(c).
+- All of these except the balanced ones have a direction of growth, by 2.2(c). The
+  jammed ones are saddles.
 - A conference matrix has k = n/2 and off(S²) = 0, so it is a rest point of (1)
   itself. Its index and coindex are (n−2)(n+4)/8 and its nullity is (n−2)²/4. At n = 6
   that is 5, 5, 4. The rates are ±2√3/√30, each five times, and 0 (NUMERIC).
@@ -156,7 +163,8 @@ A common bounded version is x_ij' = (1 − x_ij²) off(X²)_ij. At a ±1 matrix 
 linearization is diagonal with entries −2 S_ij(S²)_ij (KNOWN). So every strictly
 jammed S is a sink with a basin of positive volume. At n = 9 take three cliques of
 three, friendly inside and hostile between: S_ij(S²)_ij is 7 inside and 1 between,
-so S is strictly jammed. PROVED consequences at n = 9:
+so S is strictly jammed. KNOWN: Kułakowski, Entropy 27 (2025) 841, reports that this
+state is stable under these dynamics (seen through a summary only). Consequences:
 - almost-sure balance fails;
 - for switching-invariant starts with positive density on the cube, each balanced
   state has probability strictly below 2^{1−n}.
@@ -168,7 +176,9 @@ unbalanced corners. From starts near the jammed state, 76% stayed under the
 bounded flow and none under (2).
 
 * 3. The models with self-ties
-PROVED, elementary. For X' = X² the paper shows X(t) = X(0)(I − tX(0))^{-1}.
+PROVED, elementary. Dynnikov and Veselov (arXiv:dg-ga/9506004) already treat tr X³
+on traceless unit symmetric matrices, with Grassmannian critical sets and an
+integrable flow. For X' = X² the paper shows X(t) = X(0)(I − tX(0))^{-1}.
 1. Removing the trace, or rescaling, only changes each eigenvalue by a common
    affine map and changes the clock. So the traceless unit flow follows the same
    path: the standardized spectrum of x_i/(1 − s x_i), with eigenvectors fixed.
@@ -193,7 +203,8 @@ PROVED, elementary. For X' = X² the paper shows X(t) = X(0)(I − tX(0))^{-1}.
    text. McKay's n = 4 skewness law is therefore the law of the starting potential
    of one isotropic random triad.
 
-*Erratum candidate.* Theorem 1 of the supporting text (arXiv and PNAS) says the triad
+*Erratum candidate.* The PNAS supplement could not be opened, so this concerns the
+arXiv version only. Theorem 1 of its supporting text says the triad
 balances when the three starting values are all unequal. From (1, −1, 2) it tends
 to (0, 0, √3) and the product stays negative. PROVED: on a = −b the flow is
 a' = −ac, c' = −a², with c² − a² = 3. The hypothesis should be that the absolute

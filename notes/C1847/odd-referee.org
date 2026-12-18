@@ -1,0 +1,231 @@
+Model: Claude Fable 5.2 (=claude-fable-5-2=), as named by this session's system prompt.
+#+title: C1847 • Referee report on the quadratic relation at zero for odd sample sizes
+#+date: 2026-12-18
+
+Fresh sub-agent context. No run ID is visible from inside the session, so the
+supervisor should record it. This is a first read of =odd.org=, not a re-read.
+
+Read in full: =odd.org=, =proof.org=, =fable-referee.org=; in =skewness-distribution=:
+the introduction of =main.tex= (reconstruction theorem, jump formula, orders,
+moments and algebraic monodromy theorems), =cycles.tex=, =group.tex=, =linear.tex=;
+the scripts =checks/odd_n.py=, =odd_relation.py=, =seven_relation.py=.
+Not read: =system.tex=, =connection.tex=, =moments.tex= (the proof of the moments
+theorem; only its statement is used), and the later sections of the paper.
+
+Companion literature audit: [[file:literature.org][literature.org]].
+Independent check written for this report: =checks/referee_odd.py=.
+
+* Summary and contribution
+For odd n ≥ 5 the note evaluates the monodromy-invariant symmetric form B of
+=skewness-distribution= on the germ of the density vector at zero:
+B(y_0, y_0) = 2c_n[1 − (−1)^w C(n−1, w)], w = (n−1)/2. The proof crosses the
+positive critical values one at a time and shows that each crossing changes
+the self-pairing by ±2c_n C(n,k). For n = 5 and 7 the note turns this into
+explicit algebraic relations between the central density d and the odd
+absolute moments E|G|, E|G|³, using a skew-adjoint scalar equation and the
+Mellin continuation of the moment recurrence.
+
+* Significance and scope
+The paper proves that for odd n the continuations of a physical germ lie on a
+quadric B_s(x,x) = B_s(g,g) and that this saves one differential order, but it
+never evaluates the constant. The note supplies it, and the value is never
+zero. The statistical consequence is new in kind: at a sample size where the
+density has no elementary form, the central ordinate and the odd absolute
+moments are algebraically dependent, with an explicit relation at n = 5 and 7.
+The general theorem is a short corollary of results already in the paper. The
+explicit relations are the part a statistician would read.
+
+* Correctness
+Verdict: the theorem is correct, with c_n = 1 in the paper's normalization,
+and the explicit relations at n = 5 and 7 are correct. The proof as written is
+valid in outline but leaves its first step as an assertion and asks the reader
+to check it. That step is settled below, and a shorter proof is given that
+does not need the one-sided defect argument at all.
+
+** The constant in step 1 is exactly one
+The note writes V'_k = e^{iπ(k−1)/2} K_k h^ν Z_k and says these are the V_k "up to
+one constant". No constant is needed. In =cycles.tex= the class V_k is /defined/
+as F_k − F_{k−1} in the space W of germs at a base point in the upper half-plane,
+with all continuations along upper paths, and equation (cycle-germ) states
+V_k = i^{k−1} K_k u^ν Z_k(u) on the left of t_k. This is the jump formula of the
+reconstruction theorem read in W. The form B on W is the intersection form
+transported by the period isomorphism of the sign-lattice proposition, and
+equation (cycle-period) gives ∫_{Δ_k} = V_k "with their full normalizations".
+The cycle intersection proposition then gives
+B(V_k, V_k) = Σ_{|A|=k} B(δ_A, δ_A) = 2 C(n,k) for n − 3 even. So V'_k = V_k and
+c_n = 1 for every k, including phases. The orientation of each sphere is fixed
+by its phase i^{k−1}, and a self-pairing does not see a sign in any case.
+
+The form is well defined only after the sign convention σ = (−1)^{m(m+1)/2} of
+=cycles.tex=; the introduction of the paper says "up to sign". With σ fixed the
+theorem should read: B(F_w, F_w) = 2[1 − (−1)^w C(n−1, w)].
+
+** Base points and paths
+A self-pairing B(y,y) is invariant under monodromy, so it does not depend on
+the path used to carry the germ at zero to the base point. The worry about
+upper paths applies to cross terms B(V_j, V_k) only. The note's proof avoids
+cross terms; the direct proof below uses them, and they are exactly the ones
+computed in the paper with upper paths. The physical density is real, and
+that is consistent: F_j is the upper continuation of a real germ.
+
+** A shorter proof, and a stronger statement
+For 1 ≤ j ≤ n−2 let F_j = V_1 + … + V_j be the class of the density vector on
+(t_{j+1}, t_j) (lemma on the one relation among the corrections). For i < k the
+intersection proposition gives, counting nested pairs of subsets,
+  B(V_i, V_k) = (−1)^{k−i} C(n,i) C(n−i, k−i) = (−1)^{k−i} C(n,k) C(k,i).
+Hence
+  B(F_k,F_k) − B(F_{k−1},F_{k−1}) = B(V_k,V_k) + 2 Σ_{i<k} B(V_i,V_k)
+    = 2C(n,k) [1 + Σ_{i=1}^{k−1} (−1)^{k−i} C(k,i)] = (−1)^{k−1} 2C(n,k),
+since the full alternating sum over 0 ≤ i ≤ k vanishes. Summing,
+  B(F_j, F_j) = 2 Σ_{k=1}^{j} (−1)^{k−1} C(n,k) = 2[1 − (−1)^j C(n−1, j)]
+by Σ_{k=0}^{j} (−1)^k C(n,k) = (−1)^j C(n−1, j). This holds on every interval, not
+only the central one, and it is symmetric under j ↦ n−1−j as it must be. It is
+never zero for 1 ≤ j ≤ n−2. Because B descends to B_s on W_s (=group.tex=), the
+same value is the constant of the quadric for every derivative f^{(s)}.
+
+The same computation gives B(V_k, F_{k−1}) = −(1 + (−1)^k) C(n,k), so the local
+monodromy T_k fixes F_{k−1} exactly when k is odd and fixes F_k exactly when k is
+even. That is the note's step 2 and step 3 as a corollary: for odd n the
+|t − t_k|^ν term sits on the inner side of t_k for odd k and on the outer side
+for even k.
+
+** The note's own steps 2 to 4
+They are correct. Step 2 needs two facts it does not cite: near t_k every
+solution is analytic plus a multiple of u^ν Z_k(u), with no logarithm at
+half-integral ν (proof of the spanning lemma in =cycles.tex=); and a real
+multiple of |u|^ν on one side continues above t_k to an imaginary multiple on
+the other. With those, reality of the density on both sides forces the
+one-sided structure, the signs are as stated, and D = −V_k as an element of W.
+Step 3 is then right: T_k x = x − B(V_k,x)V_k/C(n,k) and V_k ≠ 0. Step 4 and the
+binomial sum are right.
+
+** The radical
+B(y_0,y_0) is defined on W whether or not B is degenerate, so the theorem needs
+no change for n ≥ 9. The last paragraph of the note's section 2 is wrong,
+though: it says that at n = 9 and 11 the form "must be read on the full vector
+Y". The paper proves ker ℓ_s ⊂ R (=linear.tex=, used in =group.tex=), so B descends
+to the scalar germs and the quadric is a rational relation among the jets of f
+of order r − 1. I computed this descended form numerically at n = 9: a 6 × 6
+symmetric matrix with one zero eigenvalue. One caution for anyone who writes
+the n = 9 relation: zero is an apparent singular point of the order-six scalar
+equation there (its leading coefficient has a factor t, forced by the
+polynomial solution of degree one), so the jets (f, …, f^{(5)}) at zero satisfy a
+linear relation and do not coordinatize W_0.
+
+** From derivatives at zero to odd absolute moments
+The route is sound. For odd n zero is not a critical value, f is analytic and
+even there, and μ(k) = E|T|^{2k} has simple poles at k = −j − 1/2 with residue
+f^{(2j)}(0)/(2j)!. The recurrence coefficients printed by =odd_n.py= at n = 7 have
+the needed zeros (P_0 at −1/2, −3/2, −5/2; P_1 at −3/2, −5/2; P_2 at −5/2), so the
+continued recurrence at k = −5/2 and −3/2 expresses f''(0) and f''''(0) through d,
+E|T| and E|T|³. Two arguments are missing from the note and must be written:
+1. the recurrence holds for the meromorphic continuation of μ, not just at
+   integers (comment M2 of the earlier report: test L f = 0 against |t|^{2k} for
+   Re k large, then continue);
+2. the bilinear concomitant of the skew-adjoint operator is a nonzero
+   monodromy-invariant symmetric form, hence a multiple of B because the
+   invariant symmetric form is unique up to scale when the radical is zero
+   (orthogonal group acting irreducibly; n = 5 and 7).
+The multiple is then fixed by one class, for example V_1 at the endpoint. The
+script instead adds the contributions of all critical values with sides
+assigned by hand; that is correct but hides the fact that only one
+normalization is needed.
+
+* Independent verification
+=checks/referee_odd.py= shares no code with the note's scripts. Run
+=uv run --no-project --with sympy --with mpmath python referee_odd.py N=
+for N = 5, 7, 9 (seconds to about two minutes). It uses only the exact even
+moments (computed from the moments of Σ X_i³ for independent normals), the
+existence clause of the moments theorem, and the local exponents. It does not
+use the jump formula, K_k or the intersection form to build the density.
+
+1. Recurrence. Nullity one at each n in the guaranteed shape. Agrees with
+   section 3 of the note at n = 5 and 7.
+2. Density. On each interval a solution of the dual equation; across t_k the
+   analytic part continues and the coefficient of |t − t_k|^ν on the left is
+   unknown. The w unknowns are fixed by evenness at zero and total mass (at
+   n = 9 one evenness row is replaced by E T², for the reason given above).
+   The next exact even moments are then reproduced to better than 10⁻⁵³.
+3. One-sidedness and K_k. The fitted one-sided coefficients equal the paper's
+   K_k (rescaled) to working precision, on the side and with the sign the note
+   predicts: left for odd k, right for even k, at n = 5, 7, 9.
+4. Jump formula. With V_k built from the paper's formula and carried to a base
+   point in the upper half-plane along upper paths: Σ_k V_k = 0 and
+   F_k − F_{k−1} = V_k to 10⁻⁵³ (10⁻²⁴ for the innermost interval at n = 9, where the
+   path passes close to the apparent singular point).
+5. The form. The symmetric form on scalar jets is solved from "V_k is
+   orthogonal to the solutions analytic at t_k" at all n − 1 critical values.
+   The solution is unique up to scale. Normalized by B(V_1,V_1) = 2n it gives
+   B(V_k,V_k)/2 = C(n,k) for every k, the full Gram matrix of the intersection
+   proposition to 10⁻⁴², and B(F_j,F_j) = 10, −10 at n = 5; 14, −28, 42 at n = 7;
+   18, −54, 114, −138 at n = 9. These are 2[1 − (−1)^j C(n−1,j)]. This is the
+   requested test of the ratios at n = 9, and it passes.
+6. Explicit relations with d, a, b computed here.
+   n = 5: d(20a − 9d) − 80/(3π²) = 8·10⁻⁵⁶.
+   n = 7: the residual of the displayed relation is 2·10⁻⁴⁷ against terms of
+   size 2·10⁵, with d = 0.667004083849069593…, a = 0.485609835558516925…,
+   b = 0.368568846248262666….
+   For the record at n = 9: d = 0.708898486462176421…, a = 0.465267037961092996…,
+   b = 0.341765890332208792….
+
+I also ran =odd_n.py 7= and the symbolic part of =odd_relation.py 7=; both
+reproduce the stated recurrence, the skew-adjointness and the relation.
+
+* Major comments
+M1. State the theorem without c_n: B(F_j,F_j) = 2[1 − (−1)^j C(n−1,j)] for every
+   interval j, with the sign convention of =cycles.tex=. Delete "to check in
+   review" and the ledger item asking for a closed form of c_n. What depends
+   on convention is the factor between a bilinear concomitant and B, and that
+   is fixed by one endpoint class.
+M2. Replace or precede the proof by the direct computation above. Keep the
+   one-sided description as a corollary, with the two citations it needs.
+M3. Correct the n ≥ 9 paragraph: the form descends to the scalar germs. Record
+   that zero is an apparent singular point of the scalar equation at n = 9.
+M4. Write out the Mellin continuation and the identification of the
+   concomitant with B (two short arguments, listed above). Print the P_i and
+   their zeros in the note.
+M5. Reproducibility. =odd_n.py= writes a pickle to a hard-coded session
+   scratchpad path and =odd_relation.py= reads it; the numeric branch of
+   =odd_relation.py= needs two undocumented arguments; =seven_relation.py= carries
+   pasted values. The "31 digits" and "18 digits" claims cannot be replayed
+   from a recorded command. Before any paper-facing use, bundle script,
+   replay command and certificate per the reproducibility conventions.
+   =referee_odd.py= can serve as the independent replay.
+M6. Dependence. The explicit relations rest on the existence clause of the
+   moments theorem (to identify the recurrence from finitely many moments).
+   The general theorem rests on the reconstruction theorem, the spanning
+   lemma and the intersection proposition. Say so. None of this depends on
+   the Gamma value of d at n = 5.
+
+* Minor comments
+1. Section 4, "at n = 7 the pair (d, a) determines b up to a choice of sign":
+   correct; say which root is the true one (the residual above is for the
+   stated sign).
+2. Section 5, "K_k is π⁻¹ times an algebraic number": correct for odd n.
+3. Free upgrade: the constant of the quadric in the proof of the orders
+   theorem is never zero for a physical germ, on any interval and for any s.
+4. Counting unknowns, the n = 9 relation should involve d and the first three
+   odd absolute moments. I did not compute the recurrence zeros at n = 9, so
+   this is a count and not a check.
+5. The first line of the note should say which normalization of G is used
+   (divisor n in both moments, G = √n T with T on the unit sphere).
+
+* Prior work
+See =literature.org=. In short: no predecessor located for the relations or for
+an exact E|G| at n = 5, with Mulholland 1977 and McKay 1933 unread in the
+original. The mechanism (a quadratic relation between periods from a
+self-dual connection) is known in general and should be cited.
+
+* Recommendation
+Accept after minor revision. The mathematics is right. The revision is
+M1 to M4, which shorten the note.
+
+On placement: I would put the general statement, with its five-line proof and
+the sidedness corollary, into =skewness-distribution= as a corollary next to the
+completion of the proof of the orders theorem, since it uses nothing else and
+sharpens a statement already there. I would put the explicit relations at
+n = 5 and 7, the moment conversion and the closed form for E|G| at n = 5 into a
+separate short paper for statisticians, citing that corollary. They need the
+value of d from =skewness-k3-five= and a different audience, and
+=skewness-distribution= is already long. If only one home is allowed, choose the
+separate short paper.
