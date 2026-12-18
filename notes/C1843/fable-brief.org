@@ -1,0 +1,46 @@
+#+title: C1843 • Brief for the Fable "what did we miss" read
+#+date: 2026-12-18
+
+* Goal
+Tavis asks how this portfolio might extend information geometry, and in
+particular Frank Nielsen's programme as surveyed in "Non-Euclidean
+Computational Geometry and Its Applications in Machine Learning" (2026,
+https://franknielsen.github.io/NonEuclideanCG4ML.pdf). He also asks which
+bridges between objects or theories we have missed, and what information
+geometry could profitably import into our work.
+
+* Order of work
+1. Before opening the draft, read the sources below and write your own list
+   of bridges and imports. Save it as =fable-independent.org= here.
+2. Then read =draft.org=. Attack it: wrong or overstated claims, identities
+   that are classical or trivial, prior work that pre-empts a claim.
+3. Save =fable-review.org=: what the draft missed, what it has wrong, what
+   you would drop, and your own ranking of next moves with a first
+   decisive test for each.
+
+* Sources
+- =papers/summary/ABSTRACTS.md=, all areas (skim), and
+  =papers/summary/THREADS.md=.
+- =notes/work-summary-results-snapshot.md=, lines before "Changes since
+  December 7", and the catalogue. Do not read the historical sections.
+- =papers/weighted-sphere-moments/main.tex=, =papers/ordered-reconstruction/main.tex=,
+  =papers/attention-subset-cost/main.tex=: introductions and theorem statements.
+- Bayesian optimization: =notes/C1724/= (bayes, batches, skewness),
+  =notes/C1726/report.org=, =notes/C1728/report.org=, =notes/C1729/report.org=,
+  =notes/C1732/report.org=.
+- Nielsen's note, from the URL above. Extract text with pdftotext via nix.
+
+* Rules
+- Separate what you proved, checked numerically, recall from the
+  literature, or conjecture. Give arXiv or DOI for prior work, and say
+  whether you opened it.
+- Edit only =notes/C1843/fable-*.org= and scripts under
+  =notes/C1843/checks/fable-*=. No commits. No subagents.
+
+* Priority watch (Tavis asked for this explicitly)
+Look for literature our papers missed, by web search, across every paper you
+touch here. Put it in =fable-priority.org=: paper, our claim, the prior
+source with a link, how much of it you read, and whether it pre-empts the
+claim, overlaps it or is only a missing citation. Open the source before
+calling anything a pre-emption. Check section 5 of the draft too.
+Never put Tavis's name or private project details in a search query.

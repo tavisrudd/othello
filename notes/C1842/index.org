@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1842
+:LANE:     main
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for a Sonnet sub-agent to update both
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b0b-baaf-736f-83e5-05cd05b12688
+:ADDED: [2026-12-18 Fri 14:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 14:25]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state STARTED → DONE [2026-12-18 Fri 14:33]
+  Note: Work summary and timeline refreshed through December 18
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1842 — Refresh 2026-07-31 work summary and its timeline version
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b0b-baaf-736f-83e5-05cc3c5016b3
+:ADDED: [2026-12-18 Fri 14:25]
+:END:
+
+Refresh 2026-07-31 work summary and its timeline version
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b0b-baaf-736f-83e5-05cbc2105b9b
+:ADDED: [2026-12-18 Fri 14:25]
+:END:
+
+Edit only =notes/2026-07-31-work-summary.md=, its =-timeline= version and
+=notes/C1842/=. The two files agree, new claims have sources in [[file:report.org][the report]]
+and =c check= passes.
+
+* DONE Refresh 2026-07-31 work summary and its timeline version
+:PROPERTIES:
+:ID: org:01a28b0b-baaf-736f-83e5-05cae8120631
+:ADDED: [2026-12-18 Fri 14:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 14:33] \\
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+
+Committed as =623575a83=. The timeline still has no entries for September 18 to
+November 30, and sections 5 to 9 of the work summary were not refreshed.

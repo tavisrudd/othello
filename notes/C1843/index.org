@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1843
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for a draft report, then a Fable pass for what we missed
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b0f-19be-718b-9563-038f9c0f3d24
+:ADDED: [2026-12-18 Fri 14:29]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 14:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1843 — Information geometry bridges: review of the portfolio against Nielsen's programme
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b0f-19be-718b-9563-038e54a2c99f
+:ADDED: [2026-12-18 Fri 14:29]
+:END:
+
+Information geometry bridges: review of the portfolio against Nielsen's programme
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b0f-19be-718b-9563-038d985f999f
+:ADDED: [2026-12-18 Fri 14:29]
+:END:
+
+Private notes under =notes/C1843/= only, with no manuscript edits. Review the
+refreshed snapshot, find bridges and imports between the portfolio and Nielsen's
+2026 survey, and watch for missed prior work. Complete when an independent Fable
+read has been reconciled with the draft in a final report.
+
+* TODO Information geometry bridges: review of the portfolio against Nielsen's programme
+:PROPERTIES:
+:ID: org:01a28b0f-19be-718b-9563-038c96db7f81
+:ADDED: [2026-12-18 Fri 14:29]
+:END:
+
+- [[file:draft.org][Draft report]], with numerical checks in =checks/=.
+- [[file:fable-brief.org][Brief for the Fable read]], which writes =fable-*.org= here.

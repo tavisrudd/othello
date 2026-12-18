@@ -1,0 +1,204 @@
+#+title: C1843 • Information geometry bridges • draft before the Fable read
+#+date: 2026-12-18
+
+Private draft by the main Claude session (configured model claude-opus-5-5).
+Literature status throughout is search-level unless stated: a few web
+searches, results read as snippets. Nielsen's 2026 note was read in text
+extraction except its third-party bibliography. No novelty claim is made.
+
+Evidence labels: PROVED (short argument given here, unreviewed), CHECKED
+(numerical, scripts in =checks/=), IMPORTED (from our cards or papers),
+LEAD (unproved).
+
+* 1. Summary
+1. Weighted sample skewness is the Amari–Chentsov cubic tensor of the
+   categorical model, evaluated on Fisher-unit directions. The skewness
+   papers are therefore already theorems of information geometry.
+2. The A₅ cubic pencil joins two classical information geometries: the
+   six-outcome categorical model at its centre, and the shape part of the
+   centred trivariate Gaussian model. At the Gaussian end the analogue of
+   the skewness law is exactly uniform.
+3. The box count in expected hypervolume improvement (EHVI) is a vertex
+   count for additively weighted Voronoi diagrams in Funk simplex geometry,
+   which is the setting of Nielsen's Hilbert simplex work. It is also the
+   zero-temperature limit of a Bregman-type lower envelope.
+4. The path formula in =ordered-reconstruction= gives the exact total
+   variation circumcentre of every finite one-parameter exponential family.
+5. =attention-subset-cost= counts the atoms needed to sparsify a Bregman
+   generator uniformly on a ball.
+
+* 2. Bridges
+** 2.1 Skewness and the Amari–Chentsov tensor
+PROVED, CHECKED. Let w be a positive probability vector and q = w(1+εf) with
+E_w f = 0 and E_w f² = 1, so f is a Fisher-unit tangent direction. Put
+U_i = √w_i f_i. Then U is a unit vector orthogonal to √w, and
+  E_w f³ = Σ U_i³/√w_i,
+which is the statistic T of =weighted-sphere-moments=. The left side is the
+Amari–Chentsov tensor at w on (f,f,f). Expanding the logarithms,
+  KL(w:q) − KL(q:w) = −(ε³/6) T + O(ε⁴).
+
+Consequences, each a restatement of a proved theorem for a direction drawn
+uniformly from the Fisher unit sphere at w:
+- The density of skewness at zero for n = 5 and 6 is the density, at zero, of
+  the leading asymmetry of the Kullback–Leibler divergence at the uniform
+  distribution on n outcomes.
+- The critical directions are the standardized indicators of events A, with
+  height (1−2p)/√(p(1−p)), p = w(A). The Survival theorem says that the law
+  of local asymmetry is singular exactly at the skewnesses of events.
+- The Recovery theorem says that the first n−1 nonconstant even moments of
+  local asymmetry determine w up to relabelling, for known n.
+- C1726 gives Fisher eigenvalue orders ε² to ε^{2(n−1)} near equal weights.
+  This is a worked example of a nearly degenerate statistical model.
+  IMPORTED, internal review only.
+
+What it adds to the field: the tensor is normally used pointwise. Here its
+whole value distribution on the unit sphere is computed, with singularities,
+recurrences and inversion. The identity itself is elementary and may be
+known. The theorems are ours.
+
+** 2.2 The A₅ pencil between two models
+Let a_1..a_6 be unit vectors on the icosahedral axes and M(x) = Σ x_i a_i a_iᵀ
+on the sum-zero space. M is an isometry up to scale onto traceless symmetric
+3×3 matrices, and det M(x) is proportional to 5s + 3√5 c. CHECKED to machine
+precision; the determinant identity is already in
+=chordal-conference-reconstruction=.
+- s = Σ x_i³ is the Amari–Chentsov cubic of the six-outcome model at its
+  centre, up to scale.
+- tr M³ = 3 det M. The third cumulant of the centred Gaussian model is a
+  multiple of tr (Σ⁻¹V)³. The chordal member is therefore the Gaussian cubic
+  on volume-preserving directions, up to scale. The conjugate chordal member
+  comes from the conjugate icosahedral embedding.
+- PROVED, CHECKED. On the unit sphere the chordal cubic, divided by its
+  maximum, is uniform on [−1,1]. The traceless matrices have eigenvalues on a
+  circle, the orbit volume is the product of eigenvalue gaps, proportional to
+  |sin 3θ|, and the cubic is cos 3θ. This is Cartan's isoparametric cubic, so
+  treat the law as likely known.
+- CHECKED. For cubic multiplication C_x, the commutator [C_x,C_y] on
+  two-forms is scalar at the Segre member and at none of the other members
+  tested. At the chordal members its eigenspaces have dimensions 3 and 7, and
+  at generic members 3, 3 and 4. This is a statement about the tensors.
+  Relating it to curvature of an ambient model needs care with the omitted
+  trace direction.
+
+Reading: full S₆ symmetry leaves only the Segre cubic, as Chentsov's theorem
+leads one to expect. Reducing to A₅ opens a line of invariant cubics, and a
+second classical model sits on it. The value law moves from a K3 period with
+a corner at zero to a uniform law. LEAD: the law along the whole pencil, and
+where its critical values collide.
+
+** 2.3 Hypervolume improvement and Funk Voronoi diagrams
+PROVED as a dictionary, minimizing d objectives. Write a point as y + t·1
+with y in R^d/R·1. The first height at which a site p blocks it is
+max_i(p_i − y_i). The lower envelope over sites is an additively weighted
+Voronoi diagram for the simplex distance in dimension d−1. This is the Funk
+distance on the open simplex in logarithmic coordinates; its symmetrization
+is the Hilbert simplex distance. Maximal empty corners, the EHVI local
+bounds, are the local maxima of the envelope once walls are added.
+
+IMPORTED counts for v generic sites, walls included:
+- 4 objectives, dimension 3: ⌊3v²/8⌋ + 4v − 3 for v ≥ 4 (C1732, exact).
+- 5 objectives, dimension 4: 35v²/36 + 56v/9 + O(1) (C1729).
+Boissonnat, Sharir, Tagansky and Yvinec (doi:10.1007/PL00009366) give
+Θ(n^⌈d/2⌉) for simplicial distances in dimension d. Our results would supply
+leading constants for this vertex type. Their full complexity counts more
+kinds of face.
+
+Bregman link. Replacing max by τ log Σ exp(·/τ) turns the envelope into a
+lower envelope of linear functions with coefficient vectors exp(p/τ). At each
+τ this is an ordinary convex hull problem, as for Bregman Voronoi diagrams.
+The upper bound theorem allows about v²/2 facets for 4 objectives and v² for
+5. The limit allows only 3v²/8 and 35v²/36, so the limit is strictly more
+constrained. Comăneci and Joswig (arXiv:2206.09163) already treat asymmetric
+tropical Voronoi diagrams as limits of power diagrams.
+
+LEAD: for unweighted sites, that is, normalized probability vectors, find the
+sharp constant. This is the version Nielsen's community would ask for.
+
+** 2.4 Exact total variation circumcentres
+PROVED from the theorem in =ordered-reconstruction=. Its hypothesis is that
+every outcome probability is quasi-concave in the ordered parameter. For
+p_θ(x) = h(x) exp(θT(x) − F(θ)), log p_θ(x) is concave in θ. The theorem
+therefore covers every compact interval of every finite one-parameter
+exponential family, including the geometric-mixture arc between any two
+finite laws with common support. The radius is the maximum over increasing
+paths of the summed successive distances divided by the number of vertices,
+and a witness needs at most one vertex per outcome.
+
+Nielsen computes smallest enclosing balls for Bregman divergences and treats
+the same arcs as likelihood ratio exponential families. The exact total
+variation ball on those arcs, with a finite certificate, is a direct
+addition. This is the cheapest publishable extension here.
+
+** 2.5 Sparse Bregman generators
+With values equal to keys, softmax attention is ∇F for F(θ) = log Σ m_i
+exp⟨θ,k_i⟩. The paper's equal-values theorem then gives min(N,R) atoms,
+asymptotically, for uniform approximation of ∇F on a ball, with
+R = (L/log L)^h/h! and L = log(1/ε). PROVED corollary: if the gradients
+differ by at most ε on a convex set, the Bregman divergences differ by at
+most 2ε|θ₁ − θ₂|. This is an optimal deterministic counterpart to Nielsen's
+Monte Carlo information geometry, which samples the generator. The lower
+bound is for gradients. A lower bound for divergences is a LEAD.
+
+** 2.6 Smaller links
+- The log-partition function of exp(θT) on the sphere is a generator whose
+  integral satisfies a linear differential equation. The holonomic gradient
+  method of Takayama and coauthors uses such equations. Our least-order
+  theorems say how small the system can be.
+- =channel-information-profiles= concerns Kullback–Leibler contraction. The
+  Birkhoff contraction used in Nielsen's Hilbert geometry work is a natural
+  second coefficient to compare.
+- The fixed-size batch laws in C1521 and C1526 are exponential families with
+  elementary symmetric polynomials as partition functions. Fitting target
+  inclusion rates is inversion of a Legendre map. This is known territory.
+
+* 3. What to import
+1. Invariance. Ask which statistics in the skewness papers survive Markov
+   embeddings. That separates canonical results from coordinate choices.
+2. Holonomic gradient descent, to compute maximum likelihood in the tilted
+   family exp(θT) and test the differential systems as software.
+3. Dual coordinates and projections for the batch inclusion fit in C1526.
+4. Affine-invariant statistical structures on centred Gaussians
+   (arXiv:2504.12640) as the reference point for section 2.2.
+5. Quantum monotone metrics for =transversal-leakage-cost= and
+   =local-circuit-traversal=. Compare the bounds with Fubini–Study length.
+   LEAD, and quantum speed limits may already cover part of it.
+
+* 4. Bridges we had missed
+- The skewness papers and =weighted-sphere-moments= never mention the
+  Amari–Chentsov tensor. An older note (2026-07-21, section 9) used the tensor
+  for the Clebsch sheet sign, but nobody joined it to skewness.
+- =chordal-conference-reconstruction= uses traceless self-adjoint matrices
+  without naming Cartan's isoparametric cubic.
+- The C1715 to C1732 box-count cards do not mention Funk or Hilbert geometry,
+  Boissonnat et al., or Comăneci and Joswig.
+- =ordered-reconstruction= does not state the exponential family corollary.
+
+* 5. Priority and citation watch
+None of these is a confirmed pre-emption.
+1. =attention-subset-cost= does not cite Cohen, "Query-Oblivious Coresets for
+   Softmax Attention" (arXiv:2609.06327). C1494 and C1506 read it in part and
+   compared it. Its regime differs (unweighted subsets, dependence 1/ε).
+   A referee will expect the citation. Highest priority of the five.
+2. The EHVI box counts need a check against Boissonnat et al. and Comăneci and
+   Joswig before any claim, since an exact simplex-Voronoi count would
+   pre-empt them.
+3. =skewness-distribution= and =weighted-sphere-moments= do not cite the
+   holonomic gradient literature (arXiv:1005.5273, arXiv:1503.00378). No
+   search hit applies it to sample skewness.
+4. =chordal-conference-reconstruction=: add an attribution for Cartan's cubic.
+5. =ordered-reconstruction=: one search on total variation centres of monotone
+   likelihood ratio families found nothing. Too thin to rely on.
+
+* 6. Considered and set aside
+- Kuramoto papers and hyperbolic barycentres. The known link needs equal
+  all-to-all coupling. Conference-matrix signs break the Möbius symmetry.
+- Siegel–Klein geometry for intermediate Jacobians. Same space, but no
+  question on either side that the other answers.
+- Griffiths group, Selmer and projective cap results. No bridge found.
+
+* 7. Proposed order
+1. Exponential family corollary for =ordered-reconstruction= (2.4).
+2. A short note on the law of the Amari–Chentsov tensor (2.1 and 2.2), after a
+   literature audit.
+3. The Funk Voronoi dictionary and unweighted constant (2.3).
+4. The attention citation fix, independent of everything else.
