@@ -1,0 +1,73 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1834
+:LANE:     cap
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-17, following C80 and the C1737 pentad comparison. Use the recent advances briefing.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:ID: org:01a286f9-0fbb-7324-804b-5c3ba0af692b
+:ADDED: [2026-12-17 Thu 19:26]
+:END:
+#+title: C1834 — What would an all-q projective cap game theorem imply, and which proof tools could transfer to Bloch–Kato or other conjectures?
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a286f9-0fbb-7324-804b-5c3a24828772
+:ADDED: [2026-12-17 Thu 19:26]
+:END:
+
+Suppose we could determine the winner from the empty plane PG(2,q) for
+every prime power q. What else would we learn from the answer alone?
+What would we learn only from the way we proved it? Which missing tool
+in another conjecture would be worth designing the cap proof to supply?
+
+[[file:../C80/index.org][C80]] rules out a single losing verdict for all odd q. Its
+[[file:../C80/report--field-invariants.org][field comparison]] gives two tests for a proposed explanation. The regular
+pentad has opposite outcomes at 11 and 31 despite matching chord data.
+Covering every legal sixth by projective images of losing seven-point
+targets requires quadratically many target classes as q grows. That
+bound concerns one proof method. Could a short rule generate the growing
+family and certify every reply?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a286f9-0fbb-7324-804b-5c3937a1e6e3
+:ADDED: [2026-12-17 Thu 19:26]
+:END:
+
+Write a comparison in notes/C1834/ using conditional statements. Keep
+odd-only results, eventual results and all prime powers distinct.
+The comparison can proceed before an all-q proof exists. Leave the
+arithmetic cards and the survey unchanged.
+
+* TODO Identify a consequence of the winner rule and test two possible proof transfers
+:PROPERTIES:
+:ID: org:01a286f9-0fbb-7324-804b-5c38cfa3f7b7
+:ADDED: [2026-12-17 Thu 19:26]
+:END:
+
+1. Give the winner rule as a black box. Can it decide an independent
+   question about complete arcs, saturating sets or other avoidance
+   games? Track what is lost when the rule supplies neither a strategy
+   nor a bound on the terminal size. Give a reduction or isolate the
+   extra hypothesis it would need.
+2. Now grant a uniform strategy with checkable certificates. In the
+   [[file:../C1737/pentads.org][C1737 Bloch–Kato search]], can a rule for replacing a move preserve
+   the desired local direction while controlling every other endpoint?
+   Test it against the unshared-row obstruction and the existing
+   spanning-tree test. Name the arithmetic step it would advance and
+   the global conditions still missing.
+3. Choose a second conjecture from the [[file:../recent-advances-in-math.org][recent advances briefing]].
+   Start with the [[file:../recent-advances-in-math.org::#tensor-proof-search][exceptional-set search for Vojta]]. What would force a
+   search for a uniform certificate to terminate? Could a failed search
+   yield a single obstruction, and what would rule that obstruction out?
+   Preserve the briefing's distinction between claims and checked results.
+
+For each comparison state the inputs, output and first unsupported step.
+A counterexample to a proposed transfer is a useful outcome. Finish by
+naming the one intermediate cap lemma most worth pursuing for its use
+elsewhere, or explain why none of the comparisons justifies one.

@@ -36,6 +36,9 @@ sixths then give the first player a winning seventh.
 The [[file:report--field-invariants.org][field-transfer results]] give the exact growth of the legal menu and
 a quadratic lower bound for proofs by seven-point target classes.
 
+[[file:../C1834/index.org][C1834]] asks what an all-q winner classification would imply elsewhere
+and which proof tools might transfer to Bloch–Kato and other conjectures.
+
 The older Hall and defect-transport work concerns restricted positions.
 C82 has no field-uniform winning-reply family to count. Its separate
 hypothesis stays gated. The [[file:../2026-07-25-c80-status-ledger.md][status ledger]] records the earlier results.
