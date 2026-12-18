@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1737
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1733 gives a strict residual ray class test at conductor exponent 86. Test this finite alternative to square detection with the 71 and 971 detectors and acyclic prime classes.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-16 Wed 08:44]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → WAITING [2026-12-17 Thu 21:05]
+  Note: Second 29-adic pair certified (pair2.org, 15cc55f61); paused at degree-840 Minkowski wall (2^3954) and q=59 dihedral-parity conductor wall (log N ~ 97)
+  User: tavis
 :END:
 #+title: C1737 — Certify the degree-840 ray quotient for the rational rank-two upper bound
 #+date: 2026-12-16
