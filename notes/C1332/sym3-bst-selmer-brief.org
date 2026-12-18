@@ -99,6 +99,8 @@
 :ID: org:01a28774-b943-739a-b2d3-4eea33ca2a84
 :ADDED: [2026-12-17 Thu 21:41]
 :END:
-- [ ] Record checklist disposition on C1332.
-- [ ] Complete style, attribution, evidence, build, protected-text, disclosure
-  and mirror checks. Tavis controls all publication.
+- [X] Record checklist disposition on C1332 (cold read by Gemini 4 Neon Medium =44f0100a-efb1-47e7-81ab-2d80f52ea29d=; Fable/Astra model-specific gate noted open).
+- [X] Complete style, attribution, evidence, build, protected-text, disclosure
+  and mirror checks. Authority source: =5d3a5b557=; mirror =~/src/math-papers/sym3-bst-selmer=
+  commit =c43f325=, tag =v0.1.0=, =content_sha256= =0a605dfa84b0f3ec9bf1e61bd91eeb8c93a3ff75e20f3ebd55db4348cd2213ce=.
+  SSH remote configured (=git@github.com:tavisrudd/sym3-bst-selmer.git=), not pushed. Tavis controls all publication.
