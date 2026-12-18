@@ -126,7 +126,7 @@ for page, own in zip([src[src.index("{prologue}"):src.index("\\sectionheading{1}
         listed += [int(m[1])] if m[1] else range(int(m[2]), int(m[3])+1)
     assert listed == own, (listed, own)
 wiki = {0: ['Projective_plane', 'Combinatorial_game_theory', 'Special_values_of_L-functions', 'Arithmetic_geometry', 'Elliptic_curve'],
-        1: ['Alpha-beta_pruning', 'Minimax', 'Transposition_table', 'NP-completeness', 'Kayles#Generalizations', 'PSPACE-complete'], 3: ['Kayles#Generalizations', 'PSPACE-complete'], 2: ['Cap_set', 'Arc_(projective_geometry)'],
+        1: ['Alpha-beta_pruning', 'Minimax', 'Transposition_table', 'Kayles#Generalizations', 'PSPACE-complete'], 3: ['Kayles#Generalizations', 'PSPACE-complete'], 2: ['Cap_set', 'Arc_(projective_geometry)'],
         8: ['Projective_frame'], 16: ['Symmetric_algebra', 'L-function', 'Selmer_group'], 17: ['Galois_cohomology', 'Tate_module'],
         18: ['Griffiths_group'], 20: ['J-invariant'], 23: ['Griffiths_group']}
 cited = {17: [0], 18: [6, 7], 19: [8], 20: [9, 10]}
