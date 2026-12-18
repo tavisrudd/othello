@@ -2,6 +2,7 @@
 from collections import Counter
 from itertools import combinations
 import json
+from math import log10
 from pathlib import Path
 import re
 import sys
@@ -105,6 +106,16 @@ assert all({(y, x), (-x, -y)} <= points for x, y in points)
 assert src.count("\\inversepoints{") == 2
 years = 993*992*961*900*812*703*537/1e9/31557600
 assert 8200 < years < 8300 and 2.9e6 < years*(993-7-21*30) < 3e6
+# Introduction. The chart against the solver table and its own sentences.
+solver = [tuple(map(float, m)) for m in re.findall(r"([\d.]+)/([\d.]+)/\{", re.search(r"% DATA (.*)", src)[1])]
+per = [t/n for t, n in solver]
+plots = [[tuple(map(float, q)) for q in re.findall(r"\(([\d.]+),([\d.]+)\)", m)]
+         for m in re.findall(r"line width=1\.[46]pt\] (\(1\.20.*?);", src)]
+for plot, values in zip(plots, (per, [n for _, n in solver]), strict=True):
+    assert all(abs(y - 6.2 - 3*log10(v/values[0])) < .001 for (_, y), v in zip(plot, values, strict=True))
+assert round(solver[0][1]/solver[-1][1]) == 56 and 4 < per[0]/per[-1] < 4.5
+assert 2.7 < per[-1]/per[1] < 3 and 10 < solver[1][0]/solver[-1][0] < 10.2
+assert round(100*(1 - solver[-1][1]/solver[1][1])) == 96
 print("rule counts, point counts, test share, closing points and search times")
 pdf = pymupdf.open(sys.argv[1])
 assert len(pdf) == 24

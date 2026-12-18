@@ -198,9 +198,27 @@
 \vspace*{\fill}
 {\color{blue}\ttfamily\sizeat{16}{20}INTRODUCTION / LOOKING FOR STRUCTURE}\par\vspace{12pt}
 \roadtitle{How I got into this}
-\storyrow{Queens}{I got hooked while writing fast solvers for a game with chess queens. We take turns placing a queen where no other queen attacks it, and whoever can't move loses. This is \wiki{Kayles\#Generalizations}{Node Kayles} on a chessboard. On general graphs, finding the winner is \wiki{PSPACE-complete}{PSPACE-complete}. I could make the solver faster at each position. Finding structure that let it skip positions mattered far more.}
-\storyrow{Solver habits}{I now look for proofs much as a solver searches a game. Try the most promising move first (\wiki{Alpha-beta_pruning}{move ordering}). Expect the strongest reply (\wiki{Minimax}{minimax}). Recognize a position you've already solved, even when it comes back in disguise (\wiki{Transposition_table}{transposition tables}).}
-\storyrow{The catch}{Structure is worth finding because you can reuse it. If two positions are the same up to relabelling, one answer settles both. But you need a proof that they're the same. A pattern in a few small cases comes with no such proof. I've been fooled by one.}
+\begin{minipage}[c]{.465\linewidth}\raggedright
+{\color{blue}\sizeat{16}{18}Queens\par}\vspace{3pt}{\sizeat{12.5}{15.5}I got hooked while writing fast solvers for a game with chess queens. We take turns placing a queen where no other queen attacks it, and whoever can't move loses. This is \wiki{Kayles\#Generalizations}{Node Kayles} on a chessboard. On general graphs, finding the winner is \wiki{PSPACE-complete}{PSPACE-complete}. I could make the solver faster at each position. Finding structure that let it skip positions mattered far more.\par}\vspace{13pt}
+{\color{blue}\sizeat{16}{18}Solver habits\par}\vspace{3pt}{\sizeat{12.5}{15.5}I now look for proofs much as a solver searches a game. Try the most promising move first (\wiki{Alpha-beta_pruning}{move ordering}). Expect the strongest reply (\wiki{Minimax}{minimax}). Recognize a position you've already solved, even when it comes back in disguise (\wiki{Transposition_table}{transposition tables}).\par}\vspace{13pt}
+{\color{blue}\sizeat{16}{18}The catch\par}\vspace{3pt}{\sizeat{12.5}{15.5}Structure is worth finding because you can reuse it. If two positions are the same up to relabelling, one answer settles both. But you need a proof that they're the same. A pattern in a few small cases comes with no such proof. I've been fooled by one.\par}\vspace{13pt}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\raggedright
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+% Solver table of queens-n18-paper.md, section 4.1: seconds/billions of positions/label
+% DATA 3360/10.018/{56 min},135/5.1/{2 m 15 s},92/1.7/{92 s},62/1.14/{62 s},34/0.4/{34 s},24.5/0.31/{24 s},23.44/0.31/{23 s},13.43/0.179/{13 s}
+\foreach \y/\lab in {6.2/{start},3.2/{$1/10$},.2/{$1/100$}}{\draw[secondary!30] (.9,\y)--(11.3,\y);\node[secondary,anchor=south west,inner sep=2pt] at (-.6,\y){\lab};}
+\draw[gold,densely dashed,line width=1.4pt] (1.20,6.200)--(2.60,2.892)--(4.00,3.823)--(5.40,3.830)--(6.80,4.412)--(8.20,4.317)--(9.60,4.259)--(11.00,4.249);
+\draw[blue,line width=1.6pt] (1.20,6.200)--(2.60,5.320)--(4.00,3.889)--(5.40,3.368)--(6.80,2.004)--(8.20,1.672)--(9.60,1.672)--(11.00,0.956);
+\foreach \x/\y in {1.20/6.200,2.60/2.892,4.00/3.823,5.40/3.830,6.80/4.412,8.20/4.317,9.60/4.259,11.00/4.249}{\fill[white] (\x-.13,\y-.13) rectangle (\x+.13,\y+.13);\fill[gold] (\x-.1,\y-.1) rectangle (\x+.1,\y+.1);}
+\foreach \x/\y in {1.20/6.200,2.60/5.320,4.00/3.889,5.40/3.368,6.80/2.004,8.20/1.672,9.60/1.672,11.00/0.956}{\fill[blue,draw=white,line width=.8pt] (\x,\y) circle(3.6pt);}
+\node[anchor=south east] at (11.2,4.62){time per position, about 4 times less};
+\node[anchor=north east] at (11.2,.72){positions searched, 56 times fewer};
+\foreach \x/\lab in {1.20/{56 min},2.60/{2 m 15 s},4.00/{92 s},5.40/{62 s},6.80/{34 s},8.20/{24 s},9.60/{23 s},11.00/{13 s}}{\node[secondary,font=\sizeat{9.5}{11.5}] at (\x,-.25){\lab};}
+\node[secondary] at (6.1,-.8){total time for eight versions of the solver, 16 by 16 board};
+\end{tikzpicture}\par\vspace{9pt}
+{\sizeat{12.5}{15.5}Faster code gave the first big jump. After that, each position took almost three times longer. The solver still ran ten times faster, because it had learned to skip 96 of every 100 positions.\par}
+\end{minipage}\par\vspace{16pt}
 \roadend{0}{This is the story of two searches, first in a game and then in arithmetic. Neither gets far without structure. When a pattern turns up early, how can we tell whether it means anything?}
 
 \sectionheading{1}{I. The guess}{I / THE GUESS}
