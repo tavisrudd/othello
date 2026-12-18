@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1850
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for an Opus sub to draft the brief and initial draft, then a Fable review with ej, tt and connections
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b71-0774-76d0-8fa0-3527bad83b9b
+:ADDED: [2026-12-18 Fri 16:16]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 16:16]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1850 — Structural balance note: editorial brief and first draft
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b71-0774-76d0-8fa0-35262415b904
+:ADDED: [2026-12-18 Fri 16:16]
+:END:
+
+Structural balance note: editorial brief and first draft
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b71-0774-76d0-8fa0-352514afa706
+:ADDED: [2026-12-18 Fri 16:16]
+:END:
+
+Private files under =notes/C1850/= only, including the draft, until Tavis approves the brief. Sources: [[file:../C1848/report.org][C1848 section 2]] with its referee report and audit. Accept when the draft builds cleanly and the Fable review is reconciled.
+
+* TODO Structural balance note: editorial brief and first draft
+:PROPERTIES:
+:ID: org:01a28b71-0774-76d0-8fa0-352418ea9f16
+:ADDED: [2026-12-18 Fri 16:16]
+:END:
+
+Brief in =brief.org=, draft in =draft/=, review in =fable-review.org= and =connections.org=.
+
