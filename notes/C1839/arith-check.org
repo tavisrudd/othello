@@ -1,0 +1,151 @@
+#+TITLE: Arithmetic fact-check: guide plates 12-15, part IV opener, appendices
+
+Model ID shown in the environment: =claude-opus-5-5=.
+
+- Text checked: =notes/main/visual-guide-sources/summary/two-hard-problems-one-fool/guide.tex=, lines 687-922.
+- Paper paths are relative to =/home/tavis/src/othello/papers/=.
+- Read: abstracts, introductions, and the theorems and definitions cited. Proofs were not refereed.
+- Two small computations of my own: the point counts of E at 23, 47, 53, and the 23 table values.
+- The upper bound at 29 was not looked into.
+
+* Corrections, most serious first
+
+** 1. Plate 13: what is carried, and in which direction. WRONG
+- Guide (right panel): "Carry one of our cycles along a chain and collect its Galois conjugates."
+- Paper: "The cycle \beta_n is the Fano-surface cycle of the depth-n curve in a tower of 3-isogenies, carried back to E by an isogeny." (=sym5-griffiths-tower/sym5_griffiths_tower.tex=, introduction, paragraph after Theorem thm:tower.) Definition: =tower.tex=, "Transport and the tower classes", \psi_n : R_{t_n} -> E has degree 3^n and \beta_n = \Pi(\psi_n^5)_* X_{t_n}.
+- So at each depth there is a new cycle, built at the far curve by the same Fano construction. It is brought inwards to E. B itself is not carried anywhere.
+- B's role: at a prime over 23 the new cycle specializes to the same Fano surface as B, and B's nonzero local class there proves the new class is nonzero.
+- Replacement: "The curve at the end of a chain has a Fano cycle of its own. Carry it back along the chain to $E$ and collect its Galois conjugates."
+- Related wording that repeats the error:
+  - Plate title "One cycle gives new classes at every depth" -> "New classes at greater and greater depth" (or "One construction gives new classes at every depth" if the conditional paper is meant).
+  - Opener row 13 "we take one of those cycles. How many independent classes can we make from it?" -> "we repeat the construction on related curves. How many independent classes can we make?"
+  - Plate 12 "Let's keep a cycle and change the question again." -> "Let's keep the construction and change the question again."
+  - Plate 12 takeaway "What else can one of these cycles tell us?" -> "What else can this construction tell us?"
+  - "Follow the red chain outwards" is fine for the curves. An inward arrow labelled "carry the cycle back" would make the figure correct for the cycles.
+
+** 2. Plate 13: which depths are proved. WRONG as worded
+- Guide: "The papers prove that each depth gives a piece independent of all the earlier ones. A later argument, under its hypotheses, covers every depth. So this group is infinite-dimensional."
+- =sym5-griffiths-tower=, Theorem thm:tower: "For every positive multiple n of three ...". Part (3) gives the direct sum over depths 3j. Its one hypothesis, the nonzero local class of B at 23, "holds", being proved by computer in =sym5-fano-selmer= Prop. 3.9.
+- =sym5-griffiths-all-depth=, Theorem thm:all-depth: every n>=1, "Assume inputs (H1)-(H3)". These are three results imported from the two earlier papers (path model and 3-adic image; transport formula; Fano construction and trace identity). They are not open conjectures. The abstract says "conditional on".
+- Infinite dimension already follows from every third depth (=independence.tex:195=, Corollary cor:independence).
+- Replacement: "The first paper proves that every third depth gives a piece independent of all the earlier ones. That already makes the group infinite-dimensional. A second paper covers every depth, assuming results from the papers before it."
+- Figure: rows 1, 2, 3, 4 each with a "new piece" show the second paper's result. Either label the rows 3, 6, 9, 12 or add "every depth: second paper".
+
+** 3. Plates 13-15: "Griffiths group" means one summand. HYPOTHESIS DROPPED
+- Every theorem concerns \Pi Griff^3(E^5)_Q, the symmetric-fifth summand of codimension-three cycles modulo algebraic equivalence, with rational coefficients, over \overline{Q} and over C.
+- "Its Griffiths group is infinite-dimensional" is still true, since the summand sits inside the whole group.
+- The converse direction fails. On plate 15, "exception" and "no verdict" concern only the summand. For some curves the whole group is already known to be infinite-dimensional from cycles on E^3 (Shnidman-Sweeting; =sym5-griffiths-density/sym5_griffiths_density.tex:638-647=), and \Pi kills those.
+- The field and the coefficients are never stated.
+- Fix once, on plate 13, replacing "We count them in the Griffiths group. It consists of cycles that ordinary cohomology can't detect. Two count as the same if one can be deformed into the other.":
+  "We count them in the \wiki{Griffiths_group}{Griffiths group}, with rational coefficients and over all number fields at once. It consists of cycles that ordinary cohomology can't detect, and two count as the same if one can be deformed into the other. From here on we mean its symmetric-fifth part."
+- "Deformed into the other" is a fair gloss of algebraic equivalence. Strictly, the deformation is through an algebraic family and may need a common cycle added to both.
+
+** 4. Plate 15: thirteen possible exceptions can be named. WRONG BY OMISSION
+- Guide: "All but finitely many are settled. The third row is schematic because we can't mark the rest."; title "The exceptions we cannot name"; figure "finitely many may be missing, positions unknown".
+- =sym5-griffiths-exceptional/sym5_griffiths_exceptional.tex:73-80=, Theorem thm:main: "The set \Sigma consists of the thirteen rational j-invariants with complex multiplication together with a finite set that is not effective." Line 82: "The theorem says nothing about the thirteen CM values".
+- Replacement: "All but finitely many are settled. Thirteen of the rest are known: they are the curves with complex multiplication, which the method doesn't reach. We can't mark the others."
+- Figure label: "finitely many may be missing, most positions unknown" is NOT supported, since there may be no others. Use "finitely many may be missing; only 13 positions known".
+
+** 5. Plate 15: finite number of j-invariants, not of curves. IMPRECISE
+- Guide: "The proof shows that the possible exceptions are finite in number."
+- The finite set is a set of j-invariants. Each j belongs to infinitely many curves over Q (twists).
+- Replacement: "The proof shows that the possible exceptions have only finitely many $j$-invariants."
+- Next sentence, "It gives no bound that would let us search for them and know when we had finished": CORRECT. Lines 307-309 give two reasons: a finite set of bad coefficient primes is not computed, and Faltings' theorem gives no bound on the points.
+
+** 6. Plate 12: "Each cycle is a surface inside E^5". WRONG
+- =sym5-fano-selmer/sections/02-fano-cycles.tex=, Definition def:fano-cycle: Z_s = \Pi(f_*[S] - [-1]_* f_*[S]), coefficients in Z[1/120]. Definition def:cycles-AB (377-391): average over two markings, then push to E^5. The result is a combination of surfaces.
+- The subtraction matters: it is what makes the cycle vanish in cohomology, so that the Abel-Jacobi map applies.
+- Replacement: "Each cycle is a combination of surfaces inside $E^5$, five copies of $E$, chosen so that it vanishes in ordinary cohomology."
+
+** 7. Plate 12 figure: "Two Fano surfaces of lines on cubic threefolds". IMPRECISE
+- The abstract says "The Fano surfaces of two cubic threefolds", and the figure follows it.
+- The construction uses "The four cubics X_{\pm s_0}, X_{\pm r_0}" (=02-fano-cycles.tex:367=), a complex-conjugate pair for each cycle, averaged to get a cycle over Q.
+- Replacement: "Fano surfaces of lines on cubic threefolds". Dropping "Two" agrees with both passages.
+
+** 8. Part IV opener row 15. IMPRECISE
+- Guide: "The answer is the same for almost every curve. We can't list the exceptions."
+- "Almost every" is right (density one, and cofinite in j). "The exceptions" presumes there are some. The paper asks "Which rational j outside the CM values are exceptional, if any?" (=sym5_griffiths_exceptional.tex=, Open problems, item 2).
+- Replacement: "The answer is the same for almost every curve. We can't list the possible exceptions."
+- For the same reason, plate 15 title: "The exceptions we cannot name" -> "Exceptions we may not be able to name", or leave the title and fix the body. Last takeaway "Which curves are exceptions?" -> "Which curves, if any, are exceptions?"
+
+** 9. Plate 14: "Put the curves in order of size". FAIR BUT VAGUE
+- Ordering is by naive height max(4|a_4|^3, 27a_6^2) of the minimal short Weierstrass model (=sym5_griffiths_density.tex:69-74=).
+- Replacement: "Put the curves in order of the size of their coefficients, and the share for which it holds tends to 100\%."
+
+** 10. Plate 13 left panel: conjugates against ring size. CORRECT, BUT MISLEADING BESIDE THE RIGHT PANEL
+- 4*3^(n-1) curves in ring n: CORRECT. These are all cyclic chains from E without backtracking, i.e. all cyclic subgroups of order 3^n.
+- "Galois conjugation permutes the curves in each ring": CORRECT, but not transitively. One of the four neighbours, E'=176c1, is rational.
+- The paper's chains start E' -> E and continue (=tower.tex=, Lemma lem:transitive), so from E they use the three branches not through E'. That is 4*3^(n-1) - 3^(n-1) = 3^n curves, forming one Galois orbit. The piece at depth n has dimension 3^n, not 4*3^(n-1).
+- Optional addition: "One of the first four curves is fixed. The chains through the other three give $3^n$ conjugates at depth $n$."
+- The drawn red chain leaves by one arbitrary branch, so it is consistent provided that branch is not E'.
+
+* Level three and the auxiliary curves (wording requested)
+- What "level three" is: the method needs a suitable Galois action on subgroups of order three, refined by those of order nine and by certain square roots ("sibling signs"). The group is \Gamma = M_sib x| PGL_2(Z/9), of order 165888. A curve escapes only if its Galois image avoids a certain set C.
+- =sym5-griffiths-exceptional/levelthree.tex=, Theorem thm:avoiders: up to conjugacy eight maximal avoiding subgroups H, each with a modular-type curve X_H of genus at least 99. Proposition prop:level-three: outside an explicit finite set, j fails the level-three condition only if it comes from a rational point on one of the X_H.
+- "Settled": =sym5-griffiths-level3/sym5_griffiths_level3.tex:106-123=, Theorem thm:five. Five of them (H_2,H_3,H_5,H_6,H_8) "have no rational point over a non-CM j-invariant", so they give no non-CM exception. Three (H_1,H_4,H_7) remain: "Global rational-point closure for H_1, H_4, and H_7 remains open."
+- Suggested text, replacing "The obstruction at level three led to eight auxiliary curves. We've dealt with five.":
+  "Our method looks at how Galois conjugation moves the subgroups of order three and nine of $E$. This is level three. If it moves them in too few ways, the method can fail, and then $E$ gives a rational point on one of eight auxiliary curves. We've shown that five of them give no exceptions beyond complex multiplication."
+- Caveat: "gives a rational point" holds outside an explicit finite set of j. The level-3 paper (Corollary cor:sigma) shows the branch values 0, 1728, -12288000 are all CM. "Can fail" is safe.
+- "One source of exceptions at a time": CORRECT. The other sources are the torsor curve and the modular curves at the coefficient prime (Open problems, item 2).
+- Figure "five settled / three remain": CORRECT.
+
+* Confirmed claims
+
+** Plate 12 (sym5-fano-selmer)
+- Curve equation and label 176c2: CORRECT (=01-introduction.tex=).
+- s <-> 6-s, centre 3; 40.146611 < L''(3) < 40.146971; order exactly two: CORRECT, Theorem thm:analytic-order. The bounds are for L itself, as the guide says.
+- "a zero there is repeated an even number of times": CORRECT. The completed function is invariant, sign +1. ("The functional equation ... has sign +1", introduction.) Guide's "symmetric" must be read as even, which it states.
+- "The paper proves that it vanishes": CORRECT; "that $L$ vanishes there" would remove the ambiguous "it".
+- Dimension two at 7: CORRECT, Theorem thm:selmer-basis; "a basis" CORRECT, even of the integral lattice.
+- At 29: CORRECT. Theorem thm:saturated-29: the classes "span a saturated free summand of rank two in H^1_f(Q,T_29)". The introduction says "We leave open the upper bound at 29 for E itself".
+- Selmer group H^1_f(Q,V_l), V_l = Sym^5(T_l E (x) Q_l)(-2): CORRECT. Covariant Tate module, as in the paper.
+- Bloch-Kato predicts equality for each l: CORRECT (conjecture).
+- "Easy half / hard half" is commentary; not a claim the paper makes.
+
+** Plate 13
+- Four subgroups of order three, one leads back, three go on: CORRECT.
+- "cycles that ordinary cohomology can't detect": CORRECT (homologically trivial).
+- "So this group is infinite-dimensional": CORRECT with rational coefficients, over \overline{Q} and C.
+- "That doesn't conflict with two on plate 12 ... the curves further out need larger number fields": CORRECT. The conjugates at depth n are indexed by a field K_n of degree 3^n, and \beta_n needs F_n of degree 2*3^n (Theorem thm:tower(2)). The Selmer group on plate 12 is over Q.
+
+** Plate 14 (sym5-griffiths-density)
+- Criterion: CORRECT. Theorem thm:explicit(1), abstract lines 43-45. Over Q "the hypothesis on complex multiplication is automatic". No other hypothesis. Conclusion: the summand is infinite-dimensional over \overline{Q} and C.
+- 176c2: CORRECT. Recomputed: 21 points at 23, a_23 = 3; 48 points at 47, a_47 = 0; 60 points at 53, a_53 = -6. Covered by 23 only. The 23-column table and the square list are right.
+- Ticks +-9, +-13, +-14: CORRECT.
+- "about 29 in 100 choices of coefficients modulo the three primes": CORRECT, 0.2908... (line 145). It is also the density of curves.
+- "The paper explains these three values": CORRECT in that =applications.tex= verifies why each trace works (divisible by three, nonzero, sign and local-class conditions). It does not claim these are the only possible tests.
+- "Missing them all proves nothing": CORRECT.
+- Density one: CORRECT, Theorem thm:density-one.
+- Takeaway "still leaves room for infinitely many exceptions": CORRECT.
+
+** Plate 15
+- Depends only on the j-invariant: CORRECT (=sym5_griffiths_density.tex:75-77=, "an isomorphism over \overline{Q} identifies the summands").
+- All but finitely many rational j: CORRECT, Theorem thm:main.
+
+** Part IV opener
+- Rows 12 and 14: CORRECT.
+- "It has no limit": CORRECT for the count, i.e. infinite dimension.
+
+** Appendix descriptions
+| Entry | Directory                    | Verdict                                                                                    |
+|-------+------------------------------+--------------------------------------------------------------------------------------------|
+|    01 | sym5-fano-selmer             | correct                                                                                    |
+|    02 | sym5-fano-heights            | correct                                                                                    |
+|    03 | sym5-fano-second-fibre       | correct; numerical comparison, and its finite height coefficients "remain unproved"        |
+|    04 | sym5-fano-family             | correct                                                                                    |
+|    05 | sym5-fano-rigidity           | correct                                                                                    |
+|    06 | odd-symmetric-nonvanishing   | correct                                                                                    |
+|    07 | sym5-griffiths-tower         | correct; "back along chains" would match correction 1                                      |
+|    08 | sym5-griffiths-all-depth     | correct; "Assuming results from the companion papers" is clearer than "Under the companion hypotheses" |
+|    09 | sym5-griffiths-density       | correct                                                                                    |
+|    10 | sym5-griffiths-exceptional   | correct                                                                                    |
+|    11 | sym5-griffiths-level3        | correct                                                                                    |
+|    12 | sym5-griffiths-certificates  | correct; README labels it "Working notes"                                                  |
+- Appendix 2 introduction: "The two cycles in our story suggest a new question": fine. The definition of the Griffiths group there is correct.
+
+* Not settled
+- I checked statements against the papers, not the proofs or the computer certificates.
+- Plate 15's first two rows (Kayles length 174, cap game) belong to other papers and were not checked.
+- Appendix entries 02-06 and 12 were checked against abstracts only.
+- The published web pages behind the links were not opened.
+- Whether the abstract's "two cubic threefolds" and the text's "four cubics" should be reconciled is a question for the author.
