@@ -14,7 +14,7 @@ from selenium.webdriver.common.print_page_options import PrintOptions
 from selenium.webdriver.firefox.service import Service
 
 HERE = Path(__file__).resolve().parent
-TITLE = "The plane hidden in pairs"
+TITLE = "Recovering the plane of order 13 from a conic code"
 URL = "https://github.com/tavisrudd/q13-passant-code"
 COUNT = 5  # Includes the cover
 
@@ -63,8 +63,11 @@ def build(tmp):
     subprocess.run(["pdftoppm", "-png", "-r", "180", pdf, tmp / "plate"], check=True)
     images = [f"page-{n}.png" for n in range(1, COUNT + 1)]
     readme = (HERE.parent / "README.md").read_text()
-    embeds = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]\(visual_proof/guide.pdf\)", readme)
-    if embeds != images or "visual_proof/interactive.html" in readme:
+    site = "https://tavisrudd.github.io/q13-passant-code/visual_proof/guide.pdf"
+    embeds = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]\(([^)]+)\)", readme)
+    expected = [(image, site if n == 1 else f"{site}#page={n}")
+                for n, image in enumerate(images, 1)]
+    if embeds != expected or "visual_proof/interactive.html" in readme:
         raise ValueError("Check for a private HTML link or incorrect README page order")
     pages = HERE / "pages"
     extra = [p.name for p in pages.glob("*.png") if p.name not in images]
