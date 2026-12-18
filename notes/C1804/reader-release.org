@@ -14,7 +14,7 @@ python3 notes/C1804/sync_readers.py --paper skewness-k3
 python3 notes/C1804/sync_readers.py --rebuild --browser
 #+end_src
 
-The first command compares the 17 releases with reader_sources.json,
+The first command compares the 19 releases with reader_sources.json,
 their local paper repositories and the local portfolio mirror. It checks
 the printed Lean excerpts at the exact commits and lines linked in the
 reader. Differences between the pinned finitegeom files and the current
@@ -310,3 +310,14 @@ are K_P and D_P in sec:outer-distance-collapse and sec:consequences.
 In ame_lu it is the common centralizer in sec:endomorphism-algebra.
 They were already present in the previous Readers. The full-site audit
 counted 3,085 of 3,090 definitions and 3,684 of 3,852 spellings in use.
+
+* Two further Readers (19 total)
+The [[file:batch_one/checklist.org][review record]] covers both additions. The ordinary browser suite now
+includes all ten batch papers, so omit the historical =--trial= flag.
+The notation exports are radial-moment-inversion v0.1.4 (6ad933e) and
+repair-prices v0.3.2 (83fdfb2). All 444 definitions and 486 spellings
+were used in 2,770 matches. No prior source record changed.
+
+The summary at cb610d121 matches local mirror 56aa92c. All 19 catalogue
+sigils resolve to the corresponding Reader. The 12 browser fixtures,
+mutation tests, 139-page link check and full rebuild passed locally.

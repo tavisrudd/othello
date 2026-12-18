@@ -548,6 +548,82 @@
     },
     "revision": "299052d31d697e3c480f5b26855474764b840f36"
   },
+  "radial-moment-inversion": {
+    "inputs": {
+      "README.md": "70607c16da775f2dabf07b7474110912dfecf6599bddaa6847cc4c1e3d602d9f",
+      "adaptive.tex": "5ee9573c7284413e2d59e37d7451cda8dadb0fac07f6067d7597dbedd3da94a8",
+      "coordinates.tex": "97efbaf8418ef7835dee2dc23c5ab98a642dede978425a918561336392001e7f",
+      "disclosure.tex": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "fold.tex": "44998a34e898b4eb67075edb407409aa58e19b23e1d24dcd6237e965f5735a77",
+      "inverse.tex": "62393c6b41a77051f7aca873b48f9451db09cb74dfaf0bec05a4229657ceb3b8",
+      "main.pdf": "f59ade968e26e0c6e90b10b4b175614483353e88c4692c19dced57a21b57cce3",
+      "main.tex": "6119b3156bda53d6b8d10b7d0121c521198a50fab03fddf9c4caa9706be1b21d",
+      "notation/symbols.tex": "6ebab84ca8d4e8cf77485d23f91d7ddae030b00abfd88c83459650945f48d2fd",
+      "radial-refs.tex": "a5bcaf136616ad267bb7b9541e9fdeb6e18582c2519dea4dff493f5e7931427d",
+      "sampling.tex": "eed0d56114be9267af437df026486497191a7762b951633fd300e721b22ac946",
+      "settings.tex": "e5ffd14263fd6cb73b33779b9104c410aebebc41e593ed05c7c76ba11f8f21d3",
+      "uniform.tex": "47d7442c4fcba76d6633ce6b96a373430430f9cbaff35743d0bf1746d5507e5d",
+      "upper.tex": "9502c1dbe014639136e2384fee7187711410d21df99118c66c58b33d0ae1f382",
+      "visual_proof/pages/page-01.png": "fd78e1fb2595251248aca4066db76f5195d2d1790bacb4a41055e49f34e12955",
+      "visual_proof/pages/page-02.png": "53239659c841158de02fd68ebe95144d3c7eaa41ed6b3a08fa944bb89e565f92",
+      "visual_proof/pages/page-03.png": "67759e69170535635ce3b9920d4f01c282ffb9ed288aca0cfda0997ada20c6f3",
+      "visual_proof/pages/page-04.png": "1892c72d96574b2983105decefd7a39f710f2bfbfcfe98f9f97fe439c04d34a7",
+      "visual_proof/pages/page-05.png": "8df8e152637f9fe80d1336fc424ac252cf24e4d3bd8c7664418689d395a8d84e",
+      "visual_proof/pages/page-06.png": "e2fcc4d13857ab884080a845f5aa59ee9b3b1542c1608b46dd3d8360da384492",
+      "visual_proof/pages/page-07.png": "bd856563353f5b78f6dd481f68bafe9bcd24b330e2ee5c6d082cea843ba0ee1a",
+      "visual_proof/pages/page-08.png": "31f20015f9d56459ff75792e66162c3438a800b7acee7fc6f382b9053ba36726",
+      "visual_proof/pages/page-09.png": "5fbcfeb25035de0cda3fb9890bebacf9b12bdd0452e0f7385fd2cba801a19253",
+      "visual_proof/pages/page-10.png": "d5af4c9b819375f799c12dc18bfc8e92f19123a341f2317bc7175bbc956d2fbe",
+      "visual_proof/pages/page-11.png": "65eaf65b55539fff297fc00149415245f2243500d494ca7414ffbef290ee0b57",
+      "visual_proof/pages/page-12.png": "fa5995603bc83c6491fc7fbf420e9b4c1a2ff3ccb518d9a5d1efd270c71ee5ad",
+      "visual_proof/radial.pdf": "86c2d255341847fb1e67c59f4d8bc426a99120057779313240b636819ab8dfcd"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
+      "proof/index.html": "47300747e803a8c729070240e62c89e58a63ad365502866b360e447aab8ff172",
+      "proof/reader.css": "25b672b1f95037f778abd88db43d4c784e7891cf06e129b62758f53817f60643",
+      "proof/reader.js": "9a344e06fbab273b484f117c5d5df2e2d290131002c3d1ca056777889aa8d08d",
+      "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
+      "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
+      "read/index.html": "ae91aa98fe56fa96c1934c926195e8672f43686d9d436f52c5633012aaa6f236"
+    },
+    "revision": "6ad933eb94525688247753a1f23062c112b2dcba"
+  },
+  "repair-prices": {
+    "inputs": {
+      "README.md": "3c717939a9d5c79693be4211e01f5ab7b71e0b6f3c785561dd28dcaad9321775",
+      "contexts.tex": "9606e1e762b54d1fd08afc71ebde591733c2b322900affab1b827cc8139aff4b",
+      "depth.tex": "3f3f09fd7f9e19b197bb086c43cd847797c1baad2d53e8e9e1cd191744ee58ad",
+      "lifts.tex": "b54a88f8816cb4a74d35dcf67a1c846b95b7465b6afcd5a7ff10434633e7137d",
+      "notation/symbols.tex": "d9a1f17444754569544fb923b7d4c0f698a891855a59152d52131ff68486aeb6",
+      "order.tex": "44ae72d8cea1a78f2a7d330d0675639f0db14ae0e48259ee2113d95b3e0489cf",
+      "prices.tex": "cd7c7b0e51294a3c8993a8e3f74a98662bef941daa24824a4338ffc0bd465354",
+      "reconstruction.tex": "e1ce73a871106e2f0816a5274b869caaa720204a75b4cde2f62f4611d33bf029",
+      "repair_prices.pdf": "a4ea0a88bd9c06ae72b6dc80e0b34d5ec3c075e3fcc0ed1fac91bb8be6cec581",
+      "repair_prices.tex": "d3d0d1db1b34176034e254189faf8db55f9f5ee1a8b332def74e97e6b31606b4",
+      "separations.tex": "69160610e30562e223d0c3562de74f63c6c2110221f3252c4d1d7b0764984f6a",
+      "visual_proof/pages/page-1.png": "ff7890cc861accced850bced2b9bd89f1adf71fdf8a3a057ceb8fe4c9e097db1",
+      "visual_proof/pages/page-2.png": "8f038d8d848c38268e3f14c631e92bc46044645d628d965861fa14bdfdb9a97c",
+      "visual_proof/pages/page-3.png": "e2dba1f5a5a1830f59e950d12c43bda16d1549140562afe74a920bf7b90ad0ac",
+      "visual_proof/pages/page-4.png": "0cd1aeaf4eadd761b35b7f7f2ec22aa5e9d10f301f871b5a14056937be8b7f54",
+      "visual_proof/pages/page-5.png": "d9e50f22497bacf4948b0be21c79bc579da2c3c6e519639a9c9d363fac32db52",
+      "visual_proof/pages/page-6.png": "1db2ac7364ea52bc61b6df51a448f63b5589e1ff1182cb79627afe116b428f1a",
+      "visual_proof/pages/page-7.png": "7b82d7cf34d7aacd91ee4051fa8f89ed9906e0b7c1f78679ffa9dce989550a2b",
+      "visual_proof/repair_guide.pdf": "c8b507a14972d6049879a11168912a15749e6f6aceeb100d7d5c5e49b484c355"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
+      "proof/index.html": "b21a28481ad88d56d7986a35b53129ac1d7a7928c8adf402f76e6aeac8fb9514",
+      "proof/reader.css": "25b672b1f95037f778abd88db43d4c784e7891cf06e129b62758f53817f60643",
+      "proof/reader.js": "9a344e06fbab273b484f117c5d5df2e2d290131002c3d1ca056777889aa8d08d",
+      "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
+      "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
+      "read/index.html": "9ba6fddf0fc59fa00d3ac3706f5e2230c8ad0ca79dce41e28907799e583334c0"
+    },
+    "revision": "83fdfb2de38d26d0d246cb889c7213ab961531af"
+  },
   "skewness-k3": {
     "inputs": {
       "README.md": "f047e7276564a62149869f363ea4fe195337846d649e0abc872b146ca775d905",
