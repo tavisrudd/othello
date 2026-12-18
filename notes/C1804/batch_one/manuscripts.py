@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["pymupdf>=1.25"]
 # ///
-"""Private Reader fragments for three verified source layouts. Requires Pandoc 3."""
+"""Private Reader fragments for verified source layouts. Requires Pandoc 3."""
 import base64
 from collections import Counter
 from html import escape, unescape
@@ -17,10 +17,13 @@ PAPERS = Path(__file__).resolve().parents[3] / 'papers'
 sys.path.insert(0, str(PAPERS / 'scripts'))
 import reader_batch as batch
 
-TRACE, LISTS, GRID, LOSS, COST, ACCESS = PAPERS_IN_BATCH = (
+TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES = PAPERS_IN_BATCH = (
     'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries',
-    'surviving-block-loss', 'attention-subset-cost', 'projective-block-recovery')
+    'surviving-block-loss', 'attention-subset-cost', 'projective-block-recovery',
+    'ordered-reconstruction', 'channel-information-profiles')
 PROOFS = {
+    RECON: 'lem:monge lem:peak-integral thm:critical thm:wide cor:full-overlap',
+    PROFILES: 'lem:pair thm:profiles cor:cut thm:ends lem:prior thm:local thm:ties cor:two cor:binary-input lem:layers thm:binary prop:two-uses lem:mix lem:grid thm:deletion thm:rank-two thm:signed',
     LOSS: 'lem:path lem:partial lem:support thm:width eq:paired cor:integer lem:completion thm:algorithm prop:transport thm:sharp cor:equality prop:paired-threshold',
     COST: 'thm:seven-tokens thm:shared-slots thm:bits',
     ACCESS: 'lem:plane lem:plane-distance lem:votes lem:extract prop:star prop:integration prop:lift lem:sample lem:threshold lem:overlap prop:verification',
@@ -31,6 +34,8 @@ PROOFS = {
 # Reading routes for results proved across sections. Do not wrap intervening
 # statements or change the scope of their proofs.
 ROUTES = {
+    RECON: {'thm:path': (1,), 'thm:binomial': (2,), 'thm:precision': (4,)},
+    PROFILES: {},
     LOSS: {},
     COST: {'thm:finished': (2,), 'thm:stream': (3,)},
     ACCESS: {'thm:access': (6, 7)},
@@ -58,7 +63,7 @@ FIGURES = {
 BIB = re.compile(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', re.S)
 CITE = re.compile(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}')
 HEAD = re.compile(r'\\(section\*?|subsection)\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?')
-BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|remark)\}\s*\\label\{([^}]+)\}')
+BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|remark)\}(?:\[[^\]]+\])?\s*\\label\{([^}]+)\}')
 PROOF = re.compile(r'\\begin\{proof\}(?:\[Proof of (?:the first bound in Theorem~\\ref|Theorem~\\ref|\\eqref)\{([^}]+)\}\])?')
 MATH = re.compile(r'\$([^$]+)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]|\\begin\{align\*\}(.*?)\\end\{align\*\}', re.S)
 EQ = re.compile(r'\\begin\{equation\}\\label\{([^}]+)\}(.*?)\\end\{equation\}', re.S)
@@ -86,7 +91,7 @@ def inputs(alias):
     raw = read('main.tex').decode()
     full = re.sub(r'\\input\{([\w-]+)\}', lambda m: read(m[1]+'.tex').decode(), raw)
     require(r'\input' not in full, 'unexpanded input')
-    disclosure = read('disclosure.tex').decode().split(r'\section*{AI assistance disclosure}')[1].split(r'\begin{thebibliography}')[0].strip()
+    disclosure = (raw if alias == PROFILES else read('disclosure.tex').decode()).split(r'\section*{AI assistance disclosure}')[1].split(r'\begin{thebibliography}')[0].strip()
     readme = (root / 'README.md').read_text().split('## AI assistance\n')[1].split('## ')[0]
     require(disclosure.split() == readme.split(), 'disclosure')
     return full, disclosure, pymupdf.open(stream=read('main.pdf'), filetype='pdf')
@@ -130,7 +135,7 @@ def prepare(alias, full, disclosure, pdf):
         if kind == 'section':
             sec += 1
             sub = 0
-            n = str(sec)
+            n = 'A' if alias == PROFILES and m[3] == 'app:signed' else str(sec)
         elif kind == 'subsection':
             sub += 1
             n = f'{sec}.{sub}'
@@ -141,7 +146,7 @@ def prepare(alias, full, disclosure, pdf):
         if kind == 'section':
             sections[sec] = key
         headings[m[2]] = key
-        add(key, kind.rstrip('*'), n, m[2] if alias == COST and kind == 'subsection' else (n+' '+m[2]).strip(), kind+'.'+(n or '5'))
+        add(key, kind.rstrip('*'), n, m[2] if alias == COST and kind == 'subsection' else (n+' '+m[2]).strip(), ('appendix' if n == 'A' else kind)+'.'+(n or '5'))
     for kind, _, _, key in FLOAT.findall(main):
         n = 2 if key == 'fig:hook' else 1
         add(key, kind, n, kind.title()+' '+str(n), kind+'.'+str(n))
@@ -212,8 +217,10 @@ def article(alias):
 
     def statement(m):
         k = m[2]
+        subtitle = re.search(r'\[([^]]+)\]', m[0])
+        suffix = ' (' + escape(subtitle[1]) + ')' if subtitle else ''
         return token(f'<div class="statement" id="{k}" data-for="{k}">'
-                     f'<h3><a href="#{k}">{idx[k]["title"]}</a></h3>')
+                     f'<h3><a href="#{k}">{idx[k]["title"]}</a>{suffix}</h3>')
 
     proofs = iter(PROOFS[alias].split())
     def proof(m):
@@ -270,6 +277,9 @@ def article(alias):
     raw = re.sub(r'\\(eqref|ref)\{([^}]+)\}',ref,raw)
     raw = CITE.sub(cite,raw)
     macros = dict(re.findall(r'\\newcommand\{(\\\w+)\}\{(.*)\}',full))
+    if alias == RECON:
+        require(r'\DeclareMathOperator{\TV}{TV}' in full, 'total variation operator')
+        macros[r'\TV'] = r'\operatorname{TV}'
     def expand(tex):
         return re.sub(r'\\[a-zA-Z]+',lambda m:'{'+macros[m[0]]+'}' if m[0] in macros else m[0],tex)
 

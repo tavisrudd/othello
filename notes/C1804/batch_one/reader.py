@@ -1,4 +1,4 @@
-"""Private Reader setup for the three checked batch_one manuscript layouts."""
+"""Private Reader setup for the checked batch_one manuscript layouts."""
 from html import unescape
 import json
 import re
@@ -9,6 +9,29 @@ from reader_notation import glossary
 
 # Each step selects a printed illustration. The guide's cover is page one.
 PAPERS = {
+    ms.RECON: ('minimax-reconstruction-of-ordered-families-in-total-variation',
+        'Ordered Families in Total Variation', 'ordered.pdf', {
+            'thm:path': (1,'Paths','A path of settings bounds the error'),
+            'sec:1.1': (2,'Area','What adding the fair row costs'),
+            'sec:1.2': (3,'Center','Buy the longest surviving strips'),
+            'thm:binomial': (4,'Counts','Three blocks certify the radius'),
+            'eq:entry': (5,'Entry','Reflection equalizes the middle masses'),
+            'thm:precision': (6,'Precision','Rounding can delay a switch'),
+            'cor:full-overlap': (7,'Signs','Fair signs can benefit from dependence'),
+        }, {'sec:path':'thm:path','sec:binomial':'thm:binomial',
+            'sec:search':'thm:binomial','sec:precision':'thm:precision',
+            'sec:windows':'cor:full-overlap'}),
+    ms.PROFILES: ('which-information-profiles-can-finite-channels-realize',
+        'Information Profiles of Finite Channels', 'guide.pdf', {
+            'sec:1': (1,'Parity','Shared parity hidden from each digit'),
+            'thm:profiles': (2,'Order','A threshold decomposes the triangle'),
+            'sec:share': (3,'Sharing','Encoding an upper set'),
+            'cor:cut': (4,'Cuts','The effect of splitting a block'),
+            'thm:local': (5,'Equality','Simulating a tied pair'),
+            'thm:ties': (6,'Ties','One interior tie yields every interior tie'),
+            'thm:binary': (7,'Privacy','How long must a private word be?'),
+        }, {'sec:order':'sec:share','sec:ends':'sec:share','sec:ties':'thm:local',
+            'sec:finite':'thm:binary','sec:rank-two':'thm:binary','app:signed':'thm:binary'}),
     ms.LOSS: ('minimum-cost-spanning-families-resilient-to-one-subspace-loss',
         'Surviving One Subspace Loss', 'width.pdf', {
             'thm:algorithm': (1,'Cost','How the surviving rank changes the price'),
@@ -88,6 +111,17 @@ PAPERS = {
 
 # Direct dependencies checked against the written arguments.
 USES = {
+    ms.RECON: {'thm:binomial': ['thm:path'],
+               'thm:precision': ['thm:binomial','lem:monge','lem:peak-integral'],
+               'thm:critical': ['thm:path'], 'thm:wide': ['thm:path'],
+               'cor:full-overlap': ['thm:wide']},
+    ms.PROFILES: {'thm:profiles': ['lem:pair'], 'cor:cut': ['thm:profiles'],
+                  'thm:ends': ['lem:pair'], 'thm:local': ['lem:prior'],
+                  'cor:two': ['thm:ends','thm:ties'],
+                  'cor:binary-input': ['thm:ties','lem:prior'],
+                  'thm:binary': ['lem:layers'], 'prop:two-uses': ['thm:binary'],
+                  'lem:mix': ['lem:layers'], 'thm:deletion': ['lem:mix','lem:grid'],
+                  'thm:rank-two': ['lem:mix']},
     ms.LOSS: {'thm:width': ['lem:support','lem:partial'], 'eq:paired': ['lem:support'],
               'thm:algorithm': ['thm:width','lem:completion'], 'prop:transport': ['lem:partial'],
               'thm:sharp': ['thm:width','prop:transport'], 'prop:paired-threshold': ['prop:transport']},
@@ -115,6 +149,12 @@ class Reader:
 
     def article(self, book):
         body = ms.article(self.alias)
+        # The desk follows headings and explicit contexts as the reader scrolls.
+        # Mark the illustrated subsections and equation as contexts of their own.
+        if self.alias in (ms.RECON, ms.PROFILES):
+            for key in self.steps:
+                if self.index[key]['kind'] in ('subsection', 'equation'):
+                    body = body.replace(f'id="{key}"', f'id="{key}" data-for="{key}"')
         for key, numbers in ms.ROUTES[self.alias].items():
             row = self.index[key]
             heading = f'<h3><a href="#{key}">{row["title"]}</a></h3>'
@@ -143,7 +183,8 @@ class Reader:
         return dict(directory=f'../{self.alias}/', pdf='main.pdf',start=start,macros={},
                     sections={'paper-start':start,**self.sections,**{k:k for k in visuals if k.startswith('sec:')}},
                     notationScopes=['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1']
-                    if self.alias == ms.COST else [],
+                    if self.alias == ms.COST else ['sec:4.2','subsec:coloring']
+                    if self.alias == ms.PROFILES else [],
                     visuals=visuals,guidePDF=self.guide,guidePages=[name for _,name in labels])
 
     def claims(self,nodes):
@@ -163,7 +204,7 @@ class Reader:
             nodes[key].update(bib=key,number="Source",title=text.split('.')[0],citation=text,
                               urls=re.findall(r'href="(https?://[^"]+)"',entry))
         for block in re.split(r'(?=<h2 id=")',article):
-            h = re.match(r'<h2 id="(sec:[^"]+)"',block)
+            h = re.match(r'<h2 id="((?:sec|app):[^"]+)"',block)
             if h:
                 nodes[h[1]]['sources'] = list(dict.fromkeys(re.findall(r'href="#(bib-[^"]+)"',block)))
         return nodes
