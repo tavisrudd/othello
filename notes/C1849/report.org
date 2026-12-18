@@ -1,0 +1,361 @@
+#+title: C1849 — How long noise takes to leave the split square
+#+date: 2026-12-18
+
+* Answer
+
+Conventions: E, φ, s, t, a, ρ, A_t, A_s, B_t, B_s, C_0, J, K, D as in
+kuramoto-split-square-barrier. τ=s+t, a_x=A_t t+A_s s, a_y=B_t t+B_s s.
+ε is the temperature of the seven-cluster diffusion. If each of n oscillators
+carries noise of strength T (coupling normalized by 1/n) then ε=T/n.
+
+1. *Escape law.* For D√τ ≪ ε ≪ D
+   : E[T_esc] ~ π / (4 a_* s² √(σ_x σ_y a_x a_y)) · exp(D/ε),   σ_x=1/4, σ_y=(6+ρ)/(4(2+3ρ)).
+   Four saddles contribute equally. At t=0 this is 0.791 s⁻³ exp(2.522 s⁸/ε)
+   with the numerical constants of Table 1. Proved for exit from a local tube.
+2. *Wider range.* For Dτ ≪ ε ≪ D divide by cosh(χD/ε), where χ is of order √τ and explicit.
+   Two saddles are lower by χ and two are higher. This also settles which saddle is lowest.
+3. *Crossover* at ε≍D≍s⁶τ², that is s≍ε^{1/8} at t=0. Time scale 1/(s²τ), limiting
+   potential u²+v²−u²v². Proved (exit law and mean, local tube).
+4. *Two more regimes* at t=0: T≈1.38 s ε^{-1/2} for s⁸≪ε≪s⁶ and T≈2.12 ε^{-1/3} for ε≫s⁶.
+   The second is the noisy degenerate square. Derived, constants numerical.
+5. *Networks of oscillators behave differently from seven noisy units.* Thermal spreading inside
+   clusters adds a term −T a(1−q)x to the effective energy. It destroys the split minimum at
+   T_c≈48.4 s^{5.5} (t=0) however large n is. Derived at Gaussian order and confirmed
+   numerically, not proved.
+6. *TSS's ε is a radius of initial displacement.* Noise gives their square the time
+   1.99 (nT_osc)^{-1/3}, with T_osc the noise per oscillator in their equation (2). Confirmed on their n=8 graph.
+
+The proofs here have had no independent review.
+
+* 1. Model
+
+** Seven units
+Let M=diag(m_i). Take
+: dθ = −M⁻¹∇E(θ) dt + √(2ε) M^{-1/2} dB.                                 (1)
+The generator is ε e^{E/ε} ∇·(e^{-E/ε} M⁻¹∇), so the diffusion is reversible with
+density proportional to exp(−E/ε) on the torus. Both E and the noise are compatible
+with common rotation. On the quotient the process is again reversible, with constant
+mobility G equal to the inverse of the quotient metric Σm_iη_i²−(Σm_iη_i)² (Σm_i=1).
+
+- The weight enters as variance 2ε/m_i. If cluster i has m_i n oscillators with
+  dθ_j = n⁻¹Σ_k A_jk sin(θ_k−θ_j)dt + √(2T) dB_j, its mean phase has noise variance
+  2T/(m_i n), hence ε=T/n. In the time of the unnormalized equation (2) of TSS, with noise
+  T_osc, put ε=T_osc/n² and t_TSS=t/n.
+- With the same drift and equal noise on all clusters the process is not reversible for E
+  (m_A≠m_W). With drift −∇E and equal noise it is reversible for E, but the drift is not Kuramoto's.
+- (1) treats clusters as rigid. Section 6 gives the correction for real clusters.
+
+** Coordinates
+With the paper's d one finds x=(η_A−η_C)/2, y=(η_W−η_B)/2, z=(η_A+η_C−η_B−η_W)/2, and the
+three breathing separations r_i. The separations are uncorrelated with x,y,z because the halves
+have equal mass. G has entries
+: G_xx=1/(4a), G_xy=G_xz=0, G_yz=(1/(2a)−1/(aρ))/4,
+: G_yy=(1/(2a)+1/(aρ))/4, G_zz=(3/(2a)+1/(aρ))/4, G_rr=2/a.
+The slow mobility after eliminating z and r is the Schur complement S=G_ss−G_sf G_ff⁻¹G_fs.
+It is the inverse of the mass form at z=r=0, which is 4a x² + a(8+12ρ)/(6+ρ) y². Thus
+: S=diag(σ_x,σ_y)/a,   σ_x=1/4,   σ_y=(6+ρ)/(4(2+3ρ)).                     (2)
+(Checked to 12 digits, =model.py=.)
+
+* 2. Checking the paper's constants, and one refinement
+
+=model.py= rebuilds the corrected network from §2 of the paper at 110 digits.
+Balance residuals vanish to working precision.
+
+Table 1. Constants at q_*.
+| a_*        | ρ          | A_t       | B_t       | A_s       | B_s       | C_0       | J         | K         | a_*²A_sB_s/K |
+|------------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+--------------|
+| 0.13070923 | 1.65056917 | 17.421939 | 19.115565 | 28.386106 | 29.545651 | 7.6716321 | 13.204553 | 5.6819796 | 2.5218092    |
+
+The reduced Hessian of the exact network divided by 2a²s² agrees with a_x, a_y, C_0 to
+relative 1e-5 at s=1e-5. All four saddles exist with index one, and their heights over D are
+| s, t       | x>0,y>0  | x>0,y<0  | x<0,y>0  | x<0,y<0  |
+|------------+----------+----------+----------+----------|
+| 1e-1, 0    | 1.30500  | 1.24272  | 1.05017  | 1.04144  |
+| 1e-2, 0    | 1.02931  | 1.02655  | 0.98987  | 0.99087  |
+| 1e-4, 0    | 1.001828 | 1.001809 | 0.998343 | 0.998361 |
+| 1e-6, 0    | 1.000174 | 1.000174 | 0.999828 | 0.999828 |
+| 1e-4, 1e-2 | 0.985476 | 0.985475 | 1.013183 | 1.013183 |
+*No error found in the paper.* Its remainder O(√τ) for the scaled energy is sharp.
+
+*Proposition 1 (saddle splitting). Proved.* Put e_t=−4(ρω²−q−3) and
+e_s=2[(α−ρ)(U−W_0)+(α+ρ)(U+W_0)] at q_*, e=e_t t+e_s s, χ=−e/√(C_0 a_y). The saddle near
+(u,v)=(±1,±1) has height D(1+sgn(x) χ+O(τ)). Numerically e_t=1.693626, e_s=−2.606824, so
+χ≈0.17315√s at t=0 and χ≈−0.13986√t for s≪t. The sign changes at s/t→0.64969.
+
+Proof. Divide the increment by D. I claim the only term of order √τ is a_*²s²e yz, all other
+corrections being O(τ) in C² on compact scaled sets.
+- Quadratic, order s² t: the paper's only mixed term is 4(U_0−U_d)yz, with t-derivative e_t.
+- Quadratic, order s³: the paper's block-sum formula for general d is
+  (Uζ_A+Vζ_B)d_0+(Vζ_B+Uζ_C)d_1+W_0ζ_C d_2+W_0ζ_A d_3 at ζ=b(d). Inserting d(x,y,z), the xy and xz
+  coefficients cancel between A and C. The yz coefficient is e_s.
+- Corrections O(s²τ²)(x²+y²) and O(s²τ²)|x z| are O(τ) after division by D/a²≍s⁶τ².
+- Cubic, s=0: exactly a multiple of Σ sin d_k=−4 sin x sin y sin z, so t only rescales xyz. This is O(τ).
+- Cubic, order s: breathing is coupled linearly with strength O(s), so it contributes O(s²). In
+  the rigid part the phase shifts give Σpℓ cos d_k, which vanishes blockwise by (I3). The
+  densities p' give −c'_k sin d_k, and first-order balance makes the four block flows c'_k equal.
+  Again this is a multiple of xyz.
+- Remaining cubic O(s²|ξ|³) gives O(s²/√τ)=O(τ). Quartic: none at s=0, and O(s|ξ|⁴) gives O(s³).
+At a nondegenerate saddle the first-order change is the value of the perturbation there. With
+w=−uv, s²e L_yL_z vw·a²/D=−u e/√(C_0a_y). ∎
+Check: measured half-splitting over χ is 1.00005, 1.00000, 1.00012 at (s,t)=(1e-8,0), (1e-10,1e-8), (1e-8,1e-8).
+
+* 3. Crossover: the two-dimensional diffusion
+
+Put κ=ε/D, g_x=a s²a_xσ_x, g_y=a s²a_yσ_y. Physical time scale 1/√(g_xg_y)≍1/(s²τ).
+Local tube: |u|,|v|<3, |z|<δs², |r−h|<δ, δ small and fixed.
+
+*Theorem 2. Proved.* Let s+t→0 with κ fixed and a_x/a_y→λ. Start in the Gibbs law conditioned
+on the tube (or on a fixed open slow subset of it). The exit time of (1) from the tube times
+√(g_xg_y) converges in law and in mean to the exit time from (−3,3)² of
+: du = −R⁻¹∂_uV dt+√(2κ/R)dB₁,  dv = −R∂_vV dt+√(2κR)dB₂,  V=u²+v²−u²v²,   (3)
+started from density ∝e^{−V/κ}, with R²=σ_y a_y/(σ_x a_x).
+
+Proof. This extends the weak-noise section of C1806 from s=o(t) to all s,t. That argument
+used s=o(t) only to drop the s³ quadratic terms, which are now in a_x,a_y.
+1. Scaled lengths are L≍s²√τ for x,y, M≍s²τ for z, and D^{1/2}/a≍s³τ for r. Errors in the scaled energy
+   are O(√τ)(1+|Z|) locally and, in the tube, are absorbed by c(Z²+|R|²) since |ξ|=O(s²).
+   The fast conditional energy is uniformly convex in (Z,R), because s²C_0 dominates the O(s³) second
+   derivatives of the cubic corrections there.
+2. The scaled Dirichlet form gives derivatives in Z,R the weights (L/M)²≍1/τ and ≍1/(s²τ), both
+   divergent. Bounded forms have limits depending on u,v only. Minimizing the quadratic form
+   pᵀGp over fast components gives p_sᵀSp_s, hence the lower bound by weak lower semicontinuity. The corrector
+   −((z,r)/L)ᵀG_ff⁻¹G_fs∇f gives the upper bound. Integrating e^{−F/κ} over Z,R leaves
+   e^{−V/κ}, as F=V+(w+uv)²+|R|²/2. Resolvents converge for every λ>0, so the law converges.
+3. Mean. By reversibility P(T>t)=Σc_k²e^{−λ_kt}≤Ce^{−λ_1t}, so it suffices that the scaled
+   principal Dirichlet eigenvalue stays away from zero. Uniform fast convexity gives a fast Poincaré
+   inequality, so normalized minimizers differ in L² from functions of (u,v) by o(1). Their
+   limits are nonzero and vanish on the slow boundary. Hence liminf λ_1 is at least the limiting eigenvalue. ∎
+
+Four passes of V at (±1,±1), height one. The theorem concerns a local exit. The box boundary
+on the axes has height 9, so exits at small κ are through the four corners.
+
+* 4. The Eyring–Kramers range
+
+Let A={V<1/2, |u|,|v|<1, Q<1}, B=the outer part {V≤1/2, |u|,|v|>1} together with the outside of the tube.
+ν is the equilibrium (last-exit) law on ∂A, as in conference-noise-metastability.
+
+*Theorem 3 (EK). Proved.* Let s+t→0, ε/D→0 and Dτ/ε→0. Then
+: E_ν T_B = (1+o(1)) · π/(4√(g_xg_y)) · e^{D/ε} / cosh(χD/ε),              (EK)
+: √(g_xg_y)= a_* s² √(σ_xσ_y a_x a_y).
+If moreover D√τ/ε→0 the cosh can be dropped. At t=0,
+: E T ~ 0.791 s⁻³ exp(2.5218 s⁸/ε).     (numerical constants)
+
+Proof. The identity E_νT_B=∫h e^{−E/ε}/cap(A,B) holds exactly.
+1. Numerator. h≤1 and h→1 near φ. Laplace at the uniformly nondegenerate minimum gives, after
+   the common fast factor c_fast, πκ·c_fast (slow Hessian 2I). Mass on V>1/2 is exponentially small
+   relative to it, and inside B h=0. The fast tails are Gaussian by the tube bound.
+2. Upper bound on the capacity. Take the standard two-dimensional test function ψ for V, equal to the error-function
+   profile in the unstable direction in √(κ log 1/κ)-balls at the passes, and cut off where V>1+c. Lift it
+   by the corrector in step 2 of Theorem 2. Its derivatives cost powers of κ^{-1/2}, always multiplied by √τ,
+   and τ≪κ. The fast walls cost only e^{−c/(κτ²)}. By Proposition 1 the fast-integrated weight near a pass is
+   c_fast e^{−(V±χ)/κ}(1+o(1)): the variation of the √τ term over a κ^{1/2}-ball contributes O(√τ/√κ)→0,
+   and the O(τ) terms contribute O(τ/κ)→0.
+3. Lower bound. Use the volume-preserving map (u,v,w',R), w'=w+uv. Along a straight slow segment in the unstable
+   direction, with w' and R fixed and O(√(κ log 1/κ)), the physical tangent q has fast part O(√τ)
+   times its slow part. Cauchy–Schwarz gives
+   ∇hᵀG∇h ≥ (q·∇h)²/(qᵀG⁻¹q), and (G⁻¹)_ss=S⁻¹, so the denominator is q_sᵀS⁻¹q_s(1+O(√τ)). Segments end in A and
+   B, where h is exactly 1 and 0. One-dimensional resistance along each, then Gaussian integration across, matches
+   the upper bound.
+4. Constant. At each pass the slow Hessian has zero diagonal and off-diagonal ∓4. With mobilities (g_x,g_y) the
+   unstable rate is 4√(g_xg_y), and √(det H_0/|det H|)=√(4/16)=1/2. Each pass has rate (4√(g_xg_y)/2π)(1/2)e^{−(1±χ)/κ}. The
+   sum over two passes of each sign is (4/π)√(g_xg_y)e^{−1/κ}cosh(χ/κ). ∎
+
+*Order of limits.*
+- Fixed (s,t), ε→0 is the classical law: exact height of the lowest pass or passes, and full six-dimensional
+  Hessians. Generically only one saddle survives, since all four heights differ at finite s.
+  One may not replace its height by D there: the error e^{O(D√τ/ε)} is unbounded.
+- (s,t)→0 first, then κ→0 in (3), gives (EK) without cosh, with four equal passes.
+- Theorem 3 covers the joint limits with Dτ≪ε≪D. For ε≲Dτ the prefactor is still uniform (nondegenerate rescaled
+  geometry), but exact heights are needed. I expect the same proof to work there with the exact heights; not written out.
+- The soft and stiff directions therefore do give a clean formula. Stiffness enters only through S and χ, since
+  the Gaussian factors of w and R cancel between well and pass.
+
+*Global statement.* Past a pass the energy descends (paper §3), and deterministic descent takes O(1/(s²τ)), which is negligible
+against (EK). The time to synchrony is expected to have the same leading form. Returns and other minima were not
+excluded, so this is *conjectural*, though simulated paths do end in synchrony (Section 6).
+
+* 5. Above the barrier scale, and the join with the degenerate square (t=0)
+
+*Derived by scaling, with numerical constants. The compactness argument of Theorem 2 should apply
+to each local exit; mean blow-up times were not proved.*
+
+| Range of ε     | Equivalent s           | Active energy                    | Escape time                |
+|----------------+------------------------+----------------------------------+----------------------------|
+| ε ≪ s⁸         | s ≫ ε^{1/8}            | four passes                      | 0.791 s⁻³ e^{2.522 s⁸/ε}   |
+| ε ≍ s⁸         | s ≍ ε^{1/8}            | u²+v²−u²v²                       | s⁻³ Φ(ε/D)                 |
+| s⁸ ≪ ε ≪ s⁶    | ε^{1/6} ≪ s ≪ ε^{1/8}  | −u²v² alone, z still adiabatic   | 1.38 s ε^{-1/2}            |
+| ε ≍ s⁶         | s ≍ ε^{1/6}            | a²(s²C_0z²+Jxyz), all rotations  | s⁻² Ψ(ε/(a²s⁶))            |
+| ε ≫ s⁶         | s ≪ ε^{1/6}            | a²Jxyz                           | about 2.12 ε^{-1/3}        |
+
+- Third row: balance Kx⁴/s² with ε. Then x≍(εs²)^{1/4}, time x²/ε. For general t it needs s⁶τ²≪ε≪s⁶ and is
+  independent of t: T≈0.86 s/(√(σ_xσ_yK)√ε).
+- Last row: x≍ε^{1/3}, time x²/ε. The scales match at both joins.
+- At fixed ε the time rises from a plateau ε^{-1/3} at s=0. It begins to rise at s≍ε^{1/6}, and becomes
+  exponential only at s≍ε^{1/8}. A small splitting slows escape before it creates metastability.
+
+* 6. Real clusters: a thermal tilt (derived, checked numerically, not proved)
+
+An oscillator in cluster c fluctuates in a well of strength c_c(ξ), its restoring coefficient. For large clusters with
+random-like links, integrating out these fluctuations adds (T/2)Σ_c m_c log c_c(ξ) to E at Gaussian order. To first order in
+ξ at s=0, c_A=2a+aρ(d_0+d_3), c_B=2a+aρ(d_0+d_1), c_C=2a+aρ(d_1+d_2), c_W=aρ+2a(d_2+d_3). The sum is
+: ΔE = −T a(1−q) x.                                                        (4)
+A direct force calculation agrees: the phase variance is T/c, so cluster W (c=aρ) pulls with a smaller mean phasor than B (c=2a).
+The soft x direction feels the difference. At q=1 (the TSS square) it vanishes by symmetry.
+
+In scaled form V becomes V−hu with h=T a(1−q)L_x/D. Solving ∂V=0 gives passes at u=±1, v²=1∓h/2, with heights above the
+displaced minimum u=h/2 equal to (1∓h/2)². So
+: barrier/ε = (nD/T)(1−T/T_c)²,   T_c = 2a s⁴a_x√a_y/((1−q)√K) ≈ 48.43 s^{11/2} at t=0.   (5)
+- *T_c does not depend on n.* Above it the local minimum disappears, so averaging over more oscillators does not
+  protect the state from noise of fixed strength T.
+- For T<T_c escape is chosen through the two passes with x>0. In the cluster-only model at t=0 the lower passes have x<0.
+- Being metastable (exponent above one at T=T_c/2) needs n≳38 s^{-5/2}.
+- The seven-unit law with ε=T/n is quantitatively right for a network only if the tilt is negligible,
+  i.e. nD h/T≪1, which is n s²√τ≪1. Otherwise (5) must be used for the exponent.
+
+* 7. Comparison with published simulations
+
+- *TSS, §III.A and Fig. 3.* ε is the radius of a ball of random initial conditions around the
+  twist for n=8, integrated without noise. Time is to the in-phase state. It is a displacement, as the paper says.
+  Our replay gives median time 1.81/δ for uniform starts in the 8-ball of radius δ, mean about 2.55/δ, over δ=0.1..0.001.
+  So their 1/ε law is reproduced.
+- *New prediction for the same graph.* With white noise T_osc per oscillator (covariance 2T_osc t) in their (2),
+  mean time to synchrony ≈1.99 (nT_osc)^{-1/3} for n=8m, independent of δ once δ≲(nT_osc)^{1/3}.
+  Weak noise thus cuts off their divergence.
+- *O'Keeffe 2610.21271.* ϵ is the connectivity deficit in Theorem 1. I found no dynamical or noisy simulation there
+  (text search for noise, stochastic, simulat). Scale of fragility: at s=0.002, t=0 (his Fig. 1 thumbnail splitting, our branch)
+  D≈6.5e-22 and T_c≈7e-14. At his certified member t=1e-5, s=1e-6, D≈1.3e-46. No ordinary simulation could resolve the latter barrier.
+- *O'Keeffe 2612.02130, Fig. 5.* ϵ is a sideways displacement from an incoming orbit, without noise, with
+  time ϵ^{-1/2}. It is again not a temperature.
+
+* 8. Numerical checks
+
+Python (mpmath, scipy, numba) was used. There is no =ergodis= on PATH, and the crates in ergodis-private
+that I listed cover exact certificates and ball arithmetic. I found no sparse backward-equation or
+stochastic solver there. That was a listing and text search, not an audit. None of this is interval arithmetic.
+
+** Backward equation for (3), start at origin, R=1.07028 (t=0)
+Finite volumes with exponential fitting, grids 300² and 600² per quadrant, Richardson. The last grid difference is
+below 2e-4 relative. Absorbing box max(3, 5κ^{1/4}).
+|    κ | T√(g_xg_y) | T/[(π/4)e^{1/κ}] | T√κ    |
+|------+------------+------------------+--------|
+| 0.06 | 1.38891e7  |           1.0217 |        |
+|  0.1 | 17972      |           1.0389 |        |
+|  0.2 | 127.32     |           1.0923 |        |
+|  0.3 | 25.066     |           1.1386 | 13.73  |
+|  0.5 | 6.7610     |           1.1650 | 4.781  |
+|    1 | 2.2747     |           1.0655 | 2.275  |
+|    5 | 0.53563    |           0.5584 | 1.198  |
+|  100 | 0.091154   |           0.1149 | 0.9115 |
+|  1e4 | 0.0085873  |           0.0109 | 0.8587 |
+The ratio is 1+O(κ) with slope about 0.33. T√κ tends to about 0.86. The answer is
+nearly independent of R: at κ=0.2, R²=1 and 1.2075 give 127.30 and 127.34, and R²=4 gives 130.26.
+
+** Exact seven-cluster diffusion against the theory (Monte Carlo, box |u|,|v|<3, t=0)
+"Fixed-s EK" is the classical six-dimensional formula with exact saddles and Hessians, over (π/4)e^{1/κ}.
+The MC column is mean over the two-dimensional backward solution in the same box, so the two columns should agree up to small-κ corrections.
+|     s |    κ | paths | T√(g_xg_y)    | MC / 2D limit | Fixed-s EK / limit |
+|-------+------+-------+---------------+---------------+--------------------|
+|   0.1 |  0.3 |  4000 | 56.8 ± 0.9    |         2.268 |              2.289 |
+|   0.1 |  0.5 |  4000 | 13.25 ± 0.19  |         1.964 |              1.929 |
+|   0.1 |    1 |  4000 | 3.936 ± 0.049 |         1.749 |              1.672 |
+|  0.03 | 0.35 |  2000 | 20.05 ± 0.42  |         1.273 | 1.21 to 1.26       |
+|  0.03 |  0.5 |  2000 | 8.35 ± 0.17   |         1.239 |              1.208 |
+|  0.03 |    1 |  2000 | 2.645 ± 0.047 |         1.175 |              1.172 |
+| 0.015 |  0.5 |  1000 | 7.41 ± 0.21   |         1.099 |              1.100 |
+| 0.015 |    1 |  1000 | 2.535 ± 0.062 |         1.126 |              1.085 |
+The ratio tends to one. The correction is large at s=0.1 because the real small
+parameter is a_y/C_0≈3.85 s. At s=1e-3 and 1e-4 the fixed-s formula is within 1.3% and 0.14% of (EK) for κ from 0.1 to 1.
+
+** Outer regimes
+- Three rotations with energy C_0Z²+JXYZ at θ=ε/(a²s⁶), time unit 1/(a s²), 20000 paths. Tθ^{1/2} is
+  1.419 at θ=0.003 (predicted limit 0.86/0.6252=1.375). Tθ^{1/3} is 1.067 at θ=1e6 (predicted 5.996/J^{2/3}=1.073).
+- Pure xyz: 5.996 for split masses (unit 1/a, J=1), extrapolated from outer radii 20 and 40. Equal quarters
+  with energy xyz/4 give 1.896 and 1.941 at those radii. The remainder falls like 1/radius, so the limit is 1.986.
+- Full n=8 TSS graph, 4000 paths, T(8T_osc)^{1/3} = 2.031, 2.011, 2.006, 1.974, 1.991, 1.967 for T_osc=1e-2..1e-7, errors about 0.6%.
+
+** Thermal tilt
+- Unsplit corners of sizes (40,40,40,33)m started at the square. At N=2448, T=0.005 the slope of <x> from t=8 to 24 is
+  0.00052 against predicted 0.00044, before the cubic amplification takes over. Agreement is at the 15–20% level.
+  Equal corners give a mean consistent with zero.
+- Split state, s=0.1, n=6120, 40 paths, 4000 time units. Median x/L_x settles near 0.12 and 0.30
+  at T/T_c=0.15 and 0.30 (predicted 0.15 and 0.30). At T/T_c=1.5 and 3 the state is lost in all but one
+  path in forty and in every path, 90–92% leaving with x>0. The final median x/L_x=217.8 equals π/2, which is synchrony.
+Stationary noise of x is not negligible at this n, and s=0.1 is far from asymptotic. This checks sign and
+size, not the constant 48.4.
+
+** Replay
+Run from =notes/C1849/checks/=, each under =taskset -c 4-14 uv run --no-project= with the =--with= packages in its header:
+=model.py=, =fixed_s.py=, =backward2d.py=, =mc.py square|tss|rot3=, =mc.py full [0.1|0.03|0.015]=, =tilt.py=, =split_n.py=.
+Seeds are fixed. =mc.py full= without an argument exceeded its time limit, so the s=0.015 rows come from a separate run.
+SHA-256: see the end. The backward solver and Monte Carlo are independent of each other. No independent implementation of =model.py= exists.
+
+* 9. Priority ledger
+
+Zero sources at full text in this card. C1818 read TSS in full earlier. All below are =partial= unless marked.
+Located passages support positive comparisons. *No absence claim is made.*
+
+| Source                                         | What I read                              | Relevance                                                              |
+|------------------------------------------------+------------------------------------------+------------------------------------------------------------------------|
+| Berglund–Medvedev–Simpson, arXiv:2412.15136v2  | §1, end of §3, Thm 5.4 and proof         | Eyring–Kramers law for twisted states on a ring, n equal saddles, equal noise. Excludes q=n/4. Closest in model |
+| Berglund–Gentz, arXiv:0807.1681                | §1, Thm 4.2, Cor. 4.3                    | Capacities at nonquadratic saddles, uniform through a pitchfork. Method precedent. There the saddle degenerates; here well, saddles and barrier shrink together and the rescaled saddles stay quadratic |
+| Giacomin–Merle, arXiv:1307.4255                | Abstract, §1.1, Thm 2.3                  | Universal limit for noisy exit from a nonhyperbolic point in one dimension, time ε^{-2(d−2)/d}, variance ε². For d=3 this is variance^{-1/3}, the same exponent as our square |
+| Townsend–Stillman–Strogatz, 10.1063/5.0018322  | §III.A, Fig. 3 caption and text          | Degenerate square, displacement ε                                      |
+| O'Keeffe, arXiv:2610.21271v2                   | Text through §IV.C, App. A 1–6           | Branch, constants, meaning of ϵ                                        |
+| O'Keeffe, arXiv:2612.02130v1                   | Fig. 5, its scaling, simulation section  | Deterministic ϵ^{-1/2} passage                                        |
+| Tyloo–Delabays–Jacquod, arXiv:1812.09497       | Abstract, introduction                   | Escape of Kuramoto equilibria under coloured noise via distance to saddle |
+| Hindes–Schwartz, arXiv:1805.09718              | Abstract, introduction                   | Phase slips as large fluctuations through saddles; exponent linear in system size for discrete frequencies |
+| Creaser et al., arXiv:1705.08462               | Search hits for Kramers only             | Uses the Berglund–Gentz law in small oscillator networks               |
+| Avelin–Julin–Viitasaari, arXiv:2206.13206      | abstract/metadata only                   | Upper bounds with flat minima and saddles                              |
+| Eyring–Kramers for singular wells, 2611.14603  | abstract/metadata only                   | Singular wells, one nondegenerate gate, fixed potential                |
+| Berglund–Fernandez–Gentz, arXiv:math/0611647v2 | abstract/metadata only                   | Transition times in coupled bistable units                             |
+| Gupta–Campa–Ruffo, arXiv:1309.0035v2           | abstract/metadata only                   | Escape time exponential in number of oscillators, different model      |
+
+Versions are the arXiv PDFs read as extracted text. SHA-256 of cached copies: 2412.15136 acd805aa…, 0807.1681 aae5caff…,
+TSS 962af858…, 2610.21271v2 700680b0…, 2612.02130 2911a9f5…, 2206.13206 d467761f…, 2611.14603 49b3d24c….
+Fetched to scratch, not added to the shared cache: 1307.4255 5205c714…, 1812.09497 8966a9d4…, 1705.08462 262be60f…,
+1805.09718 f25ff6aa…, math/0611647 55da43e4…, 1309.0035 b8f5a10e….
+
+Search record, 2026-12-18, web search, six queries, about ten title rows each, screened by title and snippet for
+noise-driven escape in oscillator networks or exit at degenerate points:
+- =metastability noise-induced escape twisted states Kuramoto network Eyring-Kramers transition times=
+- =Eyring-Kramers law degenerate saddles nonquadratic flat minima uniform in parameter bifurcation capacity estimate=
+- =phase oscillator network noise escape from stable synchronized or cluster state Kramers rate energy barrier saddle finite-size scaling weak noise Kuramoto=
+- =mean passage time from marginal unstable equilibrium cubic monkey saddle potential noise scaling epsilon^{-1/3} slow passage algebraic escape=
+- =noisy Kuramoto coupled oscillators Berglund Fernandez Gentz metastability interacting diffusions desynchronisation symmetry saddles transition times=
+- =entropic force thermal fluctuations shift equilibrium clusters XY model finite-size "order by disorder" noise induced drift cluster states oscillator network potential averaging fast modes=
+Not covered: MathSciNet, zbMATH, Google Scholar, citation graphs. The thermal tilt needs its own search in the order-by-disorder
+literature before any claim. In-house, C1806 already has the fixed-κ limit for s=o(t), and conference-noise-metastability has the capacity
+method and an entropic selection effect.
+
+* 10. Mystery ledger (ej + tt)
+
+- Settled: which finite-split saddle is lowest (open in C1818). x<0 when s/t exceeds 0.650 in the limit, x>0 below.
+- Settled: why only one correction appears at order √τ. First-order balance makes every order-s block flow equal, so the cubic stays a multiple of xyz.
+- Settled: why the prefactor has no stiff determinant. The fast block is identical at the well and the passes after completing the square.
+- Settled: the escape time hardly depends on mobility anisotropy once time is measured by the geometric mean. At small κ it follows from
+  the pass rate 4√(g_xg_y). That it stays within about 12% at κ=1 for R²=4 is numerical.
+- Settled (ej): noise can destroy the split state before it helps it escape. The threshold T_c is independent of n.
+- Open: a proof of (4)–(5) for finite graphs, with control of nonuniform modes and of link quantization. Realizing the
+  soft force balance to accuracy s⁴τ^{3/2} restricts how n may depend on s.
+- Open: the slope 0.33 in (EK) should follow from the next Laplace term. Not computed.
+- Open: global time to synchrony, with returns and other minima excluded.
+- Open: a proof of the constants in Section 5. They are numerical (about 1%).
+- Possible incidental lead for the discovery track, not logged because only this directory may be edited: a thermal phasor imbalance could
+  select or destroy other states with marginal linear stability whose clusters have unequal restoring strengths.
+
+* 11. Recommendation and next step
+
+1. Write a separate short paper. Theorem 3, the crossover diagram, the n=8 prediction and the thermal threshold answer a question about
+   dynamics, and the barrier paper is complete without them. Its line disclaiming a stochastic time is still accurate.
+2. At most add one sentence to kuramoto-split-square-barrier on the order √τ splitting of the saddles, since it sharpens §4's
+   "without any assertion that their heights coincide".
+3. Next: prove (4)–(5) for the weighted all-to-all block network, which removes link quantization. Then a cold
+   referee read of Theorems 2 and 3, which have had none.
+
+* Script hashes (SHA-256)
+: backward2d.py 2580c39e5e6ddd03acbfa4658dd49713a1a481e594faff18ad20262e54b13dcf
+: fixed_s.py    2919087144d9d48ed3458dae816f663e17b2e1cf3ba181478f631b987142935e
+: mc.py         fbc9698515fe1ff591a6c0c3526ee83aba9b42ddf40644d877a767d7c792571f
+: model.py      09f9131fdd2f2cc1315bb9d16dcf599e9230e4674a540b2acb51e64df7af7bca
+: split_n.py    6d33cd8f4de389173877839bf2da0891d4093f798d72afd7d9317bd4ad69432d
+: tilt.py       d4f14e3190ca4c65fe6e84c673e19a2db17dff2ff4b9748b355271c1d17d6dac
