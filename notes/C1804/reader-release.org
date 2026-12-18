@@ -281,3 +281,22 @@ a gap) and location [block number, section, paragraph scope, block ID].
 The grid proof uses the pair (i,j) for cell coordinates before reusing the
 letters for steps. The projective pencil proof uses u for a vector and
 later a scalar. The map leaves bare u unassigned there.
+
+The clebsch-rigidity mirror at 78720f8 (v0.11.5) carries notation/symbols.tex
+from d3a604365. The guarded release replay passed all 27 checks. Both PDFs,
+the trust manifest and the release output match the [[file:../C1822/review.org][earlier release]].
+The canonical release-surface SHA-256 is unchanged at
+a12238298c1bd96408c634d675456166000346dc650d39b13ecf352e368d0443.
+
+The provenance candidate rebuilt all 17 Readers. Each earlier Reader
+changed only proof/reader.js in the generated Reader directories. The
+paper input differences were guide files and the two earlier notation
+maps. The pinned excerpt sets did not change. All 17 comparisons passed
+again after the baseline update. Local verification includes the summary
+mirror and all twelve browser fixtures. No remote deployment was performed.
+
+Five existing definitions had no matches. In compositional-recovery these
+are K_P and D_P in sec:outer-distance-collapse and sec:consequences.
+In ame_lu it is the common centralizer in sec:endomorphism-algebra.
+They were already present in the previous Readers. The full-site audit
+counted 3,085 of 3,090 definitions and 3,684 of 3,852 spellings in use.
