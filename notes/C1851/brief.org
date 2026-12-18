@@ -1,0 +1,200 @@
+#+title: C1851 • Editorial brief: exact mean absolute skewness in small normal samples
+#+date: 2026-12-18
+
+*Status: PROPOSED. Tavis has not approved this brief or the draft. Approval is pending.*
+Owner: Tavis. Lane: clebsch. Source revision: 6934c4e69 (working tree, files in this card uncommitted).
+Draft: [[file:draft/main.tex][main.tex]], [[file:draft/main.pdf][main.pdf]]. Checks: [[file:checks/exact.py][exact.py]], [[file:checks/exact.json][exact.json]], [[file:checks/numeric.py][numeric.py]], [[file:checks/SHA256SUMS][SHA256SUMS]].
+Mathematics: [[file:../C1847/proof.org][five readings]], [[file:../C1847/odd.org][every odd size]], their [[file:../C1847/fable-referee.org][two]] [[file:../C1847/odd-referee.org][referee reports]], [[file:../C1847/literature.org][audit]].
+
+* 1. Decisions for Tavis
+1. *Approve the reader and venue class.* Proposed: statisticians who work on exact small-sample distributions; a short-communication venue (section 2).
+2. *Placement of the general odd theorem.* Proposed: the theorem and its corollary go into the next version of =skewness-distribution=, the explicit formulas stay here (section 5).
+3. *Title and alias.* Proposed: "Exact Mean Absolute Skewness in Small Normal Samples", alias =mean-absolute-skewness= (section 8).
+4. *Length.* Eight pages, seven of text and one of disclosure and references. Cutting the proof of Lemma 3.1 to a citation of Corollary 3.2 of =skewness-distribution= would bring it to seven.
+5. *Release gate.* Someone must read Mulholland 1977 before any release (section 7). It needs library access.
+6. *Archive the checks.* The draft says a program did the n = 7 elimination. A release must ship it and name it.
+
+* 2. Reader
+- Primary community: mathematical statisticians interested in the exact null law of √b₁ and related normality statistics. This is the readership of Fisher, McKay, Geary, Mulholland, Nakagawa and coauthors, and Lawford.
+- Venue class: a short communication in mathematical statistics or distribution theory. I agree with the referee on the community. Fit is moderate: the result is exact and compact, but its practical use is small. An expository or applied statistics venue would be a poor fit.
+- Their question: what is known exactly about the law of √b₁ at fixed small n, and how good are the approximations?
+- Why they would care: no exact absolute moment was located for n ≥ 5. The n = 7 comparison shows that four exact moments do not see the departure from normality.
+- Assumed: normal sampling theory, Gamma functions, ordinary differential equations with a singular point, distributions as linear functionals.
+- Not assumed: monodromy, periods, intersection forms, K3 surfaces. None is used before section 7.
+- Adjacent reader: people who study differential equations for statistical integrals, and people who study period relations. Their one bridge is the paragraph citing Fresán, Sabbah and Yu, and section 7.
+- Conventions: divisor n in both moments, G for the statistic, density f, d = f(0). The conversion to the adjusted coefficient is given once.
+- Unverified assumption: that this readership accepts distributional derivatives without a reminder.
+
+* 3. Identity
+- Principal claim: =thm:five=, d(20E|G| − 9d) = 80/(3π²) at n = 5, with =cor:closed=.
+- Second claim: =thm:seven=.
+- Mechanism: the differential equation for f is skew-adjoint. So it has a quadratic first integral, and that integral changes only at the skewness values of two-valued samples.
+- Hardest inference: crossing an interior singular point (=lem:onesided=, =lem:jump=). The singular term is one-sided with only half-integer powers, so its cross term with the smooth part is a constant with no constant term.
+- Spine:
+  1. Integrate by parts on the sphere to get an equation for f.
+  2. Multiply by 2f to get a quantity Q(f) that is constant between singular points.
+  3. Read Q(f) at the edge of the range from the known power law.
+  4. Add the jump at each interior singular point.
+  5. Evaluate at zero to get a relation between d and even derivatives of f.
+  6. Integrate the equation over the half-line to replace the derivatives by absolute moments.
+- To remember: at n = 7 the first four moments of G are exactly those of N(0, 3/8), yet E|G| differs by 0.6 percent.
+- Hypotheses: independent observations from one normal law of positive variance.
+- Open: a closed form for d or E|G| at n = 7.
+
+** Exclusions
+- n = 6, E|G| = 67d/160 + 9/(64d). It is numerical only. For even n the form is alternating, so this proof gives nothing. Possible extension.
+- The β = 2 eigenvalue analogue, including d₂ = 71680/(8721π²d). Its transfer relation is a modular reconstruction without a degree bound. Possible extension.
+- Relations at n = 9 and above. Zero is an apparent singular point of the scalar equation at n = 9. Section 7 therefore speaks of f, M₄, …, M_n at zero and not of derivatives of f.
+- The symmetric-square structure at n = 5. The proof no longer needs it.
+
+* 4. Change from the source proof
+The draft proves n = 5 by a shorter route than =proof.org=. The theorem and all its constants are unchanged, and no error was found in the sources.
+| step in proof.org                                    | in the draft                                                | reason                                                      |
+|------------------------------------------------------+-------------------------------------------------------------+-------------------------------------------------------------|
+| recurrence fixed by exact moments and a rank count   | equation eliminated by hand from Proposition 2.2            | no computation and no appeal to the moments theorem         |
+| duality, then meromorphic continuation to k = −3/2   | Lf = 0 integrated over the half-line, as distributions      | same identity; no continuation to justify                   |
+| orthogonality from the symmetric square              | polarized Q and half-integer powers                         | works unchanged at n = 7                                    |
+| Morse-lemma structure (referee repair M3)            | kept, written for every odd n, with the constant K_k        | used at n = 5 and n = 7                                     |
+The referee's uniqueness argument (rank 11 of 12 at n = 5, 23 of 24 at n = 7) was rerun and holds. It is now an independent check and not a step. C1445 already used the half-line pairing, for the third moment.
+
+* 5. Placement
+Recommendation: put the general odd theorem in =skewness-distribution= and the explicit formulas here.
+- The theorem uses that paper's cycles and intersection numbers and nothing else. Its natural home is beside the completion of the proof of Theorem 1.2, which already says a quadratic relation exists and does not give its constant.
+- This note's reader does not need it for n = 5 or n = 7. Both are proved here with no monodromy.
+- The note avoids duplication by stating no general theorem. Section 7 quotes the published intersection numbers and sums them in one sentence. Once the paper carries the corollary, that sentence becomes a citation.
+- The order of release does not matter. The sentence in section 7 rests only on the version already published.
+- Cost: =skewness-distribution= needs another release round.
+
+** Text proposed for =skewness-distribution=, after the proof of Theorem 1.2
+#+begin_src latex
+\begin{corollary}\label{cor:self-pairing}
+Let $n\ge5$ be odd and $1\le j\le n-2$. Then
+\[
+ B(F_j,F_j)=2\Bigl[1-(-1)^j\tbinom{n-1}j\Bigr]\ne0 .
+\]
+The local monodromy $T_k$ fixes $F_{k-1}$ when $k$ is odd and $F_k$ when $k$ is even.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:cycle-intersections} gives $B(V_k,V_k)=2\binom nk$ and
+$B(V_i,V_k)=(-1)^{k-i}\binom nk\binom ki$ for $i<k$. Summing over $i<k$,
+\[
+ B(V_k,F_{k-1})=-(1+(-1)^k)\tbinom nk,\qquad
+ B(F_k,F_k)-B(F_{k-1},F_{k-1})=(-1)^{k-1}2\tbinom nk .
+\]
+Sum over $k\le j$ and use $\sum_{k=0}^j(-1)^k\binom nk=(-1)^j\binom{n-1}j$.
+The second assertion follows from the formula for $T_k$.
+\end{proof}
+#+end_src
+
+* 6. Evidence
+| claim                                          | kind                                | where                                                          |
+|------------------------------------------------+-------------------------------------+----------------------------------------------------------------|
+| system (5)                                     | imported                            | Proposition 2.2 of =skewness-distribution=; rechecked by exact.py at n = 5, 7 |
+| Morse form (10)                                | imported, standard                  | Lemma 2.1 of =skewness-distribution=                             |
+| Proposition 2.1, n = 5 equation                | by hand                             | draft section 2; rechecked by exact.py                         |
+| Lemmas 3.1 and 3.2                             | by hand                             | draft section 3                                                |
+| Theorem 1.1                                    | by hand, given the system           | draft section 4; constants rechecked by exact.py               |
+| Gamma value of d                               | imported                            | Theorem 1.1 of =skewness-k3-five=                                |
+| Corollary 1.2                                  | by hand from the two above          | draft section 1                                                |
+| n = 7 equation (16), first integral (17)       | exact computation                   | exact.py, exact.json                                           |
+| Theorem 1.3                                    | by hand, given (5), (16) and (17)   | draft section 5; constants rechecked by exact.py               |
+| formula (22)                                   | by hand from imported numbers       | Proposition 5.3 of =skewness-distribution=                       |
+| n = 5 decimals                                 | evaluated formula                   | numeric.py                                                     |
+| n = 7 decimals, sign of f''(0)                 | numerical, not enclosed             | =notes/C1847/checks/referee_odd.py 7=                            |
+The relation at n = 5 does not depend on the Gamma value of d. Only the corollary and the decimals do.
+
+** Replay
+- =cd notes/C1851/checks && uv run --no-project --with sympy==1.14.0 python -I exact.py --check exact.json= (seconds). Prints =match=.
+- =uv run --no-project --with mpmath --with scipy python -I numeric.py= (under a minute).
+- =cd notes/C1851/draft && make check= runs the hashes, exact.py and a byte comparison of the PDF. =make update= rebuilds the PDF.
+- Byte counts and hashes: exact.py 8157, exact.json 2025, numeric.py 3400; SHA-256 in =checks/SHA256SUMS=.
+
+** What the checks certify
+- exact.py: the sphere identities, the elimination, skew-adjointness, Q' = 2fLf, the jump constants, the half-line relations and both theorems' algebra, in exact arithmetic. It trusts SymPy. It does not check Lemmas 3.1 and 3.2.
+- exact.py also confirms that both equations reproduce relations among the four even moments printed by Geary (1.2).
+- numeric.py: for n = 5, quadrature from McKay's n = 4 density and Geary's integral gives d and E|G| to eleven digits. It uses no differential equation. For both sizes a seeded simulation agrees within two standard errors.
+- referee_odd.py was rerun at n = 5 and 7. It uses no jump formula. Residuals were 8·10⁻⁵⁶ and 2·10⁻⁴⁷.
+- Runtime choice: SymPy does the symbolic elimination over ℚ(g). I did not test whether native Ergodis can express it. Decide this before release.
+
+* 7. Literature
+** Proposed ledger row (the novelty sentence lives here)
+"To our knowledge the relations at n = 5 and n = 7 have not appeared before." Evidence: verdicts Q1 to Q3 of [[file:../C1847/literature.org][the audit]]. Limits: Mulholland 1977 unread; MathSciNet and Google Scholar not covered. The sentence covers those two relations only.
+
+** Gates before any release
+1. Read the body of Mulholland 1977. It could contain an earlier statement. The publisher page returned 403 and no public scan was found.
+2. Cover MathSciNet, or keep "to our knowledge".
+3. Cold read of the assembled manuscript by a fresh Fable or Astra.
+4. Formal annotation layer (=\evidence=) when the source moves into =papers/=.
+
+** Sources opened for this card
+| source                          | depth                  | access and use                                                                                                     |
+|---------------------------------+------------------------+--------------------------------------------------------------------------------------------------------------------|
+| Fisher 1930                     | partial                | cached scan, pp. 16–21 as images: recursion, n = 3 density, variance. Sixth moment credited to it by Geary p. 68     |
+| McKay 1933                      | partial                | public Internet Archive scan, OCR text of pp. 204–209. Pearson comparison p. 207. Formula (36) read through Lawford (12) |
+| Geary 1947                      | partial                | public scan, page images 68, 71, 72: (1.2), (2.13)–(2.15), (3.1), (3.7), (3.8). C1445 read all pages                 |
+| Mulholland 1977                 | abstract/metadata only | OpenAlex W2088811332. The draft says only what the abstract says                                                   |
+| Nakagawa, Hashiguchi, Niki 2016 | abstract/metadata only | OpenAlex W2003323840, and Lawford's account. Paywalled                                                             |
+| Nakagawa, Hashiguchi, Ono 2021  | partial                | cached arXiv v2: abstract, sections 1, 2, start of 4, conclusion                                                   |
+| Lawford 2026                    | partial                | cached arXiv v1: abstract, sections 1–2, Corollary 2, section 6. Theorem 5 from its abstract and section 1         |
+| Fresán, Sabbah, Yu 2005.11525   | partial                | arXiv v4: introduction, Corollary 2.16, Remark 2.17. Cached, SHA-256 d4ed849e0bfa3862                              |
+| Fresán, Sabbah, Yu 2006.02702   | partial                | arXiv v2: introduction, Theorem 5.3. Cached, SHA-256 01a9f72c55fc9339                                              |
+| Marumo, Oaku, Takemura 2014     | partial                | cached arXiv v1: abstract, introduction. Calibration only, not cited                                               |
+None was read at full text for this card. Earlier audits read Fisher, Geary, Lawford and Nakagawa–Hashiguchi–Ono in full.
+- Could not open: Mulholland 1977 and Nakagawa–Hashiguchi–Niki 2016, bodies.
+- McKay's original is public. The C1847 audit lists it as not attempted; that gap is now closed as above, at OCR level. It treats n = 4 only, and its density is infinite at zero.
+- Bibliographic data checked against Crossref for the five journal articles. McKay's last page, 210, comes from Lawford's reference list.
+
+* 8. Attribution, claim by claim
+| claim in the draft                                  | credit                                                    |
+|-----------------------------------------------------+-----------------------------------------------------------|
+| recursion in n, n = 3 density, moments 2, 4, 6      | Fisher 1930                                               |
+| n = 4 density; comparison with a Pearson curve      | McKay 1933                                                |
+| density at n from density at n − 1; singular points | Geary 1947                                                |
+| singular terms plus moment fits, tables to n = 25   | Mulholland 1977                                           |
+| joint recurrences with kurtosis                     | Nakagawa, Hashiguchi and Niki 2016                        |
+| Fourier cosine approximation                        | Nakagawa, Hashiguchi and Ono 2021                         |
+| joint law with kurtosis at n = 5                    | Lawford 2026                                              |
+| system (5), intersection numbers, existence of a quadratic relation | =skewness-distribution=                   |
+| value of d at n = 5                                 | =skewness-k3-five=                                          |
+| quadratic relations between periods, in general     | Fresán, Sabbah and Yu                                     |
+| linear identity between d and the first and third absolute moments, n = 5 | our C1445, unpublished; proved in the draft               |
+| skew-adjoint n = 5 operator                         | our C1445, unpublished; proved in the draft               |
+| relations at n = 5 and 7, their constants, formula (22) | new here, from C1847                                  |
+| n = 7 first four moments equal to those of N(0, 3/8) | immediate from the classical formulas; no claim of novelty |
+
+* 9. Calibration
+1. Lawford 2026, section 1. Opens with the statistic and its definition in the first two lines, then a dense history paragraph that credits each predecessor for one thing. The draft follows both choices.
+2. Lawford 2026, section 5, "Checks against exact moments". A short paragraph says which numbers are exact and how they were tested. Model for section 6 of the draft.
+3. McKay 1933, pp. 204–208. Four pages: formula, then properties, then a Pearson curve matched on second and fourth moments. This is the source of the benchmark.
+4. Geary 1947, section 1. States the statistic with divisor n and lists the moments at once. The draft uses that divisor and cites (1.2).
+5. Nakagawa, Hashiguchi and Ono 2021, section 1. Says the density has "no explicit expression" beyond n = 4 and judges approximations by digits against Mulholland's tables. So this readership values reference values.
+6. Marumo, Oaku and Takemura 2014, section 1. Differential operators are introduced to statisticians in full. Hence the one-line gloss of "skew-adjoint" in the draft.
+
+* 10. Titles
+1. Exact Mean Absolute Skewness in Small Normal Samples (used).
+2. Exact Absolute Moments of Sample Skewness for Five and Seven Normal Observations.
+3. The Mean Absolute Skewness of Five Normal Observations.
+The first is shortest. The second is the most literal.
+
+* 11. Layout and cuts
+- Opening: definition, both theorems, mechanism, history. Proof: sections 2 to 5. Support: section 6. Section 7: general pattern and open question.
+- Cut: the general theorem and its proof as a formal statement; Mellin continuation; the symmetric square; the recurrence; a table of higher odd moments; n = 6; β = 2; all K3 and monodromy language before section 7.
+- Protect: the statement of =thm:five= with "The proof does not use the value of d"; the proof of =lem:onesided=.
+
+* 12. Checklist
+- [X] Alias, owner, revision, baseline PDF, status recorded (top of this file).
+- [X] Reader, venue class, conventions, adjacent reader (section 2). Proposed.
+- [X] Principal theorem, mechanism, spine, exclusions, evidence (sections 3 and 6).
+- [X] Calibration (section 9). Provisional: no source was reread in full.
+- [X] Results assigned; cuts and protected passages named (section 11).
+- [ ] Tavis's approval. *Pending.*
+- [ ] Cold read. Not done; it follows approval.
+- [ ] Review, README, export and mirror steps. Not applicable to a private draft.
+
+Draft checks done: build has no overfull boxes or undefined references; every page rendered and viewed; disclosure byte-identical to =papers/skewness-k3-five/disclosure.tex=; search for banned and process words found none.
+
+* 13. Mystery ledger
+- The n = 7 kurtosis of exactly 3: settled as arithmetic. 3(n−2)(n²+27n−70)(n+1)(n+3)/((n−2)²(n+5)(n+7)(n+9)) equals 3 at n = 7. Whether more lies behind it is not known.
+- Variance 3/8 at both n = 5 and n = 7: arithmetic, since 6(n−2)/((n+1)(n+3)) rises to n = 6 and then falls.
+- Closed form for d at n = 7: open. No owner.
+- The n = 6 relation: open, owned by C1847.

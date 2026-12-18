@@ -1,0 +1,549 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Exact absolute moments of Gaussian sample skewness},
+ pdfkeywords={sample skewness, absolute moments, normal samples, exact distribution, first integral}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Exact Mean Absolute Skewness in Small Normal Samples}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be the sample skewness of \(n\) independent observations from
+one nondegenerate normal law, with divisor \(n\) in both moments, and let
+\(d\) be its density at zero. We prove that
+\(d\,(20\E|G|-9d)=80/(3\pi^2)\) when \(n=5\). The known Gamma-function
+value of \(d\) then gives \(\E|G|\) in closed form. When \(n=7\) we prove
+a quadratic relation among \(d\), \(\E|G|\) and \(\E|G|^3\).
+The relations come from a quantity, quadratic in the density and its
+derivatives, that changes only at the skewness values of samples with
+just two distinct observed values. They give checks on
+approximations to the null distribution of skewness.
+\end{abstract}
+
+\section{Two exact relations}
+
+Let \(X_1,\dots,X_n\) be independent with a common normal law of positive
+variance. Put
+\[
+ m_j=\frac1n\sum_{i=1}^n(X_i-\bar X)^j,\qquad G=\frac{m_3}{m_2^{3/2}} .
+\]
+The law of \(G\) is symmetric and does not depend on the mean or variance.
+Its even moments are rational numbers with classical formulas. Its absolute
+moments of odd order are harder to reach, since \(|G|\) is not a polynomial in
+the standardized residuals. For odd \(n\ge5\) the density \(f\) of \(G\) is
+smooth near zero, and we write \(d=f(0)\).
+
+\begin{theorem}\label{thm:five}
+For \(n=5\),
+\begin{equation}\label{eq:five}
+ d\,\bigl(20\E|G|-9d\bigr)=\frac{80}{3\pi^2},
+ \qquad\text{equivalently}\qquad
+ \E|G|=\frac{9d}{20}+\frac{4}{3\pi^2d} .
+\end{equation}
+Moreover \(154\E|G|^3=119\E|G|-9d\).
+\end{theorem}
+
+The proof does not use the value of \(d\). That value is known \cite[Theorem~1.1]{Five}:
+\begin{equation}\label{eq:gamma}
+ d=\frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}
+  =0.606115\ldots\qquad(n=5).
+\end{equation}
+
+\begin{corollary}\label{cor:closed}
+For \(n=5\), with \(\gamma=\dfrac{\Gamma(1/8)\Gamma(3/8)}{\Gamma(5/8)\Gamma(7/8)}\),
+\[
+ \E|G|=\frac{3\gamma}{40\pi}+\frac{8}{\pi\gamma}=0.495638\ldots .
+\]
+\end{corollary}
+
+\begin{theorem}\label{thm:seven}
+For \(n=7\),
+\begin{equation}\label{eq:seven}
+ \bigl[5\,(9289\E|G|-10010\E|G|^3)-5442\,d\bigr]^2
+ =1575\,d\,\bigl(100\E|G|-39d\bigr)+\frac{2016000}{\pi^2} .
+\end{equation}
+\end{theorem}
+
+Here is the idea. The density satisfies a linear differential equation
+\(Lf=0\) of order \(n-2\), and \(L\) is skew-adjoint, meaning that
+\(\int uLv=-\int vLu\) for smooth \(u,v\) of compact support. It follows that
+\(2fLf\) is the derivative of an expression \(Q(f)\), quadratic in
+\(f,f',\dots,f^{(n-3)}\). So \(Q(f)\) is constant wherever the equation is
+regular. The exceptional points are the skewness values of samples with only two
+distinct observed values. At the largest of them the density vanishes like an
+explicit power, which fixes \(Q(f)\) just inside the range. At each later one
+\(Q(f)\) jumps by an amount that depends only on the leading singular term.
+At zero this gives a quadratic relation among \(d,f''(0),\dots,f^{(n-3)}(0)\).
+Finally, integrating \(Lf=0\) over the positive half-line expresses these
+derivatives through \(d\) and the absolute moments of odd order.
+
+\paragraph{Earlier work.}
+Fisher \cite[\S\S2--5]{Fisher} gave a recursion in \(n\) for the skewness
+ratio, the density for \(n=3\), and the even moments of orders two, four and
+six. McKay \cite[(36)]{McKay} found the density for \(n=4\) as a hypergeometric
+function. Geary \cite[(2.14), (3.1)]{Geary} expressed the density at \(n\) as an
+integral of the density at \(n-1\) and located its singular points.
+Mulholland \cite{Mulholland} combined the leading singular terms with
+corrections fitted by moments to tabulate the distribution for \(n\le25\).
+Nakagawa, Hashiguchi and Niki \cite{NHN} gave recurrences in \(n\) for the joint
+density and product moments of skewness and kurtosis. Nakagawa, Hashiguchi and
+Ono \cite[\S4]{NHO} approximated the density by Fourier cosine series, and
+Lawford \cite[Theorem~5]{Lawford} found the joint density with kurtosis for
+\(n=5\) as an elliptic integral. To our knowledge relations \eqref{eq:five}
+and \eqref{eq:seven} have not appeared before.
+
+The differential system behind \(L\), and the existence for odd \(n\) of a
+quadratic relation between derivatives of \(f\), are in
+\cite[Proposition~2.2 and Section~7]{Dist}. The principle is general. Fres\'an,
+Sabbah and Yu prove quadratic relations between periods of connections
+\cite[Corollary~2.16]{FSY} and work out the case of Bessel moments \cite{FSYb}.
+What we add is the constant and the passage to absolute moments for this family.
+
+\section{The differential equation}\label{sec:equation}
+
+Let \(x_i=(X_i-\bar X)/\sqrt{m_2}\). The vector \(x\) is uniform on the sphere
+\(\sum x_i=0\), \(\sum x_i^2=n\), and \(G=\frac1n\sum x_i^3\). Let \(e_j\) be
+the elementary symmetric polynomial of degree \(j\) in the \(x_i\), and let
+\(M_j\) be the signed density given by
+\(\int\phi(g)M_j(g)\,\dd g=\E[e_j(x)\phi(G)]\). Newton's identities give
+\begin{equation}\label{eq:low}
+ M_0=f,\qquad M_1=0,\qquad M_2=-\tfrac n2 f,\qquad M_3=\tfrac n3 gf,
+ \qquad M_{n+1}=0 .
+\end{equation}
+Write \(D=\dd/\dd g\). For \(3\le j\le n\), as distributions on the whole line,
+\begin{equation}\label{eq:system}
+\begin{aligned}
+ &3D\bigl[(j+1)M_{j+1}+(n-j+1)M_{j-1}+jgM_j\bigr]\\
+ &\hspace{12mm}=(n-j+2)(n-j+1)M_{j-2}+j(j+n-3)M_j .
+\end{aligned}
+\end{equation}
+This is \cite[Proposition~2.2]{Dist}. It says that the divergence of the vector
+field \(\phi(G)\nabla e_j\) integrates to zero over the sphere, once
+\(\Delta e_j\) and \(\nabla G\cdot\nabla e_j\) are written in terms of
+elementary symmetric polynomials.
+
+\begin{proposition}\label{prop:L5}
+Let \(n=5\), \(A=(4g^2-9)(6g^2-1)\) and \(K=\tfrac{40}3g^2-6\). As distributions
+on \(\R\),
+\begin{equation}\label{eq:L5}
+ Lf:=Af'''+\tfrac32A'f''+\bigl(\tfrac12A''+K\bigr)f'+\tfrac12K'f=0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute \eqref{eq:low} in \eqref{eq:system}. The case \(j=3\) becomes
+\begin{equation}\label{eq:M4}
+ M_4'=\Bigl(\frac{15}8-\frac{5g^2}4\Bigr)f'-\frac{5g}{12}f .
+\end{equation}
+Differentiate the case \(j=4\) once and the case \(j=5\) twice. Since
+\((gM_4)''=gM_4''+2M_4'\) and \((gM_5)'''=gM_5'''+3M_5''\), they become
+\begin{align*}
+ 15M_5''&=-15f'-10(gf)''-12gM_4'' ,\\
+ 0&=3M_4'''+15gM_5'''+10M_5''-\tfrac{10}3(gf)'' .
+\end{align*}
+Use \eqref{eq:M4} to remove \(M_4\) and then \(M_5\). The result is a multiple
+of \eqref{eq:L5}.
+\end{proof}
+
+Equation \eqref{eq:L5} can be used in two ways. Multiplied by \(2f\), it is a
+total derivative:
+\begin{equation}\label{eq:Q5}
+ 2fLf=\frac{\dd}{\dd g}Q(f),\qquad
+ Q(f)=A\,(2ff''-f'^2)+A'ff'+Kf^2 .
+\end{equation}
+As it stands, it is a total derivative up to one term:
+\begin{equation}\label{eq:half5}
+ Lf=\bigl(Af''+\tfrac12A'f'+Kf\bigr)'-\tfrac{40}3\,gf .
+\end{equation}
+
+\section{Crossing a singular point}\label{sec:crossing}
+
+Let \(n\ge5\) be odd and \(1\le k\le(n-1)/2\). Put
+\[
+ t_k=\frac{n-2k}{\sqrt{k(n-k)}},\qquad
+ c_k=\frac{3n}{2\sqrt{k(n-k)}},\qquad \nu=\frac n2-2 .
+\]
+The critical points of \(G\) satisfy \(x_i^2=1+Gx_i\), by Lagrange multipliers.
+Hence they have only two distinct coordinates. At value \(t_k\) they are the
+\(\binom nk\) arrangements of \(k\) coordinates \(\sqrt{(n-k)/k}\) and \(n-k\)
+coordinates \(-\sqrt{k/(n-k)}\). By the Morse lemma there are smooth coordinates
+on the unit sphere, tangent to orthonormal ones, in which
+\begin{equation}\label{eq:morse}
+ G-t_k=c_k\bigl(|u|^2-|v|^2\bigr),\qquad u\in\R^{k-1},\quad v\in\R^{n-k-1}
+\end{equation}
+\cite[Lemma~2.1]{Dist}. Since \(n\) is odd, exactly one of \(k-1\) and
+\(n-k-1\) is odd. This parity makes the singular term of \(f\) one-sided.
+
+\begin{lemma}\label{lem:onesided}
+Put \(s=(-1)^k(g-t_k)\). Near \(t_k\),
+\[
+ f=p(s)+\mathbf 1_{s>0}\,s^\nu\psi(s)
+\]
+with \(p\) smooth near \(0\), \(\psi\) smooth on an interval \([0,\delta)\), and \(p=0\) when \(k=1\). Moreover
+\begin{equation}\label{eq:K}
+ \psi(0)^2=K_k^2,\qquad
+ K_k=\binom nk\frac{\pi^{(n-2)/2}}
+ {\vol(S^{n-2})\,\Gamma\bigl(\tfrac{n-2}2\bigr)\,c_k^{(n-2)/2}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Away from the critical points \(G\) is a submersion and contributes a smooth
+function. Near one of them write \(w\) for the block of odd dimension \(a\) in
+\eqref{eq:morse} and \(z\) for the block of even dimension \(2q\), so that
+\(a+2q=n-2\) and \(s=c(|w|^2-|z|^2)\) with \(c=c_k\). If \(q=0\) then \(k=1\), and
+polar coordinates in \(w\) give \(s^\nu\) times a smooth function of \(s\), for
+\(s>0\) only.
+
+Suppose \(q\ge1\). Averaging over the directions of \(z\) leaves a smooth weight
+\(b(w,\rho)\) of compact support, with \(\rho=|z|^2\). Extend it smoothly
+to \(\rho<0\). On the level \(s\) we have \(\rho=|w|^2-s/c\), and the contribution
+to \(f\) is
+\[
+ \int_{|w|^2\ge s/c}\bigl(|w|^2-s/c\bigr)^{q-1}\,b\bigl(w,|w|^2-s/c\bigr)\,\dd w .
+\]
+Without the restriction on \(w\) the integral is smooth in \(s\). For \(s\le0\) there
+is no restriction. For \(s>0\) we must subtract the integral over the ball
+\(|w|^2<s/c\). The substitution \(w=\sqrt{s/c}\,y\) turns it into
+\[
+ (s/c)^{q-1+a/2}\int_{|y|<1}(|y|^2-1)^{q-1}\,
+   b\bigl(\sqrt{s/c}\,y,\,(s/c)(|y|^2-1)\bigr)\,\dd y .
+\]
+The exponent is \(\nu\). The last integral is a smooth function of \(\sqrt s\) and
+it is even in \(\sqrt s\), as \(y\mapsto-y\) shows. So it is smooth in \(s\).
+
+For the size, \(\dd z\) contributes \(\pi^q\rho^{q-1}\dd\rho/\Gamma(q)\), so
+\(b(0,0)=\pi^q/(\Gamma(q)\,c\,\vol(S^{n-2}))\). The integral of
+\((1-|y|^2)^{q-1}\) over the unit ball in \(\R^a\) is
+\(\pi^{a/2}\Gamma(q)/\Gamma(a/2+q)\). Multiply these, and sum over the
+\(\binom nk\) critical points. The case \(q=0\) gives the same formula.
+\end{proof}
+
+The second lemma explains why \(Q\) can be followed across \(t_k\). It applies to
+the equations used below, which have order \(r=n-2\) and the form
+\begin{equation}\label{eq:shape}
+ L=AD^r+\tfrac r2A'D^{r-1}+\cdots,
+\end{equation}
+with polynomial coefficients and \(L\) skew-adjoint. The points \(\pm t_k\) are
+simple zeros of \(A\).
+Integration by parts then produces a symmetric expression \(Q(y_1,y_2)\),
+bilinear in the derivatives of order below \(r\), such that
+\[
+ \frac{\dd}{\dd g}Q(y_1,y_2)=y_1Ly_2+y_2Ly_1 .
+\]
+We write \(Q(y)=Q(y,y)\). Since \(L\) has polynomial coefficients, so does \(Q\).
+
+\begin{lemma}\label{lem:jump}
+Suppose \(Lf=0\) off the points \(\pm t_k\), with \(L\) as above. Then near \(t_k\)
+the function \(p\) of Lemma~\ref{lem:onesided} and the function
+\(h=s^\nu\psi\) on \(s>0\) both solve \(Ly=0\), \(p\) is analytic at \(t_k\), and
+\begin{equation}\label{eq:jump}
+ Q(f)\big|_{s>0}=Q(f)\big|_{s<0}+Q(h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Insert a power series \(s^\lambda(1+\cdots)\) in \(Ly=0\) near \(t_k\). The
+lowest term requires
+\[
+ \lambda(\lambda-1)\cdots(\lambda-r+2)\,\bigl(\lambda-\tfrac r2+1\bigr)=0,
+\]
+so \(\lambda\) is one of \(0,1,\dots,r-2\) or \(\lambda=\nu\), a half-integer.
+The same factor determines each later coefficient. It does not vanish at integers
+\(\lambda\ge r-1\), so the first \(r-1\) Taylor coefficients of an analytic solution
+can be chosen freely and no logarithms arise. On each side of \(t_k\) every
+solution is therefore \(\alpha+|s|^\nu\beta\), with \(\alpha\) and \(\beta\)
+analytic at \(t_k\), \(\alpha\) a solution and \(|s|^\nu\beta\) a solution.
+
+For \(s<0\) the solution \(f=p\) is smooth up to \(t_k\), so it has no
+half-integer part. It continues analytically to a solution \(\alpha_0\) on both sides. For
+\(s>0\) write \(f=\alpha+s^\nu\beta\). Comparing powers with
+Lemma~\ref{lem:onesided}, \(\alpha\) and \(\beta\) have the Taylor coefficients
+of \(p\) and \(\psi\). Thus \(\alpha=\alpha_0\), and we may take \(p=\alpha_0\) and
+\(\psi=\beta\).
+
+On \(s>0\) we have \(Q(f)=Q(p)+2Q(p,h)+Q(h)\), and each term is constant. The
+middle one is \(s^\nu\) times a Laurent series in \(s\) with integer exponents.
+It contains no constant term, so it is zero. Finally \(Q(p)\) is analytic
+at \(t_k\) and equals \(Q(f)\) for \(s<0\).
+\end{proof}
+
+So we never need the coefficients of \(p\). Since \(Q(h)\) is constant, its value can
+be read off as \(s\to0\), where only the first two terms of \eqref{eq:shape} matter.
+
+\section{Five observations}\label{sec:five}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+\emph{The value of \(Q\).} Here \(\nu=\frac12\), \(t_1=\frac32\) and
+\(t_2=1/\sqrt6\). Let \(h=a\sqrt s\,(1+O(s))\) with
+\(s=\epsilon(g-t)\), \(\epsilon=\pm1\), where \(t\) is one of these zeros of \(A\).
+Then \(A\sim\epsilon A'(t)s\), and
+\[
+ 2hh''-h'^2\sim-\frac{3a^2}{4s},\qquad hh'\sim\frac{\epsilon a^2}2,
+ \qquad\text{so}\qquad Q(h)=-\frac{\epsilon a^2A'(t)}4 .
+\]
+From \eqref{eq:K}, with \(\vol(S^3)=2\pi^2\), \(c_1=\frac{15}4\) and
+\(c_2=\frac{15}{2\sqrt6}\),
+\[
+ K_1^2=\frac{64}{135\pi^2},\qquad K_2^2=\frac{64\sqrt6}{45\pi^2},\qquad
+ A'(t_1)=150,\qquad A'(t_2)=-\frac{100}{\sqrt6} .
+\]
+At \(t_1\) we have \(\epsilon=-1\) and \(p=0\). At \(t_2\) the singular term lies on
+the right and \(\epsilon=1\). The two values of \(Q(h)\) are
+\[
+ \frac{150}4K_1^2=\frac{160}{9\pi^2}\quad(t_1),\qquad
+ \frac{25}{\sqrt6}K_2^2=\frac{320}{9\pi^2}\quad(t_2).
+\]
+So \(Q(f)=160/(9\pi^2)\) on \((t_2,t_1)\), and by \eqref{eq:jump}
+\[
+ Q(f)=\frac{160}{9\pi^2}-\frac{320}{9\pi^2}=-\frac{160}{9\pi^2}
+ \qquad\text{on }(-t_2,t_2).
+\]
+
+\emph{At zero.} The density is even and analytic near zero, so \(f'(0)=0\).
+With \(A(0)=9\) and \(K(0)=-6\), \eqref{eq:Q5} gives
+\begin{equation}\label{eq:zero5}
+ 18\,d\,f''(0)-6d^2=-\frac{160}{9\pi^2} .
+\end{equation}
+
+\emph{The first absolute moment.} Equation \eqref{eq:half5} holds as an identity of
+distributions on \(\R\), and \(f\) is smooth near zero and vanishes beyond \(t_1\).
+Integrating from zero to infinity gives
+\begin{equation}\label{eq:moment5}
+ -\bigl(9f''(0)-6d\bigr)=\frac{40}3\int_0^\infty gf\,\dd g=\frac{20}3\E|G| .
+\end{equation}
+Eliminate \(f''(0)\) between \eqref{eq:zero5} and \eqref{eq:moment5}. This is
+\eqref{eq:five}.
+
+\emph{The third absolute moment.} Multiply \(Lf=0\) by \(2g^2\) and integrate over
+the same half-line by parts. The only boundary term is
+\(-4A(0)d=-36d\). Since \(L\) is skew-adjoint, what remains is
+\(-\E\bigl[\sgn(G)\,(Lg^2)(G)\bigr]\), where
+\[
+ Lg^2=3A'+2g\bigl(\tfrac12A''+K\bigr)+\tfrac12K'g^2=616g^3-476g .
+\]
+Thus \(616\E|G|^3-476\E|G|+36d=0\).
+\end{proof}
+
+Repeating the last step with \(g^4,g^6,\dots\) gives every absolute moment of odd
+order as a rational combination of \(\E|G|\) and \(d\).
+
+\section{Seven observations}\label{sec:seven}
+
+For \(n=7\) the elimination in Proposition~\ref{prop:L5}, carried one step further
+for each additional \(M_j\), gives an equation of order five. Put
+\[
+ A=(6g^2-25)(10g^2-9)(12g^2-1),
+\]
+whose positive zeros are \(t_1=5/\sqrt6\), \(t_2=3/\sqrt{10}\) and
+\(t_3=1/\sqrt{12}\). Then \(Lf=0\) with
+\begin{equation}\label{eq:L7}
+\begin{aligned}
+ L={}&AD^5+\tfrac52A'D^4+20(2260g^4-4669g^2+632)D^3\\
+ &+60g(920g^2-961)D^2+\tfrac{400}9(263g^2-96)D-\tfrac{2800}9g ,
+\end{aligned}
+\end{equation}
+and \(L\) is skew-adjoint. Its first integral is
+\begin{equation}\label{eq:Q7}
+\begin{aligned}
+ Q(f)={}&A\,(2ff''''-2f'f'''+f''^2)+A'(3ff'''-f'f'')\\
+ &+(25600g^4-53272g^2+7256)ff''-(2000g^4-4388g^2+624)f'^2\\
+ &+(8000g^3-8776g)ff'+\bigl(\tfrac{364}3-\tfrac{2800}9g^2\bigr)f^2 .
+\end{aligned}
+\end{equation}
+Both displays are finite identities between polynomials with rational
+coefficients. They were derived from \eqref{eq:system}
+in exact arithmetic (Section~\ref{sec:evidence}). The rest of the proof is by hand.
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Now \(\nu=\frac32\). For \(h=as^{3/2}(1+O(s))\) with \(s=\epsilon(g-t)\), the first
+line of \eqref{eq:Q7} gives \(Q(h)=\frac9{16}\epsilon a^2A'(t)\). From
+\eqref{eq:K} with \(\vol(S^5)=\pi^3\),
+\[
+ K_1^2=\frac{2048\sqrt6}{83349\pi^2},\qquad
+ K_2^2=\frac{51200\sqrt{10}}{83349\pi^2},\qquad
+ K_3^2=\frac{409600\sqrt3}{83349\pi^2},
+\]
+\[
+ A'(t_1)=\frac{96040}{\sqrt6},\qquad
+ A'(t_2)=-\frac{57624}{5\sqrt{10}},\qquad
+ A'(t_3)=\frac{2401}{\sqrt3} .
+\]
+In units of \(q=35840/(27\pi^2)\) the values of \(Q(h)\) at
+\(t_1,t_2,t_3\) are \(-1,-3,-5\). The singular terms lie to the left of \(t_1\), to the right
+of \(t_2\) and to the left of \(t_3\). By \eqref{eq:jump} the successive values of
+\(Q(f)\) on the three intervals, moving inwards, are
+\[
+ -q,\qquad -q+3q=2q,\qquad 2q-5q=-3q .
+\]
+Put \(f_2=f''(0)\) and \(f_4=f''''(0)\). The odd derivatives vanish at zero and
+\(A(0)=-225\), so
+\begin{equation}\label{eq:zero7}
+ -450\,d f_4-225f_2^2+7256\,d f_2+\tfrac{364}3d^2=-\frac{35840}{9\pi^2} .
+\end{equation}
+
+Multiply \(Lf=0\) by \(1\) and by \(g^2\), and integrate each product by parts over the
+positive half-line as before. This gives
+\begin{align}
+ 225f_4-3628f_2-\tfrac{364}3d+\tfrac{1400}9\E|G|&=0,\label{eq:m1}\\
+ 450f_2-7256d+\tfrac{185780}3\E|G|-\tfrac{200200}3\E|G|^3&=0.\label{eq:m3}
+\end{align}
+Eliminate \(f_4\) from \eqref{eq:zero7} with \eqref{eq:m1}:
+\begin{equation}\label{eq:curv}
+ 225f_2^2=\tfrac{28}9\,d\,\bigl(100\E|G|-39d\bigr)+\frac{35840}{9\pi^2} .
+\end{equation}
+By \eqref{eq:m3} the bracket in \eqref{eq:seven} equals \(-\frac{675}2f_2\).
+Multiply \eqref{eq:curv} by \(2025/4\).
+\end{proof}
+
+The bracket in \eqref{eq:seven} thus measures the curvature of the density at zero.
+Numerically \(f''(0)=-1.4146\), so the bracket is the positive square root of the
+right-hand side, and \(d\) and \(\E|G|\) determine \(\E|G|^3\).
+
+\section{Numerical values and what was computed}\label{sec:evidence}
+
+Table~\ref{tab:values} compares the exact values with two approximations. One is the
+normal density with the variance of \(G\). The other is the symmetric Pearson curve
+with the variance and fourth moment of \(G\), as in McKay's comparison for \(n=4\)
+\cite[p.~207]{McKay}. For \(n=5\) it is proportional to \((1-\frac29g^2)^{9/2}\) on
+\(|g|\le3/\sqrt2\). For \(n=7\) it is the normal curve again. Indeed the classical
+formulas \cite[(1.2)]{Geary} give
+\[
+ \E G^2=\tfrac38\quad\text{for }n=5\text{ and }n=7,\qquad
+ \E G^4=\tfrac{27}{64}=3\,(\E G^2)^2\quad\text{for }n=7 .
+\]
+At \(n=7\) the first four moments of \(G\) are therefore exactly those of a normal law
+with variance \(3/8\). No approximation built from them alone can
+separate the two laws, but the mean absolute skewness does. The normal
+value \(\sqrt{3/(4\pi)}=0.488603\) is \(0.6\) percent too large, and the normal density at
+zero is \(2.3\) percent too small.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\(n=5\)} & \multicolumn{3}{c}{\(n=7\)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & \(d\) & \(\E|G|\) & \(\E|G|^3\) & \(d\) & \(\E|G|\) & \(\E|G|^3\)\\
+\midrule
+Exact law & 0.606115 & 0.495638 & 0.347571 & 0.667004 & 0.485610 & 0.368569\\
+Pearson curve & 0.609738 & 0.498877 & 0.345376 & 0.651470 & 0.488603 & 0.366452\\
+Normal curve & 0.651470 & 0.488603 & 0.366452 & 0.651470 & 0.488603 & 0.366452\\
+\bottomrule
+\end{tabular}
+\caption{Density at zero and odd absolute moments of sample skewness under normality.
+The Pearson curve has the exact second and fourth moments and the normal curve the exact second moment. For \(n=7\) they coincide.}
+\label{tab:values}
+\end{table}
+
+The exact rows can also test simulation code. The average of \(|G|\) over \(N\)
+independent samples has standard error \(0.3596/\sqrt N\) for \(n=5\) and
+\(0.3731/\sqrt N\) for \(n=7\). For the adjusted coefficient
+\(\sqrt{n(n-1)}\,G/(n-2)\) the exact means are \(0.738854\) and \(0.629422\).
+
+One step in the proofs is a computer calculation, the derivation of \eqref{eq:L7} and
+\eqref{eq:Q7} with rational coefficients. The same program re-derives
+Proposition~\ref{prop:L5}, verifies the polynomial identities behind
+\eqref{eq:system} for \(n=5\) and \(n=7\), and confirms that both equations are
+consistent with the moments of orders two to eight printed by Geary \cite[(1.2)]{Geary}.
+For \(n=5\), direct quadrature of Geary's integral with McKay's density at \(n=4\)
+reproduces \(d\) and \(\E|G|\) to eleven digits, without the differential equation.
+The values for \(n=7\) in Table~\ref{tab:values} come from a numerical solution of the
+differential equation, without rigorous error bounds. No proof uses them.
+
+\section{Other odd sample sizes}\label{sec:general}
+
+On successive intervals moving inwards \(Q(f)\) is proportional to \(1,-1\) for \(n=5\)
+and to \(1,-2,3\) for \(n=7\). The pattern continues. For odd \(n\ge5\) the system
+\eqref{eq:system} for \((f,M_4,\dots,M_n)\) has an invariant symmetric form \(B\), given by
+intersection numbers \cite[Section~5]{Dist}. Let \(F_j\) be the solution formed by the
+densities on \((t_{j+1},t_j)\), and put \(F_0=0\), \(V_k=F_k-F_{k-1}\). Then
+\(B(V_k,V_k)=2\binom nk\) and \(B(V_i,V_k)=(-1)^{k-i}\binom nk\binom ki\) for \(i<k\), by
+\cite[Proposition~5.3]{Dist}. Summing over \(i\) and then over \(k\) gives
+\begin{equation}\label{eq:general}
+ B(F_j,F_j)=2\Bigl[1-(-1)^j\binom{n-1}j\Bigr]\qquad(1\le j\le n-2),
+\end{equation}
+which is \(10,-10\) for \(n=5\) and \(14,-28,42\) for \(n=7\). Since this is never zero,
+the values of \(f,M_4,\dots,M_n\) at zero satisfy a quadratic relation with nonzero
+constant term for every odd \(n\ge5\).
+
+At \(n=5\) the relation determines \(\E|G|\) from \(d\), and \(d\) is a product of
+Gamma values. At \(n=7\) two quantities remain free. Does the density at zero for
+seven observations have a closed form?
+
+\input{disclosure}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Fisher}
+R.~A. Fisher, The moments of the distribution for normal samples of measures of
+departure from normality,
+\href{https://doi.org/10.1098/rspa.1930.0185}{\emph{Proc. Roy. Soc. London A}
+\textbf{130} (1930), 16--28}.
+
+\bibitem{FSY}
+J. Fres\'an, C. Sabbah and J.-D. Yu, Quadratic relations between periods of
+connections, \href{https://arxiv.org/abs/2005.11525v4}{arXiv:2005.11525v4} (2023).
+
+\bibitem{FSYb}
+J. Fres\'an, C. Sabbah and J.-D. Yu, Quadratic relations between Bessel moments,
+\href{https://arxiv.org/abs/2006.02702v2}{arXiv:2006.02702v2} (2021).
+
+\bibitem{Geary}
+R.~C. Geary, The frequency distribution of \(\sqrt{b_1}\) for samples of all sizes
+drawn at random from a normal population,
+\href{https://doi.org/10.1093/biomet/34.1-2.68}{\emph{Biometrika} \textbf{34}
+(1947), 68--97}.
+
+\bibitem{Lawford}
+S. Lawford, Exact finite-sample geometry of the Jarque--Bera statistic: support,
+discriminants and elliptic integrals,
+\href{https://arxiv.org/abs/2609.29976v1}{arXiv:2609.29976v1} (2026).
+
+\bibitem{McKay}
+A.~T. McKay, The distribution of \(\sqrt{\beta_1}\) in samples of four from a normal
+universe, \href{https://doi.org/10.2307/2332278}{\emph{Biometrika} \textbf{25}
+(1933), 204--210}.
+
+\bibitem{Mulholland}
+H.~P. Mulholland, On the null distribution of \(\sqrt{b_1}\) for samples of size at
+most 25, with tables,
+\href{https://doi.org/10.1093/biomet/64.2.401}{\emph{Biometrika} \textbf{64}
+(1977), 401--409}.
+
+\bibitem{NHN}
+S. Nakagawa, H. Hashiguchi and N. Niki, Recurrence formula on the joint distribution
+of sample skewness and kurtosis under normality,
+\href{https://doi.org/10.1080/03610926.2013.859704}{\emph{Comm. Statist. Theory
+Methods} \textbf{45} (2016), 1148--1155}.
+
+\bibitem{NHO}
+S. Nakagawa, H. Hashiguchi and Y. Ono, Approximation to probability density functions
+in sampling distributions based on Fourier cosine series,
+\href{https://arxiv.org/abs/2103.11712v2}{arXiv:2103.11712v2} (2021).
+
+\bibitem{Dist}
+T. Rudd, \emph{Reconstructing the Distribution of Sample Skewness at Fixed Sample Size},
+working notes, \href{https://doi.org/10.5281/zenodo.25112671}{doi:10.5281/zenodo.25112671}
+(2026).
+
+\bibitem{Five}
+T. Rudd, \emph{A K3 Period for Sample Skewness with Five Observations}, Zenodo,
+\href{https://doi.org/10.5281/zenodo.25156731}{doi:10.5281/zenodo.25156731} (2026).
+\end{thebibliography}
+\end{document}
