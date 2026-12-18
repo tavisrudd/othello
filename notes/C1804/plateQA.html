@@ -44,6 +44,28 @@ async function exercise(path,width){
   button('Fit').click();await delay();
   const fit=size();
   check(fit>0&&fit<=q('#plateViewport').clientWidth+1,'fit');
+  if(width===390){
+    const view=q('#plateViewport');
+    function touch(type,xs,ended=[]){
+      const points=list=>list.map(clientX=>({clientX,clientY:400}));
+      const event=new w.Event('touch'+type,{bubbles:true,cancelable:true});
+      event.touches=points(xs);event.changedTouches=points(ended);
+      image().dispatchEvent(event);
+    }
+    const swipe=(a,b)=>{touch('start',[a]);touch('move',[b]);touch('end',[],[b])};
+    image().click();check(size()===fit,'no tap zoom');
+    swipe(280,80);await plate(5);
+    swipe(280,80);await plate(5);
+    swipe(80,280);await plate(4);
+    touch('start',[145,245]);touch('move',[95,295]);touch('end',[95],[295]);
+    touch('end',[],[285]);
+    check(Math.abs(size()-2*fit)<2&&view.scrollLeft>0,'pinch around centre');
+    const left=view.scrollLeft;
+    swipe(280,190);
+    check(view.scrollLeft>left&&button('Count').textContent==='Plate 4 / 5','pan without turning');
+    touch('start',[95,295]);touch('move',[160,230]);touch('end',[],[160,230]);
+    await plate(4);
+  }
   button('ZoomIn').click();await delay();
   const zoom=size();
   check(zoom>fit,'zoom in');
