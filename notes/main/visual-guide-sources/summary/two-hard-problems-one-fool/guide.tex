@@ -198,7 +198,7 @@
 \vspace*{\fill}
 {\color{blue}\ttfamily\sizeat{16}{20}INTRODUCTION / LOOKING FOR STRUCTURE}\par\vspace{12pt}
 \roadtitle{How I got into this}
-\storyrow{Queens}{I got hooked while writing fast solvers for a game with chess queens. We take turns placing a queen where no other queen attacks it, and whoever can't move loses. This is the game of Node Kayles, played on a chessboard. I could make the solver faster at each position. Finding structure that let it skip positions mattered far more.}
+\storyrow{Queens}{I got hooked while writing fast solvers for a game with chess queens. We take turns placing a queen where no other queen attacks it, and whoever can't move loses. This is \wiki{Kayles\#Generalizations}{Node Kayles} on a chessboard. On general graphs, finding the winner is \wiki{PSPACE-complete}{PSPACE-complete}. I could make the solver faster at each position. Finding structure that let it skip positions mattered far more.}
 \storyrow{Solver habits}{I now look for proofs much as a solver searches a game. Try the most promising move first (\wiki{Alpha-beta_pruning}{move ordering}). Expect the strongest reply (\wiki{Minimax}{minimax}). Recognize a position you've already solved, even when it comes back in disguise (\wiki{Transposition_table}{transposition tables}).}
 \storyrow{Proof search}{Does a statement have a formal proof of at most $n$ symbols? You can check a proposed proof quickly. Finding one is \wiki{NP-completeness}{NP-complete} in general, so nobody knows a method that is always fast. A particular problem may still have structure that gives it away.}
 \storyrow{The catch}{Structure is worth finding because you can reuse it. If two positions are the same up to relabelling, one answer settles both. But you need a proof that they're the same. A pattern in a few small cases comes with no such proof. I've been fooled by one.}
@@ -231,7 +231,7 @@ The middle move cuts an odd path into two equal halves that no longer touch. Wha
 \gap
 An even path has no middle vertex. Try four. Whichever vertex you open with, exactly one more move remains, so this time the opener loses. What happens on longer even paths?
 \gap
-This is Node Kayles, which we'll just call Kayles. On a path it's also known as Dawson's chess.
+This is \wiki{Kayles\#Generalizations}{Node Kayles}, or Kayles for short. On a path it's also known as Dawson's chess. On general graphs, deciding who wins is \wiki{PSPACE-complete}{PSPACE-complete}. A path is special.
 \end{panel}\hfill
 \begin{panel}
 \sub{A finite check that covers every length}
@@ -618,7 +618,7 @@ The horizontal and vertical points at infinity have been played too, so two poin
 \gap
 It's my move. On plate 1 you saw that whoever opens on four loses. This is the same game in disguise, so the old answer carries over. I've lost.
 \gap
-The cap game turns into Kayles once no line holds three legal points that get along two at a time. On arbitrary graphs Kayles is PSPACE-complete (Schaefer, 1978), so we have no reason to expect a general rule. Cap positions might still be special.
+The cap game turns into Kayles once no line holds three legal points that get along two at a time. Kayles is PSPACE-complete on general graphs (Schaefer, 1978), so we have no reason to expect a general rule. Cap positions might still be special.
 \end{panel}\hfill
 \begin{panel}
 \sub{One line of three reverses the winner}
