@@ -35,6 +35,41 @@ removed, while the design guide asks for them.
    first test. The reader counts points on the curve they already know.
    Its other two values are a_47 = 0 and a_53 = −6, which both miss.
 
+* Prologue · How the search for structure began
+
+Tavis asked on 18 December for the origin of the search: fast solvers for
+the non-attacking queens game, the lesson that a smaller search graph beats
+faster nodes, and the habit of searching for mathematics as a solver
+searches a game.
+
+This replaces the whole page headed "Why these two problems belong
+together". The facts in its rows about the 703 moves, the 23 positions and
+"at least two" appear on plates 06 to 08 and on the part II page. On this
+page "I" is the author. The players "I" and "you" first appear on plate 01,
+and the cover keeps "we".
+
+#+begin_src latex
+\newpage
+\pdfbookmark[1]{Looking for structure}{prologue}
+\vspace*{\fill}
+{\color{blue}\ttfamily\sizeat{16}{20}LOOKING FOR STRUCTURE}\par\vspace{12pt}
+\roadtitle{How I got into this}
+\resultrow{1}{Queens}{I got hooked while writing fast solvers for a game with chess queens. Two players take turns placing a queen where no other queen attacks it. If you can't, you lose. This is Kayles, the game on plate 1, played on the squares of a chessboard.}
+\resultrow{1}{Fewer positions}{I could make the solver faster at each position. Finding structure that let it skip positions mattered far more. So I went looking for structure, and I've been looking ever since.}
+\resultrow{8}{Solver habits}{I now look for proofs much as a solver searches a game. Recognize a position you've already met (\wiki{Transposition_table}{transposition tables}). Try the most promising move first (\wiki{Alpha-beta_pruning}{move ordering}). Expect the strongest reply (\wiki{Minimax}{minimax}).}
+\resultrow{4}{The catch}{A solver may skip a position only for a reason that is always valid. Otherwise its answer can be wrong. A pattern in a few small cases comes with no such reason. I've been fooled by one.}
+\roadend{0}{Here are two searches, one in a game and one in arithmetic. Both are hopeless without structure. When a pattern turns up early, how can we tell whether it means anything?}
+#+end_src
+
+** Last paragraph of the cover
+
+The present paragraph ends by promising a pattern shared by both searches,
+which the recast guide no longer delivers. Proposed replacement:
+
+#+begin_src latex
+{\sizeat{13}{16}It's starting to feel like the game. We find a way to skip almost the entire search. We work out how much is left. It still feels infinite. So once again we're looking for structure, and we've been wrong about that before.\par}
+#+end_src
+
 * Plate 01 · The base case of the game
 
 - Running title: =THE BASE CASE=
