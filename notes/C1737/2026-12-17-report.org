@@ -235,3 +235,50 @@ further primes. The bundled replay regenerates all norms.
   of six per line and at most 220 last pairs per viable
   triple. No existence claim or cap card change. C1297
   already covers the stabilizer. No incidental lead.
+
+* Second 29-adic leading pair
+:PROPERTIES:
+:ID: org:01a28749-ab02-7164-8475-60c8ff71c65f
+:ADDED: [2026-12-17 Thu 20:54]
+:END:
+[[file:pair2.org][Matched search and private-support comparison]]. Imposing
+B(u)=C(u²)=0 directly in the 28-dimensional lattice before LLL
+and forbidding B(u³)C(u⁴)=0 yields exact v₂₉(n)=113 on all
+112 selected lifts across the four matched batches
+(plain_s1, plain_s2, sat_s1, sat_s2). In sat_s1 the median
+private bit length drops from 6847 to 6516.0 bits (new best
+batch median); sat_s2 reaches a new single-lift minimum of
+6045 private bits (median 6544.5). All 112 representatives
+still carry independent non-29th-power private obstructions,
+raising the projected rank away from both detectors from 550
+to 662. No passing relation.
+
+Generator replay and the independent exhaustive 2¹⁴ subset
+plus three-extra-prime direct-addition checker
+([[file:pair2_check.py][pair2_check.py]]) passed. Manifest:
+[[file:pair2.sha256][pair2.sha256]].
+
+** Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a28749-ab02-7164-8475-60c7e225eadd
+:ADDED: [2026-12-17 Thu 20:54]
+:END:
+- Settled (ej). The predicted +66 valuation jump at 29
+  (v₂₉=113) is exact on all 112 lifts. In sat_s1 the full
+  29⁶⁶ (320.6-bit) forced factor converts into a 331.0-bit
+  private-part reduction because the index-29² LLL basis
+  gave slightly smaller total norms (7166 vs 7172) than
+  pair-1; in plain_s1, plain_s2 and sat_s2 the lattice cost
+  roughly offsets the gain.
+- Settled (tt). Local-congruence height shaving in the
+  28-dimensional trace lattice remains stuck above 6000
+  private bits per lift. Under GRH (now permitted as an
+  input), the aa.org explicit-formula bound still requires
+  tens of thousands of degree-one orbits (even the unweighted
+  sum crosses the ordinary/ray RHS only around X≈6×10⁵, 1752
+  primes), so relation hunting with 6000-bit elements cannot
+  directly close the GRH generating set.
+- Open. Pivot from height shaving to either (a) dihedral
+  parity via an admissible even-rank quadratic twist, or
+  (b) a genuinely smaller-height / non-lattice mechanism
+  compatible with GRH. No incidental lead outside this test.

@@ -1,0 +1,83 @@
+#+title: C1737 | Matched second 29-adic leading-pair search
+#+date: 2026-12-17
+
+* Construction
+:PROPERTIES:
+:ID: org:01a28749-aaf4-75cf-984f-1adaa830916d
+:ADDED: [2026-12-17 Thu 20:54]
+:END:
+Impose Terra's second 29-adic leading-pair congruences from [[file:places.org][places.org]],
+\[
+  B(u) \equiv 0 \pmod{29}, \qquad C(u^2) \equiv 0 \pmod{29},
+\]
+directly in the 28-dimensional integral lattice before exact LLL reduction,
+alongside the 71-detector system and the 13-cancellation congruence
+of [[file:light.org][light.org]] and [[file:saturation.org][saturation.org]]. The determinant check is
+\(29^2 \cdot 13 \cdot (71 s)^{14} \cdot 2^{25}\) on the saturated lattice
+(and without \(2^{25}\) on the plain lattice).
+
+Keep the same shortest-14 basis selection, objective, and local rules at 13
+and 169, replacing the open 29-adic exclusions by
+\[
+  B(u^3) \not\equiv 0 \pmod{29}, \qquad C(u^4) \not\equiv 0 \pmod{29},
+\]
+with the same three-cut union for a nonzero binary half class on the
+saturated batches. The maximum coefficient magnitude across all 112
+selected lifts is 36, well within the certified 71-bound of the 606-prime
+CRT reconstruction.
+
+* Matched comparison
+:PROPERTIES:
+:ID: org:01a28749-aaf4-75cf-984f-1ad9bf594aa1
+:ADDED: [2026-12-17 Thu 20:54]
+:END:
+Every one of the 112 lifts has exact \(v_{29}(n)=113\) (confirming the
+predicted \(+66\) jump from \(47\) to \(113\) with \(L_{57}\neq 0\)),
+exact \(v_{13}(n)=1\), \(v_{71}(n)=14\), \(v_{971}(n)=0\), and exact
+\(v_2(n)\) matching the uniform saturation bound. Private bit lengths
+strip all preceding batches (old probes, =detector=, =simultaneous=,
+=light=, =sat=), all earlier batches in this table, and all siblings in
+the same batch. Saturated total bit lengths and \(v_2\) below are adjusted
+by \(-840\) to integral coordinates.
+
+| batch    | pair-1 priv med | pair-2 total med | pair-2 priv min | pair-2 priv med | pair-2 priv max | v₂  | v₂₉ |
+|----------+-----------------+------------------+-----------------+-----------------+-----------------+-----+-----|
+| plain_s1 |          6684.5 |           7391.0 |            6367 |          6740.5 |            7471 |   0 | 113 |
+| plain_s2 |          6605.5 |           7819.5 |            6169 |          6611.5 |            7197 | 560 | 113 |
+| sat_s1   |          6847.0 |           7166.0 |            6196 |          6516.0 |            7286 |   0 | 113 |
+| sat_s2   |          6530.5 |           7762.0 |            6045 |          6544.5 |            7328 | 560 | 113 |
+
+In =sat_s1=, the LLL-reduced index-\(29^2\) lattice yields slightly
+smaller total norms than pair-1 (7166.0 vs 7172.0), so the entire
+\(29^{66}\approx 320.6\)-bit forced norm factor converts into a 331.0-bit
+private-part drop, setting a new best batch median of 6516.0 bits.
+=sat_s2= reaches a new single-lift minimum of 6045 private bits.
+However, all 112 representatives retain independent non-29th-power private
+obstructions, raising the combined projected rank away from both detectors
+from 550 to 662. No passing relation.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a28749-aaf4-75cf-984f-1ad85e6af600
+:ADDED: [2026-12-17 Thu 20:54]
+:END:
+Uses the same sibling Ergodis binary (=c1737-residue-join=, =3767a0398=)
+and pinned =python-flint==0.9.0= fallback as [[file:saturation.org][saturation.org]].
+[[file:pair2_check.py][The independent checker]] verifies every selected =(cost, mask)= by
+exhaustive enumeration over all \(2^{14}\) subsets, checks all CRT outputs
+by direct point addition at three additional primes, and re-verifies all
+valuations and private-part hashes.
+
+#+begin_src sh
+set -eo pipefail
+sha256sum -c notes/C1737/{paths,detector,simultaneous,light,sat,pair2}.sha256
+cd notes/C1737
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+run_p2() {
+  choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B "$@"
+}
+run_p2 -c 'from paths import build; print("\n".join(map(str,build())))' >"$tmp"
+run_p2 pair2_join.py "$HOME/src/ergodis-private-c1737/target/release/ergodis-tools" "$tmp" --check
+run_p2 pair2_check.py "$tmp"
+#+end_src
