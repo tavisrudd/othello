@@ -1,0 +1,84 @@
+#+title: C1847 • Mean absolute skewness at five readings, and even repulsion
+#+date: 2026-12-18
+
+Private. Continues [[file:../C1843/report.org][C1843, section 1]]. Labels as there.
+
+* 1. Theorem at n = 5
+Let G be the sample skewness of five normal readings and d its density at zero,
+  d = Γ(1/8)Γ(3/8)/(6π Γ(5/8)Γ(7/8)).
+Then
+  E|G| = 9d/20 + 4/(3π²d).
+
+** Proof
+Work with T = Σx_i³ on the centred unit sphere, so G = √5 T, with density f.
+The value of d is the theorem of =skewness-k3-five=.
+
+1. Equation. The even moments satisfy a three-term recurrence with cubic
+   coefficients P_0, P_1, P_2. By duality f satisfies an equation of order three
+   on each interval between critical values 0 < b < M, where b = 1/√30 and
+   M = 3/√20. Zero is a regular point. The recurrence was reconstructed from
+   exact moments modulo primes. Its existence, width and degree are covered by
+   =skewness-distribution= (moments theorem). Remaining step: derive these
+   coefficients from that paper's system, or bound the check.
+2. First integral. The equation is exactly a symmetric square. With
+   w = (20t²−9)(30t²−1), p = w'/(2w) and q = 5(100t²−9)/(6w), the quantity
+     Q(f) = w (2ff'' − f'² + 2pff' + 4qf²)
+   is constant on each interval.
+3. Constant near M. Five nondegenerate maxima give f ~ A√(M−t), hence
+   Q = 4000/(9π²) on (b,M).
+4. Crossing b. At height b there are ten saddles, with one increasing and two
+   decreasing directions. They contribute a one-sided term h ~ −A_b√(t−b) just
+   above b, so f = g + h above and f = g below with g analytic at b. In the local
+   basis g is a combination of the squares y_1², y_2² and h is a multiple of
+   y_1y_2. These are orthogonal for the quadratic form Q, so on (b,M) we have
+   Q(f) = Q(g) + Q(h) with Q(h) = 8000/(9π²). Hence Q = −4000/(9π²) on (−b,b).
+5. At zero, f'(0) = 0, so Q = 9(2f(0)f''(0) − (10/3)f(0)²).
+6. Continue the recurrence in k to k = −3/2. The moment E|T|^{2k} has poles at
+   k = −1/2 and −3/2 with residues f(0) and f''(0)/2, and P_0 and P_1 vanish at −3/2.
+   This gives E|T| = 9f(0)/50 − 27f''(0)/500.
+7. Eliminate f''(0) between 5 and 6. ∎
+
+Steps 2, 3, 5, 6, 7 and the size of the jump in 4 are checked in exact
+arithmetic by =checks/first_integral_n5.py=. The saddle directions, hence the side
+of the defect, are checked by =checks/saddle_directions.py=. The orthogonality is
+argued here. The identity also agrees with computation to 137 digits (C1843).
+
+* 2. Why this should hold for every odd n
+The algebraic monodromy theorem of =skewness-distribution= says that for odd n
+the monodromy preserves a nondegenerate quadratic form on the quotient by its
+radical. At n = 5 that form is Q. For every odd n ≥ 5 evaluating the form on the
+germ at zero should give one quadratic relation among f(0), f''(0), and so on,
+or among the first odd absolute moments. Its constant is a sum of explicit
+contributions from critical points, so a rational multiple of a power of π.
+LEAD. First test: n = 7, where the relation would involve three quantities.
+
+* 3. n = 6 is different
+The relation E|G| = 67d/160 + 9/(64d) is still NUMERIC, below 10⁻¹²⁴.
+- The equation for f has order three with zero coefficient on f, so u = f'
+  satisfies an equation of order two, with inverse Wronskian
+  t(12t²−1)(15t²−8). All three finite singular points have exponents 0, 0. At
+  infinity they are 5/3 and 7/3.
+- So u is a period of a family of elliptic curves, and both f(0) and E|T| are
+  integrals of u over the same path. Both monodromy forms are symplectic for
+  even n, so the first-integral proof is not available.
+- Likely route: f(0) is a complex multiplication K3 period. E|T| should be its
+  quasi-period, and the number 67/160 should come from the value of a weight
+  two quasi-modular form at the same point.
+
+* 4. Even repulsion
+PROVED in outline, EXACT over tested ranges, in C1843 section 1. At n = 5 it
+now yields, through section 1, the quantum central density
+  d₂ = 71680/(8721π²d),
+given the transfer relation d₂ = −(896/323)d + (17920/2907)E|G|. That relation was
+reconstructed modulo four primes from moments up to order 160. To finish:
+bound its degree in advance, so that the finite check is a proof.
+
+* 5. The local lemma constant
+For six readings, f_G(x) = d − 5|x|/12 + O(x²) near zero by =skewness-k3=. So
+P(|G| ≤ h) ≤ 2dh for all small h. The local lemma statement in
+[[file:../C1843/probabilistic.org][C1843]] is therefore proved for all large D. Its use at D = 10 still rests on
+simulation.
+
+* 6. Discovery
+The order-two equation in section 3 has three singular points with unipotent
+monodromy and an order-three point at infinity. Identify the modular curve.

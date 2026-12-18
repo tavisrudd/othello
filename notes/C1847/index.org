@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1847
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1843 follow-up; Tavis asked to push further in new cards
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b32-5361-7296-8842-b590643cc002
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 15:11]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1847 — Skewness laws for even repulsion and mean absolute skewness at five and six
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b32-5361-7296-8842-b58f65f69f58
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Skewness laws for even repulsion and mean absolute skewness at five and six
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b32-5361-7296-8842-b58ee344a8ee
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Private notes only. Prove the closed forms found in C1843, starting with five readings, with exact checks and an independent proof read.
+
+* TODO Skewness laws for even repulsion and mean absolute skewness at five and six
+:PROPERTIES:
+:ID: org:01a28b32-5361-7296-8842-b58db41c683c
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+[[file:proof.org][Proof at five readings and status of the rest]]. Referee report to follow in =fable-referee.org=.
+

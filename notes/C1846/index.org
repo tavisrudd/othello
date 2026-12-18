@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1846
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1843 follow-up; Tavis asked to push further in new cards
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b32-530e-72b6-9619-7e2d66653537
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 15:11]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1846 — Fisher volume law for total variation centres
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b32-530e-72b6-9619-7e2c5801db60
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Fisher volume law for total variation centres
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b32-530e-72b6-9619-7e2b5f5d2c51
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Private notes only. Prove the volume law, obtain an independent proof read, and settle Torgersen 1981 before any priority statement.
+
+* TODO Fisher volume law for total variation centres
+:PROPERTIES:
+:ID: org:01a28b32-530e-72b6-9619-7e2a1f4cfd8f
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+[[file:volume.org][Statement and proof]]. Referee report to follow in =fable-referee.org=.
+
