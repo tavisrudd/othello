@@ -1,0 +1,64 @@
+#+title: C1843 • Probabilistic method applied to the information geometry findings
+#+date: 2026-12-18
+
+Follows [[file:report.org][the report]]. Arguments are outlines and unreviewed. Novelty unchecked beyond
+one search. Checks: =checks/prob_method.py=.
+
+* 1. The Fisher volume law in every dimension
+Let a regular d-parameter family on a compact set have Fisher–Rao volume V. Let
+c_m be the best worst-case overlap of one law with all m-sample laws.
+Claim: c_m ~ ω_d (d log m)^{d/2} / (V m^{d/2}).
+
+Upper bound, by a random adversary. Draw t from the normalized Fisher volume.
+The minimum over t is at most the average, so
+  c_m ≤ max_q Σ_x E_t min(P_t(x), q(x)).
+Each summand is concave in q(x). By local normality, for q with density 1/V,
+{t : P_t(x) > q(x)} is nearly a Fisher ball of radius √(d log m/m), and its
+volume fraction is the claimed rate. No packing is used, so no packing
+density is lost. Choosing well separated laws by hand would lose it for d ≥ 2.
+
+Lower bound. The Jeffreys mixture has local density 1/V, and its overlap with
+each interior law is the same integral. Near the boundary it falls short, as
+in Clarke–Barron and Xie–Barron, and the mixture must be given slightly more
+mass there.
+
+To write out: uniform local normality at moderate deviations, and the boundary
+correction. Full simplices have singular boundary and need separate care.
+
+Check, trinomial (d = 2, V = 2π; Gaussian prediction (log m + 1)/m):
+| m   | overlap at centre | average over t | prediction |
+|-----+-------------------+----------------+------------|
+| 60  | 0.08551           | 0.07184        | 0.08491    |
+| 200 | 0.03161           | 0.02892        | 0.03149    |
+| 600 | 0.01235           | 0.01171        | 0.01233    |
+Near a vertex (0.98, 0.01, 0.01) the overlap at m = 60 is only 0.046, which is
+the boundary deficit.
+
+* 2. Avoiding zero skewness on many subsets at once
+For six normal readings the central density is d = 0.68910…. Simulation
+gives P(|G| ≤ h) ≤ 2dh at the tested h from 0.024 to 1.5, with ratio 0.993 at the
+smallest.
+The bound for all h is not proved.
+
+Local lemma. Take any number of six-element subsets of a data set, each meeting
+at most D others. If 2e·d·h·(D+1) ≤ 1, some data set has |G| > h on every subset.
+The size of the data set does not enter. For sliding windows of six, D = 10 and
+h = 0.0242. Existence is easy in many such cases; the content is an explicit
+margin valid for every hypergraph of that degree.
+
+* 3. Many frames at once, from both sides
+Let h(N) be the margin guaranteed for any N rotations g_i of the direction
+sphere: the minimum over rotation sets of max_f min_i |G(g_i f)|. With n = 6,
+  (1−o(1))/(2dN) ≤ h(N) ≤ C log N / N.
+- Lower bound: union bound, using the density at zero.
+- Upper bound: random rotations of the band {|G| ≤ h} cover the sphere once
+  N ≥ C log(1/h)/h, by a net and a union bound.
+For β = 2 the same argument uses d₂, 1.579 at six levels, so the guaranteed
+margin is 2.29 times smaller. LEAD: remove the logarithm. At n = 3 and β = 0 equal
+rotations of the circle do so.
+
+* 4. Where it adds little
+- Codes, trades and box counts: the exact extremal answers are already known or
+  come from linear programming. Random examples would give weaker constants.
+- E|G| by itself gives existence of a direction with at least average
+  skewness, but the maximum is known exactly.
