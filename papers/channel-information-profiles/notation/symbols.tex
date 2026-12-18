@@ -1,0 +1,865 @@
+% The cut and its channel order
+\ReaderSymbol{sec:1}{S}
+  {Shared parity}{Fair bit}
+  {Both input words encode this one bit as a parity.}
+  {An individual coordinate reveals none of it.}
+  {sec:1}
+\ReaderSymbol{sec:1}{U}
+  {Left mask}{Fair bit}
+  {This bit randomizes the two letters on the left.}
+  {It is independent of the right mask and the shared parity.}
+  {sec:1}
+\ReaderSymbol{sec:1}{\mathcal X}
+  {Input alphabet}{Finite set}
+  {Every channel in the list accepts the same letters.}
+  {There are at least two letters.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{\mathbf0}
+  {Constant channel}{Observation}
+  {All input letters give the same output.}
+  {Its profile coordinate is zero.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{\mathbf1}
+  {Identity channel}{Observation}
+  {The full input word is visible.}
+  {Its profile coordinate is one.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{Y}
+  {Left input}{Random word}
+  {The input to the left of the cut has positive finite length.}
+  {Its joint law with the right input is unrestricted apart from positive mutual information.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{Z}
+  {Right input}{Random word}
+  {The input to the right of the cut may have a different length.}
+  {Fixed letters can pad the shorter word.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{I}
+  {Mutual information}{Information in bits}
+  {Measures the dependence between two random objects.}
+  {A conditional version fixes the information already given.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{J}
+  {Input information}{Positive real}
+  {The mutual information between the two original words sets the scale of the profile.}
+  {It must be positive to define the fractions.}
+  {eq:profile}
+\ReaderSymbol{sec:1}{x_A}
+  {Retained fraction}{Profile coordinate}
+  {Divide the mutual information between the two observations by the input information.}
+  {The channel acts with fresh randomness on each letter and side.}
+  {eq:profile}
+\ReaderAlias{sec:1}{x_A}{x_B}
+\ReaderSymbol{sec:1}{x_{\mathbf0}}
+  {Fixed zero}{Profile coordinate}
+  {The constant observation retains no information.}
+  {The order polytope fixes this coordinate at zero.}
+  {thm:profiles}
+\ReaderSymbol{sec:1}{x_{\mathbf1}}
+  {Fixed one}{Profile coordinate}
+  {The identity observation preserves the entire input information.}
+  {The order polytope fixes this coordinate at one.}
+  {thm:profiles}
+\ReaderSymbol{sec:1}{A}
+  {Observation channel}{Stochastic matrix}
+  {A row gives the output law for an input letter.}
+  {In $A\le B$ the observation through $B$ is at least as informative for every auxiliary.}
+  {sec:1}
+\ReaderAlias{sec:1}{A}{B}
+\ReaderSymbol{sec:1}{X}
+  {Input}{Random variable}
+  {A letter supplied to a channel, or a word when the comparison extends to blocks.}
+  {Its dependence with an auxiliary can be chosen freely in the order test.}
+  {sec:1}
+\ReaderSymbol{sec:1}{V}
+  {Auxiliary}{Random variable}
+  {In the order test this is the finite variable whose information the channels are compared on.}
+  {In the opening example it is the independent right mask.}
+  {sec:1}
+\ReaderSymbol{sec:1}{P}
+  {Order polytope}{Set of profiles}
+  {Coordinates respect the less noisy order with the two extreme values fixed.}
+  {The closure theorem identifies this set even when a boundary point requires a limit.}
+  {thm:profiles}
+\ReaderSymbol{sec:1}{x}
+  {Profile}{Vector}
+  {The vector of retained fractions for one joint input law, or a target for that vector.}
+  {Coordinates agree on channels equivalent in the order.}
+  {thm:profiles}
+
+% Separation, sharing and interpolation
+\ReaderUse{sec:order}{sec:1}{x}
+\ReaderUse{sec:order}{sec:1}{P}
+\ReaderUse{sec:order}{sec:1}{A}
+\ReaderUse{sec:order}{sec:1}{V}
+\ReaderUse{sec:order}{sec:1}{X}
+\ReaderUse{sec:order}{sec:1}{I}
+\ReaderUse{sec:order}{sec:1}{J}
+\ReaderUse{sec:order}{sec:1}{Y}
+\ReaderUse{sec:order}{sec:1}{Z}
+\ReaderUse{sec:order}{sec:1}{x_A}
+\ReaderUse{sec:order}{sec:1}{\mathbf0}
+\ReaderUse{sec:order}{sec:1}{\mathbf1}
+\ReaderSymbol{sec:order}{I_A}
+  {Information at the receiver}{Bits per letter}
+  {The auxiliary shares this much information with the authorized output.}
+  {The code rate is strictly smaller.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{I_B}
+  {Information at the eavesdropper}{Bits per letter}
+  {The auxiliary shares this much information with the unauthorized output.}
+  {The code rate is strictly larger.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{R}
+  {List rate}{Bits per letter}
+  {A rate strictly between the two single letter mutual informations.}
+  {It governs the number of candidate words per bit.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{\delta}
+  {Rate margin}{Positive real}
+  {Choose a margin smaller than both gaps between the rate and the information values.}
+  {It provides slack for decoding and truncation.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{n}
+  {Block length}{Positive integer}
+  {The number of input positions in a word.}
+  {The pair construction increases this length to drive errors down.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{M}
+  {Entries per list}{Positive integer}
+  {Each bit gets a list of $\lceil 2^{nR}\rceil$ independent words.}
+  {Selection within a list is uniform.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{P_V}
+  {Auxiliary law}{Probability distribution}
+  {The list draws each coordinate independently from this marginal law.}
+  {The conditional input law then generates the channel input.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{P_{X|V}}
+  {Input given auxiliary}{Conditional law}
+  {An entry produces a random input independently at each position.}
+  {Both lists use the same conditional law.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{v}
+  {List entry}{Auxiliary word}
+  {A candidate sequence in a random list.}
+  {A likelihood ratio evaluates it against the received word.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{w}
+  {Output word}{Observation}
+  {The receiver or eavesdropper sees the channel output sequence.}
+  {Only outputs with positive unconditional probability are used.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{Q}
+  {Reference output}{Probability law}
+  {Average over the independent auxiliary experiment to obtain the output law.}
+  {Each likelihood ratio uses this law as denominator.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{L_v}
+  {Likelihood ratio}{Function of the output}
+  {Divide the probability of the output given entry $v$ by its reference probability.}
+  {The receiver tests the logarithm and the eavesdropper estimate truncates the ratio.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{K}
+  {Truncation level}{Positive number}
+  {Set likelihood ratios above $2^{n(I_B+\delta)}$ to zero for the variance estimate.}
+  {The expected discarded mass tends to zero.}
+  {lem:pair}
+\ReaderSymbol{sec:order}{U}
+  {Upper set}{Set of channels}
+  {Every channel above an authorized one is authorized as well.}
+  {The identity belongs and the constant channel does not.}
+  {sec:share}
+\ReaderSymbol{sec:order}{S}
+  {Shared secret}{Bit}
+  {Each authorized row splits the same bit into shares whose parity recovers it.}
+  {The two encodings are independent given this secret.}
+  {sec:share}
+\ReaderSymbol{sec:order}{H}
+  {Entropy}{Information in bits}
+  {The uncertainty of a random object or probability law.}
+  {Conditioning on an observation measures residual uncertainty.}
+  {sec:share}
+\ReaderSymbol{sec:order}{h_2}
+  {Binary entropy}{Function}
+  {The entropy of a bit with the indicated probability of one.}
+  {It controls the loss due to decoding errors.}
+  {sec:share}
+\ReaderSymbol{sec:order}{\epsilon}
+  {Decoder error}{Probability bound}
+  {An upper bound on both decoding errors.}
+  {The binary entropy bound uses errors at most one half.}
+  {sec:share}
+\ReaderSymbol{sec:order}{\tau}
+  {Output distance}{Total variation}
+  {Distance between the output laws for the two values of the secret.}
+  {The common part has mass $1-\tau$.}
+  {sec:share}
+\ReaderSymbol{sec:order}{w_U}
+  {Layer weight}{Continuous function}
+  {The length of the interval of thresholds producing exactly upper set $U$.}
+  {Weights sum to one and serve as secret entropies.}
+  {thm:profiles}
+\ReaderSymbol{sec:order}{F}
+  {Realization map}{Continuous function}
+  {Map a target profile to the profile generated by the fixed encoders and variable priors.}
+  {Uniform approximation and a fixed point give exact realization in the relative interior.}
+  {thm:profiles}
+\ReaderSymbol{sec:order}{y}
+  {Interior target}{Profile}
+  {The desired point at the center of a small ball within the polytope.}
+  {The ball lies in the affine hull.}
+  {thm:profiles}
+\ReaderSymbol{sec:order}{a_A}
+  {Objective coefficient}{Real scalar}
+  {The signed coefficient on the entropy observed through channel $A$.}
+  {The minimum over upper sets tests the gain from splitting a block.}
+  {cor:cut}
+\ReaderSymbol{sec:order}{p}
+  {Input distribution}{Probability row}
+  {Multiplication by a channel yields its output distribution.}
+  {The second derivative comparison uses an interior distribution.}
+  {cor:cut}
+\ReaderSymbol{sec:order}{z}
+  {Input perturbation}{Real row}
+  {Entries sum to zero so a small perturbation preserves total mass.}
+  {The quadratic comparison ranges over all such directions.}
+  {cor:cut}
+
+% Exact endpoints
+\ReaderUse{sec:ends}{sec:1}{x}
+\ReaderUse{sec:ends}{sec:1}{P}
+\ReaderUse{sec:ends}{sec:1}{A}
+\ReaderUse{sec:ends}{sec:1}{I}
+\ReaderUse{sec:ends}{sec:1}{J}
+\ReaderUse{sec:ends}{sec:1}{Y}
+\ReaderUse{sec:ends}{sec:1}{Z}
+\ReaderUse{sec:ends}{sec:1}{x_A}
+\ReaderSymbol{sec:ends}{D(A,B)}
+  {Exact separation}{Existence condition}
+  {Two same length input laws induce disjoint supports at $A$ and the same law at $B$.}
+  {This transmits a bit with exact recovery and exact privacy.}
+  {sec:ends}
+\ReaderSymbol{sec:ends}{c}
+  {Privacy direction}{Signed row}
+  {The row is annihilated by $B$ but survives through $A$ in the third endpoint test.}
+  {Its positive and negative parts have equal mass.}
+  {thm:ends}
+\ReaderSymbol{sec:ends}{\Delta}
+  {Departure from independence}{Real matrix}
+  {Subtract the product of the input marginals from their joint probability table.}
+  {The row and column sums vanish.}
+  {thm:ends}
+\ReaderSymbol{sec:ends}{P_{YZ}}
+  {Joint input law}{Probability table}
+  {Rows index left words and columns index right words.}
+  {The product of its marginals gives the independent reference law.}
+  {thm:ends}
+\ReaderSymbol{sec:ends}{p_Y}
+  {Input marginal}{Probability row}
+  {The subscript selects the input on one side of the cut.}
+  {The two marginals need not have the same length.}
+  {thm:ends}
+\ReaderAlias{sec:ends}{p_Y}{p_Z}
+\ReaderSymbol{sec:ends}{B_Y}
+  {Product channel}{Stochastic matrix}
+  {Apply the private observation independently at every position of the indicated word.}
+  {Multiplying the dependence table on both sides tests observed independence.}
+  {thm:ends}
+\ReaderAlias{sec:ends}{B_Y}{B_Z}
+\ReaderSymbol{sec:ends}{v}
+  {Separating column}{Signed vector}
+  {A nonzero column in the selected dependence matrix supplies two laws via its signs.}
+  {Opposite signs cannot have overlapping authorized outputs.}
+  {thm:ends}
+\ReaderSymbol{sec:ends}{T}
+  {Linear factor}{Real matrix}
+  {The relation $A=BT$ follows when every row killed by $B$ is also killed by $A$.}
+  {Entries can be negative even though the relation transfers independence.}
+  {thm:ends}
+
+% Fixed laws and prescribed ties
+\ReaderUse{sec:ties}{sec:1}{A}
+\ReaderUse{sec:ties}{sec:1}{I}
+\ReaderUse{sec:ties}{sec:1}{J}
+\ReaderUse{sec:ties}{sec:1}{Y}
+\ReaderUse{sec:ties}{sec:1}{Z}
+\ReaderUse{sec:ties}{sec:1}{x_A}
+\ReaderUse{sec:ties}{sec:1}{X}
+\ReaderUse{sec:ties}{sec:1}{P}
+\ReaderUse{sec:ties}{sec:1}{\mathbf1}
+\ReaderUse{sec:ties}{sec:order}{H}
+\ReaderUse{sec:ties}{sec:order}{h_2}
+\ReaderSymbol{sec:ties}{M}
+  {First experiment}{Channel}
+  {The observation less informative in the comparison $M\le N$.}
+  {Simulation from this experiment to the second requires a stochastic map.}
+  {lem:prior}
+\ReaderSymbol{sec:ties}{N}
+  {Second experiment}{Channel}
+  {The observation at least as informative in the less noisy order.}
+  {Equality at one full support prior forces mutual simulation.}
+  {lem:prior}
+\ReaderSymbol{sec:ties}{K}
+  {Simulation map}{Stochastic matrix}
+  {Randomly process one observation to reproduce a second experiment.}
+  {In the local systems this map processes the left output.}
+  {thm:local}
+\ReaderSymbol{sec:ties}{L}
+  {Right simulation}{Stochastic matrix}
+  {Process the right output independently of the left map.}
+  {The mixed table multiplied by this matrix must give the all $B$ table.}
+  {thm:local}
+\ReaderSymbol{sec:ties}{Q_{CD}}
+  {Observed joint law}{Probability table}
+  {The first subscript names the channel on the left and the second on the right.}
+  {Rows index left outputs and columns index right outputs.}
+  {thm:local}
+\ReaderAlias{sec:ties}{Q_{CD}}{Q_{AB},Q_{BA},Q_{AA},Q_{BB}}
+\ReaderSymbol{proof-lem:prior}{f}
+  {Information difference}{Concave function}
+  {Subtract the information at $M$ from the information at $N$ for a given prior.}
+  {An interior zero forces this nonnegative function to vanish everywhere.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{r}
+  {State prior}{Probability row}
+  {The variable distribution on the state space.}
+  {The mutual information difference is a function of this distribution.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{\pi}
+  {Reference prior}{Probability row}
+  {Every state has positive mass under this prior.}
+  {This allows the posterior calculation on each nonzero column.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{c}
+  {Output column}{Nonnegative vector}
+  {The column lists the conditional probabilities of a single output in each state.}
+  {Zero columns are discarded.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{w}
+  {Output probability}{Scalar}
+  {The probability $\pi c$ of the selected output.}
+  {When columns yield the same posterior their weights combine.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{h}
+  {Normalized column}{Vector}
+  {Dividing the column by its probability gives the likelihood factors for the posterior.}
+  {Multiplication entrywise by the prior gives posterior probabilities.}
+  {lem:prior}
+\ReaderSymbol{proof-lem:prior}{z}
+  {Perturbation}{Signed row}
+  {A direction of sum zero varies the reference prior.}
+  {The rational second derivative identifies the column weights.}
+  {lem:prior}
+\ReaderSymbol{proof-thm:local}{c}
+  {Kernel vector}{Signed row}
+  {A row satisfying $cB=0$ must also satisfy $cA=0$ by the channel order.}
+  {The argument uses the two signs to define a binary experiment.}
+  {thm:local}
+\ReaderSymbol{proof-thm:local}{T}
+  {Linear factor}{Real matrix}
+  {Write $A=BT$ to transfer a mixed table identity to the other table.}
+  {Only the stochastic maps implement the actual simulation.}
+  {thm:local}
+\ReaderSymbol{proof-thm:local}{T_R}
+  {Right factor}{Tensor power}
+  {Apply the linear factor to every right output coordinate.}
+  {This acts on the columns of the joint table.}
+  {thm:local}
+\ReaderSymbol{sec:4.2}{S}
+  {Selecting sign}{Fair binary variable}
+  {The sign chooses which of two input laws generates a letter.}
+  {This experiment tests whether the observations preserve equal information about the sign.}
+  {thm:ties}
+\ReaderSymbol{sec:4.2}{p}
+  {Candidate pair}{Probability rows}
+  {The laws $p$ and $q$ describe the two sign choices.}
+  {Admissibility requires a single simulator working for both.}
+  {thm:ties}
+\ReaderAlias{sec:4.2}{p}{q}
+\ReaderSymbol{sec:4.2}{F}
+  {Entropy difference}{Concave function}
+  {For an input row $r$ take $H(rB)-H(rA)$.}
+  {Affinity along a segment characterizes an admissible pair.}
+  {thm:ties}
+\ReaderSymbol{sec:4.2}{r}
+  {Input law}{Probability row}
+  {The argument of the entropy difference function.}
+  {On the candidate segment it mixes the two sign laws.}
+  {thm:ties}
+\ReaderSymbol{sec:4.2}{s}
+  {Prescribed tie}{Fraction}
+  {Both observations must retain this same fraction of input information.}
+  {The prescribed tie theorem considers values strictly between zero and one.}
+  {thm:ties}
+\ReaderSymbol{sec:4.2}{T}
+  {Target input information}{Positive real}
+  {Set the mutual information before observation to exactly $T$ bits.}
+  {This choice is independent of the tied fraction.}
+  {thm:ties}
+\ReaderSymbol{sec:4.2}{m}
+  {Number of copies}{Integer}
+  {Choose enough independent copies to distribute the target information across blocks.}
+  {The repetition construction takes $m>T$.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{V}
+  {Auxiliary}{Random variable}
+  {The variable whose information is compared under the two observations.}
+  {In the repetition construction it is the sign on the right.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{D}
+  {Observed word}{Random vector}
+  {Apply $B$ independently to every site of the input word.}
+  {Conditioning on all other outputs tests one site at a time.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{D_{-i}}
+  {Other outputs}{Random vector}
+  {Remove site $i$ from the observation through $B$.}
+  {The remaining outputs are used for the conditional comparison.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{R}
+  {Posterior}{Probability vector}
+  {Given observation $d$, this is the conditional distribution of $V$.}
+  {It is constant on the output support of each positive mass word.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{R_x}
+  {Posterior for a word}{Probability vector}
+  {The common posterior over all outputs reachable from word $x$.}
+  {Full row rank identifies it with the posterior given the word itself.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{x}
+  {Input word}{Realization}
+  {A particular word in the support of the random input.}
+  {Its possible outputs form a product set.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{d}
+  {Output word}{Realization}
+  {A possible observation of the input word through $B$.}
+  {Each supported word has a well defined posterior.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{n}
+  {Block length}{Positive integer}
+  {Number of sites in one word on one side of the cut.}
+  {The repetition and parity arguments may choose different lengths.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{U}
+  {Left sign}{Fair bit}
+  {The left and right signs mix independent sampling and exact copying.}
+  {Repeated letters reveal the sign with vanishing error.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{t}
+  {Copying probability}{Scalar}
+  {Weight on identical signs in the repetition construction.}
+  {Varying it adjusts the mutual information continuously.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{e_n}
+  {Sign error}{Probability}
+  {The frequency test estimates a sign from $n$ repeated uses.}
+  {This error tends to zero as the block length grows.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{W}
+  {Observation under test}{Channel}
+  {Use the stronger observation or the identity in the parity experiment.}
+  {This compares the observed dependence with the input dependence.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{g_W}
+  {Posterior sign mean}{Function}
+  {The conditional mean of the selecting sign given one observation through $W$.}
+  {The reference experiment uses equally likely signs.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{\rho_W}
+  {Second moment}{Scalar}
+  {Average the square of the posterior sign mean under the fair experiment.}
+  {Loss at the stronger observation gives a strict gap from the identity.}
+  {thm:ties}
+\ReaderAlias{proof-thm:ties}{\rho_W}{\rho_B,\rho_{\mathbf1}}
+\ReaderSymbol{proof-thm:ties}{a}
+  {Parity strength}{Scalar}
+  {Add the product of all signs times $a$ to the independent density one.}
+  {The construction ranges from zero to one half.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{u}
+  {Density increment}{Random variable}
+  {The observed density relative to independent marginals is $1+u$.}
+  {Its second moment bounds the resulting mutual information.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{k}
+  {Parity copies}{Integer}
+  {Use enough independent parity blocks that their available information exceeds the target.}
+  {Each receives an equal share of the parity budget.}
+  {thm:ties}
+\ReaderSymbol{proof-thm:ties}{b}
+  {Allocation parameter}{Fraction}
+  {Allocate $bT$ input bits to repetition blocks and the rest to parity blocks.}
+  {Varying this share hits the target observed total.}
+  {thm:ties}
+\ReaderUse{proof-cor:two}{sec:order}{U}
+\ReaderUse{proof-cor:two}{sec:1}{x}
+\ReaderSymbol{proof-cor:two}{Tw_U}
+  {Layer information}{Scaled weight}
+  {Multiply the interval weight of upper set $U$ by the target input information.}
+  {Each of the $m$ independent bits in this layer gets an equal share.}
+  {cor:two}
+
+% Block length and deletion
+\ReaderUse{sec:finite}{sec:ends}{D(A,B)}
+\ReaderUse{sec:finite}{sec:1}{\mathcal X}
+\ReaderSymbol{sec:finite}{A}
+  {Authorized channel}{Observation}
+  {The two input laws must have disjoint output supports here.}
+  {The first construction uses a deterministic bit.}
+  {sec:finite}
+\ReaderSymbol{sec:finite}{B}
+  {Private channel}{Observation}
+  {The two input laws must yield identical output distributions here.}
+  {The binary case reduces to a pair of intervals.}
+  {sec:finite}
+\ReaderSymbol{sec:finite}{N}
+  {Shortest witness}{Positive integer}
+  {Minimum length of words realizing exact separation.}
+  {This length is defined only when separation is possible.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{x}
+  {Letter or bit}{Input symbol}
+  {In the adjustable model the first bit is read exactly by $A$.}
+  {In the binary observation theorem the variable ranges over all letters of an input class.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{t}
+  {Noise switch}{Bit}
+  {Setting this bit to zero disables noise and setting it to one enables a flip with probability $\delta$.}
+  {The encoder may randomize the switch.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{\delta}
+  {Flip probability}{Positive scalar}
+  {The adjustable bit can be flipped with probability up to $\delta$.}
+  {The middle layers construction assumes a value below one half.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{n}
+  {Candidate length}{Positive integer}
+  {Number of positions in a pair of input word distributions.}
+  {The middle layer witness uses an odd length.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{\ell}
+  {Lower middle weight}{Integer}
+  {At length $2\ell+1$ the central Hamming weights are $\ell$ and $\ell+1$.}
+  {Choose $\ell=\lceil1/\delta\rceil-2$.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{d}
+  {Reduced flip probability}{Scalar}
+  {Randomizing the switch gives the smaller rate $1/(\ell+2)$.}
+  {Zero flips and one flip then have equal probability.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{K}
+  {Flip count}{Binomial variable}
+  {Count the flips at the $\ell+1$ enabled positions.}
+  {The two output weights move in opposite directions.}
+  {lem:layers}
+\ReaderSymbol{sec:finite}{I_i}
+  {Output interval}{Convex hull}
+  {Possible probabilities that $B$ outputs one after mixing input letters with $A$ value $i$.}
+  {Intersecting intervals give a one letter witness.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{u}
+  {Lower width}{Scalar}
+  {After affine rescaling the lower interval is $[0,u]$.}
+  {A zero width in the disjoint case prevents a witness.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{v}
+  {Upper width}{Scalar}
+  {After affine rescaling the upper interval is $[1-v,1]$.}
+  {A zero width in the disjoint case prevents a witness.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{\rho}
+  {Symmetric flip odds}{Positive real}
+  {The geometric mean of the two maximum flip odds determines the shortest witness length.}
+  {For disjoint intervals of positive width it lies strictly between zero and one.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{\lambda}
+  {Odds multiplier}{Positive scalar}
+  {Tilt a word of weight $j$ by $\lambda^j$ and normalize.}
+  {The multiplier equalizes the maximum flip odds.}
+  {thm:binary}
+\ReaderSymbol{sec:finite}{p_j}
+  {Layer probability}{Scalar}
+  {Probability of output Hamming weight $j$ under the common law in the two use proof.}
+  {Comparing masses at weights zero and one gives the threshold.}
+  {prop:two-uses}
+\ReaderAlias{sec:finite}{p_j}{p_0,p_1}
+\ReaderSymbol{subsec:coloring}{S_i}
+  {Word class}{Finite set}
+  {Words in opposite classes have disjoint supports after observation by $A$.}
+  {Within one class the words need not be distinguishable.}
+  {lem:mix}
+\ReaderAlias{subsec:coloring}{S_i}{S_0,S_1,S_{1-i}}
+\ReaderSymbol{subsec:coloring}{r}
+  {Common word length}{Positive integer}
+  {Each word in either class has $r$ letters.}
+  {One adjustable symbol is implemented by a block of this length.}
+  {lem:mix}
+\ReaderSymbol{subsec:coloring}{b_w}
+  {Private output row}{Probability vector}
+  {The product channel on word $w$ gives this distribution.}
+  {The two classes use mixtures of these rows.}
+  {lem:mix}
+\ReaderSymbol{subsec:coloring}{p_i}
+  {Mixture in a class}{Probability row}
+  {Take a strictly positive convex mixture in class $i$ lying in the span of the other class.}
+  {The overlap of spans permits a small movement toward the other mixture.}
+  {lem:mix}
+\ReaderAlias{subsec:coloring}{p_i}{p_0,p_1,p_{1-i}}
+\ReaderSymbol{subsec:coloring}{\delta}
+  {Mixing step}{Positive fraction}
+  {Move one class mixture a small fraction toward the other.}
+  {Choose a common step below one half that keeps all coefficients positive.}
+  {lem:mix}
+\ReaderSymbol{subsec:coloring}{h}
+  {Testing column}{Real vector}
+  {Seek a nonzero nonnegative response supported on one color of input letters.}
+  {The column itself may have signed entries.}
+  {thm:deletion}
+\ReaderSymbol{subsec:coloring}{Bh}
+  {Deletion response}{Vector}
+  {Apply the testing column to the private channel rows.}
+  {Delete letters whose response is positive when only one color is supported.}
+  {thm:deletion}
+\ReaderSymbol{subsec:coloring}{q}
+  {Color count}{Integer}
+  {Number of remaining classes of overlapping authorized outputs.}
+  {A nonempty terminal alphabet has at least two colors.}
+  {lem:grid}
+\ReaderSymbol{subsec:coloring}{m}
+  {Half the grid dimension}{Positive integer}
+  {The first $m$ axes support the first filling step and the last $m$ the second.}
+  {Choose it large enough for the failure probability bound to fall below one.}
+  {lem:grid}
+\ReaderSymbol{subsec:coloring}{C}
+  {Private product channel}{Matrix}
+  {Apply $B$ at all $2m$ positions of a color word on the remaining alphabet.}
+  {Its two row classes supply the mixtures.}
+  {thm:deletion}
+\ReaderSymbol{subsec:coloring}{Ch}
+  {Product response}{Vector}
+  {Evaluate a testing column on the product channel.}
+  {If nonnegative and zero on either class it vanishes on both.}
+  {thm:deletion}
+\ReaderSymbol{subsec:coloring}{V_i}
+  {Class span}{Real vector space}
+  {Linear span of private product rows belonging to word class $i$.}
+  {Projecting to the quotient by the opposite span produces a positive mixture.}
+  {thm:deletion}
+\ReaderAlias{subsec:coloring}{V_i}{V_{1-i}}
+
+% Rank two and generic signed witnesses
+\ReaderUse{sec:rank-two}{sec:finite}{A}
+\ReaderUse{sec:rank-two}{sec:finite}{B}
+\ReaderUse{sec:rank-two}{sec:ends}{D(A,B)}
+\ReaderSymbol{sec:rank-two}{G}
+  {Overlap graph}{Graph on letters}
+  {Two distinct letters are adjacent when their authorized output supports meet.}
+  {A separating position uses an edge of the complementary graph.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{\overline G}
+  {Separation graph}{Complement graph}
+  {Its edges join letters with disjoint authorized output supports.}
+  {One such position separates two words.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{v}
+  {Chosen vertex}{Letter}
+  {Choose a letter with at least two neighbors in the separation graph.}
+  {The proof places its private row at coordinate zero.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{a}
+  {Near neighbor}{Row coordinate}
+  {After orienting the line, two neighbors on the positive side satisfy $0<a<b$.}
+  {Their separation from zero drives the construction.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{b}
+  {Far neighbor}{Row coordinate}
+  {The larger of the two chosen positive neighbors of zero.}
+  {It supplies a basis endpoint in the final construction.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{x}
+  {Basis endpoints}{Row coordinates}
+  {Choose two distinct coordinates $x<y$ as a basis for the private rows.}
+  {The coordinates of intermediate rows are convex weights.}
+  {thm:rank-two}
+\ReaderAlias{sec:rank-two}{x}{y}
+\ReaderSymbol{sec:rank-two}{z}
+  {Intermediate coordinate}{Scalar}
+  {A row between the basis endpoints has second coefficient $(z-x)/(y-x)$.}
+  {Product rows then expand in a binary basis.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{w}
+  {Negative letter}{Row coordinate}
+  {A letter below zero places the chosen vertex inside the convex hull.}
+  {The first construction uses the basis with endpoints $w,b$.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{p}
+  {Zero row coefficient}{Probability}
+  {Second coefficient of the zero letter in the basis with endpoints $w,b$.}
+  {The desired binary law has independent coordinates with parameter $p$.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{s}
+  {Second coefficient}{Probability}
+  {With a negative letter this is the coefficient of $a$ in the basis $w,b$.}
+  {In the separate edge case it is the average coefficient $(a+b)/(2c)$ in the basis $0,c$.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{n}
+  {Block length}{Integer}
+  {Choose a sufficiently long word so that the extra weight one mass fits.}
+  {The last case uses two blocks of this length.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{c}
+  {Larger edge endpoint}{Row coordinate}
+  {The additional separating edge has coordinates $c>d>0$.}
+  {Its position relative to $b$ decides which construction applies.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{d}
+  {Smaller edge endpoint}{Row coordinate}
+  {This letter separates from $c$ under the authorized observation.}
+  {In the final construction it occupies the tail of the second reference word.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{R}
+  {First word class}{Set}
+  {One of two classes of length two words for the case $c\ge b$.}
+  {Its last word receives weight $t$.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{S}
+  {Second word class}{Set}
+  {The class opposite $R$ with every cross pair separated.}
+  {Its last word receives weight $u$.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{q}
+  {Basis coefficient}{Scalar}
+  {The row of $d$ has second coefficient $d/c$ in the basis $0,c$.}
+  {The span conditions depend on this coefficient.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{t}
+  {Mixture parameter}{Probability}
+  {In the two use construction this is the last weight of $R$.}
+  {In the two block case it is the mixing weight of the second reference law.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{u}
+  {Second mixture weight}{Probability}
+  {Weight on the last word of $S$.}
+  {Split the remaining mass equally between its first two words.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{C_i}
+  {Reference word}{Length $n$ word}
+  {Use either the all zero word or the word starting with $c$ and continuing with $d$.}
+  {The sampler for index $i$ must separate from this word.}
+  {thm:rank-two}
+\ReaderAlias{sec:rank-two}{C_i}{C_0,C_1}
+\ReaderSymbol{sec:rank-two}{P_0}
+  {Reference output}{Probability law}
+  {The subscript selects the reference word observed through $B$.}
+  {The common sampler law mixes the two reference laws.}
+  {thm:rank-two}
+\ReaderAlias{sec:rank-two}{P_0}{P_1}
+\ReaderSymbol{sec:rank-two}{\mu}
+  {Common output}{Probability law}
+  {Mix the reference laws with weights $1-t$ and $t$.}
+  {Both block orders yield its product with itself.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{W_i}
+  {Random replacement}{Random word}
+  {This sampler yields the common private law and is supported on words separated from reference word $i$.}
+  {Fresh randomness is used for each draw.}
+  {thm:rank-two}
+\ReaderAlias{sec:rank-two}{W_i}{W_0,W_1,W_I,W_{1-J}}
+\ReaderSymbol{sec:rank-two}{I}
+  {Block selectors}{Bernoulli indices}
+  {The independent indices $I,J$ each equal one with probability $t$.}
+  {Equality of the indices determines which block separates the pair.}
+  {thm:rank-two}
+\ReaderAlias{sec:rank-two}{I}{J}
+\ReaderSymbol{sec:rank-two}{m_0}
+  {All first mass}{Probability}
+  {Mass of the all first string in the basis $0,b$.}
+  {It must be supplied using words containing a separating letter.}
+  {thm:rank-two}
+\ReaderSymbol{sec:rank-two}{m_1}
+  {Tail singleton mass}{Probability}
+  {Total mass of strings with their sole second symbol in the tail.}
+  {The ratio to the all first mass grows without bound.}
+  {thm:rank-two}
+
+\ReaderUse{app:signed}{sec:finite}{B}
+\ReaderUse{app:signed}{sec:ends}{D(A,B)}
+\ReaderUse{app:signed}{sec:rank-two}{G}
+\ReaderUse{app:signed}{sec:rank-two}{\overline G}
+\ReaderUse{app:signed}{sec:1}{\mathcal X}
+\ReaderSymbol{app:signed}{X}
+  {Biclique shores}{Sets of letters}
+  {The disjoint sets $X,Y$ have every cross edge in the separation graph.}
+  {A combined size exceeding the rank gives a generic signed witness.}
+  {thm:signed}
+\ReaderAlias{app:signed}{X}{Y}
+\ReaderSymbol{app:signed}{m}
+  {Alphabet size}{Integer}
+  {The input alphabet has $m$ letters.}
+  {There is one private output row per letter.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{r}
+  {Private rank}{Integer}
+  {Dimension of the span of the rows of $B$.}
+  {The generic criterion compares it to the total biclique size.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{b_i}
+  {Private row}{Vector}
+  {In coordinates with total mass first the row is $(1,t_i)$.}
+  {The remaining coordinates carry the genericity assumption.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{t_i}
+  {Free coordinates}{Vector}
+  {The last $r-1$ coordinates of a private output row.}
+  {All such entries together are algebraically independent over the rationals.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{z_i}
+  {Complex replacement}{Complex vector}
+  {Assign one vector to each input letter with orthogonality across separating edges.}
+  {Algebraic independence preserves the required tensor ranks.}
+  {thm:signed}
+\ReaderAlias{app:signed}{z_i}{z_j}
+\ReaderSymbol{app:signed}{u_i}
+  {Initial representation}{Real unit vector}
+  {The initial vectors are orthogonal along separation edges.}
+  {The neighbors at each vertex have independent vectors.}
+  {thm:signed}
+\ReaderAlias{app:signed}{u_i}{u_j}
+\ReaderSymbol{app:signed}{u}
+  {Initial configuration}{Vector family}
+  {The family of real unit vectors is the base point of the analytic chart.}
+  {Nearby solutions may vary their lengths.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{a_i}
+  {Real part}{Vector}
+  {Real coordinates of the complex replacement vector before complexification.}
+  {The imaginary part is recorded separately.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{b'_i}
+  {Imaginary part}{Vector}
+  {Imaginary coordinates of the replacement vector before complexification.}
+  {The prime distinguishes these from the original private row.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{x_i}
+  {First complex coordinate}{Vector}
+  {Add the real coordinate vector to the imaginary vector multiplied by the imaginary unit.}
+  {After complexification these coordinates can vary on an open set.}
+  {thm:signed}
+\ReaderAlias{app:signed}{x_i}{x_j}
+\ReaderSymbol{app:signed}{y_i}
+  {Second complex coordinate}{Vector}
+  {Subtract the imaginary vector times the imaginary unit from the real coordinate vector.}
+  {After complexification this variable is independent of the first.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{x}
+  {Projected coordinates}{Vector family}
+  {The first coordinates after complexification of the orthogonality equations.}
+  {Projection onto these coordinates contains a neighborhood of the initial configuration.}
+  {thm:signed}
+\ReaderSymbol{app:signed}{y}
+  {Solved coordinates}{Vector family}
+  {The second coordinates in the transformed system.}
+  {The derivative in this family alone is onto at the initial configuration.}
+  {thm:signed}
