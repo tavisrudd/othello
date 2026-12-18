@@ -1,0 +1,104 @@
+#+title: C1332 | sym3-bst-selmer | Editorial brief
+#+date: 2026-12-17
+
+* Editorial identity and authorization
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4ef0edaeba8c
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+- Alias: =sym3-bst-selmer= (standalone under =papers/sym3-bst-selmer/=).
+- Owner: =C1332= (=cubic-threefolds= lane).
+- Source baseline: =8a6a6e510= (C1332 BST bundle); first preprint draft.
+- Authorization: Tavis Rudd approved standalone paper alias =sym3-bst-selmer=
+  and drafting for cold review in this session (2026-12-17).
+- Primary community and venue class: arithmetic geometry / number theory
+  (specialist journal level: Selmer groups, Galois cohomology, algebraic cycles
+  on triple products of elliptic curves).
+- Adjacent reader: an algebraic geometer working on Chow groups / Ceresa cycles
+  or a computational number theorist working on class groups; the one transition
+  explained explicitly is how the $\mathrm{GL}_2(\mathbf F_\ell)$-induced
+  module on $\mathbf P^1(\mathbf F_\ell)$ translates a Bloch--Kato Selmer bound
+  into units and class groups of a degree-$(\ell^2-1)$ character field $M$.
+
+* Principal theorems and boundaries
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eef77d3f6ed
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+- =thm:uniform-descent=: Uniform odd-$\ell$ line-field descent for
+  $T = \mathrm{Sym}^{\ell-2} T_\ell(E)(-(\ell-3)/2)$ under full
+  $\mathrm{GL}_2(\mathbf F_\ell)$ image and explicit local hypotheses,
+  bounding $\dim_{\mathbf F_\ell} \mathrm{Sel}_\ell(T)/\ell \le \dim_{\mathbf F_\ell} R_L(W) \le (\ell+1)/2 - \mathrm{rank}\,D_u + \dim_{\mathbf F_\ell}\mathrm{Cl}(M)[\ell]^{(\theta)}$.
+- =thm:bst-selmer-basis=: For the three Buhler--Schoen--Top (BST) curves
+  $E_a$ at $t = 5/2$ (Cremona 39a4, $N=39$), $t = 4/3$ ($N=312$), and $t = 2$
+  ($N=2793$), with $T = \mathrm{Sym}^3 T_5(E)(-1)$:
+  1. Unconditionally: the two BST cycles $A = P_*\Xi_a$ and
+     $B = \psi_*P_*\Xi_{-3-a}$ are linearly independent modulo $5$ in
+     $\mathrm{Sel}_5(T)/5$, spanning a saturated rank-2 $\mathbf Z_5$-submodule,
+     and $\dim_{\mathbf F_5} R_L(W) \le 2 + \dim_{\mathbf F_5}\mathrm{Cl}(M)[5]^{(\theta)}$.
+  2. Under the Extended Riemann Hypothesis (ERH) for Dedekind zeta functions /
+     finite-order Hecke characters: $\mathrm{Cl}(M)\cong C_2$, so
+     $\mathrm{Sel}_5(T) = \mathbf Z_5\,\mathrm{cl}(A) \oplus \mathbf Z_5\,\mathrm{cl}(B) \cong \mathbf Z_5^2$,
+     $\dim_{\mathbf Q_5} H^1_f(\mathbf Q, \mathrm{Sym}^3 V_5(E)(-1)) = 2$, and
+     $\Sha(\mathrm{Sym}^3 E)[5^\infty] = 0$.
+- =prop:graph-detector=: Unconditional mod-5 Frobenius-graph functional
+  $\lambda_p$ on $E^3$, reducing $\varphi(C_a)\cap\Gamma^{12}$ to the
+  degree-$(2p+2)$ univariate polynomial $P(t)$ and proving
+  $\lambda_p(\psi_*\Xi_{-3-a}) = 4\,\phi(\lambda_p(\Xi_{-3-a}))$.
+- Exclusions: no height or $L''(2)$ computation (cite =sym3-bst-comparison=),
+  no claim of unconditional class-group certification (=bnfcertify= infeasible
+  at degree 24), no negative-priority "to our knowledge" claim (pending full
+  3-graph forward-citation closure).
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eee662c06a4
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+1. Buhler--Schoen--Top (1997), *Cycles, $L$-functions and triple products of
+   elliptic curves* (secondary/partial via C1351 OCR): provides the cycles
+   $A, B$ and curve family $E_a$; we adopt their notation $(a, t, C_a, \Xi_a, P)$.
+2. Rudd (2026), *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
+   for the Symmetric Fifth Power of an Elliptic Curve* (=sym5-fano-selmer=,
+   read directly): models the two-track structure, theorem hierarchy,
+   Frobenius-graph functional, and exact trust boundary separation.
+3. Rudd (2026), *A Symmetric Cube Leading-Term Comparison for the
+   Buhler--Schoen--Top Cycles* (=sym3-bst-comparison=, read directly): provides
+   the companion leading-term context ($13q = 1/(2^{14}\cdot 3)$ at 39a4,
+   consistent with $\Sha[5^\infty]=0$).
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eed08edc7c2
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eec58f3c665
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+- [X] Record alias, owner, source revision, status and evidence links.
+- [X] Choose primary community, venue class and adjacent reader transition.
+- [X] Locate principal theorems by stable labels, hypotheses and exclusions.
+- [X] Calibrate against representative works (provisional on BST full text).
+- [X] Assign results to opening, proof, supporting sections and verification.
+- [X] Record Tavis's approval (2026-12-17 session).
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eebc1e44402
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+- [ ] Freeze review revision and run fresh cold journal-style referee read.
+- [ ] Reveal brief in second pass and log smallest remedies.
+- [ ] Check title, abstract, opening, README, tables and proof against brief.
+- [ ] Resolve correctness blockers.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a28774-b943-739a-b2d3-4eea33ca2a84
+:ADDED: [2026-12-17 Thu 21:41]
+:END:
+- [ ] Record checklist disposition on C1332.
+- [ ] Complete style, attribution, evidence, build, protected-text, disclosure
+  and mirror checks. Tavis controls all publication.

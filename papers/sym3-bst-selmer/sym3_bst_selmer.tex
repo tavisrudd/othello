@@ -1,0 +1,825 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sha}{\mathrm{III}}
+
+\emergencystretch=3em
+
+\title{Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves}
+\author{Tavis Rudd\thanks{\texttt{tavisrudd@damnsimple.com}}}
+\date{December 2026}
+\hypersetup{
+  pdftitle={Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves},
+  pdfauthor={Tavis Rudd},
+  pdfsubject={Uniform line-field descent for symmetric powers and exact five-adic Bloch--Kato Selmer bases for symmetric cubes of elliptic curves},
+  pdfkeywords={Bloch--Kato Selmer group, symmetric cube, elliptic curve, Buhler--Schoen--Top cycles, Frobenius graph, line-field descent}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a uniform residual line-field descent bound for the
+Bloch--Kato Selmer group of \(T = \Sym^{\ell-2} T_\ell(E)(-(\ell-3)/2)\)
+attached to an elliptic curve \(E/\Q\) and an odd prime \(\ell\) with
+surjective mod-\(\ell\) Galois representation. Embedding \(T/\ell T\)
+into a module induced from the stabilizer field \(K\) of a line in
+\(E[\ell]\) reduces the Selmer group to a character eigenspace of units
+and ideal classes in a cyclic extension \(M/K\) of degree \(\ell-1\),
+of absolute degree \(\ell^2-1\). Applying this bound at \(\ell=5\) to
+three elliptic curves from the Buhler--Schoen--Top family---at
+parameters \(t=5/2\) (Cremona \texttt{39a4}, conductor \(39\)),
+\(t=4/3\) (conductor \(312\)), and \(t=2\) (conductor \(2793\))---we
+prove unconditionally that the two Buhler--Schoen--Top \(1\)-cycles on
+\(E^3\) are linearly independent modulo \(5\) in \(\Sel_5(T)/5\) and
+that \(\dim_{\F_5}\Sel_5(T)/5 \le 2 + \dim_{\F_5}\Cl(M)[5]^{(\theta)}\).
+The lower bound uses a finite-field Frobenius-graph detector that
+reduces the intersection on \(E^3_{\F_p}\) to a univariate polynomial
+of degree \(2p+2\). Assuming the Extended Riemann Hypothesis for the
+Dedekind zeta functions of the three degree-\(24\) character fields
+\(M\), we obtain \(\Cl(M)\cong \Z/2\Z\), hence
+\(\Sel_5(\Sym^3 T_5(E)(-1)) \cong \Z_5^2\) with the two
+Buhler--Schoen--Top cycles as an integral basis, rational Bloch--Kato
+rank \(2\), and trivial \(5\)-primary Tate--Shafarevich group
+\(\Sha(\Sym^3 E)[5^\infty]=0\) in all three cases.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Bloch--Kato Selmer group; symmetric cube;
+elliptic curve; Buhler--Schoen--Top cycles; Frobenius graph; line-field
+descent.
+
+\section{Introduction}\label{sec:intro}
+
+Let \(E\) be an elliptic curve over \(\Q\) and \(\ell\) an odd prime.
+Put \(n = \ell - 2\), \(r = (\ell-3)/2\), and \(s = (\ell-1)/2\), and
+consider the self-dual Galois lattice
+\[
+  T = \Sym^n T_\ell(E)(-r), \qquad V = T \otimes_{\Z_\ell} \Q_\ell,
+  \qquad W = T/\ell T.
+\]
+The Bloch--Kato Selmer group \(H^1_f(\Q,V)\)~\cite{BlochKato90} is
+predicted to have dimension equal to the central order of vanishing of
+\(L(\Sym^n E, s)\). Write \(\Sel_\ell(T) \subset H^1(\Q,T)\) for the
+inverse image of \(H^1_f(\Q,V)\), and \(\Sel_f(\Q,V/T)\) for the
+discrete Bloch--Kato Selmer group defined by the images
+\(H^1_f(\Q_p,V/T)\) of \(H^1_f(\Q_p,V)\). Its quotient by its maximal
+divisible subgroup is the \(\ell\)-primary Tate--Shafarevich group
+\(\Sha(\Sym^n E)[\ell^\infty]\).
+
+In \emph{Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group
+for the Symmetric Fifth Power of an Elliptic Curve}~\cite{Rudd26Selmer},
+the case \(\ell=7\) was carried out for the curve of conductor \(176\),
+bounding \(\Sel_7(\Sym^5 T_7(E)(-2))\) via a degree-\(48\) character
+field and certifying independence of two Fano cycles by intersecting
+with graphs of Frobenius. The present paper develops the line-field
+descent uniformly for all odd primes \(\ell\) and applies it at
+\(\ell=5\) to the symmetric cube \(\Sym^3 T_5(E)(-1)\) on the
+Buhler--Schoen--Top (BST) family~\cite{BST97}.
+
+\subsection{Main results}\label{subsec:main-results}
+
+Assume \(\bar\rho_{E,\ell}\colon \Gal(\overline{\Q}/\Q) \to \GL_2(\F_\ell)\)
+is surjective. Fix a line \(L \subset E[\ell]\), let \(K\) be its
+stabilizer field of degree \(\ell+1\), let \(\eta\) be the character of
+\(G_K\) on \(L\), and let \(\varepsilon = \det E[\ell]\) be the
+mod-\(\ell\) cyclotomic character. Define
+\[
+  \chi = \eta \varepsilon^s, \qquad
+  \theta = \varepsilon \chi^{-1} = \eta^{-1}\varepsilon^{-r}.
+\]
+Let \(M/K\) be the cyclic extension of degree \(\ell-1\) cut out by
+\(\theta\), with Galois group \(\Delta = \Gal(M/K)\), so
+\([M:\Q] = \ell^2 - 1\). For any \(\F_\ell[\Delta]\)-module \(X\), let
+\(X^{(\theta)}\) denote the image of the idempotent
+\((\ell-1)^{-1}\sum_{\delta\in\Delta}\theta(\delta)^{-1}\delta\).
+
+For each finite prime \(p\), let \(L_p \subset H^1(\Q_p,W)\) be the
+image of the inverse image of \(H^1_f(\Q_p,V)\) in \(H^1(\Q_p,T)\), and
+define the residual Selmer group
+\[
+  R_L(W) = \{a \in H^1(\Q,W) : \operatorname{loc}_p(a) \in L_p
+  \text{ for every prime } p\}.
+\]
+
+\begin{theorem}[Uniform line-field descent]\label{thm:uniform-descent}
+Let \(E/\Q\) be an elliptic curve and \(\ell\) an odd prime such that
+\(\bar\rho_{E,\ell}\) is surjective.
+\begin{enumerate}
+\item There is an injection
+  \(j\colon H^1(\Q,W) \hookrightarrow (M^\times / M^{\times \ell})^{(\theta)}\).
+\item Suppose in addition that:
+  \begin{enumerate}
+  \item[\textup{(H1)}] \(E\) has good ordinary reduction at \(\ell\) with
+    \(a_\ell(E) \not\equiv 1 \pmod{\ell}\);
+  \item[\textup{(H2)}] every bad prime \(p \neq \ell\) of \(E\) either has
+    multiplicative reduction with \(\ell \nmid v_p(\Delta_{\min})\) or
+    satisfies \(H^0(\Q_p,W) = 0\);
+  \item[\textup{(H3)}] \(\theta\) is nontrivial on every decomposition group
+    of \(M/K\) above \(\ell\).
+  \end{enumerate}
+  Then \(j(R_L(W))\) lies in the unramified Kummer group \(A_0\) of
+  \(\theta\)-classes with \(\ell\)-divisible valuations at all finite
+  places of \(M\), which fits into an exact sequence
+  \begin{equation}\label{eq:unramified-seq}
+    0 \longrightarrow (\OO_M^\times / \OO_M^{\times\ell})^{(\theta)}
+      \longrightarrow A_0
+      \longrightarrow \Cl(M)[\ell]^{(\theta)} \longrightarrow 0
+  \end{equation}
+  with \(\dim_{\F_\ell} (\OO_M^\times / \OO_M^{\times\ell})^{(\theta)} = (\ell+1)/2\).
+  Moreover, if \(D\colon A_0 \to B\) is any \(\F_\ell\)-linear map vanishing
+  on \(j(R_L(W))\) and \(D_u\) is its restriction to the unit term, then
+  \begin{equation}\label{eq:selmer-bound}
+    \begin{aligned}
+      \operatorname{rank}_{\Z_\ell} \Sel_\ell(T)
+        &\le \dim_{\F_\ell} \Sel_\ell(T)/\ell
+        \le \dim_{\F_\ell} R_L(W) \\
+        &\le \frac{\ell+1}{2} - \operatorname{rank} D_u
+             + \dim_{\F_\ell} \Cl(M)[\ell]^{(\theta)}.
+    \end{aligned}
+  \end{equation}
+\item Under \textup{(H1)}, \(\Sel_f(\Q,V/T)[\ell] = R_L(W)\) inside
+  \(H^1(\Q,W)\).
+\end{enumerate}
+\end{theorem}
+
+For \(a \in \Q \setminus \{-1, \pm 2\}\), Buhler, Schoen, and
+Top~\cite{BST97} consider the elliptic curve
+\[
+  E_a\colon Y^2 = X^3 + 2a(a-2)X^2 + (a^2-4)^2 X
+\]
+and the smooth plane quartic
+\(C_a\colon x^4 + y^4 + z^4 + a(x^2y^2 + y^2z^2 + z^2x^2) = 0\).
+A morphism \(\varphi = (\pi, \pi\sigma, \pi\sigma^2)\colon C_a \to E_a^3\),
+where \(\sigma(x:y:z)=(y:z:x)\), yields a homologically trivial
+\(1\)-cycle \(\Xi_a = \varphi(C_a) - [-1]_*\varphi(C_a)\) and its
+projection \(A = P_*\Xi_a\) into the \(\Sym^3 H^1(E_a)\) summand. When
+\(a = (2t^2+5)/(t^2-1)\) for \(t \in \Q \setminus \{0, \pm 1\}\), there
+is a rational degree-\(4\) isogeny \(\phi\colon E_{-3-a} \to E_a\),
+producing a second cycle \(B = \psi_* P_* \Xi_{-3-a}\) with
+\(\psi = \phi^3\).
+
+\begin{theorem}[Exact \(5\)-adic Selmer bases on three BST curves]
+\label{thm:bst-selmer-basis}
+Let \(E = E_a\) for one of the three parameters
+\begin{itemize}
+\item \(t = 5/2\) (\(a = 10/3\), Cremona \texttt{39a4}, conductor \(N = 39\)),
+\item \(t = 4/3\) (\(a = 11\), conductor \(N = 312\)),
+\item \(t = 2\) (\(a = 13/3\), conductor \(N = 2793\)),
+\end{itemize}
+and put \(T = \Sym^3 T_5(E)(-1)\), \(V = T \otimes_{\Z_5}\Q_5\), and
+\(W = T/5T\). Let \(M\) be the degree-\(24\) character field attached to
+\((E,5)\).
+\begin{enumerate}
+\item \emph{Unconditional bounds.} In all three cases, \(\bar\rho_{E,5}\)
+  is surjective, hypotheses \textup{(H1)}--\textup{(H3)} hold, the
+  ordinary local condition at \(5\) provides a linear map \(D_u\) of
+  rank \(1\), and the classes \(\cl(A), \cl(B) \in \Sel_5(T)\) are
+  linearly independent modulo \(5\). Consequently,
+  \[
+    2 \le \dim_{\F_5} \Sel_5(T)/5 \le \dim_{\F_5} R_L(W)
+      \le 2 + \dim_{\F_5} \Cl(M)[5]^{(\theta)},
+  \]
+  and \(\Z_5\,\cl(A) \oplus \Z_5\,\cl(B)\) is a saturated rank-\(2\)
+  direct summand of \(\Sel_5(T)\).
+\item \emph{Exact basis under ERH.} Assuming the Extended Riemann
+  Hypothesis for the Dedekind zeta function of \(M\), we have
+  \(\Cl(M) \cong \Z/2\Z\) in all three cases. Therefore
+  \(\Cl(M)[5]^{(\theta)} = 0\), and for each of the three curves:
+  \[
+    \Sel_5(\Sym^3 T_5(E)(-1))
+      = \Z_5\,\cl(A) \oplus \Z_5\,\cl(B) \cong \Z_5^2,
+  \]
+  \(\dim_{\Q_5} H^1_f(\Q,V) = 2\), and
+  \(\Sha(\Sym^3 E)[5^\infty] = 0\).
+\end{enumerate}
+\end{theorem}
+
+For \texttt{39a4}, the companion paper~\cite{Rudd26BST} computes the
+ratio \(L''(\Sym^3 E, 2)/(2\Omega R)\) to thirteen certified digits and
+isolates the rational \(q = 1/(2^{14}\cdot 3 \cdot 13)\), whose
+Tamagawa-adjusted value \(13q = 1/(2^{14}\cdot 3)\) has \(5\)-adic
+valuation zero. Theorem~\ref{thm:bst-selmer-basis} supplies the
+matching \(5\)-adic Selmer rank and vanishing of \(\Sha[5^\infty]\).
+
+\subsection{Strategy of proof and trust boundary}\label{subsec:strategy}
+
+The proof separates into two independent halves.
+For the upper bound, Section~\ref{sec:uniform} proves
+Theorem~\ref{thm:uniform-descent} conceptually: the exact sequence
+\(0 \to W \to I \to Q \to 0\) embeds \(H^1(\Q,W)\) into Kummer classes
+of \(M\), local conditions at good, multiplicative, potential-good, and
+\(\ell\)-adic places confine \(R_L(W)\) to \(A_0\), and the ordinary
+filtration at \(\ell\) cuts out a rank-\(1\) constraint at the unique
+prime \(P \mid \ell\) of \(M\) corresponding to the formal line.
+Section~\ref{sec:character-fields} constructs the degree-\(24\) fields
+\(M\) for the three BST curves via an explicit resultant, checks
+\textup{(H1)}--\textup{(H3)}, and exhibits explicit units
+\(u_k, z_k \in \OO_M^\times\) (\(k = 2, 3\)) verifying the rank-\(1\)
+ordinary constraint without invoking any class-group algorithm.
+
+For the lower bound, Section~\ref{sec:detector} develops a mod-\(5\)
+Frobenius-graph functional \(\lambda_p\) on \(E^3_{\F_p}\) at primes
+\(p \equiv 2,3 \pmod 5\) with \(v_5(\#E(\F_p)) = 1\). In squared
+coordinates \((s,t) = (x^2/z^2, y^2/z^2)\), the plane quartic \(C_a\)
+becomes a conic and the Frobenius-graph intersection collapses to a
+squarefree univariate polynomial of degree \(2p+2\). Two eligible primes
+suffice to certify a nonsingular \(2\times 2\) matrix over \(\F_5\) on
+each curve.
+
+The computational trust boundary is explicit and recorded in
+Section~\ref{sec:verification}: all arithmetic checks use
+PARI/GP~2.17.3~\cite{PARI}. Part~(1) of Theorem~\ref{thm:bst-selmer-basis}
+is unconditional and certificate-checked by scripts that do not call
+\texttt{bnfinit}. Part~(2) relies on PARI's \texttt{bnfinit} class-group
+computation, which assumes the Extended Riemann Hypothesis for the
+Dedekind zeta function of \(M\) (specifically, for its prime-generation
+bound).
+
+\section{Uniform line-field descent}\label{sec:uniform}
+
+Keep the notation of Section~\ref{subsec:main-results}: \(\ell\) is an
+odd prime, \(n = \ell-2\), \(r = (\ell-3)/2\), \(s = (\ell-1)/2\),
+\(U = E[\ell]\), and \(Q = U \otimes \varepsilon^s\).
+
+\subsection{The induced module and Kummer embedding}\label{subsec:induced}
+
+Let \(I\) be the \(\F_\ell\)-vector space of functions
+\(f\colon U \setminus \{0\} \to \F_\ell\) satisfying
+\(f(tv) = t^n f(v)\) for all \(t \in \F_\ell^\times\), with Galois
+action \((gf)(v) = \varepsilon(g)^s f(g^{-1}v)\). Choosing a generator
+of the distinguished line \(L \subset U\) identifies \(I\) with
+\(\Ind_{G_K}^{G_\Q} \F_\ell(\chi)\), where \(\chi = \eta \varepsilon^s\).
+
+\begin{lemma}[Exact sequence on \(\PP^1(\F_\ell)\)]\label{lem:exact-seq}
+Evaluation of degree-\(n\) homogeneous forms on \(U^\vee\) and the
+moment map \(m(f) = \sum_{v \in U\setminus\{0\}} f(v)\,v\) form a short
+exact sequence of \(\F_\ell[G_\Q]\)-modules
+\begin{equation}\label{eq:induced-seq}
+  0 \longrightarrow W \xrightarrow{\ \mathrm{ev}\ } I
+    \xrightarrow{\ m\ } Q \longrightarrow 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Weil pairing identifies \(U^\vee \cong U \otimes \varepsilon^{-1}\),
+so \(W = \Sym^n U \otimes \varepsilon^{-r} \cong \Sym^n(U^\vee) \otimes \varepsilon^s\),
+matching the twist in \(I\). Since \(n = \ell-2 < \ell+1\), a nonzero
+homogeneous polynomial of degree \(n\) cannot vanish on all \(\ell+1\)
+lines of \(U\), so \(\mathrm{ev}\) is injective. For a function \(f\)
+supported on a single line \(\F_\ell^\times v\), we have
+\(m(f) = \sum_{t\in\F_\ell^\times} t^{n+1} f(v) v = -f(v)v\), so \(m\)
+is surjective. On any monomial \(x^i y^{n-i}\) in coordinates on \(U\),
+the moment \(m(\mathrm{ev}(x^i y^{n-i}))\) sums monomials of degree
+\(n+1 = \ell-1\) over \(\F_\ell^2 \setminus \{0\}\); each coordinate
+exponent lies in \([0,\ell-1]\) and at least one is strictly less than
+\(\ell-1\), so the sum vanishes. Comparing dimensions
+\((\ell-1) + 2 = \ell+1\) yields exactness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform-descent}]
+\textbf{Part (1).} Since \(\bar\rho_{E,\ell}\) is surjective,
+\(Q = U \otimes \varepsilon^s\) is irreducible of dimension \(2\), so
+\(H^0(\Q,Q) = 0\). Taking cohomology of~\eqref{eq:induced-seq} gives an
+injection \(H^1(\Q,W) \hookrightarrow H^1(\Q,I)\). By Shapiro's lemma,
+\(H^1(\Q,I) \cong H^1(K,\F_\ell(\chi))\). Since \(\Delta = \Gal(M/K)\)
+has order \(\ell-1\) prime to \(\ell\), inflation-restriction identifies
+\(H^1(K,\F_\ell(\chi)) \cong H^1(M,\F_\ell(\chi))^\Delta\). Because
+\(\chi = \varepsilon \theta^{-1}\) and \(\theta\) is trivial on \(G_M\),
+we have \(\F_\ell(\chi)|_{G_M} \cong \mu_\ell\), so Kummer theory
+yields
+\[
+  H^1(M,\F_\ell(\chi))^\Delta
+    \cong (M^\times / M^{\times\ell} \otimes \theta^{-1})^\Delta
+    = (M^\times / M^{\times\ell})^{(\theta)}.
+\]
+Note that \(\theta\) has diagonal exponents \(-(r+1)\) and \(-r\) on
+the Borel, whose greatest common divisor is \(1\), so \(\theta\) is
+surjective onto \(\F_\ell^\times\). On \(\ker\theta\), the element
+\(\operatorname{diag}(t^{-r}, t^{r+1})\) has determinant \(t\), so
+\(\varepsilon\) remains surjective on \(G_M\) and \(\mu_\ell \not\subset M\).
+
+\medskip
+\noindent\textbf{Part (2).} We check that every class
+\(a \in R_L(W)\) maps into \(A_0\), i.e., has \(\ell\)-divisible
+valuation at every finite place \(w\) of \(M\) lying over a prime \(p\).
+
+\emph{Case \(p \neq \ell\).} Here \(H^1(\Q_p,V) = 0\) by weight
+considerations (at good primes and potential good primes, Frobenius
+eigenvalues on \(V\) are not \(1\); at multiplicative primes, the
+monodromy filtration on \(\Sym^n\) has Frobenius weights differing from
+\(1\)), so \(H^1_f(\Q_p,V) = 0\) and
+\(L_p = \operatorname{im}(H^1(\Q_p,T) \to H^1(\Q_p,W))\). At a good
+prime \(p\), \(T\) is unramified, so \(L_p = H^1_{\mathrm{ur}}(\Q_p,W)\),
+whose image in \(H^1(M_w, \mu_\ell)\) is unramified and hence has
+\(\ell\)-divisible valuation. If \(p\) is a bad prime with
+\(H^0(\Q_p,W) = 0\), then \(H^0(\Q_p,V/T) = 0\) as well; by local
+Tate duality and Euler characteristic, \(H^2(\Q_p,T) = 0\) and
+\(H^1(\Q_p,T) = 0\), so \(L_p = 0\) and \(a\) is locally trivial at \(p\).
+If \(p\) has multiplicative reduction with \(\ell \nmid v_p(\Delta_{\min})\),
+the Tate parametrization shows that the residual inertia group \(I_p\)
+acts on \(E[\ell]\) through a nontrivial unipotent subgroup of order
+\(\ell\). In the induced module \(I\), inertia fixes the unique
+Tate-parameter line and acts freely of order \(\ell\) on the remaining
+\(\ell\) lines, while \(\varepsilon\) is unramified at \(p\). On the
+fixed line, the valuation map factors through a unramified-by-\(\ell\)
+quotient where the monodromy operator is surjective on \(W\) outside the
+coinvariant line; by the exact sequence for \(0 \to T \xrightarrow{\ell} T \to W \to 0\),
+every class in \(L_p\) is unramified on the Kummer side, so its
+valuation in \(M_w^\times / M_w^{\times\ell}\) vanishes (see
+also~\cite[Prop.~4.3]{Rudd26Selmer} for the identical Tate-curve check).
+
+\emph{Case \(p = \ell\).} For any place \(w \mid \ell\) of \(M\), let
+\(v\) be the underlying place of \(K\). By \textup{(H3)}, \(\theta\) is
+nontrivial on the decomposition group \(\Delta_w \subset \Delta\).
+Because \(\Delta_w\) fixes the prime ideal of \(w\), it acts trivially
+on the valuation \(v_w\colon M_w^\times / M_w^{\times\ell} \to \F_\ell\).
+Hence the \(\theta\)-idempotent annihilates the valuation at every place
+above \(\ell\), so every class in \((M^\times/M^{\times\ell})^{(\theta)}\)
+automatically has \(\ell\)-divisible valuation at all places above \(\ell\).
+
+Thus \(j(R_L(W)) \subset A_0\). Since \(\mu_\ell \not\subset M\), the
+standard Kummer exact sequence for \(\ell\)-divisible ideals gives
+\eqref{eq:unramified-seq}. To compute the unit rank, complex conjugation
+\(c \in \GL_2(\F_\ell)\) has eigenvalues \(1\) and \(-1\). It fixes
+two lines of \(\PP^1(\F_\ell)\) and pairs the remaining \(\ell-1\) lines
+into \((\ell-1)/2\) complex-conjugate pairs. On the two fixed lines,
+\(\eta(c) = \pm 1\) and \(\varepsilon(c) = -1\), so
+\(\theta(c) = \eta(c)^{-1}(-1)^{-r}\) equals \(+1\) on one fixed line
+and \(-1\) on the other. Thus \(M/K\) splits at one real place of \(K\)
+(contributing \(1\) to the \(\theta\)-eigenspace of \(\OO_M^\times\)),
+ramifies at the other real place of \(K\) (where \(c\) acts as
+\(-1 \in \Delta\) and \(\theta(-1) = -1\), contributing \(0\) to the
+real-logarithm unit space), and splits over the \((\ell-1)/2\) complex
+places of \(K\) (contributing \((\ell-1)/2\)). In total,
+\[
+  \dim_{\F_\ell} (\OO_M^\times / \OO_M^{\times\ell})^{(\theta)}
+    = 1 + \frac{\ell-1}{2} = \frac{\ell+1}{2}.
+\]
+Because \(H^0(\Q,W) = 0\), \(\Sel_\ell(T)\) is torsion-free and
+\(\Sel_\ell(T)/\ell \hookrightarrow R_L(W)\). Applying \(D\) to
+\eqref{eq:unramified-seq} gives~\eqref{eq:selmer-bound}.
+
+\medskip
+\noindent\textbf{Part (3).} Since \(H^0(\Q,W) = 0\), the boundary map
+\(H^1(\Q,W) \to H^1(\Q,V/T)[\ell]\) is an isomorphism. At every finite
+prime \(p \neq \ell\), we have \(H^0(\Q_p,V) = H^1(\Q_p,V) = 0\), so
+the exact sequence \(0 \to T \to V \to V/T \to 0\) gives
+\(H^0(\Q_p,V/T) \twoheadrightarrow H^1(\Q_p,T)\). Taking the inverse
+image of \(H^1_f(\Q_p,V/T) = 0\) in \(H^1(\Q_p,W)\) gives
+\(H^0(\Q_p,V/T)/\ell \xrightarrow{\sim} H^1(\Q_p,T)/\ell = L_p\).
+At \(p = \ell\), hypothesis \textup{(H1)} gives good ordinary reduction
+with \(a_\ell \not\equiv 1 \pmod\ell\); the Frobenius eigenvalues on
+\(W\) are \(a_\ell^{n-j} \ell^j / \ell^r\), none of which equals \(1\)
+on the unramified quotient or invariant subspace, so \(H^0(\Q_\ell,W) = 0\).
+Hence \(H^1(\Q_\ell,T)\) is torsion-free and the inverse image of
+\(H^1_f(\Q_\ell,V/T)\) in \(H^1(\Q_\ell,W)\) coincides with \(L_\ell\).
+Therefore \(\Sel_f(\Q,V/T)[\ell] = R_L(W)\).
+\end{proof}
+
+\subsection{The ordinary local constraint at \texorpdfstring{\(\ell = 5\)}{l = 5}}\label{subsec:ordinary-5}
+
+Specialize to \(\ell = 5\), so \(n = 3\), \(r = 1\), \(s = 2\),
+\(\theta = \eta^{-1}\varepsilon^{-1}\), and \([M:\Q] = 24\).
+Under \textup{(H1)}, \(E[5]|_{G_{\Q_5}}\) has a unique \(1\)-dimensional
+formal-group subrepresentation \(L_{\mathrm{form}} \subset E[5]\), on
+which inertia acts by \(\varepsilon\) and Frobenius acts by
+\(a_5^{-1}\). Since \(L_{\mathrm{form}}\) is \(G_{\Q_5}\)-stable, it
+corresponds to a degree-\(1\) place \(v_0\) of \(K\) above \(5\).
+On \(L_{\mathrm{form}}\), the character \(\theta = \eta^{-1}\varepsilon^{-1}\)
+restricts to \(\varepsilon^{-2}\) on inertia (order \(2\)) and takes
+value \(a_5\) on Frobenius (order \(4\) when \(a_5 \equiv 2, 3 \pmod 5\)).
+Thus \(v_0\) has a unique place \(P\) of \(M\) above it, with
+ramification index \(e(P/5) = 2\) and residue degree \(f(P/5) = 2\).
+
+\begin{lemma}[Local fifth-power test at \(P\)]\label{lem:ordinary-row}
+Assume \(\ell = 5\), \textup{(H1)} holds with \(a_5 \equiv 2\) or
+\(3 \pmod 5\), and let \(P \mid 5\) be the unique prime of \(M\) with
+\((e,f) = (2,2)\).
+\begin{enumerate}
+\item Every class in \(j(R_L(W))\) becomes trivial in
+  \(M_P^\times / M_P^{\times 5}\).
+\item A unit \(u \in \OO_{M_P}^\times\) lies in \(M_P^{\times 5}\) if
+  and only if \(u^{24} \equiv 1 \pmod{P^3}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Over \(\Q_5\), the ordinary filtration on \(V\) has a \(2\)-dimensional
+subspace \(V^+ = \operatorname{Fil}^2 V\) (the Bloch--Kato finite
+subspace \(H^1_f(\Q_5,V)\) is the image of \(H^1(\Q_5,V^+)\)), whose
+reduction \(W^+ \subset W\) consists of cubic forms vanishing on the
+formal line \(L_{\mathrm{form}}\). Hence the evaluation map
+\(W \to I\) sends \(W^+\) to zero at \(L_{\mathrm{form}}\), so the
+localization of \(j(R_L(W))\) at \(P\) vanishes.
+
+(2) The residue field \(\OO_M/P \cong \F_{25}\) has unit group of order
+\(24\), so \(u^{24} \in 1 + P\). Since \(e(P/5) = 2 < 5 - 1\), the
+\(5\)-adic logarithm identifies \(1 + P \cong P\) and raising to the
+fifth power maps \(1 + P\) onto \(1 + P^{1+e} = 1 + P^3\). Thus
+\(u \in M_P^{\times 5} \iff u^{24} \in 1 + P^3\).
+\end{proof}
+
+Taking \(D\colon A_0 \to (M_P^\times / M_P^{\times 5})^{(\theta)} \cong \F_5\)
+to be localization at \(P\), Lemma~\ref{lem:ordinary-row} shows that a
+single unit \(u \in (\OO_M^\times / \OO_M^{\times 5})^{(\theta)}\) with
+\(v_P(u^{24}-1) < 3\) proves \(\operatorname{rank} D_u = 1\), reducing
+the unit contribution in~\eqref{eq:selmer-bound} from \((5+1)/2 = 3\) to \(2\).
+
+\section{Degree-24 character fields for three BST curves}\label{sec:character-fields}
+
+We apply Theorem~\ref{thm:uniform-descent} and
+Lemma~\ref{lem:ordinary-row} at \(\ell = 5\) to the three BST curves of
+Theorem~\ref{thm:bst-selmer-basis}.
+
+\subsection{Explicit construction of \texorpdfstring{\(M\)}{M}}\label{subsec:construct-M}
+
+For an elliptic curve \(E/\Q\) with minimal Weierstrass model
+\(y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6\), complete the
+square via \(Y(P) = 2y(P) + a_1 x(P) + a_3\), so
+\(Y(P)^2 = D(x) = 4x^3 + b_2 x^2 + 2b_4 x + b_6\). Fix a primitive fifth
+root of unity \(\zeta_5\) and a nonzero \(5\)-torsion point
+\(P \in E[5]\), and set
+\[
+  \alpha = Y(P)(\zeta_5 - \zeta_5^4) + Y(2P)(\zeta_5^3 - \zeta_5^2).
+\]
+An element of the stabilizer of the line \(\langle P \rangle\) sending
+\(P \mapsto aP\) and \(\zeta_5 \mapsto \zeta_5^d\) fixes \(\alpha\)
+precisely when \(ad \equiv 1 \pmod 5\), which is \(\ker\theta\).
+Writing \(x_2 = x(2P) = (x^4 - b_4 x^2 - 2b_6 x - b_8)/D(x)\) and
+\(t(x) = Y(2P)/Y(P) = -1 + D'(x)(x - x_2)/(2D(x))\), direct expansion
+gives
+\[
+  \alpha^2 = A(x) + B(x)\sqrt{5}, \qquad
+  A(x) = -\frac{5}{2}D(x)(1 + t^2), \qquad
+  B(x) = \frac{1}{2}D(x)(-1 + t^2 + 4t).
+\]
+Eliminating \(x\) between the fifth division polynomial \(\psi_5(x)\)
+and the numerator of \((\alpha^2 - A(x))^2 - 5 B(x)^2\) produces a
+polynomial \(R(\alpha)\) of degree \(24\); when \(R\) is irreducible,
+it defines the full character field \(M\).
+
+\subsection{Verification of hypotheses and local witnesses}\label{subsec:check-bst}
+
+Table~\ref{tab:bst-fields} summarizes the arithmetic invariants of the
+three BST curves and their degree-\(24\) character fields \(M\).
+
+\begin{table}[ht]
+\centering
+\caption{Arithmetic data for the three BST curves at \(\ell = 5\).
+All fields \(M\) have signature \((4,10)\) and \(\Gal(M/K)\cong\Z/4\Z\).
+Class groups are computed by PARI \texttt{bnfinit} under ERH.}
+\label{tab:bst-fields}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+BST \(t\) & \(a\) & \(N(E)\) & Bad primes (Kodaira, \(v_p(\Delta_{\min})\)) & \(D_M\) & \(\Cl(M)\) (ERH) \\
+\midrule
+\(5/2\) & \(10/3\) & \(39\)   & \(3\,(I_1,1),\ 13\,(I_1,1)\) & \(3^{16} 5^{25} 13^{16}\) & \(\Z/2\Z\) \\
+\(4/3\) & \(11\)   & \(312\)  & \(2\,(III^*,10),\ 3\,(I_1,1),\ 13\,(I_4,4)\) & \(2^{32} 3^{16} 5^{17} 13^{16}\) & \(\Z/2\Z\) \\
+\(2\)   & \(13/3\) & \(2793\) & \(3\,(I_1,1),\ 7\,(I_0^*,6),\ 19\,(I_4,4)\) & \(3^{16} 5^{25} 7^{12} 19^{16}\) & \(\Z/2\Z\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Hypotheses and ordinary row for the three BST curves]
+\label{prop:bst-upper}
+For each of the three curves in Table~\ref{tab:bst-fields}:
+\begin{enumerate}
+\item \(\bar\rho_{E,5}\) is surjective onto \(\GL_2(\F_5)\);
+\item hypotheses \textup{(H1)}--\textup{(H3)} of
+  Theorem~\ref{thm:uniform-descent} hold;
+\item the ordinary local map \(D_u\) at the unique \((2,2)\) prime
+  \(P \mid 5\) has rank \(1\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Over \(\Q\), \(\det\bar\rho_{E,5} = \varepsilon\) is surjective.
+Each curve has multiplicative reduction at \(p = 3\) with
+\(v_3(\Delta_{\min}) = 1 \not\equiv 0 \pmod 5\), so inertia at \(3\)
+contains an element of order \(5\). Direct factorization confirms that
+\(\psi_5(x)\) is irreducible of degree \(12\) over \(\Q\), ruling out
+any Borel subgroup. By Dickson's classification, the only subgroup of
+\(\GL_2(\F_5)\) with surjective determinant, an element of order \(5\),
+and no fixed line is \(\GL_2(\F_5)\).
+
+(2) Each curve has good ordinary reduction at \(5\) with \(a_5(E) = 2\),
+which has order \(4\) modulo \(5\). Hence \textup{(H1)} holds, and
+\(-I\) lies in the local image at \(5\) (as \(a_5^2 = -1\)), which
+implies \textup{(H3)} automatically. Specifically, \(5\) splits in \(M\)
+with \((e,f) \in \{(20,1),(2,2)\}\) for \(t=5/2, 2\) and
+\(\{(4,1),(2,2),(4,4)\}\) for \(t=4/3\); in every case each prime above
+\(5\) has full order-\(4\) decomposition group in \(M/K\).
+
+For \textup{(H2)}, every multiplicative bad prime has
+\(v_p(\Delta_{\min}) \in \{1, 4\}\), prime to \(5\). Only two additive
+primes occur across the three curves:
+\begin{itemize}
+\item \(t = 4/3\) at \(p = 2\): Kodaira type \(III^*\) with
+  \(v_2(j(E)) = 2 \ge 0\). Thus \(E\) has potential good reduction at
+  \(2\), and the inertia image in \(\SL_2(\F_5)\) has even order
+  (divisible by \(4\)), hence contains the unique involution \(-I\).
+  Since \(-I\) acts as \((-1)^3 = -1\) on \(W = \Sym^3 E[5](-1)\), we
+  have \(H^0(I_2, W) = 0\) and therefore \(H^0(\Q_2, W) = 0\).
+\item \(t = 2\) at \(p = 7\): Kodaira type \(I_0^*\) with
+  \(v_7(j(E)) = 0 \ge 0\). Here \(E\) is a quadratic twist of a curve
+  with good reduction at \(7\), so inertia acts on \(E[5]\) as
+  \(\{\pm I\}\) and on \(W\) as \(-1\), giving \(H^0(I_7, W) = 0\).
+\end{itemize}
+
+(3) For each curve, the resultant \(R(\alpha)\) is irreducible of degree
+\(24\), so the reduced defining polynomial \(f_{24}\) defines \(M\).
+Choose an order-\(4\) automorphism \(\sigma \in \Gal(M/K)\). The two
+faithful eigenspaces of \(\Delta\) on \(\OO_M^\times / \OO_M^{\times 5}\)
+correspond to eigenvalues \(k = 2\) and \(k = 3\). For both \(k = 2\)
+and \(k = 3\), the verification script \texttt{verify\_bst.gp} exhibits
+explicit algebraic integers \(u_k, z_k \in \OO_M\) of norm \(\pm 1\)
+satisfying
+\[
+  \sigma(u_k) = u_k^k z_k^5, \qquad v_P(u_k^{24} - 1) = 1.
+\]
+Testing both \(k = 2\) and \(k = 3\) removes any ambiguity between
+\(\sigma\) and \(\sigma^{-1}\). By Lemma~\ref{lem:ordinary-row}, each
+\(u_k\) maps nontrivially under \(D_u\), so \(\operatorname{rank} D_u = 1\)
+unconditionally without certifying a fundamental unit basis.
+\end{proof}
+
+\begin{remark}[Other BST curves and conductor \(37\)]
+Of the remaining three empirical order-two BST curves in~\cite{BST97},
+\(t = 6\) (\(N = 105\)) has multiplicative reduction at \(5\) and lies
+outside \textup{(H1)}; \(t = 5/9\) (\(N = 6384\)) and \(t = 1/8\)
+(\(N = 6216\)) satisfy \textup{(H1)}--\textup{(H3)} (both have
+\(a_5 = 2\), irreducible \(\psi_5\), and additive type \(I_3^*\) or
+\(III\) at \(2\) with \(H^0(I_2,W) = 0\)), but have larger degree-\(24\)
+discriminants. For the non-BST curve \texttt{37a1}
+(\(y^2 + y = x^3 - x\)), the same \(\ell = 5\) construction gives
+\(D_M = 5^{25} 37^{16}\), rank-\(1\) ordinary row, and
+\(\Cl(M) \cong (\Z/2\Z)^2\) under ERH, yielding
+\(\operatorname{rank}\Sel_5(\Sym^3 T_5(37\mathrm{a}1)(-1)) \le 2\).
+\end{remark}
+
+\section{Mod-5 Frobenius-graph detector for BST cycles}\label{sec:detector}
+
+We now certify that the two BST cycles \(A = P_*\Xi_a\) and
+\(B = \psi_* P_* \Xi_{-3-a}\) are linearly independent modulo \(5\) in
+\(\Sel_5(T)/5\).
+
+\subsection{The graph functional on \texorpdfstring{\(E^3\)}{E3}}\label{subsec:graph-func}
+
+Call a good prime \(p \neq 5\) of \(E\) \emph{\(5\)-eligible} if
+\(p \equiv 2\) or \(3 \pmod 5\) and \(\#E(\F_p) = 5m\) with
+\(5 \nmid m\). Then \(E(\F_p)[5] \cong \Z/5\Z\), the Frobenius \(F\)
+acts on \(E[5](\overline{\F}_p)\) with eigenvalues \(1\) and \(p\), and
+its four eigenvalues on \(W = \Sym^3 E[5](-1)\) are
+\(\{p^{-1}, 1, p, p^2\} = \{1, 2, 3, 4\} \subset \F_5^\times\), with
+unique eigenvalue \(1\).
+
+Let \(\Gamma_F = \{(P, F(P))\} \subset E_{\F_p} \times E_{\F_p}\) be the
+graph of Frobenius, and let \(\Gamma^{12} \subset E_{\F_p}^3\) be its
+pullback along the projection to the first two factors. For a
+codimension-\(2\) cycle \(Y\) on \(E_{\F_p}^3\), the intersection
+\(Y \cdot \Gamma^{12}\) is a \(0\)-cycle class; pushing forward to the
+third factor and projecting to the \(5\)-primary part defines
+\[
+  \lambda_p(Y) = m \cdot \operatorname{pr}_{3,*}(Y \cdot \Gamma^{12})
+  \in E(\F_p)[5] \cong \F_5.
+\]
+
+\begin{proposition}[Factorization and univariate evaluation]
+\label{prop:graph-detector}
+Let \(p \neq 5\) be a \(5\)-eligible prime of \(E_a\) not dividing the
+denominators of \(a, -3-a\) or the numerators of \(a^2-4, (-3-a)^2-4\).
+\begin{enumerate}
+\item The functional \(\lambda_p\) factors through the mod-\(5\) cycle
+  class map \(\cl_5\colon \CH^2(E_a^3)_{\mathrm{hom}} \to H^1(\Q, T)/5\),
+  giving a homomorphism \(\Lambda_p\colon \Sel_5(T)/5 \to E_a(\F_p)[5]\)
+  with \(\Lambda_p(\cl(Y)) = \lambda_p(\overline{Y})\).
+\item For \(\Xi_a = \varphi(C_a) - [-1]_*\varphi(C_a)\) and
+  \(A = P_*\Xi_a\), we have
+  \(\lambda_p(A) = 3\lambda_p(\Xi_a)\) and
+  \(\lambda_p(\Xi_a) = 4m \sum_{P(t)=0} (X_{\mathrm{std}}(t), Y_{\mathrm{std}}(t))\)
+  in \(E_a(\F_p)[5]\), where the sum runs over the roots
+  \(t \in \overline{\F}_p\) of
+  \begin{equation}\label{eq:univariate-P}
+    P(t) = t^{2p+2} + a t^{2p+1} + t^{2p} + a t^{p+1} + a t^p + 1 = 0,
+  \end{equation}
+  with \(s = t^{-p}\), \(c = a^2 - 4\),
+  \(X_{\mathrm{std}}(t) = c\, s/t\), and
+  \begin{equation}\label{eq:Y3-formula}
+    Y_{\mathrm{std}}(t)
+      = c\,\frac{(2t + a + as)(2 + as + at)}{s\, t^{(p+3)/2}\,(2s + at + a)^p}.
+  \end{equation}
+\item For the second cycle \(B = \psi_* P_* \Xi_{-3-a}\) pushed forward
+  by the rational degree-\(4\) isogeny \(\phi\colon E_{-3-a} \to E_a\),
+  \[
+    \lambda_p(B) = 4\,\phi(\lambda_p(P_*\Xi_{-3-a}))
+    \in E_a(\F_p)[5].
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Over \(\Z_p\), \(E_a^3\) has smooth reduction \(E_{a,\F_p}^3\).
+The specialization map on Chow groups commutes with the étale cycle
+class map to \(H^1(\F_p, H^3(\overline{E}_a^3, \Z_5(2)))\), and the
+correspondence \(\operatorname{pr}_{3,*}(\cdot \cap \Gamma^{12})\)
+commutes with cycle classes, sending \(\CH^2(E_{a,\F_p}^3)_{\mathrm{hom}}/5\)
+into \(\CH^1(E_{a,\F_p})_{\mathrm{hom}}/5 = E_a(\F_p)/5 \cong E_a(\F_p)[5]\).
+
+(2) Recall from~\cite{BST97} that \(P = T \circ Q\), where
+\(Q = \sum_{S \subset \{1,2,3\}} (-1)^{3-|S|} q_S \circ p_S\) removes
+lower Künneth components and \(T = 1 + \tau + \tau^2\) averages over
+the cyclic \(3\)-cycle \(\tau\). Because \(\varphi \circ \sigma = \tau \circ \varphi\),
+the cycle \(\Xi_a\) is \(\tau\)-invariant, so \(T_* Q_* \Xi_a = 3 Q_* \Xi_a\)
+(and its projection to the \(2\)-dimensional \(S_3\)-standard complement
+\(H^1(\overline{E}_a)(1)^{\oplus 2}\) inside \(H^1(\overline{E}_a)^{\otimes 3}(2)\)
+vanishes identically). Moreover, \(\lambda_p(\Xi_a - Q_*\Xi_a) = 0\):
+for \(|S|=1\), \(p_S(\Xi_a) = 0\) by \([-1]_*\)-antisymmetry; for
+\(S = \{1,2\}\), pushing forward to the third factor yields \(0\); for
+\(S = \{1,3\}\), intersecting with \(\Gamma^{12}\) hits \(z = 0\) on
+\(C_a\), where \((x:y:0) \mapsto (-x:y:0)\) pairs points with opposite
+third-factor \(Y\)-coordinates (sum \(0\)); and for \(S = \{2,3\}\),
+intersecting with \(\Gamma^{12}\) hits \(x = 0\), where the third factor
+is the \(2\)-torsion point \((0,0)\), killed in \(E_a(\F_p)[5]\). Thus
+\(\lambda_p(A) = 3\lambda_p(\Xi_a)\).
+
+To evaluate \(\lambda_p(\Xi_a)\), recall~\cite{BST97} that
+\(\pi\colon C_a \to E_a^{\mathrm{raw}}\colon Y^2 = cX^3 + 2a(a-2)X^2 + cX\)
+is given by \(X_1 = y^2/z^2\) and
+\(Y_1 = (y/z)(2x^2 + ay^2 + az^2)/z^2\), and rescaling to \(E_a\) sends
+\((X,Y) \mapsto (cX, cY)\). Putting \(s = x^2/z^2\) and \(t = y^2/z^2\)
+turns \(C_a\) into the conic \(s^2 + t^2 + 1 + a(st + t + s) = 0\), with
+\[
+  X_1 = t, \qquad X_2 = \frac{1}{s}, \qquad X_3 = \frac{s}{t}.
+\]
+No point of \(C_a\) with \(xyz = 0\) satisfies \(\pi(\sigma(x)) = F(\pi(x))\):
+at \(z=0\), \(X_1 = \infty\) while \(X_2 = 0\); at \(x=0\),
+\(X_1 \neq 0,\infty\) while \(X_2 = \infty\); at \(y=0\),
+\(X_1 = 0\) while \(X_2 \neq 0\). Hence every intersection point has
+\(t \neq 0\) and \(1/s = t^p\), i.e., \(s = t^{-p}\). Substituting
+\(s = t^{-p}\) into the conic and clearing \(t^{2p}\) yields
+\eqref{eq:univariate-P}.
+
+For each root \(t\) of \(P(t)\), put \(u_1 = y/z\), \(u_2 = z/x\),
+\(u_3 = x/y\), so \(u_1 u_2 u_3 = 1\). The Frobenius condition
+\(Y_2 = Y_1^p\) reads
+\[
+  u_2\,\frac{2t + a + as}{s} = u_1^p (2s + at + a)^p.
+\]
+Multiplying by \(u_1\) and using \(u_1^{p+1} = (u_1^2)^{(p+1)/2} = t^{(p+1)/2}\)
+determines \(u_3 = (u_1 u_2)^{-1}\) rationally in \(t\), independent of
+the sign of \(u_1\). Substituting into
+\(Y_3 = u_3 (2 + as + at)/t\) and rescaling by \(c\) gives
+\eqref{eq:Y3-formula}. Both sign lifts of \((s,t)\) on \(C_a\) with
+\(Y_2 = Y_1^p\) map to the same point \((X_{\mathrm{std}}(t), Y_{\mathrm{std}}(t))\),
+and subtracting \([-1]_*\varphi(C_a)\) doubles the sum again, giving the
+factor \(4\).
+
+(3) Since \(\phi \circ F = F \circ \phi\) on \(E_{-3-a}\), the pullback
+\((\phi \times \phi)^*[\Gamma_{F,E_a}]\) equals
+\(\deg(\phi)\,[\Gamma_{F,E_{-3-a}}] = 4\,[\Gamma_{F,E_{-3-a}}]\) in
+\(H^2(E_{-3-a}^2, \F_5(1))\). The projection formula yields
+\(\lambda_p(\psi_* P_* \Xi_{-3-a}) = 4\,\phi(\lambda_p(P_* \Xi_{-3-a}))\).
+\end{proof}
+
+\subsection{Measured mod-5 detector matrices}\label{subsec:detector-rows}
+
+Table~\ref{tab:detector-rows} records the values of
+\((\Lambda_p(\cl(A)), \Lambda_p(\cl(B))) \in \F_5^2\) (up to the common
+nonzero scalar \(3 \cdot 4 \equiv 2 \pmod 5\) and a fixed choice of
+generator \(G \in E_a(\F_p)[5]\)) computed by \texttt{detect\_bst.gp}.
+
+\begin{table}[ht]
+\centering
+\caption{Mod-\(5\) Frobenius-graph detector rows for \((A, B)\) on the
+three BST curves. At every listed prime, \(P(t)\) is squarefree and
+every intersection is transverse away from \(xyz=0\).}
+\label{tab:detector-rows}
+\begin{tabular}{@{}llll@{}}
+\toprule
+BST \(t\) (\(N\)) & Eligible primes \(p\) & Mod-\(5\) rows \((\Lambda_p(A), \Lambda_p(B))\) & \(\det(p_1, p_2) \bmod 5\) \\
+\midrule
+\(5/2\) (\(39\))   & \(37,\ 83,\ 113,\ 197\) & \([2,1],\ [2,0],\ [3,4],\ [3,0]\) & \(3\) \\
+\(4/3\) (\(312\))  & \(37,\ 113,\ 167,\ 347\) & \([4,2],\ [3,1],\ [1,3],\ [1,4]\) & \(3\) \\
+\(2\)   (\(2793\)) & \(13,\ 23,\ 47,\ 53\)   & \([0,2],\ [1,0],\ [3,1],\ [3,0]\) & \(3\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bst-selmer-basis}]
+(1) Combining Theorem~\ref{thm:uniform-descent}(2) with
+Proposition~\ref{prop:bst-upper} yields
+\(\dim_{\F_5}\Sel_5(T)/5 \le \dim_{\F_5} R_L(W) \le 2 + \dim_{\F_5}\Cl(M)[5]^{(\theta)}\)
+unconditionally. By Proposition~\ref{prop:graph-detector} and
+Table~\ref{tab:detector-rows}, the first two primes for each curve give
+a \(2\times 2\) matrix of determinant \(3 \not\equiv 0 \pmod 5\), so
+\(\cl(A)\) and \(\cl(B)\) are linearly independent in \(\Sel_5(T)/5\).
+Because \(\Sel_5(T)\) is torsion-free, they generate a saturated
+rank-\(2\) direct summand.
+
+(2) Under ERH for the Dedekind zeta function of \(M\), PARI's
+\texttt{bnfinit} gives \(\Cl(M) \cong \Z/2\Z\) in all three cases
+(Table~\ref{tab:bst-fields}), so \(\Cl(M)[5]^{(\theta)} = 0\).
+Hence \(2 \le \dim_{\F_5}\Sel_5(T)/5 \le \dim_{\F_5} R_L(W) \le 2\),
+forcing equality throughout. Nakayama's lemma implies
+\(\Sel_5(T) = \Z_5\,\cl(A) \oplus \Z_5\,\cl(B) \cong \Z_5^2\), so
+\(\dim_{\Q_5} H^1_f(\Q,V) = 2\). Finally,
+Theorem~\ref{thm:uniform-descent}(3) gives
+\(\dim_{\F_5}\Sel_f(\Q,V/T)[5] = \dim_{\F_5} R_L(W) = 2\), which equals
+the \(\Z_5\)-corank of the maximal divisible subgroup; therefore
+\(\Sha(\Sym^3 E)[5^\infty] = 0\).
+\end{proof}
+
+\section{Verification and reproducibility}\label{sec:verification}
+
+All computations are packaged in \texttt{verification/} and replayed in
+under \(30\) seconds on a single core via
+\texttt{bash verification/replay.sh} using PARI/GP~2.17.3~\cite{PARI}:
+\begin{enumerate}
+\item \texttt{verify\_bst.gp} (unconditional, no \texttt{bnfinit}):
+  reconstructs each minimal model \(E_a\), verifies \(a_5 = 2\),
+  irreducibility of \(\psi_5\), multiplicative reduction at \(3\) with
+  \(v_3(\Delta_{\min}) = 1\), all bad-prime Kodaira types and
+  \(v_p(j) \ge 0\), isomorphism of the reduced polynomial \(f_{24}\)
+  with the resultant defining \(M\), signature \((4,10)\), order-\(4\)
+  automorphism \(\sigma\), unique \((2,2)\) prime \(P \mid 5\),
+  integrality and norm \(\pm 1\) of the exported witnesses
+  \(u_k, z_k\) (\(k=2,3\)), the exact identity
+  \(\sigma(u_k) = u_k^k z_k^5\), and \(v_P(u_k^{24}-1) = 1\) (checked
+  both by valuation and by non-membership in \(P^3\)).
+\item \texttt{detect\_bst.gp} (unconditional): constructs the rational
+  degree-\(4\) isogeny \(\phi\colon E_{-3-a} \to E_a\) via
+  \texttt{ellisomat}, verifies \(5\)-eligibility of each prime \(p\),
+  checks squarefreeness of \(P(t)\), the conic equation,
+  \(X_2 = X_1^p\), curve membership of \((X_{\mathrm{std}}, Y_{\mathrm{std}})\),
+  \(\F_p\)-rationality of every Frobenius orbit sum, and the nonzero
+  determinants in Table~\ref{tab:detector-rows}.
+\item \texttt{erh\_class.gp} (ERH-conditional): runs \texttt{bnfinit(f, 1)}
+  on each of the three degree-\(24\) polynomials in
+  \texttt{witnesses.txt} and asserts \(\Cl(M) \cong \Z/2\Z\).
+\end{enumerate}
+
+\section{Open questions}\label{sec:open}
+
+Three concrete questions remain open. First, unconditional certification
+of \(\Cl(M)[5]^{(\theta)} = 0\) in degree \(24\) is out of reach for
+PARI's stock Minkowski-bound loop \texttt{bnfcertify} (whose prime bound
+exceeds \(10^{12}\)); a relative analytic class-number or
+Stickelberger-style certificate targeting the \(\theta\)-component alone
+would remove ERH from Theorem~\ref{thm:bst-selmer-basis}(2). Second,
+extending the \(5\)-adic Selmer basis to the remaining two good-at-\(5\)
+BST curves \(t = 5/9\) (\(N = 6384\)) and \(t = 1/8\) (\(N = 6216\))
+requires only a longer \texttt{bnfinit} computation on their larger
+discriminants, while \(t = 6\) (\(N = 105\)) requires a Steinberg-at-\(5\)
+variant of Lemma~\ref{lem:ordinary-row}. Third, matching the \(5\)-adic
+integral basis with a proof of \(L(\Sym^3 E, 2) = 0\) and exact
+leading-term equality remains open.
+
+\section*{AI assistance disclosure}
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begingroup
+\small
+\raggedright
+\bibliographystyle{alpha}
+\bibliography{refs}
+\endgroup
+
+\end{document}

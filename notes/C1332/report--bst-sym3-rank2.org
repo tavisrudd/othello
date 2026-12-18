@@ -63,7 +63,7 @@ for the two Buhler–Schoen–Top (BST) 1-cycles \(A = P_*\Xi_a\) and
    corresponding to the formal line, and \(u\in\mathcal O_{M_P}^\times\) is a
    local 5th power iff \(u^{24}\equiv 1\pmod{P^3}\).
 3. *Bad primes \(p\neq 5\) (Condition 2):*
-   - \(t=5/2\): \(p=3,13\) are both multiplicative with \(v_p(\Delta)=1\).
+   - \(t=5/2\) (Cremona 39a4, LMFDB 39.a4): \(p=3,13\) are both multiplicative with \(v_p(\Delta)=1\).
    - \(t=4/3\): \(p=3,13\) are multiplicative with \(v_p(\Delta)=1,4\); \(p=2\)
      has Kodaira type \(III^*\) and \(v_2(j)=2\ge 0\) (potential good reduction
      with even inertia order in \(\mathrm{SL}_2(\mathbf F_5)\), hence
