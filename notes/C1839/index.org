@@ -51,3 +51,8 @@ and grayscale, and no excluded material anywhere in the source.
 
 Blocked on three decisions in [[file:plan.org][the plan]]: the change of arithmetic
 question, the second windmill label and the plate count.
+
+Drafting runs in a fresh session from [[file:drafting-brief.org][the drafting brief]], which is
+self-contained and withholds the excluded material. Opus 5.5 is not
+reachable as a sub-agent from an Opus 5 session: the Agent tool offers
+no point version, so select the model in the fresh session.

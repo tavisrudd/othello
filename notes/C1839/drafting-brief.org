@@ -1,0 +1,218 @@
+#+title: C1839 | Drafting brief for the recast guide
+#+date: 2026-12-18
+
+* How to use this
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-936c692fb26d
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+Paste the "Brief" section below into a fresh session, or point that
+session at this file. It is self-contained on purpose: it names every
+file to read and withholds the excluded material by naming only its
+files and topics, never its content.
+
+Model note. The Agent tool here exposes only =sonnet=, =opus=, =haiku=
+and =fable=, with no point version, so =opus= resolves to the session's
+own Opus default. Opus 5.5 is not reachable as a sub-agent from an
+Opus 5 session; select it in a fresh session instead. Do not credit a
+named model without checking the run record.
+
+Draft to =notes/C1839/draft-plates.org=. Integration, rebuild and
+validation stay with this card and are listed at the end of
+[[file:plan.org][the plate plan]].
+
+* Brief
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-936bccbd2901
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+You are drafting prose and figures for a printable visual guide in
+Tavis Rudd's othello repository at =/home/tavis/src/othello=, on card
+C1839, main lane.
+
+** Read first, in this order, in full
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-936aecdaca3a
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+1. =CLAUDE.md= — the always-loaded rules layer. Follow it silently.
+2. =notes/C1839/plan.org= — your brief. The 14-plate table is
+   authoritative. Note the "Owner" column.
+3. =notes/main/visual-guide-sources/summary/two-hard-problems-one-fool/editorial-brief.org=
+   — read the "Revision · the search for structure" section at the
+   top; it supersedes the sections below it.
+4. =notes/visual-proof-design.md= — the White Atlas print standard.
+   Governs voice, drawing, layout, colour and panel labels.
+5. =papers/style-guide.md=.
+6. =notes/main/visual-guide-sources/summary/two-hard-problems-one-fool/guide.tex=
+   — read ONLY the preamble (macros and colours) and plates 01 to 08
+   and 10, as style exemplars.
+
+** Hard exclusion, no exceptions
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-936930f9d7a3
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+The section "What the fresh session must not receive" in =plan.org=
+lists material excluded from this guide. Do not read those files, do
+not search for those topics, and do not write about them. In
+particular do not open =notes/C1737/=, and do not read the current
+plates 09, 11 or 12 of =guide.tex=, nor the "One local calculation at
+71" panel on page 3. They are being removed. If you think you need
+something from there, stop and say so in your report instead.
+
+Nothing in the retained story needs it. The plates come from the cap
+game and from the Griffiths papers.
+
+** The task
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-9368797f06a5
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+Complete drafts for these plates only.
+
+- NEW: 01 base case of the game, 03 residual game is Node Kayles, 04
+  small boards suggest a law, 12 carry the cycle up the tower, 13
+  almost every curve, 14 the exceptions we cannot name.
+- REWORK, keeping the existing figures and rewriting the text: 09 the
+  field changes, 11 the rank prediction.
+
+Do not draft 02, 05, 06, 07, 08 or 10. They move unchanged.
+
+For each plate give the heading and the short all-caps running title,
+the one-sentence orientation, two panels each with a =\sub= heading,
+native TikZ figure and body prose, the right-edge panel argument label
+from the design guide's vocabulary table, and the centred closing
+line. Use the existing macros: =\plate{n}{RUNNING}{Heading}{Orientation}=,
+the =panel= and =fig= environments, =\sub=, =\gap=, =\takeaway=,
+=\dotat=, =\ringat=, =\crossat=, =\mono=, =\wiki=, and the colours
+ink, blue, red, gold, secondary and quiet. Figures must fit the 12 by
+5.4 bounding box of the =fig= environment.
+
+** Authorities for each plate
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-93676cc6b9fc
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+- 01. Node Kayles on a path is Dawson's chess, the octal game 0.137.
+  Guy and Smith 1956 for the periodicity.
+  =papers/dihedral-schreier-node-kayles/dihedral_schreier_node_kayles.tex=
+  has the sequence, its period 34 and the even zeros; read only the
+  passages on Dawson's chess. Schaefer 1978 for PSPACE-completeness on
+  arbitrary graphs. Recomputed in this card: the values disagree with
+  their period-34 shift at exactly five indices, 14, 16, 31, 34 and
+  51, with no shorter period, and the second player wins at 4, 8, 14,
+  20, 24, 28, 34 and then every 34. The point of the plate is that a
+  finite check became a proof because a theorem says the period must
+  persist. State the hardness claim as "no reason to expect a general
+  rule", never as "no rule exists": it concerns arbitrary graphs and
+  says nothing about cap positions.
+- 03. =notes/C1835/2026-12-17-report.org= and =notes/C1838/game.py=.
+  Once no empty line holds three legal points, the cap game is exactly
+  Node Kayles on the compatibility graph, where two legal points are
+  joined when both can still be played. The lines of three are the
+  whole extra difficulty. Exact example, verified in this card: at the
+  size-23 position with selected points 0, 24, 58, 77, 98, 237, 333,
+  410, 423, 496, in the chart where cell n means (n/23, n mod 23), the
+  legal points are 131, 171, 199, 212, 255, 269, 278, 304, 347, 389,
+  510. The player to move loses. Drop the collinear-triple rule and
+  keep only the pair graph, and the player to move now wins, with 278
+  the unique winning opener, because the partners of 278 are exactly
+  171 and 304, which are compatible with each other but collinear with
+  278.
+- 04. =notes/C1838/2026-12-18-report.org= and =results.jsonl=. Of
+  33,762 lexicographic rules on projectively invariant counts, every
+  one wins the whole empty game for the second player at sizes 5 and
+  7, 9,416 win at 11, 2,162 at 13 and none at 17. The second player
+  does win at 17 by an earlier computation, so the rules fail, not the
+  player. Keep the stated limits: these 17 features, at most three
+  terms, every tie required to win.
+- 09. =notes/C1297=, =C1299= and =C1300= reports. Keep both existing
+  figures exactly. New point: the same opening has opposite winners at
+  29 and 31, and what decides it is which lines happen to close,
+  visible in reducing 319, not the symmetry that found the
+  counterexample. Say that the pentad exists at 29 too, where the
+  second player wins, so it does not explain the winner.
+- 11. =papers/sym5-fano-selmer=. Keep both existing figures. This
+  plate is now the hinge. Dimension two is proved at 7; at 29 two
+  classes are independent and the upper bound needs an input we do not
+  have; so change the question, which is the same move the game made
+  when it searched for target positions instead of trying moves. Do
+  not describe any method for the upper bound.
+- 12. =papers/sym5-griffiths-tower= and =papers/sym5-griffiths-all-depth=,
+  READMEs and manuscripts.
+- 13. =papers/sym5-griffiths-density=. Build the reader's move around
+  the explicit criterion: good reduction at 23 with a_23 = ±3, or 47
+  with ±6, or 53 with ±12. A reader should be able to take a curve,
+  count points and decide. This is the best hands-on moment in the
+  arithmetic half; make the figure carry it.
+- 14. =papers/sym5-griffiths-exceptional= and
+  =papers/sym5-griffiths-level3=. The finite exceptional set is not
+  effective. Eight level-three curves have come down to three.
+
+** The story these plates serve
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-9366b1d93d7a
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+Structure is the only thing that makes either search possible, and it
+is also what keeps fooling us. The game half shows a pattern that
+looked universal on small boards and died at size 31, leaving no
+theorem and no way to decide the next board. The arithmetic half shows
+a pattern that survived, reaching every depth of the tower, almost all
+curves and all but finitely many j-invariants, yet whose exceptional
+set cannot be listed. Both searches end unable to decide the next
+case: one for want of a theorem, the other for want of effectivity.
+Plate 14 should land that without stating it as a slogan.
+
+Tone: wry at the start, real doubt by the end. The fool is sometimes
+right, since both the proof at 7 and the counterexample at 31 came
+from looking for structure. Do not write self-deprecation, and do not
+suggest the arithmetic lacks structure; the conjecture predicts a deep
+one.
+
+** Rules of engagement
+:PROPERTIES:
+:ID: org:01a28a5e-dd1d-72ca-955a-93652874f247
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+- Write to =notes/C1839/draft-plates.org=, in Org. Do not edit
+  =guide.tex=, =verify.py=, =collection.py= or anything under
+  =papers/=. Integration is not yours.
+- Do not run the build, do not render anything, do not change card
+  state with =c set=, and do not use =git restore=, =reset=,
+  =checkout= or =push=.
+- Commit only =notes/C1839/draft-plates.org=, by explicit pathspec,
+  when it is complete.
+- Obey the command-output hygiene section of =CLAUDE.md=: every =rg=
+  or =grep= needs a narrow path, a selective pattern and an output
+  bound. Do not dump manuscripts into context; read the abstract, the
+  introduction and the specific section you need.
+- Every number you print must come from a file you read or from the
+  figures given above. Do not estimate, and do not carry a count
+  across fields without checking it. Where a claim is imported rather
+  than proved on the plate, label the panel accordingly and say what
+  it rests on.
+- Three scope decisions are still open with Tavis: the change of
+  arithmetic question, the second windmill label and the plate count.
+  Draft on the assumption that the plan is approved, but flag anything
+  that would change if it is not, rather than resolving it yourself.
+
+** Report back
+:PROPERTIES:
+:ID: org:01a28a5e-dd1c-7127-9504-722b833a6268
+:ADDED: [2026-12-18 Fri 11:16]
+:END:
+
+The file you wrote, which plates are complete, any number you could
+not verify and where you expected to find it, any place the story
+still reads as two halves rather than one argument, and any plate
+where the figure does not yet let the reader do the decisive work.
