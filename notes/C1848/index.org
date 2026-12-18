@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1848
 :LANE:     conference-networks
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked to card up a dynamics implications review from C1843, starting from our papers that cite Strogatz
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b38-0b58-7534-970c-48c3c9a21173
 :ADDED: [2026-12-18 Fri 15:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 15:43]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
 #+title: C1848 — Dynamics implications of the skewness and Fisher volume findings
 #+date: 2026-12-18

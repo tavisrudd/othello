@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1849
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for the next two highest-EV cards, preferring Strogatz or O'Keeffe topics; follows kuramoto-split-square-barrier and C1848 lead 4
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b53-514a-7583-bd93-725a0b1f7aa6
+:ADDED: [2026-12-18 Fri 15:43]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 15:43]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1849 — Noise-driven escape in O'Keeffe's split square: transition times across the degenerate barrier
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b53-514a-7583-bd93-7259120ec58b
+:ADDED: [2026-12-18 Fri 15:43]
+:END:
+
+Noise-driven escape in O'Keeffe's split square: transition times across the degenerate barrier
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b53-514a-7583-bd93-725826c3a902
+:ADDED: [2026-12-18 Fri 15:43]
+:END:
+
+Private notes under =notes/C1849/= only. State the stochastic model, derive the escape time with constants where possible, mark proved, numerical and conjectural parts, and compare with the simulations of Townsend, Stillman and Strogatz.
+
+* TODO Noise-driven escape in O'Keeffe's split square: transition times across the degenerate barrier
+:PROPERTIES:
+:ID: org:01a28b53-514a-7583-bd93-7257e24faa65
+:ADDED: [2026-12-18 Fri 15:43]
+:END:
+
+Report in [[file:report.org][report.org]].
+
