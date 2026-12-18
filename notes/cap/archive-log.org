@@ -14,6 +14,7 @@
 - [2026-11-29 Sun 11:25] [[file:../C1300/index.org][C1300]] — Optimal empty-board finishes are 16 for the second player at 29 and 17 for the first at 31. Independent replays verify both bounds and a shared optimal line.
 - [2026-11-29 Sun 11:46] [[file:../C1301/index.org][C1301]] — Every legal seventh and eighth preserves the exact order-31 finish on move 17. The report gives the field formula and an order-61 permanent mirror strategy from a 16-point arc.
 - [2026-12-17 Thu 12:52] [[file:../C1823/index.org][C1823]] — Standalone twelve-plate PDF with 23-target opening replay, quintic example and original Quixote drawing. Verified and copied to Downloads.
+- [2026-12-17 Thu 19:33] [[file:../C1834/index.org][C1834]] — Proved parity completion bounds and sharp fixed-depth strategy orbit growth. Compared C1737 and Vojta, identified reply lifting as the next test.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cap

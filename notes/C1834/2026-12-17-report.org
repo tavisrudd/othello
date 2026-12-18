@@ -1,0 +1,277 @@
+#+title: What a uniform cap winner would buy us
+#+date: 2026-12-17
+
+* A consequence in finite geometry
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e709bda326bd
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+Fix a prime power q and normal play on PG(2,q). A complete arc is a
+maximal set with no three collinear. Call a position P if the next player
+loses under best play. The following statements hold field by field.
+An all-q classification would tell us where to apply each one.
+
+- Second wins. Every five-arc extends to an even complete arc. More
+  strongly, for each five-arc there is a sixth after which every legal
+  seventh has an even complete extension.
+- First wins. Through every frame there is a pentad after which every
+  legal sixth has an odd complete extension. The pentad itself has an
+  odd complete extension even if no sixth exists.
+
+Indeed any ordered noncollinear triple can be made the coordinate
+points. The fourth point has all entries nonzero, so diagonal scaling
+normalizes it to (1,1,1). Shorter legal openings extend to frames.
+Thus each of the first four plies has one child type up to projectivity,
+and every frame has the empty outcome. From a P frame every fifth
+leaves a winning move to a P six. From a winning frame choose a P
+pentad. From either P prefix the responder can force termination after
+an even number of further moves, whatever the opponent's first choice.
+This proves the assertions, including the vacuous small menus.
+
+Equivalently one can play by appending nonproportional nonzero columns
+to a three-row matrix, keeping every triple independent. After a frame
+this is extension of a dimension-three MDS code by one coordinate at
+a time. Indeed a nonzero row combination vanishes on at most two
+columns and some combination vanishes on two. At termination no
+further projective column works. This gives a parity-constrained
+completion result, with no claim of minimum length. The
+[[file:../C1300/report--optimal-finish.org][deadline analysis at 29 and 31]] needs additional strategy information.
+
+* How many completions, even after fixing the opponent's move?
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e708067476be
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+Fix any P arc B of size b≥4. Put N=q²+q+1 and
+  m(s)=N−s−binom(s,2)(q−1).
+For r≥1 with m(b+2i)>0 for 0≤i<r put
+  H=∏_{i=0}^{r−1} m(b+2i).
+Write (a)_j for a falling factorial. If D bounds the final size under
+a winning response strategy, at least
+  H / (D−b)_r
+distinct complete arcs of parity b contain B. Always take D=q+2 if
+nothing sharper is known, by counting lines through a selected point.
+For any prescribed legal first move x, at least
+  ∏_{i=1}^{r−1} m(b+2i) / (D−b−1)_{r−1}
+such arcs contain B and x.
+
+Proof. The secants each exclude at most q−1 unselected points.
+Fix deterministic winning responses. Each history through i rounds
+therefore branches at least m(b+2i) ways and every branch has a reply.
+Continue each r-round history to a complete arc by the same strategy.
+Inside a fixed endpoint the ordered opponent choices determine the
+history, giving the stated multiplicity bound. Fixing x removes the
+first factor from both counts. The argument counts sets of points,
+without counting different orders of the same set as different arcs.
+
+For b fixed take r=floor((√q−b)/2). At s≤√q the bound is ≥q²/2.
+Each denominator factor is ≤q. Even with x fixed there are at least
+(q/2)^(r−1) completions. A projectivity is determined by the image of
+an ordered frame. In a class of arcs of size ≤D, at most (D)_4 images
+contain a given frame, by specifying its ordered preimage. Dividing by
+(D)_4 still leaves exp(Ω(√q log q)) projectively inequivalent completions.
+This holds for every five-arc in second-win fields by taking B to be
+the frame and x the fifth, and for every legal sixth of the selected
+pentad in first-win fields. The asymptotic is along any unbounded
+sequence in the indicated case. It does not prove both cases infinite.
+
+The quantifiers matter. A completion chosen after seeing x may depend
+on all future moves. A strategy must commit to its reply before seeing
+the next one. Coverage alone does not justify that exchange. For example,
+take a hereditary game on a four-set F and two more points u,v.
+The maximal faces are F, {u,v}, and every {u,a,b} with a,b distinct
+in F. Every point lies in an even maximal face. Open at a in F.
+After b in F play u, and after u play b. Both terminate on move three.
+This separates the logical conditions in general avoidance games.
+It is not a counterexample inside projective planes.
+
+* Which proof tools survive the change of problem?
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e7073de60651
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+** Bloch–Kato and the cost of a replacement
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e7061f8932a9
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+Use the [[file:../C1737/pentads.org][C1737 pentad calculation]] over F₂₉. At the indicated order-five
+primes the six pentads give six distinct directions in the invariant
+plane. For three columns a,b,c from distinct pentads, the coefficients
+det(b,c), det(c,a), det(a,b) cancel the projection and none vanishes.
+Thus one can replace a prescribed contribution along a by a combination
+along b,c locally. If b alone also hits a private nonzero outside row,
+that row forces its coefficient to zero. Even the unique local circuit
+then fails. A private row here means private across all available inputs.
+
+There is an exact way to ask for a replacement before joining blocks.
+Partition the inputs into blocks. Within one block let I be rows unique
+to this block, B the remaining outside rows (zero-pad missing rows),
+and L the five retained coordinates in the [[file:../C1737/strict.org][strict calculation]].
+Keep the subspace
+  T = { (Bz,Lz) | Iz=0 }
+with one lift for each basis vector. A direction to be prescribed can
+be moved from I to B. Two blocks are interchangeable in every external
+linear test if their T agree. For the forward implication lift the same
+pair in the replacement. Conversely a test prescribing a pair in the
+difference separates unequal summaries. For a full collection add the
+subspaces and intersect with {0} × F₂₉⁵. Projection onto the last five
+coordinates gives exactly the attainable labels, since each private
+condition is internal and the shared contributions must sum to zero.
+
+One practical admission test follows. With old matrices A,L and one
+new column (a,l), there is no new label if a lies outside im A.
+Otherwise solve Az=a. The gain is exactly one dimension iff
+  l−Lz ∉ L ker A.
+Subtract the old lift from the new input. Changing lifts changes the
+difference only by an old label. Test batches jointly when several new
+columns can cancel a new row. On one shared row two columns (1,u)
+and (1,v) with u≠v already show why rejecting both individually loses
+a witness. With at most two endpoints compare with C1737's cheaper
+tree potentials, which already handle inconsistent cycles.
+
+This is linear elimination on the given inputs. It gains no rank by
+reordering them. Under C1737's pairing hypotheses dim S=5−ℓ+h and
+ℓ≤3. Three independent genuine relations are needed for ℓ=3 and
+a separate ordinary quotient argument for h=0. The cap winner supplies
+neither. The useful search question is which realizable batches have
+a dependency modulo the old outside span with a new retained label.
+No arithmetic input or upper bound is asserted here.
+
+** Vojta and a common witness to failure
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e70546b5aac5
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+The [[file:../recent-advances-in-math.org::#tensor-proof-search][briefing §2.9.4]] describes a proposed termination argument. This
+comparison uses its account, without adjudicating the manuscript.
+For a fixed irreducible variety, finitely many proposed proper closed
+exceptional sets have proper union, and finitely many height constants
+have a maximum. A point defeating the enlarged proposal defeats each
+smaller one. The briefing separates compactness from the arithmetic
+step excluding the resulting point and from soundness.
+
+The cap analogue works for local rules with a common continuation
+condition. Fix a class of demands (field, position, opposing move)
+and let each rule cover the demands on which it gives a verifiably
+legal reply satisfying that condition. Finite lists combine by taking
+the first verified success. If no finite list covers, each finite
+collection of failure conditions has a common demand. Provided every
+individual field is covered by some finite list, these demands escape
+any prescribed finite set of orders, by adding their lists. For a
+first-order encoding of the class and checks, compactness then gives
+a model with one demand missing every standard rule. For variable
+length positions the encoding must include histories or an equivalent
+sort. A single fixed tuple of field elements cannot simply be assumed
+to encode arbitrary arcs.
+
+What would force termination? Prove that every demand in every such
+model admits a standard rule. Compactness gives a finite cover. To
+stop an actual enumeration of proofs one must also have an effective
+proof system and a derivable cover and continuation argument. A
+semantic winner bit per field gives none of this. In particular local
+rules verified against different incompatible future promises cannot
+be freely spliced. The reverse lesson for Vojta is a test of exactly
+where finite proposals combine. The missing arithmetic contradiction
+does not follow from the finite game.
+
+* Closeout · ej + tt
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e70467ce1f11
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+At [[file:../C1298/report--empty-plane.org][29]] take the frame and deadline 16. At [[file:../C80/report--unrestricted-counterexample.org][31]] take the regular pentad
+and deadline 17, using [[file:../C1300/report--optimal-finish.org][the forced finishes]]. There are respectively
+702 and 703 choices for the next move and at most twelve new points
+in each final set. Both give at least 59 distinct complete extensions
+of the respective prefix, before quotienting. This uses only the upper
+deadlines. Some branches may finish early.
+
+** Is the cost of listing projective types sharp?
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e703eee242ca
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+Stop the same count immediately after r responses. Put s=b+2r.
+For any fixed deterministic winning strategy the number K of distinct
+PGL(3,q) classes it reaches there satisfies
+  H / ((2r)_r (s)_4) ≤ K ≤ N^r.
+Indeed each s-set has only 2r new points and an ordered frame in B
+can have at most (s)_4 ordered preimages in a representative.
+Conversely an ordered string of r opponent moves determines the
+position. For fixed b,r and large q this gives exactly Θ(q^(2r))
+in order of growth. Even the minimum over winning strategies has
+that exponent. For r growing as above the denominator costs at most
+(√q)^r q², giving K ≥ (q^(3/2)/2)^r / q². This counts actual positions
+in a strategy, not nodes a symbolic proof must write out.
+
+For a check, at b=5,r=1 a representative seven-set has at most
+(7)_4=840 frame images and each image accounts for two moves.
+[[file:../C80/report--field-invariants.org][C80]] improves that constant by using the full pentad stabilizer.
+The gain here is the matching exponent at every fixed depth.
+Any fixed finite collection of d-field-parameter families producing
+one projective type per tuple misses this target once 2r>d and q is
+large. A rule taking the whole history as input escapes this bound.
+
+** Recommended lemma · preserve winning replies under a change of position
+:PROPERTIES:
+:ID: org:01a286fe-9da9-77a8-a588-e702798e0eee
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+Look for a verifiable relation R(S,T) on equal-size arcs, with T a
+position whose responses are known. Require that each legal x at S
+maps to a legal y at T and each certified answer z to y lifts to a
+legal w after x with R(S+x+w,T+y+z). Then P at T transfers to S
+provided the certified answers constitute a winning strategy at T.
+Follow that strategy, recording the simulated history. If T stops,
+the forward condition forces S to stop. Every actual opposing move
+otherwise has a reply, and the finite board forces termination.
+There is no need for the mapping to be injective.
+
+The difficult lemma to seek is a geometric sufficient condition for
+this implication that groups many inequivalent positions and stays
+valid after repeated replacements. Identity and projectivity alone
+pay the full cost just proved. Test first on [[file:../C80/report--live-transport.org][the q=23 defects]]:
+the fixed carrier rule already fails, and the successful terminal
+guard leaves no positive overload. The [[file:../C80/report--conic-entry.org][separate live example]] concerns
+an inherited defect. Require a replacement for a newly born defect with
+positive overload still present and certify all next opposing moves.
+A single such example tests the idea without proving uniformity.
+
+This is the strongest common design question in the two comparisons.
+Which data can be forgotten while all admissible continuations still
+lift? Linear blocks have an exact answer. The arithmetic gain would
+come from finding realizable replacements cheaply. In the proof search
+comparison the common continuation condition makes finite unions safe.
+Neither comparison warrants pursuing the cap theorem as a prerequisite
+for the arithmetic work.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a286fe-9da8-7306-b0d6-1d387cfa395e
+:ADDED: [2026-12-17 Thu 19:32]
+:END:
+
+- Settled here. The quadratic one-round exponent persists multiplicatively
+  at every fixed depth. Frame preimages and opponent histories explain why.
+- Open. Can a geometric relation compress those states beyond projectivity?
+  The test above requires closure after a live replacement. The equal
+  chord counts at 11 and 31 in C80 already exclude that statistic alone.
+- Open in [[file:../C1737/index.org][C1737]]. Realizable new independent labels and control of h
+  need arithmetic evidence. The subspace identity supplies neither.
+- Open for the uniform search. No argument excludes a demand defeating
+  every standard rule for a proposed language. This is a gap in the
+  proposed cap analogy, independent of the status of Vojta's conjecture.
+
+All conclusions are deductions from the linked inputs or conditional
+tests. No new search, priority claim or independent arithmetic replay.
+The requested comparisons and their counting consequences belong here.
+No incidental discovery required a separate entry.

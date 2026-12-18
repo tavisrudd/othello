@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1834
 :LANE:     cap
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-17, following C80 and the C1737 pentad comparison. Use the recent advances briefing.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
 :ID: org:01a286f9-0fbb-7324-804b-5c3ba0af692b
 :ADDED: [2026-12-17 Thu 19:26]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 19:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+- Card state STARTED → DONE [2026-12-17 Thu 19:33]
+  Note: Proved parity completion bounds and sharp fixed-depth strategy orbit growth. Compared C1737 and Vojta, identified reply lifting as the next test.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
 :END:
 #+title: C1834 — What would an all-q projective cap game theorem imply, and which proof tools could transfer to Bloch–Kato or other conjectures?
 #+date: 2026-12-17
@@ -44,10 +53,17 @@ odd-only results, eventual results and all prime powers distinct.
 The comparison can proceed before an all-q proof exists. Leave the
 arithmetic cards and the survey unchanged.
 
-* TODO Identify a consequence of the winner rule and test two possible proof transfers
+[[file:2026-12-17-report.org][Comparison, completion bounds and recommended lemma]]
+
+* DONE Identify a consequence of the winner rule and test two possible proof transfers
 :PROPERTIES:
 :ID: org:01a286f9-0fbb-7324-804b-5c38cfa3f7b7
 :ADDED: [2026-12-17 Thu 19:26]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 19:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
 :END:
 
 1. Give the winner rule as a black box. Can it decide an independent
