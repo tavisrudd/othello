@@ -1,0 +1,410 @@
+Model: Claude Fable 5.2 (model ID claude-fable-5-2, as reported by the session's system prompt; no run ID is visible to me from inside the run, so identity is self-reported).
+
+#+TITLE: C1851 cold referee report: Exact Mean Absolute Skewness in Small Normal Samples
+#+DATE: 2026-12-18
+
+Cold read of =notes/C1851/draft/main.pdf= (source =main.tex=) and =notes/C1851/checks/=.
+Not opened: =notes/C1851/brief.org=, =notes/C1843/=, =notes/C1847/=, any other note on this result.
+Opened: repo =CLAUDE.md=, =papers/style-guide.md= (in full), the imported statements in
+=papers/skewness-distribution= and =papers/skewness-k3-five=, and the cited sources listed in
+the last section.
+
+* First impression
+
+The note proves two exact identities for the skewness \(G=m_3/m_2^{3/2}\) of normal samples:
+for five observations \(d(20\,\mathrm E|G|-9d)=80/(3\pi^2)\), where \(d\) is the density at zero,
+and for seven observations a quadratic relation among \(d\), \(\mathrm E|G|\) and
+\(\mathrm E|G|^3\). The mechanism is elementary and attractive: the density solves a
+skew-adjoint linear differential equation, so a quadratic expression in the density and its
+derivatives is piecewise constant, with explicit jumps at the two-valued-sample skewness values.
+It matters as a new kind of exact statement in a problem studied since Fisher, McKay and Geary,
+and it should be read by people who work on exact small-sample distributions and by people who
+like closed forms; its practical use is small.
+
+* Summary and contribution
+
+1. *Setting.* \(G\) is uniform-on-a-sphere data pushed through a cubic. The signed densities
+   \(M_j\) of the elementary symmetric functions satisfy a closed first-order system, imported
+   from =skewness-distribution= (Proposition 2.2 there). Eliminating \(M_4,\dots,M_n\) gives a
+   scalar equation \(Lf=0\) of order \(n-2\).
+2. *Mechanism.* For \(n=5,7\) the operator is skew-adjoint, so \(2fLf=Q(f)'\) with \(Q\) quadratic
+   in \(f,\dots,f^{(n-3)}\). \(Q(f)\) is constant between consecutive critical values
+   \(\pm t_k\). Lemma 3.1 gives the leading one-sided singular term \(K_k s^{\nu}\) at \(t_k\);
+   Lemma 3.2 shows that \(Q(f)\) jumps by \(Q\) of that term alone. This fixes \(Q(f)\) on the
+   central interval, hence a quadratic relation among \(d,f''(0),\dots\) at zero.
+3. *Absolute moments.* Pairing \(Lf=0\) with \(g^{2j}\mathbf 1_{g>0}\) converts the derivatives at
+   zero into \(d\) and odd absolute moments. Result: Theorem 1.1 (\(n=5\)), Theorem 1.3 (\(n=7\)).
+4. *Closed form.* With the Gamma value of \(d\) at \(n=5\) imported from =skewness-k3-five=
+   (Theorem 1.1 there), Corollary 1.2 gives \(\mathrm E|G|=0.495638\ldots\) in closed form.
+5. *Illustration.* A table against Pearson and normal fits; at \(n=7\) the first four moments
+   of \(G\) are exactly normal, yet \(d\) and \(\mathrm E|G|\) differ from the normal values.
+6. *Outlook.* A last section imports intersection numbers from =skewness-distribution= to
+   predict the sequence of values of the quadratic form for every odd \(n\).
+
+What is new relative to the two imported papers: neither contains an absolute-moment
+statement (I searched both sources for them), and =skewness-distribution= proves only the
+existence of a rational quadratic relation in jets for odd \(n\) (its Section 7). The constant,
+the elementary jump argument and the passage to \(\mathrm E|G|\) are new here, as the note says.
+
+* Significance and scope
+
+1. *Mathematical interest: real, modest.* The relation for five observations is a clean,
+   checkable identity with a transparent proof. The "piecewise constant quadratic first
+   integral with computable jumps" is the content worth publishing; it is a hands-on instance
+   of quadratic period relations that needs no cohomology.
+2. *Practical use: thin.* Nobody uses \(\mathrm E|G|\) as a statistic. The stated uses do not
+   carry much weight as written:
+   - "Checks on approximations": one or two numbers at \(n=5\) and \(n=7\). This is a fair use,
+     and the \(n=7\) example (four moments exactly normal, centre density off by 2.3 percent)
+     is the best argument in the paper, but it is a benchmark, not a tool.
+   - "Test simulation code": \(\mathrm E G^2=3/8\) is exact, rational, and already does this job.
+     The standard-error sentence adds nothing a reader could not compute.
+   - The \(n=7\) theorem gives no value, only a constraint among three numbers that are all
+     obtained numerically. Its use is as a consistency check on a numerical density.
+3. *Scope.* Two sample sizes. The method visibly extends (see major comment 5), and the paper
+   would be stronger if it said exactly how far its own elementary argument goes.
+4. *Separate publication.* Yes, as a short note, on three conditions: (a) it is made
+   self-contained for the two facts it imports from the unpublished =skewness-distribution=
+   (both are short, see major comment 4); (b) the prior art for the singular terms is credited
+   (major comment 2); (c) the practical claims are toned to what they are. The longer paper is
+   written for readers of monodromy and lattices and a statistician will not find this result
+   there. The note should not be sold as applied statistics; it is exact distribution theory of
+   the Fisher–Geary kind with a pleasant closed form.
+5. *Dependence risk.* The headline closed form (Corollary 1.2) rests on a long
+   arithmetic-geometric theorem in a Zenodo preprint. Theorem 1.1 itself does not. A journal
+   referee will separate the two; the paper should too (minor comment on Corollary 1.2).
+
+* Correctness
+
+Verdict: I found no error in any theorem, lemma, constant or table entry. Details of what was
+checked and how follow; the gaps are in justification and attribution, not in truth.
+
+** Checked by hand
+1. *System (5)* for all \(n\) and \(j\): \(n\Delta_Se_j=-(n-j+2)(n-j+1)e_{j-2}-j(j+n-3)e_j\) and
+   \(n\nabla_SG\cdot\nabla_Se_j=-3[(j+1)e_{j+1}+(n-j+1)e_{j-1}+jGe_j]\), from
+   \(\sum\partial_ie_j=(n-j+1)e_{j-1}\), \(\sum x_i\partial_ie_j=je_j\),
+   \(\sum x_i^2\partial_ie_j=e_1e_j-(j+1)e_{j+1}\). Sign and constants agree with (5).
+2. *Proposition 2.1*: the three displayed equations (7) and the two after it, line by line.
+3. *Elimination uses no division*: each step differentiates or multiplies by a polynomial, so
+   \(Lf=0\) holds as distributions on \(\mathbb R\) as claimed (also true of the program's
+   recursion, which tracks \(M_j^{(j-3)}\)).
+4. *(8), (9)*, the value \(Lg^2=616g^3-476g\), the boundary term \(-36d\), and (14), (15).
+5. *Morse data*: critical equations, Hessian eigenvalues \(\pm3/\sqrt{k(n-k)}\) in the \(x\)
+   coordinates, block dimensions \(k-1\) and \(n-k-1\), hence \(c_k\) on the unit sphere.
+6. *Lemma 3.1 constant*: \(b(0,0)=\pi^q/(\Gamma(q)c\,\mathrm{vol})\), ball integral
+   \(\pi^{a/2}\Gamma(q)/\Gamma(a/2+q)\), exponent \(q-1+a/2=\nu\), both parity cases and the
+   \(q=0\) case. The sign of \(\psi(0)\) is \((-1)^q\) (not stated in the note; not needed).
+7. *Lemma 3.2*: indicial polynomial \(\lambda(\lambda-1)\cdots(\lambda-r+2)(\lambda-\nu)\); no
+   logarithms because the equation at order \(s^{m-r+1}\) is the first one that involves
+   \(c_m\) and its coefficient is nonzero for \(m\ge r-1\); vanishing of the cross term.
+8. *\(Q(h)\) coefficients* \(-1/4\) (\(n=5\)) and \(9/16\) (\(n=7\)); all \(K_k^2\) and \(A'(t_k)\)
+   at \(n=5\) and \(K_1^2\) at \(n=7\); the jump bookkeeping and signs on each interval.
+9. *Eliminations*: (14)+(15) to (1); (18)+(19) to (21); (20) to the bracket; factor \(2025/4\).
+10. *Formula (22)* from the two stated pairings, by binomial summation; values \(10,-10\) and
+    \(14,-28,42\); nonvanishing for \(1\le j\le n-2\).
+11. *Moments*: \(\mathrm EG^2=3/8\) at \(n=5,7\); \(\mathrm EG^4=27/64\) at \(n=7\); kurtosis
+    \(18/7\) at \(n=5\), giving the Pearson curve \((1-\tfrac29g^2)^{9/2}\) on \(|g|\le3/\sqrt2\).
+
+** Checked by my own programs
+Both are independent of =exact.py= and =numeric.py= and take the displays from the PDF.
+
+1. =checks/cold_derive.py= (sympy; replay
+   =uv run --no-project --with sympy python -I cold_derive.py=). Re-derives the scalar equation
+   from (5) with a separately written elimination: equals \(-\tfrac5{144}\) times (6) at \(n=5\)
+   and \(-\tfrac7{5760}\) times (16) at \(n=7\). Confirms skew-adjointness, that (8) and (17) are
+   first integrals, the coefficient \(9/16\), all \(K_k^2\), \(A'(t_k)\), the values
+   \(-q,-3q,-5q\), relations (19) and (20) (tested by exact integration on two smooth even
+   test functions, ratio exactly one), the eliminations to (1) and (3), and (22) for
+   \(n\le13\) from the stated pairings.
+2. =checks/cold_numeric.py= (mpmath, sixty digits; replay
+   =uv run --no-project --with mpmath --with numpy python -I cold_numeric.py [--mc]=).
+   This is my independent route to both main relations. It does not use \(Q\) at all. It
+   rebuilds the density from the differential equation by Frobenius series glued at interior
+   points, with the single input \(f\sim K_1(t_1-g)^\nu\), then integrates termwise.
+   Results:
+   | quantity                                        | \(n=5\)                  | \(n=7\)                  |
+   |-------------------------------------------------+--------------------------+--------------------------|
+   | total mass minus one                            | \(6\cdot10^{-61}\)       | \(7\cdot10^{-60}\)       |
+   | \(\mathrm EG^2-3/8\)                            | \(1\cdot10^{-61}\)       | \(8\cdot10^{-62}\)       |
+   | \(\mathrm EG^4\) minus classical value          | \(2\cdot10^{-61}\)       | \(4\cdot10^{-61}\)       |
+   | half-integer coefficient at \(t_2\), computed   | \(-0.594116576733849\)   | \(+0.443644305061419\)   |
+   | the same from Lemma 3.1, \(\pm K_2\)            | \(-0.594116576733849\)   | \(+0.443644305061419\)   |
+   | half-integer coefficient on smooth side, \(t_3\) |                          | \(1\cdot10^{-58}\)       |
+   | inner coefficient at \(t_3\) from \(f'(0)=0\)   |                          | \(-0.928667438136944\)   |
+   | \(K_3\) from Lemma 3.1                          |                          | \(0.928667438136944\)    |
+   | \(f'''(0)\) (not imposed)                       |                          | \(5\cdot10^{-58}\)       |
+   | \(d\)                                           | \(0.606115196364620\)    | \(0.667004083849070\)    |
+   | \(d\) minus Gamma value                         | \(2\cdot10^{-61}\)       |                          |
+   | \(\mathrm E\lvert G\rvert\)                     | \(0.495638366095761\)    | \(0.485609835558517\)    |
+   | \(\mathrm E\lvert G\rvert^3\)                   | \(0.347570966221520\)    | \(0.368568846248263\)    |
+   | \(f''(0)\)                                      | \(+0.036937267135108\)   | \(-1.414642469579661\)   |
+   | residual of the main relation                   | \(3\cdot10^{-60}\)       | relative \(3\cdot10^{-58}\) |
+   | residual of \(154\mathrm E\lvert G\rvert^3=119\mathrm E\lvert G\rvert-9d\) | \(1\cdot10^{-59}\) |          |
+   So the operators, the constants \(K_1,K_2,K_3\) (the ratios \(K_k/K_1\) are computed from the
+   equation, not assumed), the one-sidedness, both theorems, the corollary and the Gamma value
+   of \(d\) are all confirmed to working precision.
+3. Monte Carlo (=--mc=, two hundred million samples per \(n\), no differential equation):
+   \(n=5\): \(\mathrm E|G|=0.495635\pm0.000025\), \(\mathrm E|G|^3=0.347589\pm0.000042\), density
+   near zero \(0.60583\pm0.00039\); \(n=7\): \(0.485614\pm0.000026\), \(0.368555\pm0.000055\),
+   \(0.66663\pm0.00041\). All within one standard error of the table.
+4. Table 1: all eighteen entries reproduced (exact rows from item 2, Pearson and normal rows
+   from closed forms and by direct quadrature). Standard errors \(0.35964\), \(0.37307\);
+   adjusted means \(0.738854\), \(0.629422\); "0.6 percent" and "2.3 percent" are right.
+5. Authors' bundle: =SHA256SUMS= verifies; =exact.py --check exact.json= prints =match=;
+   =numeric.py= runs and shows \(d\) agreeing to thirteen and \(\mathrm E|G|\) to eleven
+   digits with the quadrature from the four-observation density, as the note says.
+
+** Correctness issues (all are gaps in justification or statement, none changes a result)
+1. *Half-line integrations are not classical integrations by parts.* Near \(t_k\) the density
+   has a term \(s^\nu\), so \(f^{(r-1)}\sim s^{\nu-r+1}\) is not locally integrable
+   (\(f''\sim s^{-3/2}\) at \(n=5\), \(f''''\sim s^{-5/2}\) at \(n=7\)). "Integrate over the
+   half-line by parts" (Section 4, third moment; Section 5, before (19)) is therefore only
+   valid as the pairing of the distribution \(Lf\) with \(\varphi=g^{2j}\mathbf 1_{g>0}\):
+   \(0=\langle Lf,\varphi\rangle=-\langle f,L\varphi\rangle\), where \(L\varphi\) is
+   \(\mathbf 1_{g>0}L(g^{2j})\) plus delta terms at zero, and \(f\) is smooth at zero. The
+   results are right (item 1 of my programs tests the formulas, item 2 tests them on the
+   actual density). For (15) there is an even simpler fix: the bracket
+   \(Af''+\tfrac12A'f'+Kf\) is continuous across \(t_2\), because the two \(s^{-1/2}\) terms
+   cancel exactly, so (15) is a classical integral. Say one or the other.
+2. *Sign of the bracket in Theorem 1.3* is supported only by non-rigorous numerics
+   (\(f''(0)=-1.4146\)). The note says "numerically", which is accurate; the sentence
+   "\(d\) and \(\mathrm E|G|\) determine \(\mathrm E|G|^3\)" is thus a numerical statement, not
+   a theorem. Keep it out of any theorem-like environment or prove \(f''(0)<0\).
+3. *Section 7 is a sketch, not a proof.* It needs (a) that the real interval solutions
+   correspond to \(\sum_{k\le j}V_k\) (Proposition 5.2 of =skewness-distribution=), (b) that the
+   pairings of the \(V_k\) are obtained by summing Proposition 5.3 over subsets (the display
+   after it, and Section 7 there for \(B(V_k,V_k)=2\binom nk\)), and (c) that \(B\) is a rational
+   form in the values at a regular point, regular at zero (Section 7 there). None of this is
+   said. The conclusion is correct as far as I can verify from those statements, and I
+   confirmed (22) against \(Q\) for \(n\le 11\) by an elementary route (major comment 5).
+4. *"Of order \(n-2\)" in the idea paragraph* is proved here for \(n=5,7\) only. The eliminated
+   equation always has order \(n-2\), but by Theorem 1.2 of =skewness-distribution= it is not
+   the least-order equation from \(n=9\) on (least order \(\lceil n/3\rceil+\lceil n/2\rceil-2\)),
+   and the note never shows skew-adjointness beyond \(n=7\). Write "for \(n=5\) and \(7\)".
+5. *Lemma 3.1 proof* leaves the partition of unity and the compact support of the extension
+   of \(b\) implicit. Routine, but the smoothness of the unrestricted integral uses both.
+
+* Exposition and organization
+
+Strengths: the theorems are on page one; the "Here is the idea" paragraph is the best
+paragraph in the paper and gives the whole proof in eight sentences; the \(n=5\) proof is
+short and every step can be followed with a pencil; the trust boundary for \(n=7\) is stated
+plainly.
+
+Top problems, in order:
+
+1. *The intended reader is lost in Section 3.* A statistician who knows densities and linear
+   differential equations will stop at "Morse lemma", at "averaging over the directions of
+   \(z\) leaves a smooth weight", and at "the same factor determines each later coefficient
+   ... no logarithms arise". These two lemmas are the proof. Lemma 3.1 needs a worked
+   smallest case before the general one (for \(n=5\), \(k=2\): one positive direction, two
+   negative, the density of \(c(w^2-|z|^2)\) is \(\int(\ldots)\,dw\) over \(|w|\ge\sqrt{s/c}\),
+   which is visibly "smooth minus \(\sqrt s\)"). Lemma 3.2 needs the recursion written out
+   once: the coefficient of \(s^{m-r+1}\) in \(L\sum c_ms^m\) is
+   \(A'(t)\,m(m-1)\cdots(m-r+2)(m-\nu)\,c_m\) plus earlier coefficients.
+2. *Section 7 is written for a different audience.* "Invariant symmetric form given by
+   intersection numbers" will mean nothing to the stated readers, and the section is not
+   needed for either theorem. See major comment 5 for an elementary replacement.
+3. *The paper never shows the density.* One figure of \(f\) for \(n=5\) with \(t_2,t_1\) marked
+   and the value of \(Q(f)\) written on each interval would transfer the mechanism faster
+   than any paragraph. It would also show the shallow local minimum at zero
+   (\(f''(0)=+0.0369\)), which the note does not mention.
+4. *Distributions are used without saying what the reader needs to know about them.* The
+   signed densities \(M_j\), "as distributions on the whole line", and the half-line pairings
+   all rely on one fact: the identities hold after integration against any smooth test
+   function. Say so once, in Section 2.
+5. *The practical paragraph of Section 6 oversells.* The simulation-test sentence and the
+   standard errors should go or shrink to a clause.
+
+What I would cut: the standard-error sentence; the sentence on Fresán, Sabbah and Yu down to
+a clause (the readers cannot use it; it is an attribution, keep it short); the intersection
+paragraph of Section 7; "Corollary 1.2" as a separate environment (fold into the theorem's
+sequel as a displayed consequence with its dependence stated). What I would add: the short
+proof of (5), a figure, the sign of \(\psi(0)\), and the elementary general-\(n\) statement.
+
+Style-guide points: abstract says "We prove" and answers the four diagnostic questions; title
+case is right; no process words in the source; the AI disclosure matches the standard text of
+=skewness-k3-five= word for word. Missing against the guide: the computation is not tied to
+a named artifact, entry point or archival location anywhere in the paper ("the same
+program"), and the trust statement does not say whether the claim is certificate-checked or
+a trusted execution.
+
+* Major comments
+
+1. *State the half-line step correctly* (correctness issue 1). Replace "integrate by parts over
+   the positive half-line" with the pairing against \(g^{2j}\mathbf 1_{g>0}\), display
+   \(L\varphi\) once with its delta terms, and note that \(f\) is smooth at zero. For (15)
+   alternatively remark that the bracket in (9) is continuous at \(t_2\).
+
+2. *Credit Mulholland for the singular terms.* The leading singular term of the density of
+   \(\sqrt{b_1}\) at each critical value is not new. Mulholland's 1970 Biometrika paper
+   ("On singularities of sampling distributions, in particular for ratios of quadratic forms",
+   57, 155–174) develops the theory for functions on a hypersphere, and his 1977 paper, which
+   the note cites only for its tables, is by its own summary built on "leading singular terms
+   of the density" from that method. The companion =skewness-distribution= cites the 1970
+   paper; this note does not. Lemma 3.1 should be presented as a self-contained proof of a
+   known type of result, with the 1970 paper cited and the constants \(K_k\) compared with
+   Mulholland's. I could not open either Biometrika paper in full (paywall), so I cannot say
+   whether his constants are printed in a form that matches (11); the author must check.
+   Lawford's preprint, already cited, attributes exactly this to Mulholland (1970, Sections 2–3).
+
+3. *Credit Fisher for the vanishing fourth cumulant at seven.* Section 6 presents "the first
+   four moments at \(n=7\) are exactly normal" as a consequence of Geary's formulas. Fisher
+   (1930, p. 22–23, in the paper already cited) prints \(\mu_2,\mu_4,\mu_6\) and
+   \(\kappa_4\propto(n-7)\) and remarks that \(\kappa_4\) changes sign at \(n=7\). Cite that
+   page for the observation. It also strengthens the paper: the example is classical, the
+   new information is what happens at the centre.
+
+4. *Make the note independent of unpublished sources where that is cheap.* Theorems 1.1 and
+   1.3 use only two facts from the working notes =skewness-distribution=: system (5) and the
+   Hessian at the critical points. Each has a proof of a few lines (I wrote both out in the
+   correctness section). Include them. Then the only external dependence is Corollary 1.2 on
+   the Gamma value of \(d\), which should be flagged in the statement ("by [11, Theorem 1.1]")
+   and can be supported by the remark that the value is confirmed numerically to many digits
+   by the differential equation (sixty in my run).
+
+5. *Replace Section 7 by what the paper's own method gives.* Two facts suffice to get (22) from
+   Lemma 3.2 with one line of binomial summation, with no intersection theory:
+   (a) the eliminated operator of order \(n-2\) is skew-adjoint with leading coefficient
+   proportional to \(\prod_k(g^2-t_k^2)\);
+   (b) \(K_k^2A'(t_k)=C_n(-1)^{k-1}\binom nk\) for a constant \(C_n\), so every one-sided value
+   \(Q(h_k)\) has the same sign and size proportional to \(\binom nk\).
+   I checked (a) at \(n=9,11\) (it holds, with second coefficient \(\tfrac r2A'\)) and (b) at
+   \(n=5,7,9,11\), in =checks/cold_general.py= (replay
+   =uv run --no-project --with sympy python -I cold_general.py=). Then the successive values are
+   proportional to \(\sum_{k\le j}(-1)^{k-1}\binom nk=1-(-1)^j\binom{n-1}j\). Fact (b) is an
+   explicit product identity and should be provable by hand for all odd \(n\). Fact (a) is the
+   real question; either prove it or state the range verified. Either way the section then
+   speaks the reader's language, and the reference to intersection numbers becomes one
+   sentence of context. Also say what the resulting relation looks like in general: one
+   quadratic relation among \(d\) and the odd absolute moments up to order \(n-4\), so the
+   information per unknown falls as \(n\) grows.
+
+6. *Be exact about what the results are good for.* Lead the motivation with the \(n=7\) example
+   and drop the simulation use. Say plainly that Theorem 1.3 is a constraint, not an
+   evaluation. Consider a title that does not promise exact values for "small samples" in
+   general; an exact value is obtained only for five observations.
+
+7. *Complete the evidence bundle and the trust statement.*
+   - =numeric.py= hard-codes the three \(n=7\) values and attributes them to a script outside
+     the folder, so the table's \(n=7\) row is not reproducible from the bundle. A Frobenius
+     solver should be in the bundle (=cold_numeric.py= can serve as an independent replay; it
+     reproduces all three values to the eighteen digits stored).
+   - No stored expected output for =numeric.py=, and its simulation results are not recorded.
+   - The paper should name the artifact and where it is archived, and say that (16), (17),
+     (19), (20) are trusted symbolic executions with an independent re-derivation.
+
+* Minor comments
+
+1. Title. "Exact ... in Small Normal Samples" promises more than \(n=5\) (value) and \(n=7\)
+   (relation).
+2. Section 1, first paragraph. "For odd \(n\ge5\) the density is smooth near zero": give the
+   reason (zero is a critical value only for even \(n\)).
+3. Theorem 1.1. Say here, not only after the proof, that all higher odd absolute moments then
+   follow rationally.
+4. Corollary 1.2. Depends on [11]; mark the dependence in the statement.
+5. Idea paragraph. "Of order \(n-2\), and \(L\) is skew-adjoint": restrict to the cases proved.
+   Mention that skew-adjointness needs odd order, hence odd \(n\).
+6. Earlier work, Fisher. His statistic is \(\gamma=k_3k_2^{-3/2}\); the recursion, the
+   three-observation density and the moments are in Sections 2–4; Section 5 concerns joint
+   moments with higher measures. "§§2–4" is the exact pointer for what is listed.
+7. Earlier work, Mulholland. By the journal's summary the singular-term approximation gives
+   the distribution function for \(4\le n\le12\) and Gram–Charlier expansions are used for
+   \(13\le n\le25\); the sentence credits the singular-term method with the whole range. The
+   paper also derives a moment recurrence from Geary's density recurrence.
+8. Earlier work. The list of seven sources in one paragraph has equal weight throughout; the
+   two that bear on this paper's method (Geary's singular points, Mulholland's singular terms)
+   should stand out, the rest can be one sentence.
+9. Section 2. Say that \(x\) lies on the sphere of radius \(\sqrt n\) while Section 3 uses the
+   unit sphere \(y=x/\sqrt n\); \(c_k\) and \(\mathrm{vol}(S^{n-2})\) refer to the latter.
+10. Proposition 2.1, proof. "A multiple of (6)": the multiple is \(-5/144\); harmless to state.
+11. After (9). Note that the coefficient \(\tfrac r2A'\) of \(D^{r-1}\) in (12) is forced by
+    skew-adjointness, so (12) is not an extra hypothesis.
+12. Section 3, range of \(k\). \(1\le k\le(n-1)/2\) here, but Section 7 uses \(t_k\) and \(F_j\) up
+    to \(n-2\).
+13. Lemma 3.1. State the sign: \(\psi(0)=(-1)^qK_k\) with \(2q\) the dimension of the even block.
+    Any reader who wants to plot or continue the density needs it; my numerics confirm
+    \(-K_2\) at \(n=5\) and \(+K_2,-K_3\) at \(n=7\).
+14. Lemma 3.1, proof. "Extend it smoothly to \(\rho<0\)": keep compact support. Mention the
+    cutoff that localizes near the critical point.
+15. Lemma 3.2, statement. "Suppose \(Lf=0\) off the points \(\pm t_k\)": \(f\) is the density;
+    say so, since Lemma 3.1 is invoked for it.
+16. Lemma 3.2, proof. A textbook pointer for Frobenius series at a regular singular point
+    would help the stated audience.
+17. Section 4, display for \(Q(h)\). Primes are derivatives in \(g\), while \(h\) is given in
+    \(s\); one clause avoids a sign slip by the reader (\(h'=\epsilon\,dh/ds\)).
+18. Section 4, third moment. "The only boundary term is \(-4A(0)d\)": write the identity it
+    belongs to; as it stands the sign convention must be guessed.
+19. After the proof of Theorem 1.1. Worth one sentence: by (15), \(f''(0)=0.0369>0\), so the
+    density for five observations has a local minimum at zero.
+20. Section 5. "The rest of the proof is by hand": (19) and (20) also come from the program
+    (or from a long hand computation). Say which.
+21. Section 5, remark after the proof. "\(d\) and \(\mathrm E|G|\) determine
+    \(\mathrm E|G|^3\)": numerical, see correctness issue 2.
+22. Section 6. "The classical formulas [4, (1.2)]": Fisher p. 22 is the first source for
+    \(\mu_2,\mu_4,\mu_6\) (I checked them there after converting \(\gamma\) to \(G\)). I could
+    not verify Geary's equation number.
+23. Section 6. "No approximation built from them alone can separate the two laws": true and
+    well put; attribute the coincidence (major comment 3).
+24. Section 6, last paragraph. "Eleven digits" is right for \(\mathrm E|G|\); \(d\) agrees to
+    thirteen.
+25. Section 7. "By [10, Proposition 5.3]": the pairings of the \(V_k\) are the sum of that
+    proposition over subsets; the nearest explicit statement is the display for
+    \((T_k-I)V_j\) that follows it, and \(B(V_k,V_k)=2\binom nk\) is stated in Section 7 there.
+    Also state that \(Q\) is a constant multiple of \(B\) (the constants are \(16/(9\pi^2)\) at
+    \(n=5\) and \(-2560/(27\pi^2)\) at \(n=7\)).
+26. Section 7, last paragraph. The closing question is good. "Two quantities remain free" is
+    exact.
+27. References. [10] is described as "working notes"; a journal will ask for a stable,
+    citable version of anything a proof imports. Check whether the two papers of Fresán,
+    Sabbah and Yu should now be cited in their journal versions.
+
+* Sources opened
+
+| Source                                   | How                         | Passage checked                                         | Finding                                              |
+|------------------------------------------+-----------------------------+---------------------------------------------------------+------------------------------------------------------|
+| =skewness-distribution= Prop. 2.2        | repo source and PDF         | statement and proof                                     | matches (5); number right                            |
+| =skewness-distribution= Lemma 2.1        | repo source                 | statement                                               | matches (10); number right                           |
+| =skewness-distribution= Sect. 5, Prop. 5.3 | repo source and PDF       | statement, following display                            | number right; gives subset pairings, see minor 25    |
+| =skewness-distribution= Sect. 7          | repo source                 | rational quadratic relation in jets for odd \(n\)       | fairly described                                     |
+| =skewness-k3-five= Thm. 1.1              | repo source                 | Gamma value of \(d\)                                    | matches (2); also confirmed numerically              |
+| Fisher 1930                              | cached scan, page images    | §2 recursion, §3 \(n=3\), §4 moments, p. 22–23          | fair; see major 3, minor 6                           |
+| Fresán–Sabbah–Yu, periods of connections | cached text (arXiv v4)      | Corollary 2.16 "Middle quadratic relations"             | number and description right                         |
+| Fresán–Sabbah–Yu, Bessel moments         | cached (title, scope only)  | none specific cited                                     | fair                                                 |
+| Nakagawa–Hashiguchi–Ono                  | cached text (arXiv v2)      | Section 4 is the skewness section                       | fair                                                 |
+| Lawford 2026                             | cached text (arXiv v1)      | Theorem 5: joint density at \(n=5\), elliptic integral  | fair                                                 |
+| Mulholland 1977                          | publisher page, summary only | summary                                                | broadly fair; see minor 7. Full text not available   |
+| Mulholland 1970 (not cited)              | publisher page, summary only | summary                                                | missing citation, major 2                            |
+| Geary 1947, (1.2), (2.14), (3.1)         | not available (paywall)     | none                                                    | equation numbers unverified; description corroborated second-hand by Lawford and by Nakagawa–Hashiguchi–Ono |
+| McKay 1933, (36), p. 207                 | not available               | none                                                    | unverified; description corroborated by Lawford      |
+| Nakagawa–Hashiguchi–Niki 2016            | not available (403)         | none                                                    | unverified beyond title                              |
+
+* Recommendation
+
+*Minor revision on correctness, moderate revision on presentation and attribution; then
+accept as a short note.* Every statement I could test is true, and the two theorems are
+confirmed three ways (hand, independent symbolic derivation, sixty-digit reconstruction of the
+density plus Monte Carlo). The revision must: fix the wording of the half-line step; credit
+Mulholland (1970, 1977) and Fisher's \(n=7\) remark; include the short proofs of the two
+imported elementary facts; rewrite Section 3 for the stated audience with a worked case and a
+figure; replace or trim Section 7; and state the practical value at its true size.
+
+Venues, in order of fit:
+1. /Statistics & Probability Letters/ or /Communications in Statistics – Theory and Methods/
+   (the 2016 recurrence paper cited here appeared in the latter). Right length, right readers,
+   realistic bar.
+2. /Biometrika/ (Miscellanea). The historical home of McKay, Geary and Mulholland, and the
+   \(n=7\) example would appeal, but the practical content is too slight for a confident
+   submission; try only after the general-\(n\) statement of major comment 5 is in.
+3. A special-functions or experimental-mathematics venue (/Ramanujan Journal/,
+   /Experimental Mathematics/, /Integral Transforms and Special Functions/) if the paper is
+   reframed around the closed form and the open question for seven observations. There the
+   statistical motivation matters less and the dependence on the K3 period paper is natural.
+
+Not a fit: an applied-statistics or computational journal; the note offers no procedure.
+
+On separate publication: worth publishing apart from =skewness-distribution=, because the
+argument is elementary and self-contained once the two imported facts are proved in place,
+and because its natural readers will not open the longer paper. It is a small result; its
+value is the mechanism and one clean closed form, and the paper should say so without
+borrowing weight from practice.
