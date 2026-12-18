@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1851
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for a sub to write a short note editorial brief and draft on C1847
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b72-09f0-755e-9d70-778b67febbe4
+:ADDED: [2026-12-18 Fri 16:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 16:17]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1851 — Mean absolute skewness note: editorial brief and first draft
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b72-09f0-755e-9d70-778a9e0160b9
+:ADDED: [2026-12-18 Fri 16:17]
+:END:
+
+Mean absolute skewness note: editorial brief and first draft
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b72-09f0-755e-9d70-7789b42b7886
+:ADDED: [2026-12-18 Fri 16:17]
+:END:
+
+Private files under =notes/C1851/= only, including the draft, until Tavis approves the brief. Sources: [[file:../C1847/odd.org][the odd sample size theorem]], [[file:../C1847/proof.org][the five-reading proof]], their referee reports and [[file:../C1847/literature.org][the audit]]. Accept when the draft builds cleanly and a cold read is reconciled.
+
+* TODO Mean absolute skewness note: editorial brief and first draft
+:PROPERTIES:
+:ID: org:01a28b72-09f0-755e-9d70-77884f1a84a1
+:ADDED: [2026-12-18 Fri 16:17]
+:END:
+
+Brief in =brief.org=, draft in =draft/=.
+
