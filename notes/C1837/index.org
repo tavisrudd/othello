@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1837
+:LANE:     cap
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued C1836 to geometric predictors and growth in q
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:ID: org:01a28729-35ed-76fd-9b2c-2d50d8c92ebf
+:ADDED: [2026-12-17 Thu 20:19]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 20:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+- Card state STARTED → DONE [2026-12-18 Fri 10:09]
+  Note: Exact signal/width tradeoff at order 23, all-q two-hole theorem, and policy-independent moving frames on all reachable P positions; replayed with Ergodis 0.3.0 and checked certificates
+  Agent: opus-5.5-medium
+  Session-ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:END:
+#+title: C1837 — Geometric predictors of priority reversals and response memory across field orders
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28729-35ed-76fd-9b2c-2d4ffda3d8fa
+:ADDED: [2026-12-17 Thu 20:19]
+:END:
+
+Follow [[file:../C1836/2026-12-17-report.org][the joint precedence obstruction]] on the same two roots.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28729-35ed-76fd-9b2c-2d4e9e3a82b6
+:ADDED: [2026-12-17 Thu 20:19]
+:END:
+
+Own notes/C1837/ and its card lifecycle. Certify geometric selector
+widths at order 23 and delimit every cross-field conclusion.
+
+* DONE Geometric predictors of priority reversals and response memory across field orders
+:PROPERTIES:
+:ID: org:01a28729-35ed-76fd-9b2c-2d4d713fa4d9
+:ADDED: [2026-12-17 Thu 20:19]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 10:09] \\
+  Agent: opus-5.5-medium
+  Session-ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:END:
+
+[[file:2026-12-17-report.org][Signal bounds, fixed coordinates and projective normalization]].
+[[file:policies.json][Six policies]] with [[file:features.py][bitset replay]] and [[file:frames.py][frame checks]].

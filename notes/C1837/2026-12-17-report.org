@@ -1,0 +1,376 @@
+#+title: What geometric information can select a shared reply?
+#+date: 2026-12-17
+
+* Result and model
+:PROPERTIES:
+:ID: org:01a28735-67eb-77dd-b51e-79a7e30eb61a
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+At the two [[file:../C1836/2026-12-17-report.org][C1836 parents]], one bit calculated from the sorted degrees
+of the compatibility graph gives an optimal three-entry reply list.
+Two bits suffice for two entries. Even the entire unlabelled residual
+game cannot reduce the maximum to one. A separate all-q calculation
+shows why the output coordinates matter.
+
+Fix point labels. Before each opposing move, the current position s
+selects one of k symbols. The signal is a deterministic function of
+the specified information at s, independent of the upcoming challenge.
+The table row indexed by symbol and opposing cell x lists up to w
+cells. Play the first still legal. Count symbols, not the work of
+calculating them or the total table size. No other state is passed
+between exchanges. A signal can depend on the current geometry even
+when it is just one bit. It need not be stored between moves.
+
+In the compatibility graph vertices are the legal cells. Two vertices
+are adjacent if they can be played together. Degrees therefore count
+how many replies remain after each possible challenge. The degree
+signal here is a fitted lookup on sorted degree sequences, with
+arbitrary extension off its certified domain.
+
+* Exact local tradeoff
+:PROPERTIES:
+:ID: org:01a28735-67eb-77dd-b51e-79a6d8d7d8d5
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+The q=23 parents are A={0,24,58,77,98,237,333,410} and
+B={0,24,58,77,237,410,423,496}, with the two axis points at infinity
+selected. Cell 23x+y represents (x,y). A move may repeat neither
+coordinate and may not complete a collinear triple. Last move wins.
+
+Minimum number of pre-move symbols for a shared table on A and B
+
+| Information available to the selector | Width 4 | Width 3 | Width 2 |
+|---------------------------------------+---------+---------+---------|
+| Number of legal cells                 |       2 |       3 |       6 |
+| Sorted degrees                        |       2 |       2 |       4 |
+| Unlabelled residual game              |       2 |       2 |       4 |
+| Full labelled position                |       2 |       2 |       3 |
+
+The entries hold also for unordered candidate sets where any legal
+member can be chosen with full position knowledge. C1836 gives the
+one-symbol minima of six ordered and five unordered. Unioning the
+rows over k symbols gives a one-symbol set of size at most kw.
+Thus one bit can never give width two even with arbitrary selection.
+The witnesses below and three further impossibility checks prove the
+rest. A clock bit alone needed width five in the ordered experiment.
+
+** What to measure
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a9aee8108b
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+For width four, use parity of the legal count. At width three, one
+count-only table groups reachable counts as {2,4,10,11,32},
+{3,6,7,8} and {5,9,33}. No partition into two groups works. Even allowing arbitrary
+replies from sets of size two, five count symbols are insufficient.
+Six suffice with first-legal lists.
+
+At width three the binary degree selector uses 35 signatures, 91
+rows and 192 stored replies. It visits 177 positions including leaves.
+The four-symbol degree selector of width two uses 34 signatures, 147
+rows and 219 entries. This quantifies the expense hidden by the word
+“bit”. All six policies, including the full-position control, are in
+[[file:policies.json][the witness tables]]. The count and degree lookups are local results.
+No extrapolation of the fitted tables to other fields is assumed.
+
+** Where forgetting labels fails
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a87ac0a84e
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+At B the challenges 114 and 212 force the replies 333 and 476
+respectively. Each successor has a four-vertex star as its entire
+compatibility graph. The leaves are {171,194,510} around 304 in the
+first, and {171,178,194} around 509 in the second. Neither admits
+a triple. Against 171 only the centre works. Identical abstract games
+therefore require different cell names. Width one is impossible even
+if every unlabelled game gets its own symbol. A rule that says “play
+the centre” solves both by using a labelled realization of the role.
+
+At width two, the three-symbol obstruction is stronger than a test of
+degree sequences. Let the selector see the entire labelled position
+except that every position with exactly two compatible legal points
+must use the same symbol. This relaxation is already impossible.
+These positions all have the same abstract game. The fourth symbol
+is necessary under this identification alone. Full labelled access
+with three symbols works. The result identifies a constraint on the
+signal. It does not assert that every successful full-position table
+uses only this one way to distinguish boards.
+
+* All orders · the cost of fixed point names
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a7f498e01e
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+Write N=q²+q+1. Use every projective image of one two-hole position.
+For odd q take H the conic parametrized by [1:t:t²] and [0:0:1].
+For even q include the nucleus [0:1:0]. Select H minus two points.
+For odd q≥7 or even q≥4 the only legal points are the two holes.
+Thus there is a single projective type and no ambiguity of response.
+
+Indeed the conic has no collinear triple by the Vandermonde determinant
+and the point at infinity. In odd characteristic the affine tangent
+at t has equation Z−2tY+t²X=0, and at infinity X=0. At most two
+tangents pass through an outside point, by the homogeneous quadratic
+in the parameter. Each remaining conic point belongs to a disjoint
+secant pair through that point (the second intersection is rational
+by the quadratic equation). There are at least (q−1)/2 pairs. In
+even characteristic no chord contains the nucleus, by injectivity of
+squaring. The enlarged arc has q+2 points, so every line through an
+arc point contains exactly one further arc point by counting directions.
+There are (q+2)/2 disjoint pairs through each outside point. In either
+range deleting two points leaves at least one blocking pair.
+
+** Exact tradeoff, including the signal timing
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a6773cbab0
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+Every pair of distinct points can be the two holes, by extending
+representatives of the points to bases. Fix a challenge x. Each of
+the other N−1 points is the unique answer somewhere. With no signal
+or with any projectively invariant signal the width is exactly N−1.
+All lists can be arbitrary orders containing all other points.
+If the signal can depend on the labelled position before the challenge,
+the following is exact for k available symbols. Put d=ceil((N−1)/k).
+The minimum width is d, except when kd=N−1 and d is odd, when it is d+1.
+
+Proof. Colour every unordered pair by a symbol used on one board with
+those holes. Conversely such an edge colouring of the complete graph
+gives a table by listing the neighbours of x of the indicated colour.
+Order is immaterial because there is only one legal answer. The
+objective is the largest degree in one colour. Summing degrees at
+one vertex gives d. In the divisible case equality requires every
+colour d-regular, impossible for odd d on the odd number N of points.
+For even d in the divisible case, label the points modulo N and group
+the (N−1)/2 undirected nonzero difference classes of degree two in
+batches of d/2. In all other cases, pair points of each fixed sum
+modulo N, skipping the unique repeated point. This partitions all
+edges into N matchings. Group them into k batches of at most ceil(N/k)
+matchings, exactly the required upper bound.
+
+Hence a constant width w requires log₂((N−1)/w) bits or more, and
+ceil(log₂ ceil(N/w)) bits suffice. This is about 2 log₂ q bits at
+fixed width. If the symbol can be chosen after seeing x, partition
+the N−1 possible answers separately at each x. Width d always works.
+With a supplied coordinate transport back to the original board,
+a single template answer per challenge suffices. That transport is
+additional input. For the pinned grid subgroup, independent affine
+changes on the two axes carry a given ordered pair of holes to every
+pair differing in both coordinates. With two other H points pinned
+at infinity, the invariant-signal width is exactly (q−1)².
+
+** Small fields for the invariant-signal width
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a56e1fb835
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+At q=2 any triangle has exactly one legal fourth point. At q=5 every
+five-arc has exactly one legal sixth. Its ten secants count 40 outside
+incidences, with 15 double points from disjoint chords and no triple
+point since six distinct endpoints would be needed. Thus 25 of 26
+outside points are blocked. No seven-arc exists at order five, since
+the direction count for seven would pair its points through any
+outside point, contradicting odd cardinality. At order two the upper
+bound is four by the same direction count. In both fields the designated
+holes still force each other, and every other challenge has a unique
+answer too. Invariant width is N−1. The edge-colouring formula above
+was for exactly two holes as the whole menu.
+
+At q=3 start from two selected points. After x there are four rays
+through x with three other points each. Two rays are blocked by the
+selected points. Their join deletes one point from each remaining ray.
+All such choices occur. Join the two desired deletions and intersect
+that line with the two blocked rays to obtain the selected points.
+A four-arc is complete since its six secants cover 6·2−3=9 outside
+points. Every legal reply wins. A row must have at least two entries
+on at least three rays, or two thin rays can be left with all their
+entries deleted. Six entries suffice and are necessary.
+
+* When arbitrarily long lists still fail
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a467b7b4fa
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+Fix a P position with challenge x admitting some bad legal answer.
+On all projective copies, even an unlimited table indexed by any
+invariant of the marked position and x fails under first-legal play.
+Fix x and move that bad answer to the first listed point other than x
+by a projectivity fixing x. The row cannot change. This argument
+applies to an invariant selector with fixed output labels. It does
+not prohibit a coordinate-dependent rule for ordering candidates.
+
+Suppose more specifically that y is the unique winning answer and
+two bad answers u,v form a frame with x,y. If r different priority
+orders can cover all copies, even with arbitrary advice choosing an
+order, then
+  q ≤ 2^(2^(r−1)).
+To see this, extend each partial order list to a permutation by
+appending missing points. Fix x on a conic and restrict the orders
+to the other q conic points. For every triple of those points, each
+designated member must come first in some order. Indeed any assignment
+of y,u,v to the triple is realized by an ordered frame projectivity
+fixing x (normalize the first three points to coordinates and scale
+the fourth to all ones). A winning list had to put y before both bad
+answers if present, and appending omissions preserves this.
+
+Sort by the first order. In each other order retain a monotone
+subsequence of at least the square root of the current length. The
+lengths of the longest increasing and decreasing subsequences ending
+at each element give distinct ordered pairs, proving the square-root
+bound. On three survivors the middle one would never come first.
+Thus q^(1/2^(r−1)) ≤ 2 as claimed. This is a bound on orders, not
+bits. Encoding r choices takes ceil(log₂ r) bits.
+
+At A the challenge 153 has unique winning reply 389. The legal bad
+answers 124 and 129 give the required frame. At q=23 this already
+forces at least four orders across projective copies, even with
+unlimited list lengths. Growth from this argument is conditional
+on the frame hypothesis recurring at larger q. No such assumption
+enters the two-hole theorem.
+
+* Closeout · ej + tt
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a3d70ef299
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+** Recovering a moving frame from the arc
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a296ef01e4
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+The preceding obstruction disappears on the actual order-23 family
+if we allow a geometric change of coordinates. Here is an explicit
+criterion for needing no remembered frame. It uses the selected arc
+before the current opposing move, recoverable by removing that move.
+
+For each secant e of an n-point arc, intersect e with each of the
+binom(n−2,2) secants on disjoint endpoints. Sort the multiplicities
+of the intersection points. Label each selected point by the sorted
+list of these signatures on its incident secants. Choose the first
+four labels in lexicographic order that each occur exactly once.
+The points form a projective frame. These labels use only equality
+of intersections and incidence, so their ordering commutes with
+projectivities. Map the ordered frame to the three coordinate points
+and [1:1:1]. Sort the normalized arc to obtain its class key.
+
+[[file:frames.py][Frame verification]] covers every nonterminal P position of even size
+reachable from A or B, 227 in all. Such a frame exists at 223 of them,
+in 217 projective classes. At the other four, with 2, 2, 4 and 7 legal
+points, every complete play has even length. The second player wins
+from there with any legal replies. The check uses no saved policy, so it
+applies to every winning policy on the two parents, whichever witness
+a solver returns.
+
+Take any such policy and fix one reference position per class among
+those it visits. At a projective copy, recompute the key, transport the
+challenge to the reference, apply its row and transport the reply back.
+Changing reference when branches meet is safe by induction on the
+remaining number of points, since each continuation stays in the union
+of certified orbits. At a position without a frame, play freely from
+then on. This wins on the entire union of projective images, with width
+two from the six-symbol count policy. While frames are used the reply
+commutes with projectivities. Neither the initial board nor a chosen
+transporter must be remembered.
+
+There is a cost. The normalization uses the selected configuration
+and a dictionary of reference positions. A key identifies much more
+than a one-bit signal. The narrow rows apply in the recovered chart.
+This does not evade the lower bounds in fixed coordinates.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a15d47aeeb
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+- Settled. One geometric bit reaches width three, improving the
+  clock-bit width five. The union bound proves optimality for any
+  one-bit selector. The simpler count parity reaches four.
+- Settled. To reach width two with just three signals one must split
+  even the single-edge residual games. A fourth signal allows a rule
+  depending only on compatibility degrees. Retaining all unlabelled
+  game structure cannot supply the missing point names.
+- Settled. A two-hole orbit can force quadratic width with no priority
+  conflict. Conversely, with a bad legal reply, adding arbitrarily
+  many invariant signals need not rescue any fixed-label order.
+  The order-23 frame test supplies a constructive way past that limit.
+- Settled. The frame result does not depend on the chosen policy. The
+  only exceptions are four positions where every reply wins.
+- Open. Does a small, field-independent prescription in the recovered
+  frame replace the growing class dictionary? The examples certify
+  only two starting orbits at order 23. The order lower bound from
+  the four-point witness is conditional at other orders. Neither
+  argument determines the winner on empty planes.
+
+The symmetry and signal tests answer the assigned question directly.
+No incidental discovery was identified for the lane log.
+
+* Replay and boundaries
+:PROPERTIES:
+:ID: org:01a28735-67ea-7651-9552-49a0f7eabeda
+:ADDED: [2026-12-17 Thu 20:32]
+:END:
+
+From the repository root with CPython 3.13.18 and assertions enabled.
+[[file:SHA256SUMS][Hashes]] and [[file:bytes.txt][byte counts]] pin the code, inputs and policies.
+The only solver is Ergodis 0.3.0, in [[file:tools.txt][the recorded build]].
+
+#+begin_src sh
+export ERGODIS="$HOME/src/ergodis/target/release/ergodis"
+sha256sum --quiet -c notes/C1837/SHA256SUMS
+python3 -B notes/C1837/features.py
+python3 -B notes/C1837/frames.py
+python3 -B notes/C1837/selector.py
+python3 -B notes/C1837/color.py --check
+#+end_src
+
+Use --write instead of --check to regenerate policies.json. No sampling.
+The solver version matters for exact witness selection. The lower bounds
+and the frame result do not depend on that selection. Positive policy
+and frame checks require only Python. The one-symbol and clock comparisons
+use the separately replayable [[file:../C1836/2026-12-17-report.org][C1836 evidence]].
+
+[[file:color.py][Synthesis]] uses the native Ergodis Boolean classification from C1836
+on all 1,903 states. The joint existential choice of features, rows
+and winning continuations is outside that fixed-rule calculation and
+the Evolve shortcut checker. [[file:sat.py][The Boolean solver layer]] calls ergodis smt
+and writes each width limit as a sequential counter. It chooses one
+colour per signal value and up to w slots per row. Require A and B. At every required position
+and every legal challenge the first legal slot must reach another
+required P position. Ordering colour names by first occurrence removes
+only permutations. Keep the visited feature values and used entries.
+
+For impossibility allow arbitrary choice from each candidate set.
+[[file:selector.py][The second encoding]] uses all states with no winner pruning.
+Select response edges after every possible challenge at every required
+state. Each edge requires its successor and its membership in the row
+under each active colour. Nonempty colour sets suffice since one can
+pick any active colour. Both encodings refute the two count budgets
+(k,w)=(2,3),(5,2) and the common two-point symbol budget (3,2).
+A two-point position with incompatible points is already winning for
+the mover, so its colour has no effect. Each run ends at a model or
+complete refutation. Ergodis accepts each answer only after checking its
+certificate. The lower bounds trust that checker and the stated
+encodings. There is no Lean proof. A confirmation by a second solver is
+left until publication.
+
+[[file:features.py][The policy replay]] compares all determinant menus to the C1835
+bitsets and plays all challenges with the saved rows, checking that
+no entry or signal is unused. It separately checks the forced stars
+and marked frame by recursive game value. The frame check decides P
+positions by its own recursion. The projective check computes
+intersections by cross products over the prime field and compares
+each recovered key with the result after the coordinate change
+[x:y:z] ↦ [z:x+z:y+x] and reversal of input order. Equivariance in
+general follows from the incidence proof above.

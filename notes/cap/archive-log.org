@@ -17,6 +17,7 @@
 - [2026-12-17 Thu 19:33] [[file:../C1834/index.org][C1834]] — Proved parity completion bounds and sharp fixed-depth strategy orbit growth. Compared C1737 and Vojta, identified reply lifting as the next test.
 - [2026-12-17 Thu 19:50] [[file:../C1835/index.org][C1835]] — Transfer across two inequivalent q=23 arcs, strict live birth on a fixed carrier, and a bounded test for unrestricted necessity. Independent replay covers 177 responses.
 - [2026-12-17 Thu 20:16] [[file:../C1836/index.org][C1836]] — One policy wins recursively from both q=23 parents. Exact first-legal widths six static and five alternating. All optimal clockless sets force a pair reversal.
+- [2026-12-18 Fri 10:09] [[file:../C1837/index.org][C1837]] — Exact signal/width tradeoff at order 23, all-q two-hole theorem, and policy-independent moving frames on all reachable P positions; replayed with Ergodis 0.3.0 and checked certificates
 * COMMENT meta
 :PROPERTIES:
 :LANE: cap

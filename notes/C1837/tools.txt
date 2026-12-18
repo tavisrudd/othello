@@ -1,0 +1,3 @@
+ergodis 0.3.0
+built from commit d62b4c9bf3940582ba593cc4b863a2b71268240a
+a222f66cb1eea9611553a3373ef8d1133ac79fa0f21e8bb4110b5fcea133d4a2  target/release/ergodis
