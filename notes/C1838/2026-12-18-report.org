@@ -1,0 +1,175 @@
+#+title: Can a short field-independent rule replace the strategy dictionary?
+#+date: 2026-12-18
+
+* Result
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55fda0815d66
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+Follows the open question of [[file:../C1837/2026-12-17-report.org][C1837]].
+
+A rule here ranks legal replies lexicographically by at most three of 17
+projectively invariant numbers computed from the position left to the
+opponent. It stores no positions and mentions no field order. A rule wins
+only if it wins for every way of breaking its ties.
+
+1. On the whole empty projective cap game, such rules exist at small
+   orders and stop. Of all 33,762 rules, every one wins for the second
+   player at orders 5 and 7, 9,416 win at order 11, 2,162 at order 13 and
+   none at order 17. The second player does win at order 17 by the lane's
+   earlier computation, so the rules fail there and not the player.
+2. At order 11 the greedy rule "leave the fewest legal cells" wins. Every
+   play then ends with exactly eight points.
+3. Rules fitted to the two order-23 parents of C1836 win almost always on
+   small random positions and almost never on larger ones. Those parents
+   were too easy to support a claim about other boards.
+
+So for this feature list the answer is no beyond small boards. Nothing
+here excludes other features, longer rules or chosen tie-breaks.
+
+* Model
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55fc39953639
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+Four points in general position form one projective orbit, so the game
+from a frame is the whole empty game. Both axis points at infinity are
+selected, with (0,0) and (1,1) for the empty game. Cells are affine, no
+two share a coordinate and no three are collinear. The last move wins.
+
+After a reply, join two legal cells if both can still be played. The
+features are: number of cells; pairs; playable triples; isolated cells;
+largest and smallest degree; number of odd and of even degrees; number of
+conflicting pairs; overload, the sum of max(0,k−2) over empty lines with k
+legal cells; the longest such line; and "unguarded", the number of
+opposing moves with no reply that ends the game. Parities of cells, pairs
+and triples and indicators for isolated and unguarded complete the 17.
+A position with unguarded zero is won at once by the replying player.
+That feature looks two moves further ahead. All others look at most one
+move ahead, except playable triples.
+
+* Held-out boards
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55fbc1bc213f
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+Rules were chosen on the C1836 parents alone, then frozen. Four two-term
+rules are correct there on all 1,376 challenges. Test roots are random
+arcs won by the replying player, 200 for each row, all distinct. Columns
+give roots won, for three of those rules, for the best parent rule without
+the lookahead, and for a rule tuned on larger boards from another seed.
+
+| Order | Root menu | Winning share of replies | isolated, unguarded | unguarded any, −degree min | unguarded any, even degrees | triples, isolated | unguarded, −triples |
+|-------+-----------+--------------------------+---------------------+----------------------------+-----------------------------+-------------------+---------------------|
+|    11 | 8–23      |                     0.72 |                 200 |                        200 |                         200 |               200 |                 200 |
+|    23 | 8–23      |                     0.63 |                 200 |                        200 |                         200 |               199 |                 200 |
+|    17 | 24–47     |                     0.31 |                 195 |                        198 |                         195 |               184 |                 191 |
+|    23 | 24–47     |                     0.30 |                 190 |                        190 |                         191 |               134 |                 191 |
+|    31 | 24–47     |                     0.30 |                 147 |                        148 |                         149 |               123 |                 148 |
+|    43 | 24–47     |                     0.27 |                  71 |                         70 |                          69 |                25 |                  74 |
+|    23 | 48–79     |                     0.12 |                   2 |                          1 |                           1 |                 0 |                   2 |
+|    31 | 48–79     |                     0.17 |                   6 |                          8 |                           8 |                 0 |                   6 |
+|    43 | 48–79     |                     0.14 |                   0 |                          0 |                           0 |                 0 |                   0 |
+|    23 | 80–127    |                     0.08 |                   0 |                          0 |                           0 |                 0 |                   0 |
+|    31 | 80–127    |                     0.12 |                   0 |                          0 |                           0 |                 0 |                   0 |
+
+The share column averages, over first challenges, the fraction of legal
+replies that win. The sampler grows a random arc and, if the mover wins,
+plays a random winning move. Its distribution is not uniform on positions.
+
+* Where the rules fail
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55fa0f3b9e6c
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+Call a challenge contested if it has both winning and losing replies, and
+hard if no winning reply has unguarded zero. At the parents 134 challenges
+are contested and one is hard, so the lookahead nearly settles them alone.
+On larger boards about one contested challenge in 80 to 205 is hard, but
+a winning play has to get through all of those it meets.
+
+For hard challenges all 33,762 rules were ranked on the same sample they
+were scored on, which favours the rules. A tie that includes a losing reply
+counts as a miss, which does not.
+
+| Order | Root menu | Hard challenges scored | Best rule misses | Random reply misses |
+|-------+-----------+------------------------+------------------+---------------------|
+|    23 | 48–79     |                   1323 |              70% |                 93% |
+|    31 | 48–79     |                    825 |              75% |                 92% |
+|    43 | 48–79     |                   2400 |              74% |                 85% |
+|    31 | 80–127    |                   2400 |              77% |                 87% |
+
+In every scored challenge some winning reply differs in its feature list
+from all losing ones. The failure is therefore one of short rankings, and
+this experiment does not bound what a richer function of the same
+numbers could do.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55f9637f6233
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+[[file:kernel/src/main.rs][The Rust kernel]] samples, solves and plays. Its solver is exact, with a
+presized table that reports exhaustion. No run in the results was
+undecided. It reproduces from C1837 the 1,903 states and 708 losing
+positions. [[file:replay.py][Separate Python code]] recomputes the geometry, features and
+play. It matches the parents' state, challenge, contested and hard counts,
+and the full empty-game play of these rules.
+
+| Order | Rule                             | Positions | Points at the end |
+|-------+----------------------------------+-----------+-------------------|
+|    11 | cells                            |       601 | 8                 |
+|    13 | even degrees, conflicts          |      8195 | 10, 12, 14        |
+|    13 | isolated any, degree max, −pairs |      6207 | 8, 10             |
+
+It also confirms three losing rules at these orders. Native Ergodis
+Datalog then derives, with checked certificates, that the mover loses at
+every position of the three strategies. Geometry and the translation to
+successor types remain trusted Python. The order-17 sweep and the random
+tests rest on the Rust kernel alone. There is no Lean proof.
+
+Ergodis has no command that samples arcs or plays a ranking rule, which is
+the reason for the card's own kernel. No Z3 is used.
+
+#+begin_src sh
+sha256sum --quiet -c notes/C1838/SHA256SUMS
+notes/C1838/run.sh | cmp - notes/C1838/results.jsonl
+python3 -B notes/C1838/replay.py
+#+end_src
+
+The last command needs the Datalog module and the projective-cap adapter
+in ergodis-private, fingerprinted in [[file:tools.txt][tools.txt]].
+
+* Closeout · ej + tt
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55f898bd4500
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a28a42-c8c9-7560-a9d0-55f739761f8a
+:ADDED: [2026-12-18 Fri 10:46]
+:END:
+
+- Settled. The perfect score at the C1836 parents came from the two-move
+  lookahead. Only one contested challenge there needed anything else.
+- Settled. At orders 5 and 7 every rule and its reverse win, so these
+  orders carry no evidence about a rule.
+- Settled. The order-13 winners do not transfer. The two replayed above
+  win 0 and 44 of 200 roots at order 31 with menus 24–47.
+- Open. Why does greedy play at order 11 always finish at eight points?
+  Only five successor types occur in the whole strategy. A geometric
+  proof would explain the order-11 win without a table.
+- Open. At a fixed menu size the rules weaken as the order grows, from
+  195 wins at order 17 to 71 at order 43. Whether longer play or the
+  geometry of the added lines causes this was not separated.
+- Open. What distinguishes the winning reply at a hard challenge? The
+  best short ranking improves on a random reply by 11 to 24 points.
+
+No incidental discovery was identified for the lane log.

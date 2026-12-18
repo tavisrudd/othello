@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1838
+:LANE:     cap
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Open question from C1837 Mystery ledger; Tavis said go
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:ID: org:01a28a23-34f4-70d6-a111-8a85cab6a65e
+:ADDED: [2026-12-18 Fri 10:11]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 10:12]
+  Agent: opus-5.5-medium
+  Session-ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+- Card state STARTED → DONE [2026-12-18 Fri 10:47]
+  Note: Short invariant reply rules win the whole empty game through order 13, none of 33,762 at order 17, and they fail on large order 23 to 43 boards. Rust kernel, separate replay, Ergodis certificates
+  Agent: opus-5.5-medium
+  Session-ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:END:
+#+title: C1838 — A field-independent reply rule to replace the class dictionary
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28a23-34f4-70d6-a111-8a8411867fb6
+:ADDED: [2026-12-18 Fri 10:11]
+:END:
+
+A field-independent reply rule to replace the class dictionary
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28a23-34f4-70d6-a111-8a83f6510b0a
+:ADDED: [2026-12-18 Fri 10:11]
+:END:
+
+Own notes/C1838/ and its card lifecycle. Follow the open question in
+[[file:../C1837/2026-12-17-report.org][C1837]].
+
+A rule orders legal replies lexicographically by a few projectively
+invariant, field-independent numbers computed from the position it leaves.
+It has no table of positions. Choose rules using the two order-23 parents
+only. Then freeze the list and test it on fresh random arcs at orders
+11 to 31, with every tie played out. Report wins, failures and a random
+reply baseline. A rule that fails on fresh arcs is a negative result for
+this feature list, to be stated with its exact domain.
+
+* DONE A field-independent reply rule to replace the class dictionary
+:PROPERTIES:
+:ID: org:01a28a23-34f4-70d6-a111-8a826673214d
+:ADDED: [2026-12-18 Fri 10:11]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 10:47] \\
+  Agent: opus-5.5-medium
+  Session-ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:END:
+
+[[file:2026-12-18-report.org][Short rules win the empty game through order 13 and none does at 17]].
+[[file:results.jsonl][Results]] from [[file:run.sh][the Rust runs]], with [[file:replay.py][separate replay and Ergodis check]].

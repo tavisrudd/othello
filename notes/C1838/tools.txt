@@ -1,0 +1,6 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+Python 3.13.18
+ergodis-private 6f0a91379f15a321707c8996a2e5bb87e62ab9b5
+387f4641e72331463d2b28d2c53ba2ed09463e93e2b108b251b303ae09d93725  analysis/projective-cap/native.py
+fec816119173da0d2bb19ffea639e2d7dfaee6ad255530619df75242a5610005  analysis/projective-cap/game.py
+bc3a62f0c68a5dff3cb32202526059f54ec505a575bfa9cab4550e8ba4ba4b92  release/libergodis_datalog_module.so
