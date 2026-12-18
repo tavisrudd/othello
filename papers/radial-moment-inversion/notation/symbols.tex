@@ -1,0 +1,500 @@
+% paper-start
+\ReaderSymbol{paper-start}{n}
+  {Step budget}{Integer}
+  {A walk has at most $n$ steps. Pad its sorted squared lengths with zeros.}
+  {The sharp identification theorem covers $2\le n\le7$.}
+  {sec:1}
+\ReaderSymbol{paper-start}{N}
+  {Sample size}{Integer}
+  {Count independent observations of the squared distance.}
+  {All empirical readings can use the same sample.}
+  {thm:risk}
+
+% sec:1
+\ReaderUse{sec:1}{paper-start}{n}
+\ReaderUse{sec:1}{paper-start}{N}
+\ReaderSymbol{sec:1}{U_i}
+  {Random direction}{Unit vector}
+  {Each step points independently and uniformly around the circle.}
+  {The length of step $i$ is $\sqrt{x_i}$.}
+  {sec:1}
+\ReaderAlias{sec:1}{U_i}{U_1,U_n}
+\ReaderSymbol{sec:1}{G}
+  {Additive noise}{Random vector}
+  {An independent centered Gaussian in the plane perturbs the endpoint.}
+  {The covariance may be singular.}
+  {sec:1}
+\ReaderSymbol{sec:1}{H}
+  {Squared distance}{Random variable}
+  {Square the norm of the endpoint after adding the Gaussian noise.}
+  {An observation contains no direction information.}
+  {sec:1}
+\ReaderSymbol{sec:1}{x_i}
+  {Squared length}{Parameter}
+  {The squared step lengths are sorted from smallest to largest.}
+  {Zero and repeated values are allowed.}
+  {sec:1}
+\ReaderAlias{sec:1}{x_i}{x_1,x_n}
+\ReaderSymbol{sec:1}{w}
+  {Smaller variance}{Parameter}
+  {The smaller eigenvalue of the Gaussian covariance is nonnegative.}
+  {Rotating the principal axes leaves the readings unchanged.}
+  {sec:1}
+\ReaderSymbol{sec:1}{v}
+  {Larger variance}{Parameter}
+  {The larger covariance eigenvalue satisfies $v\ge w$.}
+  {Equal eigenvalues give isotropic noise.}
+  {sec:1}
+\ReaderSymbol{sec:1}{\theta}
+  {Walk parameters}{Vector}
+  {List the ordered squared lengths followed by $w,v$.}
+  {Errors use the maximum norm.}
+  {sec:1}
+\ReaderAlias{sec:1}{\theta}{\theta'}
+\ReaderSymbol{sec:1}{m_j}
+  {Population moment}{Reading}
+  {Average $H^j$ under the model.}
+  {This uses order $2j$ of distance itself.}
+  {sec:1}
+\ReaderAlias{sec:1}{m_j}{m_1}
+\ReaderSymbol{sec:1}{d}
+  {Moment count}{Integer}
+  {Set $d=n+3$, one more than the parameter count.}
+  {For $2\le n\le7$ this prefix determines the model.}
+  {thm:main}
+\ReaderSymbol{sec:1}{R}
+  {Bounded reading}{Function}
+  {At a positive setting $z$, average $z/(z+H)$.}
+  {Each setting costs one query.}
+  {sec:1}
+\ReaderSymbol{sec:1}{k}
+  {Prefix length}{Integer}
+  {Keep the first $k$ moments and replace the remaining $d-k$ by bounded readings.}
+  {The endpoints give two pure designs.}
+  {thm:settings}
+\ReaderSymbol{sec:1}{S}
+  {Setting scale}{Positive number}
+  {Multiply distinct positive constants by the same large $S$.}
+  {The required size can depend on the box and design.}
+  {thm:settings}
+
+% sec:2
+\ReaderUse{sec:2}{paper-start}{n}
+\ReaderUse{sec:2}{sec:1}{G}
+\ReaderUse{sec:2}{sec:1}{H}
+\ReaderUse{sec:2}{sec:1}{w}
+\ReaderUse{sec:2}{sec:1}{v}
+\ReaderSymbol{sec:2}{x_i}
+  {Squared length}{Parameter}
+  {Each step contributes a factor $f(x_i u)$ to the projection average.}
+  {Multiplication becomes addition under the logarithm.}
+  {eq:projection}
+\ReaderAlias{sec:2}{x_i}{x_1}
+\ReaderSymbol{sec:2}{s}
+  {Total variance}{Parameter}
+  {The covariance trace is $s=v+w$.}
+  {It adds to the first power sum in $Y_1$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{t}
+  {Squared half-gap}{Parameter}
+  {The noise anisotropy is $t=(v-w)^2/4$.}
+  {Recover the eigenvalues as $s/2\pm\sqrt t$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{P_j}
+  {Step power sum}{Statistic}
+  {Add the $j$th powers of the squared lengths.}
+  {The first sum is the total squared length.}
+  {sec:2}
+\ReaderAlias{sec:2}{P_j}{P_1}
+\ReaderSymbol{sec:2}{f}
+  {Projection series}{Entire function}
+  {Average one step over directions to get the series with coefficients $1/(j!)^2$.}
+  {A squared length $x$ gives the factor $f(xu)$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{b_j}
+  {Log coefficient}{Number}
+  {Take the coefficient of $u^j$ in $\log f(u)$.}
+  {These coefficients alternate in sign and never vanish for $j\ge1$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{a_j}
+  {Positive coefficient}{Number}
+  {Set $a_j=(-1)^{j-1}j b_j$.}
+  {The recurrence starts with $a_1=1$.}
+  {sec:2}
+\ReaderSymbol{sec:2}{L}
+  {Log generating series}{Analytic function}
+  {Take the logarithm of the moment series with weights $1/(j!)^2$.}
+  {The additive identity holds near zero.}
+  {eq:projection}
+\ReaderSymbol{sec:2}{Y_j}
+  {Transformed moment}{Coordinate}
+  {Divide the degree $j$ coefficient of $L$ by $j b_j$.}
+  {Each prefix converts to and from ordinary moments by polynomial formulas.}
+  {sec:2}
+\ReaderAlias{sec:2}{Y_j}{Y_1,Y_2,Y_3}
+\ReaderSymbol{sec:2}{c_j}
+  {Noise correction}{Function}
+  {For $j\ge2$, subtract $c_j(t)$ from $Y_j$ to obtain $P_j/j$.}
+  {Only even indices have a correction in this range.}
+  {sec:2}
+\ReaderAlias{sec:2}{c_j}{c_{2r},c_{2r+1}}
+\ReaderSymbol{sec:2}{m_j}
+  {Population moment}{Reading}
+  {Take the expectation of the $j$th power of the squared distance.}
+  {The zeroth moment equals one.}
+  {eq:projection}
+\ReaderAlias{sec:2}{m_j}{m_0}
+\ReaderSymbol{sec:2}{A}
+  {First example}{Squared lengths}
+  {The three slots contain $0,1,1$.}
+  {The first slot falls below the threshold $1/2$.}
+  {sec:pair}
+\ReaderSymbol{sec:2}{B}
+  {Second example}{Squared lengths}
+  {The list $(b,b,c)$ has all entries above $1/2$.}
+  {With suitable noise it matches the first five moments of the first example.}
+  {sec:pair}
+
+% sec:fold
+\ReaderUse{sec:fold}{paper-start}{n}
+\ReaderUse{sec:fold}{sec:2}{s}
+\ReaderUse{sec:fold}{sec:2}{t}
+\ReaderSymbol{sec:fold}{x_i}
+  {Moving squared length}{Local coordinate}
+  {Move each node as $t$ varies with the first $n+1$ transformed moments fixed.}
+  {The nodes stay positive and distinct locally.}
+  {sec:3.1}
+\ReaderAlias{sec:fold}{x_i}{x_1,x_n}
+\ReaderSymbol{sec:fold}{\mathcal D_t}
+  {Derivative functional}{Linear map}
+  {Send $z^{j-2}$ to $-c'_j(t)$ for $j\ge2$.}
+  {Odd powers map to zero.}
+  {eq:fold-functional}
+\ReaderSymbol{sec:fold}{\ell_i}
+  {Cardinal polynomial}{Polynomial}
+  {This polynomial of degree below $n$ equals one at $x_i$ and zero at the other nodes.}
+  {It isolates the motion of step $i$.}
+  {eq:fold-motion}
+\ReaderSymbol{sec:fold}{Q}
+  {Node polynomial}{Polynomial}
+  {Multiply the factors $z-x_i$.}
+  {Remainders modulo $Q$ agree at all the nodes.}
+  {sec:3.1}
+\ReaderSymbol{sec:fold}{F}
+  {Turning coordinate}{Function}
+  {Track $Y_{n+2}$ along the curve of fixed lower coordinates.}
+  {Two fits on opposite sides of a turn can agree in $F$.}
+  {eq:fold-residuals}
+\ReaderAlias{sec:fold}{F}{Y_{n+2}}
+\ReaderSymbol{sec:fold}{J}
+  {Separating coordinate}{Function}
+  {Track $Y_{n+3}$ along the same curve.}
+  {Its nonzero derivative at the turn separates the two branches.}
+  {eq:fold-residuals}
+\ReaderAlias{sec:fold}{J}{Y_{n+3}}
+\ReaderSymbol{sec:fold}{z}
+  {Polynomial variable}{Indeterminate}
+  {The node polynomial vanishes at $z=x_i$.}
+  {The derivative functional acts on powers of $z$.}
+  {sec:3.1}
+\ReaderSymbol{sec:fold}{q}
+  {Short factors}{Quadratic}
+  {Multiply the two factors $z-x_1$ and $z-x_2$.}
+  {The construction sends the longer nodes away while keeping these two fixed at the chosen point.}
+  {sec:3.2}
+\ReaderSymbol{sec:fold}{S}
+  {Long factors}{Polynomial}
+  {Multiply $1-z/x_i$ over the nodes after the first two.}
+  {For two steps this product is one.}
+  {sec:3.2}
+\ReaderSymbol{sec:fold}{R}
+  {Normalized node polynomial}{Polynomial}
+  {Multiply the short factors by the normalized long factors to obtain $qS$.}
+  {The removed factor is independent of $z$.}
+  {sec:3.2}
+
+% sec:upper
+\ReaderUse{sec:upper}{paper-start}{n}
+\ReaderUse{sec:upper}{sec:2}{s}
+\ReaderUse{sec:upper}{sec:2}{t}
+\ReaderSymbol{sec:upper}{\delta}
+  {Moment discrepancy}{Error}
+  {Take the largest absolute difference among the first $n+3$ population moments.}
+  {The two inputs lie in the same bounded box.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{D}
+  {Count difference}{Step function}
+  {At threshold $z$ subtract the number of squared lengths above $z$ in the second walk from the first count.}
+  {A nonzero value detects unequal sorted lists.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{I}
+  {Weighted comparison}{Linear functional}
+  {Integrate a test function against $zD(z)$ over the positive axis.}
+  {On monomials this gives scaled differences of power sums.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{\beta}
+  {Noise scale}{Nonnegative number}
+  {Set $\beta=\sqrt{t+t'}$ after ordering the inputs by $t\ge t'$.}
+  {Zero means both noises are isotropic.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{\lambda}
+  {Relative anisotropy}{Ratio}
+  {For $t>0$ the smaller share is $t'/(t+t')$.}
+  {It lies between zero and one half.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{a_{j+1}}
+  {Positive log coefficients}{Sequence}
+  {Compute $a_i=(-1)^{i-1}i b_i$ from the log projection series.}
+  {Their ratios determine the noise functional on even powers.}
+  {sec:2}
+\ReaderAlias{sec:upper}{a_{j+1}}{a_{2j+2},a_2,a_3,a_4,a_5,a_6,a_7,a_8,a_9,a_{10}}
+\ReaderSymbol{sec:upper}{T}
+  {Noise functional}{Linear map}
+  {Evaluate the even powers of the formal variable $Z$ by the noise coefficients and kill odd powers.}
+  {The normalization gives $T(1)=1$.}
+  {sec:upper}
+\ReaderSymbol{sec:upper}{F}
+  {Binary form}{Polynomial}
+  {Apply $T$ to $(X+YZ)^8$ to obtain a form with eight distinct real projective zeros.}
+  {Six directional derivatives leave an indefinite quadratic.}
+  {sec:4.1}
+\ReaderSymbol{sec:upper}{Q}
+  {Product of linear factors}{Polynomial}
+  {The contraction allows any nonzero product of at most six real linear factors, including constants.}
+  {For the sign test place one root per switch and choose the sign so $DQ\ge0$.}
+  {lem:rolle}
+\ReaderSymbol{sec:upper}{k}
+  {Number of switches}{Integer}
+  {Count the sign changes of $D$ after omitting zero pieces.}
+  {The sign polynomial has degree $k\le n-1$.}
+  {sec:4.2}
+\ReaderSymbol{sec:upper}{r_i}
+  {Switch point}{Real number}
+  {Place one root between successive opposite sign runs of the count difference.}
+  {The point may be the jump itself.}
+  {sec:4.2}
+\ReaderSymbol{sec:upper}{M}
+  {Product scale}{Number}
+  {Multiply the factors $\beta+r_i$ over the switch points.}
+  {This normalizes the rescaled sign polynomial when $\beta>0$.}
+  {sec:4.2}
+\ReaderSymbol{sec:upper}{\ell}
+  {Coordinate separation}{Distance}
+  {Compare the squared lengths at a single sorted index.}
+  {The count difference stays nonzero between them.}
+  {sec:4.3}
+
+% sec:long
+\ReaderUse{sec:long}{paper-start}{n}
+\ReaderUse{sec:long}{sec:2}{t}
+\ReaderUse{sec:long}{sec:2}{s}
+\ReaderUse{sec:long}{sec:2}{f}
+\ReaderUse{sec:long}{sec:upper}{I}
+\ReaderUse{sec:long}{sec:upper}{Q}
+\ReaderUse{sec:long}{sec:upper}{D}
+\ReaderSymbol{sec:long}{N}
+  {Test degree}{Integer}
+  {Set $N=n+1$ for the polynomial sign test.}
+  {The semicircle test uses $N+1$ angles.}
+  {thm:uniform}
+\ReaderSymbol{sec:long}{K}
+  {Shift index}{Integer}
+  {Take the least nonnegative integer with $4^K\ge N+1$.}
+  {The shift adds $2K$ moments to the prefix.}
+  {thm:uniform}
+\ReaderSymbol{sec:long}{f_m}
+  {Polynomial approximant}{Polynomial}
+  {Approximate $f$ coefficient by coefficient with a polynomial of degree $m$ and only negative real zeros.}
+  {The linear factors have positive scales.}
+  {sec:5.1}
+\ReaderSymbol{sec:long}{\alpha}
+  {Dominant scale}{Positive number}
+  {Take a subsequential limit of the largest factor scale in the polynomial approximants to $f$.}
+  {The ratio $a_4/a_3$ bounds it from below.}
+  {sec:5.1}
+\ReaderSymbol{sec:long}{S_l}
+  {Relative remainder}{Number}
+  {Remove the dominant term by setting $S_l=a_l/\alpha^l-1$.}
+  {The bound $S_{l+1}\le S_l/4$ controls later terms.}
+  {sec:5.1}
+\ReaderSymbol{sec:long}{b}
+  {Rescaling factor}{Positive number}
+  {Set $b=\sqrt{t/\alpha}$ when $t>t'$.}
+  {It enters the shifted test through $P(bZ)$.}
+  {sec:5.2}
+\ReaderSymbol{sec:long}{U}
+  {Shifted functional}{Linear map}
+  {Weight the noise comparison by the extra $2K$ powers and rescale by $b$.}
+  {Only even powers contribute.}
+  {sec:5.2}
+\ReaderSymbol{sec:long}{W}
+  {Integral weight}{Number}
+  {Integrate $y^{2K+1}$ from $\sqrt{t'/t}$ to one.}
+  {The normalized functional extends to equal positive anisotropies by continuity.}
+  {sec:5.2}
+\ReaderSymbol{sec:long}{\delta}
+  {Long prefix discrepancy}{Error}
+  {Take the maximum absolute moment difference through order $n+3+2K$.}
+  {The inverse exponent is the reciprocal of this order.}
+  {eq:shifted}
+
+% sec:inverse
+\ReaderUse{sec:inverse}{paper-start}{n}
+\ReaderUse{sec:inverse}{sec:1}{d}
+\ReaderUse{sec:inverse}{sec:2}{t}
+\ReaderSymbol{sec:inverse}{q}
+  {Total squared length}{Parameter}
+  {Sum all squared step lengths.}
+  {At a compatible $t$ this is the largest real root of $F(\cdot,t)$.}
+  {sec:6.1}
+\ReaderSymbol{sec:inverse}{H_j}
+  {Candidate coefficient}{Polynomial}
+  {Extract the coefficient of $z^j$ in the truncated exponential built from $q,t$ and the data.}
+  {At a fit these are coefficients of the step product.}
+  {sec:6.1}
+\ReaderAlias{sec:inverse}{H_j}{H_d}
+\ReaderSymbol{sec:inverse}{F}
+  {Elimination polynomial}{Polynomial}
+  {Multiply $H_d$ by $(-1)^d d!$ to make it monic in $q$.}
+  {At a fit the root has multiplicity at least three.}
+  {sec:6.1}
+\ReaderSymbol{sec:inverse}{P_j}
+  {Newton sum}{Polynomial}
+  {Sum the $j$th powers of the complex roots of $F(\cdot,t)$ with multiplicity.}
+  {The zeroth sum counts all $d$ roots.}
+  {sec:6.3}
+\ReaderAlias{sec:inverse}{P_j}{P_0}
+\ReaderSymbol{sec:inverse}{D_h}
+  {Hankel determinant}{Polynomial}
+  {Use the square matrix of Newton sums $P_{i+j}(t)$ with $0\le i,j<h$.}
+  {Take the largest index for which this polynomial is nonzero.}
+  {sec:6.3}
+
+% sec:settings
+\ReaderUse{sec:settings}{paper-start}{n}
+\ReaderUse{sec:settings}{sec:1}{d}
+\ReaderUse{sec:settings}{sec:1}{R}
+\ReaderUse{sec:settings}{sec:1}{S}
+\ReaderUse{sec:settings}{sec:1}{H}
+\ReaderUse{sec:settings}{sec:2}{s}
+\ReaderUse{sec:settings}{sec:2}{f}
+\ReaderUse{sec:settings}{sec:upper}{D}
+\ReaderUse{sec:settings}{sec:upper}{I}
+\ReaderUse{sec:settings}{sec:upper}{Q}
+\ReaderUse{sec:settings}{sec:upper}{M}
+\ReaderUse{sec:settings}{sec:upper}{T}
+\ReaderUse{sec:settings}{sec:upper}{\beta}
+\ReaderUse{sec:settings}{sec:upper}{\delta}
+\ReaderSymbol{sec:settings}{\Delta}
+  {Difference}{Operator}
+  {Subtract the value for the second model from the first.}
+  {Expanding the difference gives a remainder proportional to the moment error.}
+  {eq:setting-expansion}
+\ReaderSymbol{sec:settings}{p}
+  {Retained prefix}{Integer}
+  {Keep $p$ moments before using the bounded readings.}
+  {The number of settings needed is $d-p$.}
+  {sec:7.1}
+\ReaderSymbol{sec:settings}{\ell}
+  {Interpolation order}{Integer}
+  {Add two to the degree of the sign polynomial $Q$.}
+  {The extra two conditions come from a double node at zero.}
+  {sec:7.2}
+\ReaderSymbol{sec:settings}{B}
+  {Projection transform}{Entire function}
+  {Average $f(-\zeta H)$ to factor the transform into step and noise contributions.}
+  {Comparing two transforms controls the bounded readings.}
+  {sec:7.3}
+\ReaderSymbol{sec:settings}{\mathcal L}
+  {Laplace transform}{Function}
+  {At $q>0$ average $\exp(-qH)$.}
+  {Integrating the projection transform gives this average.}
+  {sec:7.5}
+
+% sec:adaptive
+\ReaderUse{sec:adaptive}{paper-start}{n}
+\ReaderUse{sec:adaptive}{sec:1}{H}
+\ReaderSymbol{sec:adaptive}{\theta_A}
+  {Fixed input}{Parameter vector}
+  {Choose one interior model before the rule makes any queries.}
+  {The same model works for every allowed list of at most $n+2$ queries.}
+  {sec:adaptive}
+\ReaderSymbol{sec:adaptive}{\theta_B}
+  {Alternative input}{Parameter vector}
+  {Match the replies at $\theta_A$ while staying a positive distance away.}
+  {This model may depend on the list.}
+  {sec:adaptive}
+\ReaderSymbol{sec:adaptive}{\nu}
+  {Smoothing variance}{Positive number}
+  {Add independent isotropic Gaussian noise of variance $\nu$ along each axis.}
+  {The same noise law is used on both branches.}
+  {sec:8.2}
+\ReaderSymbol{sec:adaptive}{Q_*}
+  {Interval endpoint}{Positive number}
+  {The map $q(t)$ sends nonnegative arguments into $[0,1/(2\nu))$.}
+  {Take the closure for interpolation.}
+  {sec:8.1}
+\ReaderSymbol{sec:adaptive}{q}
+  {Compressed argument}{Function}
+  {Send $t$ to $t/(1+2\nu t)$ in the smoothed Laplace transform.}
+  {Here $t$ is a transform variable.}
+  {sec:8.1}
+\ReaderSymbol{sec:adaptive}{\mathcal A_z}
+  {Integral reading}{Linear functional}
+  {Integrate $g(q(t))$ against $e^{-zt}/(1+2\nu t)$ on the positive axis.}
+  {Each positive setting supplies one constraint.}
+  {sec:8.1}
+\ReaderSymbol{sec:adaptive}{\Pi}
+  {Interpolation operator}{Linear map}
+  {Match derivatives at zero and the prescribed integral readings with a polynomial having zero constant term.}
+  {The coefficient bound is uniform in the settings.}
+  {lem:adaptive-interpolation}
+\ReaderSymbol{sec:adaptive}{p}
+  {Number of constraints}{Integer}
+  {Interpolate with degree at most $p$.}
+  {The two-fit argument specializes to $p=n+2$.}
+  {lem:adaptive-interpolation}
+\ReaderSymbol{sec:adaptive}{k}
+  {Derivative count}{Integer}
+  {Match orders one through $k$ at zero.}
+  {The other $p-k$ conditions come from distinct settings.}
+  {lem:adaptive-interpolation}
+\ReaderSymbol{sec:adaptive}{\mu}
+  {Common moments}{Vector}
+  {The two original regular fits agree through order $p$.}
+  {Their common vector centers the local chart.}
+  {sec:8.2}
+\ReaderSymbol{sec:adaptive}{\xi}
+  {Nearby moments}{Vector}
+  {Parametrize the second branch by its first $p$ moments.}
+  {Vary this vector while holding the first fit fixed.}
+  {sec:8.2}
+\ReaderSymbol{sec:adaptive}{\rho}
+  {Attenuation}{Positive number}
+  {Scale the original endpoint by $\sqrt\rho$ before smoothing.}
+  {Choose the scale before seeing the list of queries.}
+  {sec:8.2}
+
+% sec:9
+\ReaderUse{sec:9}{paper-start}{N}
+\ReaderUse{sec:9}{sec:1}{d}
+\ReaderUse{sec:9}{sec:1}{H}
+\ReaderUse{sec:9}{sec:1}{w}
+\ReaderUse{sec:9}{sec:1}{v}
+\ReaderUse{sec:9}{sec:2}{f}
+\ReaderSymbol{sec:9}{\eta}
+  {Added variance}{Positive number}
+  {Smooth the scaled endpoints with Gaussian covariance $\eta I_2$.}
+  {The scaled squared distance uses units of $2\eta$.}
+  {proof-thm:risk}
+\ReaderSymbol{sec:9}{\rho}
+  {Separation scale}{Positive number}
+  {Multiply squared lengths and original variances by $\rho$ before smoothing.}
+  {The parameter separation is proportional to this scale.}
+  {proof-thm:risk}
+\ReaderSymbol{sec:9}{r}
+  {Relative density}{Function}
+  {Express the law of the smoothed and rescaled squared distance relative to a unit exponential law.}
+  {Averaging over the original endpoint gives the density.}
+  {proof-thm:risk}
+\ReaderAlias{sec:9}{r}{r_A,r_B}
