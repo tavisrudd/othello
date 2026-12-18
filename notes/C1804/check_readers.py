@@ -31,6 +31,10 @@ SECTION_PROOFS = {
         'thm:access': ['sec:batches', 'sec:limits']},
     'when-adaptation-saves-lists-in-two-resource-allocation': {
         'thm:precision': ['sec:fixed', 'sec:3', 'sec:4', 'sec:walk'], 'thm:lists': ['sec:6']},
+    'sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise': {
+        'thm:main': ['sec:upper'], 'thm:fold': ['sec:fold'], 'thm:uniform': ['sec:long'],
+        'thm:list': ['sec:inverse'], 'thm:settings': ['sec:settings', 'sec:adaptive']},
+    'repair-prices-and-subspace-containment-in-linear-codes': {'thm:depth': ['sec:depth']},
 }
 WIDTH_PAPER = 'minimum-cost-spanning-families-resilient-to-one-subspace-loss'
 
@@ -150,6 +154,11 @@ def check(site, path):
     for key, attrs in book.statements.items():
         require(key in nodes and attrs.get('data-for') == key, f'unindexed statement {key}')
         if key in routes:
+            continue
+        if slug == 'repair-prices-and-subspace-containment-in-linear-codes' and key == 'ex:axes':
+            require(nodes.get(key, {}).get('number') == 'Example 1.2'
+                    and 'data-proof' not in attrs and key not in book.proofs.values(),
+                    'ex:axes must be the four-axis example')
             continue
         target = attrs.get('data-proof',key)
         # The two opening summaries are proved through later results.
