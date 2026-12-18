@@ -66,6 +66,23 @@ A decoder allowed to attach the average value to the key can.
 Selected-key methods with additional coefficients, such as
 \emph{WildCat} \cite{wild}, have a different output contract.
 
+Subsets that serve every query in a ball have been studied without
+new weights. Liberty, Andoni and Kleiner \cite[Theorems~4 and~7]{lak}
+and Cohen \cite[Theorems~1.1 and~1.4]{cohen} bound their size
+as the query radius, the dimensions and $1/\varepsilon$ vary, with
+upper bounds of order $1/\varepsilon$ when the other parameters are
+fixed. Here the weights are free. At fixed dimensions and
+radius the count then grows only like a power of
+$\log(1/\varepsilon)/\log\log(1/\varepsilon)$.
+
+For streams, Kochetkova et al.\ \cite[Theorems~3.1 and~3.2]{ksh} and
+Chen et al.\ \cite[Theorems~7.1 and~7.2]{chen} bound the total memory
+of any algorithm that answers each query with high probability. The
+tight bounds of Chen et al.\ let the dimension grow with the length of
+the stream. We charge only for original pairs that remain eligible.
+Side memory and the precision of the weights are free, so neither
+cost by itself bounds the other.
+
 Finite positive selection is classical \cite{bt}. He and Yu
 \cite[Theorem~21 and Corollary~22]{heyu} already retain original
 weighted atoms by matching mass and value features, including repeated
@@ -80,13 +97,27 @@ different weights for every ending?
 \clearpage\input{stream}
 \clearpage\input{construction}
 \input{disclosure}
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{bt} Christian Bayer and Josef Teichmann.
 \href{https://arxiv.org/abs/math/0502473v2}{The proof of Tchakaloff's theorem}.
 Corollary 2.
+\bibitem{chen} Justin Y. Chen, Ying Feng, Piotr Indyk, Michael Kapralov,
+Ekaterina Kochetkova and Boris Prokhorov.
+\href{https://arxiv.org/abs/2606.07205v1}{Towards Tight Bounds for Streaming Attention}.
+Version 1.
+\bibitem{cohen} Ofek I. Cohen.
+\href{https://arxiv.org/abs/2609.06327v3}{Query-Oblivious Coresets for Softmax Attention: Improved Bounds and Efficient Constructions}.
+Version 3.
 \bibitem{heyu} Jun He and Deying Yu.
 \href{https://arxiv.org/abs/2611.38381v2}{Append-Observational Geometry and Nonlinear Widths of Softmax Attention States}.
 Version 2, Section V.
+\bibitem{ksh} Ekaterina Kochetkova, Kshiteej Sheth, Insu Han, Amir Zandieh
+and Michael Kapralov.
+\href{https://arxiv.org/abs/2502.07861v3}{Streaming Attention Approximation via Discrepancy Theory}.
+Version 3.
+\bibitem{lak} Edo Liberty, Alexandr Andoni and Eldar Kleiner.
+\href{https://arxiv.org/abs/2605.05602v1}{Nearly Optimal Attention Coresets}.
+Version 1.
 \bibitem{wild} Tobias Schr\"oder and Lester Mackey.
 \href{https://arxiv.org/abs/2602.10056v2}{WildCat}.
 Version 2, Algorithms 2 and 3.

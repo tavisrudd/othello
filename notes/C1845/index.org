@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1845
+:LANE:     main
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   C1843 priority finding; Tavis said go on that repair
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b32-52d0-7644-85c4-54540b7470de
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+:LOGBOOK:
+- Card state TODO → DONE [2026-12-18 Fri 15:11]
+  Note: Four prior works cited in attention-subset-cost; 12 pages, check passes. Mirror and deposit pending author.
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1845 — Cite the attention coreset and streaming literature in attention-subset-cost
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b32-52d0-7644-85c4-5453b0947687
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Cite the attention coreset and streaming literature in attention-subset-cost
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b32-52d0-7644-85c4-5452e8c8ebe3
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+
+Edit =papers/attention-subset-cost/main.tex= and its PDF only. Cite the closest coreset and streaming papers at theorem level, change no claim, keep the page count and pass =make check=.
+
+* DONE Cite the attention coreset and streaming literature in attention-subset-cost
+:PROPERTIES:
+:ID: org:01a28b32-52d0-7644-85c4-54515e894ab2
+:ADDED: [2026-12-18 Fri 15:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 15:11] \\
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+
+Added Liberty–Andoni–Kleiner, Cohen, Kochetkova et al. and Chen et al. Theorem statements opened for each, proofs not read. Kochetkova et al.: arXiv 2502.07861v3, §3. Standalone mirror and deposit not updated. README and abstract unchanged.
+
