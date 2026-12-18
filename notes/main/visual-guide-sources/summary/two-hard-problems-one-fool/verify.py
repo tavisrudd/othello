@@ -1,5 +1,6 @@
 """Editorial cross-checks against the existing opening and orbit calculations."""
 from collections import Counter
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -24,27 +25,102 @@ assert len(routes(data)) == 703
 count = Counter(x for _, pairs, _ in data for x in {y for pair in pairs for y in pair})
 assert Counter(count.values()) == {1: 667, 2: 36}
 print("23 target pairs, 703 sixths, multiplicities 667 + 36")
-rows = re.search(r"in \{(0/\\infty/0/1/6/7,.*?)\}", src)[1]
-points = set()
-for row in rows.split(","):
-    row = [None if s == r"\infty" else int(s) for s in row.split("/")[1:]]
-    for t, u in zip(row, row[1:] + row[:1]):
-        assert (0 if t is None else None if t == 7 else 7 * pow(7-t, -1, 29) % 29) == u
-        points.add(t)
-assert len(points) == 30
-print("six five-cycles exhaust the projective line")
+# Plate 1. Values of Kayles on a path, the five exceptions and the period check.
+g = []
+for n in range(400):
+    seen = {g[max(0, i-1)] ^ g[max(0, n-i-2)] for i in range(n)}
+    g.append(next(k for k in range(n+1) if k not in seen))
+lists = re.findall(r"count=\\j from 0\] in \{([\d,]+)\}", src)
+assert [list(map(int, s.split(","))) for s in lists] == [g[34*i:34*i+34] for i in range(3)]
+assert [n for n in range(366) if g[n] != g[n+34]] == [14, 16, 31, 34, 51]
+print("Kayles values and period 34 from length 52")
+
+# Plates 3 and 4. A point is a homogeneous triple.
+def det(a, b, c, q):
+    return (a[0]*(b[1]*c[2]-b[2]*c[1]) - a[1]*(b[0]*c[2]-b[2]*c[0]) + a[2]*(b[0]*c[1]-b[1]*c[0])) % q
+def legal(S, L, q):
+    new = S[-1]
+    return [p for p in L if p != new and all(det(new, s, p, q) for s in S[:-1])]
+def residual(affine, q):
+    S = [(1, 0, 0)]
+    L = [(x, y, 1) for x in range(q) for y in range(q)] + [(x, 1, 0) for x in range(q)] + [(1, 0, 0)]
+    for p in [(0, 1, 0)] + [(x, y, 1) for x, y in affine]:
+        assert p in L
+        S.append(p)
+        L = legal(S, L, q)
+    return S, L
+def loses(S, L, q):
+    return not any(loses(S+[p], legal(S+[p], L, q), q) for p in L)
+def kayles_loses(L, edges):
+    return not any(kayles_loses([p for p in L if p != m and frozenset((p, m)) not in edges], edges) for m in L)
+def clashes(S, L, q):
+    return {frozenset((a, b)) for a, b in combinations(L, 2) if any(det(a, b, s, q) == 0 for s in S)}
+S, L = residual([(0,0), (1,1), (7,11), (10,8), (11,10), (12,9)], 13)
+assert {p[:2] for p in L} == {(6,4), (6,3), (8,3), (8,2)} and loses(S, L, 13)
+assert {frozenset(p[:2] for p in e) for e in clashes(S, L, 13)} == {
+    frozenset(e) for e in (((6,4),(6,3)), ((6,3),(8,3)), ((8,3),(8,2)))}
+S, L = residual([divmod(n, 23) for n in (0, 24, 58, 77, 98, 237, 333, 410, 423, 496)], 23)
+edges = clashes(S, L, 23)
+assert len(S) == 12 and len(L) == 11 and loses(S, L, 23)
+assert [m[:2] for m in L if kayles_loses([p for p in L if p != m and frozenset((p, m)) not in edges], edges)] == [(12, 2)]
+left = legal(S+[(12, 2, 1)], L, 23)
+assert {p[:2] for p in left} == {(7,10), (13,5)} and frozenset(left) not in edges
+def lengths(S, L, q, seen):
+    key = frozenset(S)
+    if key in seen:
+        return set()
+    seen.add(key)
+    return {len(S)} if not L else set().union(*(lengths(S+[p], legal(S+[p], L, q), q, seen) for p in L))
+for q, want in ((5, {6}), (7, {6, 8})):
+    S, L = residual([(0,0), (1,1)], q)
+    assert lengths(S, L, q, set()) == want
+S, L = residual([(0,0), (1,1)], 5)
+for a, b in (((2,3),(3,4)), ((2,4),(4,2)), ((3,2),(4,3))):
+    assert legal(S+[(*a, 1)], L, 5) == [(*b, 1)]
+print("size-13 and size-23 positions, every game at sizes 5 and 7")
+lines = [json.loads(s) for s in (root.parents[3] / "C1838/results.jsonl").read_text().splitlines()]
+won = {r["q"]: r["won"] for r in lines if r.get("rules") == 33762 and r.get("menu") and "won" in r}
+assert 34 + 34*32 + 34*32*30 == 33762
+assert {q: won[q] for q in (5, 7, 11, 13, 17)} == {5: 33762, 7: 33762, 11: 9416, 13: 2162, 17: 0}
+
+# Plate 13. Point counts for 176c2 and the share of residue pairs passing a test.
+def trace(f, p):
+    chi = [0] + [1 if pow(v, (p-1)//2, p) == 1 else -1 for v in range(1, p)]
+    return -sum(chi[f(x) % p] for x in range(p))
+E = lambda x: x**3 - x**2 - 77*x + 289
+assert [trace(E, p) for p in (23, 47, 53)] == [3, 0, -6]
+row = re.search(r"in \{(13/2,5/0,[\d/,]+)\}", src)[1]
+assert row == ",".join(f"{E(x)%23}/{sum(y*y%23 == E(x)%23 for y in range(23))}" for x in range(23))
+miss = 1
+for p, t in ((23, 3), (47, 6), (53, 12)):
+    hits = sum(abs(trace(lambda x: x**3+a*x+b, p)) == t for a in range(p) for b in range(p)
+               if (4*a**3 + 27*b*b) % p)
+    miss *= 1 - hits/p**2
+assert round(100*(1-miss)) == 29
+# Closing sheet. The thirty points and the scale page.
+row = re.search(r"newcommand\{\\inversepoints\}.*? in \{([\d/,-]+)\}", src)[1]
+points = {tuple(map(int, s.split("/"))) for s in row.split(",")}
+assert len(points) == 30 and all(x*y % 31 == 1 and max(abs(x), abs(y)) < 16 for x, y in points)
+assert all({(y, x), (-x, -y)} <= points for x, y in points)
+years = 993*992*961*900*812*703*537/1e9/31557600
+assert 8200 < years < 8300 and 2.9e6 < years*(993-7-21*30) < 3e6
+print("rule counts, point counts, test share, closing points and search times")
 pdf = pymupdf.open(sys.argv[1])
-assert len(pdf) == 21
-assert [item[2] for item in pdf.get_toc() ] == list(range(1, 22))
+assert len(pdf) == 23
+assert [item[2] for item in pdf.get_toc() ] == list(range(1, 24))
 assert pdf.metadata["author"] == "Tavis Rudd"
 assert pdf.metadata["title"] == "Two Hard Problems, One Fool? The projective cap game and the Bloch-Kato rank conjecture"
 assert pdf.xref_get_key(pdf.pdf_catalog(), "Lang")[1] == "en"
 assert [(t,p) for level,t,p in pdf.get_toc() if level==2] == [
-    ("Why the second search feels familiar",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",12), ("III. Both problems",15), ("One Fool?",19),
-    ("Reading further: Selmer groups and L-functions",20), ("Reading further: Griffiths groups",21)]
-plates = [4,5,6,7,8,9,10,12,13,15,16,17]
-sections = {1:[1,3,8,9], 3:[1,2,3,6], 11:[8,8,8,9], 14:[2,10,11,12]}
-wiki = {0: ['Projective_plane', 'Combinatorial_game_theory', 'Special_values_of_L-functions', 'Arithmetic_geometry', 'Elliptic_curve'], 3: ['Cap_set', 'Arc_(projective_geometry)'], 5: ['Projective_frame'], 11: ['Riemann_hypothesis', 'Symmetric_algebra', 'L-function', 'Selmer_group'], 12: ['Galois_cohomology', 'Tate_module'], 13: ['Ray_class_field'], 14: ['Frobenius_endomorphism'], 20: ['Griffiths_group']}
+    ("Looking for structure",2), ("What a billion tests a second buys",3), ("I. The game",4), ("II. Bloch-Kato",15), ("III. How far?",18), ("One Fool?",21),
+    ("Reading further: Selmer groups and L-functions",22), ("Reading further: Griffiths groups",23)]
+plates = [4,5,6,7,8,9,10,11,12,13,15,16,18,19]
+sections = {1:[1,8,3,4], 3:[1,2,5,6,9], 14:[11]*4, 17:[12,13,14]}
+wiki = {0: ['Projective_plane', 'Combinatorial_game_theory', 'Special_values_of_L-functions', 'Arithmetic_geometry', 'Elliptic_curve'],
+        1: ['Alpha-beta_pruning', 'Minimax', 'Transposition_table', 'NP-completeness'], 3: ['Cap_set', 'Arc_(projective_geometry)'],
+        8: ['Projective_frame'], 14: ['Symmetric_algebra', 'L-function', 'Selmer_group'], 15: ['Galois_cohomology', 'Tate_module'],
+        16: ['Griffiths_group'], 19: ['J-invariant'], 22: ['Griffiths_group']}
+cited = {15: [0], 16: [6, 7], 18: [8], 19: [9, 10]}
 site = "https://tavisrudd.github.io/math-papers-summary/paper/"
 summary = root.parents[4] / "papers/summary"
 papers = [
@@ -68,13 +144,12 @@ assert [slug for _, slug in papers] == re.findall(r"\\bookrow\{\d+\}\{([\w-]+)\}
 for n, page in enumerate(pdf):
     assert abs(page.rect.width - 842) < 1 and abs(page.rect.height - 595) < 1
     links = {link["uri"] for link in page.get_links() if "uri" in link}
-    assert {link.get("page") for link in page.get_links() if "page" in link} == {0:{3,11,14,19}, 18:set(), 19:{12,20}, 20:{19,0}}.get(n, {3,11,14}) | {plates[i-1] for i in sections.get(n, [])}, n
+    assert {link.get("page") for link in page.get_links() if "page" in link} == {0:{3,14,17,21}, 20:set(), 21:{15,22}, 22:{21,0}}.get(n, {3,14,17}) | {plates[i-1] for i in sections.get(n, [])}, n
     expected = {"https://en.wikipedia.org/wiki/" + slug for slug in wiki.get(n, [])}
-    if n in (19, 20):
-        start = 6 * (n - 19)
+    if n in (21, 22):
+        start = 6 * (n - 21)
         expected.update(site + slug + "/" for _, slug in papers[start:start+6])
-    if n in (11, 12):
-        expected.add(site + papers[0][1] + "/")
+    expected.update(site + papers[i][1] + "/" for i in cited.get(n, []))
     assert links == expected, (n, links ^ expected)
     text = page.get_text()
     assert "VISUAL GUIDE /" not in text and "twelve plates" not in text
@@ -91,16 +166,16 @@ for n, page in enumerate(pdf):
         assert " ".join(" ".join(s["text"] for s in byline).split()) == "Tavis Rudd / December 2026"
         assert abs(author["size"] - 9) < .18 and "mono" in author["font"].lower()
         assert author["color"] == 0x254C87 and abs(author["origin"][0] - 15*page.rect.width/297) < 1
-    if n in (0, 18):
+    if n in (0, 20):
         assert "One Fool?" in text
-        assert "Cap game" in text and "Bloch–Kato" in text
-        assert "every game reply" in text and "every prime" in text
-    if n == 18:
+        assert "Cap\ngame" in text and "Bloch–\nKato" in text
+        assert "every game reply" in text and "every curve" in text
+    if n == 20:
         assert " ".join(text.split()).endswith("One Fool?")
     if n in plates:
         i = plates.index(n)+1
         left = next(link for link in page.get_links() if link["from"].x0 < 50)
-        assert left["page"] == (3 if i < 8 else 11 if i < 10 else 14)
+        assert left["page"] == (3 if i < 11 else 14 if i < 13 else 17)
         assert all(s["color"] == 0x254C87 for s in spans if s["origin"][1] < 55)
-        assert f"{i:02d} /" in text and f"{i}/12" in text
-print("PDF dimensions, language, title, byline, 12 plate numbers and destinations OK")
+        assert f"{i:02d} /" in text and f"{i}/14" in text
+print("PDF dimensions, language, title, byline, 14 plate numbers and destinations OK")
