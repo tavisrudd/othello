@@ -1,0 +1,48 @@
+#+title: Reader batch review
+
+* Manual checks for each paper
+:PROPERTIES:
+:ID: org:01a28689-54f0-75f7-bc29-381b497ac5b0
+:ADDED: [2026-12-17 Thu 17:24]
+:END:
+- [ ] Read the opening question and theorem statements in the paper. Compare the Reader's title, hypotheses, quantifiers and conclusions. Keep the author's disclosure intact.
+- [ ] Reconcile input order with the PDF. Check section and statement counters, including unnumbered headings and any theorem numbering that continues across sections. Check equations inside statements, bibliography order and the destinations of references.
+- [ ] Compare the first and last sentences of each proof with its source boundaries. A proof may follow other statements, span sections, prove only part of a theorem or belong to a displayed equation. Check every argument can be reached from its result. Keep supporting results separate from the main argument.
+- [ ] Compare the diagram, caption and closing inference of each selected plate to its linked passage. Read both sides of the link. Check the field, dimension, special case and direction of implication. Plate one follows the cover on PDF page two.
+- [ ] Follow a statement through the Reader to the paper and visual guide. Test a deep link, chapter change, proof jump, return and keyboard focus at desktop and phone widths. Check the active image against the printed plate.
+- [ ] Inspect long displays, local symbols with different meanings, table cells, figures and captions. Confirm display equations remain inside addressable blocks and that the visible rendered math matches the source.
+- [ ] Record what was examined, what failed and which changes have been rechecked. Distinguish a source correction from a verified rebuilt page.
+
+* Directed review of three new Readers
+:PROPERTIES:
+:ID: org:01a28689-54f0-75f7-bc29-381a144d1578
+:ADDED: [2026-12-17 Thu 17:24]
+:END:
+This pass compares source, PDF and Reader structure. It covers the numbered labels and destinations, proof openings and endings, section routes and the subjects of the selected guide pages. It includes a local preview build and headless Chromium deep links on the live batch preview. Browser counts below concern only the content rendered at those links. This pass did not test mobile interactions, every individual link, visual layout or final notation maps.
+
+** surviving-block-loss
+:PROPERTIES:
+:ID: org:01a28689-54f0-75f7-bc29-3819389cfb0d
+:ADDED: [2026-12-17 Thu 17:24]
+:END:
+- Compared 11 statements and five equations. Twelve proof openings agree with PDF pages 2, 3, 4, 4, 4, 5, 6, 6, 8, 9, 10 and 10. Theorem 1.1's proof ends with storage costs, before the two-list output discussion.
+- At =thm:width= Chromium showed one proof button. Theorem 3.1 has a proof of the first bound and a separate proof of (2), both on page 4. The equation has its own proof anchor. Reported the missing second direct jump. Chromium on the revised live page now shows Proof 1 and Proof 2. The integration pass separately verified both jumps.
+- Checked the guide mapping against width.pdf. Plate 5 gives the extension obstruction in Lemma 3.2 and plate 6 gives the bound in Theorem 3.1. Plate 10 specializes transport to singletons. Plate 13 doubles projective directions over arbitrary finite fields. The corrected assignments and descriptions were present in reader.py on rereading. The live page initially showed plate 1 at the theorem deep link, and the revised Chromium sample shows the expected plate 6 on PDF page 7.
+
+** attention-subset-cost
+:PROPERTIES:
+:ID: org:01a28689-54f0-75f7-bc29-3818b4ede748
+:ADDED: [2026-12-17 Thu 17:24]
+:END:
+- Checked five consecutively numbered theorems and four equations. The explicit proofs of Theorems 1, 2 and 5 start on PDF pages 2, 4 and 10. Theorems 3 and 4 are argued through sections 2 and 3. Their identifying closing sentences distinguish those arguments from the subsequent material.
+- Compared all six support.pdf subjects. Plates 3–5 follow the denominator, separated grids and fixed ending arguments. Plate 6 compares both leading support counts. Chromium at =thm:stream= showed the section 3 route and guide PDF page 7.
+
+** projective-block-recovery
+:PROPERTIES:
+:ID: org:01a28689-54ef-7795-9815-79ccd6b15cae
+:ADDED: [2026-12-17 Thu 17:24]
+:END:
+- Checked 12 statements and three equations. Eleven explicit proofs start on PDF pages 3, 4, 5, 5, 6, 6, 8, 9, 10, 10 and 12. Theorem 1.1 needs both the upper-bound argument in section 6 and the limits in section 7. The verification proposition is separate.
+- Compared the selected access.pdf subjects. Plate 3 concludes that reading the full star determines the target. Recommended Proposition 3.5 for the link and confirmed the revised source mapping. Plate 12 handles the second batch and plate 13 the cost of checking the promise. Chromium at =thm:access= showed both section links and guide PDF page 13.
+
+All three initial browser samples had zero KaTeX error nodes. The repeat check of Theorem 3.1 also had zero KaTeX error nodes.
