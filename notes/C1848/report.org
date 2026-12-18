@@ -65,7 +65,11 @@ Balanced means Z = (ss^T − I)/√(n(n−1)) with s a sign vector. There are 2^
     2^{1−n}, and the limit is independent of the starting potential.
 
 Part (a), and λ in (b), are due to Cisneros-Velarde et al. (Theorems 4.4 and 4.5). A
-short proof is given for completeness. The frame language is ours.
+short proof is given for completeness. The surjectivity step in (b) is in substance
+Dykema and Strawn (arXiv:math/0307367, §4, read in part): Lemma 4.2 says when a
+projection is a regular point of the diagonal map, and Theorem 4.3 gives the
+manifold of constant-diagonal projections. Credit both. The index, coindex and
+the strict saddle property are not there.
 
 ** 2.3 Proof
 (a) At an equilibrium X² − λX = D with D diagonal. D is a polynomial in X, so it
