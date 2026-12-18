@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Can One Braid Pass Every Test?},
+\hypersetup{pdftitle={Braid matrices under strand deletion},
  pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Symplectic Images of Strand-Deletion Subgroups of Braid Groups}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -52,7 +52,7 @@
 \node[anchor=west] at (8.6,#1) {#3};}
 \mono{VISUAL GUIDE / STRAND DELETION}\par\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}Can one braid pass\\every test?\par}
+{\sizeat{36}{40}Braid matrices under\\strand deletion\par}
 \vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}{\sizeat{13}{16}Symplectic Images of Strand-Deletion\\Subgroups of Braid Groups\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
@@ -71,7 +71,7 @@
 \end{minipage}\vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in four plates}
 
-\plate{1}{THE ENDS OF A WORD}{Why does a diagonal entry cost an extra bit?}
+\plate{1}{THE ENDS OF A WORD}{For $s\ge2$, normalized outside diagonal entries are multiples of eight}
 {Ask for one pure braid with a given integral Burau matrix at $-1$ that becomes trivial upon each of $k$ separate deletions. Label those strands first.}
 \begin{panel}
 \sub{Erase one variable}{local argument}
@@ -108,7 +108,7 @@ For $s\ge2$ the shortest outside diagonal terms have all required letters once i
 \end{panel}
 \takeaway{Every shortest outside diagonal term has a partner. The normalized entry is divisible by eight for $s\ge2$.}
 
-\plate{2}{THE IMAGE}{The same congruence level can hide five independent bits}
+\plate{2}{THE IMAGE}{On five strands, only one of 32 cosets passes the fifth deletion}
 {Let $N_{n,k}$ be the image for the first $k$ deletions and $\Gamma_n[b]$ the ambient kernel modulo $b$. Take $n\ge5$, $2\le k\le n$ and $s=k-1$.}
 \begin{panel}
 \sub{Test the normalized entries}{from the paper}
@@ -144,7 +144,7 @@ The least contained principal level is $2^{s+2+[k<n]}$ by Section 1. Read the ex
 \end{panel}
 \takeaway{On five strands only one of the 32 cosets passing four deletions also passes the fifth.}
 
-\plate{3}{CHOOSING LABELS}{Which strands must we erase?}
+\plate{3}{CHOOSING LABELS}{For variable $k$, deciding if a valid set of $k$ deletions exists is NP-complete}
 {Keep the matrix fixed and vary the set $S$ of $k\ge5$ labels. A different representative may work for each set. Within one set it must pass every test.}
 \begin{panel}
 \sub{Read a graph from residues}{from the paper}
@@ -184,7 +184,7 @@ At $k=2t$ there is room for exactly $t$ whole pairs and no singles. The reductio
 \end{panel}
 \takeaway{With variable $k$, existence is NP-complete and counting is \#P-complete, even for commuting images.}
 
-\plate{4}{SIGNED ARTIN LENGTH}{How short can a braid with this matrix be?}
+\plate{4}{SIGNED ARTIN LENGTH}{Shortest lifts of circuit images have quadratic length in the number of strands}
 {In the circuit construction let $n=2m$ for $m\ge6$ graph vertices. Write $z_i=e_{2i-1}+e_{2i}$ and $E(x,y)=x\otimes y+y\otimes x$.}
 \begin{panel}
 \sub{Gather a row in one sweep}{from the paper}
