@@ -1,5 +1,12 @@
 {
   "slug": "the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators",
+  "titles": [
+    "Splitting three corners and thinning links give a stable state",
+    "Adjusting the third rotation lowers the energy",
+    "The diagonal attains the lower bound for escape",
+    "The four limiting saddles are nodes of the Cayley cubic",
+    "The escape path continues to synchrony at the same leading cost"
+  ],
   "plates": {
     "1": {
       "A": ["sec:branch", "A"],

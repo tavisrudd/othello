@@ -1,5 +1,12 @@
 {
   "slug": "rational-cusps-of-lov-sz-theta-for-powers-of-cycles",
+  "titles": [
+    "A closed cutoff at $2/5$ keeps every regular sample below the ratio $5/2$",
+    "One progression of zeros shifts by $\\pm 1/a$",
+    "At the pentagon, integration gives the powers $3/5$ and $7/5$",
+    "Lovász theta has a vertical left tangent and a horizontal right tangent",
+    "Improvements in the best theta value eventually come exactly $a$ points apart"
+  ],
   "plates": {
     "1": {
       "p": ["sec:slopes", "p"],

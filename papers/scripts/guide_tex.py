@@ -7,7 +7,6 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-import pymupdf
 
 # Balanced macro arguments, including nested groups and literal braces.
 def group(text, pos):
@@ -181,6 +180,7 @@ def ground_graph(svg):
 
 
 def extract(source):
+    import pymupdf
     pages,pre,snippets=parse(source)
     drawings=[b for p in pages for b in p['blocks'] if b['kind']=='diagram']
     if not drawings:

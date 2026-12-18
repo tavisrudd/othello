@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["pymupdf>=1.25"]
+# dependencies = ["pymupdf>=1.25", "pylatexenc==2.10"]
 # ///
 """Convert a trusted local guide to a native Reader preview and reusable fragments."""
 import argparse
@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 
 import guide_tex
 import guide_symbols
+from guide_author import inventory, review
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / 'summary/assets'
@@ -156,9 +157,15 @@ def convert(source, out):
         folder=Path(tmp)
         articles,records=zip(*(render(p,folder,tex) for p in pages))
         alias=source.parent.parent.name if tex else source.parent.name
-        notation=guide_symbols.resolve(alias,len(pages))
-        (folder/'guide.json').write_text(json.dumps(dict(alias=alias,source_sha256=digest,plates=records,notation=notation),
-                                                     indent=2,ensure_ascii=False)+'\n')
+        notation=guide_symbols.resolve(alias,[p['title'] for p in pages],source.with_name('notation.json'))
+        source_name=source.relative_to(HERE.parents[1]).as_posix() if source.is_relative_to(HERE.parents[1]) else source.name
+        runs=inventory(pages,tex)
+        manifest=dict(alias=alias,math_runs=runs,guide_source=source_name,
+                      source_sha256=digest,plates=records,notation=notation)
+        (folder/'guide.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
+        if notation:
+            report=review(runs,notation['plates'],guide_symbols.paper_symbols(alias))
+            (folder/'notation-review.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
         site=HERE/'guide_web'
         # Share the site's Atlas and Carbon variables without its global layout rules.
         css=(ASSETS.parent/'site.css').read_text()

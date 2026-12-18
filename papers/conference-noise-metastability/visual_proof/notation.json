@@ -1,5 +1,12 @@
 {
   "slug": "noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators",
+  "titles": [
+    "A flat energy landscape becomes a graph",
+    "The junction opens up three extra directions",
+    "Count the room, not the ground states",
+    "The same tube is an electrical resistor",
+    "Hops become a random walk"
+  ],
   "plates": {
     "1": {
       "\\varepsilon^{-3/2}": ["paper-start", "\\varepsilon^{-3/2}"],

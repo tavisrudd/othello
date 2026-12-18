@@ -70,21 +70,54 @@ corresponding Reader location on the summary site. Guide-only definitions
 are labelled with the plate number. The original PNGs and SVG outlines
 have no symbol hit targets.
 
-The converter looks up maps/<paper-alias>.json relative to this directory.
+Keep notation.json beside the guide source, including private source
+directories. Shared definitions live in the corresponding paper's
+notation/symbols.tex. The converter checks that the Reader agrees with
+those definitions and supplies the source links.
 Each plate key maps exact guide TeX spellings to a pair of Reader scope
 and spelling. A column key such as 1.2 overrides plate 1 in its right
-column. Use an object with title and meaning for guide-specific notation.
+column. For example, 1.2.3 overrides both within the third text block
+of that column. Count headings, paragraphs, captions and tables from
+one, skipping drawings. Use an object with title and meaning for guide-specific notation.
 Choose bindings by meaning. For example, the received word on plate 1
 of clebsch-rigidity uses the paper's spelling for redundancy.
+
+## Authoring and revision
+
+Scan the guide while editing. No TeX build or browser is needed for a
+TeX source. For executable HTML, use the output directory of the trusted
+converter. It contains the extracted math and a digest of the source.
+
+```sh
+source=papers/cycle-power-cusps/visual_proof/guide.tex
+uv run papers/scripts/guide_author.py "$source" > /tmp/guide-review.json
+uv run papers/scripts/guide_author.py "$source" --against "$old" > /tmp/guide-delta.json
+```
+
+For a new guide add --init followed by its Reader slug. This creates
+a new sibling notation.json with the current plate titles and empty
+bindings. Existing files are protected. Inspect each suggested match in
+context. A single spelling match can still have the wrong meaning.
+Each conversion with a sidecar also writes notation-review.json.
+Keep that diagnostic in the local build directory.
+Ambiguous spellings list the competing paper scopes. Leave unresolved
+notation visible for review. The scanner counts distinct spellings per
+block. Its estimates can miss symbols within scripts or split a product.
+The browser check below measures actual card targets.
+
+The optional --against takes a previous guide bundle. Review changed blocks,
+new spellings, broken references, absent bindings and coverage deltas.
+After a reorder, realign bindings before updating the titles. The converter
+rejects mismatched titles. Commit the sidecar with the source change.
 
 Run the following after rebuilding the Reader and the bundles.
 
 ```sh
-python3 papers/scripts/guide_symbols.py "$out"/*/
+uv run papers/scripts/guide_symbols.py "$out"/*/
 python3 papers/scripts/check_guide_html.py "$out"/*/
 ```
 
-The first command needs only Python. It checks the selected definitions,
+The first command runs without a browser. It checks the selected definitions,
 source anchors and bundle freshness. The browser test counts rendered
 targets and unused bindings and opens a card for every binding.
 Counts describe mapped occurrences. Unmapped notation still needs review.

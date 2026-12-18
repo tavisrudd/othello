@@ -442,6 +442,14 @@ reader's place and make the starting state recoverable.
   Inspect the README at reading width. Check alt text, relative PNG paths,
   image order and count, Pages PDF links and page fragments. Test the live
   PDF after deployment. If deployment is pending, record the outstanding check.
+- [ ] **Interactive notation.** For native Reader guides, keep
+  notation.json beside the guide source. Reuse the paper's scoped
+  notation/symbols.tex entries. Run papers/scripts/guide_author.py with
+  uv while editing, compare against the previous bundle and resolve
+  scope changes before accepting a new plate order. Review suggestions
+  by meaning. Check source freshness and rendered symbol cards using
+  the commands in papers/scripts/guide_web/README.md. Commit the map
+  with the source. Record uncovered notation in the review.
 - [ ] **Delivery.** Run the paper's check from the authoritative source.
   Preserve mandatory text and compare the disclosure with the standard.
   Follow `notes/export-and-mirror-conventions.md` for local synchronization.

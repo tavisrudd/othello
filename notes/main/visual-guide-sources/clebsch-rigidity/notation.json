@@ -1,5 +1,16 @@
 {
   "slug": "reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus",
+  "titles": [
+    "A syndrome off all fifteen chords requires three changes",
+    "The fifteen lines in this example miss twelve points on a conic",
+    "Each triple concurrence leaves one fewer point uncovered",
+    "Each chord contains at most two triple points",
+    "The conic forces exactly ten triple concurrences",
+    "Three concurrences impose three coordinate equations",
+    "Both golden roots give the same projective configuration",
+    "Any two unused matchings form a six-cycle",
+    "Triangle signs recover the two classes of support triples"
+  ],
   "plates": {
     "1": {
       "H": [

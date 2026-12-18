@@ -1,21 +1,20 @@
 // Guide spellings are explicitly scoped to a plate or one of its columns.
 const notation=JSON.parse(document.getElementById('notation').textContent);
 const guideSymbols=[];
-for(const plate of document.querySelectorAll('article.nativePlate')){
-  const number=plate.dataset.plate;
-  for(const scope of [number,number+'.1',number+'.2']){
-    for(const [form,entry] of Object.entries(notation.plates?.[scope]||{}))
-      guideSymbols.push({scope,form,entry,id:guideSymbols.length});
-  }
-}
+for(const [scope,bindings] of Object.entries(notation.plates||{}))
+  for(const [form,entry] of Object.entries(bindings))
+    guideSymbols.push({scope,form,entry,id:guideSymbols.length});
 
 function guideMath(el){
   const plate=el.closest('article').dataset.plate;
   const section=el.closest('section');
   const panel=section?plate+'.'+(section.previousElementSibling?2:1):null;
   const scope=new Map();
-  for(const item of guideSymbols)
-    if(item.scope===plate||item.scope===panel)scope.set(item.form,item.id);
+  const block=el.closest('p,h2,table');
+  const index=section&&block?[...section.querySelectorAll('p,h2,table')].indexOf(block)+1:0;
+  for(const key of [plate,panel,index?panel+'.'+index:null])
+    for(const item of guideSymbols)
+      if(item.scope===key)scope.set(item.form,item.id);
   const forms=[...scope.keys()].sort((a,b)=>b.length-a.length);
   const input=el.textContent;
   let tex='';
