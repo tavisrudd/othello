@@ -1,4 +1,4 @@
-#+title: C1332 | 5-adic Sym^3 Selmer upper bounds on three Buhler–Schoen–Top rank-two curves
+#+title: C1332 | Exact 5-adic Sym^3 Selmer basis and rank-two Bloch–Kato on three Buhler–Schoen–Top curves
 #+date: 2026-12-17
 
 * Result and scope
@@ -6,38 +6,40 @@
 :ID: org:01a2875e-409f-77a9-b259-c17674b4558e
 :ADDED: [2026-12-17 Thu 21:17]
 :END:
-Applying the uniform \(\ell=5\) line-field descent theorem of
-[[file:report--uniform-line-descent.org][report--uniform-line-descent.org]] to three of the six Buhler–Schoen–Top
-(BST) empirical order-two symmetric-cube curves from [[file:../C1351/report.org][C1351]] / [[file:../C1370/index.org][C1370]]
-gives, for \(T = \mathrm{Sym}^3 T_5(E)(-1)\) and \(W = T/5T\):
+Combining the uniform \(\ell=5\) line-field descent theorem of
+[[file:report--uniform-line-descent.org][report--uniform-line-descent.org]] with a mod-5 Frobenius-graph detector
+for the two Buhler–Schoen–Top (BST) 1-cycles \(A = P_*\Xi_a\) and
+\(B = \psi_* P_*\Xi_{-3-a}\) on \(E_a^3\) ([[file:../C1351/report.org][C1351]], [[file:../C1370/index.org][C1370]]) gives, for
+\(T = \mathrm{Sym}^3 T_5(E)(-1)\) and \(W = T/5T\):
 
-| BST \(t\) | \(a\)   | \(N(E)\) | bad primes (type, \(v_p(\Delta)\)) | \(D_M\)                           | \(h(M)\) (ERH) | \(\dim R_L(W)\) (uncond.)            | \(\mathrm{rank}\,\mathrm{Sel}_5\) (ERH) |
-|-----------+---------+----------+------------------------------------+-----------------------------------+----------------+--------------------------------------+-----------------------------------------|
-| \(5/2\)   | \(10/3\) | \(39\)   | \(3\,(I_1,1),\ 13\,(I_1,1)\)       | \(3^{16} 5^{25} 13^{16}\)         | \(2\ (C_2)\)   | \(\le 2 + \dim \mathrm{Cl}(M)[5]^{(\theta)}\) | \(\le 2\)                               |
-| \(4/3\)   | \(11\)   | \(312\)  | \(2\,(III^*,10),\ 3\,(I_1,1),\ 13\,(I_4,4)\) | \(2^{32} 3^{16} 5^{17} 13^{16}\) | \(2\ (C_2)\)   | \(\le 2 + \dim \mathrm{Cl}(M)[5]^{(\theta)}\) | \(\le 2\)                               |
-| \(2\)     | \(13/3\) | \(2793\) | \(3\,(I_1,1),\ 7\,(I_0^*,6),\ 19\,(I_4,4)\)  | \(3^{16} 5^{25} 7^{12} 19^{16}\) | \(2\ (C_2)\)   | \(\le 2 + \dim \mathrm{Cl}(M)[5]^{(\theta)}\) | \(\le 2\)                               |
+| BST \(t\) | \(a\)   | \(N(E)\) | bad primes (type, \(v_p(\Delta)\)) | \(D_M\)                           | \(h(M)\) (ERH) | detector primes & mod-5 rows | \(\mathrm{Sel}_5(T)\) (ERH) |
+|-----------+---------+----------+------------------------------------+-----------------------------------+----------------+------------------------------+-----------------------------|
+| \(5/2\)   | \(10/3\) | \(39\)   | \(3\,(I_1,1),\ 13\,(I_1,1)\)       | \(3^{16} 5^{25} 13^{16}\)         | \(2\ (C_2)\)   | \(37,83\): \([2,1],[2,0]\) (\(\det 3\)) | \(\mathbf Z_5\mathrm{cl}(A)\oplus\mathbf Z_5\mathrm{cl}(B)\cong\mathbf Z_5^2\) |
+| \(4/3\)   | \(11\)   | \(312\)  | \(2\,(III^*,10),\ 3\,(I_1,1),\ 13\,(I_4,4)\) | \(2^{32} 3^{16} 5^{17} 13^{16}\) | \(2\ (C_2)\)   | \(37,113\): \([4,2],[3,1]\) (\(\det 3\)) | \(\mathbf Z_5\mathrm{cl}(A)\oplus\mathbf Z_5\mathrm{cl}(B)\cong\mathbf Z_5^2\) |
+| \(2\)     | \(13/3\) | \(2793\) | \(3\,(I_1,1),\ 7\,(I_0^*,6),\ 19\,(I_4,4)\)  | \(3^{16} 5^{25} 7^{12} 19^{16}\) | \(2\ (C_2)\)   | \(13,23\): \([0,2],[1,0]\) (\(\det 3\)) | \(\mathbf Z_5\mathrm{cl}(A)\oplus\mathbf Z_5\mathrm{cl}(B)\cong\mathbf Z_5^2\) |
 
-- *Unconditional part:* For all three curves, full \(\mathrm{GL}_2(\mathbf F_5)\)
-  image, all local hypotheses (good ordinary at \(5\) with \(a_5=2\),
-  multiplicative non-5-divisible or \(H^0(I_p,W)=0\) at bad primes),
-  isomorphism of the degree-24 character field \(M\) of signature \((4,10)\),
-  and rank-1 ordinary local row at the unique \((e,f)=(2,2)\) prime \(P\mid 5\)
-  are certified unconditionally by explicit global units \(u_k, z_k\)
-  satisfying \(\sigma(u_k) = u_k^k z_k^5\) and \(v_P(u_k^{24}-1)=1\) for both
-  faithful eigenspaces \(k\in\{2,3\}\), without calling =bnfinit=.
-- *ERH-conditional part:* Under the Extended Riemann Hypothesis for Dedekind
-  zeta functions / finite-order Hecke characters (PARI =bnfinit=; see
-  [[file:../recent-advances-in-math.org][recent-advances-in-math.org]], Item 2.9.3 / OpenAI Family 384, status:
-  claimed with Lean scope =384.md=, not independently replayed here),
-  \(\mathrm{Cl}(M)\cong C_2\) for all three fields, so
-  \(\mathrm{Cl}(M)[5]^{(\theta)}=0\) and
-  \(\mathrm{rank}\,\mathrm{Sel}_5(\mathrm{Sym}^3 T_5(E)(-1)) \le 2\).
-- *Boundary:* No claim of 5-adic Abel–Jacobi independence of the two BST
-  cycles in \(H^1_f(\mathbf Q, \mathrm{Sym}^3 V_5(E)(-1))\) is made here
-  (C1354/C1370 establish a nonzero \(2\times 2\) height pairing determinant on
-  \(\mathrm{CH}^2(E^3)_{\mathrm{hom}}\)); once 5-adic cycle independence is
-  verified, the upper bound \(\le 2\) upgrades immediately to exact rank 2 and
-  \(\Sha(\mathrm{Sym}^3 E)[5^\infty]=0\).
+- *Unconditional part:* For all three curves, =verify_bst.gp= certifies
+  unconditionally (no =bnfinit=, no ERH) full \(\mathrm{GL}_2(\mathbf F_5)\)
+  image, all local hypotheses, isomorphism of the degree-24 character field
+  \(M\) of signature \((4,10)\), and rank-1 ordinary local row at the unique
+  \((e,f)=(2,2)\) prime \(P\mid 5\), giving
+  \(\dim_{\mathbf F_5} \mathrm{Sel}_5(T)/5 \le \dim_{\mathbf F_5} R_L(W) \le 2 + \dim_{\mathbf F_5}\mathrm{Cl}(M)[5]^{(\theta)}\).
+  Independently, =detect_bst.gp= certifies unconditionally that \(\mathrm{cl}(A)\)
+  and \(\mathrm{cl}(B)\) are linearly independent modulo 5 in
+  \(\mathrm{Sel}_5(T)/5\), hence span a saturated rank-2 \(\mathbf Z_5\)-submodule
+  and give \(\mathrm{rank}\,\mathrm{Sel}_5(T) \ge 2\).
+- *ERH-conditional exact basis and \(\Sha[5^\infty]=0\):* Under the Extended
+  Riemann Hypothesis for Dedekind zeta functions / finite-order Hecke
+  characters (PARI =bnfinit=; see [[file:../recent-advances-in-math.org][recent-advances-in-math.org]], Item 2.9.3
+  / OpenAI Family 384, status: claimed with Lean scope =384.md=, not
+  independently replayed here), =erh_class.gp= gives \(\mathrm{Cl}(M)\cong C_2\)
+  for all three fields, so \(\mathrm{Cl}(M)[5]^{(\theta)}=0\). Combining the
+  upper bound \(\dim_{\mathbf F_5} \mathrm{Sel}_5(T)/5 \le 2\) with the
+  unconditional mod-5 independence of \(\mathrm{cl}(A),\mathrm{cl}(B)\) gives,
+  for all three curves:
+  1. \(\mathrm{Sel}_5(\mathrm{Sym}^3 T_5(E)(-1)) = \mathbf Z_5\cdot\mathrm{cl}(A) \oplus \mathbf Z_5\cdot\mathrm{cl}(B) \cong \mathbf Z_5^2\),
+  2. \(\dim_{\mathbf Q_5} H^1_f(\mathbf Q, \mathrm{Sym}^3 V_5(E)(-1)) = 2\),
+  3. \(\Sha(\mathrm{Sym}^3 E)[5^\infty] = 0\) (since \(\dim_{\mathbf F_5} R_L(W) = 2 = \mathrm{rank}\,\mathrm{Sel}_5(T)\)).
 
 * Verification of hypotheses
 :PROPERTIES:
@@ -70,6 +72,44 @@ gives, for \(T = \mathrm{Sym}^3 T_5(E)(-1)\) and \(W = T/5T\):
      has Kodaira type \(I_0^*\) and \(v_7(j)=0\ge 0\) (quadratic twist of good
      reduction, \(I_7=\{\pm I\}\) acting as \(-1\) on \(W\), so \(H^0(I_7,W)=0\)).
 
+* Mod-5 Frobenius-graph detector
+:PROPERTIES:
+:ID: org:01a28768-c2a4-707c-b43b-db4d2aeacb85
+:ADDED: [2026-12-17 Thu 21:28]
+:END:
+At a good prime \(p\neq 5\) with \(p\equiv 2,3\pmod 5\) and
+\(\#E(\mathbf F_p)=5m\), \(5\nmid m\), the Frobenius eigenvalues on \(E[5]\)
+are \(1\) and \(p\), so the four eigenvalues on \(W=\mathrm{Sym}^3 E[5](-1)\)
+are \(\{p^{-1}, 1, p, p^2\} = \{1,2,3,4\}\) (unique eigenvalue \(1\)).
+Intersecting a codimension-2 cycle \(Y\) on \(E_{\mathbf F_p}^3\) with the
+pulled-back Frobenius graph \(\Gamma^{12}=\{(P,F(P),Q)\}\) and pushing forward
+to the third factor defines \(\lambda_p(Y)\in E(\mathbf F_p)[5]\cong\mathbf F_5\),
+which factors through \(\mathrm{cl}_{p,5}\colon \mathrm{CH}^2(E_{\mathbf F_p}^3)_{\mathrm{hom}}\to H^1(\mathbf F_p, H^3(\bar E^3,\mathbf F_5(2)))\)
+(the \(E^3\) analogue of =sym5-fano-selmer= Theorem =thm:graph-functional=).
+
+Because \(\varphi(C_a)\) is invariant under the cyclic 3-cycle \(\tau\),
+its Künneth \((1,1,1)\)-class lies wholly in \(\mathrm{Sym}^3 H^1(\bar E)(2)\)
+(zero projection to the 2-dimensional \(S_3\)-standard complement
+\(H^1(\bar E)(1)^{\oplus 2}\)). In \((s,t)=(x^2/z^2,y^2/z^2)\) on
+\(C_a: s^2+t^2+1+a(st+t+s)=0\), the condition \(X_2=X_1^p\) gives \(s=t^{-p}\)
+and the univariate degree-\((2p+2)\) equation
+\[
+  P(t) = t^{2p+2} + a t^{2p+1} + t^{2p} + a t^{p+1} + a t^p + 1 = 0,
+\]
+with no intersection points on \(xyz=0\). The sign condition \(Y_2=Y_1^p\)
+determines \(X_3=t^{-(p+1)}\) and
+\[
+  Y_3(t) = \frac{(2t+a+as)(2+as+at)}{s\, t^{(p+3)/2}\, (2s+at+a)^p}
+\]
+rationally in \(t\) (the two points of \(C_a\) above each root map to the
+same point on \(E_a\)). By the projection formula for the rational degree-4
+isogeny \(\phi\colon E_{-3-a}\to E_a\),
+\(\lambda_p(\psi_*\Xi_{-3-a}) = 4\,\phi(\lambda_p(\Xi_{-3-a}))\in E_a(\mathbf F_p)[5]\).
+=detect_bst.gp= checks squarefreeness of \(P(t)\), the conic equation,
+\(X_2=X_1^p\), curve membership of \((X_3,Y_3)\), \(\mathbf F_p\)-rationality
+of every Frobenius orbit sum, and \(\det\not\equiv 0\pmod 5\) at four primes
+per curve (all three first-pair determinants are \(3\bmod 5\)).
+
 * Replay and reproducibility
 :PROPERTIES:
 :ID: org:01a2875e-409f-77a9-b259-c174324d16f6
@@ -84,6 +124,8 @@ set -eo pipefail
 sha256sum -c notes/C1332/bst/bst.sha256
 # Independent unconditional verifier (no bnfinit, no ERH):
 choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq -s 512M notes/C1332/bst/verify_bst.gp
+# Unconditional mod-5 Frobenius-graph cycle independence detector:
+choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq notes/C1332/bst/detect_bst.gp
 # ERH class-group replay (bnfinit):
 choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq -s 512M notes/C1332/bst/erh_class.gp
 #+end_src
@@ -93,23 +135,21 @@ choom -n 1000 -- nix shell nixpkgs#pari --command gp -fq -s 512M notes/C1332/bst
 :ID: org:01a2875e-409f-77a9-b259-c173a64d64ad
 :ADDED: [2026-12-17 Thu 21:17]
 :END:
-- *Settled (ej):* All three BST curves share \(h(M)=2\) (\(\mathrm{Cl}(M)\cong C_2\))
-  and all satisfy the uniform \(\ell=5\) descent hypotheses even in the
-  presence of additive potential-good primes (\(III^*\) at 2 for \(t=4/3\),
-  \(I_0^*\) at 7 for \(t=2\)) and locally split \(E[5]|_{G_{\mathbf Q_5}}\)
-  (\(t=4/3\), \(v_5(D_M)=17\)). =verify_bst.gp= machine-checks all local
-  Kodaira types, \(v_p(j)\ge 0\), full \(\mathrm{GL}_2(\mathbf F_5)\) image,
-  and both faithful eigenspace witnesses \(k=2,3\) without calling =bnfinit=.
-- *Settled (tt):* The other three BST order-two curves are accounted for:
-  \(t=6\) (\(N=105\)) has multiplicative reduction at 5 (outside the
-  good-ordinary-at-5 theorem); \(t=5/9\) (\(N=6384\)) and \(t=1/8\) (\(N=6216\))
-  satisfy all local hypotheses (\(a_5=2\), irreducible \(\psi_5\), additive
-  \(I_3^*\) / \(III\) at 2 with \(H^0(I_2,W)=0\)), but their degree-24
-  discriminants exceeded a 120s =bnfinit= budget.
-- *Open:* (1) Certify 5-adic Abel–Jacobi independence of the two BST cycles on
-  \(39a1\) (\(t=5/2\)) to upgrade \(\le 2\) to exact rank 2 and
-  \(\Sha(\mathrm{Sym}^3(39a1))[5^\infty]=0\) (closing the arithmetic gap noted
-  in C1351 §Summary item 8). (2) Assemble the standalone general-theorem
-  write-up for C1332 combining the uniform odd-\(\ell\) proof with the
-  worked \(\ell=5\) (\(37a1\), BST \(t=5/2, 4/3, 2\)) and \(\ell=7\)
-  (\(176c2\)) applications. No incidental discovery outside scope.
+- *Settled (ej):* Both the upper bound (\(\le 2\) under ERH) and the
+  unconditional mod-5 independence (\(\ge 2\), saturated) pass on all three
+  BST curves (\(t=5/2, 4/3, 2\)), giving an exact integral \(\mathbf Z_5\)-basis
+  of \(\mathrm{Sel}_5(\mathrm{Sym}^3 T_5(E)(-1))\cong\mathbf Z_5^2\) and
+  \(\Sha(\mathrm{Sym}^3 E)[5^\infty]=0\) under Dedekind/Hecke ERH. This closes
+  the arithmetic Selmer gap noted in C1351 §Summary item 8 for all three curves.
+- *Settled (tt):* The Künneth \((1,1,1)\)-projection of \(\varphi(C_a)\) lies
+  purely in \(\mathrm{Sym}^3 H^1(\bar E)(2)\) by cyclic \(\tau\)-invariance,
+  and the univariate degree-\((2p+2)\) polynomial \(P(t)\) is squarefree with
+  transverse intersections away from \(xyz=0\) at all 12 tested primes.
+  The other three BST order-two curves remain accounted for: \(t=6\) (\(N=105\))
+  is multiplicative at 5; \(t=5/9\) (\(N=6384\)) and \(t=1/8\) (\(N=6216\))
+  pass all local hypotheses but exceeded a 120s =bnfinit= budget.
+- *Open:* Assemble the standalone general-theorem write-up for C1332
+  combining the uniform odd-\(\ell\) proof with the worked \(\ell=5\)
+  (\(37a1\), BST \(t=5/2, 4/3, 2\)) and \(\ell=7\) (\(176c2\)) applications
+  (and optionally extend to \(t=5/9, 1/8\) if a longer =bnfinit= run is wanted).
+  No incidental discovery outside scope.
