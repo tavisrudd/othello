@@ -1,0 +1,15 @@
+  2578 notes/C1835/generate.py
+  6276 notes/C1835/replay.py
+  1453 notes/C1835/filter.py
+  1646 notes/C1835/scout.py
+  1713 notes/C1835/line_test.py
+  9814 notes/C1835/proof.json
+   767 notes/C1835/line.json
+ 15006 notes/2026-08-30-c80-hall-helper.py
+ 10813 rust/scripts/c80_strict_overload_kernel.py
+ 12433 rust/scripts/c80_response_fibre_census.py
+ 11002 notes/2026-07-08-zone-repair-geometry.py
+  9976 notes/2026-07-08-zone-steering-census.py
+ 26023 notes/2026-07-08-intrusion-census.py
+  1663 notes/C1835/symmetry.py
+111163 total

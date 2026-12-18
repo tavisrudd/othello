@@ -1,0 +1,314 @@
+#+title: A shared strategy across two inequivalent order-23 arcs
+#+date: 2026-12-17
+
+* Result
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-631cad242361
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+Two positions with nine and eleven legal moves share a strategy on
+six of them. Each extra move admits a reply ending the game. Of the
+15 ways to pair the six common roles for the first response, exactly
+12 work on both boards. Nine strictly reduce overload on both.
+
+The larger board also solves the [[file:../C1834/2026-12-17-report.org][live replacement test]]. A newly
+born defect has a response on the required carrier pencil leaving
+four legal points on an empty line. The overload along the certified
+exchanges goes 51 → 3 → 2 → 0. The last four points really do have
+a three-way obstruction. Erasing just one other triple at the larger
+board changes its winner.
+
+These are interior positions, with no assertion of forced entry from
+the empty plane. They establish a local transfer across different
+projective classes. No bound on the number of classes covered at
+growing depth follows yet.
+
+* A sufficient condition for transfer
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-631bd46c7da9
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+Consider any finite hereditary placement game under normal play.
+At a position distinguish a subset C of the legal moves. Call the
+others extras. A pair of legal moves is clean if the two moves can
+be played together and no extra remains legal after both. Use this
+word only relative to the current C.
+
+Suppose a winning response strategy on the game restricted to C
+uses a clean pair for each possible first move there. Suppose also
+that every extra has a legal answer leaving no legal move. Then the
+same strategy wins on the whole board, with those immediate replies
+added. Indeed after the first core exchange every remaining move
+lies in C, and heredity prevents any eliminated move from returning.
+The remaining game is exactly the restricted continuation. This also
+works recursively if the extra replies leave certified P positions.
+
+For arcs, compatibility of two legal points means that their join
+misses the selected arc. An extra survives a compatible pair precisely
+when it is compatible with each point and the three are noncollinear.
+Thus the whole test for removing extras uses only pairs and triples.
+For a common core in several boards, intersect the sets of clean
+pairs in common coordinates. If every maximal play in the core has
+even length, it suffices that the intersection graph has no isolated
+vertex. Choose any incident edge as the response. A perfect matching
+is needed only if one insists on a fixed involution for the first
+exchange. In general, restrict the graph to pairs whose residual
+core games are P. This gives the exact test for this form of transfer.
+
+* Coordinates and common strategy
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-631a53ce7de5
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+Use the residual grid of [[file:../2026-08-30-c80-hall-helper.py][the C80 determinant replay]]. Integer i means
+(x,y)=divmod(i,23) in the affine chart, with the horizontal and
+vertical points at infinity already selected. No repeated row or
+column and no three collinear are allowed. Ω sums max(0,n−2) over
+empty nonaxis lines carrying n legal cells.
+
+Put A={0,24,58,77,98,237,410,333} and define
+  X=A∪{171,496},    Y=A∪{423,496}.
+The size of the full legal locus is projectively invariant. It is
+nine at X and eleven at Y. Projectivities may move the two marked
+infinite points, but their join already excludes all points at infinity.
+
+Both cores have four points L={131,255,304,389} on one line, together
+with 199 and a mate m. At X take m=423, at Y take m=171. All pairs
+are compatible. The only forbidden triples in the core are triples
+in L. Every maximal play uses two from L and both free points.
+For instance, pair 131 with 255, 304 with 389, and 199 with m.
+After a line pair play out the two free points. After the free pair
+answer any line point with a different one. This gives exactly the
+same continuation at both boards, including the same actual twelve
+selected cells after the free pair. The extra replies are
+
+| Board | Opponent → terminal answer |
+|-------+----------------------------|
+| X | 160 → 278, 278 → 160, 200 → 389 |
+| Y | 212 → 269, 269 → 212, 278 → 171, 347 → 389, 510 → 212 |
+
+This implements the [[file:../C1834/2026-12-17-report.org][C1834 simulation]] in both directions. Identify
+core moves by role. Map all extra challenges to any one extra challenge
+on the other board and lift its terminal response by the table. The
+simulation can forget the history once only core roles survive.
+
+At Y the legal partners of 278 are exactly 171 and 304, which are
+compatible with one another. The three are collinear. If just this
+triple constraint is removed, opening at 278 forces a three-move
+game. Thus the pair graph alone gives a false win for the opener.
+At X the pair graph alone still gives a loss, as checked by the
+graph Grundy calculation. The two graph games disagree while the
+actual games share a winning response strategy.
+
+* A newly born defect with strict descent
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-63198c1840d8
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+As in [[file:../C80/report--live-transport.org][C80]], a defect has no answer leaving zero legal cells or
+exactly two compatible legal cells. Use a second eight-cell parent
+  B={0,24,58,77,237,410,423,496}.
+Play 98 then 333 to reach Y. Both were defects at B. Move 199 has a
+small-boundary answer 347 at B and 178 after 98. After 333 it becomes
+the sole defect. This is a birth even under the reply-only convention.
+
+The consumed label 119 at B has certified answer 347. The remaining
+legal graph is the path 107–189–389, with every maximal play of length
+two. On the old point 237 the two lines are
+  {237,119,199} collinear,    {237,347,171} collinear.
+Thus the label and its answer both move along the prescribed pencil.
+At Y after 199 the six replies are 131, 171, 212, 255, 304, 389.
+Only 171 lies on the old answer line. It leaves L, where any two
+moves finish the game. The selected answer is forced by this carrier
+and old answer. Without that constraint 131, 304 and 389 also win
+and reach Ω=0. The other two lose immediately to 255 and 212
+respectively. Thus positive overload is optional in unrestricted play.
+
+The [[file:proof.json][strict survivor certificate]] includes both marked replies at B and
+the transferred reply at Y. It also includes A reaching X and Y.
+At X the free pair keeps Ω=2, so the strict certificate uses 131
+against either free point instead. The shared strategy above proves
+normal-play transfer independently of that choice.
+
+* Closeout · ej + tt
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-63186f70c693
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+** What explains 12 and 9?
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-6317678c8b74
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+At X every core pair is clean. At Y precisely {199,255} fails.
+It leaves the extra 212 isolated, giving an immediate win to the
+opponent. One forbidden edge removes exactly three of 15 matchings.
+Of the twelve remaining matchings, three pair the two free points
+and preserve overload at X. All others pair each free point to a
+line point. Such a mixed pair leaves a star with three leaves, since
+the three remaining line points now conflict in pairs. A line pair
+leaves only the free pair. Both cases have zero overload. Hence nine
+matchings give a common strict first exchange. Subsequent replies
+can depend on the surviving points.
+
+** A larger family with the same proof
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-631695e80b84
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+Replace four collinear points by k≥3 and keep the two free roles,
+with just the same triple rule. The restricted game still always
+ends after four moves. Keep the terminal answer condition on each extra. For core moves, one may discard all edges
+between the free points and test only mixed and line pairs. If the
+remaining common clean graph has no isolated vertex, every first
+response can be chosen to give zero overload in an arc realization.
+Indeed either there are only two free points left, or all remaining
+line points are on a line already occupied by the selected line
+point, with just one free point off it. No other empty line can
+carry three legal points. This covers arbitrary k without a growing
+list of target types. It does not establish which k occur in play.
+
+** A test for an unavoidable live response
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-6315bc036bdc
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+There is a smaller target than checking arbitrary game trees. After
+the opposing move f, suppose the remaining legal cells are precisely
+m and n≥4 cells on one empty line. Let d count the line cells compatible
+with m. Then m is the unique winning answer and leaves positive overload
+exactly when
+  3 ≤ d < n.
+Answering m leaves d points on the
+line. For d≥3 this wins and leaves overload d−2. If d<n, answering
+any line cell instead lets the opponent select a different line cell
+incompatible with m, ending play. If the answer itself is the only
+incompatible cell, any other line cell works since m is already gone.
+If d=n, any line answer leaves a star with all remaining line points
+joined to m, which is also P. The overload before f is at least n−2,
+so a forced live answer automatically descends strictly. In this
+pattern f is a defect since neither answer type leaves a small
+boundary (after a line reply at least n−1 cells remain).
+
+There is a simple way to make this compatible with the transfer lemma.
+Start with the k-point line core and free pair f,m. Add a point z on
+the same line compatible with f but conflicting with m. Give z a
+private partner t compatible only with z. Require no further moves
+or ternary obstructions beyond the indicated line. Answer z and t
+by one another, the free pair together and any line challenge in the
+core by a different core line point. The extra z cannot survive a
+line pair or the free pair. Thus the board is P and after f the
+criterion applies with n=k+1 and d=k. This is a conditional incidence
+pattern, with a consistent abstract hereditary game. Realization by
+an arc and a preceding exchange making f a new defect remain open.
+At Y the extra 212 lies off the line and spoils just one mixed pair.
+
+** A bounded test of the missing case
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-6314aeefe433
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+Fix the line through 131 and 255 and the twelve-cell set
+U=X∪{199,423}. Test every eleven-cell arc containing at least six
+members of U, with this line empty, at least four legal cells on it
+and precisely one legal cell off it. There are ten distinct cases.
+Nine have (n,d)=(4,4) and one has (4,2). None qualifies. No test on
+other lines, smaller overlaps or different sizes is implied.
+
+[[file:line_test.py][The enumeration]] begins with all 924 six-subsets of U, then adds
+five legal off-line cells in increasing index order. A legal menu
+only shrinks, so dropping a prefix with fewer than four remaining
+line cells is safe. Every eligible arc has such a prefix by heredity.
+Run all prefixes to exhaustion. The 1,476 qualifying visits include
+duplicate roots. Deduplicate on the sorted eleven cells before
+counting. [[file:line.json][The ten menus and visit counts]] record the result with
+each menu identified by the state, off-line point, n and d.
+
+For the nine cases with d=4, adjoining the off-line move gives just
+one projective class, represented by U with the two infinite points.
+Marking the added point splits the nine into two classes, four with
+representative 423 and five with representative 237. Thus the nine
+visits to d=4 give only two geometrically different tests.
+
+Here is the normalization in [[file:symmetry.py][the symmetry check]]. The full arc after
+adjoining the move has its four remaining legal points on a unique
+line. A projectivity between endpoints must carry this line to itself.
+Use it as infinity, with coordinates (x,z)/(2y−3x−17z) on homogeneous
+points [x:y:z]. Each permissible map is now affine. Put the marked
+point at zero and take each ordered pair of other arc points as the
+two coordinate vectors relative to it. They are independent by the
+arc condition. The least sorted list is a complete pointed invariant
+by change of affine frame. Comparing all choices of origin also
+checks the unmarked identification. Over the prime field there are
+no additional field automorphisms.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-631396ae1196
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+- Settled. One extra surviving one pair accounts for all three failed
+  matchings. A separate collinear triple explains why deleting ternary
+  constraints reverses the outcome at Y.
+- Settled. A newly born defect can be transported with positive overload
+  and strict descent. The old terminal-pair guard is sufficient here.
+  The new endpoint fails the older triangle-free compatibility guard.
+- Open. Does a new defect ever require positive overload under every
+  winning response? The three alternatives at Y prevent that conclusion.
+  The marked line lacks d=3 in the ten nearby cases. No general
+  exclusion is known from this test. The [[file:../C80/report--conic-entry.org][earlier forced example]] concerns an inherited defect.
+- Open. Can repeated transfers handle several simultaneous births or
+  eliminate extra moves over many rounds? The present proof clears
+  extras in one exchange. No conjecture about general entry is used.
+
+The controls and counts answer the transfer question directly. No
+separate incidental discovery was identified.
+
+* Replay and trust boundary
+:PROPERTIES:
+:ID: org:01a2870d-2a34-722b-85ce-6312f45bc764
+:ADDED: [2026-12-17 Thu 19:48]
+:END:
+
+From the repository root with CPython 3.13.18, standard library,
+assertions enabled. [[file:SHA256SUMS][SHA-256]] and [[file:bytes.txt][byte counts]] include all inputs.
+
+#+begin_src sh
+sha256sum --quiet -c notes/C1835/SHA256SUMS
+python3 -B notes/C1835/filter.py
+python3 -B notes/C1835/generate.py --check
+python3 -B notes/C1835/line_test.py --check
+python3 -B notes/C1835/replay.py
+python3 -B notes/C1835/symmetry.py
+#+end_src
+
+Use --write instead of --check to regenerate the two artifacts.
+The discovery sample extended {0,24,58,77,98} to eight cells by
+uniform choices from sorted legal indices using Random(1835).
+The filter recovers draw 25017 (zero based) of 30,000, fixes the
+successful additions, then recovers the alternate parent by removing
+two selected cells. It is a targeted reconstruction. No hit rate or
+exclusion rests on the exploration.
+
+The native Ergodis and Evolve interfaces do not supply this recursive
+C80 survivor certificate with marked responses, line capacities and
+the independent grid replay. We use the existing strict kernel and
+the card's bitset incidence search. Each proof row gives the selected
+indices, Ω and the list of opponent/answer pairs. The determinant
+replay verifies legality, exact coverage, strict descent and graph
+Grundy zero at the boundary, from both roots, rejecting unreachable
+rows. It checks 127 states and 177 responses, the shared core, all
+first matchings and the two marked lines. The graph controls ignore
+all ternary constraints intentionally. The independent replay also
+checks all ten final line candidates. Exhaustion relies on the bitset
+enumerator and the pruning argument above. No Lean proof is claimed.

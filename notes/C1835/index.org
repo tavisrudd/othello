@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1835
+:LANE:     cap
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked to pursue the C1834 strategy-transfer recommendation
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:ID: org:01a28700-b202-76c3-8eed-a55c31fc9b33
+:ADDED: [2026-12-17 Thu 19:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 19:35]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+- Card state STARTED → DONE [2026-12-17 Thu 19:50]
+  Note: Transfer across two inequivalent q=23 arcs, strict live birth on a fixed carrier, and a bounded test for unrestricted necessity. Independent replay covers 177 responses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:END:
+#+title: C1835 — Transfer winning replies between inequivalent arcs through live q=23 defects
+#+date: 2026-12-17
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28700-b202-76c3-8eed-a55ba6528cb1
+:ADDED: [2026-12-17 Thu 19:34]
+:END:
+
+Follow [[file:../C1834/2026-12-17-report.org][the strategy transfer question]] and [[file:../C80/report--live-transport.org][the live defect tests]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28700-b202-76c3-8eed-a55a3b38902c
+:ADDED: [2026-12-17 Thu 19:34]
+:END:
+
+Own notes/C1835/ and its card lifecycle. Require a common reply rule across
+inequivalent positions, complete response coverage and independent
+replay of any claimed live defect transfer.
+
+* DONE Transfer winning replies between inequivalent arcs through live q=23 defects
+:PROPERTIES:
+:ID: org:01a28700-b202-76c3-8eed-a559abdd8eae
+:ADDED: [2026-12-17 Thu 19:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-17 Thu 19:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a286f0-27e2-7430-9c8e-1bbfe4bac191
+:END:
+
+[[file:2026-12-17-report.org][The shared strategy, same-carrier exchange and limits]] and
+[[file:replay.py][independent replay]] certify two unequal menus with twelve common
+first-response matchings. The marked live reply is forced on its
+carrier line. For unrestricted necessity see the final line test.

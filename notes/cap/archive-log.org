@@ -15,6 +15,7 @@
 - [2026-11-29 Sun 11:46] [[file:../C1301/index.org][C1301]] — Every legal seventh and eighth preserves the exact order-31 finish on move 17. The report gives the field formula and an order-61 permanent mirror strategy from a 16-point arc.
 - [2026-12-17 Thu 12:52] [[file:../C1823/index.org][C1823]] — Standalone twelve-plate PDF with 23-target opening replay, quintic example and original Quixote drawing. Verified and copied to Downloads.
 - [2026-12-17 Thu 19:33] [[file:../C1834/index.org][C1834]] — Proved parity completion bounds and sharp fixed-depth strategy orbit growth. Compared C1737 and Vojta, identified reply lifting as the next test.
+- [2026-12-17 Thu 19:50] [[file:../C1835/index.org][C1835]] — Transfer across two inequivalent q=23 arcs, strict live birth on a fixed carrier, and a bounded test for unrestricted necessity. Independent replay covers 177 responses.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cap
