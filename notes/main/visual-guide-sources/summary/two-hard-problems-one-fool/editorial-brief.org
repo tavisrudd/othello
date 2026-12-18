@@ -1,5 +1,45 @@
 #+title: Two Hard Problems, One Fool? | Private editorial brief
-#+date: 2026-12-17
+#+date: 2026-12-17, revised 2026-12-18
+
+* Revision · the search for structure (18 December 2026)
+
+- [X] Tavis redirected the story in conversation. It is about the
+  possibly foolish search for structure and no longer about a bridge
+  between two problems. Node Kayles is the base case of the game.
+  Keep the title, the Don Quixote drawing, its labels and the closing
+  sheet. Rewrite the narrative as one piece, without local patches.
+  This section supersedes the question, sequence and ending below.
+- [X] Question. When a pattern turns up early in a hard problem, how
+  could we tell whether it means anything? Structure is the only thing
+  that makes either search possible, and it has also misled us.
+- [X] Answer the guide may give. A pattern has earned trust when an
+  argument says why it must continue. For Kayles on a path a theorem
+  turns a finite check into a proof. Nothing of that kind supported
+  our conjecture. The guide leaves open which case we are in at 29.
+- [X] Sequence. (1) Kayles on a path, where a pattern keeps its promise.
+  (2) One size-3 game settles its board by symmetry. (3) A cap game ends
+  as Kayles on a graph, up to lines of three. (4) Early patterns on small
+  boards. (5) The opening and the pentad. (6) The counterexample. (7) Its
+  certificate. (8) The same moves at 29 and 31, the centre of the story.
+  (9) A strategy we can see and cannot force. (10) Dimension two, proved
+  at 7. (11) A search with 550 independent columns. (12) The pentad seen
+  again. (13) A cancellation at one prime. (14) What each pattern was
+  worth, and the question left open.
+- [X] The pentad is the route to the counterexample. It also exists at
+  29, where the second player wins, so it does not explain the winner.
+  In the arithmetic it is a temptation and a local identity. The guide
+  promises no transfer between the problems.
+- [X] Limits. PSPACE-completeness concerns arbitrary graphs and says
+  nothing about cap positions. The failure of short rules concerns the
+  33,762 rules tested in C1838. The order-17 sweep rests on one program.
+  The other ten classes of fifth move at 31 remain undecided.
+- [X] Tone. Wry at the start, with real doubt by the end. The fool is
+  sometimes right. Both the proof at 7 and the result at 31 came from
+  looking for structure.
+- [X] New evidence. C1838 for rules on small boards. C1835 for the
+  size-23 position. verify.py recomputes the Kayles values, the period
+  check and that position. Period theorem and hardness are classical,
+  Guy and Smith 1956 and Schaefer 1978.
 
 * Scope and reader
 

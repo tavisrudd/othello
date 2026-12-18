@@ -1,0 +1,150 @@
+#+title: C1839 | Plate plan for the recast guide, and the split for a fresh session
+#+date: 2026-12-18
+
+* Why this plan exists
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-0919ef15df37
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+Tavis redirected the story on 18 December: the guide is about the
+possibly foolish search for structure, not a bridge between two
+problems. Node Kayles is the base case of the game. Keep the title,
+the Don Quixote drawing and the closing sheet.
+
+A safety classifier stopped the earlier drafting pass. The likely
+match is the relation-collection material in the arithmetic half,
+which reads like the relation and linear-algebra stages of an index
+calculus. Nothing in the research is cryptographic, and the flag is a
+false positive, but the material is not needed by the new story, and
+removing it costs the guide nothing. See the trigger analysis in the
+report.
+
+Tavis will draft the prose for the retained parts in a fresh session
+that never receives the excluded material. This card then integrates.
+
+* What the fresh session must not receive
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-09181381f03f
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+Exclude these, by file and by topic. None is needed for the new story.
+
+- Current plates 09, 11 and 12 of =guide.tex=, and the ``One local
+  calculation at 71'' panel on page 3. Together these are the only
+  places the excluded method appears.
+- The prologue rows ``Where we're stuck'' and the part II row ``The
+  obstacle'', which summarize it.
+- =notes/C1737/= entirely, in particular =join.org=, =saturation.org=,
+  =strict.org=, =detector.org=, =dlog.org=, =adaptive.org= and the
+  =pentads.org= cancellation sections.
+- By topic: searching for multiplicative relations among prime ideals,
+  factor bases, matrices of prime contributions and their rank, weight
+  vectors annihilating them, integer lifts refined by lattice methods,
+  norm screening, saturation, and the detector primes 71 and 971.
+
+* What the fresh session should receive
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-0917c35d53da
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+- This plan, the revised brief, =papers/style-guide.md= and
+  =notes/visual-proof-design.md= in full.
+- Game authorities: C80 (=report--unrestricted-counterexample.org=,
+  =report--field-invariants.org=), C1297--C1302, C1835, C1836, C1838.
+- Arithmetic authorities: the READMEs and manuscripts of
+  =sym5-fano-selmer=, =sym5-griffiths-tower=, =sym5-griffiths-all-depth=,
+  =sym5-griffiths-density=, =sym5-griffiths-exceptional= and
+  =sym5-griffiths-level3=.
+- Classical game facts: Guy and Smith 1956 for the period of the
+  Dawson sequence, Schaefer 1978 for hardness on arbitrary graphs.
+
+* The replacement for the excluded half
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-0916ea2e8502
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+The arithmetic half changes question, not objects. It keeps the curve
+176c2 and the same two Fano-surface cycles. Instead of bounding the
+Selmer dimension at 29 from above, it follows one cycle along the
+tower of 3-isogenies and asks how far the resulting pattern reaches.
+
+This is the stronger story for the new theme, and the two halves now
+answer the same question in opposite directions.
+
+- In the game a pattern looked universal on small boards and died.
+  We still have no theorem, so we cannot decide the next board.
+- In the arithmetic the pattern survived. Repetition up the tower
+  gives a new independent piece at every depth, and the conclusion
+  holds for almost all curves and then for all but finitely many
+  rational j-invariants. Yet the exceptional set is not effective,
+  and three stubborn curves remain at level three.
+
+Both searches end unable to decide the next case: one for want of a
+theorem, the other for want of effectivity. That is the ending.
+
+* Plate plan · 14 plates
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-091583f65b55
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+Owner column: =new= needs fresh prose, =keep= is approved material
+that moves unchanged, =rework= keeps the figure and changes the text.
+
+| Plate | Heading | Input and visible operation | Closing line and next question | Owner | Authority |
+| 01 | The base case of the game | Play Kayles on a path. Tabulate the Grundy values. | The sequence repeats with period 34 after five exceptions, and a theorem says it must. A finite check became a proof. | new | Guy and Smith 1956; =verify.py= recomputation |
+| 02 | Normal play | The board of size 3. Three moves, then the fourth closes everything. | One game settles the board because a projectivity carries any triangle to this one. | keep | C80 rules, elementary |
+| 03 | The residual game is Node Kayles | Once no empty line holds three legal points, join two legal points when both can still be played. The rest of the game is Kayles on that graph. | The extra difficulty is exactly the lines of three. At one size-23 position, dropping them reverses the winner. | new | C1835; C1838 =game.py= |
+| 04 | Small boards suggest a law | Rank legal replies by a few invariant counts. Try every such rule. | All 33,762 rules win at sizes 5 and 7, 9,416 at 11, 2,162 at 13 and none at 17. The pattern was in the rules, not the game. | new | C1838 =results.jsonl= |
+| 05 | The opening | Normalize the frame. Complete a five-cycle on a conic. | A regular pentad gives five replies for the price of one, unless the rotation fixes the reply. | keep | C80 opening and field invariants |
+| 06 | The counterexample | Cover all 703 sixth moves with 23 losing targets. | The first player wins at size 31. At 29 two targets give the second player a reply to every fifth move. | keep | C80; C1298 |
+| 07 | The table | Decode a pair, transport a target in all 840 ways. | 667 moves occur under one target and 36 under two. A reply exists everywhere. | keep | C80 =unrestricted-q31.json= |
+| 08 | The computer proof | Read the strategy tree upward. Delete the line through a new pair. | The checker followed play to the end from 1,837,579 eleven-point positions. | keep | C80 certificate |
+| 09 | The field changes | Play the same ten moves modulo 29 and modulo 31. Reduce 319. | The same opening has opposite winners. What decides it is which lines happen to close, not the symmetry we used to find it. | rework | C1297; C1299; C1300 |
+| 10 | Symmetry we cannot force | A half-turn at size 61 pairs every remaining move, once two lines close. | We can see the winning strategy and cannot make the game enter it. | keep | C1301; C1302 |
+| 11 | The rank prediction | A double zero at the centre against a dimension in Galois cohomology. | Dimension two is proved at 7. At 29 two classes are independent and the upper bound needs an input we do not have. So change the question. | rework | =sym5-fano-selmer= |
+| 12 | Carry the cycle up the tower | Move one Fano-surface cycle along a chain of 3-isogenies. Collect its Galois conjugates. | Each depth contributes a new independent piece, and an argument now reaches every depth, not only some. | new | =sym5-griffiths-tower=; =sym5-griffiths-all-depth= |
+| 13 | Almost every curve | Count points on a curve modulo 23. The reader can test one. | Good reduction at 23 with a=±3, or 47 with ±6, or 53 with ±12, forces the conclusion. That is density one. | new | =sym5-griffiths-density= |
+| 14 | The exceptions we cannot name | Narrow the rational j-invariants that could escape. | All but finitely many j are settled, the finite set is not effective, and eight level-three curves have come down to three. | new | =sym5-griffiths-exceptional=; =sym5-griffiths-level3= |
+
+Sections: I the game, plates 01--10; II the cycles, plates 11--12;
+III how far the pattern reaches, plates 13--14. Keep the prologue and
+the scale page, the closing sheet and both appendices.
+
+If Tavis wants fewer plates, cut in this order: 10, then one of 07
+and 08. Do not cut 01, 03, 04 or 09; they carry the new theme.
+
+* Decisions needed before drafting
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-0914d767019c
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+1. Approve the change of arithmetic question, from the upper bound at
+   29 to the reach of the tower. It keeps the curve and the cycles and
+   changes which papers the guide companions.
+2. The second windmill is labelled ``every prime''. With this half it
+   should read ``every curve'' or ``every rational j''. The drawing
+   itself does not change.
+3. Plate count 14, giving a 23-page PDF. Current guide is 21.
+
+* Work this card still owns after the prose arrives
+:PROPERTIES:
+:ID: org:01a28a58-60cb-7210-84a0-0913ee6838e5
+:ADDED: [2026-12-18 Fri 11:09]
+:END:
+
+- Integrate the drafted prose into one narrative, checking that each
+  closing line sets up the next plate and that the three sections read
+  as one argument rather than two halves.
+- Rebuild: page count, outline, footers =n/14=, link destinations,
+  Wikipedia list, 23 page renders, both accordions, the feature block
+  in =papers/summary/README.md=, =GUIDES.md=, and the generated
+  =discover/index.html= and =visual-guides/index.html= intro text.
+- Extend =verify.py= with the Dawson period recomputation, the size-23
+  position of plate 03 and the rule counts of plate 04.
+- Colour and grayscale inspection, repeat build, Downloads copy.

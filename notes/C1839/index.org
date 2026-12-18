@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1839
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked to refocus the guide from a bridge between problems to the possibly foolish search for structure, with Node Kayles as base case
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 6bef9cb7-a2a5-411f-a308-8fea0a2d0bc2
+:ID: org:01a28a50-654d-7506-8448-1ac61c0f6415
+:ADDED: [2026-12-18 Fri 11:00]
+:END:
+#+title: C1839 — Recast Two Hard Problems, One Fool? around the search for structure
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28a50-654d-7506-8448-1ac5f61962e2
+:ADDED: [2026-12-18 Fri 11:00]
+:END:
+
+Recast Two Hard Problems, One Fool? around the search for structure
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28a50-654d-7506-8448-1ac41d60299e
+:ADDED: [2026-12-18 Fri 11:00]
+:END:
+
+Own notes/C1839/, the guide source under
+notes/main/visual-guide-sources/summary/two-hard-problems-one-fool/ and
+its published tree under papers/summary/. Do not touch the mathematics
+of any paper.
+
+Recast the narrative around the search for structure, per
+[[file:plan.org][the plate plan]] and the revised editorial brief. Tavis drafts the prose
+for the retained plates in a fresh session that never receives the
+excluded material listed in the plan. This card integrates that prose
+into one story, rebuilds and validates.
+
+Acceptance: 14 plates in three sections reading as one argument, the
+build and repeat comparison passing, every page inspected in colour
+and grayscale, and no excluded material anywhere in the source.
+
+* TODO Recast Two Hard Problems, One Fool? around the search for structure
+:PROPERTIES:
+:ID: org:01a28a50-654d-7506-8448-1ac358bf8e67
+:ADDED: [2026-12-18 Fri 11:00]
+:END:
+
+Blocked on three decisions in [[file:plan.org][the plan]]: the change of arithmetic
+question, the second windmill label and the plate count.
