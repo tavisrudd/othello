@@ -54,3 +54,44 @@ This pass compares source, PDF and Reader structure. It covers the numbered labe
 - Compared the selected access.pdf subjects. Plate 3 concludes that reading the full star determines the target. Recommended Proposition 3.5 for the link and confirmed the revised source mapping. Plate 12 handles the second batch and plate 13 the cost of checking the promise. Chromium at =thm:access= showed both section links and guide PDF page 13.
 
 All three initial browser samples had zero KaTeX error nodes. The repeat check of Theorem 3.1 also had zero KaTeX error nodes.
+
+* Directed review of the two additions and eight-paper browser check
+:PROPERTIES:
+:ID: org:01a28693-424e-7055-a67b-348d3df19018
+:ADDED: [2026-12-17 Thu 17:35]
+:END:
+
+** ordered-reconstruction
+:PROPERTIES:
+:ID: org:01a28693-424e-7055-a67b-348c8504123b
+:ADDED: [2026-12-17 Thu 17:35]
+:END:
+
+- Matched eight results and eighteen equations. The five explicit proofs begin on PDF pages 7, 10, 13, 14 and 15. Their endpoints are the contradiction in the Monge argument, the integrated error estimate, equation (15), the relative error estimate and the reference to section 1. The three extended arguments follow their statements in sections 1, 2 and 4.
+- The first preview at =eq:entry= selected plate 4. Giving the illustrated equation its own reading context restored plate 5. Reflection and averaging equalize the two middle masses. The entry rule alone can split them unequally.
+- The rebuilt preview passed 687 KaTeX expressions. The Reader audit counted all 118 entries and 147 spellings in 939 matches.
+
+** channel-information-profiles
+:PROPERTIES:
+:ID: org:01a28693-424e-7055-a67b-348bf6fef581
+:ADDED: [2026-12-17 Thu 17:35]
+:END:
+
+- Matched seventeen statements and their proof boundaries, including the separated proofs of Theorems 1.1 and 5.5. Checked the printed theorem subtitles, the single numbered equation and the alphabetic appendix against the PDF. The manuscript contains its disclosure inline.
+- Compared the seven printed subjects in order, from shared parity through exact privacy. The rank-two section and signed appendix use the related privacy plate. Neither has a dedicated plate.
+- The rebuilt preview passed 728 KaTeX expressions. The Reader audit counted all 201 entries and 240 spellings in 1140 matches.
+
+** Scope of the browser check
+:PROPERTIES:
+:ID: org:01a28693-424e-7055-a67b-348ad715bbf7
+:ADDED: [2026-12-17 Thu 17:35]
+:END:
+
+Run the additional fixture from the repository root with the generated summary as SITE.
+
+#+begin_src sh
+python3 notes/C1804/check_batch_readers.py "$SITE"
+#+end_src
+
+- The eight-paper preview and the staged seventeen-paper site passed this fixture for the eight additions at 1440 and 390 pixels. Each pass checks a deep link and its printed plate, proof ownership and section destinations, a proof jump and history return, and focus after selecting a section. It follows both buttons on the two-part result in =surviving-block-loss=. It checks notation rendered in the browser. The independent spelling counts come from the offline audit.
+- The original static checker in this run passed the nine earlier papers and =channel-information-profiles=. It expected inline proof wrappers for eleven section arguments and flagged the equation anchor for the second proof of Theorem 3.1 in =surviving-block-loss=. The additional browser fixture checks the actual section links and both proof anchors. It does not alter those static conditions.

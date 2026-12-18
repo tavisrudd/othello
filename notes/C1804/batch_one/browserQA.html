@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>Eight Reader checks</title>
+<script type="module">
+// Independent expected addresses, proof boundaries and printed plate numbers.
+// Each row names a slug, its paper, statement count, illustrated passage,
+// plate, an inline proof to follow and all the arguments in section prose.
+const cases=[
+ ['counting-grid-sets-with-few-predecessors','edit-robust-summaries',10,
+  'thm:sharp',6,'prop:states',{'thm:scores':['sec:order']}],
+ ['minimax-reconstruction-of-ordered-families-in-total-variation','ordered-reconstruction',8,
+  'eq:entry',5,'lem:monge',{'thm:path':['sec:path'],'thm:binomial':['sec:binomial'],'thm:precision':['sec:precision']}],
+ ['minimum-cost-spanning-families-resilient-to-one-subspace-loss','surviving-block-loss',11,
+  'thm:width',6,'thm:width',{}],
+ ['robust-recovery-of-sign-matrices-from-balanced-fourth-traces','balanced-trace-decoding',5,
+  'thm:robust',10,'thm:clean',{'thm:robust':['sec:protection'],'thm:checks':['sec:checks']}],
+ ['sharp-support-bounds-for-offline-and-streaming-softmax-attention','attention-subset-cost',5,
+  'thm:stream',6,'thm:seven-tokens',{'thm:finished':['sec:finished'],'thm:stream':['sec:stream']}],
+ ['two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius','projective-block-recovery',12,
+  'thm:access',12,'prop:star',{'thm:access':['sec:batches','sec:limits']}],
+ ['when-adaptation-saves-lists-in-two-resource-allocation','ordered-allocation-tests',8,
+  'thm:precision',3,'lem:run',{'thm:precision':['sec:fixed','sec:3','sec:4','sec:walk'],'thm:lists':['sec:6']}],
+ ['which-information-profiles-can-finite-channels-realize','channel-information-profiles',17,
+  'thm:ties',6,'thm:deletion',{}]
+];
+const errors=[], delay=()=>new Promise(resolve=>setTimeout(resolve,100));
+for(const [slug,alias,count,start,plate,proof,routes] of cases){
+ for(const width of [1440,390]){
+  const frame=document.createElement('iframe'), path='math-papers-summary/paper/'+slug+'/read/';
+  const fail=message=>errors.push(alias+' '+width+' '+message);
+  const test=(ok,message)=>{if(!ok)fail(message)};
+  try{
+   frame.width=width;frame.height=900;
+   const ready=new Promise(resolve=>frame.onload=resolve);
+   frame.src=path+'#'+start;
+   document.body.replaceChildren(frame);
+   await ready;
+   const w=frame.contentWindow,d=w.document,id=key=>d.getElementById(key);
+   const all=selector=>[...d.querySelectorAll(selector)];
+   w.addEventListener('error',ev=>fail(ev.message));
+   await d.fonts.ready;await delay();
+   const paper=id('paperText'), url=new URL(path,document.baseURI);
+   const statements=all('#paperText .statement'),written=all('#paperText .written');
+   const data=JSON.parse(id('sources').textContent),profile=data.profile;
+   test(profile.directory==='../'+alias+'/','paper directory');
+   test(statements.length===count,'statement count');
+   const visible=el=>{const top=el.getBoundingClientRect().top,box=paper.getBoundingClientRect();
+     return top>=box.top-1&&top<box.bottom};
+   test(visible(id(start)),'initial position');
+   test(id('plate').hash==='#page='+(plate+1),'guide '+id('plate').hash);
+   const image=id('model').querySelector('img');
+   test(image?.alt.startsWith('Plate '+plate+'. ')&&image.naturalWidth>0,'guide image');
+   const expected=[];
+   for(const statement of statements){
+    const key=statement.id,links=[...statement.querySelectorAll('a[data-passage]')];
+    const sections=routes[key]||[];
+    test(links.length===sections.length&&links.every((link,i)=>
+      link.href===url.href+'#'+sections[i]&&paper.contains(id(sections[i]))),key+' section destinations');
+    const jumps=[...statement.querySelectorAll('button')].filter(btn=>btn.textContent.startsWith('Proof'));
+    const parts=key==='thm:width'?['proof-thm:width','proof-eq:paired']:
+      sections.length||key==='rem:scale'?[]:['proof-'+key];
+    test(jumps.length===parts.length,key+' proof button count');
+    for(const [i,anchor] of parts.entries()){
+     expected.push(anchor);
+     const block=id(anchor);
+     test(block?.dataset.for===key&&block.dataset.part===(parts.length===2?String(i+1):undefined),anchor+' owner/part');
+    }
+   }
+   test(Object.keys(routes).every(key=>statements.includes(id(key))),'missing routed result');
+   test(written.length===expected.length&&written.every(el=>expected.includes(el.id)),'proof inventory');
+   w.dispatchEvent(new w.Event('beforeprint'));
+   test(!paper.querySelector('.katex-error'),'KaTeX errors');
+   test(paper.querySelector('[data-symbol]')&&JSON.parse(id('notation').textContent).length,'notation');
+   test(paper.scrollWidth<=paper.clientWidth+1,'overflow');
+   const buttons=[...id(proof).querySelectorAll('button')].filter(btn=>btn.textContent.startsWith('Proof'));
+   for(const [n,btn] of buttons.entries()){
+    btn.focus();btn.click();await delay();
+    const anchor=n?'proof-eq:paired':'proof-'+proof;
+    test(w.location.hash==='#'+anchor&&visible(id(anchor)),anchor+' jump');
+    const back=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
+    w.history.back();await back;await delay();
+    test(w.location.hash==='#'+start,'return address');
+   }
+   const first=Object.keys(routes)[0];
+   if(first){
+    id(first).querySelector('[data-passage]').click();await delay();
+    test(w.location.hash==='#'+routes[first][0],'distributed argument jump');
+   }
+   id('contents').click();
+   const destination=all('#sectionList a').find(a=>a.hash.startsWith('#sec:'));
+   destination.focus();destination.click();await delay();
+   test(w.location.hash===destination.hash&&d.activeElement===id('contents'),'contents focus');
+  }catch(e){fail(String(e))}
+  finally{frame.remove()}
+ }
+}
+document.body.textContent=JSON.stringify({errors});
+</script>

@@ -144,7 +144,7 @@ class LocalHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def browser(site):
+def browser(site, tests=None):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / BASE.strip('/')).symlink_to(site, target_is_directory=True)
@@ -161,7 +161,8 @@ def browser(site):
                     break
             else:
                 raise ValueError(f'Missing local {guide} beside SITE or under ~/src/math-papers')
-        tests = sorted(HERE.glob('*QA.html'))
+        if tests is None:
+            tests = sorted(HERE.glob('*QA.html'))
         for test in tests:
             (root/test.name).symlink_to(test)
         handler = partial(LocalHandler, directory=directory)
