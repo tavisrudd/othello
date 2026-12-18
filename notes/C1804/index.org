@@ -150,3 +150,23 @@ Tavis expanded the initial private pilot to include portfolio integration,
 paper-owned notation, offline checks and local mirror synchronization.
 See [[file:reader-release.org][replay and release record]], [[file:cycle_review/oracle.org][cycle-power-cusps independent check]]
 and [[file:batch_review/sol-oracle.org][first batch acceptance cases]]. Imported-result mapping remains optional.
+
+Paused after the 2026-12-17 local export. All 19 registered Readers are
+in the summary mirror at 56aa92c, including radial-moment-inversion and
+repair-prices. The baseline at ca26818b3 passed 19/19 comparisons.
+Remote publication is Tavis's. No unpromoted pair remains in batch_one.
+
+For the next round, start with [[file:reader-release.org][the release procedure]] and [[file:batch_one/checklist.org][the ten-paper checklist]].
+Refresh the bulk inventory and exclude aliases in reader_sources.json.
+Prefer papers with guides and straightforward proof routes. Give Terra
+the conversion and per-paper checks, Sol the independent route checks,
+and keep scoped notation review and final integration with the coordinator.
+Check repeated symbols in local proof contexts and exercise section and
+example links as well as theorem links. Imported-source mapping can follow.
+
+Use a fresh staging directory. Register accepted papers in sync_readers.py
+and the normal browser fixtures. The Papers list derives its book marks
+from registered Readers. Verify one working mark per Reader at both widths.
+After checking the staged changes, sync the paper and summary mirrors
+before generating the provenance candidate. The comparison reads both
+mirrors. Review the delta against the previous baseline before adoption.
