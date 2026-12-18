@@ -1,0 +1,58 @@
+#+title: C1848 • Dynamics implications review • brief
+#+date: 2026-12-18
+
+Question: what do the C1843, C1846 and C1847 findings say about dynamical
+systems, starting from our papers that cite Strogatz? Everything below is a lead
+unless marked otherwise. The review has not been done.
+
+* Sources
+Our papers and the Strogatz work each cites:
+- =kuramoto-split-square-barrier=: Townsend, Stillman and Strogatz on dense
+  networks; Wiley, Strogatz and Girvan on basin sizes.
+- =conference-noise-metastability=: dense and expander networks, twisted states.
+- =chordal-conference-reconstruction=: Marvel, Strogatz and Kleinberg 2009 on
+  jammed states of social balance.
+- =papers/non-formal-bloggy/= responds to Strogatz's essay and is out of scope.
+Findings: [[file:../C1843/report.org][C1843 report]], [[file:../C1843/probabilistic.org][probabilistic note]], [[file:../C1846/volume.org][volume law]], [[file:../C1847/proof.org][skewness proof]]. Wait for the
+referee reports on the last two before relying on them.
+
+* Leads, in order
+1. *Structural balance.* Marvel, Kleinberg, Kleinberg and Strogatz
+   (arXiv:1010.1814) study dX/dt = X² for a symmetric matrix of ties. Since
+   grad tr X³/3 = X², this is the gradient flow of the cubic whose value on random
+   directions C1843 studies at β = 1. Projected to traceless unit matrices, its
+   equilibria are the two-valued spectra, that is, factions of sizes k and n−k.
+   Ask what the value law, the critical heights and the Morse indices say
+   about normalized balance dynamics from random starts. First test: n = 3,
+   where the value law is uniform and the flow reduces to one angle. Also ask
+   whether the chordal and conference members of the A₅ pencil give an
+   interpretable flow beside the 2009 jammed state on the same six nodes.
+2. *Cluster states.* The gradient flow of sample skewness on the centred sphere
+   is a mean-field system of n identical units, dx_i/dt = x_i² − λx_i − μ. Its
+   equilibria are two-cluster states with indices from C1843. At n = 6 the ten
+   balanced splits are also the ten rows in =conference-noise-metastability=
+   (THREADS.md). Decide whether the flows are related or only the labels.
+3. *Information in dynamics.* C1407 follow-up 2 found that a stationary law can
+   lose a parameter that two-time observations keep. Ask for the Fisher
+   volume law for trajectories: how well can one law imitate every Markov chain
+   or phase model in a family over time T? First test: a two-state chain, with
+   path Fisher information in place of m times the sample information.
+4. *Singular models.* The barrier of order s⁶(s+t)² and the degenerate arcs of
+   the ten-oscillator system violate the regularity needed by the volume law.
+   Find what replaces (log m/m)^{d/2} there.
+5. *Finite samples of natural frequencies.* For small populations, sampled
+   frequencies have exactly the skewness law of =skewness-distribution=. Ask
+   whether skewness controls the leading asymmetry of the locked state or of
+   its onset. If not, drop it.
+6. *Probabilistic method.* Wiley, Strogatz and Girvan measure basins by random
+   starts. Look for a first-moment or local-lemma statement about coupling
+   signs or initial phases with content beyond simulation.
+
+* Method and gate
+- For each lead: state the exact correspondence, one decisive test, and what
+  each side gains. Reject analogies that share only labels.
+- Open the cited papers at the statement used. Check lead 1 first against
+  arXiv:1010.1814, which also treats a normalized flow, and its successors.
+- Use Ergodis first for computation, with the reason recorded if it is not used.
+- Deliver =report.org= with a ranked list, a priority ledger and a mystery
+  ledger. No manuscript edits. Neighbouring cards: C1407, C1408, C1409, C1412.

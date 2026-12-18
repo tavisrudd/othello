@@ -1,0 +1,40 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1848
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked to card up a dynamics implications review from C1843, starting from our papers that cite Strogatz
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28b38-0b58-7534-970c-48c3c9a21173
+:ADDED: [2026-12-18 Fri 15:13]
+:END:
+#+title: C1848 — Dynamics implications of the skewness and Fisher volume findings
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28b38-0b58-7534-970c-48c274cb9bb9
+:ADDED: [2026-12-18 Fri 15:13]
+:END:
+
+Dynamics implications of the skewness and Fisher volume findings
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28b38-0b58-7534-970c-48c13fcf5458
+:ADDED: [2026-12-18 Fri 15:13]
+:END:
+
+Private notes under =notes/C1848/= only. Accept when each lead in the brief is tested or rejected in =report.org=, with prior work opened for any lead that survives.
+
+* TODO Dynamics implications of the skewness and Fisher volume findings
+:PROPERTIES:
+:ID: org:01a28b38-0b58-7534-970c-48c0ef650089
+:ADDED: [2026-12-18 Fri 15:13]
+:END:
+
+[[file:brief.org][Brief with sources, ranked leads and first tests]]. Depends on the referee reports of C1846 and C1847 for leads 3 and 4.
+
