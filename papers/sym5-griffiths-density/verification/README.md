@@ -11,15 +11,16 @@ uses only the Python standard library, and needs no network access or external
 checkout. It checks the SHA-256 identities in `arithmetic/SHA256SUMS`,
 `fixed-lines-23/SHA256SUMS`, `cross-check-23/SHA256SUMS`,
 `detector-23/SHA256SUMS`, `conjugate-47/SHA256SUMS`,
-`value-table/SHA256SUMS` and `propagation-47/SHA256SUMS`, then regenerates the
-five arithmetic outputs, the outputs of `fixed-lines-23/enumerate.py` and
-`cross-check-23/linalg.py`, the outputs of the three standard-library programs
-of `conjugate-47/`, the output of `value-table/value_table.py` and the output of
+`conjugate-53/SHA256SUMS`, `value-table/SHA256SUMS` and
+`propagation-47/SHA256SUMS`, then regenerates the five arithmetic outputs, the
+outputs of `fixed-lines-23/enumerate.py` and `cross-check-23/linalg.py`, the
+outputs of the three standard-library programs of `conjugate-47/` and the three
+of `conjugate-53/`, the output of `value-table/value_table.py` and the output of
 `propagation-47/propagation47.py`, and compares them byte for byte. All
 arithmetic is exact; the replay takes under a minute. The programs of
 `detector-23/`, the Singular script of `cross-check-23/`, the remaining programs
-of `conjugate-47/` and the PARI/GP script of `propagation-47/` run only with
-`--detector` (see below).
+of `conjugate-47/` and `conjugate-53/` and the PARI/GP script of
+`propagation-47/` run only with `--detector` (see below).
 
 ## Certificates and Scope
 
@@ -109,12 +110,13 @@ polynomial X² − aX + p and on T_R = Sym⁵T_ℓ(R)(−2) with the eigenvalues
   zero for the 21 irreducible polynomials, and, among the 6 with a double
   root, nonzero only at (a, p) = (2, 1) (Lemma `lem:seven-split`); every
   matrix with that characteristic polynomial is conjugate to one of the two;
-- the traces 3 of R₉ over 𝔽₂₃ and 6 of R₄₀ over 𝔽₄₇, by point counts, and the
-  integers N = ∏ᵢ(α⁵⁻ⁱβⁱ − p²), computed in ℤ[X]/(X² − aX + p) and again as
-  det(p²I − Sym⁵C) for the companion matrix C (fraction-free elimination):
-  N = 2²·3⁴·7²·11²·23⁹·61 at (23, 9) and N = 2³·3⁴·7·13·37·47⁹·4597 at
-  (47, 40), by trial division. The order of H¹(𝔽_p, T_R) is the ℓ-part of N
-  for ℓ ≠ p (Remark `rem:coefficient-primes`).
+- the traces 3 of R₉ over 𝔽₂₃, 6 of R₄₀ over 𝔽₄₇ and 12 of R₂ over 𝔽₅₃, by
+  point counts, and the integers N = ∏ᵢ(α⁵⁻ⁱβⁱ − p²), computed in
+  ℤ[X]/(X² − aX + p) and again as det(p²I − Sym⁵C) for the companion matrix C
+  (fraction-free elimination): N = 2²·3⁴·7²·11²·23⁹·61 at (23, 9),
+  N = 2³·3⁴·7·13·37·47⁹·4597 at (47, 40), and N = 2³·3⁴·7²·13²·23·53⁹·199 at
+  (53, 2), by trial division. The order of H¹(𝔽_p, T_R) is the ℓ-part of N for
+  ℓ ≠ p (Remark `rem:coefficient-primes`).
 
 The two routes for N share only the trace and the definition of Sym⁵; the
 classification modulo 7 is an exhaustive enumeration of a finite domain and
@@ -234,9 +236,10 @@ deduction.
 
 The default replay only checks `detector-23/SHA256SUMS`. The full replay
 regenerates all five outputs and the Singular output and compares them byte for
-byte, and also replays `conjugate-47/` (previous section); it needs the
-`detector` shell of the paper flake (Python 3 with NumPy and SymPy, Singular
-and PARI/GP), takes about eight minutes on a machine with 24 threads and under 1 GiB of memory per process:
+byte, and also replays `conjugate-47/` and `conjugate-53/` (following sections);
+it needs the `detector` shell of the paper flake (Python 3 with NumPy and SymPy,
+Singular and PARI/GP), takes about ten minutes on a machine with 24 threads and
+under 1 GiB of memory per process:
 
 ```sh
 make detector-check
@@ -301,9 +304,53 @@ in the `detector` shell), in about four minutes of wall time, concurrently with
 the programs of `detector-23/`. The programs certify the numbers, not the
 lemmas of the appendix that turn them into the nonvanishing of the class.
 
+## The Certificate (53, 2)
+
+The appendix on local classes proves that 2 is a good residue at 53, with
+markings ±s in the field of 53² elements (s² = 2, conjugate markings), and that
+the class of the reduced cycle X₂ is nonzero modulo 7; the proposition on the
+certificate (53, 2) adds conditions (1), (3) and (5). The finite statements are
+in `conjugate-53/`, with the same two-program structure as `conjugate-47/`:
+
+- `arith53.py` (standard library; `--check` compares with `arith53.json`): 2 is
+  a non-square, 2·29·50·5 ≡ 31 (mod 53), R₂ has trace 12 and 42 points, the
+  traces of curves with j = 1728 over F₅₃ are ±4 and ±14; the cycle 2, 23, 35,
+  14 of the forward map (exactly two roots of Q_{J₃(x)} in the prime field at
+  each step), traces 12, −12, 12, 12, all residues non-squares, predecessor 14;
+  the siblings 5 ± 2α (α² = 2) with 2848 = 53² + 1 + (12² − 106) points; the
+  values 37, 51, 18, 44 of J₃ on the cycle and the Hensel data; the census over
+  F₅₃ (2756 nonsingular pairs, 208 of trace ±12, exactly those with j among the
+  four values) and the density 208·53⁸/(53¹⁰ − 1); the rational CM j-invariants
+  modulo 53 (none among the four values); and the eight classes v ≡ ±4, ±7,
+  ±20, ±26 (mod 53) with 1728 − 3v² among the four values.
+- `conditions.gp` (PARI/GP): the cycle, traces, predecessor and sibling counts
+  again, from the quartic Q_J and the forward map.
+- `conjcert.gp` (PARI/GP), run for g₄, g₂, g₆ at both roots ±s: every line
+  fixed by gF; the counts 3511, 2139, 2253, equal to the Lefschetz numbers; the
+  lines in the incidence open (3340, 1920, 2253); Φ_s (separable, nonzero
+  constant term); the traced points Tr σ_{g,i} in R₂(F₅₃) and their values
+  under χ (χ(Q′) = c when 36Q′ = c·(31,43)): (6,6,5,5,0), (5,0,5,5,0) and
+  (3,0,3,0,3); the swap relation F(f_{i5}(L)) = −f_{g(i)g(5)}(L) at every fixed
+  line (39,489 instances, no failure) and the triangle relation; outputs
+  `fixed-53-2-<0|1>-<class>.json` and, with `LOUT` set,
+  `fixed-lines-53-2-data.txt.gz`.
+- `la.py`, `solve53.py` (standard library; `--check` compares with
+  `solve53.json`): rank 45 of I₀, dim L = 3, rank 3 of the odd-coset forms at
+  p = 53, solvability of the 300 equations and N = 6, at both roots.
+- `smooth53.sing` (Singular) and `smooth53.py` (SymPy): V_s is smooth, with
+  positive and negative controls.
+- `conj.py` with `la_odd.py` (NumPy; shares no code with `conjcert.gp` or
+  `la.py`): a second enumeration and evaluation; `compare53.py` (`--check`
+  compares with `comparison53.json`) confirms equal counts, equal traced
+  points, equal values and N = 6.
+
+The default replay checks `conjugate-53/SHA256SUMS` and reruns `arith53.py`,
+`solve53.py` and `compare53.py`; `conjugate-53/replay53.sh` regenerates every
+output byte for byte and runs with `--detector`.
+
 ## Published Fixed-Line Data
 
-The vectors (χ(σ_{h,i}))_i at 23 and the traced points at 47 are sums over fixed
+The vectors (χ(σ_{h,i}))_i at 23 and the traced points at 47 and 53 are sums over fixed
 lines. The lines themselves, with their five edge values, are published so that a
 checker can verify membership, fixedness and the values line by line without
 enumerating anything:
@@ -312,16 +359,18 @@ enumerating anything:
 |----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
 | `fixed-lines-23/fixed-lines-data.txt.gz`     | the 2578 lines fixed by hF (h = 1, h₂, h₅, h₅′, h₃) at each marking s = 3, −3 over F₂₃, with f_{i5}(L), 0 ≤ i ≤ 4               | `enumerate.py --lines`; `enumerate.py --check` (default replay) regenerates the text and compares it with the decompressed file |
 | `conjugate-47/fixed-lines-47-40-data.txt.gz` | the 6541 lines fixed by gF (g = g₄, g₂, g₆) on S_s, s² = 40 in F_{47²} (the root of `conjcert.gp` with `NEG=0`), with f_{i5}(L) | `conjcert.gp` with `LOUT` set; `replay47.sh` (`--detector`) regenerates the text and compares it with the decompressed file     |
+| `conjugate-53/fixed-lines-53-2-data.txt.gz`  | the 7903 lines fixed by gF (g = g₄, g₂, g₆) on S_s, s² = 2 in F_{53²} (the root of `conjcert.gp` with `NEG=0`), with f_{i5}(L)  | `conjcert.gp` with `LOUT` set; `replay53.sh` (`--detector`) regenerates the text and compares it with the decompressed file     |
 
-Both are plain text, compressed with gzip (`gzip -dc` to read; about 0.44 MB and
-1.1 MB uncompressed); the replays compare the decompressed text, so the check
-does not depend on the compressor's version. Lines starting with `#` are comments.
+All three are plain text, compressed with gzip (`gzip -dc` to read; about
+0.44 MB, 1.1 MB and 1.4 MB uncompressed); the replays compare the decompressed
+text, so the check does not depend on the compressor's version. Lines starting
+with `#` are comments.
 
 *Field elements.* A block names the field F_{p^m} = F_p[X]/(modulus), modulus
 coefficients low to high, and an element c₀ + c₁X + … + c_{m−1}X^{m−1} is the
 integer c₀ + c₁p + … + c_{m−1}p^{m−1}. At 23, m = n is the order of h and X is
-primitive; at 47, m = 2n (`field_degree`) is twice the order of g, the modulus
-is the one PARI/GP chose, and `s` is the marking in this field.
+primitive; at 47 and 53, m = 2n (`field_degree`) is twice the order of g, the
+modulus is the one PARI/GP chose, and `s` is the marking in this field.
 
 *Blocks.* A line `case …` opens the block of one class representative, given in
 one-line form (images of the labels 0, …, 5; the labels are the points ∞, 0, 1, 4,
@@ -338,17 +387,18 @@ P Q  f_05 f_15 f_25 f_35 f_45  routes
 
 P and Q (comma-separated points of F_p⁵) span the line; each f_{i5} is `x,y`, a
 point of the root curve (R₉: y² = x³ + 21x + 12 over F₂₃; R₄₀: y² = x³ + 41x + 16
-over F₄₇) with coordinates in the field of the block, or `O`; `routes` has one
-letter per i. At 23: `d` is f₄₅(g⁻¹L) for the first g ∈ A₅ with g(4) = i,
-g(5) = 5 at which the recipe is defined, `n` is −f₄₅(g⁻¹L) with g(4) = 5,
-g(5) = i, and `c` is f_{ij}(L) + f_{j5}(L) for the first label j at which both
-are defined. At 47: `d` is any defined expression of either kind (all defined
-expressions agree, which the program asserts), and `c` the triangle route. At
-23 each block ends with `sigma`, the five sums in R₉(F₂₃), and `chi`, their
-values under χ (χ(Q) = c when 15Q = c·(5,14)); these are the vectors of the
-proposition on the finite computation at 23. At 47 the traces of the sums to
-F₄₇ are those of that proposition at 47 and are recorded in
-`fixed-47-40-0-<class>.json`.
+over F₄₇; R₂: y² = x³ + 10x + 50 over F₅₃) with coordinates in the field of the
+block, or `O`; `routes` has one letter per i. At 23: `d` is f₄₅(g⁻¹L) for the
+first g ∈ A₅ with g(4) = i, g(5) = 5 at which the recipe is defined, `n` is
+−f₄₅(g⁻¹L) with g(4) = 5, g(5) = i, and `c` is f_{ij}(L) + f_{j5}(L) for the
+first label j at which both are defined. At 47 and 53: `d` is any defined
+expression of either kind (all defined expressions agree, which the program
+asserts), and `c` the triangle route. At 23 each block ends with `sigma`, the
+five sums in R₉(F₂₃), and `chi`, their values under χ (χ(Q) = c when 15Q =
+c·(5,14)); these are the vectors of the proposition on the finite computation at
+23. At 47 and 53 the traces of the sums to F₄₇ and F₅₃ are those of the
+corresponding propositions and are recorded in `fixed-47-40-0-<class>.json` and
+`fixed-53-2-0-<class>.json`.
 
 A checker needs the cubic, the recipe for f₄₅ and the map ρ_s of the
 appendix on the Fano cycles. With them it can verify, for every record, that
@@ -364,9 +414,9 @@ are outputs of the two first implementations; the second implementations
 `value-table/value_table.py --check` (standard library, about two seconds)
 regenerates `value-table.json`. It was written from the formulas of the appendix
 "Local classes at good residues" and shares no code with `detector-23/`,
-`fixed-lines-23/`, `cross-check-23/` or `conjugate-47/`. Its only inputs are the
-vectors (χ(σ_{h,i}))_i printed in the propositions on the finite computations at
-23 and at 47. It builds A₅ = PSL₂(F₅) and its odd coset in PGL₂(F₅) on the
+`fixed-lines-23/`, `cross-check-23/`, `conjugate-47/` or `conjugate-53/`. Its
+only inputs are the vectors (χ(σ_{h,i}))_i printed in the propositions on the
+finite computations at 23, 47 and 53. It builds A₅ = PSL₂(F₅) and its odd coset in PGL₂(F₅) on the
 labels, the form I₀ (rank 45), the idempotent c, the maps τ_g, and the basis
 l_k(x_I ∧ y_J) = det(x_I ∧ C^k y_J), k = 0, 1, 2, of the space L of invariant
 forms, where C is the sum of the twelve elements of A₅ conjugate to z ↦ z + 1
@@ -377,20 +427,21 @@ checking that the extension is well defined, forms b_{g,i}, solves the 300
 equations, and chooses a vector v with few nonzero entries and Σ v_{g,i} m_{g,i}
 = D. It reproduces N = 5 at s = 3 and s = −3 (p = 23, where the forms m_{g,i}
 have rank 2, the solutions form a line with direction (3, 4, 1), and the values
-b_{g,i} are the same at both markings) and N = 1 (p = 47, rank 3, unique
-solution); these are the entries of the manuscript's table of the value. It
-also tests the relation that the swap relation predicts between the tables at
-s = 3 and s = −3: for every odd γ and every h in A₅,
-χ(σ⁽³⁾_{h,i}) = ε(χ(σ⁽⁻³⁾_{h′,γ⁻¹(i)}) − χ(σ⁽⁻³⁾_{h′,γ⁻¹(5)})) with
-h′ = γ⁻¹hγ. The relation holds for ε = −1 and fails for ε = +1. This checks the
-two enumerations at 23 against each other and determines the sign of the swap
-relation from the fixed lines alone.
+b_{g,i} are the same at both markings), N = 1 (p = 47, rank 3, unique solution)
+and N = 6 (p = 53, rank 3, unique solution); these are the entries of the
+manuscript's table of the value. It also tests the relation that the swap
+relation predicts between the tables at s = 3 and s = −3: for every odd γ and
+every h in A₅, χ(σ⁽³⁾_{h,i}) = ε(χ(σ⁽⁻³⁾_{h′,γ⁻¹(i)}) − χ(σ⁽⁻³⁾_{h′,γ⁻¹(5)}))
+with h′ = γ⁻¹hγ. The relation holds for ε = −1 and fails for ε = +1. This checks
+the two enumerations at 23 against each other and determines the sign of the
+swap relation from the fixed lines alone.
 
-Finally it recomputes N for both certificates under each of the eight
+Finally it recomputes N for all three certificates under each of the eight
 combinations of three conventions an implementation could get wrong: g or g⁻¹
 in τ_g, p or p⁻¹ as the eigenvalue of Frobenius on y, and hg or gh in b_{g,i}.
 The system stays solvable in every case; N is 5 (with p) or 6 (with p⁻¹) at both
-markings at 23, and 1 or 4 at 47; the other two choices do not change it.
+markings at 23, 1 or 4 at 47, and 6 or 5 at 53; the other two choices do not
+change it.
 Reversing the sign of D multiplies N by −1. So none of these errors turns a
 nonzero N into zero. This is a statement about these eight variants only.
 
@@ -455,8 +506,8 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 
 | Artifact | Bytes |
 |---|---:|
-| `coefficient.json` | 5240 |
-| `coefficient.py` | 8437 |
+| `coefficient.json` | 5642 |
+| `coefficient.py` | 8461 |
 | `density23.json` | 3672 |
 | `density23.py` | 11593 |
 | `independent.out` | 249 |
@@ -512,8 +563,33 @@ Artifact byte counts (the checksum manifest supplies SHA-256 identities):
 | `conjugate-47/smooth47.sing` | 1450 |
 | `conjugate-47/solve47.json` | 4932 |
 | `conjugate-47/solve47.py` | 3081 |
-| `value-table/value-table.json` | 2555 |
-| `value-table/value_table.py` | 19132 |
+| `conjugate-53/arith53.json` | 1939 |
+| `conjugate-53/arith53.py` | 6452 |
+| `conjugate-53/compare53.py` | 2354 |
+| `conjugate-53/comparison53.json` | 1070 |
+| `conjugate-53/conditions-53-2.json` | 324 |
+| `conjugate-53/conditions.gp` | 2063 |
+| `conjugate-53/conj-53-2.json` | 2924 |
+| `conjugate-53/conjcert.gp` | 12843 |
+| `conjugate-53/conj.py` | 23558 |
+| `conjugate-53/fixed-53-2-0-014532.json` | 484 |
+| `conjugate-53/fixed-53-2-0-104523.json` | 481 |
+| `conjugate-53/fixed-53-2-0-123450.json` | 478 |
+| `conjugate-53/fixed-53-2-1-014532.json` | 484 |
+| `conjugate-53/fixed-53-2-1-104523.json` | 481 |
+| `conjugate-53/fixed-53-2-1-123450.json` | 478 |
+| `conjugate-53/fixed-lines-53-2-data.txt.gz` | 589223 |
+| `conjugate-53/la_odd.py` | 3709 |
+| `conjugate-53/la.py` | 16847 |
+| `conjugate-53/replay53.sh` | 2078 |
+| `conjugate-53/smooth53.json` | 422 |
+| `conjugate-53/smooth53.out` | 120 |
+| `conjugate-53/smooth53.py` | 1504 |
+| `conjugate-53/smooth53.sing` | 1447 |
+| `conjugate-53/solve53.json` | 5090 |
+| `conjugate-53/solve53.py` | 2519 |
+| `value-table/value-table.json` | 3278 |
+| `value-table/value_table.py` | 19372 |
 | `propagation-47/propagation47-gp.txt` | 1315 |
 | `propagation-47/propagation47.gp` | 3946 |
 | `propagation-47/propagation47.json` | 2808 |

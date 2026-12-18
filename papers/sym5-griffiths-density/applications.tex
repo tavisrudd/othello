@@ -1,4 +1,4 @@
-\section{The certificates at 23 and 47 and the explicit theorems}\label{sec:twenty-three}
+\section{The certificates at 23, 47 and 53 and the explicit theorems}\label{sec:twenty-three}
 From this section on the coefficient prime is \(\ell=7\), apart from
 Lemmas~\ref{lem:frobenius-criterion} and~\ref{lem:frobenius-return}; so
 \(T_R=\Sym^5T_7(R)(-2)\), and a certificate is a \(7\)-certificate.
@@ -62,26 +62,55 @@ the cycle (Appendix~\ref{app:evidence}); so the cycle is as stated and
 All six residues of the cycle are non-squares modulo \(47\), and the
 traces of \(R_x\) along it are \(6,-6,6,6,6,6\).
 
+A third certificate, at \(53\), also has conjugate markings.
+
+\begin{proposition}\label{prop:certificate-53}\coverage{absent}\uses{thm:cert53,prop:tower-at-p}\evidence{arith53,certificate53}
+The pair \((53,2)\) is a certificate, and the markings of \(2\) are
+conjugate. Its cycle is \(2\to23\to35\to14\to2\), of period four, with
+predecessor \(14\).
+\end{proposition}
+\begin{proof}
+Condition~(1): \(53\equiv2\pmod3\). Condition~(2) is
+Theorem~\ref{thm:cert53}(1). Condition~(3): \(R_2\) has \(42\) points over
+\(\F_{53}\), so \(a=12\), which is divisible by three and nonzero; over
+\(\F_{53}\) the curves with \(j=1728\) have traces \(\pm4,\pm14\)
+(Appendix~\ref{app:evidence}), so \((\mathrm T)\) holds. Condition~(4): by
+Theorem~\ref{thm:cert53}(2) the image of \(\cl(\bar X_2)\) modulo seven is
+nonzero. Condition~(5): for each \(x\) in the cycle the quartic
+\(Q_{J_3(x)}\) has exactly two roots in \(\F_{53}\), the Fricke point
+\(729/x\) and \(f(x)\), the next element of the cycle
+(Appendix~\ref{app:evidence}); so the cycle is as stated and \(\bar u=14\).
+The roots of \(\bar g_{14}\) outside \(\F_{53}\) are \(5\pm2\alpha\), where
+\(\alpha^2=2\) in \(\F_{53^2}\), and \(R_{5\pm2\alpha}\) has
+\(2848=53^2+1+(12^2-106)\) points over \(\F_{53^2}\).
+\end{proof}
+
+All four residues of the cycle are non-squares modulo \(53\), and the
+traces of \(R_x\) along it are \(12,-12,12,12\).
+
 \begin{remark}\label{rem:coefficient-primes}
 At a residue \(\bar w\) with trace \(a\), condition~(4) of an
 \(\ell\)-certificate needs \(H^1(\F_p,T_{R_{\bar w}})\ne0\), that is,
 \(\ell\mid N\) for the integer \(N=\prod_{i=0}^5(\alpha^{5-i}\beta^i-p^2)\)
-of the paragraph after Lemma~\ref{lem:local-h1}. At the two exhibited
+of the paragraph after Lemma~\ref{lem:local-h1}. At the three exhibited
 residues (Appendix~\ref{app:evidence})
-\[
- N_{(23,9)}=2^2\cdot3^4\cdot7^2\cdot11^2\cdot23^9\cdot61,\qquad
- N_{(47,40)}=2^3\cdot3^4\cdot7\cdot13\cdot37\cdot47^9\cdot4597 .
-\]
-The factor \(7^2\) at \(23\) is the plane of Remark~\ref{rem:local-group};
-at \(47\) the local group modulo seven is a line. Conditions~(2), (3)
-and~(5) do not involve \(\ell\), and condition~(1) holds for every
-\(\ell\ne p\). So \((23,9)\) can be an \(\ell\)-certificate only for
-\(\ell\in\{7,11,61\}\), and \((47,40)\) only for
-\(\ell\in\{7,13,37,4597\}\); for each of these \(\ell\) it is one exactly
+\begin{align*}
+ N_{(23,9)}&=2^2\cdot3^4\cdot7^2\cdot11^2\cdot23^9\cdot61,\\
+ N_{(47,40)}&=2^3\cdot3^4\cdot7\cdot13\cdot37\cdot47^9\cdot4597,\\
+ N_{(53,2)}&=2^3\cdot3^4\cdot7^2\cdot13^2\cdot23\cdot53^9\cdot199 .
+\end{align*}
+The factor \(7^2\) at \(23\) is the plane of Remark~\ref{rem:local-group},
+and at \(53\) the local group modulo seven is also a plane; at \(47\) it is
+a line. Conditions~(2), (3) and~(5) do not involve \(\ell\), and
+condition~(1) holds for every \(\ell\ne p\). So \((23,9)\) can be an
+\(\ell\)-certificate only for \(\ell\in\{7,11,61\}\), \((47,40)\) only for
+\(\ell\in\{7,13,37,4597\}\), and \((53,2)\) only for
+\(\ell\in\{7,13,23,199\}\); for each of these \(\ell\) it is one exactly
 when the \(\ell\)-adic class of \(\bar X_{\bar w}\) is nonzero. That is not
 decided here for \(\ell\ne7\). It would need a computation like that of
 Appendix~\ref{app:certificate} with coefficients \(\F_\ell\), whose setting
-assumes \(p\not\equiv1\pmod\ell\), which fails for \(\ell=11\) at \(23\).
+assumes \(p\not\equiv1\pmod\ell\), which fails for \(\ell=11\) at \(23\) and
+for \(\ell=13\) at \(53\).
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:family}]
@@ -122,11 +151,23 @@ and the place given by \(t\in\Q_{47}\), Theorem~\ref{thm:certificate} for
 the certificate \((47,40)\), whose cycle does not contain \(5\), gives the
 conclusion for \(R_t\) and for \(E\).
 
+If \(F_v=\Q_{53}\), the residue \(\bar\jmath=j\bmod v\) is one of
+\(37,51,18,44\), the values of \(J_3\) at \(2,23,35,14\), and
+\(\bar P_{\bar\jmath}\) has the corresponding element \(\bar t\) of the cycle
+of Proposition~\ref{prop:certificate-53} as a root with nonzero derivative
+(Appendix~\ref{app:evidence}). Hensel's lemma gives \(t\in\Q_{53}\) with
+residue \(\bar t\) and \(J_3(t)=j\). As \(\bar\jmath\ne0,1728\), the curves
+\(R_t\) and \(E\) are isomorphic over \(\overline\Q\), and with \(K=F(t)\)
+and the place given by \(t\in\Q_{53}\), Theorem~\ref{thm:certificate} for
+the certificate \((53,2)\), whose cycle does not contain \(5\), gives the
+conclusion for \(R_t\) and for \(E\).
+
 Nothing here uses the reduction type of \(E\) at \(v\), only that \(j(E)\)
 is \(v\)-integral. For \(F=\Q\) the hypothesis on complex multiplication is
 automatic, as in the proof of Theorem~\ref{thm:family}: none of the thirteen
 rational CM \(j\)-invariants is congruent modulo \(47\) to one of the six
-residues (Appendix~\ref{app:evidence}).
+residues or modulo \(53\) to one of the four residues
+(Appendix~\ref{app:evidence}).
 
 For~(1), let \(y^2=x^3+a_4x+a_6\) be the minimal short Weierstrass model
 of \(E\). If \(23\nmid4a_4^3+27a_6^2\), the reduction is a nonsingular pair
@@ -145,13 +186,19 @@ minimal model reduces into the set \(S_{23}\) of the \(66\) nonsingular
 pairs with trace \(\pm3\), and Lemma~\ref{lem:sieve}(1) gives the density
 \(66/(23^2(1-23^{-10}))=\delta_{23}\). The same argument at \(47\), where
 a nonsingular pair over \(\F_{47}\) has trace \(\pm6\) exactly when its
-\(j\)-invariant is one of the six residues and there are \(276\) such pairs
-(Appendix~\ref{app:evidence}), gives \(\delta_{47}\). For~(2),
-Lemma~\ref{lem:sieve}(2) gives density \(3/24=1/8\) for the condition at
-\(23\), \(6/48=1/8\) for the condition at \(47\), and \(1/64\) for both, so the
-union has density \(15/64\). For~(3), if \(v\in\Q\) is \(47\)-integral with
+\(j\)-invariant is one of the six residues and there are \(276\) such pairs,
+and at \(53\), where a nonsingular pair over \(\F_{53}\) has trace \(\pm12\)
+exactly when its \(j\)-invariant is one of the four residues and there are
+\(208\) such pairs (Appendix~\ref{app:evidence}), gives \(\delta_{47}\) and
+\(\delta_{53}\). For~(2), Lemma~\ref{lem:sieve}(2) gives density
+\(3/24=1/8\) for the condition at \(23\), \(6/48=1/8\) at \(47\), and
+\(4/54=2/27\) at \(53\); by independence of the local conditions in
+Lemma~\ref{lem:sieve}(2), the union of the three sets has density
+\(1-(7/8)^2(25/27)=503/1728\). For~(3), if \(v\in\Q\) is \(47\)-integral with
 \(v\bmod47\) in the twelve classes, then \(1728-3v^2\) reduces to one of the
-six residues (Appendix~\ref{app:evidence}).
+six residues modulo \(47\), and if \(v\in\Q\) is \(53\)-integral with
+\(v\bmod53\) in the eight classes, then \(1728-3v^2\) reduces to one of the
+four residues modulo \(53\) (Appendix~\ref{app:evidence}).
 \end{proof}
 
 \begin{remark}\label{rem:square-class}
@@ -175,10 +222,10 @@ square in \(\Q_p\), while \(-3v^2\) is not, as \(-3\) is not a square modulo
 \(p\equiv2\pmod3\). This applies to \((23,9)\) and to every certificate of
 Proposition~\ref{prop:chebotarev}, whose residue is that of
 \(w=(27/11)^2\cdot(-11)\) at a prime where \(-11\) is a square. The
-residues of the cycle of \((47,40)\) are non-squares, and
+residues of the cycles of \((47,40)\) and \((53,2)\) are non-squares, and
 Theorem~\ref{thm:explicit}(3) is the part of the family
-\(j=1728-3v^2\) that this certificate reaches. The certificates
-\((q,-1323\bmod q)\) obtained from it in Section~\ref{subsec:families}
+\(j=1728-3v^2\) that these two certificates reach. The certificates
+\((q,-1323\bmod q)\) obtained from \((47,40)\) in Section~\ref{subsec:families}
 have non-square residues as well, and each reaches the family at two
 classes of \(v\) modulo \(q\) (Theorem~\ref{thm:quadratic-family}).
 The argument does not use the coefficient prime, so it applies to
@@ -546,8 +593,8 @@ through its class modulo seven, and the curve \(E_0\) only through its
 reduction at \(23\). A certificate \((p,\bar w)\) with a rational lift
 \(t_0\) of \(\bar w\) supplies the same data, with \(R_{t_0}\) and the
 direct cycle \(X_{t_0}\) in place of \(E_0\) and \(B\), under three
-conditions that both certificates of Section~\ref{sec:twenty-three}
-satisfy. This subsection propagates
+conditions that the certificates \((23,9)\) and \((47,40)\) of
+Section~\ref{sec:twenty-three} satisfy. This subsection propagates
 such a certificate, proves a density-one theorem for the curves with
 \(j=f(v)\), and applies it to the certificate \((47,40)\) and the families
 \(j=1728-dv^2\).
@@ -788,8 +835,8 @@ The density statement is Chebotarev's theorem
 \cite[\S2.1, Th\'eor\`eme~1]{SerreChebotarev}, since \(S\) is finite.
 \end{proof}
 
-Both certificates of Section~\ref{sec:twenty-three} satisfy
-\((\mathrm G0)\)--\((\mathrm G2)\): \((\mathrm G0)\) is
+The certificates \((23,9)\) and \((47,40)\) of Section~\ref{sec:twenty-three}
+satisfy \((\mathrm G0)\)--\((\mathrm G2)\): \((\mathrm G0)\) is
 Theorems~\ref{thm:cert23}(2) and~\ref{thm:cert47}(2); the trace \(3\) at
 \(23\) is odd, and \(47\equiv3\pmod4\); and \(J_1(9)\equiv15\),
 \(J_1(5)\equiv14\pmod{23}\), \(J_1(40)\equiv12\),
@@ -932,9 +979,9 @@ constant, \(g\) is \(G-j_0H\) divided by its greatest common divisor with
 
 Simplicity of the root is what makes the condition independent of the
 lift; for a fixed lift, any root of \(g\) in \(\Q_p\) suffices. With the
-two certificates of Section~\ref{sec:twenty-three} this gives the
-criterion of Theorem~\ref{thm:relative-intro}, read off from \(f\) modulo
-\(23\) or \(47\).
+certificates \((23,9)\) and \((47,40)\) of Section~\ref{sec:twenty-three} this
+gives the criterion of Theorem~\ref{thm:relative-intro}, read off from \(f\)
+modulo \(23\) or \(47\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:relative-intro}]
 At \(23\), take the certificate \((23,9)\) and its \(23\)-integral lift

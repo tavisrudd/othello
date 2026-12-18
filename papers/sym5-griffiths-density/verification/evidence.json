@@ -7,6 +7,14 @@
     ],
     "role": "Arithmetic at 47 for the certificate (47,40) and Theorem explicit: 40 a non-square, the scalar product 40*67*35*43 mod 47, trace 6 and 42 points of R_40, condition (T), the cycle 40,33,43,29,31,23 of f with traces and square classes, predecessor 23, siblings 8+-2i with 2152 points over F_{47^2}, J_3 on the cycle and the Hensel data, the census of all pairs over F_47 (276 of trace +-6, exactly those with j among the six values), delta_47, rational CM j-invariants mod 47, the twelve classes of v with 1728-3v^2 among the six values, and the identities for J_3-1728 and J_1-1728 (arith47.py, standard library); the cycle, traces, predecessor and sibling counts recomputed by conditions.gp (PARI/GP, run by --detector)."
   },
+  "arith53": {
+    "checksum_manifest": "verification/conjugate-53/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Arithmetic at 53 for the certificate (53,2) and Theorem explicit: 2 a non-square, the scalar product 2*29*(-3)*5 mod 53, trace 12 and 42 points of R_2, condition (T) (traces of j = 1728 are +-4, +-14), the cycle 2,23,35,14 of f with traces and square classes, predecessor 14, siblings 5+-2*sqrt(2) with 2848 points over F_{53^2}, J_3 on the cycle and the Hensel data, the census of all pairs over F_53 (208 of trace +-12, exactly those with j among the four values 18,37,44,51), delta_53, rational CM j-invariants mod 53, and the eight classes of v with 1728-3v^2 among the four values (arith53.py, standard library); the cycle, traces, predecessor and sibling counts recomputed by conditions.gp (PARI/GP, run by --detector)."
+  },
   "census23": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
@@ -29,12 +37,20 @@
     ],
     "role": "Finite statements of Proposition cert-computation-47 at p = 47, l = 7, s^2 = 40: smoothness of V_s by Singular (smooth47.sing) and SymPy (smooth47.py) with positive and negative controls; Phi_s, every gF-fixed line for the three classes of the odd coset at both roots +-s (conjcert.gp, PARI/GP), the incidence-open counts, the traced points Tr sigma_{g,i} in R_40(F_47) and their values under chi, the swap and triangle relations at every fixed line; rank 45 of I_0, dim L = 3, rank 3 of the odd-coset forms, solvability of the 300 equations and N = 1 (la.py, solve47.py, standard library); a second implementation (conj.py with la_odd.py and the detector-23 modules, NumPy) reproducing counts, traced points, and the values and N up to the unit 6 (compare47.py). The default replay checks the stored outputs of solve47.py, compare47.py and arith47.py; --detector regenerates all outputs. Does not certify the lemmas that turn these numbers into the nonvanishing of the class. The fixed lines at the root with NEG=0, with their edge values, are published as fixed-lines-47-40-data.txt.gz, regenerated and compared by replay47.sh."
   },
+  "certificate53": {
+    "checksum_manifest": "verification/conjugate-53/SHA256SUMS",
+    "commands": [
+      "bash verification/replay.sh",
+      "bash verification/replay.sh --detector"
+    ],
+    "role": "Finite statements of Proposition cert-computation-53 at p = 53, l = 7, s^2 = 2: smoothness of V_s by Singular (smooth53.sing) and SymPy (smooth53.py) with positive and negative controls; Phi_s, every gF-fixed line for the three classes of the odd coset at both roots +-s (conjcert.gp, PARI/GP), the incidence-open counts, the traced points Tr sigma_{g,i} in R_2(F_53) and their values under chi, the swap and triangle relations at every fixed line; rank 45 of I_0, dim L = 3, rank 3 of the odd-coset forms, solvability of the 300 equations and N = 6 (la.py, solve53.py, standard library); a second implementation (conj.py with la_odd.py and the detector-23 modules, NumPy) reproducing counts, traced points, values and N = 6 (compare53.py). The default replay checks the stored outputs of solve53.py, compare53.py and arith53.py; --detector regenerates all outputs. Does not certify the lemmas that turn these numbers into the nonvanishing of the class. The fixed lines at the root with NEG=0, with their edge values, are published as fixed-lines-53-2-data.txt.gz, regenerated and compared by replay53.sh."
+  },
   "coefficient": {
     "checksum_manifest": "verification/arithmetic/SHA256SUMS",
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Frobenius on Sym^5 T_l(-2) (coefficient.py, standard library): for all 42 pairs (a, p) mod 7 with p a unit, the cokernel of F - 1 on Sym^5 F_7^2 twisted by p^-2, for the companion matrix and, at a double root, the scalar matrix: zero for every irreducible X^2 - aX + p, and at a double root nonzero only for (a, p) = (2, 1) (Lemma seven-split); point counts giving the traces 3 of R_9 over F_23 and 6 of R_40 over F_47, and the integers N = prod (alpha^{5-i} beta^i - p^2) at (23,9) and (47,40) by two routes (quadratic ring and determinant), with their factorizations 2^2 3^4 7^2 11^2 23^9 61 and 2^3 3^4 7 13 37 47^9 4597 (Remark coefficient-primes). Does not compute any l-adic class for l != 7."
+    "role": "Frobenius on Sym^5 T_l(-2) (coefficient.py, standard library): for all 42 pairs (a, p) mod 7 with p a unit, the cokernel of F - 1 on Sym^5 F_7^2 twisted by p^-2, for the companion matrix and, at a double root, the scalar matrix: zero for every irreducible X^2 - aX + p, and at a double root nonzero only for (a, p) = (2, 1) (Lemma seven-split); point counts giving the traces 3 of R_9 over F_23, 6 of R_40 over F_47 and 12 of R_2 over F_53, and the integers N = prod (alpha^{5-i} beta^i - p^2) at (23,9), (47,40) and (53,2) by two routes (quadratic ring and determinant), with their factorizations 2^2 3^4 7^2 11^2 23^9 61, 2^3 3^4 7 13 37 47^9 4597 and 2^3 3^4 7^2 13^2 23 53^9 199 (Remark coefficient-primes). Does not compute any l-adic class for l != 7."
   },
   "crosscheck23": {
     "checksum_manifest": "verification/cross-check-23/SHA256SUMS",
@@ -85,6 +101,6 @@
     "commands": [
       "bash verification/replay.sh"
     ],
-    "role": "Third implementation (standard library, sharing no code with detector-23, fixed-lines-23, cross-check-23 or conjugate-47) of the linear algebra of the certificates, from the printed tables of Propositions cert-computation(3) and cert-computation-47(3) alone: the forms m_{g,i} and D on the basis l_0, l_1, l_2 of L, a solution of the 300 equations with the kernel at 23, a vector v with two (p = 23) or three (p = 47) nonzero entries and sum v m = D, and N = 5 at s = 3 and s = -3 (p = 23) and N = 1 (p = 47); and the relation between the tables at s = 3 and s = -3 that Lemma cert-swap predicts, which holds for the sign -1 and fails for +1 (value_table.py); N recomputed under the eight combinations of g or g^-1 in tau_g, p or p^-1 as the scalar on y, and hg or gh in b_{g,i}: always solvable, N in {5, 6} at 23 and {1, 4} at 47."
+    "role": "Third implementation (standard library, sharing no code with detector-23, fixed-lines-23, cross-check-23, conjugate-47 or conjugate-53) of the linear algebra of the certificates, from the printed tables of Propositions cert-computation(3), cert-computation-47(3) and cert-computation-53(3) alone: the forms m_{g,i} and D on the basis l_0, l_1, l_2 of L, a solution of the 300 equations with the kernel at 23, a vector v with two (p = 23) or three (p = 47, 53) nonzero entries and sum v m = D, and N = 5 at s = 3 and s = -3 (p = 23), N = 1 (p = 47) and N = 6 (p = 53); and the relation between the tables at s = 3 and s = -3 that Lemma cert-swap predicts, which holds for the sign -1 and fails for +1 (value_table.py); N recomputed under the eight combinations of g or g^-1 in tau_g, p or p^-1 as the scalar on y, and hg or gh in b_{g,i}: always solvable, N in {5, 6} at 23, {1, 4} at 47 and {5, 6} at 53."
   }
 }

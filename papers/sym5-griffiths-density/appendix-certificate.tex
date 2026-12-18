@@ -1,14 +1,15 @@
 \section{Local classes at good residues}\label{app:certificate}
 This appendix proves condition~(4) of Definition~\ref{def:certificate} at
-two good residues: the residue \(9\) at \(23\), whose markings \(\pm3\) are
-rational, and the residue \(40\) at \(47\), whose markings are conjugate.
+three good residues: the residue \(9\) at \(23\), whose markings \(\pm3\) are
+rational, and the residues \(40\) at \(47\) and \(2\) at \(53\), whose
+markings are conjugate.
 With the geometric conditions this gives the certificate at \(23\) in the
 form in which the paper uses it, the first part of~\eqref{eq:C23} and the
-nonvanishing~\eqref{eq:loc23}, and the certificate \((47,40)\) of
-Proposition~\ref{prop:certificate-47}. A first reading may retain the
-functional~\eqref{eq:cert-theta}, the identity~\eqref{eq:cert-system}
-between fixed-line sums and quintuple products, and
-formula~\eqref{eq:cert-value}.
+nonvanishing~\eqref{eq:loc23}, and the certificates \((47,40)\) and \((53,2)\)
+of Propositions~\ref{prop:certificate-47} and~\ref{prop:certificate-53}. A
+first reading may retain the functional~\eqref{eq:cert-theta}, the
+identity~\eqref{eq:cert-system} between fixed-line sums and quintuple
+products, and formula~\eqref{eq:cert-value}.
 
 \begin{theorem}\label{thm:cert23}\coverage{absent}\uses{prop:cert-computation,lem:cert-value,lem:cert-fixed,lem:cert-edge}\evidence{census23,certificate23}
 \begin{enumerate}
@@ -35,6 +36,16 @@ There is a nonzero class \(\bar b_{23}\in H^1(\F_{23},T_{E_0}/7T_{E_0})\) with
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}\label{thm:cert53}\coverage{absent}\uses{prop:cert-computation-53,lem:cert-value,lem:cert-fixed-odd,lem:cert-swap,lem:cert-edge}\evidence{arith53,certificate53}
+\begin{enumerate}
+\item The residue \(2\) is a good residue at \(53\)
+  (Definition~\ref{def:good-residue}), with conjugate markings
+  \(\pm\bar s\in\F_{53^2}\), \(\bar s^2=2\).
+\item The image of \(\cl(\bar X_2)\) in
+  \(H^1(\F_{53},T_{R_2}/7T_{R_2})\) is nonzero.
+\end{enumerate}
+\end{theorem}
+
 \begin{proof}[Proof of Corollary~\ref{cor:loc23}]
 By Theorem~\ref{thm:cert23}(1) and Lemma~\ref{lem:return} with \(K=\Q\),
 \(v=23\) and \(t=w\), \(\loc_{23}\cl(X_w)=\operatorname{inf}\cl(\bar X_9)\).
@@ -57,7 +68,8 @@ cycle the cup product is computed from the lines fixed by the maps
 symmetries of the cubic. We carry this out at a good residue under two
 conditions on \(p\) and \(R_{\bar w}\) (Section~\ref{subsec:cert-setting}),
 and apply it to the two cubics that define \(\bar X_9\) at \(23\) and to the
-conjugate pair that defines \(\bar X_{40}\) at \(47\). For conjugate
+conjugate pairs that define \(\bar X_{40}\) at \(47\) and \(\bar X_2\) at
+\(53\). For conjugate
 markings neither Fano surface is defined over \(\F_p\), and the maps \(hF\)
 do not preserve it: \(F\) carries the surface of \(\bar s\) to that of
 \(\bar s^p=-\bar s\). The coordinate permutations \(g\) of
@@ -79,7 +91,7 @@ plays no role.
 
 Three kinds of input are used. \emph{Proved here:}
 Lemmas~\ref{lem:cert-edge} to~\ref{lem:cert-fixed-odd}, the deduction of
-Theorems~\ref{thm:cert23} and~\ref{thm:cert47} and of
+Theorems~\ref{thm:cert23}, \ref{thm:cert47} and~\ref{thm:cert53} and of
 Corollary~\ref{cor:cert-swap-sign}, and the construction of the edge maps and
 their behaviour under \(A_5\) (Appendix~\ref{app:fano}). \emph{Cited:} the
 Fano scheme of a smooth cubic threefold over a
@@ -98,9 +110,9 @@ the resulting rational isomorphism is used; the
 compatibility of cycle classes with
 pullback~\cite[Cycle, Th\'eor\`eme~2.3.8(ii)]{SGA4half}; and the classical
 inputs of Appendix~\ref{app:fano}. \emph{Computer-checked:} the finite
-statements of Propositions~\ref{prop:cert-computation}
-and~\ref{prop:cert-computation-47}, each with the program that certifies
-it.
+statements of Propositions~\ref{prop:cert-computation},
+\ref{prop:cert-computation-47} and~\ref{prop:cert-computation-53}, each with
+the program that certifies it.
 
 
 \subsection{Setting and the test class}\label{subsec:cert-setting}
@@ -109,15 +121,17 @@ Throughout, \(p\ge5\) is a prime with \(p\ne7\) and \(p\not\equiv1\pmod7\),
 over \(k\) has a number of points divisible by \(7\). Let \(\pm\bar s\) be
 the markings of \(\bar w\) and \(k_s=k(\bar s)\), which is \(k\) for
 rational and \(k_2=\F_{p^2}\) for conjugate markings. At \(23\) with
-\(\bar w=9\) and at \(47\) with \(\bar w=40\) these conditions hold:
-\(23\equiv2\) and \(47\equiv5\pmod7\), and \(\#R_9(\F_{23})=21\),
-\(\#R_{40}(\F_{47})=42\) (Appendix~\ref{app:evidence}).
+\(\bar w=9\), at \(47\) with \(\bar w=40\), and at \(53\) with \(\bar w=2\)
+these conditions hold: \(23\equiv2\), \(47\equiv5\) and \(53\equiv4\pmod7\),
+and \(\#R_9(\F_{23})=21\), \(\#R_{40}(\F_{47})=42\),
+\(\#R_2(\F_{53})=42\) (Appendix~\ref{app:evidence}).
 
 Let \(\bar k\) be an algebraic closure of \(k\) with arithmetic Frobenius
 \(\varphi\); cohomology is \'etale cohomology with coefficients in the
 twists \(\F_7(r)\). As \(p\not\equiv1\pmod7\), \(H^1(k,\F_7(1))=0\). Over
 \(k_2=\F_{p^2}\) the analogous group vanishes only if
-\(p^2\not\equiv1\pmod7\), as at \(47\), where \(p^2\equiv4\); nothing below
+\(p^2\not\equiv1\pmod7\), as at \(47\) and \(53\), where \(p^2\equiv4\) and
+\(2\); nothing below
 uses its vanishing: for conjugate markings the class \(y\) is defined over
 \(k\) and restricted to \(k_2\), and the classes \(\mathsf f'_i\) in the proof
 of Lemma~\ref{lem:cert-value} are killed by the vanishing of geometric
@@ -189,9 +203,9 @@ summand \(\Pi H^5(R^5_{\bar k},\F_7(3))\), there are injections
 \]
 under which the reduction modulo \(7\) of
 \(\cl(Y)\in H^1(k,T_R)=\Pi H^6(R^5,\Z_7(3))\) goes to the class \([Y]\)
-of the cycle. So the second parts of Theorems~\ref{thm:cert23}
-and~\ref{thm:cert47} follow from \(\Theta([\bar X_9])\ne0\) and
-\(\Theta([\bar X_{40}])\ne0\). At \(23\) the group \(H^1(k,T_R/7T_R)\) is a
+of the cycle. So the second parts of Theorems~\ref{thm:cert23},
+\ref{thm:cert47} and~\ref{thm:cert53} follow from \(\Theta([\bar X_9])\ne0\),
+\(\Theta([\bar X_{40}])\ne0\) and \(\Theta([\bar X_2])\ne0\). At \(23\) the group \(H^1(k,T_R/7T_R)\) is a
 plane (Remark~\ref{rem:local-group}), with one coordinate of type
 \(\bar x^2\bar y^3\) and one of type \(\bar x^5\); as \(\vartheta\) has type
 \(x^3y^2\), the functional \(\Theta\) reads only the first. Its
@@ -234,7 +248,7 @@ conditions of Definition~\ref{def:good-residue}. (3) The first two
 relations hold on the generic fibre by Proposition~\ref{prop:fano-edge}(1),
 hence on \(S_{\bar s}\) by Lemma~\ref{lem:integral-model}(3); the third is
 Lemma~\ref{lem:fano-triangle}. At \(23\) it also follows from the odd order
-of \(R(k)\), but at \(47\) the group \(R(k)\) has even order \(42\).
+of \(R(k)\), but at \(47\) and \(53\) the group \(R(k)\) has even order \(42\).
 \end{proof}
 
 \subsection{Cohomology of the Fano surface modulo seven}
@@ -631,13 +645,15 @@ formed with \(hg\) or \(gh\), and the sign of \(\mathsf D\). Reversing the
 sign of \(\mathsf D\) multiplies \(N\) by \(-1\). Under each of the eight
 combinations of the other three choices the system of~(4) stays solvable,
 and \(N\) is \(5\) with \(p\) and \(6\) with \(p^{-1}\) at both markings at
-\(23\), and \(1\) with \(p\) and \(4\) with \(p^{-1}\) at \(47\); the side
+\(23\), \(1\) with \(p\) and \(4\) with \(p^{-1}\) at \(47\), and \(6\) with
+\(p\) and \(5\) with \(p^{-1}\) at \(53\); the side
 on which \(g\) acts and the order of \(h\) and \(g\) do not change it. So
 none of these convention errors turns a nonzero \(N\) into zero. The third
 implementation of Appendix~\ref{app:evidence} records these values. The
 finite input that remains is the list of vectors of~(3) and of
-Proposition~\ref{prop:cert-computation-47}(3): four vectors at each marking
-at \(23\) and three at \(47\). With the cubics, the maps \(hF\) and
+Propositions~\ref{prop:cert-computation-47}(3)
+and~\ref{prop:cert-computation-53}(3): four vectors at each marking
+at \(23\) and three each at \(47\) and \(53\). With the cubics, the maps \(hF\) and
 \(gF\), the class representatives and the homomorphism \(\chi\) fixed
 above, these vectors are determined, so their recomputation by an
 enumeration independent of both programs is a well-posed finite task, and
@@ -656,7 +672,7 @@ formulas themselves.
 \item[(i)] Wherever several expressions \(f_{45}(g^{-1}L)\),
   \(-f_{45}(g'^{-1}L)\) of \(f_{i5}(L)\) are defined they agree
   (\(39{,}921\) and \(39{,}924\) comparisons at \(23\), and every defined
-  pair at \(47\)). The expressions evaluate the recipe at different lines and
+  pair at \(47\) and \(53\)). The expressions evaluate the recipe at different lines and
   with both orientations, so this excludes errors in the recipe or in
   \(\rho_s\) that break the equivariance or the antisymmetry of
   Lemma~\ref{lem:cert-edge}(3).
@@ -666,8 +682,9 @@ formulas themselves.
   rows that look different, and excludes errors in the dependence of the
   cubic, the recipe or \(\rho_s\) on the marking that are incompatible with
   the isomorphisms \(S_{-3}\to S_3\).
-\item[(iii)] At \(47\) the relation \(F(f_{i5}(L))=-f_{g(i)g(5)}(L)\) holds at
-  every fixed line and every \(i\) (\(32{,}657\) instances). It compares the
+\item[(iii)] At \(47\) and \(53\) the relation \(F(f_{i5}(L))=-f_{g(i)g(5)}(L)\) holds at
+  every fixed line and every \(i\) (\(32{,}657\) instances at \(47\) and
+  \(39{,}489\) at \(53\)). It compares the
   recipe at \(\bar s\) with the recipe at \(\bar s^p=-\bar s\) and excludes the
   same kind of error for conjugate markings.
 \item[(iv)] At \(23\) the vectors have the shapes that the extension of
@@ -703,11 +720,12 @@ Table~\ref{tab:cert-value} gives, for each certificate, a vector \(v\) with
 \(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\), the forms \(\mathsf m_{g,i}\) and the
 values \(b_{g,i}\) at its support, the value \(N\), and a solution \(\ell\) of the
 \(300\) equations. At \(23\) the solutions are \(\ell+\lambda(3,4,1)\),
-\(\lambda\in\F_7\), and \(\mathsf D(3,4,1)=0\); at \(47\) the solution is
+\(\lambda\in\F_7\), and \(\mathsf D(3,4,1)=0\); at \(47\) and \(53\) the solution is
 unique. By Lemmas~\ref{lem:cert-fixed} and~\ref{lem:cert-fixed-odd},
 \(\gamma_{\bar s}^{-2}\ell_S\) is a solution. The values \(b_{g,i}\) follow
 from the vectors of Proposition~\ref{prop:cert-computation}(3), or
-of Proposition~\ref{prop:cert-computation-47}(3), with the extension of
+of Propositions~\ref{prop:cert-computation-47}(3)
+and~\ref{prop:cert-computation-53}(3), with the extension of
 \(\sigma\) and~\eqref{eq:cert-sums} or~\eqref{eq:cert-sums-odd}; they are
 the same at \(s=3\) and \(s=-3\).
 
@@ -737,16 +755,18 @@ Certificate & \((g,i)\colon v_{g,i};\ \mathsf m_{g,i};\ b_{g,i}\) & \(N\) & \(\e
 \((23,9)\), \(s=\pm3\) & \((h_2,0)\colon 6;\ (0,1,3);\ 4\qquad(h_5,0)\colon 3;\ (1,5,5);\ 3\) & \(5\) & \((4,4,0)\)\\
 \((47,40)\) & \((g_4,0)\colon 2;\ (0,2,0);\ 2\qquad(g_4,1)\colon 2;\ (0,0,6);\ 2\) & \(1\) & \((6,1,5)\)\\
  & \((g_6,0)\colon 5;\ (2,2,0);\ 0\) & & \\
+\((53,2)\) & \((g_4,0)\colon 3;\ (0,4,3);\ 2\qquad(g_4,1)\colon 3;\ (0,1,5);\ 2\) & \(6\) & \((1,6,2)\)\\
+ & \((g_6,0)\colon 5;\ (2,4,6);\ 3\) & & \\
 \bottomrule
 \end{tabular}
-\caption{The value \(N=\sum v_{g,i}b_{g,i}\) of Propositions~\ref{prop:cert-computation}(4)
-and~\ref{prop:cert-computation-47}(4), with all forms in the basis
+\caption{The value \(N=\sum v_{g,i}b_{g,i}\) of Propositions~\ref{prop:cert-computation}(4),
+\ref{prop:cert-computation-47}(4) and~\ref{prop:cert-computation-53}(4), with all forms in the basis
 \(\mathsf l_0,\mathsf l_1,\mathsf l_2\) of \(\mathcal L\) (Remark~\ref{rem:cert-table}), in
 which \(\mathsf D=(3,0,5)\). The entries are in \(\F_7\); \(v\) vanishes
 outside the listed pairs, and \(\ell\) is a solution of the \(300\)
 equations \(\mathsf m_{g,i}(\ell)=b_{g,i}\). The elements \(h_2,h_5\) are those
 of Proposition~\ref{prop:cert-computation} and \(g_4,g_6\) those of
-Proposition~\ref{prop:cert-computation-47}.}
+Propositions~\ref{prop:cert-computation-47} and~\ref{prop:cert-computation-53}.}
 \label{tab:cert-value}
 \end{table}
 
@@ -781,8 +801,8 @@ For conjugate markings the computation runs over the maps \(gF\) with
 inputs replace the relation \(F^*x_i=x_i\), \(F^*y_i=py_i\) used above: the
 swap relation, which says what an odd \(g\) does to the edge maps, and the
 fact that \(F\) carries the edge maps of \(\bar s\) to those of \(-\bar s\).
-The swap relation holds up to one sign \(\varepsilon\), and the computation
-at \(47\) uses it only through \(\varepsilon^2=1\). Its proof compares the
+The swap relation holds up to one sign \(\varepsilon\), and the computations
+at \(47\) and \(53\) use it only through \(\varepsilon^2=1\). Its proof compares the
 polarizations at \(s\) and \(-s\), for which we first show that \(c_s^2\)
 does not depend on \(s\).
 
@@ -997,15 +1017,17 @@ both nonzero squares times \(5\); as \(-1\) is not a square modulo \(7\),
 \(\varepsilon=-1\).
 \end{proof}
 
-The corollary is not used in the proof of the certificate at \(47\): there
+The corollary is not used in the proofs of the certificates at \(47\) and
+\(53\): there
 the swap relation enters only through Lemma~\ref{lem:cert-fixed-odd}(2), in
-which \(\varepsilon\) occurs squared. That certificate therefore uses the
+which \(\varepsilon\) occurs squared. Those certificates therefore use the
 computation at \(23\) only through Proposition~\ref{prop:cert-computation}(1)
 and \(\#R_9(\F_{23})=21\), which give the admissibility of the generic member
 and \(R_t(\Q(s))[2]=0\) (Lemma~\ref{lem:fano-triangle}), and not through the
 enumeration of fixed lines at \(23\). The sign enters the Lefschetz numbers
-at \(47\), which confirm it (proof of
-Proposition~\ref{prop:cert-computation-47}), and it relates the two rows of
+at \(47\) and \(53\), which confirm it (proofs of
+Propositions~\ref{prop:cert-computation-47}
+and~\ref{prop:cert-computation-53}), and it relates the two rows of
 the table in Proposition~\ref{prop:cert-computation}(3)
 (Remark~\ref{rem:cert-table}).
 
@@ -1169,6 +1191,81 @@ Lemma~\ref{lem:cert-value} and Lemma~\ref{lem:cert-fixed-odd}(2),
  =\tfrac1{10}\,\gamma_s^2N=5\gamma_s^2\ne0
 \]
 in \(\F_7\), as \(N=1\). As shown after~\eqref{eq:cert-theta}, this
+proves~(2).
+\end{proof}
+
+\subsection{The finite computation at 53}
+The programs are in the directory \texttt{conjugate-53} of the
+verification package (Appendix~\ref{app:evidence}), with the same two-program
+structure as \texttt{conjugate-47}. Let \(\bar s\in\F_{53^2}\) with
+\(\bar s^2=2\), \(k=\F_{53}\) and \(R=R_2\), and let \(g_4\), \(g_2\), \(g_6\)
+be the same three representatives \(014532\), \(104523\) and \(123450\) of the
+\(A_5\)-conjugacy classes on the odd coset. The homomorphism \(\chi\) is fixed
+by \(\chi(Q)=c\) when \(36Q=c\,(31,43)\) on \(R\).
+
+\begin{proposition}\label{prop:cert-computation-53}\coverage{absent}\evidence{arith53,certificate53,valuetable}
+Over \(\F_{53^2}\), with \(\bar s\) as above:
+\begin{enumerate}
+\item \emph{Good residue.} The scalars of
+  Definition~\ref{def:good-residue} are nonzero; the cubic
+  \(\mathcal V_{\bar s}\) is smooth; \(\Phi_{\bar s}\) is separable with
+  nonzero constant term; and \(3340\), \(1920\) and \(2253\) of the lines
+  fixed by \(g_4F\), \(g_2F\) and \(g_6F\) lie in the incidence open.
+\item \emph{Linear algebra over \(\F_7\).} For \(p=53\) the forms
+  \(\mathsf m_{g,i}\), \(g\) odd, span the dual of \(\mathcal L\), which
+  has dimension \(3\).
+\item \emph{Fixed lines.} The curve \(R\) has \(42\) points over \(k\).
+  The map \(gF\) has \(3511\), \(2139\) and \(2253\) fixed lines for
+  \(g=g_4,g_2,g_6\). With \(P_1=(12,34)\), \(P_2=(5,38)\), \(P_3=(15,36)\)
+  and \(P_4=(50,24)\) in \(R(k)\), the points
+  \(\bigl(\operatorname{Tr}_{k_2/k}\sigma_{g,i}\bigr)_{0\le i\le4}\) are
+  \((P_1,P_1,P_2,P_2,O)\), \((P_3,O,P_3,P_3,O)\) and \((P_4,O,P_4,O,P_4)\),
+  and their values under \(\chi\) are \((6,6,5,5,0)\), \((5,0,5,5,0)\) and
+  \((3,0,3,0,3)\).
+\item \emph{The value.} With \(\sigma\) extended to the odd coset as in
+  Proposition~\ref{prop:cert-computation-47}(4), the \(300\) equations
+  \(\mathsf m_{g,i}(\ell)=b_{g,i}\), \(g\) odd, have a solution
+  \(\ell\in\mathcal L\), and \(N=\sum_{g,i}v_{g,i}b_{g,i}\) equals \(6\) for
+  every vector \(v\) with \(\sum_{g,i}v_{g,i}\mathsf m_{g,i}=\mathsf D\) on
+  \(\mathcal L\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Each part is the output of a program, in the same way as
+Proposition~\ref{prop:cert-computation-47}. (1): \texttt{arith53.py} for the
+scalars, \texttt{smooth53.sing} (Singular) and \texttt{smooth53.py} (SymPy)
+for smoothness, with positive and negative controls; \texttt{conjcert.gp} for
+\(\Phi_{\bar s}\) and the incidence open. (2) and (4): \texttt{la.py} through
+\texttt{solve53.py}. (3): \texttt{conjcert.gp}, using a triangle route in
+\(484\) cases; it checks the swap relation \(F(f_{i5}(L))=-f_{g(i)g(5)}(L)\)
+at every fixed line and every \(i\) (\(39{,}489\) instances, no failure) and
+the triangle relation on two triples of each orbit. The counts equal the
+Lefschetz numbers for \(p=53\), \(a=12\) and \(\varepsilon=-1\) (with
+\(\varepsilon=1\) the number for \(g_4\) would be \(2215\)). The second
+implementation, \texttt{conj.py}, reproduces the counts of~(1) and~(3), the
+points of~(3), and, with the same choice of \(\chi\), the values of~(3) and
+\(N=6\). With \(-\bar s\) in place of \(\bar s\), the points of~(3) and \(N\)
+are unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cert53}]
+(1) The conditions of Definition~\ref{def:good-residue} are
+\(2\cdot29\cdot50\cdot5\equiv31\not\equiv0\pmod{53}\) and
+Proposition~\ref{prop:cert-computation-53}(1) at \(\bar s\); those at
+\(-\bar s\) are their images under the Frobenius of \(\F_{53^2}\). As \(2\)
+is not a square modulo \(53\), the markings are conjugate.
+
+(2) The conditions of Section~\ref{subsec:cert-setting} hold at \(53\).
+Choose \(v\) with \(\sum v_{g,i}\mathsf m_{g,i}=\mathsf D\) on \(\mathcal L\),
+\(g\) odd, by Proposition~\ref{prop:cert-computation-53}(2). By
+Lemma~\ref{lem:cert-value} and Lemma~\ref{lem:cert-fixed-odd}(2),
+\[
+ \Theta([\bar X_2])=\tfrac12\,\Theta_{k_2}([\bar Z_{\bar s}])
+ =\tfrac1{10}\,\mathsf D(\ell_S)
+ =\tfrac1{10}\sum_{g,i}v_{g,i}\,\mathsf m_{g,i}(\ell_S)
+ =\tfrac1{10}\,\gamma_s^2N=2\gamma_s^2\ne0
+\]
+in \(\F_7\), as \(N=6\). As shown after~\eqref{eq:cert-theta}, this
 proves~(2).
 \end{proof}
 

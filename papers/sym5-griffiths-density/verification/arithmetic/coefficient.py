@@ -1,5 +1,5 @@
 """Frobenius on T_R = Sym^5 T_l(R)(-2): the local group modulo 7, and the primes l
-for which the local group at the two exhibited residues is nonzero.
+for which the local group at the three exhibited residues is nonzero.
 
 Run with no argument to print the result (canonical JSON) to stdout, or with
 --check to compare a fresh computation with coefficient.json byte for byte.
@@ -25,7 +25,7 @@ to C or, for a double root, to the scalar matrix; so (1a) and (1b) hold for
 the Frobenius of every elliptic curve over F_p, p != 7, whose trace and
 p reduce to (a, p).
 
-Part 2 (the exhibited residues).  For (p, t) = (23, 9) and (47, 40) it
+Part 2 (the exhibited residues).  For (p, t) = (23, 9), (47, 40) and (53, 2) it
 counts the points of the root model R_t over F_p (Euler's criterion) to get
 the trace a, and computes the integer
   N = prod_{i=0}^{5} (alpha^{5-i} beta^i - p^2) = p^12 det(F - 1 | T_R)
@@ -42,7 +42,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ELL = 7
-RESIDUES = [(23, 9), (47, 40)]
+RESIDUES = [(23, 9), (47, 40), (53, 2)]
 
 
 # ---------- matrices ----------
@@ -215,7 +215,7 @@ def main():
     if sys.argv[1:] == ["--check"]:
         if text != (HERE / "coefficient.json").read_text():
             raise SystemExit("coefficient.json differs")
-        print("Local group modulo 7 and coefficient primes at 23 and 47 verified")
+        print("Local group modulo 7 and coefficient primes at 23, 47 and 53 verified")
     else:
         sys.stdout.write(text)
 

@@ -49,6 +49,16 @@
    "tau:g^-1 scalar:p b:hg": 1,
    "tau:g^-1 scalar:p^-1 b:gh": 4,
    "tau:g^-1 scalar:p^-1 b:hg": 4
+  },
+  "p53": {
+   "tau:g scalar:p b:gh": 6,
+   "tau:g scalar:p b:hg": 6,
+   "tau:g scalar:p^-1 b:gh": 5,
+   "tau:g scalar:p^-1 b:hg": 5,
+   "tau:g^-1 scalar:p b:gh": 6,
+   "tau:g^-1 scalar:p b:hg": 6,
+   "tau:g^-1 scalar:p^-1 b:gh": 5,
+   "tau:g^-1 scalar:p^-1 b:hg": 5
   }
  },
  "dim_L": 3,
@@ -193,6 +203,51 @@
      2,
      2,
      0
+    ],
+    "v": 5
+   }
+  ]
+ },
+ "p53": {
+  "N": 6,
+  "kernel": [],
+  "m_rank": 3,
+  "solution_l": [
+   1,
+   6,
+   2
+  ],
+  "v": [
+   {
+    "b": 2,
+    "g": "014532",
+    "i": 0,
+    "m_on_basis": [
+     0,
+     4,
+     3
+    ],
+    "v": 3
+   },
+   {
+    "b": 2,
+    "g": "014532",
+    "i": 1,
+    "m_on_basis": [
+     0,
+     1,
+     5
+    ],
+    "v": 3
+   },
+   {
+    "b": 3,
+    "g": "123450",
+    "i": 0,
+    "m_on_basis": [
+     2,
+     4,
+     6
     ],
     "v": 5
    }

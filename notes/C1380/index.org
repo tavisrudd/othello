@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1380
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1379 closeout: (53,2) re-verified in C1378; one certificate covers the whole 53-cycle (Tavis 2026-12-06: queue after the C1379 export)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: c38fdf3b-bf59-405e-b679-467be3e8c966
 :ID: org:01a24e65-6fbe-74b5-881c-bbc192589cbd
 :ADDED: [2026-12-06 Sun 19:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-17 Thu 22:05]
+  Note: Starting C1380: add certificate (53,2) to sym5-griffiths-density using conjugate-47 template
+  User: tavis
 :END:
 #+title: C1380 — sym5-griffiths-density: certificate (53,2) covering the 53-cycle; extend the explicit theorem to a third prime
 #+date: 2026-12-06
@@ -48,3 +53,6 @@ Work as defined under Scope and gate above; the stopping condition is that gate.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+- Report: [[file:report.md]]
+- Status (2026-12-17): Manuscript, verification bundle (=verification/conjugate-53/=), third LA check (=value-table/=), and claim ledger complete. =make manuscript=, =make release-check= (PDF SHA-256 =70e8324bbcbb8b2a4f7b267dcbe351e2b4b28ae14574b304294f3c55cdb5b9fb=), and =make detector-check= all pass. Fresh local cold referee read (=83da9d00-a62c-4441-9449-5bb0c66ddf5b=, verified model =gemini-4-neon-medium=) returned Accept with minor revisions (0 major defects; all 12 minor items fixed and revalidated). Remaining open gates: fresh Fable cold read and Tavis's export go-ahead.

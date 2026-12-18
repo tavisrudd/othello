@@ -1,0 +1,155 @@
+{
+ "#R_w(F_p)": 42,
+ "-3 is a square mod p": false,
+ "7 exactly divides #R_w(F_p)": true,
+ "Hensel data for P_j, j in J_3(cycle)": {
+  "18": {
+   "derivative at the roots": [
+    37,
+    32
+   ],
+   "roots": [
+    18,
+    35
+   ],
+   "roots on the cycle": [
+    35
+   ]
+  },
+  "37": {
+   "derivative at the roots": [
+    37,
+    50
+   ],
+   "roots": [
+    2,
+    34
+   ],
+   "roots on the cycle": [
+    2
+   ]
+  },
+  "44": {
+   "derivative at the roots": [
+    30,
+    4
+   ],
+   "roots": [
+    14,
+    20
+   ],
+   "roots on the cycle": [
+    14
+   ]
+  },
+  "51": {
+   "derivative at the roots": [
+    46,
+    51
+   ],
+   "roots": [
+    23,
+    39
+   ],
+   "roots on the cycle": [
+    23
+   ]
+  }
+ },
+ "J_3 on the cycle": [
+  37,
+  51,
+  18,
+  44
+ ],
+ "census: j-values of pairs with trace +-a": [
+  18,
+  37,
+  44,
+  51
+ ],
+ "census: nonsingular pairs": 2756,
+ "census: pairs with j in J_3(cycle)": 208,
+ "census: pairs with trace +-a": 208,
+ "census: traces of pairs with j in J_3(cycle)": [
+  -12,
+  12
+ ],
+ "condition (5)": true,
+ "condition (T)": true,
+ "cycle": [
+  2,
+  23,
+  35,
+  14
+ ],
+ "cycle squares": [
+  -1,
+  -1,
+  -1,
+  -1
+ ],
+ "cycle traces": [
+  12,
+  -12,
+  12,
+  12
+ ],
+ "density of trace +-a (10 decimals)": "0.0740477038",
+ "density of trace +-a (numerator, denominator)": [
+  12950015605563088,
+  174887470365513048
+ ],
+ "p": 53,
+ "p mod 3": 2,
+ "p mod 7": 4,
+ "predecessor": 14,
+ "rational CM j meeting J_3(cycle)": [],
+ "rational CM j mod p": [
+  0,
+  7,
+  17,
+  24,
+  32,
+  33,
+  39,
+  46,
+  49,
+  50
+ ],
+ "sibling counts over F_{p^2}": [
+  2848,
+  2848
+ ],
+ "siblings (a + b sqrt(2))": [
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   51
+  ]
+ ],
+ "trace R_w": 12,
+ "traces of curves with j = 1728": [
+  -14,
+  -4,
+  4,
+  14
+ ],
+ "twisted target p^2+1+(a^2-2p)": 2848,
+ "v mod p with 1728 - 3v^2 in J_3(cycle)": [
+  4,
+  7,
+  20,
+  26,
+  27,
+  33,
+  46,
+  49
+ ],
+ "w": 2,
+ "w nonsquare": true,
+ "w(w+27)(w-5)(w+3) mod p": 31
+}

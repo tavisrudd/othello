@@ -1,11 +1,11 @@
-"""Readable form of the value N of the certificates at 23 and 47, and the swap check at 23.
+"""Readable form of the value N of the certificates at 23, 47 and 53, and the swap check at 23.
 
 Written from the formulas of the appendix "Local classes at good residues" alone, with the
 Python standard library; it shares no code with detector-23/, fixed-lines-23/,
-cross-check-23/ or conjugate-47/.  Arithmetic is exact, in F_7.
+cross-check-23/, conjugate-47/ or conjugate-53/.  Arithmetic is exact, in F_7.
 
-Input: only the printed tables of the propositions on the finite computations at 23 and at
-47 (the vectors (chi(sigma_{h,i}))_i for the class representatives).  The program
+Input: only the printed tables of the propositions on the finite computations at 23, 47 and
+53 (the vectors (chi(sigma_{h,i}))_i for the class representatives).  The program
 
 1. builds A_5 = PSL_2(F_5) and its odd coset in PGL_2(F_5) on the labels 0..5 of
    (inf, 0, 1, 4, 2, 3), the form I_0, the idempotent c, the maps tau_g, and the forms
@@ -18,7 +18,7 @@ Input: only the printed tables of the propositions on the finite computations at
 3. at 23, tests the relation that the swap relation predicts between the tables at s = 3
    and s = -3: for odd gamma, chi(sigma^(3)_{h,i}) = eps (chi(sigma^(-3)_{h',gamma^-1 i})
    - chi(sigma^(-3)_{h',gamma^-1 5})), h' = gamma^-1 h gamma, for one sign eps.
-4. for both certificates, recomputes N under every combination of the conventions that an
+4. for all three certificates, recomputes N under every combination of the conventions that an
    implementation could plausibly get wrong: g or g^-1 in tau_g, p or p^-1 as the scalar on
    W_y (the Frobenius eigenvalue on y), and hg or gh in b_{g,i}; it records N, or that the
    300 equations become unsolvable.  Reversing the sign of D multiplies N by -1.
@@ -508,6 +508,7 @@ def main():
     assert all(g in ODD for g in (g4, g2, g6))
     assert len({frozenset(class_of(g, A5)) for g in (g4, g2, g6)}) == 3
     table47 = {g4: (4, 4, 1, 1, 0), g2: (4, 0, 4, 4, 0), g6: (0, 0, 0, 0, 0)}
+    table53 = {g4: (6, 6, 5, 5, 0), g2: (5, 0, 5, 5, 0), g6: (3, 0, 3, 0, 3)}
 
     out = {"D_on_basis": D_ROW, "basis": "l_k(x_I^y_J) = det(w_I ^ C^k w_J), k = 0, 1, 2",
            "class_C": sorted(name(h) for h in CLASS5), "rank_I0": 45, "dim_L": 3}
@@ -517,6 +518,7 @@ def main():
         out["p23_s%+d" % s] = res
     out["p23_b_equal_at_both_markings"] = bs[3] == bs[-3]
     out["p47"], _, _ = certificate(47, table47, ODD, ODD)
+    out["p53"], _, _ = certificate(53, table53, ODD, ODD)
     out["swap_23"] = swap_check(fulls[3], fulls[-3])
     # solvability does not see the entry r of the h3 vector (r, r, r, 0, 0): N as a function of r
     out["p23_N_by_h3_entry"] = {
@@ -524,12 +526,13 @@ def main():
                       for r in range(P7)] for s in (3, -3)}
     out["conventions"] = {"p23_s+3": variants(23, table23[3], A5, A5),
                           "p23_s-3": variants(23, table23[-3], A5, A5),
-                          "p47": variants(47, table47, ODD, ODD)}
+                          "p47": variants(47, table47, ODD, ODD),
+                          "p53": variants(53, table53, ODD, ODD)}
     text = json.dumps(out, indent=1, sort_keys=True) + "\n"
     if "--check" in sys.argv:
         if OUT.read_text() != text:
             raise SystemExit("value-table.json differs from the regenerated output")
-        print("Value table verified: N = 5 at s = 3 and s = -3 (23), N = 1 at 47; swap signs",
+        print("Value table verified: N = 5 at s = 3 and s = -3 (23), N = 1 at 47, N = 6 at 53; swap signs",
               out["swap_23"])
     else:
         OUT.write_text(text)

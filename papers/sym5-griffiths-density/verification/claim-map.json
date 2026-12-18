@@ -569,6 +569,19 @@
     "statement_sha256": "15cd7f0562e38a1dfc9d84e7b0f1f5a297da7cbe3109f87c61a5a46476293df1",
     "uses": []
   },
+  "prop:cert-computation-53": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arith53",
+      "certificate53",
+      "valuetable"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "ba4a1e0f506f81e4371bf1e48614828ef1c7e17bf35972dda887f2814d208583",
+    "uses": []
+  },
   "prop:certificate-23": {
     "coverage": "absent",
     "declarations": [],
@@ -597,6 +610,21 @@
     "statement_sha256": "f425b0cd1d0d1f8a495c1c9dd731edbd5873144da19c07e166416e78352d40c5",
     "uses": [
       "thm:cert47",
+      "prop:tower-at-p"
+    ]
+  },
+  "prop:certificate-53": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arith53",
+      "certificate53"
+    ],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "577c2c88aabc0f3beacb2e1d7ff7f8f96edc289b08a06772d4e520a76c76ebdb",
+    "uses": [
+      "thm:cert53",
       "prop:tower-at-p"
     ]
   },
@@ -738,6 +766,24 @@
       "lem:cert-edge"
     ]
   },
+  "thm:cert53": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "arith53",
+      "certificate53"
+    ],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "5034fd231c341daa7070ddef991acf065adc0e67c193803b73f589f76ae765d7",
+    "uses": [
+      "prop:cert-computation-53",
+      "lem:cert-value",
+      "lem:cert-fixed-odd",
+      "lem:cert-swap",
+      "lem:cert-edge"
+    ]
+  },
   "thm:certificate": {
     "coverage": "absent",
     "declarations": [],
@@ -780,16 +826,18 @@
     "declarations": [],
     "evidence": [
       "census23",
-      "arith47"
+      "arith47",
+      "arith53"
     ],
     "imports": [
       "cm-list"
     ],
     "kind": "theorem",
-    "statement_sha256": "6cc22184802b9c49f99736232f1e9eab7c6078722aa53b2a65da1b845ca277dc",
+    "statement_sha256": "86e07be3dd7043212d7f81dd2ba6c123596c67f810fea64eec5514fc3cbfb1bf",
     "uses": [
       "thm:family",
       "prop:certificate-47",
+      "prop:certificate-53",
       "thm:certificate",
       "lem:moduli",
       "lem:sieve"

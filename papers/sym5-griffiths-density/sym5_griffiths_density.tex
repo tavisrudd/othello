@@ -41,7 +41,8 @@ of codimension-three cycles on \(E^5\) is infinite-dimensional, both over
 This holds with natural density one both among elliptic curves ordered by
 naive height and among rational \(j\)-invariants ordered by height.
 Explicitly, it holds for every curve with good reduction at \(23\) and
-\(a_{23}(E)=\pm3\).
+\(a_{23}(E)=\pm3\), at \(47\) and \(a_{47}(E)=\pm6\), or at \(53\) and
+\(a_{53}(E)=\pm12\).
 The result extends to thin families: if a rational function \(f\) has a
 simple preimage of \(12\) modulo \(23\) at a point of \(\F_{23}\) where
 its reduction is regular, the conclusion holds for \(j=f(v)\) for a
@@ -99,49 +100,53 @@ property has natural density one in \(\Q\), ordered by height.
 \end{theorem}
 
 The certificate at \(23\) alone covers an explicit set of positive
-density, and a second certificate, at \(47\), covers another.
+density, and two further certificates, at \(47\) and at \(53\), cover others.
 
-\begin{theorem}\label{thm:explicit}\coverage{absent}\uses{thm:family,prop:certificate-47,thm:certificate,lem:moduli,lem:sieve}\imports{cm-list}\evidence{census23,arith47}
+\begin{theorem}\label{thm:explicit}\coverage{absent}\uses{thm:family,prop:certificate-47,prop:certificate-53,thm:certificate,lem:moduli,lem:sieve}\imports{cm-list}\evidence{census23,arith47,arith53}
 Let \(F\) be a number field, \(v\) a place of \(F\), and \(E\) an elliptic
 curve over \(F\) without complex multiplication such that \(j(E)\) is
 \(v\)-integral and either \(F_v=\Q_{23}\) and
 \(j(E)\bmod v\in\{12,15,21\}\), or \(F_v=\Q_{47}\) and
-\(j(E)\bmod v\in\{12,15,19,24,27,41\}\). Then
+\(j(E)\bmod v\in\{12,15,19,24,27,41\}\), or \(F_v=\Q_{53}\) and
+\(j(E)\bmod v\in\{18,37,44,51\}\). Then
 \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) and \(\Pi\Griff^3(E^5_\C)_\Q\) are
 infinite-dimensional. For
 \(F=\Q\) the hypothesis on complex multiplication is automatic, and
 \begin{enumerate}
 \item an elliptic curve over \(\Q\) with good reduction at \(23\) satisfies
-  the hypothesis at \(23\) exactly when \(a_{23}(E)=\pm3\), and one with
+  the hypothesis at \(23\) exactly when \(a_{23}(E)=\pm3\), one with
   good reduction at \(47\) satisfies it at \(47\) exactly when
-  \(a_{47}(E)=\pm6\); the set of curves with good reduction at \(23\) and
-  \(a_{23}(E)=\pm3\), and the set with good reduction at \(47\) and
-  \(a_{47}(E)=\pm6\), have natural densities
-  \[
+  \(a_{47}(E)=\pm6\), and one with good reduction at \(53\) satisfies it at
+  \(53\) exactly when \(a_{53}(E)=\pm12\); these three sets of curves have
+  natural densities
+  \begin{gather*}
    \delta_{23}=\frac{66\cdot23^8}{23^{10}-1}=0.12476\ldots,\qquad
-   \delta_{47}=\frac{276\cdot47^8}{47^{10}-1}=0.12494\ldots,
-  \]
+   \delta_{47}=\frac{276\cdot47^8}{47^{10}-1}=0.12494\ldots,\\
+   \delta_{53}=\frac{208\cdot53^8}{53^{10}-1}=0.07404\ldots,
+  \end{gather*}
   ordered by naive height;
 \item the \(j\in\Q\) that are \(23\)-integral with \(j\bmod23\in\{12,15,21\}\)
   have natural density \(3/24=1/8\) in \(\Q\), ordered by height; those
   that are \(47\)-integral with \(j\bmod47\) among the six residues also
-  have density \(1/8\), and the union of the two sets has density
-  \(15/64\);
+  have density \(1/8\); those that are \(53\)-integral with \(j\bmod53\)
+  among the four residues have density \(4/54=2/27\); and the union of the
+  three sets has density \(503/1728\);
 \item every \(j=1728-3v^2\) with \(v\in\Q\) integral at \(47\) and
-  \(v\equiv\pm2,\pm12,\pm14,\pm15,\pm17,\pm22\pmod{47}\) satisfies the
-  hypothesis at \(47\).
+  \(v\equiv\pm2,\pm12,\pm14,\pm15,\pm17,\pm22\pmod{47}\), or integral at
+  \(53\) and \(v\equiv\pm4,\pm7,\pm20,\pm26\pmod{53}\), satisfies the
+  hypothesis at \(47\) or at \(53\).
 \end{enumerate}
 \end{theorem}
 
 No condition is imposed on the reduction of \(E\) at \(v\): the theorem
 also covers curves with additive, potentially good reduction at \(v\), which
 the densities of part~(1) do not count. By Lemma~\ref{lem:sieve}, the curves
-over \(\Q\) of part~(1) at \(23\) or at \(47\) have natural density
-\(1-(1-\delta_{23})(1-\delta_{47})=0.2341\ldots\), and the \(j\)-invariants
-of part~(2) density \(15/64\); these are the lower bounds that the two
-certificates give without Chebotarev's theorem. The two lists
-of residues come from two certificates, at \(23\) and at \(47\). For a
-curve over \(\Q\), part~(3) has content beyond the density statements: by
+over \(\Q\) of part~(1) at \(23\), at \(47\) or at \(53\) have natural density
+\(1-(1-\delta_{23})(1-\delta_{47})(1-\delta_{53})=0.2908\ldots\), and the
+\(j\)-invariants of part~(2) density \(503/1728\); these are the lower bounds
+that the three certificates give without Chebotarev's theorem. The three lists
+of residues come from three certificates, at \(23\), at \(47\) and at \(53\).
+For a curve over \(\Q\), part~(3) has content beyond the density statements: by
 Remark~\ref{rem:square-class}, a certificate whose residue is a square, as
 are the certificate at \(23\) and all those used for
 Theorem~\ref{thm:density-one}, does not reach, through
@@ -149,9 +154,9 @@ Theorem~\ref{thm:certificate}, any curve with
 \(j-1728\in-3\,\Q^{\times2}\), that is, with
 \(\Q(\sqrt{-3})\subset\Q(E[2])\). This is an obstruction of the method,
 not a statement about the Griffiths groups of these curves. The
-certificate at \(47\) reaches part of this family because its residue is
-not a square: the two markings of its Fano cycle are conjugate over
-\(\F_{47^2}\).
+certificates at \(47\) and at \(53\) reach part of this family because their
+residues are not squares: the two markings of each Fano cycle are conjugate
+over \(\F_{47^2}\) and over \(\F_{53^2}\).
 
 Theorems~\ref{thm:density-one} and~\ref{thm:explicit} come from one
 statement about a one-parameter family, Theorem~\ref{thm:certificate},
@@ -200,7 +205,7 @@ has degree one, the family is all of \(\mathbf P^1(\Q)\) but one point, and
 the statements below differ from Theorem~\ref{thm:density-one} only in the
 ordering. They order the parameter \(v\in\Q\) by height. The general
 statement is Theorem~\ref{thm:relative}; its residue-level form for the
-two certificates of this paper is the following.
+certificates \((23,9)\) and \((47,40)\) is the following.
 
 \begin{theorem}\label{thm:relative-intro}\coverage{absent}\uses{thm:relative,lem:loc-gal,lem:lift-criterion,prop:propagation,prop:certificate-23,prop:certificate-47}\imports{chebotarev}\evidence{propagation47}
 Let \(f\in\Q(v)\), written \(f=G/H\) with \(G,H\in\Z[v]\), and suppose that
@@ -290,20 +295,21 @@ removes every hypothesis on the mod-\(\ell\) image of the curve.
 
 Sections~\ref{sec:cycles}--\ref{sec:certificates} prove this passage for
 every \(\ell\nmid30\). The results of this paper take \(\ell=7\), the
-coefficient prime of the two local computations, and from here on
+coefficient prime of the three local computations, and from here on
 \(\ell=7\) in this introduction. Remark~\ref{rem:coefficient-primes} lists
-the other \(\ell\) for which the two exhibited residues could serve.
+the other \(\ell\) for which the three exhibited residues could serve.
 
 The certificate at \(23\) is exact: \(\bar w=9\), the cycle of residues is
 \(9\to1\to13\to9\), the Frobenius trace is \(3\), and the siblings
 \(3\pm7i\in\F_{529}\) of the step \(13\to9\) carry a curve with \(493\)
 points, trace \(37\), against \(-37\) for the target. Its local class is
-nonzero by Appendix~\ref{app:certificate}. The second certificate, at
-\(\bar w=40\) modulo \(47\), has a residue that is not a square, so the
-cubics of the two markings are conjugate over \(\F_{47^2}\) and neither
-Fano surface is defined over \(\F_{47}\); its local class is computed from
-the lines fixed by the maps \(gF\), where \(g\) runs over the coordinate
-permutations that exchange the two conjugate cubics. All three conditions are
+nonzero by Appendix~\ref{app:certificate}. The second and third certificates,
+at \(\bar w=40\) modulo \(47\) and at \(\bar w=2\) modulo \(53\), have
+non-square residues, so the cubics of the two markings are conjugate over
+\(\F_{47^2}\) and \(\F_{53^2}\), respectively, and neither Fano surface is
+defined over the prime field; each local class is computed from the lines
+fixed by the maps \(gF\), where \(g\) runs over the coordinate permutations
+that exchange the two conjugate cubics. All three conditions are
 Frobenius conditions on a finite Galois extension of \(\Q\), whose
 factors are named but whose degree is not computed in full: the
 local class is the localization of one global class modulo seven, and the
@@ -318,10 +324,11 @@ Chebotarev set diverges.
 The proof runs from one computer-assisted local nonvanishing, at \(23\),
 to the five theorems above; a second, at \(47\), enters only
 Theorems~\ref{thm:explicit}, \ref{thm:relative-intro}
-and~\ref{thm:quadratic-family}. There are three stages: a certificate gives infinite dimension for
+and~\ref{thm:quadratic-family}, and a third, at \(53\), enters only
+Theorem~\ref{thm:explicit}. There are three stages: a certificate gives infinite dimension for
 every curve it reaches (Theorem~\ref{thm:certificate}); the certificates
-at \(23\) and \(47\) give the explicit theorems; and Chebotarev's theorem
-carries them to sets of primes of positive density, which gives the
+at \(23\), \(47\) and \(53\) give the explicit theorems; and Chebotarev's theorem
+carries \((23,9)\) and \((47,40)\) to sets of primes of positive density, which gives the
 density-one theorems. Figure~\ref{fig:proof-map} shows the dependencies.
 The difficulty is not the amplification, which is formal once the tower
 is in place, but the two local inputs at \(p\). The nonvanishing of the
@@ -343,17 +350,19 @@ seven, and Corollary~\ref{cor:loc23} transfers this to the global cycle
 the one substantial computation of the paper: smoothness of two cubic
 threefolds over \(\F_{23}\) by Gr\"obner bases, and the lines on their
 Fano surfaces fixed by twisted Frobenius maps, enumerated exactly
-(Proposition~\ref{prop:cert-computation}). Theorem~\ref{thm:cert47} is the
-same statement at the residue \(40\) modulo \(47\), whose two markings are
-conjugate; it adds Proposition~\ref{prop:cert-computation-47} and the swap
-relation of Lemma~\ref{lem:cert-swap}; through the triangle relation of
+(Proposition~\ref{prop:cert-computation}). Theorem~\ref{thm:cert47} and Theorem~\ref{thm:cert53} are the
+same statement at the residues \(40\) modulo \(47\) and \(2\) modulo \(53\),
+whose markings are conjugate; they add
+Propositions~\ref{prop:cert-computation-47}
+and~\ref{prop:cert-computation-53} and the swap relation of
+Lemma~\ref{lem:cert-swap}; through the triangle relation of
 Lemma~\ref{lem:fano-triangle}, which rests on
-Proposition~\ref{prop:cert-computation}(1) and \(\#R_9(\F_{23})=21\), it
-depends on the computation at \(23\), but not on the fixed lines there.
+Proposition~\ref{prop:cert-computation}(1) and \(\#R_9(\F_{23})=21\), they
+depend on the computation at \(23\), but not on the fixed lines there.
 The other finite checks are small exact
-calculations, such as point counts over \(\F_{23}\), \(\F_{47}\) and their
-quadratic extensions, the census of short Weierstrass pairs over these
-fields, and polynomial identities (Appendix~\ref{app:evidence}). Every
+calculations, such as point counts over \(\F_{23}\), \(\F_{47}\), \(\F_{53}\)
+and their quadratic extensions, the census of short Weierstrass pairs over
+these fields, and polynomial identities (Appendix~\ref{app:evidence}). Every
 other step is proved in the text or cited from the classical literature.
 
 \paragraph{From a certificate to infinite dimension.}
@@ -400,18 +409,19 @@ and~\ref{sec:machinery}, all proved for every such \(\ell\).
 \end{itemize}
 
 \paragraph{The explicit theorems.}
-Propositions~\ref{prop:certificate-23} and~\ref{prop:certificate-47}
+Propositions~\ref{prop:certificate-23}, \ref{prop:certificate-47}
+and~\ref{prop:certificate-53}
 (Section~\ref{sec:twenty-three}) verify the five conditions for
-\((23,9)\) and \((47,40)\); Proposition~\ref{prop:sibling-sign}, which
+\((23,9)\), \((47,40)\) and \((53,2)\); Proposition~\ref{prop:sibling-sign}, which
 writes condition~(5) as a product of two Legendre symbols, explains the
 outcome at \(23\). Theorem~\ref{thm:family} is
 Theorem~\ref{thm:certificate} for \((23,9)\). Theorem~\ref{thm:explicit},
 also proved in Section~\ref{sec:twenty-three}, moves a \(j\)-invariant with
 one of the listed residues onto the family \(J_3(t)\) by Hensel's lemma;
 the census of Appendix~\ref{app:evidence} translates the condition on
-\(j\) into \(a_{23}(E)=\pm3\) and \(a_{47}(E)=\pm6\), and
+\(j\) into \(a_{23}(E)=\pm3\), \(a_{47}(E)=\pm6\) and \(a_{53}(E)=\pm12\), and
 Lemma~\ref{lem:sieve} gives the densities. Its part~(3) uses the
-conjugate markings at \(47\), which escape the obstruction of
+conjugate markings at \(47\) and \(53\), which escape the obstruction of
 Remark~\ref{rem:square-class}.
 
 \paragraph{Density one.}
@@ -476,14 +486,14 @@ statement is checked.
 \node[box] (mach) at (4.6,0) {Sections~\ref{sec:cycles}
   and~\ref{sec:machinery} (any \(\ell\nmid30\))\\ transport, towers, sibling sign,\\ return,
   amplification};
-\node[comp] (c47) at (9.2,0) {Theorem~\ref{thm:cert47}\\ local class at
-  \((47,40)\), nonzero mod \(7\)};
+\node[comp] (c47) at (9.2,0) {Theorems~\ref{thm:cert47}, \ref{thm:cert53}\\ local classes at
+  \((47,40)\), \((53,2)\), nonzero mod \(7\)};
 \node[box] (p23) at (0,-2.4) {Proposition~\ref{prop:certificate-23}\\
   \((23,9)\) is a certificate};
 \node[box] (tc) at (4.6,-2.4) {Theorem~\ref{thm:certificate}\\
   certificate \(\Rightarrow\) infinite dimension};
-\node[box] (p47) at (9.2,-2.4) {Proposition~\ref{prop:certificate-47}\\
-  \((47,40)\) is a certificate};
+\node[box] (p47) at (9.2,-2.4) {Propositions~\ref{prop:certificate-47}, \ref{prop:certificate-53}\\
+  \((47,40)\), \((53,2)\) are certificates};
 \node[box] (ch) at (0,-4.8) {Proposition~\ref{prop:chebotarev}\\
   certificates \((p,w\bmod p)\), \(p\in\mathcal P\)};
 \node[box] (ex) at (4.6,-4.8) {Theorems~\ref{thm:explicit}
@@ -514,9 +524,11 @@ statement is checked.
 \end{tikzpicture}
 \caption{Dependencies of the main theorems. Double frames mark the
 computer-assisted statements; the dashed arrow is the one dependence of the
-certificate at \(47\) on the computation at \(23\). What the Chebotarev
+certificates at \(47\) and \(53\) on the computation at \(23\). What the Chebotarev
 step propagates is the nonvanishing modulo seven of the top row, which is
-more than condition~(4) of a certificate. The statements of
+more than condition~(4) of a certificate; only \((23,9)\) and \((47,40)\) are
+propagated by Proposition~\ref{prop:propagation}, while \((53,2)\) enters
+only Theorem~\ref{thm:explicit}. The statements of
 Sections~\ref{sec:cycles} and~\ref{sec:machinery} enter the two Chebotarev
 propositions directly, not only through Theorem~\ref{thm:certificate}, which
 is applied in each of the three bottom boxes. The certificate \((23,9)\) also
@@ -733,23 +745,25 @@ imported. The inputs fall into five groups.
   predicts. The checks that test the shared formulas themselves are listed
   after Proposition~\ref{prop:cert-computation}, and the fixed lines with
   their edge values are published.
-\item \emph{The certificate at \(47\).} It uses the same method with the
-  maps \(gF\). Its additional inputs are the swap relation between the edge
+\item \emph{The certificates at \(47\) and \(53\).} They use the same method with the
+  maps \(gF\). Their additional inputs are the swap relation between the edge
   maps of conjugate markings (Lemma~\ref{lem:cert-swap}), proved here up to
   one sign \(\varepsilon\), which the proof uses only through
   \(\varepsilon^2=1\), and the finite statements of
-  Proposition~\ref{prop:cert-computation-47}, each computed by two programs
+  Propositions~\ref{prop:cert-computation-47}
+  and~\ref{prop:cert-computation-53}, each computed by two programs
   that share no code with each other (PARI/GP and Python for the lines and
   the linear algebra, Singular and SymPy for smoothness); the second of these
-  programs reuses modules of the first implementation at \(23\). It depends
+  programs reuses modules of the first implementation at \(23\). They depend
   on the computation at \(23\) only through
   Proposition~\ref{prop:cert-computation}(1) and \(\#R_9(\F_{23})=21\), which
   enter the triangle relation (Lemma~\ref{lem:fano-triangle}), and not
   through the enumeration of fixed lines at \(23\); the value
   \(\varepsilon=-1\) (Corollary~\ref{cor:cert-swap-sign}) follows from the
-  certificate at \(23\) and enters only a Lefschetz check at \(47\). This
-  certificate is used for Theorems~\ref{thm:explicit},
-  \ref{thm:relative-intro} and~\ref{thm:quadratic-family}.
+  certificate at \(23\) and enters only the Lefschetz checks at \(47\) and
+  \(53\). The certificate at \(47\) is used for Theorems~\ref{thm:explicit},
+  \ref{thm:relative-intro} and~\ref{thm:quadratic-family}; that at \(53\) is
+  used only for Theorem~\ref{thm:explicit}.
 \item \emph{Classical results.} The proofs cite results on Fano surfaces of
   cubic threefolds, the N\'eron property of abelian schemes, the
   compatibility of cycle classes with transversal pullback, and Bertini's
@@ -800,7 +814,7 @@ Modular coordinate on \(Y_0(3)\); specialization of Fano cycle classes
 Return lemma at a good residue
  & Lemma~\ref{lem:return}, after~\cite[Lemma~3.8]{RuddTower}
  & proved here, including the scheme-theoretic steps\\
-Certificates at \(23\) and \(47\)
+Certificates at \(23\), \(47\) and \(53\)
  & Appendix~\ref{app:certificate}; same method as \cite[Thm.~3.2]{RuddSelmer}
  & proved here, computer-assisted; each finite statement by two programs, the value \(N\) by three\\
 Fano schemes and Fano surfaces, tangent bundle theorem, rational maps to
@@ -813,7 +827,7 @@ CM \(j\)-invariants
  & \cite{MilneMF,Serre,SerreChebotarev,SilvermanAdvanced}
  & classical\\
 Census over \(\F_{23}\), cycle \(9,1,13\), sibling counts, Hensel
-derivatives; the same data at \(47\); identities, including the isogeny
+derivatives; the same data at \(47\) and \(53\); identities, including the isogeny
 \(\phi_t\) and \(J_3\), \(J_1\); checks of the sibling sign; data at
 \(653\), including both cycles; the lift \(-1323\) of \(40\) and the
 residues for \(j=1728-dv^2\)
@@ -894,11 +908,11 @@ alone does not escape the torsion bound. The density-one theorems are not
 effective: the \(3\)-adic level, the finite sets of excluded primes in
 Propositions~\ref{prop:chebotarev} and~\ref{prop:propagation}, and the
 Chebotarev densities of the sets of good primes are not computed. The
-certificates exhibited are \((23,9)\) and \((47,40)\); every other
-certificate used is obtained from one of them by
+certificates exhibited are \((23,9)\), \((47,40)\) and \((53,2)\); every other
+certificate used is obtained from \((23,9)\) or \((47,40)\) by
 Proposition~\ref{prop:chebotarev} or~\ref{prop:propagation}. All of them are
 \(7\)-certificates; no \(\ell\)-certificate with \(\ell\ne7\) is exhibited, and
-Remark~\ref{rem:coefficient-primes} shows that the two exhibited residues
+Remark~\ref{rem:coefficient-primes} shows that the three exhibited residues
 can be \(\ell\)-certificates only for the primes \(\ell\nmid30\) listed
 there. Density one is
 proved for the naive height, for the height of \(j\), and in
@@ -909,7 +923,7 @@ claimed for orderings by conductor or discriminant. The theorems concern the sym
 Over a number field \(F\), Theorems~\ref{thm:explicit},
 \ref{thm:per-prime} and~\ref{thm:per-prime-lift} apply at every place
 \(v\) of degree one over a prime of \(\mathcal P\) or of
-\(\mathcal P_{t_0}\) (or over \(23\) or \(47\)), but no density statement
+\(\mathcal P_{t_0}\) (or over \(23\), \(47\) or \(53\)), but no density statement
 over \(F\) is claimed. It would need a version of Lemma~\ref{lem:sieve} for
 Weierstrass models over \(F\) ordered by height, which is not proved here,
 and the primes of \(\mathcal P\) with a place of degree one in \(F\) need
@@ -920,7 +934,8 @@ in \(F\), and the method gives nothing over \(F\).
 \paragraph{Open problems.}
 \begin{enumerate}
 \item The density-one theorems rest on two local computations, at \(23\)
-  and at \(47\), each propagated by Chebotarev's theorem. Decide whether
+  and at \(47\), each propagated by Chebotarev's theorem; a third, at
+  \(53\), enters only Theorem~\ref{thm:explicit}. Decide whether
   one of the eight residues of Proposition~\ref{prop:653}(2) is a
   certificate, which requires conditions~(2) and~(4) there. The detector
   of~\cite{RuddSelmer} gives the value zero on \(B\) at \(97\)
@@ -961,8 +976,8 @@ in \(F\), and the method gives nothing over \(F\).
 \appendix
 \section{Computational evidence}\label{app:evidence}
 The computations of this paper are Python programs, with PARI/GP and
-Singular scripts for the certificate at \(47\) and a PARI/GP script for
-the lift of \(40\), in the
+Singular scripts for the certificates at \(47\) and \(53\) and a PARI/GP
+script for the lift of \(40\), in the
 \texttt{verification} directory of the paper's repository.
 Directory names below are relative to it, and commands run from the
 paper root.
@@ -971,16 +986,17 @@ programs and outputs and regenerates byte for byte the outputs of the five
 programs in \texttt{arithmetic}, of the program
 \texttt{enumerate.py} in \texttt{fixed-lines-23} and of the program
 \texttt{linalg.py} in \texttt{cross-check-23}, of the three
-standard-library programs in \texttt{conjugate-47}, of the program
+standard-library programs in \texttt{conjugate-47} and the three in
+\texttt{conjugate-53}, of the program
 \texttt{value\_table.py} in \texttt{value-table}, and of the program
 in \texttt{propagation-47}. These use exact integer and rational
 arithmetic and only the standard library, and together run in under a
 minute. The programs in \texttt{detector-23} need NumPy and SymPy, the
 smoothness check in \texttt{cross-check-23} needs Singular, the
-remaining programs in \texttt{conjugate-47} need PARI/GP, Singular, NumPy
-and SymPy, and the script in \texttt{propagation-47} needs PARI/GP;
-\texttt{bash verification/replay.sh --detector} runs them all, in about
-eight minutes on a machine with \(24\) threads.
+remaining programs in \texttt{conjugate-47} and \texttt{conjugate-53} need
+PARI/GP, Singular, NumPy and SymPy, and the script in \texttt{propagation-47}
+needs PARI/GP; \texttt{bash verification/replay.sh --detector} runs them all,
+in about ten minutes on a machine with \(24\) threads.
 
 \begin{table}[ht]
 \centering
@@ -994,7 +1010,8 @@ Directory & Statements & Tools\\
 \texttt{fixed-lines-23} & Proposition~\ref{prop:cert-computation}(1), (3), second implementation; the fixed lines with their edge values & standard library\\
 \texttt{cross-check-23} & Proposition~\ref{prop:cert-computation}(1), (2), (4), second implementation, with controls & standard library, Singular\\
 \texttt{conjugate-47} & Proposition~\ref{prop:cert-computation-47}; arithmetic at \(47\); the fixed lines with their edge values & PARI/GP, Singular, NumPy, SymPy, standard library\\
-\texttt{value-table} & the value \(N\) of both certificates from the printed vectors; the swap check; convention variants; dependence on the vector of \(h_3\) & standard library\\
+\texttt{conjugate-53} & Proposition~\ref{prop:cert-computation-53}; arithmetic at \(53\); the fixed lines with their edge values & PARI/GP, Singular, NumPy, SymPy, standard library\\
+\texttt{value-table} & the value \(N\) of all three certificates from the printed vectors; the swap check; convention variants; dependence on the vector of \(h_3\) & standard library\\
 \texttt{propagation-47} & the lift \(-1323\); residue criteria for \(j=1728-dv^2\) & standard library, PARI/GP\\
 \bottomrule
 \end{tabular}
@@ -1103,9 +1120,9 @@ with \(p\not\equiv0\) it computes the dimension of the cokernel of
 of \(X^2-aX+p\), and for the scalar matrix when the root is double, and
 confirms Lemma~\ref{lem:seven-split}: the cokernel vanishes for the \(21\)
 irreducible pairs, and among the six with a double root it is nonzero only
-at \((2,1)\). At \(23\) and \(47\) it counts the points of \(R_9\) and
-\(R_{40}\), finds the traces \(3\) and \(6\), and computes the integers
-\(N\) of Remark~\ref{rem:coefficient-primes} twice, in
+at \((2,1)\). At \(23\), \(47\) and \(53\) it counts the points of \(R_9\),
+\(R_{40}\) and \(R_2\), finds the traces \(3\), \(6\) and \(12\), and computes
+the integers \(N\) of Remark~\ref{rem:coefficient-primes} twice, in
 \(\Z[X]/(X^2-aX+p)\) and as \(\det(p^2-\Sym^5C)\) for the companion matrix
 \(C\), with their factorizations.
 
@@ -1128,7 +1145,7 @@ model and generator, and \(\Lambda_{23}(\cl A)=0\) at the markings
 \(\pm9\)). That recomputation corroborates the enumeration and is not used
 in any proof.
 
-The program \texttt{fixed-lines-23/enumerate.py} is a second
+In \texttt{fixed-lines-23}, \texttt{enumerate.py} is a second
 implementation of Proposition~\ref{prop:cert-computation}(3) and of the
 count of lines in the incidence open in~(1), written from the formulas of
 Appendices~\ref{app:fano} and~\ref{app:certificate} alone and sharing no
@@ -1193,6 +1210,30 @@ standard-library programs; with \texttt{--detector} every output is
 regenerated and compared byte for byte, in parallel with the programs of
 \texttt{detector-23}.
 
+The directory \texttt{conjugate-53} holds the programs of
+Proposition~\ref{prop:cert-computation-53} and the arithmetic at \(53\),
+with the same structure as \texttt{conjugate-47}. The program
+\texttt{arith53.py} (standard library) computes: \(2\) is not a square
+modulo \(53\), \(2\cdot29\cdot50\cdot5\equiv31\pmod{53}\), \(R_2\) has trace
+\(12\) and \(42\) points, the traces of curves with \(j=1728\) over
+\(\F_{53}\) are \(\pm4,\pm14\); the cycle \(2,23,35,14\) of \(f\), on which
+\(Q_{J_3(x)}\) has exactly two roots in \(\F_{53}\), with traces
+\(12,-12,12,12\), all residues non-squares; the siblings \(5\pm2\alpha\) of
+the step \(14\to2\), \(\alpha^2=2\), with \(2848\) points over \(\F_{53^2}\)
+each; the values \(37,51,18,44\) of \(J_3\) on the cycle, and for each of
+them the roots of \(\bar P_{\bar\jmath}\) in \(\F_{53}\) with the derivative
+there; the census of all pairs \((a_4,a_6)\) over \(\F_{53}\): \(2756\) are
+nonsingular, \(208\) have trace \(\pm12\), and these are exactly the
+nonsingular pairs whose \(j\)-invariant is one of the four values; the
+density \(\delta_{53}\) as an exact fraction; the thirteen rational CM
+\(j\)-invariants modulo \(53\), none among the four values; and the eight
+classes of \(v\) modulo \(53\) with \(1728-3v^2\) among the four values. The
+PARI/GP script \texttt{conditions.gp} recomputes the cycle, the traces, the
+predecessor and the sibling counts; \texttt{conjcert.gp}, \texttt{la.py},
+\texttt{solve53.py}, \texttt{smooth53.sing}, \texttt{smooth53.py},
+\texttt{conj.py}, \texttt{la\_odd.py} and \texttt{compare53.py} play the same
+roles as in \texttt{conjugate-47}.
+
 \begin{sloppypar}
 The fixed lines themselves are published as data. With the option
 \texttt{--lines}, \texttt{enumerate.py} writes every fixed line at \(23\)
@@ -1202,8 +1243,10 @@ each, and \texttt{bash verification/replay.sh} regenerates it and compares
 it with the decompressed file. The script \texttt{conjcert.gp} writes the
 same list at \(47\), \(6541\) lines at the root \(\bar s\) of
 Proposition~\ref{prop:cert-computation-47}, in
-\texttt{conjugate-47/fixed-lines-47-40-data.txt.gz}, compared in the same
-way with \texttt{--detector}. Each record gives two points that span the
+\texttt{conjugate-47/fixed-lines-47-40-data.txt.gz}, and at \(53\), \(7903\)
+lines at the root \(\bar s\) of Proposition~\ref{prop:cert-computation-53},
+in \texttt{conjugate-53/fixed-lines-53-2-data.txt.gz}, both compared in the
+same way with \texttt{--detector}. Each record gives two points that span the
 line in the twisted coordinates over \(\F_p\), the values \(f_{i5}(L)\),
 \(0\le i\le4\), and the route by which each was computed; the format is
 documented in the verification README. With the cubic, the recipe and
@@ -1213,21 +1256,22 @@ distinct fixed lines is the Lefschetz number, without enumerating.
 \end{sloppypar}
 
 The program \texttt{value-table/value\_table.py} (standard library) is a
-third implementation of the linear algebra of both certificates, written
+third implementation of the linear algebra of all three certificates, written
 from the formulas of Appendix~\ref{app:certificate} and sharing no code
 with the other directories. Its only inputs are the vectors printed in
-Propositions~\ref{prop:cert-computation}(3)
-and~\ref{prop:cert-computation-47}(3). It builds \(A_5\) and its odd coset,
+Propositions~\ref{prop:cert-computation}(3),
+\ref{prop:cert-computation-47}(3) and~\ref{prop:cert-computation-53}(3). It
+builds \(A_5\) and its odd coset,
 \(I_0\), \(\mathsf c\), \(\tau_g\), the basis \(\mathsf l_0,\mathsf l_1,\mathsf l_2\) of
 \(\mathcal L\) of Remark~\ref{rem:cert-table}, with a check of invariance and
 independence, and the forms \(\mathsf m_{g,i}\) and \(\mathsf D\) in that basis;
 it extends the vectors, forms the values \(b_{g,i}\), solves the \(300\)
 equations, and finds the entries of Table~\ref{tab:cert-value}: \(N=5\) at
-both markings at \(23\), with equal values \(b_{g,i}\), and \(N=1\) at
-\(47\). It also tests the relation of Remark~\ref{rem:cert-table} between the
+both markings at \(23\), with equal values \(b_{g,i}\), \(N=1\) at \(47\),
+and \(N=6\) at \(53\). It also tests the relation of Remark~\ref{rem:cert-table} between the
 two markings at \(23\) for every odd \(\gamma\) and every \(h\in A_5\): it
 holds with \(\varepsilon=-1\) and fails with \(\varepsilon=1\). Finally it
-recomputes \(N\) for both certificates under the eight combinations of the
+recomputes \(N\) for all three certificates under the eight combinations of the
 conventions listed after Proposition~\ref{prop:cert-computation}, and,
 at \(23\), with the entry \(r_5\) of the vector \((r_5,r_5,r_5,0,0)\) of
 \(h_3\) replaced by each element of \(\F_7\): \(N_s=1+3r_5\) at both

@@ -1,0 +1,29 @@
+{
+ "control p=23,s=20": {
+  "groebner_size": 21,
+  "smooth": true,
+  "theta": 10
+ },
+ "control p=23,s=3": {
+  "groebner_size": 22,
+  "smooth": true,
+  "theta": 3
+ },
+ "negative control p=23,theta=-6": {
+  "groebner_size": 16,
+  "smooth": false
+ },
+ "negative control p=23,theta=0": {
+  "groebner_size": 8,
+  "smooth": false
+ },
+ "p=53,t=2": {
+  "groebner_size": 55,
+  "mu": [
+   1,
+   41,
+   17
+  ],
+  "smooth": true
+ }
+}
