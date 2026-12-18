@@ -1,0 +1,4 @@
+conjugate 53 2 smooth=1
+control rational 23 3 smooth=1
+control conjugate 53 5 smooth=0
+control conjugate 53 26 smooth=0
