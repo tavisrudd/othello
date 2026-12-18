@@ -25,7 +25,7 @@ def preview(root):
         paper = root / alias
         paper.mkdir()
         (paper / 'visual_proof').mkdir()
-        for name in ('main.pdf', 'visual_proof/pages', 'visual_proof/' + guide):
+        for name in (ms.STEMS.get(alias,'main')+'.pdf', 'visual_proof/pages', 'visual_proof/' + guide):
             (paper / name).symlink_to((ms.PAPERS / alias / name).resolve(strict=True))
         route = f'paper/{slug}/'
         (site / route).mkdir(parents=True)

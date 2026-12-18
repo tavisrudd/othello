@@ -9,6 +9,34 @@ from reader_notation import glossary
 
 # Each step selects a printed illustration. The guide's cover is page one.
 PAPERS = {
+    ms.RADIAL: ('sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise',
+        'Radial Moments of Planar Random Walks', 'radial.pdf', {
+            'thm:main': (7,'Identification','Six moments identify three steps'),
+            'sec:1': (1,'Power','A walk observed only through its squared radius'),
+            'sec:3.1': (2,'Critical fit','Four moments stay fixed'),
+            'thm:fold': (3,'Fold','Two three-step walks agree through five moments'),
+            'sec:4.1': (4,'Signs','How often can the difference of two counts change sign?'),
+            'sec:4.2': (5,'Noise','Testing two possible anisotropies'),
+            'lem:rolle': (6,'Roots','Directional derivatives preserve real roots'),
+            'sec:4.3': (8,'Stability','What a gap between sorted powers costs'),
+            'thm:list': (9,'Candidates','One possible fit per trial anisotropy'),
+            'thm:settings': (10,'Readings','Why adapting the settings saves no readings'),
+            'thm:risk': (11,'Sampling','What the inverse exponent means for estimation'),
+        }, {'sec:2':'sec:1','sec:fold':'thm:fold','sec:upper':'sec:4.1',
+            'sec:long':'thm:list','sec:inverse':'thm:list',
+            'sec:settings':'thm:settings','sec:adaptive':'thm:settings','sec:9':'thm:risk'}),
+    ms.REPAIR: ('repair-prices-and-subspace-containment-in-linear-codes',
+        'Repair Prices and Subspace Containment', 'repair_guide.pdf', {
+            'thm:order': (3,'Implications','Which observations determine the others?'),
+            'ex:axes': (1,'Supports','Four axes with the same minimal repairs'),
+            'prop:coefficient-port': (2,'Coefficients','How two repair maps expose a dependence'),
+            'thm:ambiguity': (4,'Prices','Nine placements with identical prices'),
+            'thm:depth': (5,'Tests','How a known coordinate reduces the search'),
+            'prop:joint': (6,'Placement','Eight placements survive both tables'),
+        }, {'sec:question':'thm:order','sec:reconstruction':'prop:coefficient-port','sec:contexts':'ex:axes',
+            'sec:ambiguity':'thm:ambiguity','sec:experiments':'thm:ambiguity','sec:improvement':'thm:ambiguity',
+            'sec:omission':'thm:ambiguity','sec:depth':'thm:depth','sec:lifts':'prop:joint',
+            'sec:separations':'thm:order','sec:joint':'prop:joint'}),
     ms.RECON: ('minimax-reconstruction-of-ordered-families-in-total-variation',
         'Ordered Families in Total Variation', 'ordered.pdf', {
             'thm:path': (1,'Paths','A path of settings bounds the error'),
@@ -111,6 +139,14 @@ PAPERS = {
 
 # Direct dependencies checked against the written arguments.
 USES = {
+    ms.RADIAL: {'thm:main':['thm:fold','lem:rolle'],
+                'thm:settings':['thm:main','thm:fold','lem:smooth-transfer','lem:adaptive-interpolation'],
+                'thm:risk':['thm:settings','thm:fold']},
+    ms.REPAIR: {'thm:order':['prop:small-fields','prop:specified','prop:visible-circuits','prop:joint'],
+                'prop:visible-circuits':['lem:expose'], 'prop:coefficient-port':['lem:expose'],
+                'thm:context':['prop:visible-circuits'],'thm:ambiguity':['lem:common-direction','lem:short-repair'],
+                'cor:gcd':['thm:ambiguity'],'prop:reference':['lem:common-direction'],
+                'prop:joint':['thm:summaries']},
     ms.RECON: {'thm:binomial': ['thm:path'],
                'thm:precision': ['thm:binomial','lem:monge','lem:peak-integral'],
                'thm:critical': ['thm:path'], 'thm:wide': ['thm:path'],
@@ -151,15 +187,17 @@ class Reader:
         body = ms.article(self.alias)
         # The desk follows headings and explicit contexts as the reader scrolls.
         # Mark the illustrated subsections and equation as contexts of their own.
-        if self.alias in (ms.RECON, ms.PROFILES):
+        if self.alias in (ms.RECON, ms.PROFILES, ms.RADIAL):
             for key in self.steps:
                 if self.index[key]['kind'] in ('subsection', 'equation'):
                     body = body.replace(f'id="{key}"', f'id="{key}" data-for="{key}"')
         for key, numbers in ms.ROUTES[self.alias].items():
             row = self.index[key]
-            heading = f'<h3><a href="#{key}">{row["title"]}</a></h3>'
-            if body.count(heading) != 1:
+            prefix = f'<h3><a href="#{key}">{row["title"]}</a>'
+            matches = re.findall(re.escape(prefix) + r'(?: \([^<>]*\))?</h3>', body)
+            if len(matches) != 1:
                 raise ValueError(f'Missing or duplicated proof destination {key}')
+            heading = matches[0]
             links = ' · '.join(f'<a data-passage href="@route/#{section}">§{n}</a>'
                                for section, n in zip(row['route'], numbers, strict=True))
             body = body.replace(heading, heading + f'<div class="jumpbar">Proof in {links}</div>')
@@ -180,9 +218,12 @@ class Reader:
             visuals[key] = dict(tab=tab,title=title,plate=n,alt=alt,
                 intro=alt.split('. ',1)[1],lesson='')
         start = next(iter(self.steps))
-        return dict(directory=f'../{self.alias}/', pdf='main.pdf',start=start,macros={},
+        return dict(directory=f'../{self.alias}/', pdf=ms.STEMS.get(self.alias,'main')+'.pdf',start=start,macros={},
                     sections={'paper-start':start,**self.sections,**{k:k for k in visuals if k.startswith('sec:')}},
                     notationScopes={
+                        ms.REPAIR: ['sec:common-direction','sec:reference','sec:specified','subsec:depth-chart',
+                                    'subsec:depth-bounded','subsec:depth-rank','subsec:separate-columns',
+                                    'sec:field-separation'],
                         ms.LOSS: ['sec:4.1','sec:5.2'],
                         ms.COST: ['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1'],
                         ms.PROFILES: ['sec:4.2','subsec:coloring'],
@@ -202,6 +243,10 @@ class Reader:
             num = (row['kind'].title()+' '+row['number']).strip()
             nodes[key] = dict(number=num,title=title,page=row['page'],coverage='absent',
                 statusText='Manuscript',detail='',uses=USES[self.alias].get(key, []),context=row.get('prior',[])+row.get('route',[]),sources=[])
+        if self.alias == ms.REPAIR:
+            # The two explicit proof blocks give only the concluding steps.
+            nodes['thm:order']['context'] = ['sec:reconstruction','sec:omission','sec:separations','sec:joint']
+            nodes['thm:ambiguity']['context'] = ['sec:experiments','sec:improvement']
         for key,entry in re.findall(r'<li id="(bib-[^"]+)">(.*?)</li>',article,re.S):
             text = ' '.join(unescape(re.sub('<[^>]+>','',entry)).split())
             nodes[key].update(bib=key,number="Source",title=text.split('.')[0],citation=text,
