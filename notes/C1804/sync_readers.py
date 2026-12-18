@@ -42,6 +42,8 @@ BATCH_GUIDES = {
     'projective-block-recovery': 'access.pdf',
     'ordered-reconstruction': 'ordered.pdf',
     'channel-information-profiles': 'guide.pdf',
+    'radial-moment-inversion': 'radial.pdf',
+    'repair-prices': 'repair_guide.pdf',
 }
 
 

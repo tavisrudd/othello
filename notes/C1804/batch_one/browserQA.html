@@ -19,16 +19,14 @@ const cases=[
  ['when-adaptation-saves-lists-in-two-resource-allocation','ordered-allocation-tests',8,
   'thm:precision',3,'lem:run',{'thm:precision':['sec:fixed','sec:3','sec:4','sec:walk'],'thm:lists':['sec:6']}],
  ['which-information-profiles-can-finite-channels-realize','channel-information-profiles',17,
-  'thm:ties',6,'thm:deletion',{}]
-];
-if(location.pathname==='/trialQA.html') cases.push(
+  'thm:ties',6,'thm:deletion',{}],
  ['sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise',
   'radial-moment-inversion',9,'thm:main',7,'thm:risk',
   {'thm:main':['sec:upper'],'thm:fold':['sec:fold'],'thm:uniform':['sec:long'],
    'thm:list':['sec:inverse'],'thm:settings':['sec:settings','sec:adaptive']}],
  ['repair-prices-and-subspace-containment-in-linear-codes','repair-prices',21,
   'thm:order',3,'thm:ambiguity',{'thm:depth':['sec:depth']}]
-);
+];
 const errors=[], delay=()=>new Promise(resolve=>setTimeout(resolve,100));
 for(const [slug,alias,count,start,plate,proof,routes] of cases){
  for(const width of [1440,390]){
