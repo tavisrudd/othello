@@ -1,0 +1,362 @@
+#+title: C1848 • What the skewness findings say about dynamics • report
+#+date: 2026-12-18
+
+Model: claude-opus-5-5, a sub-agent of session b4003d5d-bd49-46b1-a293-6e161ec67af0.
+Nothing here has been independently reviewed.
+
+Labels: PROVED (full argument below), OUTLINE, NUMERIC, KNOWN, CONJECTURE.
+Brief: [[file:brief.org][brief.org]]. Findings used: [[file:../C1843/report.org][C1843 report]], [[file:../C1843/ejtt.org][ejtt.org]]. Lead 4 belongs to C1849.
+
+* 1. Ranked findings
+1. *The balance model without self-ties balances from almost every start.* PROVED
+   in section 2. Cisneros-Velarde, Friedkin, Proskurnikov and Bullo state this as
+   Conjecture 1(ii) and call it an open problem (2019, and again in a 2021 thesis).
+   A review of November 2026 still lists a close relative as a hypothesis. No
+   later proof was found in a bounded search. This is the result to pursue.
+2. *Its whole equilibrium landscape, with indices.* PROVED. The equilibria are
+   equal-norm tight frames (the classification is theirs). New here: the exact
+   index, nullity and coindex. Every unbalanced equilibrium is a strict saddle.
+   Their stability results covered only potential ≤ 0 and one positive eigenvalue.
+3. *The zero-energy jammed state becomes a saddle when ties are real numbers.*
+   PROVED. Its potential under node rescaling is exactly the conference cubic.
+   This is the true link between the 2009 paper and our conference papers.
+4. *How ties are bounded matters.* With the usual factor 1−x², strict jammed states
+   stay attractors, so almost-sure balance and the hypothesized probability
+   2^{1−n} of global harmony both fail at n = 9. On the unit sphere both hold. PROVED.
+5. *Skewness ascent is a Möbius flow.* PROVED, short. It lies in the class of
+   Marvel, Mirollo and Strogatz (2009). It is unrelated to the ten-oscillator
+   system, but at n = 4 it is the isolated triad of the balance model and, after
+   one rescaling, the leading part of the four-cluster Kuramoto state.
+6. Leads 3, 5 and 6: one small exact fact each. No project.
+
+What collapsed: the original lead 1. For dX/dt = X², with or without the trace
+removed, the eigenvectors never move and the top eigenvector decides everything.
+Two-valued spectra with blocks k and n−k are *not* factions of sizes k and n−k.
+
+* 2. The zero-diagonal balance flow
+** 2.1 Setting
+V is the space of real symmetric n×n matrices with zero diagonal, n ≥ 3, with
+the Frobenius product. off(M) deletes the diagonal. Let
+  X' = off(X²),   x_ij' = Σ_{k≠i,j} x_ik x_kj.                       (1)
+This is the gradient of tr X³/3, which is 2Σ x_ij x_jk x_ki over triangles. On the
+unit sphere S(V),
+  Z' = off(Z²) − λ(Z) Z,   λ(Z) = tr Z³.                             (2)
+Writing X = rZ turns (1) into r' = λ r², together with (2) run at speed r.
+Balanced means Z = (ss^T − I)/√(n(n−1)) with s a sign vector. There are 2^{n−1}.
+
+** 2.2 Theorem
+(a) Z in S(V) is an equilibrium of (2) iff, after a permutation, Z is a direct
+    sum of zero blocks and blocks Z_c = (α_c − β_c)P_c + β_c I, where P_c is a
+    projection with constant diagonal, α_c > 0 > β_c, and α_c + β_c = λ for all c.
+(b) At a connected equilibrium with k positive eigenvalues,
+      λ = (n−2k)/√(nk(n−k)),
+      index (directions of growth)   k(k+1)/2 − 1,
+      coindex (directions of decay)  (n−k)(n−k+1)/2 − 1,
+      nullity                        k(n−k) − (n−1).
+(c) Every equilibrium that is not balanced has a direction of growth. Balanced
+    equilibria are nondegenerate sinks, with rates −2/√(n(n−1)) of multiplicity
+    n−1 and −n/√(n(n−1)) of multiplicity n(n−3)/2.
+(d) For Lebesgue-almost every start, (2) converges to a balanced state, and (1)
+    blows up in finite time with its direction converging to a balanced state. All
+    ties end with equal strength.
+(e) If the law of the start has a density and is invariant under switching
+    X ↦ DXD (D diagonal, entries ±1), each balanced state has probability exactly
+    2^{1−n}, and this stays true given the starting potential.
+
+Part (a), and λ in (b), are due to Cisneros-Velarde et al. (Theorems 4.4 and 4.5). A
+short proof is given for completeness. The frame language is ours.
+
+** 2.3 Proof
+(a) At an equilibrium X² − λX = D with D diagonal. D is a polynomial in X, so it
+commutes with X, so d_i = d_j whenever x_ij ≠ 0. D is therefore a scalar d_c on each
+connected block. There X satisfies t² − λt − d_c = 0 with d_c = Σ_j x_ij² > 0
+unless the block is zero. The roots have opposite signs and sum to λ. The zero
+diagonal makes the projection's diagonal constant. The converse is direct.
+
+(b) Along a tangent H, the quadratic form of the linearization is
+  q(H) = 2 tr(XH²) − λ|H|².
+Let P be the projection for α, Q = I − P, A = PHP, B = QHQ, M = PHQ. Then
+  |H|² = |A|² + |B|² + 2|M|²,   tr(XH²) = α(|A|²+|M|²) + β(|B|²+|M|²),
+and since α + β = λ,
+  q(H) = (α − β)(|A|² − |B|²).                                       (3)
+Tangency means diag H = 0 and tr(XH) = 0, so tr A = tr B = 0.
+/Every traceless pair (A,B) occurs./ We need M = PMQ with diag(M + M^T) equal to
+−diag(A + B), a vector of sum zero. The adjoint of M ↦ diag(M + M^T) is
+t ↦ 2P diag(t)Q. If that vanishes then diag(t) commutes with P, so t is constant
+because the block is connected. So the image is all vectors of sum zero. The
+fibre has dimension k(n−k) − (n−1). With (3) this gives the three numbers. The
+value follows from kα + (n−k)β = 0 and kα² + (n−k)β² = 1.
+
+(c) Connected, k ≥ 2: the index is at least 2. Not connected: take a nonzero block
+c and another block c', which may be a single isolated node. Let u be a unit
+α_c-eigenvector on c, and v a unit eigenvector on c' for its largest eigenvalue
+α' ≥ 0. H = uv^T + vu^T has zero diagonal and is orthogonal to X, and
+  q(H) = 2(α_c + α' − λ) = 2(α' − β_c) > 0.
+Connected, k = 1: P = ss^T/n, which is balanced, and the index and nullity are 0.
+For the rates take s = 1. With J the all-ones matrix and h the row sums of H, the
+linearization at J − I is H ↦ off(JH + HJ) − nH = (h_i + h_j) − nH. It is −n when
+h = 0, and −2 on H_ij = a_i + a_j with Σa = 0.
+
+(d) The potential is analytic and S(V) is compact, so every trajectory converges to
+one equilibrium (Łojasiewicz). The time-one map is a diffeomorphism. At an
+unbalanced equilibrium its derivative has an eigenvalue above 1. By the
+centre-stable manifold theorem, the points whose orbits stay near that
+equilibrium lie in a submanifold of positive codimension. Countably many such
+neighbourhoods cover the saddle set, and preimages of null sets under a
+diffeomorphism are null. This is the standard argument that saddles are avoided
+even when not isolated (Lee et al.; Panageas and Piliouras). So almost every
+start reaches a balanced state. For (1), the cone over a null set is null. Since λ
+tends to (n−2)/√(n(n−1)) > 0, r grows exponentially in the time of (2), so the
+original time ∫dτ/r is finite.
+
+(e) Switching commutes with the flow, preserves the potential, and permutes the
+balanced states transitively. ∎
+
+NUMERIC, =balance_landscape.py=: the three numbers in (b) match for every k and
+3 ≤ n ≤ 9. All random starts at n = 3, 4, 5, 6, 8, 12 reached a balanced state.
+
+** 2.4 Consequences
+- The smaller faction has size j with probability C(n,j)2^{1−n}, halved at j = n/2.
+  Every basin has exactly the same volume. No simulation is needed.
+- The value law of C1843 says nothing about the split: by (e) they are independent.
+- The critical heights at connected equilibria are n^{−1/2}(1−2p)/√(p(1−p)), p = k/n.
+  These are the event skewnesses of C1843. The zero-diagonal sphere slices each
+  critical Grassmannian in its constant-diagonal projections. Index and coindex
+  are unchanged, and the nullity drops from k(n−k) by n−1.
+- OUTLINE: for Hermitian ties the same proof gives index k²−1, coindex (n−k)²−1
+  and nullity 2k(n−k)−(n−1). Generic limits are zz* with equal moduli.
+- Their scale-symmetric ties DXD^{-1} inherit the symmetric result.
+- Conjecture 1(i), for asymmetric ties, is not touched. That flow is not a gradient.
+
+** 2.5 The 2009 jammed states
+Let S be a signed complete graph, as a ±1 matrix with zero diagonal. PROVED:
+- S is an equilibrium of (2) up to scale iff S has two eigenvalues, that is, iff
+  it is a regular two-graph. Every edge then has λ more balanced than unbalanced
+  triangles. It is jammed iff λ ≥ 0 and strictly jammed iff λ > 0.
+- All of these except the balanced ones are saddles of (2), by 2.2(c).
+- A conference matrix has k = n/2 and off(S²) = 0, so it is a rest point of (1)
+  itself. Its index and coindex are (n−2)(n+4)/8 and its nullity is (n−2)²/4. At n = 6
+  that is 5, 5, 4. The rates are ±2√3/√30, each five times, and 0 (NUMERIC).
+- It is not isolated. It lies on the family of six-vector equal-norm tight frames
+  in R³, all of which are equilibria with zero potential.
+- Rescaling nodes, x_ij = S_ij y_i y_j, gives
+    tr X³/6 = Σ_{i<j<k} S_ij S_jk S_ki y_i² y_j² y_k²,
+  which is the conference cubic at (y_i²). The identity is immediate. The family
+  is not invariant under the flow. The cubic is a slice of the landscape, not a
+  reduced system.
+- NUMERIC: from the six-node state plus small Gaussian noise, the flow picked one
+  of the 6 balanced states with s^T S s = 10 with probability 0.814, one of the 10
+  with value 6 with probability 0.186, and none of the other 16.
+
+The rest of the A₅ pencil: the chordal member is the traceless 3×3 flow of section
+3. No balance interpretation of the members in between was found. Reject.
+
+** 2.6 Bounded ties
+A common bounded version is x_ij' = (1 − x_ij²) off(X²)_ij. At a ±1 matrix S its
+linearization is diagonal with entries −2 S_ij(S²)_ij (KNOWN). So every strictly
+jammed S is a sink with a basin of positive volume. At n = 9 take three cliques of
+three, friendly inside and hostile between: S_ij(S²)_ij is 7 inside and 1 between,
+so S is strictly jammed. PROVED consequences at n = 9:
+- almost-sure balance fails;
+- for switching-invariant starts with positive density on the cube, each balanced
+  state has probability strictly below 2^{1−n}.
+Strict jammed states exist at n = 9 and every n ≥ 11 (Marvel et al. 2009, citing Antal
+et al.), so the same holds there. The review's hypotheses concern this model. The
+weaker form, probability tending to 1 as n grows, is not contradicted.
+NUMERIC, =saturated_vs_projected.py=: from uniform starts 9 of 20000 runs ended at
+unbalanced corners. From starts near the jammed state, 76% stayed under the
+bounded flow and none under (2).
+
+* 3. The models with self-ties
+PROVED, elementary. For X' = X² the paper shows X(t) = X(0)(I − tX(0))^{-1}.
+1. Removing the trace, or rescaling, only changes each eigenvalue by a common
+   affine map and changes the clock. So the traceless unit flow follows the same
+   path: the standardized spectrum of x_i/(1 − s x_i), with eigenvectors fixed.
+2. The generic limit is ω₁ω₁^T − I/n, normalized. The factions are the signs of
+   the top eigenvector ω₁, as in the paper.
+3. A two-valued spectrum with a k-fold top value has index k(k+1)/2 − 1, coindex
+   (n−k)(n−k+1)/2 − 1 and nullity k(n−k). With fixed eigenvectors (β = 0) the index
+   is k − 1. Only k = 1 is stable, for every β.
+4. The traceless flow has one small advantage. The paper needs λ₁ > 0. Without
+   it X(t) → 0, its direction tends to −I, and balance can fail. The traceless flow
+   balances from almost every start at every n.
+5. For a rotation-invariant Gaussian start, P(λ₁ ≤ 0) is (2−√2)/4 at n = 2 and
+   (π−2√2)/(4π) ≈ 0.0249 at n = 3. It decays like exp(−(ln 3/4) n²). KNOWN (Dean
+   and Majumdar for the decay). The paper proves only an exponential bound.
+6. Rotation-invariant starts have uniform eigenvectors independent of the
+   spectrum. The potential and the split are independent, and the split is binomial.
+7. n = 3: T = √6 Σx³ obeys T' = √(3/2)(1 − T²), so T = tanh(artanh T₀ + √(3/2)t). For
+   symmetric matrices T₀ is uniform, so artanh T₀ is logistic. The value law here
+   sets a settling time, and nothing about factions.
+8. n = 4, spectrum only: the orthonormal coordinates of C1843 turn the flow into
+   a' = bc, b' = ac, c' = ab. That is the isolated triad of the paper's supporting
+   text. McKay's n = 4 skewness law is therefore the law of the starting potential
+   of one isotropic random triad.
+
+*Erratum candidate.* Theorem 1 of the supporting text (arXiv and PNAS) says the triad
+balances when the three starting values are all unequal. From (1, −1, 2) it tends
+to (0, 0, √3) and the product stays negative. PROVED: on a = −b the flow is
+a' = −ac, c' = −a², with c² − a² = 3. The hypothesis should be that the absolute
+values are unequal.
+
+** Two models, two kinds of outcome
+| property              | X' = X²                      | X' = off(X²)                |
+|-----------------------+------------------------------+-----------------------------|
+| solvable              | yes                          | no formula known            |
+| limiting direction    | ω₁ω₁^T, unequal strengths    | all ties of equal strength  |
+| exceptional starts    | positive measure at finite n | measure zero                |
+| factions              | signs of ω₁(0)               | not ω₁(0) in general        |
+| law, symmetric starts | binomial                     | binomial                    |
+NUMERIC: the two models choose the same factions in all tested starts at n = 3, and
+in 95%, 89% and 80% at n = 4, 6 and 10.
+
+* 4. Lead 2: skewness ascent and clusters
+PROVED. On centred unit vectors, x_i' = x_i² − λx_i − 1/n with λ = Σx³.
+- All units obey one Riccati equation, so the flow acts by Möbius maps and every
+  cross-ratio of four readings is conserved. With x = tan(θ/2) it reads
+    θ' = (1 − 1/n) − (1 + 1/n)cos θ − λ sin θ,
+  identical phase oscillators with global sinusoidal forcing, the class of
+  Marvel, Mirollo and Strogatz (arXiv:0904.1680). Centring and scaling use two of
+  the three group dimensions, so each path is one explicit curve: standardize
+  x_i/(1 − s x_i) and let s rise to 1/max x.
+- Skewness rises along x/(1 − sx) because these maps are convex. This is van
+  Zwet's ordering (KNOWN, recalled). What is added: the path is the steepest one.
+- The limit isolates the largest reading. A k-fold cluster is reached only from
+  a k-fold tie at the top, which matches its index k − 1.
+
+*Ten oscillators: labels only.* Reject a dynamical relation.
+- In =conference-noise-metastability= the ten 3+3 splits index oscillators. In the
+  skewness flow they index pairs of equilibria.
+- Skewness equilibria at n = 6 are isolated. The ten-oscillator minima are fifteen
+  circles.
+- That energy is even at each binary state, so its expansion has no cubic term.
+- Its quartic vanishes on the five lines (4,−1,−1,−1,−1), which are also extreme
+  skewness directions of five labels. Five-label symmetry forces this for any
+  invariant function, so it is not evidence of a link.
+
+*Four clusters: a real link.* The rigid flow in [[file:../C1818/strogatz.org][the C1818 Strogatz audit]] has leading
+part x' = −2g yz, y' = −2g xz, z' = −4g xy. With z = √2 w it becomes the triad
+a' = −2√2 g bc and its permutations. PROVED. Hence at leading order:
+- x² − y² and x² − z²/2 are conserved;
+- almost every start leaves along |x| = |y| = |z|/√2. This explains the ratio
+  z/x → −√2 that C1818 found on one orbit;
+- escape time is an elliptic integral of the starting direction over its size.
+  OUTLINE: it would give the random-start time law behind Fig. 3 of Townsend,
+  Stillman and Strogatz, which C1818 left open. Coupling to the decaying modes is
+  not controlled here. Coordinate with C1849.
+
+* 5. Quick tests
+** Lead 3: trajectories
+- The symmetric two-state chain with flip probability p is exactly T independent
+  coin flips, so the one-parameter law applies unchanged.
+- For the general two-state chain with exit rates p, q the Fisher volume is
+    ∫∫ dp dq / ((p+q)√((1−p)(1−q))) = 4G, G Catalan's constant. PROVED by polar
+  coordinates after p = 1−u², q = 1−v². The same integral up to convention is KNOWN:
+  Szpankowski's slides give 16G in the minimax redundancy. The factor was not
+  reconciled.
+- NUMERIC, rates in [0.2, 0.8]: overlap of the Jeffreys mixture with the central
+  path law against (2π/(VT))(log(VT/2π) + 1).
+| steps | overlap | formula |
+|-------+---------+---------|
+|    50 | 0.43563 | 0.44840 |
+|   100 | 0.27798 | 0.27875 |
+|   200 | 0.16675 | 0.16665 |
+|   400 | 0.09706 | 0.09696 |
+  CONJECTURE: the volume law holds for finite ergodic chains on compact sets of
+  rates, with path information per step. The proof in C1846 should adapt.
+  Verdict: a remark for that paper, no new phenomenon.
+
+** Lead 5: finite samples of frequencies
+PROVED for the locked branch with all cosines positive and centred frequencies.
+There r = mean √(1 − ω_i²/(Kr)²), so r and the first K that admits a locked state
+depend only on the absolute values of ω_i. Skewness has no effect on onset or r.
+It controls the first asymmetry of the state: the mean phase minus the
+order-parameter phase is mean(ω³)/(6K³r³) + O(K^{−5}). NUMERIC check passed.
+Verdict: drop it as a project.
+
+** Lead 6: probabilistic method
+Random starts are already the first-moment calculation. What works here is the
+switching symmetry of 2.2(e), which gives exact basin volumes. The usual
+certificate, starts above the highest unbalanced critical value
+(n−3)/√((n−1)(n−2)), captures a fraction 0.50, 0.015 and 3·10⁻⁵ of the sphere at
+n = 3, 4, 5, though the basins fill it (NUMERIC). Cyclic Kuramoto networks have no
+such symmetry between sync and twisted states. No statement beyond simulation
+was found for them. Verdict: negative.
+
+* 6. Priority ledger
+| claim                      | closest source                     | read depth            | status                                     |
+|----------------------------+------------------------------------+-----------------------+--------------------------------------------|
+| almost-sure balance 2.2(d) | Cisneros-Velarde et al. 1909.11281 | full arXiv text       | their Conjecture 1(ii), stated as open     |
+| same                       | Cisneros-Velarde thesis, July 2021 | matched passages      | repeats the conjecture as open             |
+| same                       | Vaccario et al. 2611.21963, §4.2   | §§4.2.0–4.2.3 partial | hypothesis for the bounded model           |
+| classification 2.2(a)      | 1909.11281, Theorems 4.4 and 4.5   | full arXiv text       | theirs                                     |
+| indices 2.2(b), (c)        | 1909.11281, Thm 5.2 and Lemma 5.4  | full arXiv text       | only k = 1, or potential ≤ 0               |
+| equal probability 2.2(e)   | 2611.21963, §4.2.3                 | partial               | n = 3 known, larger n hypothesized         |
+| model with self-ties       | Marvel et al. 1010.1814            | full, with supplement | solution, factions and binomial law theirs |
+| jammed states              | Marvel et al. 0906.2893            | full                  | conference examples and two-graphs theirs  |
+| Möbius class               | Marvel et al. 0904.1680            | abstract, opening     | general theory theirs                      |
+| saddle avoidance           | Panageas and Piliouras 1605.00405  | abstract, Thms 2–3    | standard tool                              |
+| tie to frames              | frame potential, 1407.1663         | search result only    | different functional; read before writing  |
+| 4G                         | Szpankowski slides, 2010 and 2022  | matched passages      | known up to a convention                   |
+| P(λ₁ ≤ 0)                  | Dean and Majumdar cond-mat/0609651 | search result only    | known                                      |
+
+Search record, 2026-12-18. Web searches on zero-diagonal balance, the
+pure-influence model, spurious minima of the dissonance function, tight frames
+with a cubic trace, skewness flow, Markov redundancy and negative definite
+Gaussian matrices. All titles in the Semantic Scholar and OpenAlex citing lists of
+1909.11281 were screened, and 2107.05796, 2410.04054 and 2012.11221 were checked by
+keyword. None addresses the conjecture. One arXiv listing query was also
+screened. MathSciNet, zbMATH and Google Scholar were not searched. The published
+IEEE version (10.1109/TAC.2020.3018435) could not be downloaded; the thesis chapter
+stands in for it. No absence claim should enter a manuscript before a full audit
+under =notes/literature-audit-conventions.md=.
+
+SHA-256 of the main PDFs, fetched to a temporary directory and not cached:
+- 1909.11281 c579428770ced90ab5d4c2ee94793e4e0403ff89789314e13bc5869b974d2be1
+- 1010.1814 b31d9cb7f063c21f9eef4e1bdf454d83d2a6fde26538f99ec74a6e2ad411d2fb
+- 0906.2893 170857a9b30441379f15dfb8e593b06507d5f6db3097f1e4cc6e0e879b22a377
+- 2611.21963 c59f36c9c004f6dc2da3773a6adcaa48ffd86c39b8ca3f947a24aa91d0710290
+- thesis b59698f1cde1c20b1c94aed5b45390806cec957caadca725d1be831d982c4199
+
+* 7. What each side gains
+- Balance dynamics: a proof of the generic symmetric conjecture, exact basin
+  volumes, a full index table, and a reason to prefer normalizing over clipping.
+- Our papers: =chordal-conference-reconstruction= can say that its jammed state is a
+  saddle with five directions of growth, on a family of tight frames, and that
+  its cubic is the balance potential under node rescaling.
+- Skewness: its ascent flow is explicit and belongs to a known integrable class.
+  The critical heights recur in a second landscape for a stated reason.
+- Kuramoto: the four-cluster state has the isolated triad as its leading part.
+- Nothing for the ten-oscillator paper.
+
+* 8. Mystery ledger
+- Settled: why two-valued spectra look like factions and are not. Spectrum and
+  eigenvector signs are independent data.
+- Settled: why the critical heights agree in the two landscapes. One slices the
+  other by constant diagonal.
+- Settled: the −√2 of C1818. It is the metric weight of the third rotation.
+- Open: which factions the zero-diagonal flow picks from a given start. Agreement
+  with the top eigenvector falls with n. Is n = 3 agreement a theorem? Gate: a
+  short case analysis at n = 3, then a limit statement for large n.
+- Open: why noise at the six-node state favours the 6 pentagon states 0.814 to
+  0.186. Gate: the basin areas on the sphere of the five growth directions.
+- Open: Conjecture 1(i), asymmetric ties. Owner: none.
+- Open: the limiting jammed fraction of the bounded model for large n.
+
+* 9. Next step
+Have 2.3 read cold by an independent referee, with the surjectivity step in (b) and
+the null-set step in (d) as targets. Run the full literature audit at the same
+time. If both pass, write a short note: theorem 2.2, the two-graph paragraph 2.5
+and the bounded-tie contrast 2.6. Who to tell about the conjecture and the
+erratum, and when, is for Tavis to decide.
+
+* 10. Replay
+From =checks/=, for example
+=uv run --no-project --with numpy --with scipy python balance_landscape.py=.
+- =balance_landscape.py=: 2.2 to 2.5, the model comparison and lead 6.
+- =saturated_vs_projected.py=: 2.6. Takes a few minutes.
+- =skewness_flow.py=: sections 3 and 4.
+- =quick_leads.py=: leads 3 and 5.
+Seeds are fixed. Ergodis was not used: every claim marked PROVED has a hand proof,
+and the scripts are floating-point sanity checks (matrix spectra, ODE runs,
+Monte Carlo). Whether Ergodis could run them was not tested. Nothing is committed.
