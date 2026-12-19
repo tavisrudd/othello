@@ -19,7 +19,7 @@ holds its own state. This file gives the order and the open decisions.
 
 | Card  | Lane                | Subject                                 | State                                                      |
 |-------|---------------------|-----------------------------------------|------------------------------------------------------------|
-| C1850 | conference-networks | Structural balance note                 | Second cold read done: accept after minor revision         |
+| C1850 | conference-networks | Structural balance note                 | Exported locally as v0.1.0; waiting for Tavis to push      |
 | C1851 | clebsch             | Mean absolute skewness note             | Revised after one cold read; needs Mulholland, then a read |
 | C1849 | conference-networks | Noise-driven escape, O'Keeffe's square  | Refereed: proofs need repair; threshold needs a referee    |
 | C1846 | main                | Fisher volume law                       | Waiting: Torgersen's 1991 book before any novelty wording  |
@@ -32,9 +32,11 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Next steps, in order
 
-1. C1850: revise the draft against `notes/C1850/cold-referee-2.org`. No errors in the main results; six small
-   correctness repairs, trimming and regrouping of Sections 5 to 7, and three citation fixes. Convexity
-   stays in its own section and does not lead. New proofs after that revision need one more check.
+1. C1850: `structural-balance-almost-every-start` is at `~/src/math-papers/`, commit dca3155, tag v0.1.0.
+   Tavis pushes, enables Pages and releases. Then record the DOI in README, `.zenodo.json` stays as is,
+   add the paper to `papers/summary/` (ABSTRACTS, GUIDES, README map and table, atlas preview), write
+   `notation/symbols.tex`, build the Reader with the plates in `notes/C1852/demo/` as figures, and
+   sync both mirrors. The Reader builder needs the DOI.
 2. C1855: read Daniel Kunin's papers against our results (brief on the card). Then C1852: finish the
    prior-work search and write out the proofs.
 3. C1849: repair the proofs listed at the top of `report.org`, referee `threshold.org`, and search
@@ -43,8 +45,7 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Decisions for Tavis
 
-1. C1850: approve the brief, wider scope, title and alias `structural-balance-almost-every-start`;
-   choose a venue; decide when to contact the conjecture's authors.
+1. C1850: approved and released to the local mirror. Still open: whether to contact the conjecture's authors.
 2. C1851: approve the brief, title, alias `mean-absolute-skewness`, and keeping it separate from
    `skewness-distribution`, which would take the general theorem.
 3. Add the Torgersen citation to `ordered-reconstruction`? Wording is in `notes/C1846/torgersen.org`.
