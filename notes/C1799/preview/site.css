@@ -275,8 +275,8 @@ nav a {white-space:nowrap}
 .row[data-part]::before {content:attr(data-part);flex:0 0 1.6em;color:var(--muted)}
 /* A guest entry keeps its home field in view. */
 .guest[hidden] {display:none}
-.guest .row {padding:.75em 0 .15em 1.4rem}
-.guest p {margin:0 0 .75em 1.4rem;font-size:.9375rem;font-style:italic;color:var(--muted)}
+.guest .row {padding:.75em 0 .15em}
+.guest p {margin:0 0 .75em;font-size:.9375rem;font-style:italic;color:var(--muted)}
 .eyebrow + .also-in {margin:.2em 0 .6em;font-size:.9375rem;font-style:italic;color:var(--muted)}
 .reader-entry {position:relative}
 .reader-sigil {
@@ -285,6 +285,10 @@ nav a {white-space:nowrap}
   color:color-mix(in srgb,var(--blue) 26%,#909090);
 }
 .reader-sigil svg {width:1em;height:.9em}
+/* A field or series page has no toggle, so its list starts under the title. */
+main>.listing {margin-left:0}
+main>.listing .reader-sigil {right:0}
+main>.listing .reader-entry .row {padding-right:2.4em}
 .reader-sigil:is(:hover,:focus-visible) {color:var(--blue);background:var(--rule);border-radius:.2em}
 .row[hidden],.row[hidden]+.reader-sigil {display:none}
 @media (prefers-reduced-motion: no-preference) {
