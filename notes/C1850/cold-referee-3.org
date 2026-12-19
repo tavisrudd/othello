@@ -1,0 +1,369 @@
+#+TITLE: Cold referee report 3: "Almost Every Symmetric Start Reaches Structural Balance"
+#+DATE: 2026-12-18
+
+* Reviewer identity and conditions of the read
+
+- Model, as stated by my system prompt: Claude Fable 5.2, model ID =claude-fable-5-2=.
+  I cannot verify this beyond the prompt; no run ID was given to me.
+- Fresh context. I read the frozen copy in
+  =/tmp/claude-1000/s/071329846311/scratchpad/cold/= (=main.pdf=, =main.tex=,
+  =triad.tex=, =disclosure.tex=), the rendered figure page, and
+  =papers/style-guide.md= in full. I opened nothing under =notes/= (I listed the
+  file names of =notes/C1850/= once to avoid overwriting; I read none of them).
+- Audience assumed: control and network-systems researchers (IEEE TAC), with
+  social-balance physicists as adjacent readers.
+- Scripts: =ref3_check.py=, =ref3_sim.py=, =ref3_cap.py= in the scratchpad
+  directory above.
+- Per instruction, no comment is made on the AI assistance disclosure.
+
+* First impression and inferences (recorded before close reading)
+
+- Inferred reader :: someone who knows the Cisneros-Velarde–Friedkin–Proskurnikov–Bullo
+  (CFPB) paper or the Kułakowski/Marvel line, gradient flows, Łojasiewicz, and
+  "strict saddle" almost-global arguments.
+- Question :: does \(\dot X=\operatorname{off}(X^2)\) on symmetric zero-diagonal matrices
+  reach structural balance from almost every start (CFPB Conjecture 1(ii))?
+- Principal result :: yes. Open dense full-measure set of starts; finite-time
+  blow-up; direction converges to one of the \(2^{n-1}\) equal-magnitude balanced
+  matrices \(Z_s\).
+- Mechanism :: the direction follows the gradient flow of \(\operatorname{tr}Z^3\) on a
+  sphere; every connected equilibrium has two eigenvalues, and the Hessian
+  collapses to \((\alpha-\beta)(|A|^2-|B|^2)\); a surjectivity lemma about
+  diagonals of projections (Dykema–Strawn) shows directions with \(A\ne0\) exist
+  unless the positive eigenspace is a line. Łojasiewicz plus the
+  centre-stable-manifold theorem of Lee et al. then give a null exceptional set
+  despite continua of equilibria. The sign structure needs only convexity of
+  the nonlinearity.
+- Boundaries :: symmetric starts only; asymmetric part of the conjecture open;
+  no description of the exceptional set beyond null and nowhere dense; basin
+  geometry only bounded; capped model behaves differently.
+- After the close read these inferences stood. The abstract and first page
+  deliver all five items; I did not have to hunt for any of them.
+
+* Summary and contribution
+
+The note proves the symmetric half of a conjecture stated in an IEEE TAC paper
+(CFPB, Conjecture 1(ii)). The new ingredients are (i) an exact inertia count
+for the linearization at every connected equilibrium (Theorem 2(a)), obtained
+from a one-line splitting of the Hessian and a transversality lemma taken from
+frame theory; (ii) an explicit unstable direction at every disconnected
+equilibrium; (iii) the observation that only strict convexity and analyticity
+of the nonlinearity are used (Theorem 4), with a counterexample for the cube.
+Consequences: equal basin volumes under switching symmetry (Corollary 6), a
+bound on the round cap inside a basin (Proposition 7), a closed-form decision
+rule for four individuals (Proposition 8), and a link between conference
+matrices, the Clebsch graph and jammed states.
+
+* Significance and scope
+
+- The main theorem closes a named conjecture from the target journal, and, as
+  I argue under Literature, also answers for the uncapped model a question the
+  physics literature has carried since 2005/2011. That is enough for a
+  technical note.
+- The proof is short, checkable and conceptually clean. The inertia count is
+  sharper than needed.
+- Scope is stated accurately: symmetric starts; the asymmetric case is said to
+  be open in the abstract and in Section 1.
+- Theorem 4 (convex nonlinearity) is a real extension, not a decoration: it
+  identifies the hypothesis and the cube example shows it cannot simply be
+  dropped.
+
+* Correctness, statement by statement
+
+Legend: V = verified by my own derivation; N = also checked numerically;
+S = checked against the cited source.
+
+** Section 1
+- Reduction to the direction, eq. (3) :: V. With \(r=|X|\):
+  \(\dot r=r^2\operatorname{tr}Z^3\),
+  \(\dot Z=r(\operatorname{off}(Z^2)-\lambda Z)\).
+- Remark "balance persists" :: V. Balance is lost only if an entry reaches
+  zero; while balanced every magnitude increases.
+- Three individuals :: V. Conservation of \(x^2-y^2\), \(y^2-z^2\); the sign
+  argument; the list of failures (two weakest magnitudes equal and
+  \(xyz\le0\)); the limits in the two failure cases. On the sphere the critical
+  points are four sinks, four sources, six saddles; the stable sets of the
+  saddles are the arcs \(y=\mp z,\ \pm x>|y|\) etc., six great-circle arcs
+  joining sources. The figure agrees with this (sources at \({+}{+}{-}\)-type
+  points near the centre and at infinity; saddles on the axes).
+- Statements about earlier work :: S, see Literature.
+
+** Section 2
+- Gradient structure, monotone \(\lambda\), skewness identity :: V
+  (\(\sqrt n\,\lambda\) is the third standardized moment because the mean is
+  \(0\) and the variance \(1/n\)).
+- Shape of equilibria, eqs. (4)–(5) :: V. \(D\) commutes with \(Z\), so it is
+  scalar on components; \(d=\sum_j z_{ij}^2>0\) on a nonzero block gives
+  roots of opposite sign; trace zero forces both.
+- Lemma 3 :: V. The annihilator computation is correct:
+  \(P\operatorname{diag}(t)Q=0\) gives \([P,\operatorname{diag}(t)]=0\), so \(t\)
+  is constant on the connected graph. S: Dykema–Strawn Lemma 4.2 (read in
+  full) is the general statement (basis \(E_A\), \(A\in\sigma_P\), for the
+  orthocomplement of the range of the differential of the diagonal map); the
+  manuscript's lemma is its one-class case in different language. Attribution
+  is fair.
+- Theorem 2, set-up :: V. Linearization \(L(H)=\operatorname{off}(ZH+HZ)-\lambda H\)
+  (the \(D\lambda\) term vanishes on tangent vectors at an equilibrium);
+  invariance of the tangent space; self-adjointness; \(q\).
+- Theorem 2(a) :: V and N. Identity (7) holds; constraints reduce to
+  \(\operatorname{tr}A=\operatorname{tr}B=0\); surjectivity onto \(W\) from Lemma 3;
+  kernel dimension \(k(n-k)-(n-1)\). The three counts sum to \(N-1\). The
+  values of \(\alpha,\beta,\lambda\) are right. Numerically (finite-difference
+  Jacobian of the projected field on the tangent space) the inertia matched
+  the formula at the six-vertex conference matrix, the Clebsch matrix, and
+  random constant-diagonal projections for \((n,k)=(5,2),(6,2),(7,3),(6,4)\).
+- Theorem 2(b) :: V.
+- Theorem 2(c) :: V and N. \(H=uv^{\mathsf T}+vu^{\mathsf T}\) has zero diagonal, is
+  tangent, and \(q(H)=2(\hat\alpha-\beta)>0\). Numerically: two pairs of unequal
+  strength have inertia (2,1,2); a balanced triad plus an isolated individual
+  has (1,0,4).
+- "What the neutral directions mean" :: V given S. Dykema–Strawn Theorem
+  4.6(i) (read) gives a nonempty analytic manifold of dimension
+  \((k-n-1)(n-1)\) in their letters, which is \((k-1)(n-k-1)\) here; Theorem 5.3
+  (read) gives the twelve-vertex graph for four vectors in the plane. See
+  minor comment m8 for one identification left implicit.
+
+** Section 3
+- Theorem 4 :: V and N. Equilibrium structure from strict convexity (at most
+  two zeros of \(\varphi(t)-\lambda t-\delta\)); the Daleckii–Krein form of
+  \(q\); vanishing of the \(M\) coefficient; signs
+  \(\varphi'(\beta)<\varphi[\alpha,\beta]<\varphi'(\alpha)\); disconnected case
+  \(q(H)=2(\varphi[\alpha,\hat\alpha]-\varphi[\alpha,\beta])>0\). Inertia checked
+  numerically for \(\varphi=t^4\) and \(\varphi=r/(1+rt)\), \(r\in\{0.5,1\}\), at
+  the same equilibria: identical counts.
+- Corollary 5 :: V. Time change, \(r'=\lambda r\), sign of \(\lambda(Z_s)\),
+  convergence of \(\int r^{1-2m}\,d\tau\).
+- Entropy paragraph :: V. \(\varphi(t)=r/(1+rt)\) is strictly convex and
+  analytic on \((-1,1)\) for \(r\le1\); expansion of \(\log\det\) correct.
+- The cube fails :: V and N. \(\operatorname{tr}Z^4\) is constant for \(n=3\);
+  \(\lambda-\varphi'(\beta)=n(n-3)\beta^2\); \(\pm Z_s\) are both sinks
+  (numerically for \(n=4,5,7\)).
+
+** Section 4
+- Proof of Theorem 1 :: V given S. Lee et al. Theorem 2 (read: statement,
+  standing assumptions, proof) is indeed stated for a \(C^1\) map of a
+  manifold without boundary with nowhere-vanishing Jacobian determinant, and
+  allows non-isolated fixed points. Its application to the time-one map is
+  correct, as is \(Dg=e^L\). The return to \(X\) is correct. Simulation:
+  random symmetric starts for \(n=4,5,6,8\) all reached some \(Z_s\).
+- Closing remark on Freeman :: S. Markdahl–Thunberg–Gonçalves Propositions 18
+  and 19 and the sentence in their Section IV say what is attributed to them.
+
+** Section 5
+- Corollary 6 and the binomial remark :: V.
+- Proposition 7 :: V and N. Fixed set of a single switching, projection norm,
+  the cap inequality (checked numerically for several \(N\)), and
+  \(2^{8}(1/5)^{22}\approx1.07\times10^{-13}\).
+- Near-orthogonality paragraph :: V.
+- Proposition 8 :: V and N. All six product identities for \(p,q\); the
+  blow-up asymptotics; cases (a), (b), (c); the Fubini argument. Numerically,
+  the class predicted by comparing the two elliptic integrals matched the
+  simulated limit in every trial, and the simulated blow-up time agreed with
+  \(\min(T(p),T(q))\) to seven digits.
+- Jammed states :: V and N. \(S^2=5I\) for the six-vertex pattern; inertia
+  (5,4,5); Clebsch spectrum, \(S^2=2S+15I\), \(k=6\), twenty unstable
+  directions. S: definitions of jammed/strictly jammed and the range
+  "\(n=9\) and \(n\ge11\)" agree with Antal–Krapivsky–Redner and
+  Marvel–Strogatz–Kleinberg.
+- Capped appraisals :: V (linearization is diagonal with entries
+  \(-2S_{ij}(S^2)_{ij}\); switching symmetry; strict inequality).
+
+** Verdict on correctness
+I found no error in any theorem, lemma, proposition, corollary or proof.
+The issues below are gaps in precision or exposition.
+
+* Exposition and organization
+
+- Title :: accurate and memorable. "Start" for "initial condition" is
+  unusual for this journal but consistent throughout; preference only.
+- Abstract :: answers object, theorem, mechanism, consequence, boundary, in
+  that order, without becoming a table of contents. Good.
+- Opening :: model, definition, theorem on page one; mechanism paragraph
+  immediately after; three-individual model case with a figure; then earlier
+  work. This is the right order.
+- Length :: appropriate for a technical note. Sections 1–4 are the paper.
+  Within Section 5, Corollary 6 and Proposition 8 earn their place.
+  Proposition 7 is modest; the comparison with Zhang–Strogatz and Groisman is
+  longer than what is proved supports and could be cut to two sentences. The
+  near-orthogonality paragraph is a general fact about spheres and could go.
+- Figure :: has a job (shows basins, separatrices and the exceptional set for
+  \(n=3\)), legible in grayscale. Arrowheads are small at print size.
+- Ending :: the paper stops on a secondary citation about the capped model.
+  A two- or three-sentence close listing the open problems that are now
+  scattered (asymmetric case; whether the cap radius is attained; a rule for
+  \(n\ge5\); the capped probabilities) would serve the reader better.
+- Precision for the control audience :: several terms are used without
+  definition (major comment M2).
+
+* Literature and attribution
+
+Sources opened and depth:
+- CFPB (arXiv:1909.11281, cached) :: read Definition 2.3, Definition 3.3,
+  Theorems 4.4, 4.5, 5.2, Corollary 5.3, Lemma 5.4 with its proof opening,
+  Section 6 opening, Conjecture 1. All citations in the manuscript match.
+- Dykema–Strawn (arXiv:math/0307367, cached) :: Lemma 4.2, Theorem 4.6,
+  Definition 4.8 neighbourhood, Theorem 5.3. Match.
+- Lee et al. (arXiv:1710.07406, cached) :: Section on set-up, Theorem 2 and
+  its proof. Match.
+- Markdahl–Thunberg–Gonçalves (arXiv:1609.04885v4, fetched) :: Section IV
+  opening, Propositions 18, 19. Match.
+- Marvel–Kleinberg–Kleinberg–Strogatz (arXiv:1010.1814, cached) :: introduction,
+  the three-node remark, the binomial-split passage. Match.
+- Marvel–Strogatz–Kleinberg (arXiv:0906.2893, cached) :: definitions, the
+  six-node example, Paley construction opening. Match.
+- Antal–Krapivsky–Redner :: a text extraction already present in the session
+  scratchpad (identified by its title block); definition of jammed state and
+  the "\(N=9\) or \(N\ge11\)" statement. Match.
+- Kułakowski–Gawroński–Gronek (arXiv:physics/0501073, fetched) :: Section 2:
+  model, triad equations, envelope. Match.
+- Kułakowski 2025 (extraction already in scratchpad) :: Section 3 sentence
+  on stable fixed points and jammed states. Match.
+- Mei et al. (arXiv:1710.09498v6, fetched) :: statements of Theorems 3.7 and
+  4.6 only. The one-line summary is fair.
+- Traag–Van Dooren–De Leenheer (arXiv:1207.6588, fetched) :: abstract-level
+  check of the generic statement for \(\dot X=XX^{\mathsf T}\). Match.
+- Zhang–Strogatz (extraction in scratchpad) :: the passage on subexponential
+  attractor counts. Match; see m11.
+- Groisman (arXiv:2604.20541v2, cached) :: abstract and set-up. Match.
+- Vaccario et al. (arXiv:2611.21963, cached) :: Sections 4.2.1–4.2.3. Match.
+- Novelty :: two web searches for a proof of the symmetric conjecture found
+  none. The 2026 review by Vaccario et al. still treats generic balance
+  without self-loops as a hypothesis. "To our knowledge ... had remained
+  open" is proportionate.
+
+Attribution gap (see M1): on symmetric matrices, eq. (1) is the model of
+Kułakowski, Gawroński and Gronek themselves; their triad equations and the
+review of Vaccario et al. (eq. (32), "without self-loops") make this explicit.
+
+* Major comments
+
+** M1 (attribution and positioning; gap). Say that the symmetric model is the 2005 model.
+Section 1 introduces eq. (1) as "the pure-influence model of CFPB", and
+"Earlier work" says only that Kułakowski et al. "introduced the quadratic
+influence law". For symmetric appraisals without self-appraisal, eq. (1) is
+exactly their uncapped model. Marvel et al. (2011) wrote that it was "an open
+problem to prove that Eq. 2 or any of the related systems studied by
+Kułakowski et al. will bring a generic initial matrix to a balanced state",
+and then solved the variant with self-appraisals. Theorem 1 therefore also
+settles that older question for the original uncapped system. Stating this is
+owed to the originators and makes the result more visible to the adjacent
+physics readership.
+Smallest repair: one sentence in Section 1 or at the start of "Earlier work":
+for symmetric appraisals eq. (1) is the uncapped model of [KGG, Section 2];
+CFPB named it and extended it to asymmetric appraisals; generic convergence to
+balance was recorded as open in [MKKS] and conjectured in [CFPB].
+
+** M2 (precision; gap). Define the dynamical terms once.
+"Sink", "unstable direction", "neutral direction", "basin", "diverges at a
+finite time \(T\)" and "start" are used as technical terms but never defined.
+For this journal: (i) "unstable direction" = positive eigenvalue of the
+linearization \(L\) on \(T_Z\mathcal S\) (the introduction uses the term before
+\(L\) exists); (ii) "sink" = all eigenvalues of \(L\) negative, hence
+exponentially stable; (iii) "diverges at \(T\)" = the maximal solution lives
+on \([0,T)\) and \(|X(t)|\to\infty\).
+Smallest repair: one sentence after eq. (3) and one clause in Theorem 1.
+
+** M3 (terminology; gap). "Balanced" is used in two senses.
+Section 1 defines balance as a sign condition. Eq. (2) then says "The
+balanced directions are \(Z_s\)", and later text speaks of "the \(2^{n-1}\)
+balanced states". By the definition, every direction with a balanced sign
+pattern is balanced, whatever its magnitudes; the \(Z_s\) are the balanced
+/equilibria/ (equal magnitudes). Theorem 2(b) and Proposition 8(c) read
+correctly only in the second sense.
+Smallest repair: call \(Z_s\) "the balanced equilibria" at eq. (2) and keep
+"balanced state" as a declared synonym.
+
+** M4 (proof completeness; gap). The three-individual analysis is used later as a lemma but is not stated as one.
+Proposition 8 cites "the analysis of Section 1" for the claim that a triad
+"fails to diverge exactly when its two weakest magnitudes are equal and its
+product is at most zero". Section 1 states that criterion for convergence to
+balance, argues only the case of a strictly weakest appraisal with
+\(xyz<0\), and does not treat (i) \(xyz>0\) (growth, blow-up, ratios), which
+appears only inside the proof of Proposition 8, or (ii) ties with positive
+product. All of this is true and elementary (I checked every case), but the
+logical dependence runs backwards.
+Smallest repair: in Section 1 add two sentences: when \(xyz>0\) all
+magnitudes grow, with \(\frac{d}{dt}|z|=|xy|\ge z^2\), so they diverge together
+in finite time with ratios tending to one; when the two weakest are equal
+and \(xyz>0\) the same holds. Then in Proposition 8 say "diverges" and
+"tends to balance" are equivalent for a triad.
+
+* Minor comments
+
+- m1, Theorem 1 :: (preference) Add that the exceptional set is the cone over
+  the union of the stable sets of the unbalanced equilibria, and is closed and
+  nowhere dense. It is already proved.
+- m2, Theorem 1 :: (preference, cheap gain) The proof gives a rate at no
+  cost: since \(Z_s\) is a hyperbolic sink, \(\lambda(Z(\tau))\to\lambda(Z_s)\)
+  exponentially, so \((n-2)(T-t)\,|x_{ij}(t)|\to1\). For \(n=3,4\) this
+  matches the triad asymptotics \(w(t)(T-t)\to1\) in Proposition 8. I
+  checked the constant by hand, not numerically.
+- m3, Section 1, mechanism paragraph :: "second variation of the potential":
+  the displayed form is \(q\) for the potential \(\frac13\operatorname{tr}Z^3\)
+  under the convention \(q(H)=\operatorname{tr}(HL(H))\). Fine, but say
+  "the Hessian form of the potential" to match Section 2.
+- m4, Section 2, after eq. (3) :: "Its maximum is attained at an equilibrium
+  with no unstable direction" is a forward use of Theorem 2(c); acceptable,
+  but the sentence could move after the theorem.
+- m5, Theorem 2 :: (preference) The theorem mixes classification (shape,
+  \(\lambda\)), local inertia and the global instability statement. It reads
+  well as is; the remark that only (b) and (c) are used is helpful.
+- m6, Lemma 3 :: state that \(M\) ranges over real \(n\times n\) matrices.
+- m7, proof of Theorem 2(a) :: "which factor as stated" — give the
+  factorization \(\frac12k(k+1)-1=\frac12(k-1)(k+2)\) or drop the phrase.
+- m8, "What the neutral directions mean" :: (gap, small) The identification
+  of "graph of \(P\) connected" with Dykema–Strawn's regularity condition
+  (\(P\) commutes with no proper coordinate projection) is left to the reader.
+  One clause suffices: \(P\) commutes with the coordinate projection onto a
+  subset \(A\) exactly when \(P_{ij}=0\) for \(i\in A\), \(j\notin A\).
+- m9, Section 3 :: \(r\) denotes \(|X|\) in Corollary 5 and Section 4, and a
+  fixed parameter in the entropy paragraph directly after Corollary 5. Rename
+  one. Likewise \(I\) is the identity and the integral in eq. (9); \(k\) is a
+  summation index in eq. (1) and the number of positive eigenvalues later.
+- m10, Proposition 7 :: (gap, small) The proof uses that the basin has share
+  \(2^{1-n}\) of \(\mathcal S\), while Corollary 6 is stated for laws on
+  \(\mathcal V\). Add: apply Corollary 6 to a standard Gaussian on
+  \(\mathcal V\), whose direction is uniform on \(\mathcal S\).
+- m11, Section 5.2 :: "grows subexponentially with its size": in
+  Zhang–Strogatz the size is the dimension of the state space. Write
+  "subexponentially in the dimension" so that \(2^{n-1}\) in dimension about
+  \(n^2/2\) is seen to qualify.
+- m12, Section 5.2 :: "Is it attained for every \(n\)?" As weak evidence
+  only: random starts in the cap at 90–99.9% of the bound radius about
+  \(Z_s\) all converged to \(Z_s\) for \(n=4,5,6\) (random directions are not
+  adversarial, so this proves nothing).
+- m13, Proposition 8(c) :: (preference, cheap gain) The limit can be named.
+  Because \(p_1p_2p_3>0\) and \(q_1q_2q_3>0\) near blow-up, the number of
+  indices with \(\operatorname{sign}p_i\ne\operatorname{sign}q_i\) is even, so the
+  three surviving ties always form a triangle: the limit is a balanced triad
+  with the fourth individual isolated. This is the equilibrium with inertia
+  (1,0,4), whose codimension-one stable set is the hypersurface
+  \(T(p)=T(q)\).
+- m14, Section 5.4 :: "In the jammed states ... the number is always zero":
+  "the number" is four sentences from its antecedent; write "this difference".
+- m15, bibliography, [MKKS] :: "Supporting text: arXiv:1010.1814v1" — the
+  arXiv item is the analysis paper, titled differently from the PNAS article;
+  give its title or say "see also".
+- m16, Section 4 :: name the centre-stable manifold theorem once in the
+  mechanism paragraph of Section 1, so that the classical inputs
+  (Łojasiewicz; centre-stable manifolds via Lee et al.) are identified before
+  the proof, as the house guide asks.
+
+* Classification of findings
+
+- Errors :: none found.
+- Gaps :: M1 (attribution), M2 (undefined terms), M3 (two senses of
+  "balanced"), M4 (triad analysis used as an unstated lemma), m8, m10.
+- Preferences and optional gains :: m1–m7, m9, m11–m16, trimming of
+  Section 5.2, a closing paragraph of open problems.
+
+* Recommendation
+
+Accept after minor revision. The main theorem is correct, settles a stated
+conjecture from the target journal, and the proof is short and transparent.
+Every statement survived independent derivation, and the quantitative claims
+survived numerical tests. The required changes are confined to attribution of
+the model (M1), definitions and terminology at the journal's level of
+precision (M2, M3), and making the three-individual analysis a complete
+argument where it is first given (M4). None affects a result. A second
+round of refereeing is not needed if these are addressed.

@@ -42,23 +42,23 @@ In the \emph{pure-influence model} of Cisneros-Velarde, Friedkin, Proskurnikov a
 \end{equation}
 where $\off$ deletes the diagonal. No individual has a self-appraisal, so $x_{ii}=0$ throughout. We study symmetric appraisals, $x_{ij}=x_{ji}$, among $n\ge3$ individuals. Let $\V$ be the space of real symmetric $n\times n$ matrices with zero diagonal, with inner product $\tr(XY)$ and norm $|X|$.
 
-Solutions of \eqref{eq:flow} can diverge in finite time, so what matters is the direction $X/|X|$. After a change of time it obeys an equation of its own (Section~\ref{sec:landscape}). The balanced directions are
+Solutions of \eqref{eq:flow} can diverge in finite time, so what matters is the direction $X/|X|$. After a change of time it obeys an equation of its own (Section~\ref{sec:landscape}). The balanced directions in which all magnitudes are equal are
 \begin{equation}\label{eq:balanced}
  Z_s=\frac{ss\T-I}{\sqrt{n(n-1)}},\qquad s\in\{-1,1\}^n .
 \end{equation}
-Since $Z_s=Z_{-s}$, there are $2^{n-1}$ of them. From simulations, Cisneros-Velarde et al.\ conjectured that every generic symmetric start tends to balance \cite[Conjecture~1(ii)]{CFPB}.
+Since $Z_s=Z_{-s}$, there are $2^{n-1}$ of them. We call them the \emph{balanced states}. From simulations, Cisneros-Velarde et al.\ conjectured that every generic symmetric start tends to balance \cite[Conjecture~1(ii)]{CFPB}.
 
 \begin{theorem}\label{thm:main}
-Let $n\ge3$. There is an open dense set of full Lebesgue measure in $\V$ such that every solution of \eqref{eq:flow} starting in it diverges at a finite time $T$, and
+Let $n\ge3$. There is an open dense set of full Lebesgue measure in $\V$ such that every solution of \eqref{eq:flow} starting in it diverges at a finite time $T$, that is, it exists on $[0,T)$ and $|X(t)|\to\infty$ as $t\uparrow T$, and
 \[
  \frac{X(t)}{|X(t)|}\longrightarrow Z_s\qquad(t\uparrow T)
 \]
-for some sign vector $s$. In particular $X(t)$ is balanced from some time before $T$ onwards, and the ratio of any two appraisal magnitudes tends to one.
+for some sign vector $s$. In particular $X(t)$ is balanced from some time before $T$ onwards. Moreover $(T-t)\,|x_{ij}(t)|\to1/(n-2)$ for all $i\ne j$.
 \end{theorem}
 
-Balance persists once it is reached. If every triad is balanced, each product $x_{ik}x_{kj}$ in \eqref{eq:flow} has the sign of $x_{ij}$, so every magnitude grows and no sign can change.
+Balance persists once it is reached, as Kułakowski, Gawroński and Gronek observed \cite[Section~2]{KGG}. If every triad is balanced, each product $x_{ik}x_{kj}$ in \eqref{eq:flow} has the sign of $x_{ij}$, so every magnitude grows and no sign can change.
 
-The direction $X/|X|$ follows a gradient flow on a sphere. Each of its trajectories converges to an equilibrium, and for $n\ge4$ there are continua of unbalanced equilibria. We show that each of them has an unstable direction. The set of starts that converge to one of them is then null, even though the equilibria need not be isolated. The instability can be seen in one line. An equilibrium whose nonzero entries form a connected graph has just two eigenvalues, $\alpha>0>\beta$. The second variation of the potential in a tangent direction $H$ is
+The direction $X/|X|$ follows a gradient flow on a sphere. Each of its trajectories converges to an equilibrium, and for $n\ge4$ there are continua of unbalanced equilibria. We show that each of them has an unstable direction, in which small perturbations grow exponentially. The set of starts that converge to one of them is then null, by the centre-stable manifold theorem in the form of Lee et al.\ \cite{Lee}, even though the equilibria need not be isolated. The instability can be seen in one line. An equilibrium whose nonzero entries form a connected graph has just two eigenvalues, $\alpha>0>\beta$. The second variation of the potential in a tangent direction $H$ is
 \[
  (\alpha-\beta)\bigl(|A|^2-|B|^2\bigr),
 \]
@@ -67,9 +67,11 @@ where $A$ and $B$ are the parts of $H$ inside the $\alpha$- and the $\beta$-eige
 To our knowledge the symmetric case of the conjecture had remained open. Its other part, Conjecture~1(i), concerns asymmetric starts in large groups. We do not address it. The gradient structure used here holds for symmetric appraisals, and the classification of asymmetric equilibria was left open in \cite[Section~4]{CFPB}.
 
 \paragraph{Three individuals.}
-For $n=3$ the whole picture can be drawn. Write $x,y,z$ for the three appraisals, so that $\dot x=yz$, $\dot y=zx$ and $\dot z=xy$. This triad was already analysed in \cite[Section~2]{KGG} and in the supporting text of \cite{MKKS}. The differences $x^2-y^2$ and $y^2-z^2$ are conserved. Suppose one appraisal is strictly the weakest in magnitude, and call it $z$. The other two then stay away from zero and keep their signs until blow-up. If $xyz<0$, all three magnitudes are decreasing, so nothing diverges yet. Meanwhile $z$ moves towards zero at speed $|xy|\ge\sqrt{(x^2-z^2)(y^2-z^2)}$, a positive constant, and crosses it in finite time. From then on $xyz>0$. The weakest appraisal thus ends with the sign of the product of the other two.
+For $n=3$ the whole picture can be drawn. Write $x,y,z$ for the three appraisals, so that $\dot x=yz$, $\dot y=zx$ and $\dot z=xy$. This triad was already analysed in \cite[Section~2]{KGG} and in the supporting text of \cite{MKKS}. The differences $x^2-y^2$ and $y^2-z^2$ are conserved. Suppose one appraisal is strictly the weakest in magnitude, and call it $z$. The other two then stay away from zero and keep their signs until blow-up. If $xyz<0$, all three magnitudes are decreasing, so nothing diverges yet. Meanwhile $z$ moves towards zero at speed $|xy|\ge\sqrt{(x^2-z^2)(y^2-z^2)}$, a positive constant, and crosses it in finite time. From then on $xyz>0$.
 
-Convergence to balance fails exactly when the two weakest magnitudes are equal and $xyz\le0$. If the third is strictly larger, $X$ tends to a state in which only that appraisal is nonzero. If all three are equal, the direction is stationary and $X$ decays to zero. On the unit sphere this exceptional set consists of six arcs of great circles (Figure~\ref{fig:triad}).
+Whenever $xyz>0$, with or without ties in magnitude, all three magnitudes grow. The smallest, $w$, satisfies $\dot w\ge w^2$, so they diverge at a common finite time. Their squares keep constant differences, so their ratios tend to one, and the limit is a balanced state. The weakest appraisal thus ends with the sign of the product of the other two.
+
+The remaining starts are those with the two weakest magnitudes equal and $xyz\le0$. Exactly these fail to diverge, and they fail to reach balance. If the third magnitude is strictly larger, $X$ tends to a state in which only that appraisal is nonzero. If all three are equal, the direction is stationary and $X$ decays to zero. On the unit sphere this exceptional set consists of six arcs of great circles (Figure~\ref{fig:triad}).
 
 \begin{figure}[t]
 \centering
@@ -79,7 +81,7 @@ Convergence to balance fails exactly when the two weakest magnitudes are equal a
 \end{figure}
 
 \paragraph{Earlier work.}
-Kułakowski, Gawroński and Gronek \cite{KGG} introduced the quadratic influence law. With self-appraisals included it reads $\dot X=X^2$, and Marvel, Kleinberg, Kleinberg and Strogatz \cite{MKKS} solved it exactly for symmetric starts. When the largest eigenvalue is positive and simple, with an eigenvector $\omega$ that has no zero entry, the direction of $X$ tends to $\omega\omega\T/|\omega|^2$ and the signs of $\omega$ give the factions. For random symmetric starts with independent entries, under mild conditions on their laws, the probability of balance tends to one as $n\to\infty$. At each fixed $n$, however, negative definite starts form an open set from which $X$ decays to zero. Deleting the diagonal removes this explicit solution, but also the exceptional open set. Traag, Van Dooren and De Leenheer \cite{TVD} showed that another rule, $\dot X=XX\T$, leads generically to balance from asymmetric starts too. Mei et al.\ \cite[Theorems~3.7 and 4.6]{Mei} studied two normalized discrete-time models with self-appraisals. There a group reaches balance in finite time exactly when its appraisals stay bounded away from zero.
+Kułakowski, Gawroński and Gronek \cite{KGG} introduced the quadratic influence law. They studied symmetric appraisals, and for three individuals their equations are those above. Cisneros-Velarde et al.\ named the model without self-appraisals and extended it to asymmetric ones. Marvel, Kleinberg, Kleinberg and Strogatz \cite{MKKS} recorded as open whether $\dot X=X^2$, or any of the related systems of \cite{KGG}, brings a generic start to balance. They settled the first, in which self-appraisals are included, by solving it exactly for symmetric starts. Theorem~\ref{thm:main} settles the system without them. When the largest eigenvalue is positive and simple, with an eigenvector $\omega$ that has no zero entry, the direction of $X$ tends to $\omega\omega\T/|\omega|^2$ and the signs of $\omega$ give the factions. For random symmetric starts with independent entries, under mild conditions on their laws, the probability of balance tends to one as $n\to\infty$. At each fixed $n$, however, negative definite starts form an open set from which $X$ decays to zero. Deleting the diagonal removes this explicit solution, but also the exceptional open set. Traag, Van Dooren and De Leenheer \cite{TVD} showed that another rule, $\dot X=XX\T$, leads generically to balance from asymmetric starts too. Mei et al.\ \cite[Theorems~3.7 and 4.6]{Mei} studied two normalized discrete-time models with self-appraisals. There a group reaches balance in finite time exactly when its appraisals stay bounded away from zero.
 
 For the pure-influence model itself, Cisneros-Velarde et al.\ found all symmetric equilibria and proved that every trajectory of the normalized flow converges to one of them \cite[Theorems~4.4, 4.5 and 5.2(i)]{CFPB}. When $X(0)$ has exactly one positive eigenvalue, they proved that the limit is a balanced state on some of the individuals, while the others, if any, are isolated \cite[Theorem~5.2]{CFPB}. They also gave an instability result for equilibria at which the sum of $x_{ij}x_{jk}x_{ki}$ over triads is at most zero \cite[Lemma~5.4]{CFPB}. A connected equilibrium satisfies this condition when it has at least $n/2$ positive eigenvalues. The lemma linearizes on all zero-diagonal matrices. The proof below needs an unstable direction at every unbalanced equilibrium, within the symmetric matrices.
 
@@ -89,7 +91,7 @@ Let $\Sph$ be the unit sphere in $\V$. Its dimension is $N-1$, where $N=n(n-1)/2
 \begin{equation}\label{eq:sphere}
  Z'=\off(Z^2)-\lambda(Z)Z,\qquad \lambda(Z)=\tr Z^3 .
 \end{equation}
-The function $\lambda$ strictly increases along trajectories that are not equilibria. Its negative is the dissonance function of \cite{CFPB}. Since $\tr Z=0$ and $|Z|=1$, the number $\sqrt n\,\lambda(Z)$ is the skewness of the eigenvalues of $Z$. The flow therefore increases this skewness. Its maximum is attained at an equilibrium with no unstable direction, and by Theorem~\ref{thm:landscape} below these are the balanced states, with one large positive eigenvalue and $n-1$ equal negative ones. Join $i$ to $j$ when $z_{ij}\ne0$, and call $Z$ \emph{connected} if the resulting graph is connected. In general $Z$ is, after a relabelling, a direct sum of connected blocks. An isolated individual is a $1\times1$ zero block.
+An equilibrium is a \emph{sink} if the linearization of \eqref{eq:sphere} on the tangent space of $\Sph$ has only negative eigenvalues. Eigenvectors with a positive eigenvalue are its \emph{unstable directions}, and those with eigenvalue zero are \emph{neutral}. The function $\lambda$ strictly increases along trajectories that are not equilibria. Its negative is the dissonance function of \cite{CFPB}. Since $\tr Z=0$ and $|Z|=1$, the number $\sqrt n\,\lambda(Z)$ is the skewness of the eigenvalues of $Z$. The flow therefore increases this skewness. Its maximum is attained at an equilibrium with no unstable direction, and by Theorem~\ref{thm:landscape} below these are the balanced states, with one large positive eigenvalue and $n-1$ equal negative ones. Join $i$ to $j$ when $z_{ij}\ne0$, and call $Z$ \emph{connected} if the resulting graph is connected. In general $Z$ is, after a relabelling, a direct sum of connected blocks. An isolated individual is a $1\times1$ zero block.
 
 \begin{theorem}\label{thm:landscape}
 \begin{enumerate}
@@ -120,7 +122,7 @@ on that block. In particular the diagonal of $P$ is constant. Different blocks m
 The counts in Theorem~\ref{thm:landscape}(a) depend on one fact about such projections. As $P$ varies among the projections of a fixed rank, it says when the diagonal of $P$ can be moved in every direction that preserves its sum.
 
 \begin{lemma}[Dykema and Strawn {\cite[Lemma~4.2]{DS}}]\label{lem:onto}
-Let $P$ be an orthogonal projection on $\R^n$ and $Q=I-P$. Suppose that the graph joining $i$ to $j$ when $P_{ij}\ne0$ is connected. Then $M\mapsto\diag(M+M\T)$ maps $\{M:M=PMQ\}$ onto the vectors of sum zero.
+Let $P$ be an orthogonal projection on $\R^n$ and $Q=I-P$. Suppose that the graph joining $i$ to $j$ when $P_{ij}\ne0$ is connected. Then $M\mapsto\diag(M+M\T)$ maps the real matrices $M$ with $M=PMQ$ onto the vectors of sum zero.
 \end{lemma}
 \begin{proof}
 The image lies in the vectors of sum zero because $\tr(PMQ)=0$. The inner product of $t\in\R^n$ with $\diag(M+M\T)$ is $2\tr(\diag(t)M)$, so $t$ is orthogonal to the image exactly when $P\diag(t)Q=0$. Then $P\diag(t)=P\diag(t)P$ is symmetric, so $\diag(t)$ commutes with $P$. Hence $t_i=t_j$ whenever $P_{ij}\ne0$, and $t$ is constant.
@@ -148,9 +150,9 @@ The conditions $\tr H=0$ and $\tr(ZH)=0$ read $\tr A+\tr B=0$ and $\alpha\tr A+\
 
 Conversely, every pair of traceless symmetric $A=PAP$ and $B=QBQ$ occurs. We need $M=PMQ$ with $\diag(M+M\T)=-\diag(A+B)$. The right side has sum zero. Off the diagonal $P_{ij}=z_{ij}/(\alpha-\beta)$, so the graph of $P$ is that of $Z$, and Lemma~\ref{lem:onto} supplies $M$.
 
-Let $W$ be the space of such pairs. They are traceless symmetric forms on spaces of dimension $k$ and $n-k$. On $W$ the form $(\alpha-\beta)(|A|^2-|B|^2)$ is nondegenerate, with $\frac12k(k+1)-1$ positive and $\frac12(n-k)(n-k+1)-1$ negative directions, which factor as stated. By \eqref{eq:split}, $q$ is the pull-back of this form under the linear map $H\mapsto(A,B)$ from the tangent space onto $W$. A pull-back under a surjection keeps the numbers of positive and negative directions, and the kernel supplies the neutral ones. The kernel consists of the matrices $H=M+M\T$ with $M=PMQ$ and $\diag(M+M\T)=0$. By Lemma~\ref{lem:onto} it has dimension $k(n-k)-(n-1)=(k-1)(n-k-1)$. Finally $k\alpha+(n-k)\beta=\tr Z=0$ and $k\alpha^2+(n-k)\beta^2=|Z|^2=1$ give $\alpha=\sqrt{(n-k)/(nk)}$ and $\beta=-\sqrt{k/(n(n-k))}$, whose sum is $\lambda$.
+Let $W$ be the space of such pairs. They are traceless symmetric forms on spaces of dimension $k$ and $n-k$. On $W$ the form $(\alpha-\beta)(|A|^2-|B|^2)$ is nondegenerate, with $\frac12k(k+1)-1$ positive and $\frac12(n-k)(n-k+1)-1$ negative directions. These numbers are $\frac12(k-1)(k+2)$ and $\frac12(n-k-1)(n-k+2)$. By \eqref{eq:split}, $q$ is the pull-back of this form under the linear map $H\mapsto(A,B)$ from the tangent space onto $W$. A pull-back under a surjection keeps the numbers of positive and negative directions, and the kernel supplies the neutral ones. The kernel consists of the matrices $H=M+M\T$ with $M=PMQ$ and $\diag(M+M\T)=0$. By Lemma~\ref{lem:onto} it has dimension $k(n-k)-(n-1)=(k-1)(n-k-1)$. Finally $k\alpha+(n-k)\beta=\tr Z=0$ and $k\alpha^2+(n-k)\beta^2=|Z|^2=1$ give $\alpha=\sqrt{(n-k)/(nk)}$ and $\beta=-\sqrt{k/(n(n-k))}$, whose sum is $\lambda$.
 
-\emph{Part} (b). If $k=1$, then $P=vv\T$ with $v_i^2$ constant, so $P=ss\T/n$ for a sign vector $s$ and $Z=Z_s$. Conversely, \eqref{eq:balanced} has the form \eqref{eq:block} with $P=ss\T/n$, $\alpha=(n-1)/\sqrt{n(n-1)}$ and $\beta=-1/\sqrt{n(n-1)}$. Hence $Z_s^2-(\alpha+\beta)Z_s$ is a multiple of $I$, and $Z_s$ is an equilibrium. By part (a) with $k=1$ it has no unstable and no neutral directions, so it is a sink.
+\emph{Part} (b). If $k=1$, then $P=vv\T$ with $v_i^2$ constant, so $P=ss\T/n$ for a sign vector $s$ and $Z=Z_s$. Conversely, \eqref{eq:balanced} has the form \eqref{eq:block} with $P=ss\T/n$, $\alpha=(n-1)/\sqrt{n(n-1)}$ and $\beta=-1/\sqrt{n(n-1)}$. Hence $Z_s^2-(\alpha+\beta)Z_s$ is a multiple of $I$, and $Z_s$ is an equilibrium. By part (a) with $k=1$ it has no unstable and no neutral directions, so it is a sink. No other equilibrium has balanced signs. Indeed, conjugating by a diagonal matrix of signs would make all its off-diagonal entries positive. Its largest eigenvalue would then be simple by the Perron--Frobenius theorem, so $k=1$.
 
 \emph{Part} (c). If $Z$ is connected and unbalanced then $k\ge2$, and part (a) gives at least two unstable directions. Suppose $Z$ is not connected. Since $|Z|=1$ there is a nonzero block. Let it have roots $\alpha>0>\beta$, and let $u$ be a unit $\alpha$-eigenvector supported on it. Choose a second block, possibly an isolated individual. Let $\hat\alpha$ be its largest eigenvalue and $v$ a unit eigenvector. Since the block has trace zero, $\hat\alpha\ge0$. Put $H=uv\T+vu\T$. The supports of $u$ and $v$ are disjoint, so $H$ has zero diagonal. Also $\tr(ZH)=2u\T Zv=0$, $|H|^2=2$ and $H^2=uu\T+vv\T$. By \eqref{eq:q},
 \[
@@ -159,8 +161,10 @@ Let $W$ be the space of such pairs. They are traceless symmetric forms on spaces
 A self-adjoint map whose quadratic form is positive somewhere has a positive eigenvalue.
 \end{proof}
 
+Without the zero diagonal, Dynnikov and Veselov \cite[Proposition~3.1]{DV} found the critical points of $\tr X^3$ on the traceless symmetric matrices of fixed norm. They are the matrices \eqref{eq:block} for all projections $P$, and they form Grassmannians.
+
 \paragraph{What the neutral directions mean.}
-Equilibria near a connected one are connected with the same $k$, since nonzero entries and nonzero eigenvalues persist. They are the matrices $(\alpha-\beta)P+\beta I$ for the connected projections $P$ of rank $k$ with constant diagonal. These form a manifold of dimension $(k-1)(n-k-1)$ by \cite[Theorem~4.6(i)]{DS}. This equals the number of neutral directions. So at a connected equilibrium every neutral direction is tangent to the equilibrium set, which is normally hyperbolic there. For $n=4$ and $k=2$ the projections of constant diagonal form a graph \cite[Theorem~5.3]{DS}, whose vertices are disconnected states of two separate pairs with ties of equal strength. Pairs with ties of unequal strength are further equilibria, with $\lambda=0$, outside this graph.
+Equilibria near a connected one are connected with the same $k$, since nonzero entries and nonzero eigenvalues persist. They are the matrices $(\alpha-\beta)P+\beta I$ for the connected projections $P$ of rank $k$ with constant diagonal. These form a manifold of dimension $(k-1)(n-k-1)$ by \cite[Theorem~4.6(i)]{DS}, where connectedness appears as the condition that $P$ commutes with no proper coordinate projection. This equals the number of neutral directions. So at a connected equilibrium every neutral direction is tangent to the equilibrium set, which is normally hyperbolic there. For $n=4$ and $k=2$ the projections of constant diagonal form a graph \cite[Theorem~5.3]{DS}, whose vertices are disconnected states of two separate pairs with ties of equal strength. Pairs with ties of unequal strength are further equilibria, with $\lambda=0$, outside this graph.
 
 \section{Why it works: convexity}\label{sec:convex}
 
@@ -202,9 +206,9 @@ Write $X=rZ$ with $r=|X|$ and measure time by $\dd\tau=r^{2m-1}\dd t$. Then $Z$ 
 \end{proof}
 
 \paragraph{Balance as greatest entropy.}
-Another function $\varphi$ comes from statistics. Let $0<r\le1$ and let $C=I+rZ$ with $Z\in\Sph$. The eigenvalues of $Z$ exceed $-1$, so $C$ is the correlation matrix of a nondegenerate Gaussian vector. The squares of the correlations, one for each pair, have the fixed sum $r^2/2$. With unit variances, the entropy of the vector is $\frac12\log\det C$ up to a constant. Its gradient flow on $\Sph$ is \eqref{eq:convex} with $\varphi(t)=r/(1+rt)$, up to a constant change of time, and this $\varphi$ is strictly convex. So when the sum of squared correlations is fixed at a value up to $\frac12$, entropy ascent leads from almost every start to correlations of equal magnitude with balanced signs. The greatest entropy is attained at an equilibrium with no unstable direction, so at one of these $2^{n-1}$ states. By switching symmetry they all attain it. As $r\to0$,
+Another function $\varphi$ comes from statistics. Let $0<\kappa\le1$ and let $C=I+\kappa Z$ with $Z\in\Sph$. The eigenvalues of $Z$ exceed $-1$, so $C$ is the correlation matrix of a nondegenerate Gaussian vector. The squares of the correlations, one for each pair, have the fixed sum $\kappa^2/2$. With unit variances, the entropy of the vector is $\frac12\log\det C$ up to a constant. Its gradient flow on $\Sph$ is \eqref{eq:convex} with $\varphi(t)=\kappa/(1+\kappa t)$, up to a constant change of time, and this $\varphi$ is strictly convex. So when the sum of squared correlations is fixed at a value up to $\frac12$, entropy ascent leads from almost every start to correlations of equal magnitude with balanced signs. The greatest entropy is attained at an equilibrium with no unstable direction, so at one of these $2^{n-1}$ states. By switching symmetry they all attain it. The maximum itself is known. Gao, Kirillova and Tong \cite[Corollary~1.2]{GKT} proved that $\det C\le(1-\rho)^{n-1}(1+(n-1)\rho)$, where $\rho$ is the root mean square of the correlations. As $\kappa\to0$,
 \[
- \log\det(I+rZ)=-\tfrac12r^2+\tfrac13r^3\tr Z^3+O(r^4),
+ \log\det(I+\kappa Z)=-\tfrac12\kappa^2+\tfrac13\kappa^3\tr Z^3+O(\kappa^4),
 \]
 and the potential of the pure-influence model is the first term that depends on $Z$.
 
@@ -229,7 +233,7 @@ Then $X=rZ$ satisfies
 \[
  \frac{\dd X}{\dd t}=r\,\frac{\dd}{\dd\tau}(rZ)=r^2\bigl(\lambda Z+Z'\bigr)=\off(X^2),
 \]
-so by uniqueness this is the solution of \eqref{eq:flow}, and it exists for $0\le t<T=t(\infty)$. Along it $\lambda(Z(\tau))$ tends to $(n-2)/\sqrt{n(n-1)}>0$. Hence $r$ grows at least exponentially in $\tau$ for large $\tau$, the integral defining $T$ converges, and $|X(t)|=r\to\infty$ as $t\to T$. The direction $X/|X|=Z$ tends to a balanced state $Z_s$. All off-diagonal entries of $Z_s$ have the same nonzero magnitude, which gives the last two claims.
+so by uniqueness this is the solution of \eqref{eq:flow}, and it exists for $0\le t<T=t(\infty)$. Along it $\lambda(Z(\tau))$ tends to $(n-2)/\sqrt{n(n-1)}>0$. Hence $r$ grows at least exponentially in $\tau$ for large $\tau$, the integral defining $T$ converges, and $|X(t)|=r\to\infty$ as $t\to T$. The direction $X/|X|=Z$ tends to a balanced state $Z_s$. All off-diagonal entries of $Z_s$ have the same nonzero magnitude $1/\sqrt{n(n-1)}$, so $X$ is eventually balanced. Since $\dd(1/r)/\dd t=-\lambda$ and $\lambda\to(n-2)/\sqrt{n(n-1)}$, we get $(T-t)\,r\to\sqrt{n(n-1)}/(n-2)$, which is the last claim.
 \end{proof}
 
 A continuous-time form of the theorem on null sets, due to Freeman, is quoted in \cite[Proposition~18]{MTG}. It also needs every trajectory to converge to a point. A set of exponentially unstable equilibria can attract a set of positive measure, but only if some trajectories fail to converge to a point \cite[Section~IV]{MTG}.
@@ -251,7 +255,7 @@ The hypothesis holds when the appraisals are independent, each with a density sy
 
 \subsection{The shape of the basins}
 
-Each basin takes up exactly $2^{1-n}$ of the sphere $\Sph$. Yet almost none of this volume lies near the attractor. Recall that $\Sph$ has dimension $N-1$ with $N=n(n-1)/2$.
+Each basin takes up exactly $2^{1-n}$ of the sphere $\Sph$, by Corollary~\ref{cor:equal} for Gaussian starts, whose direction is uniform on $\Sph$. Yet almost none of this volume lies near the attractor. Recall that $\Sph$ has dimension $N-1$ with $N=n(n-1)/2$.
 
 \begin{proposition}\label{prop:basins}
 If the open round cap of angular radius $\theta_0$ about $Z_s$ lies in the basin of $Z_s$, then $\theta_0\le\arcsin\sqrt{2/n}$. Such a cap holds at most the fraction $2^{n-2}(2/n)^{(N-1)/2}$ of the basin.
@@ -260,22 +264,19 @@ If the open round cap of angular radius $\theta_0$ about $Z_s$ lies in the basin
 Let $E$ switch individual $1$ alone. The matrices fixed by $E$ are those in which individual $1$ is isolated. The flow commutes with $E$, so a trajectory that starts there stays there, and so does its limit. Since $E$ moves $Z_s$, no such start is in the basin of $Z_s$. Deleting the first row and column of $Z_s$ is its orthogonal projection to these matrices. It leaves $(n-1)(n-2)$ of the $n(n-1)$ equal squares, so the projection has norm $\sqrt{1-2/n}$. Normalized, it is a point of $\Sph$ outside the basin, at an angle from $Z_s$ with cosine $\sqrt{1-2/n}$ and sine $\sqrt{2/n}$. An open cap in the basin cannot contain it, which gives the first claim.
 
 For $\theta_0\le\pi/2$ the share of $\Sph$ in a cap of radius $\theta_0$ is
-\begin{equation}\label{eq:cap}
- c(\theta_0)=\frac1I\int_0^{\theta_0}\sin^{N-2}\theta\,\dd\theta\le\tfrac12\sin^{N-1}\theta_0,
- \qquad I=\int_0^\pi\sin^{N-2}\theta\,\dd\theta .
-\end{equation}
+\[
+ c(\theta_0)=\int_0^{\theta_0}\sin^{N-2}\theta\,\dd\theta\Big/\int_0^\pi\sin^{N-2}\theta\,\dd\theta\le\tfrac12\sin^{N-1}\theta_0 .
+\]
 Indeed, the difference $\frac12\sin^{N-1}\theta_0-c(\theta_0)$ vanishes at $0$ and at $\pi/2$. Its derivative is $\sin^{N-2}\theta_0$ times a decreasing function of $\theta_0$, so the difference first rises and then falls, and it is never negative. The share of our cap is thus at most $\frac12(2/n)^{(N-1)/2}$, and that of the basin is $2^{1-n}$.
 \end{proof}
 
-For ten individuals the bound is about $10^{-13}$. For three, the radius $\arcsin\sqrt{2/3}$ is attained: the saddles nearest to the centre of Figure~\ref{fig:triad} are the nearest points of its boundary curves. Is it attained for every $n$?
+For ten individuals the bound is about $10^{-13}$. For three, the radius $\arcsin\sqrt{2/3}$ is attained: the saddles nearest to the centre of Figure~\ref{fig:triad} are the nearest points of its boundary curves.
 
-The bound \eqref{eq:cap} also shows that in a large group a typical start is nearly at a right angle to every balanced state, including the one it will reach, up to an angle of order $n^{-1/2}$. Let $n\ge7$, let $Z$ be uniform on $\Sph$, and put $\rho=2/\sqrt{n-2}$. The cosine of the angle between $Z$ and a given balanced state is at least $\rho$ in absolute value with probability at most $(1-\rho^2)^{(N-1)/2}\le e^{-(N-1)\rho^2/2}=e^{-(n+1)}$, since $N-1=(n-2)(n+1)/2$. Hence all $2^{n-1}$ of these cosines are smaller than $\rho$ in absolute value with probability at least $1-(2/e)^n$.
-
-Zhang and Strogatz \cite{ZS} found this kind of geometry in rings of Kuramoto oscillators. Nearly all the volume of their octopus-like basins is in the tentacles, not in the head around the attractor. They gave a geometric reason to expect this in any system whose number of attractors grows subexponentially with its size. Here there are $2^{n-1}$ attractors in dimension about $n^2/2$, so that condition holds. Groisman \cite{Gro} proved the full picture for a ring with a $C^1$, odd, $2\pi$-periodic coupling that is strictly increasing on $(-\pi,\pi)$. It includes the volumes, the exact inscribed radius, and the way almost every ray from an attractor visits all the basins. A conserved winding number labels his basins. Here the volumes come from a symmetry instead, and we prove much less about the shape.
+Zhang and Strogatz \cite{ZS} found such octopus-like basins, with nearly all their volume in the tentacles, in rings of Kuramoto oscillators. They gave a geometric reason to expect them whenever the number of attractors grows subexponentially in the dimension, as it does here. Groisman \cite{Gro} proved the full picture, with asymptotic volumes and the exact inscribed radius, for a ring with an odd coupling that is $C^1$ with positive derivative on $(-\pi,\pi)$ and is extended $2\pi$-periodically, with jumps at the odd multiples of $\pi$. Here the volumes come from a symmetry, and we prove much less about the shape.
 
 \subsection{Four individuals}\label{sec:four}
 
-For $n=4$ the outcome can be read from the start. We know of no such rule for larger groups. Pair each tie with the opposite one, and put
+For $n=4$ the outcome can be read from the start. Fairlie and Ueno \cite[Section~4]{FU} wrote down \eqref{eq:flow} as a generalization of the Euler top. They showed that for $n=4$ it decouples into two such tops, in the variables used here, and is solvable by elliptic integrals. We add the comparison of divergence times and what it says about the factions. For larger groups we have no such rule. Pair each tie with the opposite one, and put
 \begin{equation}\label{eq:pq}
 \begin{aligned}
  p&=(x_{12}+x_{34},\ x_{13}+x_{24},\ x_{14}+x_{23}),\\
@@ -288,20 +289,20 @@ Under \eqref{eq:flow} with $n=4$, the vectors $p$ and $q$ evolve separately, eac
 \begin{enumerate}
 \item[\textup{(a)}] If $T(p)<T(q)$, the group becomes all friendly or splits two against two.
 \item[\textup{(b)}] If $T(q)<T(p)$, it splits one against three.
-\item[\textup{(c)}] If $T(p)=T(q)$, the direction of $X$ does not tend to a balanced state. These starts form a null set.
+\item[\textup{(c)}] If $T(p)=T(q)$, the direction of $X$ does not tend to a balanced state. When the common time is finite, it tends to a balanced triad with the fourth individual isolated. These starts form a null set.
 \end{enumerate}
 In \textup{(a)} and \textup{(b)} the signs follow from the rule for three individuals, applied to the triad that diverges first.
 \end{proposition}
 \begin{proof}
 We have $\dot x_{12}=x_{13}x_{23}+x_{14}x_{24}$ and $\dot x_{34}=x_{13}x_{14}+x_{23}x_{24}$. Their sum is $(x_{13}+x_{24})(x_{14}+x_{23})$, and $\dot x_{34}-\dot x_{12}=(x_{24}-x_{13})(x_{23}-x_{14})$. These are $\dot p_1=p_2p_3$ and $\dot q_1=q_2q_3$. The other four equations are checked in the same way.
 
-We use the analysis of Section~\ref{sec:model}. A triad fails to diverge exactly when its two weakest magnitudes are equal and its product is at most zero, which is a null set of starts. Otherwise its product becomes and stays positive. Let $w$ be the smallest magnitude from then on, and let $a,b\ge0$ be the conserved differences between the other two squares and $w^2$. Then $\dot w=\sqrt{(w^2+a)(w^2+b)}\ge w^2$. So $w$ diverges at a finite time $T$, with $w(t)(T-t)\to1$, and the same holds for the other two magnitudes.
+By Section~\ref{sec:model}, a triad fails to diverge exactly when its two weakest magnitudes are equal and its product is at most zero, which is a null set of starts. Otherwise its product becomes and stays positive. Let $w$ be the smallest magnitude from then on, and let $a,b\ge0$ be the conserved differences between the other two squares and $w^2$. Then $\dot w=\sqrt{(w^2+a)(w^2+b)}\ge w^2$. So $w$ diverges at a finite time $T$, with $w(t)(T-t)\to1$, and the same holds for the other two magnitudes.
 
 (a) Here $q$ stays bounded up to time $T(p)$ while all three $|p_i|$ diverge with ratios tending to one. Opposite ties become equal in the limit, and their three signs have positive product. If all are positive the group is friendly. Otherwise one opposite pair is friendly and the other four ties are hostile, which is a split two against two.
 
 (b) Now opposite ties tend to opposite values. The limiting signs of $x_{34},x_{24},x_{23}$ have positive product. If all are positive, individual $1$ stands against the other three. If only $x_{34}$ is positive, then $x_{13}$ and $x_{14}$ are positive as well, and individual $2$ stands alone. The other two cases are similar.
 
-(c) If $T(p)=T(q)=T<\infty$, then $|p_i|(T-t)$ and $|q_i|(T-t)$ all tend to one. In each opposite pair the ties are $(p_i\pm q_i)/2$, so one of them, multiplied by $T-t$, tends to $\pm1$ and the other to zero. The limiting direction has three zero entries and is not balanced. If both times are infinite, $X$ does not diverge in finite time. A balanced limit of its direction would force it to, by the last part of the proof of Theorem~\ref{thm:main}. The starts with both times infinite form a null set. For the others, multiplying $q$ by $c>0$ divides $T(q)$ by $c$. Hence for given $p$ each ray of starts $q$ contains at most one with $T(q)=T(p)<\infty$. Blow-up times are lower semicontinuous, so the set of these starts is measurable, and by Fubini's theorem it is null.
+(c) If $T(p)=T(q)=T<\infty$, then $|p_i|(T-t)$ and $|q_i|(T-t)$ all tend to one. In each opposite pair the ties are $(p_i\pm q_i)/2$, so one of them, multiplied by $T-t$, tends to $\pm1$ and the other to zero. The limiting direction thus has one tie from each opposite pair. These three have positive product. The number of $i$ with opposite signs of $p_i$ and $q_i$ is even, since both products are positive, and so the three ties form a triangle. If both times are infinite, $X$ does not diverge in finite time. A balanced limit of its direction would force it to, by the last part of the proof of Theorem~\ref{thm:main}. The starts with both times infinite form a null set. For the others, multiplying $q$ by $c>0$ divides $T(q)$ by $c$. Hence for given $p$ each ray of starts $q$ contains at most one with $T(q)=T(p)<\infty$. Blow-up times are lower semicontinuous, so the set of these starts is measurable, and by Fubini's theorem it is null.
 \end{proof}
 
 When $p_3$ is strictly the weakest component in magnitude, put $w_0=p_3(0)$ if $p_1p_2>0$ and $w_0=-p_3(0)$ if $p_1p_2<0$. Then
@@ -312,14 +313,22 @@ with the conserved differences taken at the start. This is an elliptic integral 
 
 \subsection{Jammed states}\label{sec:jammed}
 
-On networks where each appraisal is only a sign, a group can get stuck. Antal, Krapivsky and Redner \cite{AKR} call an unbalanced sign pattern $S$ \emph{jammed} if reversing any single sign increases the number of unbalanced triads. Marvel, Strogatz and Kleinberg \cite{MSK} call this strictly jammed, and allow the number to stay the same in a jammed state. With zero diagonal, $S_{ij}(S^2)_{ij}$ is the number of balanced minus unbalanced triads containing $\{i,j\}$. So $S$ is strictly jammed when this is positive for every pair, and jammed when it is never negative. A jammed pattern need not be an equilibrium of \eqref{eq:sphere}. When it is one, Theorem~\ref{thm:landscape} makes it unstable.
+On networks where each appraisal is only a sign, a group can get stuck. Antal, Krapivsky and Redner \cite{AKR} call an unbalanced sign pattern $S$ \emph{jammed} if reversing any single sign increases the number of unbalanced triads. Marvel, Strogatz and Kleinberg \cite{MSK} call this strict jamming, and allow the number to stay the same in a jammed state. With zero diagonal, $S_{ij}(S^2)_{ij}$ is the number of balanced minus unbalanced triads containing $\{i,j\}$. So $S$ is strictly jammed when this is positive for every pair, and jammed when it is never negative. A jammed pattern need not be an equilibrium of \eqref{eq:sphere}. When it is one, Theorem~\ref{thm:landscape} makes it unstable.
 
-In the jammed states that Marvel, Strogatz and Kleinberg constructed from Paley graphs the number is always zero. The smallest has six individuals, five of them in a ring of friendships, and all other pairs are hostile. For all of these $\off(S^2)=0$, so $S^2=(n-1)I$ and $S$ is a symmetric conference matrix. For every such matrix, $S/|S|$ is a connected equilibrium with $k=n/2$ and $\lambda=0$. By Theorem~\ref{thm:landscape} it has $(n-2)(n+4)/8$ unstable directions. The six-person state has five unstable, four neutral and five stable directions. No single reversal lowers the number of unbalanced triads, yet suitable small changes of several appraisals at once increase $\lambda$ at second order.
+In the jammed states that Marvel, Strogatz and Kleinberg constructed from Paley graphs this difference is always zero. The smallest has six individuals, five of them in a ring of friendships, and all other pairs are hostile. For all of these $\off(S^2)=0$, so $S^2=(n-1)I$ and $S$ is a symmetric conference matrix. For every such matrix, $S/|S|$ is a connected equilibrium with $k=n/2$ and $\lambda=0$. By Theorem~\ref{thm:landscape} it has $(n-2)(n+4)/8$ unstable directions. The six-person state has five unstable, four neutral and five stable directions. No single reversal lowers the number of unbalanced triads, yet suitable small changes of several appraisals at once increase $\lambda$ at second order.
 
 A strictly jammed state can be an equilibrium too. Let sixteen individuals be hostile along the edges of the Clebsch graph and friendly otherwise. This graph is regular of degree $5$, with further eigenvalues $1$ and $-3$ of multiplicities $10$ and $5$. If $\Gamma$ is its adjacency matrix and $J$ the all-ones matrix, then $S=J-I-2\Gamma$ has eigenvalues $5$ and $-3$ of multiplicities $6$ and $10$. Hence $S^2=2S+15I$, and $S_{ij}(S^2)_{ij}=2$ for every pair. So $S$ is strictly jammed, and $S/|S|$ is an equilibrium with $k=6$ and $20$ unstable directions.
 
 \paragraph{Capped appraisals.}
-The conclusion changes when the appraisals are capped. Kułakowski, Gawroński and Gronek \cite[Section~2]{KGG} introduced such a cap. Scaled to one, and without self-appraisals, it multiplies the right side of \eqref{eq:flow} by $1-x_{ij}^2$ and keeps every $x_{ij}$ in $[-1,1]$ if it starts there. The linearization at a sign pattern $S$ is diagonal with entries $-2S_{ij}(S^2)_{ij}$, so every strictly jammed state is an attractor \cite[Section~3]{K25}. Such states exist exactly for $n=9$ and $n\ge11$ \cite{AKR}. For these $n$ and independent starts uniform on $[-1,1]$, they are reached with positive probability. The capped model also commutes with switching, so for these $n$ the balanced states remain equally likely, each with probability strictly less than $2^{1-n}$. The argument does not say how much less. The value $2^{1-n}$ was established for one triad by Krawczyk, Kałużny and Kułakowski and hypothesized for larger groups, as reported in \cite[Section~4.2.3]{V26}.
+The conclusion changes when the appraisals are capped. Kułakowski, Gawroński and Gronek \cite[Section~2]{KGG} introduced such a cap. Scaled to one, and without self-appraisals, it multiplies the right side of \eqref{eq:flow} by $1-x_{ij}^2$ and keeps every $x_{ij}$ in $[-1,1]$ if it starts there. The linearization at a sign pattern $S$ is diagonal with entries $-2S_{ij}(S^2)_{ij}$, so every strictly jammed state is an attractor \cite[Sections~3 and~6]{K25}. Such states exist exactly for $n=9$ and $n\ge11$ \cite{AKR}. For these $n$ and independent starts uniform on $[-1,1]$, they are reached with positive probability. The capped model also commutes with switching, so for these $n$ the balanced states remain equally likely, each with probability strictly less than $2^{1-n}$. The argument does not say how much less. The value $2^{1-n}$ was found for one triad by Krawczyk, Kałużny and Kułakowski and hypothesized for larger groups, as reported in \cite[Section~4.2.3]{V26}.
+
+\subsection{Open questions}
+
+\begin{enumerate}
+\item Does balance hold for almost every asymmetric start in large groups, as \cite[Conjecture~1(i)]{CFPB} proposes? The flow is then no longer a gradient flow.
+\item Is the bound $\arcsin\sqrt{2/n}$ in Proposition~\ref{prop:basins} attained for every $n$?
+\item Can the factions be read from the start when $n\ge5$?
+\end{enumerate}
 
 \input{disclosure}
 \begin{thebibliography}{99}\footnotesize\raggedright\setlength{\itemsep}{0pt}
@@ -332,6 +341,13 @@ Numbering follows \href{https://arxiv.org/abs/1909.11281v1}{arXiv:1909.11281v1};
 \bibitem{DS} K. Dykema and N. Strawn, Manifold structure of spaces of spherical tight frames,
 \emph{Int. J. Pure Appl. Math.} 28 (2006), 217--256. Numbering follows
 \href{https://arxiv.org/abs/math/0307367v2}{arXiv:math/0307367v2}.
+\bibitem{DV} I. A. Dynnikov and A. P. Veselov, Integrable gradient flows and Morse theory,
+\href{https://arxiv.org/abs/dg-ga/9506004v2}{arXiv:dg-ga/9506004v2} (1995).
+\bibitem{FU} D. B. Fairlie and T. Ueno, Higher-dimensional generalisations of the Euler top equations,
+\emph{Phys. Lett. A} 240 (1998), \href{https://doi.org/10.1016/S0375-9601(98)00073-5}{132--136}.
+Numbering follows \href{https://arxiv.org/abs/hep-th/9710079v3}{arXiv:hep-th/9710079v3}.
+\bibitem{GKT} N. Gao, A. Kirillova and Z. Tong, A refined determinantal inequality for correlation matrices,
+\href{https://arxiv.org/abs/1909.05420v1}{arXiv:1909.05420v1} (2019).
 \bibitem{Gro} P. Groisman, The tentacles landscape: geometric properties of high-dimensional basins of attraction,
 \href{https://arxiv.org/abs/2604.20541v2}{arXiv:2604.20541v2} (2026).
 \bibitem{KGG} K. Kułakowski, P. Gawroński and P. Gronek, The Heider balance: a continuous approach,
@@ -347,7 +363,7 @@ Numbering follows the preprint \href{https://arxiv.org/abs/1710.07406v1}{arXiv:1
 Numbering follows \href{https://arxiv.org/abs/1609.04885v4}{arXiv:1609.04885v4}.
 \bibitem{MKKS} S. A. Marvel, J. Kleinberg, R. D. Kleinberg and S. H. Strogatz,
 Continuous-time model of structural balance,
-\emph{Proc. Natl. Acad. Sci. USA} 108 (2011), \href{https://doi.org/10.1073/pnas.1013213108}{1771--1776}. Supporting text: \href{https://arxiv.org/abs/1010.1814v1}{arXiv:1010.1814v1}.
+\emph{Proc. Natl. Acad. Sci. USA} 108 (2011), \href{https://doi.org/10.1073/pnas.1013213108}{1771--1776}. Preprint with supporting text: Analysis of a continuous-time model of structural balance, \href{https://arxiv.org/abs/1010.1814v1}{arXiv:1010.1814v1}.
 \bibitem{Mei} W. Mei, P. Cisneros-Velarde, G. Chen, N. E. Friedkin and F. Bullo,
 Dynamic social balance and convergent appraisals via homophily and influence mechanisms,
 \emph{Automatica} 110 (2019), \href{https://doi.org/10.1016/j.automatica.2019.108580}{108580}.

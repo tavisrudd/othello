@@ -1,0 +1,315 @@
+#+title: C1850 • Closing literature audit
+#+date: 2026-12-18
+
+Model: claude-opus-5-5 (Opus 5.5), as stated by this sub-agent's system prompt. Run ID to be
+attached by the dispatching session. No part of the audit was delegated.
+
+Governed by =notes/literature-audit-conventions.md=. Earlier audit: [[file:../C1848/literature.org][C1848 literature.org]].
+Manuscript audited: =draft/main.tex= as of 2026-12-18. It was not edited.
+
+* 1. Opening summary
+- *Verdict on the absence claim.* No proof of Conjecture 1(ii), and no almost-sure
+  convergence theorem for the zero-diagonal symmetric flow, was located. The sentence "To our
+  knowledge the symmetric case of the conjecture had remained open" can stand, with "to our
+  knowledge" kept. Google Scholar and MathSciNet are NOT COVERED.
+- *Four corrections are required* (section 7). Three supply predecessors that the manuscript
+  does not credit: the four-person splitting, the persistence of balance, and the
+  entropy maximum. One repairs a hypothesis that cannot hold as written (Groisman's coupling).
+- *The main find.* Fairlie and Ueno (1998) wrote down the pure-influence equation for general n,
+  as a generalization of the Euler top. They showed that the symmetric n = 4 case decouples
+  into two Euler tops through the same sums and differences as the manuscript's p and q. They say
+  nothing about convergence for larger n or about balance, so the main theorem is unaffected.
+- *Bibliography.* All 14 entries support what is attributed to them, apart from the Groisman
+  hypothesis. Bibliographic data agree with Crossref, arXiv or zbMATH for all 14.
+- *Read depth.* Of the 38 sources named in section 2, 3 were read at full text (Kułakowski et
+  al. 2005, Fairlie–Ueno, Gao–Kirillova–Tong). 25 are partial, 9 abstract/metadata
+  only and 1 secondary only. The absence verdict rests on partial reads, title and
+  abstract screens and web searches.
+
+* 2. Sources, with read depth
+"Cache" is the shared literature cache; the SHA-256 prefix identifies the bytes.
+
+** 2.1 The 14 bibliography entries
+| key  | depth     | version and access                                                               | sections relied on                                                                                              |
+|------+-----------+----------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------|
+| AKR  | partial   | arXiv cond-mat/0506476v1, cache, a1e7d046                                        | CTD definition (intro), IV.A, IV.C with proof, IV.D, start of V                                                 |
+| CFPB | partial   | arXiv 1909.11281v1, cache, c5794287; accepted manuscript, cache, dfa20e4c        | v1: Defs 2.3, 3.1; Thms 4.4, 4.5, 5.2(i); Lemma 5.4; §4 opening; §§6, 7. Manuscript: statement numbering only   |
+| DS   | partial   | arXiv math/0307367v2, cache, 569b5d28                                            | abstract, Def 4.1, Lemma 4.2, Def 4.5, Thm 4.6(i), end of §5, Thm 5.3                                           |
+| Gro  | partial   | arXiv 2604.20541v2, cache, 5d5887c4                                              | abstract, main theorem, hypotheses (H1)–(H3), Thms C, D                                                         |
+| KGG  | full text | arXiv physics/0501073v1, cache, bf10e760; journal version not read               | Section 2                                                                                                       |
+| K25  | partial   | publisher text as Europe PMC XML (PMC12385669), fb7e52d6, not cached (not a PDF) | Sections 1 to 8, start of 9                                                                                     |
+| Lee  | partial   | arXiv 1710.07406v1, cache, dd923478; journal version not read                    | Section 4: Defs 4, 5, Lemma 1, Thms 1, 2 with proof                                                             |
+| MTG  | partial   | arXiv 1609.04885v4, cache, f50d10f9; journal version not read                    | Section IV opening, Props 18, 19, 20, start of V                                                                |
+| MKKS | partial   | arXiv 1010.1814v1, cache, b31d9cb7; published PDF (course copy), cache, 1e24a78f | v1: text to Case 2, supplement Thm 1. Published main text: the matching passages. Published supplement NOT read |
+| Mei  | partial   | arXiv 1710.09498v6, cache, 61d02948; journal version not read                    | introduction, Def 3.6, Thm 3.7, Thm 4.6                                                                         |
+| MSK  | partial   | arXiv 0906.2893v2, cache, 170857a9; journal version not read                     | definitions, Fig. 2 caption, Paley construction                                                                 |
+| TVD  | partial   | arXiv 1207.6588v2, cache, 52e64e51; journal version not read                     | abstract, introduction, passage on Eqs. (6)–(8)                                                                 |
+| V26  | partial   | arXiv 2611.21963v1, cache, c59f36c9                                              | Section 4.2.3; refs [77], [274], [276]                                                                          |
+| ZS   | partial   | arXiv 2106.05709v3, cache, c63de8d5; journal version not read                    | abstract, first pages, counting argument                                                                        |
+
+** 2.2 Other sources
+| source                                                                                   | depth                  | access, version, sections                                                                    | what it settles                                            |
+|------------------------------------------------------------------------------------------+------------------------+----------------------------------------------------------------------------------------------+------------------------------------------------------------|
+| Fairlie, Ueno, Phys. Lett. A 240 (1998) 132–136, 10.1016/S0375-9601(98)00073-5           | full text              | arXiv hep-th/9710079v3, cache, cd63bae4; journal version not read                            | the n = 4 splitting is known                               |
+| Fairlie, Ueno, arXiv math-ph/9805007 (tops over Z_2)                                     | partial                | fetched, 0a7f828b, not cached; keyword hits only                                             | 2^n − 1 dimensions; no hit for the n(n−1)/2 family         |
+| Gao, Kirillova, Tong, arXiv 1909.05420v1 (2019)                                          | full text              | cache, 05c65e4d                                                                              | the determinant maximum at fixed sum of squares is known   |
+| Neubauer, Watkins, JIPAM 7(3) Art. 79 (2006)                                             | secondary only         | Gao et al. (full text), refs to its Lemma 2.1 and Thm 4.1; the publisher's file returned 503 | source of variance majorization                            |
+| Olkin, Statist. Probab. Lett. 88 (2014) 88–90, 10.1016/j.spl.2014.01.012                 | abstract/metadata only | Crossref; result as described in Gao et al.                                                  | fixes the mean correlation, not the sum of squares         |
+| Dynnikov, Veselov, arXiv dg-ga/9506004v2                                                 | partial                | cache, a1f01d77; opening of §3, Prop 3.1 with proof, Lemma 3.1, keyword hits                 | tr X³ on the traceless sphere, no zero-diagonal constraint |
+| Bodmann, Haas, arXiv 1407.1663v1                                                         | partial                | cache, ddffc70d; abstract, introduction, keyword hits                                        | gradient descent for analytic frame potentials converges   |
+| Mixon, Needham, Shonkwiler, Villar, arXiv 2112.02916v1                                   | partial                | cache, 73b62f0c; abstract, statement of Thm 1                                                | second-order critical points of the quadratic potential    |
+| Wang, Luo, Gao, arXiv 2107.05796 (SODA 2022)                                             | partial                | cache, 3e34d202; passage on the pure-influence model, App. B end, Conj. B.1                  | cites the model; its conjecture concerns its own equations |
+| Anderson, Dabbene, Proskurnikov, Ravazzi, Ye, IFAC-PapersOnLine 53(2) (2020) 17616–17627 | partial                | repository copy, cache, 51528615; passage on negative ties                                   | cites CFPB as a survey only                                |
+| Cisneros-Velarde, arXiv 2410.04054                                                       | partial                | cache, eb633d0b; citing passages by keyword                                                  | language models; no bearing                                |
+| arXiv 2008.12398 (clusters of agents)                                                    | partial                | fetched, 8b70d599, not cached; keyword hits                                                  | consensus control; no bearing                              |
+| arXiv 2012.11221 (homophily and social balance)                                          | partial                | fetched, b62c87ed, not cached; keyword hits                                                  | another model; no bearing                                  |
+| Wołoszyn, Krawczyk, Nawojczyk, Kułakowski, arXiv 2612.18732v1 (11 Dec 2026)              | partial                | cache, 11d3ae3f; abstract, introduction, model equations                                     | saturated two-group model, numerical; no bearing           |
+| Mei et al., arXiv 2012.10151                                                             | partial                | cache, 33d89965; keyword hits                                                                | discrete-time models; does not cite CFPB                   |
+| arXiv 1306.5338 (active influence)                                                       | partial                | cache, dd211092; keyword hits                                                                | model with self-appraisals; predates the conjecture        |
+| Krawczyk, Kałużny, Kułakowski, EPL 118 (2017) 58005                                      | abstract/metadata only | OpenAlex abstract, Crossref record                                                           | "prove numerically": continuous model for N = 3 only       |
+| Seven further citing works of CFPB, listed in section 3.2                                | abstract/metadata only | 4 Semantic Scholar abstracts, 3 titles                                                       | none concerns the conjecture                               |
+
+The last row counts as seven sources.
+
+* 3. The absence claim, refreshed to 2026-12-18
+** 3.1 Citing-set counts
+Seed: DOI 10.1109/TAC.2020.3018435 = arXiv:1909.11281 = OpenAlex W2976826026.
+| service          | query, verbatim                                                                                                              | result                                      |
+|------------------+------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------|
+| OpenAlex, DOI    | =api.openalex.org/works/doi:10.1109/TAC.2020.3018435=                                                                        | HTTP 200, cited_by_count 12                 |
+| OpenAlex, arXiv  | =api.openalex.org/works/doi:10.48550/arXiv.1909.11281=                                                                       | HTTP 200, same work, 12                     |
+| OpenAlex, list   | =api.openalex.org/works?filter=cites:W2976826026&per_page=100=                                                               | HTTP 200, meta.count 12, 12 records         |
+| Crossref, DOI    | =api.crossref.org/works/10.1109/TAC.2020.3018435=                                                                            | HTTP 200, is-referenced-by-count 9, no list |
+| Crossref, arXiv  | =api.crossref.org/works/10.48550/arXiv.1909.11281=                                                                           | HTTP 404: no record, not a zero             |
+| Sem. Sch., DOI   | =api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TAC.2020.3018435= (also with =/citations=)                               | HTTP 404 "not found": no record, not a zero |
+| Sem. Sch., arXiv | =…/paper/arXiv:1909.11281/citations?fields=title,year,externalIds,abstract&limit=1000=                                       | HTTP 200, 13 records, no further page       |
+| Sem. Sch., count | =…/paper/search/match?query=Structural+Balance+via+Gradient+Flows+Over+Signed+Graphs&fields=title,citationCount,externalIds= | 13; record carries ArXiv 1909.11281         |
+
+The arXiv-ID metadata call to Semantic Scholar returned 429 twice, so its count was taken from the
+title match, whose record carries the pinned arXiv ID. The counts 12, 9 and 13 disagree, and equal
+those of the earlier audit. They look low for a 2021 paper in this journal, so an indexing gap
+remains possible.
+
+** 3.2 Screen
+- Set: the 13 Semantic Scholar records, which contain all 12 OpenAlex works. The extra record is
+  arXiv 2012.11221, which I take to be the preprint of the Scientific Reports paper below. The union
+  is then 12 distinct works. The earlier audit gave 15; I count 13 records.
+- Fields: every title. The ten available abstracts were also searched for =pure-influence=,
+  =almost all= and =conjecture=, with no hit.
+- Discriminator: could the work prove or discuss convergence of continuous balance dynamics?
+- Opened: Wang et al., the IFAC survey, arXiv 2410.04054, 2008.12398 and 2012.11221 (section 2.2).
+  None treats the conjecture.
+- Not opened. Abstract seen: 10.1371/journal.pone.0288657, 10.1109/TCNS.2022.3210293,
+  10.1007/s40747-022-00840-4, 10.1007/s13235-019-00346-8. Title only:
+  10.1016/j.automatica.2026.113383, 10.1016/j.chaos.2024.114651, 10.1016/j.ins.2022.07.153.
+- The journal version of 2012.11221 (10.1038/s41598-021-96065-5) and of 2008.12398
+  (10.1016/j.automatica.2021.110002) were not opened.
+
+** 3.3 Further forward sets (OpenAlex only, titles screened)
+These widen the search. No zero is claimed from them.
+| seed                    | cited_by_count | outcome                                                         |
+|-------------------------+----------------+-----------------------------------------------------------------|
+| Fairlie–Ueno 1998       | 23 (20 listed) | integrable systems and field theory; none on this flow          |
+| Kułakowski 2025         | 5              | one new dynamics paper, arXiv 2612.18732, opened                |
+| Krawczyk et al. 2017    | 11             | statistical physics and discrete models; none on the conjecture |
+| Vaccario et al. 2026    | 0              | a month-old preprint; licenses nothing                          |
+| Gao–Kirillova–Tong 2019 | 0              | one service only; licenses nothing                              |
+
+** 3.4 Index searches
+- OpenAlex =search== with =from_publication_date:2021-01-01=, first 15 titles of each:
+  ="pure-influence" AND balance= (99), ="structural balance" AND "gradient flow"= (63),
+  ="structural balance" AND "almost all initial"= (10), ="Heider balance" AND (proof OR converge)= (87),
+  ="structural balance" AND Riccati= (29). Nothing on the conjecture.
+- arXiv API, all HTTP 200 with a totalResults field, so a zero is a true empty result:
+  =abs:"structural balance" AND abs:"gradient flow"= (1, the seed);
+  =abs:"structural balance" AND abs:"almost all"= (2, the Altafini model);
+  =abs:"structural balance" AND abs:"finite time"= (2, both by Mei et al.);
+  =abs:"social balance" AND abs:conjecture=, =abs:"structural balance" AND abs:"almost every"=,
+  =all:"pure-influence"= and =abs:"Heider balance" AND abs:converge= (0 each).
+- zbMATH Open: =ti:"structural balance" & gradient= (1, the seed, document 7375081);
+  ="pure-influence"= (1, unrelated); ="structural balance" & conjecture= (3, none relevant);
+  ="social balance" & convergence & py:2021-2026= (1, document 7894857, co-evolution model, title only).
+  ="structural balance" & "almost every"= returned status 404, recorded as an error.
+
+** 3.5 Web searches for the claim
+Results were screened by title and tool summary. Candidates were opened.
+1. proof of conjecture "pure-influence model" structural balance almost every symmetric initial condition converges dX/dt = X^2 zero diagonal
+2. Heider balance continuous dynamics without self-loops almost sure convergence to balance proof gradient flow strict saddles 2025 2026 arXiv
+3. "structural balance" OR "social balance" conjecture Cisneros-Velarde Friedkin Proskurnikov Bullo proved "almost all" symmetric initial conditions pure influence 2025 OR 2026
+4. gradient flow sum over triangles x_ij x_jk x_ki symmetric matrix zero diagonal finite-time blow-up rank one direction almost every initial condition stable manifold theorem signed graph
+5. "Dynamical Networks of Social Influence: Modern Trends and Perspectives" structural balance pure-influence conjecture open problem convergence
+6. social balance continuous dynamics complete graph prove converges to balanced state "measure zero" initial conditions zero diagonal X^2 - diag(X^2) sphere gradient flow dissonance function
+7. Krawczyk Kaluzny Kulakowski OR Kulakowski "structural balance" continuous dynamics symmetric complete graph stability unbalanced fixed points proof all unstable without self-interaction 2026
+
+None found a proof. The source still says that convergence "from almost all initial conditions" "is an
+open problem" (v1, Section 6). The November 2026 review does not settle it either.
+
+* 4. Nearest predecessors
+** 4.1 Critical points of tr F(Z) or tr Z³ on zero-diagonal unit matrices, and their inertia
+Searched and found nothing beyond CFPB's classification and partial instability result. Queries:
+1. critical points trace of cube tr(X^3) symmetric matrices zero diagonal unit Frobenius norm sphere Morse index conference matrix two eigenvalues
+2. frame potential trace function tr F(Gram) critical points equal norm frames Hessian index local maximizers "two eigenvalues" convex function spherical tight frames second variation saddle
+3. Dynnikov Veselov integrable gradient flows Tr X^3 hollow symmetric matrices zero diagonal constraint critical points Morse-Bott index sphere
+
+The nearest results are analogues.
+- Dynnikov and Veselov study (1/3) tr X³ with tr X = 0 and tr X² = 1, without deleting the diagonal.
+  Their Prop. 3.1 gives "a disjoint union of the Grassmann manifolds", with two eigenvalues.
+- Mixon et al., Theorem 1: for the quadratic frame potential "the second-order critical points … are
+  precisely the global minimizers".
+
+** 4.2 Entropy or log-determinant at fixed sum of squared correlations
+*Predecessor found.* Gao, Kirillova and Tong fix the root mean square r₂ of the correlations.
+Corollary 1.2 bounds det R above by the determinant with all correlations equal to r₂, which is
+(1 − r₂)^{n−1}(1 + (n−1)r₂). Their tool is variance majorization, from Neubauer and Watkins.
+This is the manuscript's "greatest entropy" value. They do not say which matrices attain it and have
+no flow. Queries:
+1. maximum determinant of correlation matrix with fixed sum of squared correlations (fixed Frobenius norm) equal correlations extremal log-determinant
+2. entropy of Gaussian vector unit variances fixed sum of squared correlations maximum determinant (1-r)^{n-1}(1+(n-1)r) Neubauer Watkins variance majorization trace and trace of square fixed
+
+** 4.3 The four-person split
+*Predecessor found.* Fairlie and Ueno, Section 4, numbering of arXiv v3.
+- Eq. (28) is d y_ij/dt = Σ_{k≠i,j} y_ik y_jk for i ≠ j and general n, the pure-influence equation
+  when y is symmetric.
+- "The n = 4 case in (28), with y_ij = y_ji, is exceptional. This is nothing but the set of equations
+  (23) and is completely integrable."
+- Eq. (23) "decouples into two independent Euler top equations", Eq. (24), in the variables ω₁ ± ω₂,
+  ω₆ ± ω₅, ω₃ ± ω₄. "Thus the system is completely integrable in terms of elliptic integrals."
+- Auditor's check: enumerating the labellings gives one under which (23) is the n = 4 model:
+  x₁₂ = ω₁, x₃₄ = ω₂, x₁₃ = ω₃, x₂₄ = ω₄, x₁₄ = ω₅, x₂₃ = ω₆. So ω₁ ± ω₂ and the others are the
+  manuscript's p and, up to sign, q.
+- For n > 4 they give only special solutions, through an ansatz.
+- Still the manuscript's own: the comparison of blow-up times and the reading of the factions.
+Queries:
+1. so(4) Euler top splits two so(3) tops quadratic system six variables K4 \dot x_{12}=x_{13}x_{23}+x_{14}x_{24} decouples two three-wave systems symmetric matrices Darboux-Halphen
+2. Fairlie Ueno higher-dimensional Euler top n(n-1)/2 variables quadratic system dy_ij/dt = sum y_ik y_jk n=4 decouples two Euler tops integrable
+
+** 4.4 Persistence of balanced signs
+*Predecessor found, in a paper already cited.* Kułakowski, Gawroński and Gronek, abstract: "The form of
+equations guarantees that once HB is reached, it persists." Section 2, after an argument "valid for
+any value of N": "This property, once true, cannot change; therefore HB is stable." It is the
+manuscript's argument. Their sum over k does not say whether self-terms are left out, but the triad
+equations have none. The supplement of Marvel et al. (Theorem 1) calls the balanced octants for n = 3
+"separate trapping regions". Query:
+1. structural balance continuous-time model "once balanced" remains balanced signs persist invariant set balanced sign pattern dX/dt = X^2 zero diagonal
+
+* 5. Bibliography, checked at the source
+| key  | attributed statement                                         | found at                              | source words                                                                                                                                  | result                                  |
+|------+--------------------------------------------------------------+---------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------|
+| AKR  | definition of jammed                                         | IV.A                                  | "the flip of any link increases the number of imbalanced triads"                                                                              | agrees                                  |
+| AKR  | exactly n = 9 and n ≥ 11                                     | IV.C                                  | "Jammed states are possible if and only if the network size is N = 9 or N ≥ 11"                                                               | agrees                                  |
+| CFPB | balance as one or two factions                               | Def 2.3                               | "one faction or two antagonistic factions; or … equivalently, that all triads are positive"                                                   | agrees                                  |
+| CFPB | all symmetric equilibria, value of λ                         | Thms 4.4, 4.5                         | D(Z*) = −(n−2k)/√(kn(n−k))                                                                                                                    | agrees, λ = −D                          |
+| CFPB | convergence to one equilibrium                               | Thm 5.2(i)                            | "converges to a single critical point"; proof cites Łojasiewicz                                                                               | agrees                                  |
+| CFPB | one positive eigenvalue                                      | Thm 5.2(iii)–(v)                      | "or one of its connected components (while the rest of nodes are isolated)"                                                                   | agrees                                  |
+| CFPB | instability, triad sum at most zero                          | Lemma 5.4                             | "If D(Z*) ≥ 0, then Z* is an unstable equilibrium point"; Jacobian on all (n²−n) entries                                                      | agrees                                  |
+| CFPB | Conjecture 1(ii), (i); asymmetric equilibria; uniform starts | Section 6; opening of Section 4       | "for any n"; "for a sufficiently large n"; "remains an open problem"; "uniform distribution"                                                  | agrees                                  |
+| DS   | the surjectivity lemma                                       | Lemma 4.2                             | "P is a regular point of f if and only if P Q_A ≠ Q_A P for all proper, nonempty subsets A"                                                   | agrees; general form                    |
+| DS   | manifold of dimension (k−1)(n−k−1); every k occurs           | Thm 4.6(i)                            | "nonempty, regular, real analytic submanifold", dimension (k−n−1)(n−1)                                                                        | agrees, letters swapped as stated       |
+| DS   | n = 4, k = 2 is a graph; its vertices                        | Thm 5.3                               | "the graph with twelve vertices and twenty–four edges"                                                                                        | agrees; meaning of vertices is inferred |
+| Gro  | C¹, odd, 2π-periodic, strictly increasing on (−π, π)         | abstract; (H1)–(H3)                   | (H1) "f ∈ C¹(−π, π) ∩ C[−π, π]"; after periodization "f has simple jump discontinuities at the odd multiples of π"                            | *correction 4*                          |
+| Gro  | volumes, inscribed radius, rays, winding number              | Thms A, D(i), C; Prop 2.1             | "almost every ray … visits every basin"; volumes "As n → ∞"                                                                                   | agrees; volumes are asymptotic          |
+| KGG  | quadratic law, triad, cap                                    | Section 2, Eqs. (1)–(6)               | G = 1 − r²/R² "as a multiplicative factor"                                                                                                    | agrees                                  |
+| K25  | strictly jammed states are attractors under the cap          | Section 3                             | "stable fixed points … coincide with stable solutions (including jammed states), obtained within the Constrained Triad Dynamics"              | agrees; criterion also in Section 6     |
+| Lee  | starts converging to an unstable fixed point are null        | Theorem 2                             | "g be a C¹ mapping … det(Dg(x)) ≠ 0 … has measure zero"; proof extracts "a countable subcover"                                                | agrees, on a manifold                   |
+| MTG  | continuous-time null-set theorem, credited to Freeman        | Prop 18                               | "(R.A. Freeman [32]) … If each trajectory of the system converges to some equilibrium, then the region of attraction of S is of zero measure" | agrees; Freeman named                   |
+| MTG  | pointwise convergence on manifolds, credited to Łojasiewicz  | Prop 19                               | "(S. Łojasiewicz [42], [43]). Let M be a real analytic Riemannian manifold"                                                                   | agrees; Łojasiewicz named               |
+| MTG  | unstable sets can attract positive measure                   | Section IV, opening                   | "non-zero measure, but only if the system fails to be convergent [32]"                                                                        | agrees; [32] is Freeman                 |
+| MKKS | exact solution; three conditions; negative definite starts   | Eqs. (4), (5); "The three conditions" | "λ₁ > 0", "λ₁ ≠ λ₂", "all components of ω₁ are nonzero"                                                                                       | agrees                                  |
+| MKKS | probability of balance tends to one under mild conditions    | same                                  | independent entries, "remarkably weak additional assumption that F has a finite second moment", "converging to 1 as n goes to infinity"       | agrees; same in the published text      |
+| MKKS | same symmetry gives a binomial split                         | Case 2, μ = 0                         | "all sign patterns for the components of ω₁ are equally likely … the binomial distribution B(n, 1/2)"                                         | agrees; same in the published text      |
+| MKKS | triad in the supporting text                                 | supplement, Thm 1                     | "initial values … are all unequal"                                                                                                            | agrees; see optional credit 4           |
+| Mei  | balance in finite time iff bounded away from zero            | Def 3.6; Thms 3.7(ii), 4.6(ii)        | lim inf min abs(X_ij(t)) > 0; "there exists t₀ … satisfies social balance for all t ≥ t₀"; "three statements are equivalent"                  | agrees, on the stated domains of X(0)   |
+| MSK  | strictly jammed and jammed; Paley states                     | definitions; Paley construction       | "strict jammed state"; "no adjacent sign configurations of lower energy"; "a 5-cycle of positive edges and all other edges negative"          | agrees                                  |
+| TVD  | X' = XXᵀ leads generically to balance                        | abstract; after Eq. (8)               | "generically does lead to social balance, even when reputations are not symmetric"                                                            | agrees                                  |
+| V26  | 2^{1−N} for one triad, hypothesized for larger groups        | Section 4.2.3                         | "each of the four balanced states is equally likely … It is further hypothesized that a similar equiprobability applies in larger systems"    | agrees; credits [276], Krawczyk et al.  |
+| ZS   | volume in the tentacles; subexponential count                | abstract; first pages                 | "nearly all their volume in the tentacles"; "as long as the number of attractors in a system grows subexponentially with system size"         | agrees                                  |
+
+Bibliographic data.
+- Crossref, all HTTP 200: AKR, CFPB, KGG, K25, Lee, MTG, MKKS, Mei, MSK, TVD and ZS agree in authors,
+  title, volume, year and pages or article number.
+- zbMATH 5137323: Dykema–Strawn, Int. J. Pure Appl. Math. 28, No. 2, 217–256 (2006), agrees.
+- arXiv API: Groisman v2 (2 July 2026) agrees. All version numbers cited in the bibliography are the
+  latest. Title, number and authors of Vaccario et al. agree.
+- The note that CFPB's journal version uses Roman section numbers is right (Theorem V.2, Lemma V.4).
+
+* 6. Coverage statement
+Searched and found nothing:
+- a proof of Conjecture 1(ii), or almost-sure convergence for this flow (section 3);
+- critical points with inertia for tr F(Z) or tr Z³ on zero-diagonal matrices (section 4.1).
+
+Could not access. These license nothing and stay open:
+- Google Scholar: NOT COVERED. It blocks automated access and no attempt was made to get round it.
+- MathSciNet: NOT COVERED (authentication).
+- Crossref's list of citing works: only the count is public.
+- The PNAS supplement. Its statements were read in arXiv v1. The published main text was read in part,
+  in a course copy on a university page.
+- Journal versions of AKR, KGG, Lee, MTG, Mei, MSK, TVD, ZS and Fairlie–Ueno, and the IEEE typeset
+  version of CFPB. Verdicts on those papers are verdicts on the versions in section 2.
+- Krawczyk et al. 2017: abstract only. Neubauer–Watkins 2006: server error 503.
+- MDPI returned 403 for the Kułakowski 2025 PDF; the same text came from Europe PMC's public interface.
+- Three citing works were seen by title only (section 3.2).
+
+* 7. Required corrections, with replacement wording
+1. *Section 5.3, four individuals.* Replace "We know of no such rule for larger groups." with:
+   #+begin_src latex
+   Fairlie and Ueno \cite[Section~4]{FU} wrote down \eqref{eq:flow} as a generalization of the Euler top. They showed that for $n=4$ it decouples into two such tops, in the variables used here, and is solvable by elliptic integrals. We add the comparison of divergence times and what it says about the factions. For larger groups we have no such rule.
+   #+end_src
+   Add after the entry =DS=:
+   #+begin_src latex
+   \bibitem{FU} D. B. Fairlie and T. Ueno, Higher-dimensional generalisations of the Euler top equations,
+   \emph{Phys. Lett. A} 240 (1998), \href{https://doi.org/10.1016/S0375-9601(98)00073-5}{132--136}.
+   Numbering follows \href{https://arxiv.org/abs/hep-th/9710079v3}{arXiv:hep-th/9710079v3}.
+   #+end_src
+   The old sentence was also a second absence claim, with no ledger row. The new one is a statement
+   about this paper only.
+2. *Section 1, persistence.* Replace "Balance persists once it is reached." with:
+   #+begin_src latex
+   Balance persists once it is reached, as Kułakowski, Gawroński and Gronek observed \cite[Section~2]{KGG}.
+   #+end_src
+3. *Section 3, greatest entropy.* After "By switching symmetry they all attain it." insert:
+   #+begin_src latex
+   The maximum itself is known. Gao, Kirillova and Tong \cite[Corollary~1.2]{GKT} proved that $\det C\le(1-\rho)^{n-1}(1+(n-1)\rho)$, where $\rho$ is the root mean square of the correlations.
+   #+end_src
+   Add after the entry =FU=:
+   #+begin_src latex
+   \bibitem{GKT} N. Gao, A. Kirillova and Z. Tong, A refined determinantal inequality for correlation matrices,
+   \href{https://arxiv.org/abs/1909.05420v1}{arXiv:1909.05420v1} (2019).
+   #+end_src
+   The letter ρ is used again in Section 5.2 for another quantity, with its own definition there.
+4. *Section 5.2, Groisman's hypothesis.* No function is C¹, odd, 2π-periodic and strictly increasing on
+   (−π, π), since it would vanish at both ends. The source's abstract has this wording; its
+   hypotheses (H1)–(H3) allow a jump. Replace "for a ring with a $C^1$, odd, $2\pi$-periodic coupling that
+   is strictly increasing on $(-\pi,\pi)$. It includes the volumes," with:
+   #+begin_src latex
+   for a ring with an odd coupling that is $C^1$ with positive derivative on $(-\pi,\pi)$ and is extended $2\pi$-periodically, with jumps at the odd multiples of $\pi$. It includes the asymptotic volumes,
+   #+end_src
+
+* 8. Optional credits and wording
+1. Dynnikov and Veselov 1995 (arXiv dg-ga/9506004v2, Prop. 3.1), for tr X³ on the traceless sphere without
+   the zero-diagonal constraint. It would fit after the proof of Theorem 2.
+2. Kułakowski 2025: cite "Sections 3 and 6", since Section 6 states the stability criterion.
+3. Krawczyk et al. 2017: their abstract says "prove numerically" for N = 3. "Found" would be more exact than
+   "established", although the manuscript follows the review it cites.
+4. Marvel et al., supplement Theorem 1, asks that the three initial values be "all unequal". The manuscript's
+   condition is on magnitudes, and the two differ at (1, −1, 2). C1848 section 3.4 has the details.
+5. "A conserved winding number labels his basins": "the basins there" avoids a pronoun for Groisman.
+6. Marvel, Strogatz and Kleinberg write "strict jammed state", not "strictly jammed".
+
+* 9. Surfaces that repeat a changed verdict
+None was edited by this audit.
+| surface                                                     | change needed                                                                      |
+|-------------------------------------------------------------+------------------------------------------------------------------------------------|
+| =draft/main.tex= (and =main.pdf=)                           | section 7, items 1 to 4; the "To our knowledge" sentence stays                     |
+| =brief.org= section 6, row "four individuals as two triads" | splitting: Fairlie and Ueno; divergence times and factions: this note              |
+| =brief.org= section 6, missing rows                         | persistence: Kułakowski et al. 2005; entropy maximum: Gao, Kirillova and Tong      |
+| =brief.org= section 6, novelty ledger row                   | verdict unchanged; add this file as evidence, dated 2026-12-18                     |
+| =connections.org=, the four-person split and entropy        | same credits; not opened by this audit                                             |
+| abstract, README or public summary                          | the abstract makes no changed claim; no other surface was looked for outside C1850 |
+
+* 10. Caching
+- Added: cond-mat/0506476, physics/0501073, 1609.04885, 1710.09498, hep-th/9710079, 1909.05420, 2107.05796,
+  2612.18732, 1407.1663, 2112.02916, 2012.10151, 1306.5338, 2410.04054, 10.1073/pnas.1013213108 (course copy
+  of the published PDF) and 10.1016/j.ifacol.2020.12.2684 (repository copy).
+- Already cached with the same bytes: 1207.6588, 2106.05709.
+- Fetched but not cached: 2008.12398, 2012.11221, math-ph/9805007 (hashes in section 2.2), and the Europe PMC
+  XML of Kułakowski 2025.
