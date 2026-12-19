@@ -26,10 +26,10 @@ SOURCE = f"papers/{NAME}"
 MIRROR = Path.home() / "src/math-papers" / NAME
 # Both full replays are recorded in notes/C1822/review.org. Refresh together only
 # after a new full guarded authority and mirror replay has been reviewed.
-AUTHORITY_BASE = "23426fe7724f84f3f86c4c9ee31a70cbc6980f76"
-MIRROR_BASE = "f5316c2b1e7e137e3b7edd5fd78cfb529fb7c0bc"
-TAG = "v0.11.4"
-SURFACE = "a12238298c1bd96408c634d675456166000346dc650d39b13ecf352e368d0443"
+AUTHORITY_BASE = "b2285faee7c01832074047e02d77fb4a81d35a37"
+MIRROR_BASE = "c69af1defcfa750f2b41cebf12ef2a5938949b39"
+TAG = "v0.11.6"
+SURFACE = "5428aabb7b4b80d04e9fd5321d3181cb692389da40a29b5f9c6ccf7e38bcea86"
 MAPS = {"notation/symbols.tex", "visual_proof/notation.json"}
 GENERATED = {"PROVENANCE.md", "export-manifest.json"}
 OUTPUT = "verification/verify-release-output.json"
