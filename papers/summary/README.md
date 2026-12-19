@@ -543,7 +543,7 @@ flowchart LR
     hodge_atom_marker_ledger -. formal spine .-> cubic_stabilization_m1__irrationality_after_one_stabilization
     discrepancy_one_flips -. blow-up input .-> cubic_stabilization_m1__irrationality_after_one_stabilization
     elliptic_integral_hodge -. powers of J(X) .-> cubic_stabilization_m1__six_axis_cubic_pencil
-    clebsch_passages["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)"]
+    clebsch_passages["Hitchin Double Cover<br/>(z² = 5J₀ · Gaunt cubic)<br/>also in combinatorics"]
     chordal_conference_reconstruction["Chordal vs. Conference Cubics<br/>(golden frame determinants)"]
     icosahedral_cubic_pencil["Icosahedral Pencil (VI)<br/>(Pfaffian torsor · X₀(3))"]
     clebsch_passages --> chordal_conference_reconstruction
@@ -560,18 +560,18 @@ flowchart LR
     sym5_fano_rigidity["Generic Sym⁵ cohomology<br/>(rank two over every L(u))"]
     sym5_fano_family["Sym⁵ Selmer rank in the Fano family<br/>(fixed ℓ ≥ 7 · cofinite rank ≥ 2)"]
     sym5_griffiths_tower["Infinite-dimensional Sym⁵ Griffiths group<br/>(176c2 · depths divisible by 3)"]
-    sym5_griffiths_density["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)"]
-    sym5_griffiths_exceptional["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)"]
-    sym5_griffiths_certificates["Sym⁵ Griffiths groups for algebraic j<br/>(field criterion via a conic)"]
+    sym5_griffiths_density["Sym⁵ Griffiths density one<br/>(local certificates at 23 and 47)<br/>also in algebraic geometry"]
+    sym5_griffiths_exceptional["Sym⁵ Griffiths cofinite in rational j<br/>(affine torsor + gonality bound)<br/>also in algebraic geometry"]
+    sym5_griffiths_certificates["Sym⁵ Griffiths groups for algebraic j<br/>(field criterion via a conic)<br/>also in algebraic geometry"]
     sym5_griffiths_level3["Level-3 Sym⁵ exceptional curves<br/>(8 → 3 curves · two genus-3 models)"]
     paired_division_fields["Paired branch points<br/>Simultaneous image at exact depth"]
     projective_nine_signs["Square roots over projective 9-division fields<br/>(sharp genus bound · three rational ratios)"]
     sym5_fano_second_fibre["Sym⁵ at u = 3/2<br/>Order two and leading term"]
     sym3_bst_comparison["Sym³ leading-term comparison<br/>(Buhler–Schoen–Top cycles · 1/638976)"]
     sym3_bst_selmer["Uniform line-field descent & Sym³ Selmer bases<br/>(rank 2 & III[5^∞]=0 on 3 BST curves · ERH)"]
-    sym3_griffiths_cofinite["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)"]
+    sym3_griffiths_cofinite["Griffiths groups of E³<br/>(cofinite in every bounded j-degree)<br/>also in algebraic geometry"]
     sym5_griffiths_all_depth["All-depth Sym⁵ Griffiths classes<br/>(every depth n ≥ 1 on 176c2 · conditional)"]
-    optimal_selmer_fields["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)"]
+    optimal_selmer_fields["Optimal Selmer fields<br/>(minimal degree 2ʳ × stabilizer index)<br/>also in group theory"]
     sym5_fano_selmer -. same cycles .-> sym5_fano_heights
     sym5_fano_selmer -. same cycles .-> sym5_fano_family
     sym5_fano_family --> sym5_fano_rigidity
@@ -590,8 +590,8 @@ flowchart LR
   subgraph FI["Feynman Integrals and Monodromy"]
     direction TB
     sunset_order["Sunset Picard–Fuchs order<br/>Positive mass multiplicities"]
-    sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3"]
-    sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5"]
+    sunset_monodromy__sunset_monodromy["Integral sunset monodromy<br/>Closed periods · n ≥ 3<br/>also in group theory"]
+    sunset_monodromy__sunset_congruence["Congruence images · odd n ≥ 3<br/>Distinct subset sums · level 48 at n = 5<br/>also in group theory"]
     sunset_order -. same pencil .-> sunset_monodromy__sunset_monodromy
     sunset_monodromy__sunset_monodromy --> sunset_monodromy__sunset_congruence
   end
@@ -656,16 +656,16 @@ flowchart LR
     high_weight_grs_cosets["High-Weight GRS/EGRS Cosets<br/>(r ≥ 6 · every char)"]
     arcs_complete_outside_conic["Secant Defects with Holes<br/>(arcs · PG(3,q) caps · designs)"]
     integral_secant_arcs["Integral Secant (k,n)-Arcs<br/>(q = 3ʰ three-line bound)"]
-    continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)"]
+    continuation_graph_rigidity["Continuation-Graph Rigidity<br/>(fields with ≥ 9 elements · O(n²) cert)<br/>also in combinatorics"]
     equivariant_robust_completion["Frobenius-Equivariant 8-Arcs<br/>(s ≥ 5 · at least four pairs over F₂₅)"]
     secant_hyperplane_defects["Secant–Hyperplane Cap Defects<br/>(PG(d,q) · five sizes excluded)"]
-    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))"]
+    m0n_forgetful_rigidity["Forgetful-Map Graphs on M₀,ₙ<br/>(Aut = Sₙ × Aut(F))<br/>also in combinatorics"]
     q13_passant_code["Binary conic code<br/>364 minimum words recover PG(2,13)"]
-    symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3"]
+    symplectic_graph_reconstruction["Symplectic graph recognition<br/>Affine fibres · rank ≥ 3<br/>also in combinatorics"]
     punctured_conic_reconstruction["Two punctured cubes<br/>Recovering a labelled conic"]
     projective_block_recovery["Projective line records<br/>Two-batch decoding"]
     projective_block_recovery -. probe complexity .-> balanced_trace_decoding
-    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction"]
+    balanced_trace_decoding["Balanced fourth traces<br/>Seven matchings · error correction<br/>also in combinatorics"]
     symplectic_graph_reconstruction -. graph reconstruction .-> balanced_trace_decoding
     q13_passant_code -. conic reconstruction .-> punctured_conic_reconstruction
     continuation_graph_rigidity -. graph reconstruction .-> symplectic_graph_reconstruction
@@ -676,7 +676,7 @@ flowchart LR
     clebsch_rigidity__clebsch_rigidity["Clebsch code from deep holes<br/>Six-arcs in PG(2,11)"]
     clebsch_rigidity__clebsch_rigidity_computational_companion["Computational companion<br/>Conic-filling six-arcs force q = 11"]
     clebsch_factorization["Quadratic Trade Rigidity<br/>(B₃/F₇ & H₃/F₁₁)"]
-    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)"]
+    conference_cut_spectra["Conference Cut Spectra<br/>(order 6 unique · holonomy)<br/>also in combinatorics"]
     clebsch_rigidity__clebsch_rigidity --> clebsch_rigidity__clebsch_rigidity_computational_companion
   end
 
@@ -787,6 +787,17 @@ The [25 August 2026 deposit](https://doi.org/10.5281/zenodo.22088961) contains t
 | **Hodge Atoms as Occurrence-Indexed Marker Ledgers** | Recovers the Hodge-atom chemical formula as the universal fold of an occurrence groupoid; effective quotient gives one-step rank-2 bundle obstruction. | Smooth projective `d`-folds with explicit quantum-cohomological provider records. | [PDF](https://tavisrudd.github.io/hodge-atom-marker-ledger/hodge_atom_marker_ledger.pdf) · [repo](https://github.com/tavisrudd/hodge-atom-marker-ledger) · [DOI](https://doi.org/10.5281/zenodo.22036390) · [first release 2026-08-21](https://doi.org/10.5281/zenodo.22036391) · [abstract](ABSTRACTS.md#hodge-atoms-as-occurrence-indexed-marker-ledgers) |
 | **Framed Formal Monodromy of Cubic Threefolds** | Unconditional counts `ν₆(X) = 2`, `ν₆(X × P¹) = 4`; blow-up and birational invariance conditional on two explicit comparison hypotheses. | Smooth projective varieties of dimension `≤ 4` (conditional invariance). | [PDF](https://tavisrudd.github.io/cubic-stabilization-m1/companions/cubic-framed-monodromy/cubic_framed_monodromy.pdf) · [repo](https://github.com/tavisrudd/cubic-stabilization-m1) · [DOI](https://doi.org/10.5281/zenodo.21909943) · [first release 2026-08-12](https://doi.org/10.5281/zenodo.21909944) · [abstract](ABSTRACTS.md#framed-formal-monodromy-of-cubic-threefolds) |
 
+<!-- guests:start -->
+
+**Also in this field**
+
+- [Infinite-Dimensional Griffiths Groups of E³ for Cofinitely Many Bounded-Degree j-Invariants](ABSTRACTS.md#infinite-dimensional-griffiths-groups-of-e³-for-cofinitely-many-bounded-degree-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over Q](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-almost-all-elliptic-curves-over-q) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants](ABSTRACTS.md#infinite-dimensional-symmetric-fifth-griffiths-groups-for-all-but-finitely-many-rational-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants](ABSTRACTS.md#symmetric-fifth-griffiths-groups-for-algebraic-j-invariants) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+
+<!-- guests:end -->
+
 ---
 
 ## Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions
@@ -849,6 +860,16 @@ For groups generated by powers of symplectic transvections, knowing the level st
 | **Symplectic Images of Strand-Deletion Subgroups of Braid Groups** | Membership uses at most three bits per entry. Selecting the labels is NP-complete, and every circuit image in the reduction needs quadratic word length. | Integral Burau representation at −1 on at least five strands. Separate classification on four strands. | [PDF](https://tavisrudd.github.io/strand-deletion-images/strand_deletion_images.pdf) · [repo](https://github.com/tavisrudd/strand-deletion-images) · [visual guide](https://tavisrudd.github.io/strand-deletion-images/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25222179) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25222180) · [abstract](ABSTRACTS.md#symplectic-images-of-strand-deletion-subgroups-of-braid-groups) |
 | **Closed Groups Generated by Powers of Symplectic Transvections** | Shortest paths decide membership for a basis. A binary test counts dependent lists at two, where even identical additive lattices can give different orders. | Unimodular symplectic lattice over the p-adic integers. Every exponent is divisible by p. | [PDF](https://tavisrudd.github.io/transvection-paths/main.pdf) · [repo](https://github.com/tavisrudd/transvection-paths) · [visual guide](https://tavisrudd.github.io/transvection-paths/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25219893) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25219894) · [abstract](ABSTRACTS.md#closed-groups-generated-by-powers-of-symplectic-transvections) |
 
+<!-- guests:start -->
+
+**Also in this field**
+
+- [Optimal Fields for Signed-Permutation Selmer Representations](ABSTRACTS.md#optimal-fields-for-signed-permutation-selmer-representations) · Home field: [Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions](#arithmetic-geometry-cycles-selmer-groups-and-l-functions)
+- [Integral Monodromy of the Two-Dimensional Sunset Pencil](ABSTRACTS.md#integral-monodromy-of-the-two-dimensional-sunset-pencil) · Home field: [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+- [Congruence Images of the Fixed-Mass Sunset Group](ABSTRACTS.md#congruence-images-of-the-fixed-mass-sunset-group) · Home field: [Feynman Integrals and Monodromy](#feynman-integrals-and-monodromy)
+
+<!-- guests:end -->
+
 ---
 
 ## Random Walks and Exact Moments
@@ -872,6 +893,19 @@ Which points can we forget if a query must still give the right answer after $k$
 | **Counting Grid Sets with Few Predecessors** | The natural logarithm of the number of grid sets in which each point lies above at most $k$ others is asymptotic to $\pi R\sqrt{k/3}$. | Componentwise order on an $R\times R$ grid as $k\to\infty$ with $k=o(R^2)$. | [PDF](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [repo](https://github.com/tavisrudd/edit-robust-summaries) · [DOI](https://doi.org/10.5281/zenodo.25258225) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25258226) · [visual guide](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [abstract](ABSTRACTS.md#counting-grid-sets-with-few-predecessors) |
 | **When Adaptation Saves Lists in Two-Resource Allocation** | Four adaptive lists suffice where fixed designs need at least $n/4$. | Two capacities of $n^2$ each, integer $n\ge 2$, rewards $1+j/n$ for integers $j\ge 0$, and exact optimal values after each append. | [PDF](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [repo](https://github.com/tavisrudd/ordered-allocation-tests) · [DOI](https://doi.org/10.5281/zenodo.25262602) · [first release 2026-12-16](https://doi.org/10.5281/zenodo.25262603) · [visual guide](https://tavisrudd.github.io/ordered-allocation-tests/visual_proof/walk.pdf) · [abstract](ABSTRACTS.md#when-adaptation-saves-lists-in-two-resource-allocation) |
 | **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://tavisrudd.github.io/cycle-power-cusps/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [visual guide](https://tavisrudd.github.io/cycle-power-cusps/visual_proof/guide.pdf) · [DOI](https://doi.org/10.5281/zenodo.25221680) · [first release 2026-12-15](https://doi.org/10.5281/zenodo.25221681) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
+
+<!-- guests:start -->
+
+**Also in this field**
+
+- [The Clebsch Cubic: Hitchin's Icosahedral Double Cover and Conference-Matrix Rigidity](ABSTRACTS.md#the-clebsch-cubic-hitchins-icosahedral-double-cover-and-conference-matrix-rigidity) · Home field: [Algebraic Geometry and Hodge Theory](#algebraic-geometry-and-hodge-theory)
+- [Recognizing Symplectic Graphs from Affine Designs](ABSTRACTS.md#recognizing-symplectic-graphs-from-affine-designs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Reconstructing Projective Frames from Their Continuation Graphs](ABSTRACTS.md#reconstructing-projective-frames-from-their-continuation-graphs) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Combinatorial Rigidity of Forgetful-Map Graphs on M₀,ₙ(F)](ABSTRACTS.md#combinatorial-rigidity-of-forgetful-map-graphs-on-m₀ₙf) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy](ABSTRACTS.md#balanced-cuts-of-conference-matrices-squared-spectrum-rigidity-and-hermitian-holonomy) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+- [Robust Recovery of Sign Matrices from Balanced Fourth Traces](ABSTRACTS.md#robust-recovery-of-sign-matrices-from-balanced-fourth-traces) · Home field: [Finite Geometry, Arcs, and Reed–Solomon Codes](#finite-geometry-arcs-and-reedsolomon-codes)
+
+<!-- guests:end -->
 
 ---
 
