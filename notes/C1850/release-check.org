@@ -1,0 +1,228 @@
+#+TITLE: C1850 release check: structural-balance-almost-every-start
+#+DATE: 2026-12-18
+
+* Identity and scope
+
+- Model, as given by the reviewer's system prompt: Claude Fable 5.2, model ID
+  =claude-fable-5-2=. No run ID is visible from inside the run; the launching
+  session must record it. Identity is otherwise unverified.
+- Scope: a targeted release check of the visual guide, the README and the most
+  recently added manuscript passages. It is not a cold referee read and does not
+  substitute for one.
+- Independence: read =papers/style-guide.md= and =notes/visual-proof-design.md=
+  in full; opened nothing else under =notes/=. The AI assistance disclosure was
+  not assessed.
+- Not checked: citations other than Dynnikov–Veselov (checked against the
+  literature cache text of arXiv:dg-ga/9506004, Proposition 3.1); grayscale
+  rendering; PDF links and metadata; =make check=.
+- Tree state: the paper directory is untracked; HEAD =9159fd003=. The PDFs and
+  page images were rebuilt at 18:35 MST during the check. Pages 2–6 were viewed
+  again after the rebuild. Findings refer to these files (md5 prefixes):
+  =main.tex= 35d7f685, =README.md= 3c880841, =guide.tex= d6fa586f,
+  =main.pdf= c0c89431, =guide.pdf= bbe0600c, pages f49448f7 58640b29 b329e36d
+  adb73c4b a72739f7 08de47c3.
+- Numerics: =/tmp/claude-1000/s/071329846311/scratchpad/guidecheck/check.py=
+  and =cor5.py= (numpy, RK4 and Gauss–Legendre; scratch only, not evidence for
+  any paper claim).
+
+* Errors
+
+** E1. Corollary 5 is false as stated since the rate clause entered Theorem 1
+- Where: =main.tex= Corollary =cor:even= ("Theorem 1 holds for
+  $\dot X=\operatorname{off}(X^{2m})$") against the new last sentence of
+  Theorem =thm:main=.
+- Why: for exponent $2m$ one has $\dot r=\lambda r^{2m}$, so
+  $\mathrm d(r^{1-2m})/\mathrm dt=-(2m-1)\lambda$ and
+  $(T-t)\,r^{2m-1}\to 1/((2m-1)\lambda(Z_s))$. For $m\ge2$,
+  $(T-t)|x_{ij}|\to0$, not $1/(n-2)$. Numerics agree ($n=4,5$, $m=2,3$).
+- Smallest repair: "Theorem 1 holds for … with its last sentence replaced by
+  $(T-t)\,|x_{ij}|^{2m-1}\to n/\bigl((2m-1)((n-1)^{2m}-1)\bigr)$." This follows
+  from $\lambda(Z_s)$ as already computed in the proof and reduces to
+  $1/(n-2)$ at $m=1$. Alternatively: "Theorem 1, apart from its last sentence,
+  holds for …".
+
+No other error found in the passages listed below.
+
+* Rederivations that held (task 2)
+
+- Theorem 1, $(T-t)|x_{ij}|\to1/(n-2)$: $\mathrm d(1/r)/\mathrm dt=-\lambda$,
+  $1/r\to0$, $\lambda\to(n-2)/\sqrt{n(n-1)}$, $|z_{ij}|\to1/\sqrt{n(n-1)}$.
+  Correct. Numerics: $n=3,4,5$ agree to four digits; $n=7$ converges slowly.
+  Consistent with $w(T-t)\to1$ for $n=3$ and with Proposition 8(a) for $n=4$.
+- "Three individuals", from "Whenever $xyz>0$" to "Exactly these fail to
+  diverge": correct. The order of the magnitudes is conserved, so $w$ is one
+  fixed coordinate and $\dot w=|xy|\ge w^2$. The complement of "unique weakest
+  or $xyz>0$" is exactly "two weakest equal and $xyz\le0$". Each subcase
+  ($y=\pm z$, $y=z=0$, all equal) behaves as stated. The exceptional set is six
+  arcs, one on each great circle $y=\pm z$, $z=\pm x$, $x=\pm y$, centred at
+  $\pm e_i$ and ending at the four sources. Figure 1 labels agree with this.
+- Theorem 2(b), Perron–Frobenius: correct. Balanced signs force every entry
+  nonzero, hence a connected equilibrium and signs $s_is_j$; the conjugate is
+  nonnegative and irreducible, so $\alpha$ is simple and $k=1$.
+- Proposition 8(c): correct. The surviving tie of pair $i$ has the sign of
+  $p_i$ in both cases; an even number of sign disagreements gives triangles
+  234, 123, 124, 134, an odd number would give a star. Scaling, lower
+  semicontinuity and Fubini give the null set. Numerics with $T(q)$ scaled to
+  $T(p)$: a triangle with positive product and $(T-t)|x|\to1$ every time. The
+  formula for $T(p)$ matches direct integration.
+- Basin section: Proposition 7 and its proof are correct, including
+  $c(\theta_0)\le\frac12\sin^{N-1}\theta_0$ and the value $\approx10^{-13}$ at
+  $n=10$ (it is $1.07\cdot10^{-13}$). For $n=3$ the saddles $+x,+y,+z$ are the
+  nearest boundary points, at angle $\arcsin\sqrt{2/3}$.
+- Dynnikov–Veselov: the cited Proposition 3.1 states exactly this, for
+  $f=\frac13\operatorname{tr}X^3$ on traceless symmetric (Hermitian) matrices
+  of norm one, with Grassmannians $G_{n,m}$, $1\le m\le n-1$.
+- Open questions: consistent with the text. See P1 for question 2.
+- Labels: every =\ref= and =\eqref= resolves. $N$ is defined in Section 2 and
+  used in Section 5.2 after a recall. No orphaned notation found.
+
+* Gaps
+
+** G1. "switching symmetry" is used before it is defined
+- Where: Section 3, "Balance as greatest entropy": "By switching symmetry they
+  all attain it." Switching is defined in Section 5.1.
+- Repair: "Reversing all correlations of one variable preserves $\det C$, so
+  they all attain it."
+
+** G2. "the potential" in Section 1 has no referent yet
+- Where: Section 1, "The second variation of the potential in a tangent
+  direction $H$". The potential $\frac13\operatorname{tr}X^3$ first appears in
+  Section 2.
+- Repair: "The direction $X/|X|$ follows the gradient flow of
+  $\frac13\operatorname{tr}Z^3$ on a sphere."
+
+** G3. "Earlier work": the antecedent slips after "Theorem 1 settles the system without them"
+- Where: Section 1. The next three sentences ("When the largest eigenvalue is
+  positive and simple … decays to zero") describe the model with
+  self-appraisals, but now read as statements about this paper's system.
+- Repair: move "Theorem 1 settles the system without them." to after
+  "…also the exceptional open set.", or begin the next sentence "In their
+  solution, when …".
+
+** G4. Three individuals: the start $z=0$ falls between the two cases
+- Where: Section 1. "If $xyz<0$ …" then "Whenever $xyz>0$ …". A unique weakest
+  $z=0$ has $xyz=0$ and is covered by neither sentence, yet the next paragraph
+  counts it as divergent.
+- Repair: "If $xyz\le0$, no magnitude is increasing, …".
+
+** G5. Guide omits one headline of the abstract
+- Where: the guide as a whole. The equal probability $2^{1-n}$ of the balanced
+  states (Corollary 6) appears on no plate; the design guide's sign-off asks
+  that a reader can state the abstract's headlines.
+- Repair: one sentence at the foot of plate 4, left panel: "Reversing all of
+  one person's ties maps solutions to solutions, so for random starts whose law
+  is unchanged by this the $2^{n-1}$ endings are equally likely (Corollary 6)."
+
+** G6. Plate 3, left: "less steep than the chord" contradicts the eye
+- Where: plate 3 left figure and README alt text for plate 3. The tangent at
+  $\beta$ has slope $-1.2$, the chord $0.3$; the tangent is visibly the steeper
+  line. The claim is about signed slope.
+- Repair: labels "slope above the chord's" and "slope below the chord's"; alt
+  text "has a larger slope than its chord at the positive eigenvalue and a
+  smaller one at the negative".
+
+** G7. Plate 4, right: line styles reuse the friendly and hostile encoding
+- Where: the square of four people. Solid blue and dashed red mean friendly and
+  hostile on the cover and plates 1–2; here they mark opposite pairs. A reader
+  can take the square for a sign pattern. The caption "Lines of one style join
+  opposite pairs" is also loose: the two lines of one style are an opposite
+  pair.
+- Repair: draw the three pairs in ink with solid, dashed and dotted strokes,
+  and caption "The two ties of one style are opposite. Styles mark pairs, not
+  signs."
+
+** G8. Plate 5, left: three kinds of mark are hard to tell apart
+- Where: the tetrahedron figure. (a) Blue dots mark both the points of greatest
+  entropy on the sphere and the four corners, where $\det C=0$. (b) The far
+  corner ${+}{-}{-}$ projects inside the outline of the sphere and reads as a
+  fifth dot on it. (c) The "ringed start" is a red open circle, like the points
+  of least entropy, differing in size only.
+- Repair: ink dots for corners; an ink cross or filled red dot for the start;
+  add to the caption "The corner ${+}{-}{-}$ lies behind the sphere."
+
+** G9. Plate 4, left: "All ties end with equal size"
+- Where: last line of the panel. The ties diverge; what is proved is that
+  their ratios tend to one.
+- Repair: "The ratios of their sizes tend to one."
+
+** G10. README alt text for plate 5
+- Where: "Its points of greatest entropy have equal correlations whose product
+  is positive." Three of the four points are $(t,-t,-t)$ up to order.
+- Repair: "have correlations of equal size whose product is positive."
+
+** G11. "Two-camp state" is not pinned down on first use
+- Where: plate 2, left ("In a two-camp state, where one camp may be empty").
+  That all ties have equal size is part of the meaning and is first shown on
+  plate 4.
+- Repair: "In a two-camp state with all ties of equal size, where one camp may
+  be empty, …".
+
+* Guide verdict (task 1)
+
+- Retelling: yes for the main line. Plates 1–4 give the three-person rule, the
+  cancellation of the mixed block, the chord and tangent comparison, and the
+  null set with the limit formula; the imported steps are named (Lemma 3,
+  Łojasiewicz, Lee et al., Fairlie and Ueno, Proposition 8). Two things are
+  asserted without a reason: that a connected rest point has just two
+  eigenvalues, and the finite time of divergence. G5 is the one missing
+  headline.
+- Labels: none overstates its panel. Two insets are supported from the paper
+  and carry no label of their own: the 5/4/5 squares on plate 2 (Theorem 2(a))
+  and the three-variable plot under "The same answer for any number" on
+  plate 5.
+- Every formula, count and caption value on the plates was recomputed and
+  agrees with =main.tex=: conserved differences; block weights; the six-person
+  state ($\pm\alpha$ three times each, 5/4/5 of fourteen, two balanced and two
+  unbalanced triads per tie); slopes $1/10$, $7/10$ and $5/2$ and the
+  eigenvalues $1/\sqrt{30}$, $-5/\sqrt{30}$ for the cube; twenty triads; the
+  limit formula; the outcomes of the race; $\det C$ and both factorizations
+  with values $0.648$ and $0.392$ at $t=0.4$; the expansion of $\log\det$; the
+  theorem numbers.
+- Collisions and clipping: none found on the current pages. Weak marks: the
+  blue tangent at $\alpha$ on plate 3 right nearly coincides with the axis; see
+  also G6–G8.
+- README: the lede is the abstract verbatim in two paragraphs. Section claims
+  agree with the paper. Alt texts agree apart from G6 and G10. "Alters the
+  potential at second order by" holds up to a positive constant.
+
+* Preferences
+
+** P1. Open question 2 may be within reach for $n=4$
+In $(p,q)$ coordinates, which are isometric to $\mathcal V$, the complement of
+the all-friendly basin is $\{T(q)\le T(p)\}$ together with the starts whose $p$
+does not end at ${+}{+}{+}$. On a $400\times800$ grid of unit $\hat p$, the
+least $T$ on the unit sphere is $\sqrt3$, at the balanced directions, and the
+largest cosine from $Z_s$ to the complement is $0.707105$, at $\hat p=(1,1,1)/\sqrt3$;
+the other part of the complement is no nearer than $\arcsin\sqrt{2/3}$. So the
+bound $\arcsin\sqrt{2/4}$ looks attained at $n=4$. A proof needs only that $T$
+on the unit sphere is least at the balanced directions, plus the comparison
+above. If pursued, the question becomes "for every $n\ge5$". Scratch numerics
+only.
+
+** P2. The cap estimate does not use the inscribed cap
+$c(\theta)\le\frac12\sin^{N-1}\theta$ bounds the share of the basin within
+angle $\theta\le\pi/2$ of $Z_s$ by $2^{n-2}\sin^{N-1}\theta$ for every such
+$\theta$. This would support "almost none of this volume lies near the
+attractor" directly; as written the proposition speaks only of caps inside the
+basin.
+
+** P3. Plate 3, left: say that the drawn values are for visibility
+$\alpha=0.9$, $\beta=-0.6$ are not eigenvalues of a matrix of norm one (they are
+those of $n=5$, $k=2$ scaled by about $1.64$). Add "scaled for visibility".
+
+** P4. Plate 1, left: the strong ties are drawn with constant width
+$|x|$ and $|y|$ shrink until $z$ crosses zero and grow after. Either vary the
+widths or leave as a schematic.
+
+** P5. Small manuscript items
+- Equation =eq:pq= is numbered but never referenced. Labels =cor:even=,
+  =prop:four=, =sec:consequences=, =sec:four=, =sec:jammed= are unreferenced.
+- "If all three are equal" (Section 1): "equal in magnitude", and $X=0$ has no
+  direction.
+- The Dynnikov–Veselov paragraph stands alone between the proof and the
+  neutral-directions paragraph; it would sit more naturally where the shape of
+  the equilibria is recalled.
+- Figure 1: the label $-y$ touches the heavy curve; the label ${+}{-}{-}$ sits
+  under an arrowhead. Both legible.
+- README: "alters the potential at second order by" could read "by a positive
+  multiple of".

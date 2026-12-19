@@ -1,0 +1,208 @@
+#+title: C1850 • Literature context for readers
+#+date: 2026-12-18
+
+Model: claude-opus-5-5 (Opus 5.5), as stated by this sub-agent's system prompt. The dispatching
+session attaches the run ID. No part was delegated.
+
+Paper: =papers/structural-balance-almost-every-start/main.tex=, read in full and not edited. The
+priority audit is [[file:literature-close.org][literature-close.org]]. This note makes no absence claim.
+
+* 1. Summary
+- Seven new bibliography entries are proposed: Heider, Harary, Altafini, McRae–Boumal, Mixon et al.,
+  Facchetti et al., Estrada–Benzi. Three optional ones are in section 5.
+- None of the sources below was read at full text. Each was opened at the passage used.
+- The closest landscape theorem is the Benedetto–Fickus theorem in the form of Mixon et al.
+  (item 3 below). The closest use of the same convergence argument is McRae and Boumal.
+- No Hebbian or Oja source is close enough to cite.
+
+* 2. Sources
+"Cache" is the shared literature cache; the prefix is of the SHA-256. Bibliographic data are from
+Crossref, or from arXiv where stated.
+
+** 2.1 Proposed for the paper
+| key  | depth   | version and access                                                                     | passage relied on                                    |
+|------+---------+----------------------------------------------------------------------------------------+------------------------------------------------------|
+| Hei  | partial | 1946 article, transcription at psychclassics.yorku.ca, 81f3ed23, HTML so not cached    | hypothesis, pp. 107–110 of the original              |
+| Har  | partial | published PDF (Internet Archive copy of Project Euclid), cache, a0d0a61d, scan, no OCR | Theorems 1, 2, 3 and proofs, page images pp. 143–145 |
+| Alt  | partial | author's 12-page version, Sept 2012 (Internet Archive), cache, 9c1414ce                | abstract, Def 2, Lemma 1, Thm 1 with proof           |
+| MB   | partial | arXiv 2307.02941v2, cache, 8b59d3ef                                                    | abstract, Thm 1, Cor 1 and the argument after it     |
+| MNSV | partial | arXiv 2112.02916v1, cache, 73b62f0c                                                    | introduction, Thm 1, Prop 4, Cor 1                   |
+| FIA  | partial | publisher text at PMC3248482, read through a page-fetching tool; PDF not obtained      | abstract, data, null-model comparison                |
+| EB   | partial | arXiv 1406.2132v1, cache, e203bad3                                                     | abstract, introduction, section on online networks   |
+
+The journal versions of Alt, MB, MNSV and EB were not read. Numbering must be tied to the versions
+above. EB's journal title differs from its arXiv title.
+
+Exact statements:
+- *Hei.* "In the case of three entities, a balanced state exists if all three relations are positive
+  in all respects, or if two are negative and one positive." The third entity may be an impersonal
+  object. Of three negative relations Heider says only that they do not seem "to constitute a good
+  psychological balance, since it is too indetermined".
+- *Har, Theorem 1.* "A complete s-graph G is balanced if and only if its point set E is partitioned
+  into two disjoint subsets E₁ and E₂, one of which may be empty, such that all lines between points
+  of the same subset are positive and all lines between points of the two different subsets are
+  negative." Balance there means that every cycle is positive. The proof of necessity uses only
+  3-cycles (checked on the page images), so it covers the paper's definition by triads. Theorem 3
+  extends the statement to incomplete graphs.
+- *Alt, Theorem 1.* "Consider a connected signed graph G(A). The system (4) admits a bipartite
+  consensus solution if and only if G(A) is structurally balanced." The limit is (1/n)(1ᵀDx(0))D1,
+  where D is the diagonal sign matrix of the factions. "If instead G(A) is structurally unbalanced
+  then lim x(t) = 0 ∀ x(0)." The system is ẋ = −Lx with constant symmetric weights. The limit is
+  nonzero only when 1ᵀDx(0) ≠ 0, hence "almost every start" in the draft.
+- *MB, Theorem 1.* For a connected graph and exact measurements, "if p ≥ r + 2, any second-order
+  critical point Y of (4) satisfies YYᵀ = ZZᵀ". Corollary 1: the Kuramoto network on St(r,p)
+  synchronizes for p ≥ r + 2. The text after it uses analyticity for pointwise convergence and a null
+  set of starts for strict saddles, which is the argument of the paper's Section 4.
+- *MNSV, Theorem 1.* "The second-order critical points of the frame potential FP : S(d,n) → R are
+  precisely the global minimizers of the frame potential", namely the unit norm tight frames when
+  n ≥ d. The original theorem is Benedetto and Fickus, seen through this paper only.
+- *FIA.* "the chance that a null model has the level of balance of the true networks is essentially
+  equal to zero". Networks: Epinions, Slashdot, WikiElections, edges "always considered as
+  undirected". Null model: independent random signs with the observed proportion of negatives.
+- *EB.* "many signed social networks—in particular very large directed online social networks—are in
+  general very poorly balanced". The same three networks are "highly unbalanced" in their undirected
+  versions too. They are still "more balanced than expected from a random allocation of the edge
+  signs". The measure counts all signed cycles and gives more weight to short ones.
+
+** 2.2 Read and not proposed, or optional
+| source                                 | depth                  | version and access                  | what it shows                                                       |
+|----------------------------------------+------------------------+-------------------------------------+---------------------------------------------------------------------|
+| Cartwright, Harary 1956                | partial                | published PDF, cache, 39f4d811      | "Structure theorem", p. 286; proofs referred to Harary; pp. 286–289 |
+| Proskurnikov, Matveev, Cao 2016        | partial                | arXiv 1508.05034v1, cache, fe4bacd4 | Section III, Thms 1, 2, Lemma 4, Remark 1                           |
+| Shi, Altafini, Baras 2019              | partial                | arXiv 1706.03362, cache, 02f81a99   | Defs 2, 3, Section 2.1, Thm 1; credits Altafini                     |
+| Gallo, Garlaschelli, Squartini 2024    | partial                | arXiv 2404.15914v2, cache, acb12395 | abstract, introduction, Table I, conclusions                        |
+| Boumal 2016                            | partial                | arXiv 1601.06114, cache, 81b5109a   | Thm 4: low noise, second-order critical points are global           |
+| Bandeira, Boumal, Voroninski 2016      | partial                | arXiv 1602.04426v2, cache, 217cce09 | Thm 4: Z₂ synchronization at rank two, with high probability        |
+| Ge, Huang, Jin, Yuan 2015              | partial                | arXiv 1503.02101, cache, 2d5f263e   | Def 4, Thm 11: a tensor-decomposition objective is strict saddle    |
+| Sun, Qu, Wright 2015                   | partial                | arXiv 1510.06096, cache, c16a8773   | introduction: survey of problems with only strict saddles           |
+| Dynnikov, Veselov 1995 (already cited) | partial                | arXiv dg-ga/9506004v2, cache        | Section 3: Props 3.1, 3.2, Lemma 3.1                                |
+| Tsuzuki, Ohki 2025                     | partial                | arXiv 2510.00801v2, cache, 12e24520 | introduction: form of the Oja flow and earlier results              |
+| Yan, Helmke, Moore 1994                | abstract/metadata only | search summaries of catalogue pages | almost-global convergence of Oja's flow                             |
+| Leskovec et al., on signed triads      | secondary only         | Estrada–Benzi (partial)             | directed triads do not follow Heider's theory                       |
+| Davis, weak balance                    | secondary only         | Gallo et al.; Shi et al. (partial)  | more than two factions when all-negative triads are allowed         |
+| Benedetto, Fickus 2003                 | secondary only         | Mixon et al. (partial)              | original form of the theorem; year not checked                      |
+
+* 3. Answers to the five questions
+1. *Origins.* Cite Heider for the triads and Harary for the theorem. Harary 1953 is the better
+   source than Cartwright and Harary, since the 1956 paper refers its proofs to Harary. It also states
+   the complete case separately.
+2. *Fixed signs.* Altafini is enough. The contrast: there the weights are data, the state is one
+   opinion per individual, and balance is a hypothesis about the network. Here the weights are the
+   state and balance is the outcome. "Fixed against evolving" alone would be inaccurate as a
+   description of the field: Proskurnikov et al. allow the weights to vary in time, but as given
+   functions A(t) that do not depend on the opinions. Their Remark 1 joins the two subjects: their
+   Lemma 4 still applies when the camps exist only from some time on, as for networks "that evolve in
+   order to achieve the structural balance in finite time", with Marvel et al. and Antal et al. cited.
+3. *Landscapes.*
+   - *Closest in form: Mixon et al., Theorem 1.* Auditor's inference: for a connected equilibrium
+     with k positive eigenvalues, (n/k)P is the Gram matrix of a connected unit-norm tight frame of n
+     vectors in R^k. Differences:
+     - They fix the dimension d, so the Gram matrix G is positive semidefinite with unit diagonal and
+       rank at most d, and they minimize tr G². The paper fixes the Frobenius norm, deletes the
+       diagonal, puts no bound on rank, and maximizes tr F(Z).
+     - With d = k the tight frames are the global minimizers there. Here they are equilibria for every
+       k, and only k = 1 is a sink.
+     - They prove that second-order critical points are global. They do not count unstable
+       directions or treat a flow in this theorem.
+   - *Same function: Dynnikov and Veselov, Proposition 3.1*, already cited. Without the zero-diagonal
+     constraint all projections occur. They state no index for this function. Auditor's check:
+     with the diagonal free, A, B and M are independent, so \eqref{eq:split} gives the same unstable
+     and stable counts, and k(n−k) neutral directions in place of (k−1)(n−k−1). The zero diagonal
+     removes n−1 neutral directions and nothing else. Lemma 3 is what makes this true.
+   - *Same argument: McRae and Boumal.* Their objective is quadratic on a product of Stiefel manifolds,
+     and the exact data single out one solution up to rotation. The paper's potential has 2^{n−1}
+     maxima and no planted solution.
+   - Phase and Z₂ synchronization with noise (Boumal; Bandeira et al.) and tensor decomposition
+     (Ge et al.) give the same kind of conclusion but share no equilibria with this problem.
+4. *Hebbian and Oja flows.* The link is loose and should be omitted. Oja's flow is
+   U̇ = (I − UUᵀ)AU with A a given matrix, and for symmetric A it is a gradient flow of a quadratic
+   function. In the paper the state multiplies itself, the potential is cubic, and the diagonal is
+   deleted. Only the normalizing term is alike. Two searches for a Hebbian flow with Ẇ = W² returned
+   no close source. That is a search of two queries and supports no claim of absence.
+5. *Evidence.* Facchetti et al. and Estrada and Benzi use the same three networks and disagree
+   because they measure differently. Both find more balance than under random signs, and the draft
+   says so. Gallo et al. is the best later source: under the strict criterion "none of them turns out
+   to satisfy the traditional balance theory", and they argue for a test that allows noise.
+
+Not on the list, and worth having: the frame-potential theorem (item 3), because the paper already
+uses the language of tight frames, and it tells the reader how the equilibria with k ≥ 2 are known
+elsewhere.
+
+* 4. Draft paragraph
+Eight sentences. The order is that of the paper.
+#+begin_src latex
+Heider \cite{Hei} called a triad balanced when all three relations are positive, or when one is positive and two are negative. Harary \cite[Theorem~1]{Har} proved that a complete signed graph is balanced exactly when it consists of at most two factions, friendly inside and hostile to each other. In much of the control literature the signed network is given and the opinions evolve: for a connected network with constant symmetric weights, Altafini \cite[Theorem~1]{Alt} showed that linear opinion dynamics lead almost every start to opinions of equal nonzero magnitude, with opposite signs in the two factions, if the network is balanced, and every start to zero if it is not. There balance is a hypothesis on the network, whereas here the network is the state and balance is the outcome. Whether measured networks are balanced depends on the measure: for the same three online networks, Facchetti, Iacono and Altafini \cite{FIA} found them extremely balanced and Estrada and Benzi \cite{EB} found them poorly balanced, though both found more balance than under random signs. McRae and Boumal \cite[Corollary~1]{MB} used unstable critical points in the same way for oscillators on a connected graph whose states are $r\times p$ matrices with orthonormal rows: if $p\ge r+2$, almost every start synchronizes. If $Z$ is a connected equilibrium with $k$ positive eigenvalues, then $(n/k)P$ is the Gram matrix of a tight frame of $n$ unit vectors in $\R^k$. For fixed $k$ these frames are the global minimizers of the frame potential, the sum of the squared inner products, and it has no other second-order critical points \cite[Theorem~1]{MNSV}; here frames with different $k$ are equilibria of one flow, and only those with $k=1$ are stable.
+#+end_src
+
+** Placement
+| sentence | place                                                                                                                      |
+|----------+----------------------------------------------------------------------------------------------------------------------------|
+| 1, 2     | Section 1, first paragraph. Put 1 after the definition of balanced. Let 2 replace the sentence citing CFPB, Definition 2.3 |
+| 3, 4     | "Earlier work", at the end, as a new short paragraph                                                                       |
+| 5        | directly after 4, as the last sentence of that paragraph                                                                   |
+| 6        | Section 4, after the paragraph that quotes Freeman's theorem, or Section 1 after the sentence citing Lee et al.            |
+| 7, 8     | Section 2, after the sentence "Their letters are the other way round, with k vectors in dimension n."                      |
+
+Notes for the editor:
+- Sentence 2 uses Harary's definition, in which every cycle is positive. If it replaces the CFPB
+  citation, add "His proof uses only the triads." That is true of the direction needed.
+- Sentence 5 has a shorter substitute that needs no new entry. The abstract of Vaccario et al. says that
+  "the evidence is strongest for local triadic stability and weakest for system-wide balance":
+  "In a recent review, Vaccario et al.\ \cite{V26} find the evidence strongest for single triads and
+  weakest for balance of whole networks."
+- Sentences 7 and 8 need $P$, so they cannot go into Section 1.
+- If only four sentences can be afforded, keep 1 to 4.
+
+** Entries
+In alphabetical place, in the paper's format.
+#+begin_src latex
+\bibitem{Alt} C. Altafini, Consensus problems on networks with antagonistic interactions,
+\emph{IEEE Trans. Automat. Control} 58 (2013), \href{https://doi.org/10.1109/TAC.2012.2224251}{935--946}.
+\bibitem{EB} E. Estrada and M. Benzi, Walk-based measure of balance in signed networks: Detecting lack of balance in social networks,
+\emph{Phys. Rev. E} 90 (2014), \href{https://doi.org/10.1103/PhysRevE.90.042802}{042802}.
+Preprint: Are social networks really balanced?, \href{https://arxiv.org/abs/1406.2132v1}{arXiv:1406.2132v1}.
+\bibitem{FIA} G. Facchetti, G. Iacono and C. Altafini, Computing global structural balance in large-scale signed social networks,
+\emph{Proc. Natl. Acad. Sci. USA} 108 (2011), \href{https://doi.org/10.1073/pnas.1109521108}{20953--20958}.
+\bibitem{Har} F. Harary, On the notion of balance of a signed graph,
+\emph{Michigan Math. J.} 2 (1953), \href{https://doi.org/10.1307/mmj/1028989917}{143--146}.
+\bibitem{Hei} F. Heider, Attitudes and cognitive organization,
+\emph{J. Psychol.} 21 (1946), \href{https://doi.org/10.1080/00223980.1946.9917275}{107--112}.
+\bibitem{MB} A. D. McRae and N. Boumal, Benign landscapes of low-dimensional relaxations for orthogonal synchronization on general graphs,
+\emph{SIAM J. Optim.} 34 (2024), \href{https://doi.org/10.1137/23M1584642}{1427--1454}.
+Numbering follows \href{https://arxiv.org/abs/2307.02941v2}{arXiv:2307.02941v2}.
+\bibitem{MNSV} D. G. Mixon, T. Needham, C. Shonkwiler and S. Villar, Three proofs of the Benedetto--Fickus theorem,
+in \emph{Sampling, Approximation, and Signal Analysis}, Birkh\"auser, Cham (2023), \href{https://doi.org/10.1007/978-3-031-41130-4_14}{371--391}.
+Numbering follows \href{https://arxiv.org/abs/2112.02916v1}{arXiv:2112.02916v1}.
+#+end_src
+- The theorem number in Alt is that of the author's version. Check it in the typeset article, or drop
+  the number from the citation.
+- Crossref dates Harary's paper 1953. The first page reads "Received by the editors August 6, 1954", and
+  Cartwright and Harary cite it as 1953–54. The entry follows Crossref.
+- The book title for MNSV is from the arXiv journal reference. Crossref gives the series name.
+
+* 5. Recommended omissions
+1. *Hebbian and Oja flows.* The resemblance is only in the normalizing term (section 3, item 4).
+2. *Z₂ and phase synchronization, tensor decomposition, strict-saddle surveys.* They share the method
+   but not the equilibria. The paper cites Lee et al. for the method already. One example, MB, is enough.
+3. *Cartwright and Harary 1956.* The theorem is proved in Harary. Cite both only if the social reading
+   is wanted: "the group is necessarily decomposed into two subgroups (cliques)".
+4. *Proskurnikov, Matveev and Cao; Shi, Altafini and Baras.* One source settles the contrast. The survey
+   is the one to add if control readers want more: /SIAM Rev./ 61 (2019), 229–257,
+   10.1137/17M1134172.
+5. *Gallo et al. 2024.* /Phys. Rev. Research/ 6 (2024), L042065. Optional. Vaccario et al., already
+   cited, reviews the measurement literature.
+6. *Davis's weak balance.* Balance in this paper excludes the all-negative triad, so more than two
+   factions cannot arise.
+7. *The sentence on evidence (5), if space is short.* The theorem does not depend on it.
+
+* 6. Could not be opened
+- Facchetti et al., PDF: PMC, PNAS, SISSA and the Internet Archive gave no PDF. The publisher text
+  was opened only as a web page through a tool that returns extracts. Check the quotation against the PDF before use.
+- Yan, Helmke and Moore 1994: no open copy found. Not proposed.
+- Not attempted, and not cited: Heider 1958, Davis, Leskovec et al., Benedetto and Fickus 2003.
+- Typeset journal versions of Alt, MB, MNSV and EB: not attempted.
+
+* 7. Caching
+Added: 10.1109/TAC.2012.2224251, 10.1037/h0046049, 10.1307/mmj/1028989917, arXiv 1508.05034,
+1706.03362, 1406.2132, 2307.02941, 1601.06114, 1602.04426, 1503.02101, 1510.06096, 2404.15914 and
+2510.00801. Already there: 2112.02916 and dg-ga/9506004.
