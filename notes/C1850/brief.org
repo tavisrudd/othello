@@ -15,7 +15,8 @@ draft. Tavis has not approved the audience, claims, scope or title below.
 1. *Audience.* Recommended: control and network-systems readers first, in the class of
    IEEE Transactions on Automatic Control, its Letters, and Systems & Control Letters.
    Physics readers of social balance second. Section 3 gives the reasons.
-2. *Title.* The draft uses the first option in section 7.
+2. *Title and abstract.* The draft keeps the first title in section 7. The abstract now
+   gives convexity as the reason. Section 7 lists titles that lead with convexity.
 3. *Alias.* As above, or a shorter one.
 4. *Whether to write to the conjecture's authors* before or at release. Nothing has
    been sent.
@@ -26,11 +27,22 @@ draft. Tavis has not approved the audience, claims, scope or title below.
    counterexample. The published supplement has not been opened, so the correction may
    apply to the preprint only. Choose: tell the authors first, say it in the paper, or
    leave it as it stands.
-6. *One sentence against a published hypothesis.* Section 4 of the draft says that the
-   2^{1−n} hypothesis recorded in the 2026 review fails for the capped model at n = 9.
-   This follows in one line from Kułakowski's published example. Keep or cut.
+6. *One paragraph against a published hypothesis.* Section 7 of the draft says that the
+   value 2^{1−n} fails for the capped model at n = 9 and every n ≥ 11, for starts uniform
+   on the full cube. It follows from published jammed states and switching. The cold
+   referee's runs put the shortfall at n = 9 near 6 in 10 000. Keep or cut.
 7. *Search gap.* Google Scholar and MathSciNet were not searched. Someone with access
-   should check both before release. The draft says "to our knowledge" once.
+   should check both before release. The draft says "to our knowledge" once, for the main
+   theorem only. Convexity, four individuals and basin shape have had one or two web
+   searches each, so the draft claims no novelty for them.
+8. *Cited but not opened.* Freeman 2013, Łojasiewicz 1984 and Krawczyk et al. 2017 are now
+   in the bibliography at the referee's request. Please open them before release, since
+   the disclosure says the cited sources were checked. Otherwise remove them.
+9. *Scope.* The draft now also has convexity, basin shape and four individuals. Approve
+   this wider scope, or move one of them to another paper.
+10. *Candidates for separate cards:* Hebbian plasticity without self-connections, the
+    karate club, eigenvector tracking for large groups, incomplete networks, three-body
+    ties, and Hermitian or gauge versions. All are left out of the draft. No card opened.
 
 * 2. Mathematical identity
 - Object: X' = X² with the diagonal deleted, X symmetric, n ≥ 3.
@@ -53,11 +65,11 @@ draft. Tavis has not approved the audience, claims, scope or title below.
 - Example: three individuals, with Figure 1.
 - What to remember: deleting self-appraisals makes balance generic at every n, and
   makes all final magnitudes equal.
-- Supporting results: the count table =thm:landscape=, and equal probability
-  =cor:equal=.
+- Supporting results: the counts =thm:landscape=, convexity =thm:convex=, equal
+  probability =cor:equal=, basin shape =prop:basins=, four individuals =prop:four=.
 - Exclusions: asymmetric appraisals (Conjecture 1(i) is untouched), incomplete graphs,
-  global rates, and the rule for which factions form. The draft lists the first and the
-  last as open questions.
+  rates, the inscribed radius of a basin (upper bound only), and the rule for which
+  factions form when n ≥ 5.
 
 * 3. Readers
 *Primary: control and network systems.* The conjecture was posed in their journal. They
@@ -65,11 +77,11 @@ know gradient flows, Łojasiewicz convergence and almost global convergence. The
 know that unstable equilibria in a continuum can attract a set of positive measure, so
 the proof must say why that does not happen here.
 - They need: the exact model and normalization of the source, the conjecture located by
-  number, the hypotheses of the saddle theorem checked, and local rates.
+  number, and the hypotheses of the saddle theorem checked. Local rates were cut for length.
 - Terms used: appraisal, pure-influence model, dissonance function, unstable direction.
   "Morse index" does not appear. "Equal-norm tight frame" appears once, as a gloss.
 *Adjacent: physics of social balance* (Kułakowski, Strogatz). They need one bridge: what
-becomes of jammed states when ties are real numbers. Section 4 of the draft does this.
+becomes of jammed states when ties are real numbers. Section 7 of the draft does this.
 
 Why not physics first: the theorem answers a question stated in control terms, and the
 proof is a convergence proof. A physics letter would lead with jammed states, which are
@@ -89,16 +101,24 @@ All passages below were opened on 2026-12-18.
 | Traag, Van Dooren, De Leenheer 2013         | introduction and the paragraphs around Eq. (6)        | contrast models by their right-hand sides in one sentence each                                   |
 
 * 5. Placement and cuts
-| item                                        | place                    | reason                                                                |
-|---------------------------------------------+--------------------------+-----------------------------------------------------------------------|
-| almost-sure balance                         | Section 1, Theorem 1     | headline                                                              |
-| three individuals                           | Section 1, Figure 1      | the whole picture in one screen                                       |
-| count table, growth directions, local rates | Section 2                | mechanism, and the part of lasting use                                |
-| neutral directions = frame manifold         | Section 2, one paragraph | explains every zero eigenvalue; uses Dykema and Strawn Theorem 4.6(i) |
-| equal probability                           | Section 3, corollary     | short, and covers the source's own simulations                        |
-| conference-matrix jammed state              | Section 4                | kept: the best example of the table, and the bridge to physics        |
-| capped ties                                 | Section 4, one paragraph | kept: shows that normalization matters; credited to Kułakowski        |
-| model with self-appraisals                  | Section 1, one paragraph | kept as related work only                                             |
+| item                                | place                    | reason                                                                |
+|-------------------------------------+--------------------------+-----------------------------------------------------------------------|
+| almost-sure balance                 | Section 1, Theorem 1     | headline                                                              |
+| three individuals                   | Section 1, Figure 1      | the whole picture in one screen                                       |
+| counts and unstable directions      | Section 2                | mechanism, and the part of lasting use                                |
+| neutral directions = frame manifold | Section 2, one paragraph | explains every zero eigenvalue; uses Dykema and Strawn Theorem 4.6(i) |
+| strictly convex functions           | Section 3, Theorem 4     | the reason; placed after the square so the conjecture's model leads   |
+| equal probability                   | Section 5, corollary     | short, and covers the source's own simulations                        |
+| shape of the basins                 | Section 5, Proposition 6 | exact volumes make the comparison with Kuramoto rings precise         |
+| four individuals                    | Section 6, Proposition 7 | a full answer in the first case beyond the triad                      |
+| conference-matrix jammed state      | Section 7                | kept: the best example of the counts, and the bridge to physics       |
+| capped ties                         | Section 7, one paragraph | kept as a marked boundary remark                                      |
+| model with self-appraisals          | Section 1, one paragraph | kept as related work only                                             |
+
+Cut in this round to stay at nine pages: the local rates at balanced states with their
+proof; the closing section of open questions, whose points moved to Sections 1, 5 and 6;
+the display of the capped equation; preprint numbers where no preprint numbering is used;
+bibliography set smaller; Figure 1 reduced.
 
 Cut from the C1848 material:
 - the erratum to arXiv:1010.1814 (decision 5);
@@ -123,7 +143,11 @@ Conjecture 1(i) is not addressed; every credit in section 6.
 | every trajectory converges to one equilibrium | Łojasiewicz; applied by Cisneros-Velarde et al.                 | their Theorem 5.2(i); Markdahl et al. Prop. 19 |
 | surjectivity lemma                            | Dykema and Strawn                                               | Lemma 4.2                                      |
 | manifold of connected frames                  | Dykema and Strawn                                               | Theorem 4.6(i)                                 |
-| counts, local rates                           | this note                                                       | C1848 2.2(b), (c)                              |
+| counts                                        | this note                                                       | C1848 2.2(b), (c)                              |
+| convex version and the cubic counterexample   | this note                                                       | connections.org 2.1, corrected (section 8)     |
+| basin shape in Kuramoto rings                 | Zhang and Strogatz; proofs by Groisman                          | abstract, first pages; main theorem (i) to (v) |
+| cap bound and near-orthogonality              | this note                                                       | basins.org section 1                           |
+| four individuals as two triads                | this note                                                       | connections.org 1.2                            |
 | unstable direction at each unbalanced state   | this note; partial result in the source                         | their Lemma 5.4 covers potential at most 0     |
 | null set of starts reaching unstable points   | Lee et al.                                                      | arXiv:1710.07406v1, Theorem 2                  |
 | unstable continua can attract                 | Freeman, cited through Markdahl et al.                          | their Section IV and Proposition 18            |
@@ -134,8 +158,10 @@ Conjecture 1(i) is not addressed; every credit in section 6.
 | X' = XXᵀ balances generically                 | Traag et al.                                                    | abstract, paragraph after Eq. (6)              |
 | zero-energy jammed states                     | Marvel et al. 2009                                              | Paley construction                             |
 | those states are saddles here                 | this note                                                       | from the count table                           |
-| three cliques of three stay put when capped   | Kułakowski 2025                                                 | Sections 1, 3, 6; Eq. (2)                      |
-| 2^{1−n} hypothesis for the capped model       | Vaccario et al. 2026                                            | Section 4.2.3                                  |
+| the cap                                       | Kułakowski, Gawroński, Gronek 2005                              | Eqs. (5), (6)                                  |
+| "jammed"; three cliques; n = 9 and n ≥ 11     | Antal, Krapivsky, Redner 2005                                   | structure of jammed configurations, Fig. 7     |
+| jammed states stay put when capped            | Kułakowski 2025                                                 | Section 3                                      |
+| value 2^{1−n}, larger groups hypothesized     | Krawczyk et al. 2017 (abstract only); Vaccario et al. 2026      | abstract; Section 4.2.3                        |
 
 ** Novelty ledger row
 This row is the only home of the claim. The draft quotes it once.
@@ -144,24 +170,41 @@ This row is the only home of the claim. The draft quotes it once.
   9, Semantic Scholar 13. All titles were screened. zbMATH was queried.
 - Not covered: Google Scholar, MathSciNet. The counts look low, so an indexing gap is
   possible.
-- The draft makes no novelty claim for the counts or for equal probability.
+- The draft makes no novelty claim for anything else.
 
 * 7. Titles
 1. Almost Every Symmetric Start Reaches Structural Balance (used)
 2. Structural Balance Without Self-Appraisals
 3. The Pure-Influence Model Balances from Almost Every Symmetric Start
 4. Unbalanced Networks Are Unstable: Convergence of the Pure-Influence Model
+5. Convexity and Structural Balance: Almost Every Symmetric Start Becomes Balanced
+6. Why Symmetric Influence Networks Become Balanced
+Recommendation: keep the first. It states the theorem the readers asked for. Convexity
+is the reason, and the abstract says so.
+Alternative abstract opening, if Tavis prefers the reason first: "Let a symmetric
+network of appraisals follow the gradient of a strictly convex spectral function, with
+self-appraisals deleted and the total strength fixed. We prove that almost every start
+reaches structural balance. For the square this proves the symmetric case of a
+conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo."
 
 * 8. Evidence and sources
 Every mathematical claim in the draft has a hand proof or a citation. No computation is
 used as evidence.
 - The refereed proof covers Theorems 1 and 2, the corollary and the six-node counts.
-- Not in the refereed text: the factored forms of the counts, the reading of the neutral
-  directions as the frame manifold, and the exact exceptional set at n = 3. The referee
-  raised the second as a likely identity. It is now checked against Dykema and Strawn
-  Theorem 4.6(i). These three need the next reviewer's eye.
-- Floating-point check, 2026-12-18, not archived: counts and λ matched for every k at
-  3 ≤ n ≤ 7, from a finite-difference Jacobian. Six triad starts behaved as stated.
+- The cold referee also passed the factored counts, the neutral directions and the
+  exceptional set at n = 3.
+- New and not yet refereed as written: =thm:convex= with the cubic counterexample,
+  =prop:basins=, =prop:four=, and the capped claim for every n ≥ 11.
+- One statement in connections.org 2.1 is false as worded. It says the equilibria for a
+  convex φ are the same matrices as for t². That holds for connected equilibria only.
+  Disconnected ones need equal chord slopes φ[α, β] on all blocks, which depends on φ.
+  Example at n = 4: two separate ties of unequal strength are an equilibrium for t², not
+  for e^t. The theorem survives, since it needs only an unstable direction there.
+- The cubic counterexample is proved for n ≥ 4. At n = 3 the second variation at a
+  balanced state vanishes, so the argument says nothing.
+- Floating-point checks, 2026-12-18, not archived: counts and λ for every k at 3 ≤ n ≤ 7;
+  counts for t⁴ and e^t at 4 ≤ n ≤ 6; both sinks for t³ at n = 4, 5, 6; the rule for four
+  individuals in 300 of 300 Gaussian starts.
 
 Lemma 5.4 of the source, for information. Its proof uses a trace over all zero-diagonal
 matrices. At potential 0 that trace is 0, and a positive eigenvalue might lie outside
@@ -182,16 +225,23 @@ None was read cover to cover. All are =partial= at the passages in sections 4 an
 | Kułakowski et al. 2005  | arXiv v1                                                |
 | Traag et al. 2013       | arXiv v2                                                |
 | Markdahl et al. 2018    | arXiv v4                                                |
-Journal data for the others came from Crossref. The last four PDFs are not in the shared
-cache.
+| Antal et al. 2005       | arXiv cond-mat/0506476                                  |
+| Zhang and Strogatz 2021 | arXiv v3; abstract and first three pages                |
+| Groisman 2026           | arXiv v2; abstract and informal main theorem            |
+Journal data for the others came from Crossref, for Łojasiewicz from zbMATH. I added none
+of these PDFs to the shared cache.
 
 ** Not opened
 - Final typeset versions of both TAC papers, the PNAS paper and its supplement, the PRL
   paper, the PLoS ONE paper and the 2005 journal paper. Each was read as a preprint or
   accepted manuscript.
-- Łojasiewicz's original and Freeman (ACC 2013). Neither is in the bibliography. The
-  draft names Łojasiewicz and cites two papers that state the theorem. Freeman's point
-  is cited to Markdahl et al.
+- Łojasiewicz 1984: no copy found. Its theorem was read in Markdahl et al., Prop. 19.
+- Freeman 2013: abstract only. Its theorem was read in Markdahl et al., Prop. 18.
+- Krawczyk et al. 2017: abstract only, and the review's account. The abstract claims equal
+  probability for the continuous model at n = 3 only.
+- Lee et al., journal version: title, volume and pages confirmed by Crossref. The text
+  was not reachable, so the theorem number is that of the preprint, as the draft says.
+- The Daleckii–Krein formula is standard and carries no citation in the draft.
 - Absil, Mahony and Andrews (2005): download failed, not cited.
 
 * 9. Checklist record
@@ -202,7 +252,59 @@ Draft stage, 2026-12-18. From =notes/editorial/checklist.md=.
 - [X] Calibration against five papers (section 4).
 - [X] Results assigned; cuts and protected passages named (section 5).
 - [ ] Tavis's approval of the charter. PENDING.
-- [ ] Frozen review revision, fresh cold read, second pass against this brief. Not started.
+- [X] Cold read of the first draft: [[file:cold-referee.org][report]], accept after minor revision. Answered below.
+- [ ] Review of the new Sections 3, 5 and 6, and a fresh cold read of the whole. Not started.
+- [ ] Second pass against this brief. Not started.
 - [ ] Style-guide item-by-item check for a first release. Not started.
 - [ ] Export checks. Not applicable before approval.
 Visual companion: none planned.
+
+* 10. Disposition of the cold referee's comments
+E = exposition list, X = suggested cuts, M = major, m = minor.
+| comment              | disposition      | what was done, or why not                                                                                                      |
+|----------------------+------------------+--------------------------------------------------------------------------------------------------------------------------------|
+| E1, E2               | none needed      | praise                                                                                                                         |
+| E3 frames            | accepted         | one plain sentence before Lemma 3; frames defined after it                                                                     |
+| E3 Sylvester         | accepted         | pull-back under a surjection made explicit                                                                                     |
+| E3 rescaled time     | accepted         | τ introduced before equation (3)                                                                                               |
+| E3 time-one map      | accepted         | reason given; Freeman's continuous form cited                                                                                  |
+| E3 parts used        | accepted         | stated after Theorem 2                                                                                                         |
+| E4                   | accepted         | capped paragraph headed as a boundary                                                                                          |
+| E5 notation          | accepted         | switching matrix is E; J removed                                                                                               |
+| E6 section titles    | accepted         | all titles are now statements or topics                                                                                        |
+| X1 equal volumes     | declined         | needed to open the new basin section                                                                                           |
+| X2 review hypothesis | declined in part | kept in one sentence, as the primary source could not be opened                                                                |
+| X3 J                 | accepted         | removed                                                                                                                        |
+| X4 part (i) repeated | accepted         | closing section cut; now in the abstract and Section 1                                                                         |
+| M1                   | accepted in part | law, symmetry and scope stated; size of the effect left out, see decision 6, since a number would need an archived computation |
+| M2                   | accepted         | reworded to the source's statement                                                                                             |
+| M3                   | accepted         | cap, jammed states, n ≥ 11 and 2^{1−n} credited to their sources                                                               |
+| M4                   | accepted         | journal version, Freeman and non-isolated points added                                                                         |
+| M5                   | open             | audit gaps remain; decision 7                                                                                                  |
+| m1                   | accepted         | abstract speaks of ratios                                                                                                      |
+| m2                   | accepted         | zero counts as unbalanced                                                                                                      |
+| m3                   | accepted         | change of time announced                                                                                                       |
+| m4                   | accepted         | blow-up and zero crossing explained                                                                                            |
+| m5                   | accepted         | both failing cases described                                                                                                   |
+| m6                   | accepted         | sinks and saddles labelled; caption extended                                                                                   |
+| m7                   | accepted         | law named                                                                                                                      |
+| m8                   | accepted         | both reasons given                                                                                                             |
+| m9                   | accepted         | strict increase off equilibria                                                                                                 |
+| m10                  | accepted         | every k occurs, cited                                                                                                          |
+| m11                  | accepted         | labelled triple replaces the table                                                                                             |
+| m12                  | accepted         | "agrees with"                                                                                                                  |
+| m13                  | accepted         | letters and generality noted                                                                                                   |
+| m14                  | accepted         | kernel written as H = M + Mᵀ                                                                                                   |
+| m15                  | accepted         | α and β displayed                                                                                                              |
+| m16                  | accepted in part | nonzero block justified; exact top rate left out, as nothing uses it                                                           |
+| m17                  | accepted         | matrices, same k, normal hyperbolicity, further n = 4 equilibria                                                               |
+| m18                  | accepted         | cited, not opened                                                                                                              |
+| m19                  | accepted         | zero start, null cone and uniqueness stated                                                                                    |
+| m20                  | accepted         | Lebesgue measure; single switchings generate all                                                                               |
+| m21                  | accepted in part | their hypothesis stated; explicit comparison cut for length                                                                    |
+| m22                  | accepted         | Antal et al. cited; "every pair"                                                                                               |
+| m23                  | accepted in part | conference matrix named; equiangular frames left out as unused                                                                 |
+| m24                  | accepted         | the two senses separated                                                                                                       |
+| m25                  | accepted         | "if it starts there"                                                                                                           |
+| m26                  | superseded       | sentence removed; the triad rule states its hypothesis                                                                         |
+| m27                  | accepted         | numbering note, journal version and primary source added                                                                       |

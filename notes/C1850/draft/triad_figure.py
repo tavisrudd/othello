@@ -49,7 +49,7 @@ def orbit(p, stop=0.12, dt=0.01):
     return out[::4] + [out[-1]]
 
 
-lines = [r"\begin{tikzpicture}[scale=1.62,line join=round]",
+lines = [r"\begin{tikzpicture}[scale=1.22,line join=round]",
          rf"\clip (0,0) circle ({R});",
          rf"\fill[black!13] (0,0) circle ({R});"]
 # Octants with positive product are balanced; leave them white.
@@ -91,11 +91,18 @@ for p in starts:
 for s in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]:
     x, y = proj(np.array(s) / 3**0.5)
     lines.append(rf"\fill ({x:.3f},{y:.3f}) circle (2.4pt);")
+    signs = "".join("{+}" if v > 0 else "{-}" for v in s)
+    dx, dy = (0.0, -0.17) if min(s) > 0 else (0.0, 0.2 if y > 0 else -0.2)
+    lines.append(rf"\node[font=\scriptsize,fill=white,inner sep=.5pt] at ({x+dx:.3f},{y+dy:.3f}) {{${signs}$}};")
 for p in SRC:
     x, y = proj(p)
     lines.append(rf"\draw[fill=white,line width=.8pt] ({x:.3f},{y:.3f}) circle (2.4pt);")
-for p in list(E) + list(-E):
+for m, p in enumerate(list(E) + list(-E)):
     x, y = proj(p)
+    d = np.array([x, y]) / np.hypot(x, y)
+    shift = 0.34 * d if m < 3 else 0.25 * np.array([d[1], -d[0]])
+    name = ("+" if m < 3 else "-") + "xyz"[m % 3]
+    lines.append(rf"\node[font=\footnotesize] at ({x+shift[0]:.3f},{y+shift[1]:.3f}) {{${name}$}};")
     lines.append(rf"\draw[fill=white,line width=.8pt] ({x:.3f},{y:.3f}) +(-2.4pt,-2.4pt) rectangle +(2.4pt,2.4pt);")
 lines.append(rf"\draw[black!45,line width=.6pt] (0,0) circle ({R});")
 lines.append(r"\end{tikzpicture}")
