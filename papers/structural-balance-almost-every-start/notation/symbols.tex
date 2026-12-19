@@ -1,0 +1,262 @@
+% Abstract
+\ReaderSymbol{paper-start}{X}
+  {Appraisal matrix}{Symmetric matrix with zero diagonal}
+  {The entry $x_{ij}$ records how individual $i$ regards individual $j$.}
+  {The diagonal stays zero, since nobody appraises themselves.}
+  {eq:flow}
+\ReaderAlias{paper-start}{X}{\dot X}
+
+% The model
+\ReaderUse{sec:model}{paper-start}{X}
+\ReaderAlias{sec:model}{X}{X(t), X(0)}
+\ReaderSymbol{sec:model}{x_{ij}}
+  {Appraisal}{Real number}
+  {How individual $i$ regards individual $j$, positive for friendship and negative for hostility.}
+  {The paper takes $x_{ij}=x_{ji}$. A zero appraisal counts as unbalanced.}
+  {sec:model}
+\ReaderAlias{sec:model}{x_{ij}}{\dot x_{ij}, x_{ij}(t), x_{ik}, x_{kj}, x_{jk}, x_{ki}, x_{ji}}
+\ReaderSymbol{sec:model}{n}
+  {Group size}{Integer at least three}
+  {The number of individuals.}
+  {For $n=3$ the whole flow can be drawn.}
+  {sec:model}
+\ReaderSymbol{sec:model}{\operatorname{off}}
+  {Deleting the diagonal}{Linear map on matrices}
+  {It sets every diagonal entry to zero and keeps the rest.}
+  {It is the orthogonal projection onto the zero-diagonal matrices.}
+  {eq:flow}
+\ReaderSymbol{sec:model}{\mathcal V}
+  {Space of starts}{Real vector space}
+  {Symmetric $n\times n$ matrices with zero diagonal, with inner product $\operatorname{tr}(XY)$.}
+  {Its dimension is $n(n-1)/2$.}
+  {sec:model}
+\ReaderSymbol{sec:model}{Z_s}
+  {Balanced state}{Point of the unit sphere}
+  {All magnitudes are equal and the signs are $s_is_j$.}
+  {Opposite sign vectors give the same state, so there are $2^{n-1}$ of them.}
+  {eq:balanced}
+\ReaderSymbol{sec:model}{s}
+  {Sign vector}{Entries $1$ and $-1$}
+  {It names the two factions.}
+  {One faction may be empty.}
+  {eq:balanced}
+\ReaderSymbol{sec:model}{T}
+  {Time of divergence}{Positive real number}
+  {The solution exists on $[0,T)$ and $|X(t)|\to\infty$ as $t$ increases to $T$.}
+  {It is finite for almost every start.}
+  {thm:main}
+\ReaderSymbol{sec:model}{H}
+  {Small change}{Tangent direction}
+  {A direction of change that keeps the diagonal zero and, to first order, the norm.}
+  {It is taken at an equilibrium.}
+  {eq:q}
+\ReaderSymbol{sec:model}{A}
+  {Part inside the positive eigenspace}{Symmetric form of trace zero}
+  {It raises the potential at second order.}
+  {At a balanced state the positive eigenspace is a line, so $A=0$.}
+  {eq:split}
+\ReaderSymbol{sec:model}{B}
+  {Part inside the negative eigenspace}{Symmetric form of trace zero}
+  {It lowers the potential at second order.}
+  {The part that mixes the two eigenspaces has no effect at this order.}
+  {eq:split}
+\ReaderSymbol{sec:model}{\alpha}
+  {Positive eigenvalue}{Real number}
+  {The larger of the two eigenvalues of a connected equilibrium.}
+  {Separate blocks of a disconnected equilibrium can have different values.}
+  {eq:block}
+\ReaderSymbol{sec:model}{\beta}
+  {Negative eigenvalue}{Real number}
+  {The smaller of the two eigenvalues of a connected equilibrium.}
+  {It is negative because the trace is zero.}
+  {eq:block}
+\ReaderSymbol{sec:model}{w}
+  {Smallest magnitude}{Positive real number}
+  {The weakest of three appraisals once their product is positive.}
+  {It satisfies $\dot w\ge w^2$, which forces divergence in finite time.}
+  {sec:model}
+
+% Equilibria
+\ReaderUse{sec:landscape}{sec:model}{n}
+\ReaderUse{sec:landscape}{sec:model}{\mathcal V}
+\ReaderUse{sec:landscape}{sec:model}{H}
+\ReaderUse{sec:landscape}{sec:model}{\alpha}
+\ReaderUse{sec:landscape}{sec:model}{\beta}
+\ReaderUse{sec:landscape}{sec:model}{Z_s}
+\ReaderUse{sec:landscape}{sec:model}{\operatorname{off}}
+\ReaderSymbol{sec:landscape}{\mathcal S}
+  {Unit sphere}{Sphere of dimension $N-1$}
+  {The directions $X/|X|$ of nonzero appraisal matrices.}
+  {Here $N=n(n-1)/2$.}
+  {sec:landscape}
+\ReaderSymbol{sec:landscape}{Z}
+  {Direction}{Point of $\mathcal S$}
+  {$Z=X/|X|$ forgets the overall size of the appraisals.}
+  {It moves in the rescaled time $\tau$.}
+  {eq:sphere}
+\ReaderSymbol{sec:landscape}{\lambda}
+  {Growth rate and potential}{Real number}
+  {$\lambda(Z)=\operatorname{tr}Z^3$ rises along the flow.}
+  {At a connected equilibrium it equals $\alpha+\beta$. The balanced states attain its maximum.}
+  {eq:sphere}
+\ReaderAlias{sec:landscape}{\lambda}{\lambda(Z)}
+\ReaderSymbol{sec:landscape}{\tau}
+  {Rescaled time}{Nonnegative real number}
+  {It is measured by $\mathrm d\tau=|X|\,\mathrm dt$.}
+  {It runs to infinity while the original time stays below $T$.}
+  {eq:sphere}
+\ReaderSymbol{sec:landscape}{k}
+  {Number of positive eigenvalues}{Integer from $1$ to $n-1$}
+  {The rank of $P$ at a connected equilibrium.}
+  {The balanced states are the case $k=1$.}
+  {thm:landscape}
+\ReaderSymbol{sec:landscape}{P}
+  {Projection}{Orthogonal projection of rank $k$}
+  {It projects onto the eigenspace of $\alpha$.}
+  {Its diagonal is constant at a connected equilibrium.}
+  {eq:block}
+\ReaderSymbol{sec:landscape}{Q}
+  {Complementary projection}{Orthogonal projection}
+  {$Q=I-P$ projects onto the eigenspace of $\beta$.}
+  {This applies to a connected equilibrium.}
+  {lem:onto}
+\ReaderSymbol{sec:landscape}{M}
+  {Mixed part}{Matrix with $M=PMQ$}
+  {The part of a change that links the two eigenspaces.}
+  {It cancels from the second variation. It restores the zero diagonal.}
+  {lem:onto}
+\ReaderSymbol{sec:landscape}{q(H)}
+  {Second variation}{Quadratic form}
+  {It is positive on directions that the linearized flow expands.}
+  {Its signs count the unstable, neutral and stable directions.}
+  {eq:q}
+\ReaderAlias{sec:landscape}{q(H)}{q}
+\ReaderUse{sec:landscape}{sec:model}{A}
+\ReaderUse{sec:landscape}{sec:model}{B}
+
+% Convexity
+\ReaderUse{sec:convex}{sec:landscape}{\mathcal S}
+\ReaderUse{sec:convex}{sec:landscape}{Z}
+\ReaderUse{sec:convex}{sec:landscape}{\lambda}
+\ReaderUse{sec:convex}{sec:landscape}{q(H)}
+\ReaderUse{sec:convex}{sec:model}{\alpha}
+\ReaderUse{sec:convex}{sec:model}{\beta}
+\ReaderUse{sec:convex}{sec:model}{A}
+\ReaderUse{sec:convex}{sec:model}{B}
+\ReaderUse{sec:convex}{sec:model}{n}
+\ReaderUse{sec:convex}{sec:model}{Z_s}
+\ReaderSymbol{sec:convex}{\varphi}
+  {Response function}{Strictly convex analytic function on $(-1,1)$}
+  {It replaces the square in the flow.}
+  {Strict convexity gives the stability statement. Analyticity gives convergence to a point.}
+  {eq:convex}
+\ReaderAlias{sec:convex}{\varphi}{\varphi(t), \varphi(Z), \varphi'}
+\ReaderSymbol{sec:convex}{\varphi[\mu,\nu]}
+  {Slope of a chord}{Real number}
+  {The slope of $\varphi$ between $\mu$ and $\nu$, or its derivative when they agree.}
+  {It increases in each variable when $\varphi$ is strictly convex.}
+  {thm:convex}
+\ReaderAlias{sec:convex}{\varphi[\mu,\nu]}{\varphi[\alpha,\beta]}
+\ReaderSymbol{sec:convex}{m}
+  {Half the exponent}{Positive integer}
+  {The response $t^{2m}$ follows chains of $2m$ appraisals.}
+  {The case $m=1$ is the original model.}
+  {cor:even}
+\ReaderSymbol{sec:convex}{C}
+  {Correlation matrix}{Positive definite matrix with unit diagonal}
+  {$C=I+\kappa Z$ describes Gaussian variables of variance one.}
+  {The squared correlations of all pairs add to $\kappa^2/2$.}
+  {sec:convex}
+\ReaderSymbol{sec:convex}{\kappa}
+  {Correlation strength}{Number in $(0,1]$}
+  {It fixes the sum of squared correlations.}
+  {The bound keeps $C$ positive definite for every direction $Z$.}
+  {sec:convex}
+\ReaderSymbol{sec:convex}{\rho}
+  {Root mean square correlation}{Nonnegative real number}
+  {It enters the cited determinant inequality.}
+  {It is used only in that comparison.}
+  {sec:convex}
+
+% Almost every start
+\ReaderUse{sec:almost}{sec:landscape}{\mathcal S}
+\ReaderUse{sec:almost}{sec:landscape}{\lambda}
+\ReaderUse{sec:almost}{sec:landscape}{Z}
+\ReaderUse{sec:almost}{sec:landscape}{\tau}
+\ReaderUse{sec:almost}{sec:model}{T}
+\ReaderUse{sec:almost}{sec:model}{Z_s}
+\ReaderUse{sec:almost}{sec:model}{\mathcal V}
+\ReaderSymbol{sec:almost}{g}
+  {Time-one map}{Diffeomorphism of the sphere}
+  {It moves each direction along the flow for one unit of rescaled time.}
+  {The theorem on null sets is stated for such maps.}
+  {sec:almost}
+\ReaderSymbol{sec:almost}{G}
+  {Good starts}{Open dense subset of the sphere}
+  {The directions whose trajectories reach a balanced state.}
+  {Its complement has measure zero.}
+  {sec:almost}
+\ReaderSymbol{sec:almost}{r}
+  {Size of the appraisals}{Positive real number}
+  {$r=|X|$ is recovered from the direction by integrating $\lambda$.}
+  {It diverges in finite time for starts in $G$.}
+  {sec:almost}
+\ReaderAlias{sec:almost}{r}{r(\tau)}
+
+% Consequences
+\ReaderSymbol{sec:5.1}{E}
+  {Switching}{Diagonal matrix of signs}
+  {$EXE$ reverses all appraisals between two sets of individuals.}
+  {The flow commutes with every switching.}
+  {sec:5.1}
+\ReaderAlias{sec:5.1}{E}{EXE}
+\ReaderUse{sec:5.1}{sec:model}{Z_s}
+\ReaderUse{sec:5.1}{sec:model}{n}
+\ReaderUse{sec:5.2}{sec:5.1}{E}
+\ReaderUse{sec:5.2}{sec:model}{Z_s}
+\ReaderUse{sec:5.2}{sec:model}{n}
+\ReaderUse{sec:5.2}{sec:landscape}{\mathcal S}
+\ReaderSymbol{sec:5.2}{\theta_0}
+  {Cap radius}{Angle}
+  {The angular radius of a round cap about a balanced state.}
+  {A cap inside the basin has radius at most $\arcsin\sqrt{2/n}$.}
+  {prop:basins}
+\ReaderSymbol{sec:5.2}{N}
+  {Number of pairs}{Integer}
+  {$N=n(n-1)/2$ counts the independent appraisals.}
+  {The sphere of directions has dimension $N-1$.}
+  {prop:basins}
+\ReaderSymbol{sec:four}{p}
+  {Sums of opposite ties}{Vector of three numbers}
+  {Each entry adds the appraisals of two disjoint pairs.}
+  {It evolves as a triad of its own.}
+  {eq:pq}
+\ReaderAlias{sec:four}{p}{p_1, p_2, p_3, p_i}
+\ReaderSymbol{sec:four}{q}
+  {Differences of opposite ties}{Vector of three numbers}
+  {Each entry subtracts the appraisals of two disjoint pairs.}
+  {Here $q$ is not the quadratic form of Section 2.}
+  {eq:pq}
+\ReaderAlias{sec:four}{q}{q_1, q_2, q_3, q_i}
+\ReaderSymbol{sec:four}{T(p)}
+  {Time at which a triad diverges}{Number in $(0,\infty]$}
+  {Comparing $T(p)$ with $T(q)$ gives the factions.}
+  {Equal times occur only on a null set of starts.}
+  {prop:four}
+\ReaderAlias{sec:four}{T(p)}{T(q)}
+\ReaderSymbol{sec:jammed}{S}
+  {Sign pattern}{Symmetric matrix of signs with zero diagonal}
+  {It records who is friendly and who is hostile.}
+  {It is strictly jammed when reversing any one sign adds unbalanced triads.}
+  {sec:jammed}
+\ReaderSymbol{sec:jammed}{\Gamma}
+  {Clebsch graph}{Adjacency matrix}
+  {Its edges are the hostile pairs among sixteen individuals.}
+  {It is regular of degree five.}
+  {sec:jammed}
+\ReaderUse{sec:jammed}{sec:landscape}{k}
+\ReaderUse{sec:jammed}{sec:landscape}{\lambda}
+\ReaderUse{sec:jammed}{sec:model}{n}
+\ReaderUse{sec:6}{sec:convex}{\varphi}
+\ReaderUse{sec:6}{sec:model}{n}
+\ReaderUse{sec:6}{sec:landscape}{\mathcal S}
