@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1860
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked on 2026-12-18: such a section breaks the reading before the conclusion
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-18 Fri 19:45]
   Agent: opus-5.5-medium
   Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+- Card state STARTED → DONE [2026-12-18 Fri 20:20]
+  Note: Verification sections are appendices. Released locally as v0.11.6 (mirror c69af1d), 27 checks, Reader rebuilt and site synced at e5a7bf1.
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 #+title: C1860 — clebsch-rigidity: move the verification section to an appendix
 #+date: 2026-12-18
@@ -38,10 +42,15 @@ Move it to an appendix after the conclusion and before the AI assistance disclos
 evidence boundary, label and hash. Fix references that say Section. Accept when the mathematics ends on the
 conclusion or open problems, the paper's own checks pass, and its Reader, README and manifests agree.
 
-* TODO clebsch-rigidity: move the verification section to an appendix
+* DONE clebsch-rigidity: move the verification section to an appendix
 :PROPERTIES:
 :ID: org:01a28c30-421b-75d3-a2c3-33b77eb7fcf7
 :ADDED: [2026-12-18 Fri 19:45]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 20:20] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 
 If a citation or attribution in the section is needed to follow the argument, leave that sentence in the body.

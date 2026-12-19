@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1859
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked on 2026-12-18 for one palette across all papers, this paper included
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-18 Fri 19:39]
   Agent: opus-5.5-medium
   Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+- Card state STARTED → DONE [2026-12-18 Fri 20:20]
+  Note: Figures redrawn in the house palette, exported as v0.17.7, Reader colour table removed and site synced at e5a7bf1.
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 #+title: C1859 — Redraw the conference-noise-metastability figures in the house palette
 #+date: 2026-12-18
@@ -37,10 +41,15 @@ Edit =papers/conference-noise-metastability/= only: plotting scripts, the five f
 names a colour, rebuilt PDFs and the evidence hashes these change. Plotted data, shapes, labels and all other
 text stay the same. Accept when the paper's checks pass and the Reader needs no table of its own.
 
-* TODO Redraw the conference-noise-metastability figures in the house palette
+* DONE Redraw the conference-noise-metastability figures in the house palette
 :PROPERTIES:
 :ID: org:01a28c2a-f7de-711b-811b-d0d16551df3b
 :ADDED: [2026-12-18 Fri 19:39]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 20:20] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 
 Then delete =UNTIL_REDRAWN= from =notes/C1804/illustrations.py= and use the shared converter.
