@@ -1,0 +1,15 @@
+\subsection{Reproduction and formal boundary}
+The matrix and reconstruction arithmetic behind
+Proposition~\ref{prop:fano-endpoints} is a trusted exact computation. It does
+not establish the cited Gromov--Witten formulas, classification, deformation
+invariance or geometric transport. The accompanying Lean artifact formalizes
+algebraic fragments and deductions that take geometric statements as explicit
+inputs; it does not verify those inputs, which are proved in the manuscript or
+imported by citation. The file \nolinkurl{verification/fano-matrices/README.md}
+in the \href{https://github.com/tavisrudd/cubic-stabilization-m1}{paper
+repository} describes the computation, and \texttt{make fano-check} replays
+it. Its files are listed in \nolinkurl{verification/fano-matrices/SHA256SUMS},
+whose SHA-256 is
+\begin{center}
+\small\texttt{@EVIDENCE-SHA256@}.
+\end{center}

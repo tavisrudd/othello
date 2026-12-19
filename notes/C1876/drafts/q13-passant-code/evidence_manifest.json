@@ -1,0 +1,391 @@
+{
+  "schema": "q13-passant-code-structural-evidence-v2",
+  "source": {
+    "work": "Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus, and its computational companion Computational strengthenings of Clebsch syndrome rigidity",
+    "concept_doi": "10.5281/zenodo.21650878",
+    "relation": "Four programs of that companion were copied into this paper and adapted here. Each adapted file records the SHA-256 digest of the exact antecedent it was copied from, so the derivation is checkable against any published revision of the companion without naming a repository layout."
+  },
+  "files": [
+    {
+      "paper_iv_path": "verification/check_q13_tangent_code.py",
+      "antecedent": "the companion's q=13 tangent-code program",
+      "source_bytes": 24263,
+      "source_sha256": "c843d9e6dce7601620f52aeb1f223a8d98bd7dd0fc9eba208b99c3143973a198",
+      "bytes": 26948,
+      "sha256": "49ff490110856dd0a613c76a83dbfb30df6fc2dbfaee27db5fd597f3c375f36d",
+      "role": "primary exact replay for distance, minimum words, stabilizer types, local-extension reconstruction, spanning, and automorphisms"
+    },
+    {
+      "paper_iv_path": "verification/generate_weight_ten_profiles.py",
+      "antecedent": "the companion's q=13 weight-ten profile generator",
+      "source_bytes": 7378,
+      "source_sha256": "96e95067a3ce8f0f69180c6d78049ddf94905091640a07dfe366234fd383dd78",
+      "bytes": 7381,
+      "sha256": "aafa51e1d9c595c85de1855b23a341f6a7d1859c029ce0b2cddff6416d5548f1",
+      "role": "canonical generator and checker for the two weight-ten profile certificates"
+    },
+    {
+      "paper_iv_path": "verification/weight_ten_profiles.json",
+      "antecedent": "the companion's q=13 weight-ten profile certificate",
+      "source_bytes": 4209,
+      "source_sha256": "aebe48e831c9da14c33e3bf1ec1156ba8a7e0ee8bbe676b413e528fb83e87ff9",
+      "bytes": 4219,
+      "sha256": "46d71b19e8ef20becb377743d91b13c5ecbdd75a28d413c7a7c189cfc62a4404",
+      "role": "canonical weight-ten profile certificate"
+    },
+    {
+      "paper_iv_path": "verification/replay_weight_ten_profiles.py",
+      "antecedent": "the companion's independent q=13 weight-ten replay",
+      "source_bytes": 3368,
+      "source_sha256": "6cafb6ec9fc18feda15a3e0d9ab324b8e00b19d2f6281c822d84d22980f701a5",
+      "bytes": 3367,
+      "sha256": "c7add51ff18bd1b0109b16e0a1e2d5fa85ae94c34e4a245da241e57726277d2f",
+      "role": "independent dynamic-programming replay of the weight-ten exclusions"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_rank_transport.py",
+      "bytes": 4216,
+      "sha256": "56bc474367cde405b533bd2ac1f64076f67d0e29ba95db9b62958bc04a919d12",
+      "role": "deterministic generator and byte-for-byte checker for the semantic rank-transport data"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/RankTransportData.lean",
+      "bytes": 2203,
+      "sha256": "c90ff8da881611960c875ec3b337cb8d40a92d645ed4d77eb841e3e7dc1668f6",
+      "role": "generated recovery and expansion masks for the 42-column incidence basis"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/SemanticTransports.lean",
+      "bytes": 4447,
+      "sha256": "766d59e8e29358097dabd7895431db1e07baf43273aa9f14b7141deb161b4b95",
+      "role": "kernel-checked identification of executable rank 42 with semantic incidence-map rank and code dimension 36"
+    },
+    {
+      "paper_iv_path": "verification/verify_weight_eight_theta.py",
+      "bytes": 11198,
+      "sha256": "fa9383a32b864b2ed05915f0ca4198ac889026b56a7be3d00f8d2897b078aac2",
+      "role": "exact generator and checker for the rank-28 positive-semidefinite weight-eight certificate"
+    },
+    {
+      "paper_iv_path": "verification/weight_eight_theta.json",
+      "bytes": 3679,
+      "sha256": "689686d1f0ce3f57ba5e419a28ed44951a648477c42169ed3654cfdf58398eb9",
+      "role": "canonical theta matrix, characteristic polynomial, Schur pivots, and equality-kernel certificate"
+    },
+    {
+      "paper_iv_path": "verification/verify_weight_ten_moment.py",
+      "bytes": 16785,
+      "sha256": "6e8fe1d00e54eef378df9f3656003096b7177856a8ee2b828af18e438854b596",
+      "role": "exact generator and checker for the weight-ten moment and stabilizer reductions"
+    },
+    {
+      "paper_iv_path": "verification/weight_ten_moment.json",
+      "bytes": 14368,
+      "sha256": "dcc16d78f1a8fc9368cb33a9702b5596f04c71df851a27fde1efba14a5b8fa57",
+      "role": "canonical four-orbit and thirty-three-orbit weight-ten structural certificate"
+    },
+    {
+      "paper_iv_path": "verification/verify_pair_reconstruction.py",
+      "bytes": 13388,
+      "sha256": "20f3d8050fe801050d85dd41b022f653487a8f39abeb30a4a19710d2eb4ecf5f",
+      "role": "exact pair-concurrence closure, row recovery, parity-operator, and arity-two replay"
+    },
+    {
+      "paper_iv_path": "verification/pair_reconstruction.json",
+      "bytes": 1645,
+      "sha256": "cb9c1da169cef5f23402bb87d28d4f5885ddecb9ae7d92f784803a2d9d8d0ae6",
+      "role": "canonical weighted-pair reconstruction certificate"
+    },
+    {
+      "paper_iv_path": "verification/verify_minimum_geometry.py",
+      "bytes": 27489,
+      "sha256": "8b4ccfd1d9e978b65aca90e6ccaf55614b60085bacf7ca0aefc9d6a8e9106eca",
+      "role": "exact toric--octahedral support, stabilizer, parity, and Gram replay"
+    },
+    {
+      "paper_iv_path": "verification/minimum_geometry.json",
+      "bytes": 8368,
+      "sha256": "720ac6a0a78fd9c5a9ba17f0289de4956ab14556cecead0ef87f6381f726252c",
+      "role": "canonical homogeneous minimum-geometry certificate"
+    },
+    {
+      "paper_iv_path": "verification/verify_ambient_plane.py",
+      "bytes": 18754,
+      "sha256": "1478b0e360ec8dbe9021ffb0ea2445f133ecbf36da251921e3bf163bd303788e",
+      "role": "exact Sylow, involution, polarity, full-plane, and internal-chord replay"
+    },
+    {
+      "paper_iv_path": "verification/ambient_plane.json",
+      "bytes": 5539,
+      "sha256": "5a627bcf94dea6a7e91205016798ac38585312cccd2a9550e33ae43587e414de",
+      "role": "canonical intrinsic ambient-plane certificate"
+    },
+    {
+      "paper_iv_path": "verification/verify_hidden_field.py",
+      "bytes": 14589,
+      "sha256": "353d6db53241505281687c382c52cd584acc500a0cbdc328cb93b80f817f14e6",
+      "role": "exact binary Bose--Mesner and hidden operator-field replay"
+    },
+    {
+      "paper_iv_path": "verification/hidden_field.json",
+      "bytes": 1923,
+      "sha256": "422faf6be041359a6d5d6536b2e0bfb8596db17911402e55cb05899e83910943",
+      "role": "canonical compact hidden-F8 certificate"
+    },
+    {
+      "paper_iv_path": "../../lean/TavisRuddFiniteGeom/Papers/Q13PassantCode/StructuralUpgrade.lean",
+      "bytes": 6837,
+      "sha256": "7349fecb8ebe15e3ce4292df75d6095485e435a94e97c644701ae769ad4dd639",
+      "role": "shared kernel-checked theta, moment, pair-recovery, discriminant, hidden-cubic, and recovered-plane interfaces"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/StructuralUpgrade.lean",
+      "bytes": 10321,
+      "sha256": "c4214db38f8fbfc3039d176c938efc397a78bbce1592ff29528c0f2b1031b6ee",
+      "role": "paper-owned pair-only, toric, hidden-cubic, and 183-point plane finite gates"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/Gates/Main.lean",
+      "bytes": 12553,
+      "sha256": "b917435966571fd1343cc944a1594bf6616c5e19246f74e93bf1071d7b28637e",
+      "role": "paper-owned aggregate theorem terminals for the structural version"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/Gates/AxiomAudit.lean",
+      "bytes": 7412,
+      "sha256": "878c2ae7dce1e71a25b4288b30cd0e16e57df8e610c09aab4a601194662eb5ef",
+      "role": "tracked axiom audit for all retained and structural aggregate terminals"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_association_transport_data.py",
+      "bytes": 7817,
+      "sha256": "9cd485690e63335c2b0b646dda14e28c14ae03539aac6cdb5e59ce7d047a2cb1",
+      "role": "deterministic generator and byte-for-byte checker for the elliptic relation row masks and the transposed minimum-word orbit support masks"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/AssociationTransport/RelationData.lean",
+      "bytes": 20991,
+      "sha256": "9d9da8154651a2424642a16ae6a8281510d588b4ad078fed2a8edb92fc9a661b",
+      "role": "generated row masks of five elliptic relation matrices and column masks of the four minimum-word orbits"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_transporter_data.py",
+      "bytes": 9462,
+      "sha256": "cdae829ea397645cbc202922bf173c5206f03f87d300ad35776a7d36396299be",
+      "role": "deterministic generator and byte-for-byte checker for the point and ordered-pair transporters of the symmetric-square action, refusing to emit unless the action is exhaustively verified transitive on the internal points and on each polar class"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/Equivariance/TransporterData.lean",
+      "bytes": 34522,
+      "sha256": "03c20be57873a2065df59acb08a0a4e141b92e84c6c6206083968f5fe4191f46",
+      "role": "generated matrix indices transporting the base internal point to every internal point and each polar-class representative pair to every ordered distinct pair"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_minimum_word_orbits.py",
+      "bytes": 9066,
+      "sha256": "ccccc32ea1f4eeb1e079bcaf52396c22e36f55252482dc2eab3babee98fc0416",
+      "role": "deterministic generator and byte-for-byte checker for the four minimum-word orbit supports, their normalized-matrix-to-orbit-position tables, and the 28 by 78 fixed-point stabilizer action-index table"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/MinimumWords/OrbitData.lean",
+      "bytes": 64428,
+      "sha256": "7d680dc9288aaa645586dfe590c158b6219d6725354cf1c1ebdb4c5725880ac5",
+      "role": "generated supports of the four minimum-word orbits, the position of every normalized projective matrix image in its displayed orbit, and all internal-point image indices for the fixed-point stabilizer"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_fixed_point_exhaustion.py",
+      "bytes": 3206,
+      "sha256": "cb30375262dbdfceaa2e4852b816003c540407bcb775fd04239545a152523338",
+      "role": "deterministic generator and byte-for-byte checker for transparent exact-syndrome classifiers used by the proof-producing fixed-point exhaustion"
+    },
+    {
+      "paper_iv_path": "lean-certificates/PassantCodeQ13/MinimumWords/ExhaustionFiveOneData.lean",
+      "bytes": 111823,
+      "sha256": "7bc773f0b689c6a020c5b9fbb3c020eb7c9058901b3c547501d8ca4ba98a4b8b",
+      "role": "generated balanced exact-syndrome classifier for distinguished-fibre shard zero of the five-one fixed-point profile; Lean checks its behavior on both complete semantic half-domains"
+    },
+    {
+      "paper_iv_path": "lean-certificates/check_association_transport_statements.py",
+      "bytes": 6878,
+      "sha256": "8bd2fcf48b5eb2f3bbb91595cc8805e87e3d77582cfe70e1c600bc3afded45ea",
+      "role": "independent cross-check that each association-transport statement, read as Lean elaborates it, holds of the committed masks: transpose direction, factor order, and index arity"
+    },
+    {
+      "paper_iv_path": "lean-certificates/generate_weight_ten_reachability.py",
+      "bytes": 19958,
+      "sha256": "5e623f65298bcb1cabf5b7a3b6b56475aab7858c16f93f38c481de49f4b806f2",
+      "role": "deterministic generator and byte-for-byte checker for the isolated weight-ten reachability layer certificates and their transition data"
+    },
+    {
+      "paper_iv_path": "lean-certificates/weight_ten_reachability_manifest.json",
+      "bytes": 22121,
+      "sha256": "301c4be2ebb5bb579b1538c38d6641c9a731c06e4c22fc88865a0d5bfdfb5ee1",
+      "role": "hash manifest of the generated isolated weight-ten reachability modules"
+    },
+    {
+      "paper_iv_path": "verification/generate_sparse_shadow_export.py",
+      "bytes": 4859,
+      "sha256": "2c7bca5b33b4a260f9ea8869babece2954e9d31a19d33ea731f45ba1b3f6c263",
+      "role": "deterministic generator and byte-for-byte checker for the complete weighted-pair section and a three-generator PGL(2,13) coordinate action"
+    },
+    {
+      "paper_iv_path": "verification/sparse_shadow_export.json",
+      "bytes": 286997,
+      "sha256": "dc6134d95673be20ea5dc452883bedb10d23ca922bafcf158d61470e5b987d77",
+      "role": "paper-owned sparse-shadow export of all 3003 pair concurrences and the generating coordinate action"
+    },
+    {
+      "paper_iv_path": "verification/README.md",
+      "bytes": 19946,
+      "sha256": "214de9e85c500b1685e9a98b251bf93ddae1eeb5ae60e653633cfab412c461c6",
+      "role": "verification guide: claims, proof modes, formal declarations, replay"
+    },
+    {
+      "paper_iv_path": "verification/claim_map.json",
+      "bytes": 6452,
+      "sha256": "abb6c59f1cad3af57d6121464b3c423e5ead7bf36c4dddf8cfaf34a225e2c508",
+      "role": "claim-by-claim record of proof modes and Lean boundaries"
+    },
+    {
+      "paper_iv_path": "verification/verify_evidence.py",
+      "bytes": 2369,
+      "sha256": "70d5a202474b941709fe16561f4de94677034176426b8de05f24388e6026e6c6",
+      "role": "entry point that checks this manifest and runs every replay"
+    },
+    {
+      "paper_iv_path": "lean-certificates/lean-toolchain",
+      "bytes": 29,
+      "sha256": "72681913b978b3f7c2f48229836771f736f6e97d833917726b2263afbc6108ed",
+      "role": "pin of the formal package: Lean toolchain"
+    },
+    {
+      "paper_iv_path": "lean-certificates/lakefile.toml",
+      "bytes": 166,
+      "sha256": "97d95cc86bc3b3d40bbae3399df172e9eb5db48fddc58789ff07a643618f2fd1",
+      "role": "pin of the formal package: build configuration"
+    },
+    {
+      "paper_iv_path": "lean-certificates/lake-manifest.json",
+      "bytes": 3362,
+      "sha256": "b1812b799e9d05a4e8f8909e87305f7116c26f137f506bde2e3ca59c137925b8",
+      "role": "pin of the formal package: dependency revisions"
+    },
+    {
+      "paper_iv_path": "lean-certificates/flake.nix",
+      "bytes": 796,
+      "sha256": "19c90879eb88092c019a9e49d4c257275e232a3d8fb031f6a992541a9d58d45c",
+      "role": "pin of the formal package: environment"
+    },
+    {
+      "paper_iv_path": "lean-certificates/flake.lock",
+      "bytes": 567,
+      "sha256": "d09429301f88f348b7cbe8de2356bf024efa15063585c21c558afb515c3e77f5",
+      "role": "pin of the formal package: environment revisions"
+    }
+  ],
+  "commands": [
+    {
+      "cwd": "verification",
+      "command": "python3 generate_sparse_shadow_export.py --check sparse_shadow_export.json",
+      "output_contains": "Paper IV sparse-shadow export: PASS",
+      "certifies": "the tracked export is byte-identical to deterministic regeneration from all 364 minimum supports and its three permutations generate a group of order 2184"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 generate_weight_ten_profiles.py --check",
+      "output_contains": "OK weight_ten_profiles.json 4219 bytes sha256=46d71b19e8ef20becb377743d91b13c5ecbdd75a28d413c7a7c189cfc62a4404",
+      "certifies": "the tracked certificate is canonical and byte-identical to regeneration"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 replay_weight_ten_profiles.py",
+      "output_contains": "independent q=13 weight-ten replay: PASS",
+      "certifies": "both weight-ten syndrome intersections are empty by an independently reconstructed incidence matrix"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 check_q13_tangent_code.py",
+      "output_contains": "q=13 tangent-code replay: PASS",
+      "certifies": "omega=5, d=12, 364 minimum words, 78 recovered rows, and automorphism group PGL(2,13)"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_rank_transport.py --check",
+      "output_contains": "q=13 semantic rank transport data: PASS",
+      "certifies": "the checked recovery and expansion masks are byte-identical to deterministic regeneration from the normalized conic incidence matrix"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_weight_eight_theta.py --check weight_eight_theta.json",
+      "output_contains": "q=13 weight-eight theta certificate: PASS",
+      "certifies": "the exact positive-semidefinite completion has rank 28, clique bound five, and the stated equality kernel"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_weight_ten_moment.py --check weight_ten_moment.json",
+      "output_contains": "q=13 weight-ten moment certificate: PASS",
+      "certifies": "the two global weight-ten shapes and all line/point stabilizer leaves are exhausted"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_pair_reconstruction.py --check pair_reconstruction.json",
+      "output_contains": "q=13 pair reconstruction certificate: PASS",
+      "certifies": "weighted pairs recover all relations, the passant rows, the code image, hidden field, and exact arity two"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_minimum_geometry.py --check minimum_geometry.json",
+      "output_contains": "q=13 minimum geometry certificate: PASS",
+      "certifies": "the four minimum orbits have the stated toric--octahedral constructions, stabilizers, parity, and Grams"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_ambient_plane.py --check ambient_plane.json",
+      "output_contains": "q=13 ambient plane certificate: PASS",
+      "certifies": "Sylow subgroups and involutions recover the 183-point plane, conic polarity, and internal/chord incidence"
+    },
+    {
+      "cwd": "verification",
+      "command": "python3 verify_hidden_field.py --check hidden_field.json",
+      "output_contains": "q=13 hidden-field certificate: PASS",
+      "certifies": "the compact F8 operator-field theorem and Frobenius Gram scalars hold exactly"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_minimum_word_orbits.py --check",
+      "output_contains": "q=13 minimum-word orbit data: PASS",
+      "certifies": "the checked orbit supports, matrix-to-orbit-position tables, and fixed-point stabilizer action-index rows are byte-identical to deterministic regeneration from the symmetric-square action of the normalized projective group"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_fixed_point_exhaustion.py --check",
+      "output_contains": "q=13 fixed-point exhaustion classifier shard zero: PASS",
+      "certifies": "the transparent balanced classifier for five-one shard zero is byte-identical to deterministic regeneration from the complete semantic left-half syndrome set"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_association_transport_data.py --check",
+      "output_contains": "q=13 association transport data: PASS",
+      "certifies": "the checked relation and orbit column masks are byte-identical to deterministic regeneration from the normalized polar invariant and the projective action"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_transporter_data.py --check",
+      "output_contains": "q=13 transporter data: PASS",
+      "certifies": "the tracked transporter indices are canonical, each one transports as claimed, and the symmetric-square action is transitive on the internal points and on each polar class"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 check_association_transport_statements.py",
+      "output_contains": "q=13 association transport statements: PASS",
+      "certifies": "every association-transport statement holds of the committed masks when the Lean definitions are evaluated independently"
+    },
+    {
+      "cwd": "lean-certificates",
+      "command": "python3 generate_weight_ten_reachability.py --check",
+      "output_contains": "q=13 isolated weight-ten reachability data: PASS",
+      "certifies": "the tracked isolated weight-ten reachability modules are byte-identical to deterministic regeneration from the indexed syndrome semantics"
+    }
+  ],
+  "boundary": "The scripts are exact trusted executions. The old syndrome and clique replays remain independent cross-checks, while the theorem-facing weight-eight and weight-ten claims use the structural theta and moment certificates. Lean checks the generated rank data against the semantic incidence relation and proves incidence-map rank 42 and code dimension 36. The structural Lean packets and remaining human transports are recorded in claim_map.json and the tracked axiom audit."
+}

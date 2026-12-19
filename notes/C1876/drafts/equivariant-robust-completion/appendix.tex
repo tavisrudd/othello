@@ -1,0 +1,17 @@
+\section{Formal verification}\label{sec:formalization}
+
+Proposition~\ref{prop:f2} is the only exhaustive finite step, and
+Theorem~\ref{thm:main}(i) depends on it.  The Lean
+kernel~\cite{Lean2015,Mathlib2020} checks its lower bound, attainment and
+equality orbits for normalized coordinate rows, without native evaluation.
+The two projective normalizations and the passage to arcs are proved only in
+the text.  Many structural results were also checked in Lean, but that source
+is not in this release, so their evidence here is the proof in the text.  The
+file \path{verification/README.md} in the
+\href{https://github.com/tavisrudd/equivariant-robust-completion}{paper
+repository} lists them and pins the separate certificate package, in which
+\texttt{nix run .\#verify} replays the finite step.  The evidence files are
+listed in \path{verification/SHA256SUMS}, whose SHA-256 is
+\begin{center}
+\small\texttt{@EVIDENCE-SHA256@}.
+\end{center}

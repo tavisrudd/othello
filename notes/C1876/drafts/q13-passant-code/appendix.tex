@@ -1,0 +1,18 @@
+\section{Proof and verification boundary}
+\label{app:verification}
+
+Theorem~\ref{thm:main} uses exact computation for the weight-eight form, the
+weight-ten cases, the minimum words through one point, the octahedral family,
+the pair counts, the operator identities and ranks, and the four-anchor test.
+These are trusted Python runs, not kernel-checked proofs.  A partial Lean
+formalization, not included in this release, relies in part on native
+evaluation.  It does not cover the passage from one point to all \(364\) words,
+from support automorphisms to scheme automorphisms, or from Sylow subgroups and
+involutions to the conic polarity.  The file \nolinkurl{verification/README.md} in the
+\href{https://github.com/tavisrudd/q13-passant-code}{paper repository} gives
+the evidence for each claim, and \texttt{make evidence} replays the
+computations.  The evidence files are listed in
+\nolinkurl{verification/evidence_manifest.json}, whose SHA-256 is
+\begin{center}
+\small\texttt{@EVIDENCE-SHA256@}.
+\end{center}

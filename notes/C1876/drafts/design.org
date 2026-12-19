@@ -1,0 +1,48 @@
+#+title: C1876 — Evidence manifest design and body changes for the pilot drafts
+#+date: 2026-12-18
+
+* Manifest
+
+- The appendix prints the SHA-256 of one manifest file. The manifest lists the SHA-256 of the programs, certificates,
+  records, the verification README and the pins of the formal package.
+- It leaves out the manuscript, the bibliography, the PDF, and every script that reads them. No listed file may print the
+  manifest's hash.
+- The script that already reads the manuscript does two things: it compares the printed hash with the manifest, and it
+  checks the listed files. =check_evidence_manifest.py= is a working reference for both.
+- A change to any evidence file changes the manifest, so the printed hash and the PDF are refreshed in the same commit.
+
+| Paper                         | Manifest                                 | Status                                                                               | Where the check goes                     |
+|-------------------------------+------------------------------------------+--------------------------------------------------------------------------------------+------------------------------------------|
+| q13-passant-code              | verification/evidence_manifest.json      | exists; add the README, claim map, verify_evidence.py and the formal package's pins  | verification/check_manuscript_build.py   |
+| equivariant-robust-completion | verification/SHA256SUMS                  | new; lists the README and q25-certificate-pin.json                                   | verification/verify_release.py           |
+| cubic-stabilization-m1 (D.3)  | verification/fano-matrices/SHA256SUMS    | exists and is suitable; covers the Fano bundle only                                  | the fano-check target in the Makefile    |
+
+In q13-passant-code the manifest also lists files of the formal package, which is not in the public repository. A public
+checkout reports those entries as absent and checks the rest.
+
+In equivariant-robust-completion the finite step lives in a separate package. The pin fixes that package by commit and by
+the digest of its =MANIFEST.json=, so one printed hash reaches it. The pinned digest matches the pinned commit in the local
+checkout of the package, whose HEAD is now a later commit.
+
+In cubic-stabilization-m1 the fano-matrices =manifest.json= hashes the bundle README, so it changes with the README, and
+=SHA256SUMS= after it. The Lean package is outside this manifest.
+
+* Changes outside the appendix
+
+** q13-passant-code
+- No sentence of the body refers to the old section or its table.
+- =README.md=, "Formal companion": "the trust table in the manuscript is the authority on which claims" becomes "the table in
+  =verification/README.md= records which claims".
+- =EXPECTED_PAGES= in =check_manuscript_build.py= changes from 16 to 14.
+
+** equivariant-robust-completion
+- Introduction: "Section~\ref{sec:formalization} states the certificate and trust boundary" becomes "Appendix~\ref{...}".
+- Proof of =prop:f2=: "Section~\ref{sec:formalization} records the trust boundary and the generated-certificate layers" becomes
+  "Appendix~\ref{sec:formalization} states the trust boundary".
+- Proof of =thm:profile-envelope=: "kernel-checked in the supplementary Lean source" becomes "also checked in Lean; see
+  Appendix~\ref{sec:formalization}", because that source is not in the release.
+- The main file inputs section 07 after the conclusion, behind =\appendix=.
+
+** cubic-stabilization-m1
+- None in the body. The Fano README gains two facts: four of the nine residues are zero controls, and what =make fano-check=
+  runs.
