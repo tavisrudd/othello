@@ -1,0 +1,150 @@
+#+title: C1870 — Reader for q13-passant-code, manual checklist
+
+* Scope and sources
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-821e9d6035e8
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+Paper IV of the series, =papers/q13-passant-code/passant_code_q13.tex=. The adapter reads the released mirror
+=~/src/math-papers/q13-passant-code= (tag v0.6.4). It differs from the authority in the coda verse only, where the
+authority has repository links on each line. The Reader strips those links, so both build the same page.
+Adapter files are in =notes/C1804=: =q13_manuscript.py=, =q13_network.py=, =q13_guide.py=, =q13.css=, =q13QA.html=.
+Scratch site: =/tmp/persistent/tavis/c1870-q13/site= (a copy of =papers/summary= plus this Reader).
+
+* What the manuscript has and how the Reader reads it
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-821dc9e45527
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- Two statements: Theorem 1.1 and Proposition 4.1. One figure (the programme map), one table (the trust table), two equations.
+- There are no proof environments. The paper closes Section 5 with "This completes the proof of Theorem 1.1", so the
+  Reader cuts Sections 2 to 5 at their headings into nine lettered parts of that proof, (a) to (i), and treats the paragraphs after
+  Proposition 4.1 up to the orbit-Gram count as the proof of Proposition 4.1. The descent paragraph about the Madison-Wu module
+  theorem is left outside any proof, because it proves a claim of the introduction, not the proposition.
+- Five headings carry no label in the paper (Sections 1, 6, 7 and Subsections 2.1, 2.2). The adapter adds anchors for them.
+  The anchors change no number.
+- The reading map in the introduction is a diagram of boxes in a tabular. It is rendered as the same seven boxes, in grid form.
+
+* Manual checks
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-821c13a3daa3
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+** Opening question and statements
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-821b835d0be9
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- [X] Title, abstract, keywords and classification compared with the source. Disclosure is rendered from the source and
+  compared with =README.md= by =build.py=.
+- [X] Theorem 1.1 and Proposition 4.1 render with all quantifiers. The theorem's displayed automorphism equation sits inside its block.
+** Counters against the PDF
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-821a3bca4eef
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- [X] Script check of every Reader number against the released PDF text and destinations: Theorem 1.1 (p. 2), Proposition 4.1 (p. 10),
+  Equation 1 (p. 5), Equation 2 (p. 9), Table 1 (p. 13), Figure 1 (p. 15), Sections 1 to 7 and Subsections 2.1, 2.2, 3.1, 3.2
+  (pages 1, 3, 3, 5, 6, 7, 7, 9, 11, 12, 14). Labels the paper defines also agree with its =.aux= file.
+** Proof boundaries
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-8219a3a2c24e
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- [X] Part (a) starts at the opening of Section 2 and ends before Subsection 2.1. Part (b) is Subsection 2.1, part (c) is Subsection 2.2 and ends
+  with the twelve-point word and d(K) = 12. Part (d) is the opening of Section 3. Parts (e) and (f) are Subsections 3.1 and 3.2.
+  Part (g) is the opening of Section 4 up to the proposition. The proposition's proof starts at "Exact elimination gives" and ends before the
+  descent paragraph. Part (h) starts at "If N_i is the 91-by-78 support matrix". Part (i) is Section 5, ending with
+  "This completes the proof of Theorem 1.1".
+- [X] Each of the nine parts has its own button on the theorem and its own anchor, =proof-thm:main= and =-b= to =-i=.
+** Plates
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-8218487214b5
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+Plate n is page n+1 of =visual_proof/guide.pdf=. Each plate was read against its passage.
+- Plate 1 (page 2) follows Subsection 3.1: the discriminant argument for the punctured conic y^2 = rxz with r = 2, 5, 11. Attached to
+  =sec:minimum-families=. It shows no octahedral set.
+- Plate 2 (page 3) follows the start of Subsection 3.2: the pair (1:0:2), (1:0:11) with concurrence 8, the polar line, and the counts
+  273, 1092, 546, 546, 546 (the weights 8, 6, 12, 7, 9; the sum of weight times count is 24024 = 364 times 66). Attached to =sec:pair-reconstruction=.
+- Plate 3 (page 4) follows the end of Subsection 3.2 and the statement of Theorem 1.1: R = W W^T modulo two, M R = 0, ranks 42 and 36, and the
+  common-neighbour count d_7 = 2 or 4. Attached to =thm:main=.
+- Plate 4 (page 5) follows Section 5: J_P = ((Y, -X), (Z, -Y)), J_P^2 = Delta(P) I, the counts 14, 78, 91 of conic, internal and
+  external points, and the product of J_P and J_Q for P = (1:0:2), Q = (1:0:11), which is (2, 0; 0, 11) modulo 13. Attached to =sec:ambient-plane=.
+- Alt text is the README caption of each plate, unchanged. The fixture checks that plate n shows page n+1 and that the viewer opens, at both widths.
+** Connections
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-82171078ade7
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- Theorem 1.1 uses Proposition 4.1, Equation 1 and Equation 2. The edge to Proposition 4.1 is not a cross-reference in the text. It rests on
+  part (h), which reads the orbit Gram matrices as nonzero scalars of F_8^12.
+- Proposition 4.1 uses Equation 2, which its proof cites.
+- Section nodes (3, 3.1, 3.2, 4, 5) carry the plate links and the order of use: Section 4 uses Section 3.2 (its relation representatives) and
+  Section 5 uses Sections 3 and 4 (the matrix M and the group G). Subsection 3.1 is context for Subsection 3.2, not a dependency.
+- Sources. Ball and Lavrauw (Lemma 27) is used in part (b). Madison and Wu give dim K = 36 and the module theorem. Their module theorem is used only in
+  the descent paragraph. The rest are credited or compared: Droms, Mellinger and Meyer, Hollmann and Xiang (dictionary only), Hollmann's thesis,
+  Tranchida and Ma, Liu and Tian. Each source node says which. Paper VI is a node in the coda and attached to nothing.
+- Formal evidence. The released paper excludes its Lean package. All nodes carry coverage =absent=. The detail text states, from Table 1 and
+  Section 6, which steps are proved in the text, which rest on exact computation and which are Lean or native evaluation in the separate package.
+** Notation
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-82166354ca4e
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+=papers/q13-passant-code/notation/symbols.tex=. All scopes: the abstract, Sections 1 to 7, Subsections 2.1, 2.2, 3.1 and 3.2, the references,
+the coda =clebsch-rigidity-from-sparse-shadows=, and two passages of Subsection 2.1 where letters are rebound.
+- Local rebinding in 2.1: the passage on the positive semidefinite certificate rebinds x (polynomial variable) and t (evaluation point), and
+  adds chi_C, f, g. The clique passage binds c and v. This keeps them off the array column specifiers of the tables, which a one-letter symbol would
+  otherwise decorate and break.
+- Reused letters with their own scoped entries: P, Q, R, S, X, A, B, C, I, i, j, r, t, x, y, z, f, g, Delta, h, c, d, D_{24} and others.
+  The caption's A_5, z, X_0(3) and P^1(F_5) are entries of the coda. Symbols only inside the programme-map figure get no entry.
+** Audit
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-8215282b34f7
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+=uv run papers/scripts/reader_audit.py --paper q13-passant-code --site SITE --json=: no errors, 189 definitions, all used, 235 spellings, 234 matched
+(the unmatched spelling is a plain =t= in the certificate passage, where only =t >= 0= and =-t= occur).
+Unmapped tokens (55). None is a paper symbol:
+- Table and array layout: array, aligned, gathered, pmatrix, smallmatrix, begin, end, hline, left, right, bigl, bigr, underbrace, substack,
+  qquad, quad, and the column specifiers c, cccccc, rrrrr, rrrrrr, rrrrrrr, rrrrrrrrrrrrrr. The token =\z= is a row break glued to z in the matrix of J_P.
+- Relations and arrows: le, ge, in, cong, subset, subseteq, iff, ni, to, Longrightarrow, longmapsto, ne, setminus, sqcup, otimes, cdot, cdots.
+- Standard operators: ker, dim, det, sum, prod, binom, frac, bmod, pmod.
+- The row labels AA, AB, AC, BB, BC of the table of orbit pairs in Subsection 2.1. They name pairs of the orbits A_i, B_i, C_i, and a
+  juxtaposition of two orbit names is not a product of the matrix symbols A, B, C.
+- The bare index =i= of =\sum_i= in Subsection 2.2. The matcher does not decorate a letter that follows an underscore.
+** Fixtures
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-82147c5dd313
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- =q13QA.html= (desktop 1440 and phone 375): block counts, math errors, notation coverage, local rebinding, series verse and programme links,
+  reading map layout, proof navigation and Back, plate chapters, plate dialog, alternate theme, guide page.
+- Full =check_readers.py SITE --browser= on the scratch site, after the adapter commit: 21 Readers passed and all 15 fixtures passed
+  (ameQA, balanceQA, barrierQA, chordalQA, cycleQA, deskQA, m1QA, plateQA, q13QA, readerQA, recoveryQA, rigidityQA, skewnessQA, typeQA, batch browserQA).
+  Rebuilding clebsch-rigidity and chordal-conference-reconstruction with the committed =clebsch_series.py= and with its previous version gave
+  identical =read/= and =proof/= trees.
+** Looked at
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-8213b67e52c6
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+Opening, Theorem 1.1 with its proof buttons, proof part (b), the programme map and its caption, the coda, and a phone view, in headless Chromium.
+
+* Uncertain
+:PROPERTIES:
+:ID: org:01a28c81-fecc-7140-8394-82128d641ad8
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+- The edge from Theorem 1.1 to Proposition 4.1 (above).
+- The boundaries of the proof parts. They are the Reader's reading of an argument that the paper does not mark.
+- The meaning given to chi, which the paper uses without restating it, and to p_{3,9}^{10}, whose convention is inferred from the count 78 times 14 times 2.
+
+* Observations on the manuscript
+:PROPERTIES:
+:ID: org:01a28c81-fecb-75fa-8591-bb7140951b47
+:ADDED: [2026-12-18 Fri 21:14]
+:END:
+No error found. One gap in evidence: Equation 2 includes A_1(A_9 + A_10 + A_12) = 0 and the same for A_3, which need the products A_1 A_r and A_3 A_r.
+The displayed intersection table lists no such row, and the text says that a "same representative multiplication" gives them.
