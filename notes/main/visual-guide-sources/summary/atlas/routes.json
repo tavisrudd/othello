@@ -6,13 +6,13 @@
       {
         "id": "chordal_conference_reconstruction",
         "label": "Nodes",
-        "side": "above",
+        "side": "right",
         "text": "Give one triple a plus sign and the other a minus. Reversing all six signs leaves the same point in projective space. The ten points are the nodes of the Segre cubic."
       },
       {
         "id": "conference_cut_spectra",
         "label": "Cuts",
-        "side": "above",
+        "side": "below",
         "text": "Use the same splits to cut a 6 × 6 conference matrix in half. Whichever three rows we take against the other three columns, the exchange spectrum is 1/5, 4/5, 4/5."
       },
       {
@@ -45,16 +45,16 @@
     ],
     "legs": [
       [
-        451,
-        451,
-        504,
-        502
+        376,
+        372,
+        392,
+        424
       ],
       [
-        607,
-        486,
-        629,
-        460
+        498,
+        466,
+        590,
+        400
       ],
       [
         741,
@@ -120,19 +120,19 @@
       {
         "id": "clebsch_rigidity__clebsch_rigidity",
         "label": "Ties",
-        "side": "above",
+        "side": "below",
         "text": "When several codewords are equally close, keep track of the ties. For the Clebsch code they recover a 6 × 6 conference matrix up to switching signs at vertices and reversing all signs."
       },
       {
         "id": "clebsch_passages",
         "label": "Triangles",
-        "side": "below",
+        "side": "above",
         "text": "Multiply the three signs around a triangle. Switching at a vertex changes two factors, so the product survives. These products supply the coefficients of the conference cubic."
       },
       {
         "id": "conference_cut_spectra",
         "label": "Cuts",
-        "side": "above",
+        "side": "below",
         "text": "Instead of triangles, take two triples and keep the signs between them. Among symmetric conference matrices of order greater than two, only order six gives the same exchange spectrum for every balanced cut."
       },
       {
@@ -149,22 +149,22 @@
     ],
     "legs": [
       [
-        384,
-        457,
-        425,
-        469
+        372,
+        366,
+        410,
+        346
       ],
       [
-        518,
-        486,
-        531,
-        500
+        462,
+        376,
+        448,
+        424
       ],
       [
-        610,
-        479,
-        629,
-        443
+        498,
+        466,
+        590,
+        400
       ]
     ]
   },
@@ -191,11 +191,11 @@
       {
         "id": "icosahedral_cubic_pencil",
         "label": "Forms",
-        "side": "below",
+        "side": "right",
         "text": "Come back to the smooth members in characteristic zero. Each has three equivariant Pfaffian presentations. The kernel of an elliptic 3-isogeny controls how Galois permutes them.",
         "offset": [
-          -18,
-          0
+          20,
+          46
         ]
       },
       {
@@ -212,22 +212,22 @@
     ],
     "legs": [
       [
-        387,
-        424,
-        376,
-        510
+        362,
+        420,
+        400,
+        520
       ],
       [
+        570,
+        500,
         590,
-        605,
-        676,
-        387
+        420
       ],
       [
-        532,
-        329,
-        519,
-        314
+        540,
+        322,
+        520,
+        310
       ]
     ]
   },

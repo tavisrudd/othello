@@ -10,7 +10,8 @@
     "lettering": [21, 8, 1],
     "window": [131, 5, 465],
     "island": "continent",
-    "bounds": [175, 55, 555, 315],
+    "bounds": [175, 55, 555, 345],
+    "pages": 2,
     "secondary": {
       "cubic_gluing_resolvent": "Why do five ways of gluing fall into a group of three and a group of two?"
     }
@@ -27,6 +28,7 @@
     "window": [558, 14, 460],
     "island": "continent",
     "bounds": [600, 70, 985, 345],
+    "pages": 3,
     "secondary": {
       "optimal_selmer_fields": "How small can a field extension be if we want it to fix r independent vectors?",
       "frobenius_avoidance": "Which residual Frobenius ratios can be avoided alongside any finite list of eigenvalues?"
@@ -35,8 +37,8 @@
   {
     "code": "FI",
     "heading": "Feynman Integrals and Monodromy",
-    "label": "Mathematical physics",
-    "map_label": "MATHEMATICAL PHYSICS",
+    "label": "Feynman integrals",
+    "map_label": "FEYNMAN INTEGRALS",
     "subtitle": "Sunset integrals",
     "color": "#395D83",
     "label_pos": [890, 756],
@@ -87,31 +89,28 @@
   {
     "code": "ST",
     "heading": "Exact Sampling Distributions",
-    "label": "Statistics",
-    "map_label": "STATISTICS",
+    "label": "Sampling distributions",
+    "map_label": "SAMPLING DISTRIBUTIONS",
     "subtitle": "Sample skewness and K3 periods",
     "color": "#805C18",
-    "label_pos": [864, 404],
-    "lettering": [20, 6, -5],
+    "label_pos": [852, 402],
+    "lettering": [17, 6, -5],
     "window": [654, 307, 404],
     "island": "continent",
     "bounds": [735, 390, 975, 528]
   },
   {
-    "code": "CL",
-    "heading": "The Clebsch and Conference-Matrix Series",
-    "label": "Algebraic combinatorics",
-    "map_label": "ALGEBRAIC COMBINATORICS",
-    "subtitle": "Clebsch and conference matrices",
+    "code": "DN",
+    "heading": "Dynamical Systems on Networks",
+    "label": "Dynamical systems on networks",
+    "map_label": "DYNAMICAL SYSTEMS",
+    "subtitle": "Oscillators and structural balance",
     "color": "#AD3D28",
-    "label_pos": [491, 435],
-    "lettering": [18, -6, 5],
-    "window": [237, 254, 497],
+    "label_pos": [577, 420],
+    "lettering": [18, -5, 2],
+    "window": [442, 338, 290],
     "island": "continent",
-    "bounds": [310, 340, 685, 565],
-    "secondary": {
-      "clebsch_rigidity__clebsch_rigidity": "Can we recognize six points from the places their fifteen chords miss?"
-    }
+    "bounds": [465, 395, 690, 535]
   },
   {
     "code": "FG",
@@ -124,8 +123,9 @@
     "lettering": [19, 6, -3],
     "window": [0, 248, 445],
     "island": "continent",
-    "bounds": [50, 325, 285, 590],
+    "bounds": [50, 325, 425, 590],
     "secondary": {
+      "clebsch_rigidity__clebsch_rigidity": "Can we recognize six points from the places their fifteen chords miss?",
       "continuation_graph_rigidity": "If we only know which pairs of points cannot extend a frame together, can we recover the field?"
     }
   },
@@ -140,7 +140,7 @@
     "lettering": [17.0, 6, 0],
     "window": [226, 511, 423],
     "island": "continent",
-    "bounds": [270, 595, 585, 745],
+    "bounds": [270, 540, 585, 745],
     "secondary": {
       "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?",
       "ame_verification": "Under a total site budget across four registers, how many allocations suffice to verify an AME state?"

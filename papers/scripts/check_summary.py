@@ -13,7 +13,7 @@ to each ID. The single ERG software node is excluded from manuscript totals.
 ABSTRACTS.md alone assigns and orders the disciplines. The README tables, map,
 navigation and Discover leads, and the GUIDES.md sections, must agree with it.
 series.json lists the series. --refresh rewrites the README copy of that list.
-The atlas is built separately, so its differences are printed as a note.
+The regions of the built atlas must also agree. Its Makefile rebuilds it.
 
 Checks consistency, not mathematical classification, rendering or remote state.
 """
@@ -156,9 +156,7 @@ def grouping_errors(readme, index, abstracts):
 
 
 def atlas_differences(abstracts, summary, areas_path):
-    """Papers whose region in the separately built atlas differs from ABSTRACTS.md."""
-    if not areas_path.is_file():
-        return []
+    """Papers whose region in the built atlas differs from ABSTRACTS.md."""
     headings = {row["code"]: row.get("heading") for row in json.loads(areas_path.read_text())}
     data = json.loads((summary / "docs/data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
     placed = {row["url"].removeprefix("../paper/").strip("/"): headings.get(row["area"])
@@ -310,7 +308,8 @@ def main():
     errors.extend(guide_errors(index, summary, sources))
     errors.extend(grouping_errors(bodies[0], index, bodies[1]))
     errors.extend(series_errors(bodies[0], block))
-    differ = atlas_differences(bodies[1], summary, PAPERS.parent / ATLAS_AREAS)
+    if differ := atlas_differences(bodies[1], summary, PAPERS.parent / ATLAS_AREAS):
+        errors.append("atlas regions differ from ABSTRACTS.md (run its Makefile): " + ", ".join(differ))
     paths += (guide_path,)
     original += (old_index,)
     bodies += (index,)
@@ -322,9 +321,6 @@ def main():
     print(f"{sum(counts.values())} preprints · {repos} repositories · {len(counts)} areas")
     for area, count in counts.items():
         print(f"  {count:2}  {area}")
-    if differ:
-        print(f"NOTE: the atlas needs a rebuild: {len(differ)} papers differ from ABSTRACTS.md: "
-              + ", ".join(differ))
     for error in errors[:10]:
         print("ERROR:", error, file=sys.stderr)
     print(f"FAIL ({len(errors)} findings)" if errors else "PASS")

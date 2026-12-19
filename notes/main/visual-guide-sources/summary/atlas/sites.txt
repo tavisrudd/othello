@@ -28,15 +28,15 @@ FI 26 932 698 Level 48 | sunset_monodromy__sunset_congruence
 ST 27 839 487 Skewness @l | skewness_distribution
 ST 28 767 443 K3 period | skewness_k3
 ST 29 908 474 Rare peaks | skewness_peaks
-CL 30 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
-CL 31 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_companion
-CL 32 396 511 Quadratic trades | clebsch_factorization
-CL 33 485 480 Double cover | clebsch_passages
-CL 34 436 382 Two cubics | chordal_conference_reconstruction
-CL 35 564 491 Cut spectra | conference_cut_spectra
-CL 36 462 552 Cubic phase | clebsch_cubic_phase
-CL 37 670 459 Ten oscillators | conference_noise_metastability
-CL 38 550 350 Icosahedral pencil | icosahedral_cubic_pencil
+FG 30 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
+FG 31 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_companion
+FG 32 396 511 Quadratic trades | clebsch_factorization
+AG 33 450 336 Double cover | clebsch_passages
+AG 34 385 338 Two cubics | chordal_conference_reconstruction
+FG 35 420 452 Cut spectra | conference_cut_spectra
+QI 36 462 552 Cubic phase | clebsch_cubic_phase
+DN 37 670 459 Ten oscillators | conference_noise_metastability
+AG 38 550 350 Icosahedral pencil | icosahedral_cubic_pencil
 FG 39 230 454 Deep holes | high_weight_grs_cosets
 FG 40 268 392 Missed points | arcs_complete_outside_conic
 FG 41 196 356 Integral secants | integral_secant_arcs
@@ -81,4 +81,7 @@ QI 79 396 600 Local circuits @l | local_circuit_traversal
 QI 80 382 634 Repair prices @r | repair_prices
 QI 81 406 710 Channel profiles @l | channel_information_profiles
 QI 82 566 696 AME verification @l | ame_verification
+AR 83 828 76 Line-field descent | sym3_bst_selmer
+DN 84 598 490 Split square | kuramoto_split_square_barrier
+DN 85 512 474 Structural balance | structural_balance_almost_every_start
 E 00 150 712 Ergodis | ERG

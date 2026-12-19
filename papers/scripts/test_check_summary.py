@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_summary import audit, grouping_errors, guide_errors, refresh, series_block, series_errors
+from check_summary import ATLAS_AREAS, PAPERS, atlas_differences, audit, grouping_errors, guide_errors, refresh, series_block, series_errors
 import paper_routes
 
 
@@ -115,3 +115,11 @@ flowchart LR
             self.assertTrue(list(series_errors(bad, block)))
         with self.assertRaises(ValueError):
             paper_routes.series({})
+
+    def test_atlas_regions(self):
+        summary = paper_routes.SUMMARY
+        abstracts = (summary / "ABSTRACTS.md").read_text()
+        areas = PAPERS.parent / ATLAS_AREAS
+        self.assertEqual(atlas_differences(abstracts, summary, areas), [])
+        moved = abstracts.replace("\n## Dynamical Systems on Networks\n", "\n")
+        self.assertIn("conference-noise-metastability", atlas_differences(moved, summary, areas))

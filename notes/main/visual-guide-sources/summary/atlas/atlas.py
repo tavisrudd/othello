@@ -34,6 +34,7 @@ here = Path(__file__).resolve().parent
 repo = here.parents[4]
 sys.path.insert(0, str(repo / "papers/scripts"))
 
+import paper_routes
 from check_summary import PDF, node_id
 
 pub = repo / "papers/summary"
@@ -73,20 +74,6 @@ ISLAND_SEEDS = {
         (273, 760), (231, 802), (157, 812), (101, 792),
     ],
 }
-
-# This series follows the same six points into several subjects.
-SUBJECTS = {
-    "clebsch_rigidity__clebsch_rigidity": "Coding theory",
-    "clebsch_rigidity__clebsch_rigidity_computational_companion": "Finite geometry",
-    "clebsch_factorization": "Algebraic combinatorics",
-    "clebsch_passages": "Algebraic geometry",
-    "chordal_conference_reconstruction": "Algebraic geometry",
-    "conference_cut_spectra": "Spectral theory",
-    "clebsch_cubic_phase": "Quantum coding",
-    "conference_noise_metastability": "Stochastic dynamics",
-    "icosahedral_cubic_pencil": "Algebraic geometry",
-}
-
 
 def load_areas():
     items = json.loads((here / "areas.json").read_text())
@@ -158,15 +145,15 @@ def parse_catalogue(by_heading):
     }
 
 
-def web_url(key, title):
-    """Relative to docs/. The PDF keeps its standalone destinations."""
-    if key == "ERG":
-        return "../ergodis/"
-    if key == "cubic_theta_notes":
-        title = title.removesuffix(" (Working Notes)")
-    if key == "clebsch_rigidity__clebsch_rigidity_computational_companion":
-        title += " (companion)"
-    return "../paper/" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + "/"
+def web_urls():
+    """Map node IDs to paper pages relative to docs/, using the permanent aliases."""
+    abstracts = (pub / "ABSTRACTS.md").read_text()
+    counts = Counter(r for r, f in PDF.findall(abstracts))
+    urls = {
+        node_id(*PDF.search(pdf).groups(), counts): f"../paper/{alias}/"
+        for alias, (_, _, pdf) in paper_routes.catalogue(abstracts).items()
+    }
+    return urls | {"ERG": "../ergodis/"}
 
 
 def load_sites():
@@ -386,8 +373,8 @@ def check_drift():
             )
         else:
             for k, p in built_papers.items():
-                if p.get("title") != cat["name"].get(k) or p.get("headline") != headlines.get(k):
-                    errors.append(f"docs/data.js title/headline stale for {k} — run `make update`")
+                if p.get("title") != cat["name"].get(k) or p.get("headline") != headlines.get(k) or p.get("area") != sites[k][0]:
+                    errors.append(f"docs/data.js title, headline or region stale for {k} — run `make update`")
                     break
 
     state_path = here / "sync_state.json"
@@ -493,7 +480,7 @@ def run_render(destination, is_site):
     def groups(a):
         items = keys(a)
         n = len(items)
-        pages = max(1, (n + 5) // 6)
+        pages = by_code[a].get("pages") or max(1, (n + 5) // 6)
         base_sz, rem = divmod(n, pages)
         out, idx = [], 0
         for p in range(pages):
@@ -1004,7 +991,7 @@ def run_render(destination, is_site):
                 c,
             )
             draw([(0, -11), (0, -20), (10, -18), (0, -15)], c)
-        elif a == "CL":
+        elif a == "DN":
             wall(-10, -1, 20, 10)
             draw([(-13, 0), (-9, -7), (6, -7), (12, 0)], c)
             spire(0, -6, 8)
@@ -1181,10 +1168,11 @@ def run_render(destination, is_site):
         for a_cfg in area_list:
             a = a_cfg["code"]
             label, c = a_cfg["label"], a_cfg["color"]
-            numbers = interval(keys(a))
+            # The monospaced commas already leave room; spaces would crowd the label.
+            numbers = interval(keys(a)).replace(", ", ",")
             line([(1180, y - (24 if compact else 30)), (1558, y - (24 if compact else 30))], pale)
             town(1193, y - 1, a, 0.78 if len(order) > 10 else 0.80 if compact else 0.92)
-            num_z = 13 if len(order) > 10 else 14 if compact else 16
+            num_z = 12.5 if len(order) > 10 else 14 if compact else 16
             lbl_z = 18 if len(order) > 10 else 18.5 if compact else 21
             sub_z = 16.5 if len(order) > 10 else 17.5 if compact else 20
             if len(order) > 10:
@@ -1519,14 +1507,14 @@ def run_render(destination, is_site):
                     png(layers, number, art / key, (42, 175, 1100, 854))
             png(layers, len(sequence) + 1, art / "world", (42, 175, 1100, 854))
 
+        urls = web_urls()
         papers = {
             k: {
                 "title": name[k],
-                "url": web_url(k, name[k]),
+                "url": urls[k],
                 "area": a,
                 "n": n if n != "00" else "E",
                 "headline": headlines[k],
-                "subject": SUBJECTS.get(k),
             }
             for k, (a, n, _, _, _s) in sites.items()
         }

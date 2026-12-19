@@ -81,5 +81,8 @@
   "local_circuit_traversal": "When each local gate has zero source-to-target amplitude, intermediate outside probabilities sum to at least the final target probability; two-qubit gates on three qubits attain peak 1/(m − 1) in m gates.",
   "repair_prices": "Classifies all implications among nine observations of a linear repair port, bounds operational price ambiguity, and finds eight inequivalent binary designs matching on all prices and tag assignments.",
   "channel_information_profiles": "The less noisy order cuts out the closure of simultaneously realizable mutual-information fractions across finite channels, and two ordered channels tying at one interior fraction tie at every interior fraction.",
-  "ame_verification": "Under any total site budget across registers of an even-site AME state, at most two allocations suffice for optimal detection against entangled sources, while a single allocation can fall short."
+  "ame_verification": "Under any total site budget across registers of an even-site AME state, at most two allocations suffice for optimal detection against entangled sources, while a single allocation can fall short.",
+  "sym3_bst_selmer": "On three curves the two Buhler–Schoen–Top cycles are independent modulo 5. Under the Extended Riemann Hypothesis they give an integral basis of the 5-adic Selmer group.",
+  "kuramoto_split_square_barrier": "In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.",
+  "structural_balance_almost_every_start": "When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow."
 }
