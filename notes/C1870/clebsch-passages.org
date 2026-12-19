@@ -1,0 +1,55 @@
+#+title: C1870 — Reader for clebsch-passages (Clebsch III)
+#+date: 2026-12-18
+
+* What was built
+Adapter files =notes/C1804/passages_manuscript.py=, =passages_network.py=, =passages_guide.py=, =passages_scopes.py=
+and the fixture =passagesQA.html=. The manuscript is assembled from its included sections in document order, read from
+=papers/clebsch-passages= (the authority). The only shared change is in =clebsch_series.py=: a figure may carry any
+placement option, not only =[H]=, and a plain =enumerate= is left to pandoc. The Readers of papers I, IV, V and VI
+rebuilt byte for byte identical to a build from the previous revision of the generator.
+
+Counts: 14 statements, 8 proofs, 7 numbered displays, 3 diagrams, 6 plates, 56 Connections nodes, 530 notation
+definitions (104 scope reuses, 59 aliases). The audit finds all 530 definitions used and 645 of 666 spellings.
+
+* Manual checks
+- [X] Opening question and statements. The abstract, the introduction and Theorem 1.1 (arithmetic incidence cover) are
+  shown as printed. The adapter asserts that every formula of the pane carries the manuscript's TeX in the same order
+  and that the prose differs from pandoc's own reading of the TeX only in statement and proof headings.
+- [X] Numbers against the PDF. =check_numbers= in the adapter reads the PDF: all 14 statement headings
+  (1.1 p3, 1.2 p4, 4.1 p13, 4.2 p14, 5.1 p17, 5.2 p19, 5.3 p20, 5.4 p22, 5.5 p23, 5.6 p26, 5.7 p27, 5.8 p28, 6.1 p30,
+  6.2 p32), the seven equation numbers and the three figure numbers sit on the printed page. The manuscript has no
+  label on its Introduction, its Conclusion, four subsections and the remark 6.2, so the adapter gives them anchors.
+  The numbering of everything after them then agrees with the PDF destinations.
+- [X] Proof boundaries. Eight proof environments follow Propositions 4.1 and 4.2 and Theorems 5.1, 5.2, 5.3, 5.5, 5.6
+  and Proposition 5.4. Theorem 1.1 is proved in Section 2.3, Proposition 1.2 in Sections 3.1 to 3.3 (it ends "This
+  proves Proposition 1.2") and Theorem 6.1 in Section 6.1, so those three link to their sections and the static
+  checker has the expected order. Remarks 5.7, 5.8 and 6.2 have no proof.
+- [X] Diagrams. The three TikZ pictures are drawn from the PDF with =figure_svg.inline=, arrows included, on the shared
+  palette. The source-shadow-return scheme (seven linked boxes), the four constructions of the cubic (nine) and the
+  programme map (six, to the papers). The tables are data tables and stay tables: the printed signs of the outer
+  coefficient words and the reduced Jacobian are arrays of the manuscript, kept as displays.
+- [X] Plates. Plate n is PDF page n+1. Each plate was compared with its passage. Plate 1 shows the Gram determinants
+  4t⁴ and 4t² of Proposition 4.1. Plate 2 the square-class argument inside the proof of Theorem 1.1. Plate 3 the six
+  matchings of Theorem 5.1(2) with the opposite orientation (−4 against +4). Plate 4 switching and alignment, the
+  definitions of Section 5.3. Plate 5 the cuts and pair tests in the proof of Theorem 5.6. Plate 6 the
+  three-outside-vertex step and the graphs G and H of Remark 5.7, checked edge by edge against the TeX.
+- [X] Connections. Every edge is anchored in the text by =check= in the network adapter. The statuses separate
+  Manuscript, Computer-assisted and Lean-checked in part, following Appendix B. The Lean gates check mechanisms only.
+- [X] Notation. Every symbol is defined in each section that uses it, the coda included. Letters rebound inside one
+  subsection are scoped by passage. The browser fixture rejects an entry without a match, a dollar sign in a title,
+  a placeholder, a non-ASCII mathematical character and any KaTeX error in a note.
+- [X] Disclosure. The build compares the rendered attestation with the approved text.
+- [ ] Supervising session: read the symbol meanings against the paper and look at the rendered pages.
+
+* Flagged
+1. KaTeX has no =@{...}= column specifier. The first display of the proof of Theorem 5.6 (the signature table,
+   =\begin{array}{c|c@{\qquad}c|c}= with rows =p_x&\text{aligned triples}&p_x&\text{aligned triples}=) stays as TeX
+   source in the pane. It is left unchanged. The fixture expects exactly this one error.
+2. Evidence records disagree. =verification/trust_manifest.json= (OPER-1) calls the coherence of the outer family and
+   the spectral-block comparison formalized, while its own =formal_coverage.boundary= and Appendix B of the paper call
+   them human proofs. The Reader follows the paper. =FORMAL_COMPANION.json= says no claim depends on Lean.
+3. The local mirror =~/src/math-papers/clebsch-passages= has an older PDF and a coda without repository links. The
+   Reader reads the authority in =papers/=, so =sync_readers.py= will report the difference.
+4. Plate 3 begins "Use the signed pentagon of Paper I". The manuscript attributes the order-six switching class to
+   Bussemaker, Mathon and Seidel, and the coda lists Paper I as the deep-hole paper.
+5. Registration in =notes/C1799/preview/release.py= is not done (out of scope).

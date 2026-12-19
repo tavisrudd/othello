@@ -1,0 +1,2752 @@
+% Reader notation for clebsch-passages. Read as data by the Reader and reader_audit.py; never input into the manuscript.
+% Scope IDs are the Reader anchors: paper-start is the title and abstract, the others are sections, subsections that rebind
+% letters, passages of Section 5, the series coda and the appendices.
+
+% ---------------------------------------------------------------- Title and abstract
+\ReaderSymbol{paper-start}{H}
+  {Harmonic cubics}
+  {Vector space}
+  {The rational seven-dimensional space of harmonic cubics in three variables, that is the cubics killed by the Laplacian of $x^2+y^2+z^2$.}
+  {The projective space $\mathbf P(H)$ is the base of Hitchin's cover.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{\mathbf P}
+  {Projective space}
+  {Variety}
+  {$\mathbf P(H)$ is the projective space of lines in $H$, the base of the incidence cover.}
+  {It is also used for projective spaces of other vector spaces.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{\Q}
+  {Rational numbers}
+  {Field}
+  {The field of rational numbers.}
+  {$\Q(\mathbf P(H))$ is the field of rational functions on $\mathbf P(H)$.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{J_0}
+  {Branch sextic}
+  {Polynomial}
+  {The rational equation of the reduced branch sextic of the cover, normalized by its pullback to the Clebsch chart.}
+  {The cover has function field $\Q(\mathbf P(H))(\sqrt{5J_0})$.}
+  {thm:arithmetic-main}
+\ReaderSymbol{paper-start}{\sigma_3}
+  {Clebsch cubic}
+  {Polynomial}
+  {The invariant cubic on the four-space $V$ of the Clebsch chart.}
+  {The pullback of $J_0$ is $16\sigma_3^2$.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{\iota_t}
+  {Clebsch chart}
+  {Linear map}
+  {The linear chart from the four-space $V$ over $\Q(\sqrt5)$ into the harmonic cubics.}
+  {It is defined over $\Q(\sqrt5)$, not over $\Q$.}
+  {sec:cover}
+\ReaderSymbol{paper-start}{\mathcal O}
+  {Structure sheaf}
+  {Sheaf}
+  {$\mathcal O$ and $\mathcal O(-3)$ are the summands of the Stein algebra of the cover.}
+  {}
+  {thm:arithmetic-main}
+\ReaderSymbol{paper-start}{z}
+  {Odd generator}
+  {Section}
+  {The generator of the anti-invariant summand of the Stein algebra, with $z^2=5J_0$.}
+  {Deck exchange sends it to its negative.}
+  {thm:arithmetic-main}
+\ReaderSymbol{paper-start}{xyz}
+  {Rational cubic}
+  {Polynomial}
+  {The harmonic cubic $xyz$, the rational point $[xyz]$ of $\mathbf P(H)$ over which the fibre is computed.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{C}
+  {Conference matrix}
+  {Matrix}
+  {The marked symmetric conference matrix of order six.}
+  {It satisfies $C^2=5I$.}
+  {sec:marked-sheet-transport}
+\ReaderSymbol{paper-start}{Z}
+  {Marked cubic}
+  {Polynomial}
+  {The triangle-product cubic attached to the marked conference matrix.}
+  {The two sheets carry the pairs $(C,Z)$ and $(-C,-Z)$.}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{A}
+  {Real symmetric matrix}
+  {Matrix}
+  {A real symmetric zero-diagonal matrix with nonzero off-diagonal entries, as in the recognition theorem.}
+  {}
+  {thm:triangle-pfaffian-recognition}
+\ReaderSymbol{paper-start}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix, as in $A^2=\lambda I$.}
+  {}
+  {thm:triangle-pfaffian-recognition}
+\ReaderSymbol{paper-start}{\lambda}
+  {Scalar square}
+  {Scalar}
+  {The positive scalar with $A^2=\lambda I$.}
+  {}
+  {thm:triangle-pfaffian-recognition}
+\ReaderSymbol{paper-start}{n}
+  {Order}
+  {Integer}
+  {The order of the matrix $A$; the theorem forces $n=6$.}
+  {}
+  {thm:triangle-pfaffian-recognition}
+% ---------------------------------------------------------------- 1 Introduction
+\ReaderUse{sec:introduction}{paper-start}{H}
+\ReaderUse{sec:introduction}{paper-start}{\mathbf P}
+\ReaderUse{sec:introduction}{paper-start}{\Q}
+\ReaderUse{sec:introduction}{paper-start}{J_0}
+\ReaderUse{sec:introduction}{paper-start}{\sigma_3}
+\ReaderUse{sec:introduction}{paper-start}{\iota_t}
+\ReaderUse{sec:introduction}{paper-start}{\mathcal O}
+\ReaderUse{sec:introduction}{paper-start}{z}
+\ReaderUse{sec:introduction}{paper-start}{xyz}
+\ReaderSymbol{sec:introduction}{Q}
+  {Quadratic form}
+  {Polynomial}
+  {The form $Q(x,y,z)=x^2+y^2+z^2$ that defines the harmonic cubics and the polarization pairing.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{U}
+  {Isotropic three-plane}
+  {Subspace}
+  {One of the two Mukai--Umemura isotropic three-planes of $H$ that Hitchin attaches to a general cubic $f$ with $f\perp U$.}
+  {A point of the incidence variety is a pair of a cubic and such a plane.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{f}
+  {General harmonic cubic}
+  {Polynomial}
+  {A general element of $H$, whose class $[f]$ is a point of $\mathbf P(H)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{p}
+  {Cubic polynomial}
+  {Polynomial}
+  {A cubic in the polarization identity $\langle p,(a\mathbin{\cdot}x)^3\rangle=p(a)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{a}
+  {Point}
+  {Vector}
+  {The point at which the cubic $p$ is evaluated in the polarization pairing.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{x}
+  {Coordinate}
+  {Variable}
+  {The coordinate vector $(x,y,z)$ of the plane of cubics, as in $a\mathbin{\cdot}x$; it is also the coordinate of $\Q^6$ in $Z_{\mathfrak m}(x)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{K}
+  {Rational function field}
+  {Field}
+  {The function field $K=\Q(\mathbf P(H))$ of the base.}
+  {The cover is written $K(\sqrt{cJ_0})$.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{s}
+  {Rational section}
+  {Section}
+  {A nonzero rational section of $\mathcal O_{\mathbf P(H)}(3)$ used to turn $J_0$ into a function.}
+  {Replacing it changes $j_s$ by a square.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{j_s}
+  {Normalized branch function}
+  {Rational function}
+  {The function $J_0/s^2$ on $\mathbf P(H)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\mathcal O_{\mathbf P(H)}}
+  {Structure sheaf of the base}
+  {Sheaf}
+  {The structure sheaf of $\mathbf P(H)$; $J_0$ is a section of $\mathcal O_{\mathbf P(H)}(6)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\mathcal N}
+  {Stein normalization}
+  {Scheme}
+  {The finite Stein normalization of Hitchin's cover over $\mathbf P(H)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{V}
+  {Clebsch four-space}
+  {Vector space}
+  {The space of $y\in\Q^5$ with coordinate sum zero.}
+  {It carries the invariant cubic $\sigma_3$.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{y}
+  {Point of the four-space}
+  {Vector}
+  {A point $(y_1,\ldots,y_5)$ of $V$, with $\sum_i y_i=0$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{y_i}
+  {Coordinate of a point}
+  {Number}
+  {The $i$th coordinate of $y\in V$.}
+  {}
+  {sec:introduction}
+\ReaderAlias{sec:introduction}{y_i}{y_1,y_5,y_j}
+\ReaderSymbol{sec:introduction}{i}
+  {Index}
+  {Integer}
+  {An index running over the five plane triples or five labels.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{D}
+  {Principal open set}
+  {Notation}
+  {$D(\sigma_3)$ is the open set where $\sigma_3\ne0$; the same notation $D(f)$ means $f\ne0$ for a section $f$.}
+  {Not the diagonal matrix of later sections.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{E}
+  {Quadratic field}
+  {Field}
+  {The field $\Q(\sqrt5)$ over which the Clebsch chart is defined.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{V_E}
+  {Four-space over the quadratic field}
+  {Vector space}
+  {The Clebsch four-space with coefficients in $E=\Q(\sqrt5)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{V_{\Q(\sqrt5)}}
+  {Four-space over the quadratic field}
+  {Vector space}
+  {The Clebsch four-space with coefficients in $\Q(\sqrt5)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{H_E}
+  {Harmonic cubics over the quadratic field}
+  {Vector space}
+  {The harmonic cubics with coefficients in $E$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{H_{\Q(\sqrt5)}}
+  {Harmonic cubics over the quadratic field}
+  {Vector space}
+  {The harmonic cubics with coefficients in $\Q(\sqrt5)$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{B}
+  {Clebsch base}
+  {Variety}
+  {The projective space $\mathbf P(V_E)$ over which the pullback of the cover is normalized.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{B_+}
+  {Chart component}
+  {Variety}
+  {The component of the normalized pullback selected by the fixed isotropic plane.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{B_-}
+  {Opposite component}
+  {Variety}
+  {The component exchanged with $B_+$ by incidence deck exchange.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{U_t}
+  {Fixed isotropic plane}
+  {Subspace}
+  {Hitchin's isotropic three-plane of the Clebsch icosahedron, which selects the component $B_+$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{J_{\mathbf Z}}
+  {Integral rescaling}
+  {Polynomial}
+  {An integral square rescaling of $J_0$.}
+  {The comparison with the incidence variety is proved only after inverting an unspecified integer.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\mathfrak m}
+  {Marking datum}
+  {Datum}
+  {An ordering of the six axes, the five plane triples labelled with $q_1=xyz$ and $\sum q_i=0$, and the resulting normalized lift $\iota_t$.}
+  {It also labels the ten face axes by two-subsets of the five labels.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{q_i}
+  {Plane triple}
+  {Polynomial}
+  {The product of the three equations of the $i$th triple of mutually orthogonal symmetry planes.}
+  {They satisfy $q_1=xyz$ and $\sum_i q_i=0$.}
+  {sec:introduction}
+\ReaderAlias{sec:introduction}{q_i}{q_1}
+\ReaderSymbol{sec:introduction}{C_{\mathfrak m}}
+  {Marked conference matrix}
+  {Matrix}
+  {The conference matrix of the six normalized axes of the marking datum.}
+  {A different choice of representatives replaces it by $DC_{\mathfrak m}D$.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{Z_{\mathfrak m}}
+  {Marked triangle cubic}
+  {Polynomial}
+  {The switching-invariant cubic $\sum_{i<j<k}(C_{\mathfrak m})_{ij}(C_{\mathfrak m})_{jk}(C_{\mathfrak m})_{ki}x_ix_jx_k$ on $\Q^6/\Q\mathbf1$.}
+  {The pair $(C_{\mathfrak m},Z_{\mathfrak m})$ is the marked conference pair.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\beta}
+  {Pair-sum map}
+  {Linear map}
+  {The map $V\to\Q^{\binom52}$ with $\beta(y)_{ij}=y_i+y_j$.}
+  {It lands in the Petersen $(-2)$-eigenspace.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{A_5}
+  {Alternating group}
+  {Group}
+  {The icosahedral rotation group acting on the six axes and the five labels.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{a_i}
+  {Axis representative}
+  {Vector}
+  {The normalized representative of the $i$th icosahedral axis; changing it to $d_ia_i$ switches $C_{\mathfrak m}$ to $DC_{\mathfrak m}D$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{d_i}
+  {Axis sign}
+  {Sign}
+  {The sign by which the representative $a_i$ is rescaled.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{j}
+  {Index}
+  {Integer}
+  {An index of the five labels or six axes, as in $i<j<k$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{k}
+  {Index}
+  {Integer}
+  {An index of the six axes, as in $i<j<k$.}
+  {}
+  {sec:introduction}
+% ---------------------------------------------------------------- 2 The rational incidence cover
+\ReaderUse{sec:cover}{paper-start}{H}
+\ReaderUse{sec:cover}{paper-start}{\mathbf P}
+\ReaderUse{sec:cover}{paper-start}{\Q}
+\ReaderUse{sec:cover}{paper-start}{J_0}
+\ReaderUse{sec:cover}{paper-start}{\sigma_3}
+\ReaderUse{sec:cover}{paper-start}{\iota_t}
+\ReaderUse{sec:cover}{paper-start}{\mathcal O}
+\ReaderUse{sec:cover}{paper-start}{z}
+\ReaderUse{sec:cover}{paper-start}{xyz}
+\ReaderUse{sec:cover}{sec:introduction}{Q}
+\ReaderUse{sec:cover}{sec:introduction}{U}
+\ReaderUse{sec:cover}{sec:introduction}{H_E}
+\ReaderUse{sec:cover}{sec:introduction}{U_t}
+\ReaderUse{sec:cover}{sec:introduction}{A_5}
+\ReaderUse{sec:cover}{sec:introduction}{\mathcal N}
+\ReaderUse{sec:cover}{sec:introduction}{\mathcal O_{\mathbf P(H)}}
+\ReaderUse{sec:cover}{sec:introduction}{K}
+\ReaderUse{sec:cover}{sec:introduction}{s}
+\ReaderUse{sec:cover}{sec:introduction}{j_s}
+\ReaderUse{sec:cover}{sec:introduction}{J_{\mathbf Z}}
+\ReaderUse{sec:cover}{sec:introduction}{q_i}
+\ReaderSymbol{sec:cover}{E}
+  {Quadratic field}
+  {Field}
+  {The field $E=\Q[t]/(t^2-t-1)=\Q(\sqrt5)$ over which the Clebsch chart and the two icosahedra are defined.}
+  {Section 2.1 reuses the letter for a general quadratic extension.}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{t}
+  {Golden parameter}
+  {Element}
+  {The class of $t$ in $E$, a root of $t^2-t-1$; the Galois conjugation of $E$ is $t\mapsto1-t$.}
+  {}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{I_t}
+  {Axes of the icosahedron}
+  {Set}
+  {The six projective points that are the axes of the standard icosahedron, listed in Section 2.1.}
+  {They lie on the plane cubic $xyz=0$.}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{I_{1-t}}
+  {Conjugate axes}
+  {Set}
+  {The six axes of the conjugate icosahedron, obtained by $t\mapsto1-t$.}
+  {They share no axis with $I_t$.}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{V_t}
+  {Vanishing space of the icosahedron}
+  {Subspace}
+  {The four-dimensional subspace of $H_E$ of cubics that vanish on every axis of $I_t$.}
+  {It is the orthogonal complement of $U_t$.}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{V_{1-t}}
+  {Conjugate vanishing space}
+  {Subspace}
+  {The vanishing space of the conjugate icosahedron.}
+  {}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{H_{\mathbf C}}
+  {Complex harmonic cubics}
+  {Vector space}
+  {The harmonic cubics over the complex numbers.}
+  {}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{V_{\mathbf C}}
+  {Complex Clebsch four-space}
+  {Vector space}
+  {The Clebsch four-space over the complex numbers.}
+  {}
+  {sec:cover}
+\ReaderSymbol{sec:cover}{\mathcal I}
+  {Incidence scheme}
+  {Scheme}
+  {The scheme of pairs of a cubic and an isotropic plane orthogonal to it; its projection to $\mathbf P(H)$ is the incidence cover.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:cover}{\pi}
+  {Incidence projection}
+  {Morphism}
+  {The first projection of $\mathcal I$ to $\mathbf P(H)$, of generic degree two.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:cover}{X}
+  {Mukai--Umemura threefold}
+  {Variety}
+  {The closed subscheme of $\operatorname{Gr}(3,H)$ of isotropic three-planes; it is geometrically integral and smooth.}
+  {Section 2.3 uses the letter for a variety in the descent fact.}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:cover}{\nu}
+  {Normalization map}
+  {Morphism}
+  {The normalization $\nu:Z^\nu\to Z$ of the descended union of the two projective three-spaces.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:cover}{Z}
+  {Union of the two charts}
+  {Scheme}
+  {The descended reduced union $\mathbf P(V_t)\cup\mathbf P(V_{1-t})$; the two conjugate three-spaces meet only at $[xyz]$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:cover}{\Spec}
+  {Spectrum}
+  {Operator}
+  {The spectrum of a ring; $\Spec E$ is the fibre of $\nu$ over $[xyz]$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:cover}{\Delta}
+  {Degeneracy polynomial}
+  {Polynomial}
+  {Hitchin's invariant polynomial of degree ten on $H_{\mathbf C}$ that vanishes on cubics orthogonal to a degenerate isotropic plane.}
+  {Only its zero locus is used.}
+  {sec:rational-incidence-model}
+% ---------------------------------------------------------------- 2.1 The Clebsch chart
+\ReaderSymbol{sec:clebsch-chart}{V_E}
+  {Four-space over the quadratic field}
+  {Vector space}
+  {The space $\{(y_i)\in E^5:\sum_iy_i=0\}$, the source of the chart $\iota_t$.}
+  {}
+  {sec:cover}
+\ReaderSymbol{sec:clebsch-chart}{y^\circ}
+  {Parameter of xyz}
+  {Vector}
+  {The point $\frac15(4,-1,-1,-1,-1)$ of $V$ with $\iota_t(y^\circ)=xyz$.}
+  {Here $\sigma_3(y^\circ)=4/25$.}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{M_f}
+  {Moment operator}
+  {Matrix}
+  {Hitchin's symmetric moment operator of a real harmonic cubic $f$, divided by $4\pi$; the sextic is cut out from the coefficients of its characteristic polynomial.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{f}
+  {Real harmonic cubic}
+  {Polynomial}
+  {A real harmonic cubic, the argument of $M_f$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{S_{\mathbf C}}
+  {Clebsch diagonal surface}
+  {Surface}
+  {The complex Clebsch diagonal cubic surface in $\mathbf P(V_{\mathbf C})$, smooth and hence irreducible.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{p}
+  {Harmonic cubic}
+  {Polynomial}
+  {An element of $H_E$ tested for vanishing at the axes.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{a}
+  {Axis}
+  {Vector}
+  {A representative of a point $[a]$ of $I_t$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{R}
+  {Exchanger}
+  {Matrix}
+  {The matrix of Section 4 that carries the chart to its conjugate.}
+  {}
+  {sec:clebsch-chart}
+% ---------------------------------------------------------------- Quadratic pinching
+\ReaderSymbol{par:quadratic-pinching}{E}
+  {Quadratic extension}
+  {Field}
+  {A separable quadratic field extension $E/k$.}
+  {In the application $E=\Q(\sqrt5)$ and $k=\Q$.}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{k}
+  {Base field}
+  {Field}
+  {The field over which $E$ is a separable quadratic extension.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{A}
+  {Power series ring}
+  {Ring}
+  {The ring $E[[x_1,\ldots,x_n]]$, the normalization of the pinched ring.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{\mathfrak m}
+  {Maximal ideal}
+  {Ideal}
+  {The maximal ideal of $A$, which is the conductor of the pinching.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{R}
+  {Pinched ring}
+  {Ring}
+  {The fibre product $A\times_Ek=k+\mathfrak m$, with normalization $A$ and defect $E/k$.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{n}
+  {Number of variables}
+  {Integer}
+  {The number of power series variables, at least one; the application takes $n=3$.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{\alpha}
+  {Element outside the base field}
+  {Element}
+  {An element of $E\setminus k$, used to show $A=R+R\alpha$.}
+  {}
+  {par:quadratic-pinching}
+\ReaderSymbol{par:quadratic-pinching}{c}
+  {Residue}
+  {Element}
+  {The residue in $k$ of an element of the conductor.}
+  {}
+  {par:quadratic-pinching}
+% ---------------------------------------------------------------- 2.2 A rational incidence model
+\ReaderSymbol{sec:rational-incidence-model}{W}
+  {Rational three-space}
+  {Vector space}
+  {The space $\Q^3$ with the quadratic form $Q$.}
+  {Section 5 reuses the letter for a space of matrices.}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:rational-incidence-model}{a}
+  {Rotation axis}
+  {Vector}
+  {An element of $W$; infinitesimal rotation about $a$ acts on $H$.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:rational-incidence-model}{\omega_a}
+  {Skew form}
+  {Bilinear form}
+  {The skew form $\omega_a(p,q)=\langle a\mathbin{\cdot}p,q\rangle$ on $H$ from rotation about $a$.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:rational-incidence-model}{p}
+  {First argument}
+  {Cubic}
+  {A harmonic cubic, the first argument of $\omega_a$.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:rational-incidence-model}{q}
+  {Second argument}
+  {Cubic}
+  {A harmonic cubic, the second argument of $\omega_a$.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:rational-incidence-model}{f}
+  {Harmonic cubic}
+  {Polynomial}
+  {A harmonic cubic whose class $[f]$ is a point of $\mathbf P(H)$ in the incidence scheme.}
+  {}
+  {sec:rational-incidence-model}
+% ---------------------------------------------------------------- 2.3 Proof of Theorem 1.1
+\ReaderSymbol{sec:arithmetic-main-proof}{h}
+  {Hyperplane class}
+  {Divisor class}
+  {The hyperplane class of $\mathbf P(H)$ and its pullback to $\mathcal I$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{\mathcal U}
+  {Universal bundle}
+  {Vector bundle}
+  {The universal rank-three subbundle on $\operatorname{Gr}(3,H)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{\mathcal F}
+  {Kernel bundle}
+  {Vector bundle}
+  {The kernel of $H\otimes\mathcal O_X\to\mathcal U^*$ with $\mathcal I=\mathbf P_X(\mathcal F)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{K_{\mathcal I}}
+  {Canonical class of the incidence variety}
+  {Line bundle}
+  {The canonical bundle of $\mathcal I$, equal to $\pi^*\mathcal O_{\mathbf P(H)}(-4)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{K_X}
+  {Canonical class of the threefold}
+  {Line bundle}
+  {The canonical bundle of $X$, equal to $\mathcal O_X(-1)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{R}
+  {Ramification divisor}
+  {Divisor}
+  {The ramification divisor of $\pi$, of class $3h$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{p}
+  {Bundle projection}
+  {Morphism}
+  {The projection $p:\mathcal I\to X$ of the projective bundle.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{c}
+  {Twist constant}
+  {Rational number}
+  {The constant with $K(\sqrt{cJ_0})$ the incidence field; its square class is 5.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{g}
+  {Rational function}
+  {Function}
+  {A rational function with $d=cj_sg^2$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{D}
+  {Divisor}
+  {Divisor}
+  {A divisor on $\mathbf P(H)$ with $\operatorname{div}(d/j_s)=2D$; it is principal.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{d}
+  {Quadratic generator}
+  {Rational function}
+  {A rational function with $K(\sqrt d)$ the quadratic incidence extension.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{e}
+  {Local generator}
+  {Section}
+  {A local generator of $\mathcal O_{\mathbf P(H)}(3)$ at $[xyz]$, with $j_e=J_0/e^2$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{j_e}
+  {Local branch function}
+  {Function}
+  {The function $J_0/e^2$ near $[xyz]$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{B}
+  {Neighbourhood}
+  {Variety}
+  {A Zariski neighbourhood of $[xyz]$ over which $\pi$ is finite.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{f}
+  {Finite map}
+  {Morphism}
+  {The map $\mathcal N\to\mathbf P(H)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{\Lambda}
+  {Lattice}
+  {Lattice}
+  {A full lattice in $H$ used for the integral boundary.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{a}
+  {Integer}
+  {Integer}
+  {A nonzero integer with $J_{\mathbf Z}=a^2J_0$ integral.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:arithmetic-main-proof}{N}
+  {Inverted integer}
+  {Integer}
+  {An unspecified integer inverted so that the incidence comparison holds over $\mathbf Z[1/N]$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{par:stein-algebra}{d}
+  {Degree}
+  {Integer}
+  {The integer with $\mathcal M\simeq\mathcal O(-d)$ for the anti-invariant summand; it is 3.}
+  {}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{\mathcal M}
+  {Anti-invariant summand}
+  {Sheaf}
+  {The rank-one reflexive anti-invariant summand of $f_*\mathcal O_{\mathcal N}$, a line bundle on projective space.}
+  {}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{a}
+  {Multiplication section}
+  {Section}
+  {The section of $\mathcal M^{-2}$ that gives the multiplication on the anti-invariant summand.}
+  {Its zero divisor is the reduced branch divisor.}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{R}
+  {Discrete valuation ring}
+  {Ring}
+  {The local ring of $\mathbf P(H)$ at a codimension-one point.}
+  {}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{\varpi}
+  {Uniformizer}
+  {Element}
+  {A uniformizer of $R$.}
+  {}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{v}
+  {Valuation}
+  {Function}
+  {The valuation of $R$, with $v(a)\geq2$ excluded by normality.}
+  {}
+  {par:stein-algebra}
+\ReaderSymbol{par:stein-algebra}{f}
+  {Finite map}
+  {Morphism}
+  {The map $\mathcal N\to\mathbf P(H)$ whose pushforward splits into invariant and anti-invariant summands.}
+  {}
+  {par:stein-algebra}
+\ReaderAlias{sec:cover}{\mathcal O}{\mathcal O_X,\mathcal O_{\mathcal I},\mathcal O_{\mathcal N},\mathcal O_{\mathbf P(\Lambda)}}
+\ReaderUse{sec:cover}{sec:introduction}{D}
+\ReaderUse{sec:cover}{sec:introduction}{V}
+\ReaderSymbol{sec:cover}{K_{\mathbf P(H)}}
+  {Canonical bundle of the base}
+  {Line bundle}
+  {The canonical bundle of $\mathbf P(H)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:cover}{K_{\operatorname{Gr}(3,7)}}
+  {Canonical bundle of the Grassmannian}
+  {Line bundle}
+  {The canonical bundle of $\operatorname{Gr}(3,7)$, equal to $\mathcal O(-7)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:cover}{\pi_*}
+  {Pushforward}
+  {Operator}
+  {The direct image along the incidence projection $\pi$, as in $\pi_*R=6h$ and $\pi_*\mathcal O_{\mathcal I}$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:cover}{f_*}
+  {Pushforward}
+  {Operator}
+  {The direct image along the finite map $f:\mathcal N\to\mathbf P(H)$.}
+  {}
+  {sec:arithmetic-main-proof}
+\ReaderSymbol{sec:cover}{W}
+  {Rational three-space}
+  {Vector space}
+  {The space $\Q^3$ whose rotations act on $H$.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:cover}{X_{\mathbf C}}
+  {Complex Mukai--Umemura threefold}
+  {Variety}
+  {The complexification of $X$, identified by Hitchin with the Mukai--Umemura threefold.}
+  {}
+  {sec:rational-incidence-model}
+\ReaderSymbol{sec:clebsch-chart}{k}
+  {Base field}
+  {Field}
+  {The base field $\Q$ in the application of the pinching construction.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{n}
+  {Number of variables}
+  {Integer}
+  {The number $3$ of local coordinates of $\mathbf P(V_t)$ at the point of intersection.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{x}
+  {Point of the sphere}
+  {Vector}
+  {A point of the unit sphere $S^2$ in the definition of $M_f$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{\omega}
+  {Surface measure}
+  {Measure}
+  {The area element $d\omega$ of the sphere $S^2$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{\lambda}
+  {Eigenvalue variable}
+  {Variable}
+  {The variable of the characteristic polynomial $\lambda^3+a_1\lambda^2+a_2\lambda+a_3$ of $M_f$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{a_1}
+  {Characteristic coefficient}
+  {Number}
+  {A coefficient of the characteristic polynomial of $M_f$; Hitchin applies $3a_3-4a_1a_2$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderAlias{sec:clebsch-chart}{a_1}{a_2,a_3}
+\ReaderSymbol{sec:clebsch-chart}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order three in $M_f$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderSymbol{sec:clebsch-chart}{y}
+  {Point of the four-space}
+  {Vector}
+  {A point of $V_E$ with $\sum_iy_i=0$.}
+  {}
+  {sec:clebsch-chart}
+\ReaderAlias{sec:clebsch-chart}{y}{y_i}
+\ReaderSymbol{par:descent-lemma}{X}
+  {Normal variety}
+  {Variety}
+  {A normal geometrically integral variety over $k$ with $H^0(X,\mathcal O_X)=k$ and divisor class group without 2-torsion.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{k}
+  {Field}
+  {Field}
+  {A field of characteristic not two.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{\mathcal L}
+  {Line bundle}
+  {Line bundle}
+  {A line bundle on $X$; the section $J$ lies in $\mathcal L^{\otimes2}$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{J}
+  {Branch section}
+  {Section}
+  {A nonzero section of $\mathcal L^{\otimes2}$ with irreducible zero divisor.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{M}
+  {Quadratic extension}
+  {Field}
+  {A quadratic extension of $k(X)$ branched exactly along the zero divisor of $J$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{c}
+  {Square class}
+  {Element}
+  {The class in $k^\times/k^{\times2}$ with $M=k(X)(\sqrt{cJ})$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{x}
+  {Rational point}
+  {Point}
+  {A $k$-point of $X$ off the branch divisor, whose fibre has residue algebra $k(\sqrt{c[J(x)]})$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{e}
+  {Quadratic generator}
+  {Element}
+  {An element with $M=k(X)(\sqrt e)$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{s}
+  {Rational section}
+  {Section}
+  {A rational section of $\mathcal L$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{j}
+  {Normalized function}
+  {Function}
+  {The function $J/s^2$ with $\operatorname{div}(e/j)$ even.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:descent-lemma}{d}
+  {Residue generator}
+  {Element}
+  {An element of $k$ with residue algebra $k(\sqrt d)$ at $x$.}
+  {}
+  {par:descent-lemma}
+\ReaderSymbol{par:quadratic-pinching}{x_1}
+  {Power series variable}
+  {Variable}
+  {A variable of $A=E[[x_1,\ldots,x_n]]$.}
+  {}
+  {par:quadratic-pinching}
+\ReaderAlias{sec:cover}{q_i}{q_5}
+\ReaderSymbol{sec:arithmetic-main-proof}{w}
+  {Local generator}
+  {Element}
+  {The local generator of the normalization, with $w^2=cj_e$ near $[xyz]$.}
+  {}
+  {sec:arithmetic-main-proof}
+% ---------------------------------------------------------------- 3 Transporting the deck sign through the marking
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{\mathbf P}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{H}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{\Q}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{J_0}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{\sigma_3}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{\iota_t}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{z}
+\ReaderUse{sec:marked-sheet-transport}{paper-start}{xyz}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{\mathcal N}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{B}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{B_+}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{B_-}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{U_t}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{V_E}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{\mathfrak m}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{C_{\mathfrak m}}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{Z_{\mathfrak m}}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{q_i}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{\beta}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{A_5}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{y}
+\ReaderUse{sec:marked-sheet-transport}{sec:introduction}{y_i}
+\ReaderUse{sec:marked-sheet-transport}{sec:cover}{t}
+\ReaderUse{sec:marked-sheet-transport}{sec:cover}{\Delta}
+\ReaderSymbol{sec:marked-sheet-transport}{Z_C}
+  {Marked triangle cubic}
+  {Polynomial}
+  {The triangle cubic $Z_{\mathfrak m}$ of the matrix $C$.}
+  {It is unchanged by switching $C$ to $DCD$.}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:marked-sheet-transport}{\Delta_t}
+  {Pulled-back degeneracy polynomial}
+  {Polynomial}
+  {The pullback $\iota_t^*\Delta$ of Hitchin's degree-ten polynomial to the Clebsch chart; only its zero locus is used.}
+  {}
+  {sec:marked-normalization}
+\ReaderSymbol{sec:marked-sheet-transport}{D}
+  {Principal open set}
+  {Notation}
+  {$D(\sigma_3)$ and $D(\sigma_3\Delta_t)$ are the loci where the displayed function is nonzero.}
+  {Section 3.2 uses the letter for a diagonal sign matrix.}
+  {sec:marked-normalization}
+\ReaderSymbol{sec:marked-sheet-transport}{\Q^6}
+  {Space of axis coordinates}
+  {Vector space}
+  {The space of coordinates on the six marked axes, with $\Q\mathbf1$ the line of constant vectors.}
+  {}
+  {sec:exchanger-negation}
+% ---------------------------------------------------------------- 3.1 Normalization over the Clebsch chart
+\ReaderSymbol{sec:marked-normalization}{S}
+  {Normal domain}
+  {Ring}
+  {A normal domain in which $2$ is invertible, used in the pinching lemma.}
+  {}
+  {sec:marked-normalization}
+\ReaderSymbol{sec:marked-normalization}{a}
+  {Nonzero element}
+  {Element}
+  {A nonzero element of $S$ in the algebra $S[z]/(z^2-a^2)$; the application takes $a=4\sqrt5\,\sigma_3$.}
+  {}
+  {sec:marked-normalization}
+% ---------------------------------------------------------------- 3.2 The configuration exchanger and global negation
+\ReaderSymbol{sec:exchanger-negation}{a_0}
+  {Axis representative}
+  {Vector}
+  {A normalized representative of the $i$th ordered projective axis of the marking datum.}
+  {}
+  {sec:exchanger-negation}
+\ReaderAlias{sec:exchanger-negation}{a_0}{a_5}
+\ReaderUse{sec:exchanger-negation}{sec:introduction}{d_i}
+\ReaderSymbol{sec:exchanger-negation}{a_i'}
+  {Conjugate axis}
+  {Vector}
+  {The conjugate of the axis $a_i$ under $t\mapsto1-t$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderAlias{sec:exchanger-negation}{a_i'}{a'_{p(i)}}
+\ReaderSymbol{sec:exchanger-negation}{G}
+  {Gram matrix}
+  {Matrix}
+  {The Gram matrix of the six axes, $G=(t+2)I+tC$.}
+  {It satisfies $G^2=2(t+2)G$.}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{C}
+  {Marked conference matrix}
+  {Matrix}
+  {The displayed matrix of the six marked axes, with entries $C_{ij}$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderAlias{sec:exchanger-negation}{C}{C_{ij},C_{jk},C_{ki},C_{p(i)p(j)}}
+\ReaderSymbol{sec:exchanger-negation}{D}
+  {Diagonal sign matrix}
+  {Matrix}
+  {A diagonal matrix of signs changing the axis representatives, so that $C$ becomes $DCD$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{p}
+  {Permutation}
+  {Permutation}
+  {The permutation $(0,1,5,4,2,3)$ with $Ra_i=td_ia'_{p(i)}$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{R}
+  {Exchanger}
+  {Matrix}
+  {The orthogonal matrix of Section 4; transported Galois conjugation $R$ sends $C$ to $-C$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{u}
+  {Scalar}
+  {Number}
+  {A scalar shift in $Z_C(x+u\mathbf1)=Z_C(x)$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{x}
+  {Coordinate vector}
+  {Vector}
+  {A point of $\Q^6$ on which the cubic $Z_C$ is evaluated.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order six.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{I_3}
+  {Identity of order three}
+  {Matrix}
+  {The identity matrix of order three, as in $2(t+2)I_3$.}
+  {}
+  {sec:exchanger-negation}
+% ---------------------------------------------------------------- 3.3 Transport to degree six
+\ReaderSymbol{sec:transport-degree-six}{q_i^{(t)}}
+  {Plane triple on the chart}
+  {Polynomial}
+  {The $i$th plane-triple product of the chart $\iota_t$.}
+  {}
+  {sec:transport-degree-six}
+\ReaderAlias{sec:transport-degree-six}{q_i^{(t)}}{q_i^{(1-t)}}
+\ReaderSymbol{sec:transport-degree-six}{R}
+  {Exchanger}
+  {Matrix}
+  {The exchanger of Section 4, with $R(xyz)=-xyz$ and $Rq_i^{(t)}=-q_i^{(1-t)}$.}
+  {}
+  {sec:transport-degree-six}
+\ReaderSymbol{sec:transport-degree-six}{F_y}
+  {Zonal harmonic}
+  {Function}
+  {The degree-six zonal harmonic of $y$; reversing the chart lift reverses $y$ and $F_y$.}
+  {}
+  {sec:transport-degree-six}
+\ReaderSymbol{sec:transport-degree-six}{i}
+  {Index}
+  {Integer}
+  {A label of the five plane triples.}
+  {}
+  {sec:transport-degree-six}
+\ReaderSymbol{sec:transport-degree-six}{j}
+  {Index}
+  {Integer}
+  {A second label, as in the two-subset $\{i,j\}$.}
+  {}
+  {sec:transport-degree-six}
+\ReaderUse{sec:marked-sheet-transport}{sec:arithmetic-main-proof}{N}
+\ReaderSymbol{sec:exchanger-negation}{i}
+  {Index}
+  {Integer}
+  {A label of the six axes, as in the pair-balance sum over $k\ne i,j$.}
+  {}
+  {sec:exchanger-negation}
+\ReaderSymbol{sec:exchanger-negation}{j}
+  {Index}
+  {Integer}
+  {A second label of the six axes.}
+  {}
+  {sec:exchanger-negation}
+% ---------------------------------------------------------------- 4 Arithmetic specialization
+\ReaderUse{sec:arithmetic}{paper-start}{\Q}
+\ReaderUse{sec:arithmetic}{paper-start}{J_0}
+\ReaderUse{sec:arithmetic}{paper-start}{xyz}
+\ReaderUse{sec:arithmetic}{sec:introduction}{Q}
+\ReaderUse{sec:arithmetic}{sec:introduction}{A_5}
+\ReaderUse{sec:arithmetic}{sec:cover}{E}
+\ReaderUse{sec:arithmetic}{sec:cover}{t}
+\ReaderUse{sec:arithmetic}{sec:cover}{I_t}
+\ReaderUse{sec:arithmetic}{sec:cover}{I_{1-t}}
+\ReaderSymbol{sec:arithmetic}{\F}
+  {Finite field}
+  {Notation}
+  {$\F_q$ is the field with $q$ elements and $\F_{11}$ the field with eleven elements.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderAlias{sec:arithmetic}{\F}{\F_q,\F_{11}}
+\ReaderSymbol{sec:arithmetic}{R}
+  {Exchanger}
+  {Matrix}
+  {The orthogonal matrix $\begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix}$ with $R(I_t)=I_{1-t}$, $R^2=\operatorname{diag}(1,-1,-1)$ and $R^4=1$.}
+  {It fixes the cubic $xyz$ projectively and exchanges its two configurations.}
+  {sec:configuration-exchanger}
+\ReaderSymbol{sec:arithmetic}{x}
+  {Coordinate}
+  {Variable}
+  {A coordinate of the plane, as in $xyz=0$.}
+  {}
+  {sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{y}
+  {Coordinate}
+  {Variable}
+  {A coordinate of the plane, as in $xyz=0$.}
+  {}
+  {sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{z}
+  {Coordinate}
+  {Variable}
+  {A coordinate of the plane, as in $xyz=0$.}
+  {}
+  {sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{\Omega}
+  {Omega subgroup}
+  {Group}
+  {$\Omega_3(k)$ is the kernel of the spinor norm on $\operatorname{SO}_3(k)$, identified with $\PSL_2(k)$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderAlias{sec:arithmetic}{\Omega}{\Omega_3}
+\ReaderSymbol{sec:arithmetic}{\PSL}
+  {Projective special linear group}
+  {Group}
+  {$\PSL_2(k)$ is the group of $2\times2$ matrices of determinant one modulo scalars.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderAlias{sec:arithmetic}{\PSL}{\PSL_2}
+\ReaderSymbol{sec:arithmetic}{J}
+  {Branch function}
+  {Polynomial}
+  {An integral rescaling of the branch sextic, whose value $J(f)$ at a rational point $f$ enters the point count.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:arithmetic}{\mathcal Q_f}
+  {Fibre of the abstract cover}
+  {Scheme}
+  {The fibre over a rational point $f$ of the abstract quadratic cover $z^2=5J(f)$ over a finite field.}
+  {It has $1+\chi_q(5J(f))$ rational points.}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:arithmetic}{\chi_q}
+  {Quadratic character}
+  {Character}
+  {The quadratic character of $\F_q$, with $\chi_q(0)=0$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:arithmetic}{T_{11}}
+  {Quotient group}
+  {Group}
+  {The quotient $\operatorname{PGL}_2(11)/\PSL_2(11)$ of order two.}
+  {The exchanger represents its nontrivial element.}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:arithmetic}{f}
+  {Rational point}
+  {Point}
+  {A rational point of $\mathbf P(H)$ over a finite field in the point count.}
+  {}
+  {sec:finite-field-specialization}
+% ---------------------------------------------------------------- 4.1 The incidence fibre over [xyz]
+\ReaderSymbol{sec:incidence-fibre}{\epsilon}
+  {Triple sign}
+  {Sign}
+  {The product $\pm1$ of the three inner-product signs of a triple of axes.}
+  {The Gram determinant is $4t^4$ if $\epsilon=1$ and $4t^2$ if $\epsilon=-1$.}
+  {sec:incidence-fibre}
+% ---------------------------------------------------------------- 4.3 Finite-field specialization
+\ReaderSymbol{sec:finite-field-specialization}{k}
+  {Finite field}
+  {Field}
+  {A finite field of odd characteristic other than 5 in which 5 is a square.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:finite-field-specialization}{\theta}
+  {Spinor class}
+  {Character}
+  {The spinor class of an element of $\operatorname{SO}_3(k)$, here $\theta(R)=2$ in $k^\times/k^{\times2}$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:finite-field-specialization}{s_{e_2}}
+  {Reflection}
+  {Isometry}
+  {The reflection in the vector $e_2$; the exchanger is $s_{e_2}s_{e_2-e_3}$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderAlias{sec:finite-field-specialization}{s_{e_2}}{s_{e_2-e_3}}
+\ReaderSymbol{sec:finite-field-specialization}{v}
+  {Vector}
+  {Vector}
+  {A vector whose reflection has spinor class $Q(v)$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderSymbol{sec:finite-field-specialization}{e_2}
+  {Basis vector}
+  {Vector}
+  {The second standard basis vector of $k^3$.}
+  {}
+  {sec:finite-field-specialization}
+\ReaderAlias{sec:finite-field-specialization}{e_2}{e_3}
+\ReaderSymbol{sec:arithmetic}{p}
+  {Prime}
+  {Integer}
+  {A prime of the finite field, excluded here only when it is 2 or 5.}
+  {}
+  {sec:finite-field-specialization}
+% ---------------------------------------------------------------- 5 The conference operator and its cubic shadows
+\ReaderUse{sec:conference-operator}{paper-start}{\Q}
+\ReaderUse{sec:conference-operator}{sec:introduction}{A_5}
+\ReaderSymbol{sec:conference-operator}{X}
+  {Six-axis set}
+  {Set}
+  {The ordered set $\{0,\ldots,5\}$ of the six marked axes.}
+  {Later passages use the letter for other objects.}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{A_X}
+  {Quotient space}
+  {Vector space}
+  {The space $\Q^X/\Q\mathbf1$ of vectors modulo constants, on which the cubics are defined.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{\mathcal T}
+  {Outer six-set}
+  {Set}
+  {The set of six synthematic totals, the labelled one-factorizations of $K_X$.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{T}
+  {Total}
+  {Element}
+  {One of the six totals, a one-factorization of the complete graph on $X$.}
+  {Section 5.1 uses the letter for a tangent space.}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset of $X$, indexing a triangle.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{\epsilon_T}
+  {Triangle colouring}
+  {Sign function}
+  {The sign $\epsilon_T(S)=\pm1$ that the total $T$ assigns to a three-subset $S$.}
+  {It satisfies the four-point two-graph identity.}
+  {sec:conference-operator}
+\ReaderAlias{sec:conference-operator}{\epsilon_T}{\epsilon_{gT},\epsilon_{T_0},\epsilon_{pT_0}}
+\ReaderSymbol{sec:conference-operator}{\tau_T}
+  {Parity form of a colouring}
+  {Function}
+  {The function with $\epsilon_T(S)=(-1)^{\tau_T(S)}$.}
+  {Section 5.3 uses $\tau$ for a general two-graph.}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{g}
+  {Permutation}
+  {Permutation}
+  {An element of $S_X$ acting on totals and subsets.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{Q}
+  {Four-set}
+  {Subset}
+  {A four-subset of $X$ over which the two-graph identity sums.}
+  {Section 5.3 uses $Q$ for an aligned anchor.}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{J_T}
+  {Outer cubic}
+  {Polynomial}
+  {The cubic $\sum_{|S|=3}\epsilon_T(S)x_S$ of the total $T$.}
+  {}
+  {sec:conference-operator}
+\ReaderAlias{sec:conference-operator}{J_T}{J_{T_r}}
+\ReaderSymbol{sec:conference-operator}{x_S}
+  {Monomial}
+  {Monomial}
+  {The product $\prod_{i\in S}x_i$ over the three-subset $S$.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{T_0}
+  {Base total}
+  {Element}
+  {The total attached to the matrix displayed in Section 3.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{T_r}
+  {Translate of the base total}
+  {Element}
+  {The total $p_rT_0$, one of the six outer translates.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{p_r}
+  {Permutation}
+  {Permutation}
+  {The permutation of the $r$th row of the table of coefficient words.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{C_T}
+  {Conference matrix of a total}
+  {Matrix}
+  {A representative symmetric conference matrix whose triangle products are $\epsilon_T$, with $C_T^2=5I$.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order six.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{x}
+  {Coordinate vector}
+  {Vector}
+  {A point of $\Q^6$ or $A_X$, the argument of the cubics.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{r}
+  {Row index}
+  {Integer}
+  {The index of a row of the table, from 0 to 5.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{i}
+  {Index}
+  {Integer}
+  {A label of an axis.}
+  {}
+  {sec:conference-operator}
+% ---------------------------------------------------------------- 5.1 Four cubic shadows
+\ReaderSymbol{sec:four-shadows}{K_T}
+  {Middle exterior power}
+  {Matrix}
+  {The matrix $*\bigwedge^3C_T$ on the exterior cube, whose diagonal entries $(K_T)_{SS}$ are $4\epsilon_T(S)$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{Z_T}
+  {Marked cubic of a total}
+  {Polynomial}
+  {The cubic $\frac14\sum_{|S|=3}(K_T)_{SS}x_S$, equal to $J_T$.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{Z_T}{Z_U}
+\ReaderSymbol{sec:four-shadows}{D_x}
+  {Diagonal matrix}
+  {Matrix}
+  {The diagonal matrix $\operatorname{diag}(x)$; $[D_x,C_T]$ is skew with entries $(x_i-x_j)(C_T)_{ij}$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{S^c}
+  {Complementary triple}
+  {Subset}
+  {The complement of $S$ in $X$, listed in increasing order.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{\sigma}
+  {Sum of a subset}
+  {Integer}
+  {The sum $\sigma(S)=\sum_{i\in S}i$ of the elements of a three-subset.}
+  {It gives the sign of the Hodge star.}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{a_T}
+  {Value of a six-tuple}
+  {Number}
+  {The $T$th entry of a six-tuple $(a_U)_{U\in\mathcal T}$ to which the centering is applied.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{a_T}{a_U}
+\ReaderSymbol{sec:four-shadows}{W_T}
+  {Centered determinant}
+  {Polynomial}
+  {The centered square $Z_T^2-\frac16\sum_UZ_U^2$, equal to $\frac1{16}\operatorname{center}_T\det[D_x,C_T]$.}
+  {The vector $W$ is the Segre--Igusa polar map.}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{E}
+  {Quadratic field}
+  {Field}
+  {The field $\Q(\sqrt5)$ over which the spectral projections of $C_T$ are defined.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{P_{T,\pm}}
+  {Spectral projection}
+  {Matrix}
+  {The projection $(I\pm C_T/\sqrt5)/2$ onto the $\pm\sqrt5$-eigenspace of $C_T$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{V_{T,\pm}}
+  {Spectral subspace}
+  {Subspace}
+  {The image of $P_{T,\pm}$, a three-dimensional subspace of $E^6$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{B_T}
+  {Spectral block}
+  {Linear map}
+  {The restricted map $P_{T,-}D_x|_{V_{T,+}}$ from $V_{T,+}$ to $V_{T,-}$.}
+  {Its determinant lies in a determinant line, oriented through the marking.}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{z_T}
+  {Segre coordinate}
+  {Coordinate}
+  {A coordinate of $\mathbf P^5$ in which the Segre cubic is $\sum z_T=\sum z_T^3=0$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{N_{E/\Q}}
+  {Field norm}
+  {Operator}
+  {The norm from $E$ to $\Q$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{\mathcal T}
+  {Outer six-set}
+  {Set}
+  {The set of six totals.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset of $X$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{C_T}
+  {Conference matrix of a total}
+  {Matrix}
+  {The conference matrix of the total $T$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{T}
+  {Total}
+  {Element}
+  {A total in $\mathcal T$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{x}
+  {Coordinate vector}
+  {Vector}
+  {The argument of the cubics.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{C}
+  {Marked conference matrix}
+  {Matrix}
+  {The displayed conference matrix of Section 3, a representative of the marked family; it satisfies $C^2=5I$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order six.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{B}
+  {Block}
+  {Matrix}
+  {In the closing paragraph, a matrix $B$ between orthonormal frames of the two spectral spaces, with $B=I_3$ as example.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{I_3}
+  {Identity of order three}
+  {Matrix}
+  {The identity matrix of order three.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{R_-}
+  {Frame of the negative space}
+  {Matrix}
+  {An orthonormal frame of the $-\sqrt5$-eigenspace; changing frames sends $B$ to $R_-^{\mathsf T}BR_+$.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{R_-}{R_+,R_-^{\mathsf T}}
+\ReaderSymbol{sec:four-shadows}{\theta}
+  {Rotation angle}
+  {Angle}
+  {The angle of a rotation in a coordinate plane that changes the permanent of $B$.}
+  {}
+  {sec:four-shadows}
+% ---------------------------------------------------------------- Recognition theorem
+\ReaderSymbol{par:recognition}{A}
+  {Real symmetric matrix}
+  {Matrix}
+  {A real symmetric matrix of even order $n\geq4$ with zero diagonal and nonzero off-diagonal entries.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{n}
+  {Order}
+  {Integer}
+  {The even order of $A$; proportionality forces $n=6$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{a_{ij}}
+  {Entry}
+  {Number}
+  {The off-diagonal entry of $A$ in row $i$ and column $j$.}
+  {}
+  {par:recognition}
+\ReaderAlias{par:recognition}{a_{ij}}{a_{ir},a_{rj},a_{jk},a_{ki},a_{ik}}
+\ReaderSymbol{par:recognition}{\mathcal T_A}
+  {Triangle cubic of a matrix}
+  {Polynomial}
+  {The cubic $\sum_{|S|=3}\bigl(\prod_{\{i,j\}\subset S}a_{ij}\bigr)x_S$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{\Phi_A}
+  {Commutator Pfaffian}
+  {Polynomial}
+  {The Pfaffian $\operatorname{Pf}[D_x,A]$ of the commutator of $A$ with the diagonal matrix of $x$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{\mu}
+  {Constant}
+  {Number}
+  {The nonzero constant with $\Phi_A=\mu\mathcal T_A$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{\lambda}
+  {Scalar}
+  {Number}
+  {The positive scalar with $A^2=\lambda I$, equal to $\sum_{r\neq i}a_{ir}^2$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{B}
+  {Sign matrix}
+  {Matrix}
+  {The rescaling of $A$ to a matrix of signs in the equal-modulus case, with $B^2=5I$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset of the indices.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order $n$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{x}
+  {Coordinate vector}
+  {Vector}
+  {The argument of the cubics.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{r}
+  {Index}
+  {Integer}
+  {An index outside $\{i,j\}$ in the sum for the coefficient of $tx_ix_j$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{i}
+  {Index}
+  {Integer}
+  {A row index of $A$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{j}
+  {Index}
+  {Integer}
+  {A column index of $A$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{x_S}
+  {Monomial}
+  {Monomial}
+  {The product of the $x_i$ over $i\in S$.}
+  {}
+  {par:recognition}
+\ReaderSymbol{par:recognition}{D_x}
+  {Diagonal matrix}
+  {Matrix}
+  {The diagonal matrix of $x$.}
+  {}
+  {par:recognition}
+% ---------------------------------------------------------------- Rigidity at the conference representative
+\ReaderSymbol{par:rigidity}{W}
+  {Space of matrices}
+  {Vector space}
+  {The fifteen-dimensional space of real symmetric order-six matrices with zero diagonal, coordinatized by the entries $a_{ij}$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{a_{ij}}
+  {Entry}
+  {Number}
+  {An entry of a matrix in $W$.}
+  {}
+  {par:rigidity}
+\ReaderAlias{par:rigidity}{a_{ij}}{a_{ik},a_{jk}}
+\ReaderSymbol{par:rigidity}{a_e}
+  {Entry at an edge}
+  {Number}
+  {The entry of $A$ at the edge $e=\{i,j\}$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{h_S}
+  {Pfaffian coefficient}
+  {Polynomial}
+  {The coefficient of $x_S$ in $\operatorname{Pf}[D_x,A]$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{\tau_S}
+  {Triangle product}
+  {Polynomial}
+  {The product $a_{ij}a_{jk}a_{ki}$ for $S=\{i,j,k\}$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{X_\varepsilon}
+  {Equality locus}
+  {Variety}
+  {The cone $\{A\in W:h_S(A)=4\varepsilon\tau_S(A)\ \text{for all}\ S\}$ with $\varepsilon=\pm1$.}
+  {}
+  {par:rigidity}
+\ReaderAlias{par:rigidity}{X_\varepsilon}{X_{+1},X_{-1}}
+\ReaderSymbol{par:rigidity}{\varepsilon}
+  {Orientation sign}
+  {Sign}
+  {The sign $\pm1$ of the oriented equality.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{F_S}
+  {Difference of cubics}
+  {Polynomial}
+  {The function $h_S-4\tau_S$ in the entries of $A$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{J}
+  {Jacobian}
+  {Linear map}
+  {The Jacobian of the twenty functions $F_S$ at $C$, a map $W\to\mathbf R^{20}$ of rank fourteen.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{C}
+  {Conference representative}
+  {Matrix}
+  {The marked representative of Section 3, a point of $X_{+1}$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset indexing one of the twenty functions.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{G}
+  {Stabilizer}
+  {Group}
+  {The stabilizer of $C$ among signed permutations modulo the global sign, a group of order sixty isomorphic to $A_5$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{D_\epsilon}
+  {Sign matrix}
+  {Matrix}
+  {The diagonal matrix of signs of a signed permutation.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{P_\sigma}
+  {Permutation matrix}
+  {Matrix}
+  {The permutation matrix of $\sigma$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{h}
+  {Element of order three}
+  {Element}
+  {An element of order three of $G$, for example $(0\,2\,4)(1\,3\,5)$ with signs $(+,-,-,-,-,+)$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{W^{\langle h\rangle}}
+  {Fixed space}
+  {Subspace}
+  {The five-dimensional subspace of $W$ fixed by $h$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{u_1}
+  {Orbit sum}
+  {Matrix}
+  {A signed sum of edge basis matrices over an orbit of $h$; the five sums $u_1,\dots,u_5$ are a basis of the fixed space.}
+  {}
+  {par:rigidity}
+\ReaderAlias{par:rigidity}{u_1}{u_2,u_3,u_4,u_5}
+\ReaderSymbol{par:rigidity}{e_{01}}
+  {Edge basis matrix}
+  {Matrix}
+  {The symmetric matrix of $W$ with one at the edge $\{0,1\}$ and zero elsewhere.}
+  {}
+  {par:rigidity}
+\ReaderAlias{par:rigidity}{e_{01}}{e_{02},e_{03},e_{04},e_{05},e_{12},e_{13},e_{14},e_{15},e_{23},e_{24},e_{25},e_{34},e_{35},e_{45}}
+\ReaderSymbol{par:rigidity}{\chi}
+  {Character}
+  {Character}
+  {The character of an irreducible representation of $G$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{A}
+  {Symmetric matrix}
+  {Matrix}
+  {A matrix of $W$.}
+  {}
+  {par:rigidity}
+\ReaderSymbol{par:rigidity}{D_x}
+  {Diagonal matrix}
+  {Matrix}
+  {The diagonal matrix of $x$.}
+  {}
+  {par:rigidity}
+% ---------------------------------------------------------------- Module form of the rigidity
+\ReaderSymbol{par:module-form}{T}
+  {Tangent space}
+  {Vector space}
+  {The tangent space at $C$ to the locus $\{A^2=\lambda I\}$, of dimension five.}
+  {Elsewhere $T$ is a total.}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{X}
+  {Tangent vector}
+  {Matrix}
+  {An element of $T$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{L}
+  {Linear space}
+  {Vector space}
+  {The space $\{X\in W:CX+XC\in\mathbf R\,I\}$ which contains $T$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{\mu}
+  {Linear functional}
+  {Function}
+  {The functional with $CX+XC=\mu(X)I$ on $L$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{\lambda}
+  {Scalar}
+  {Number}
+  {The scalar with $A^2=\lambda I$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{P}
+  {Projection}
+  {Matrix}
+  {An orthogonal projection of rank three with every diagonal entry $\frac12$, where $A/\sqrt\lambda=2P-I$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{P_+}
+  {Spectral projection}
+  {Matrix}
+  {The projection $(I+C/\sqrt5)/2$ onto the $+\sqrt5$-eigenspace of $C$.}
+  {}
+  {par:module-form}
+\ReaderAlias{par:module-form}{P_+}{P_-,P_\pm}
+\ReaderSymbol{par:module-form}{c}
+  {Scalar}
+  {Number}
+  {The scalar with $P_+XP_+=cP_+$ and $P_-XP_-=-cP_-$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{B}
+  {Cross block}
+  {Linear map}
+  {An arbitrary map $\operatorname{im}P_-\to\operatorname{im}P_+$, with $X=B+B^{\mathsf T}$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{p_i}
+  {Projected basis vector}
+  {Vector}
+  {The vector $P_+e_i$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{q_i}
+  {Projected basis vector}
+  {Vector}
+  {The vector $P_-e_i$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{D_c}
+  {Diagonal matrix}
+  {Matrix}
+  {A diagonal matrix with entries $c_i$ in a relation $\sum_ic_ip_iq_i^{\mathsf T}=0$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{G}
+  {Group}
+  {Group}
+  {The group of order sixty acting on $W$ with $W\cong\mathbf1\oplus\mathbf4\oplus\mathbf5\oplus\mathbf5$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{C}
+  {Conference representative}
+  {Matrix}
+  {The marked representative, with $C^2=5I$.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{W}
+  {Space of matrices}
+  {Vector space}
+  {The fifteen-dimensional space of symmetric matrices with zero diagonal.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order six.}
+  {}
+  {par:module-form}
+\ReaderSymbol{par:module-form}{J}
+  {Jacobian}
+  {Linear map}
+  {The Jacobian of the twenty cubic equations at $C$.}
+  {}
+  {par:module-form}
+% ---------------------------------------------------------------- Nonsingular complementary minors
+\ReaderSymbol{par:nonsingular}{A}
+  {Sign matrix}
+  {Matrix}
+  {A symmetric matrix of order six with zero diagonal and off-diagonal entries $\pm1$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset, with $S^c$ its complement.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{p}
+  {First index}
+  {Integer}
+  {An index whose row of $A[S^c,S]$ is compared with that of $q$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{q}
+  {Second index}
+  {Integer}
+  {An index distinct from $p$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{r}
+  {Third index}
+  {Integer}
+  {An index other than $p$ and $q$ that completes $S^c=\{p,q,r\}$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{t_r}
+  {Product of entries}
+  {Sign}
+  {The sign $a_{pr}a_{qr}$ for an index $r$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{k}
+  {Count}
+  {Integer}
+  {The number of $r$ with $t_r=1$.}
+  {}
+  {par:nonsingular}
+\ReaderSymbol{par:nonsingular}{g_1}
+  {Row inner product}
+  {Integer}
+  {One of the pairwise inner products $g_1,g_2,g_3$ of the rows of a $3\times3$ sign matrix.}
+  {}
+  {par:nonsingular}
+\ReaderAlias{par:nonsingular}{g_1}{g_2,g_3}
+\ReaderSymbol{par:nonsingular}{a_{pm}}
+  {Entry}
+  {Number}
+  {The entry of $A$ in row $p$ and column $m$.}
+  {}
+  {par:nonsingular}
+\ReaderAlias{par:nonsingular}{a_{pm}}{a_{qm},a_{pr},a_{qr}}
+\ReaderSymbol{par:nonsingular}{m}
+  {Column index}
+  {Integer}
+  {An index in the sum over $S$ or $S\cup\{r\}$.}
+  {}
+  {par:nonsingular}
+\ReaderAlias{sec:four-shadows}{S^c}{S^{c}}
+\ReaderAlias{sec:four-shadows}{Z_T}{Z_{gT}}
+\ReaderAlias{sec:four-shadows}{P_{T,\pm}}{P_{T,+},P_{T,-}}
+\ReaderAlias{sec:four-shadows}{V_{T,\pm}}{V_{T,+},V_{T,-}}
+\ReaderSymbol{sec:four-shadows}{e_S}
+  {Basis vector of the exterior cube}
+  {Vector}
+  {The basis vector of $\bigwedge^3$ indexed by the three-subset $S$, with Hodge star $*e_S=\operatorname{sgn}(S,S^c)e_{S^c}$.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{e_S}{e_{S^{c}}}
+\ReaderSymbol{sec:four-shadows}{a_0}
+  {Element of a three-subset}
+  {Integer}
+  {The elements $a_0<a_1<a_2$ of $S$ in increasing order; $a_k$ has $k$ elements of $S$ below it.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{a_0}{a_1,a_2,a_k}
+\ReaderSymbol{sec:four-shadows}{A}
+  {Symmetric matrix}
+  {Matrix}
+  {A symmetric matrix of order six, to which the Pfaffian and complementary-minor identities apply.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{i}
+  {Index}
+  {Integer}
+  {An axis label.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{j}
+  {Index}
+  {Integer}
+  {An axis label.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{k}
+  {Index}
+  {Integer}
+  {An axis label, or the position of an element within $S$.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:four-shadows}{g}
+  {Permutation}
+  {Permutation}
+  {An element of $S_X$ acting by $gZ_T=\operatorname{sgn}(g)Z_{gT}$.}
+  {}
+  {sec:four-shadows}
+\ReaderAlias{sec:four-shadows}{D_x}{D_{x+t\mathbf1}}
+\ReaderAlias{par:module-form}{X}{X_{ii}}
+\ReaderAlias{par:module-form}{P}{P_{ii}}
+\ReaderSymbol{par:module-form}{e_i}
+  {Standard basis vector}
+  {Vector}
+  {The $i$th standard basis vector of $\mathbf R^6$.}
+  {}
+  {par:module-form}
+\ReaderAlias{par:nonsingular}{g_1}{g_i}
+\ReaderSymbol{par:rigidity}{e}
+  {Edge}
+  {Pair}
+  {An edge $e=\{i,j\}$ of the complete graph on six vertices, with derivative $\partial F_S/\partial a_e$.}
+  {}
+  {par:rigidity}
+\ReaderAlias{par:recognition}{D_x}{D_{x+t\mathbf1}}
+% ---------------------------------------------------------------- 5.2 Exchange spectra of symmetric conference matrices
+\ReaderUse{sec:exchange-spectra}{sec:conference-operator}{I}
+\ReaderSymbol{sec:exchange-spectra}{C}
+  {Symmetric conference matrix}
+  {Matrix}
+  {A symmetric conference matrix of order $2d$, with zero diagonal, entries $\pm1$ off the diagonal and $C^2=qI$.}
+  {Order six is the case $d=3$.}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{d}
+  {Half order}
+  {Integer}
+  {The integer with $2d$ the order of $C$; both eigenspaces of $C$ have dimension $d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{q}
+  {Conference constant}
+  {Integer}
+  {The integer $q=2d-1$ with $C^2=qI$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{Y}
+  {Balanced half}
+  {Subset}
+  {A subset of $d$ coordinates, the first block of the cut.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{Y}{Y^c,Y'}
+\ReaderSymbol{sec:exchange-spectra}{A}
+  {Principal block}
+  {Matrix}
+  {The $Y\times Y$ block of $C$, a zero-diagonal sign matrix with eigenvalues $\alpha_1,\ldots,\alpha_d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{R}
+  {Cross block}
+  {Matrix}
+  {The $Y\times Y^c$ block of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{R}{R^{\mathsf T}}
+\ReaderSymbol{sec:exchange-spectra}{E}
+  {Complementary block}
+  {Matrix}
+  {The $Y^c\times Y^c$ block of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{D_Y}
+  {Cut involution}
+  {Matrix}
+  {The diagonal sign involution of the cut, with $-1$ on $Y^c$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{P_\pm}
+  {Spectral projection}
+  {Matrix}
+  {The projection $(I\pm C/\sqrt q)/2$ onto the $\pm\sqrt q$-eigenspace of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{Q_+}
+  {Isometry}
+  {Linear map}
+  {An isometry from $\mathbf R^d$ onto the image of $P_+$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{Q}
+  {Normalized conference matrix}
+  {Matrix}
+  {The matrix $C/\sqrt q$, an involution, in the proof.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{H_Y}
+  {Balanced exchange operator}
+  {Matrix}
+  {The operator $Q_+^{\mathsf T}D_YP_-D_YQ_+$ on $\mathbf R^d$.}
+  {Its spectrum is that of $RR^{\mathsf T}/q$.}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{H_Y}{H_Y^2}
+\ReaderSymbol{sec:exchange-spectra}{\alpha_1}
+  {Eigenvalue of the principal block}
+  {Number}
+  {An eigenvalue of $A$; the exchange spectrum is $1-\alpha_i^2/q$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{\alpha_1}{\alpha_d,\alpha_i}
+\ReaderSymbol{sec:exchange-spectra}{\Spec}
+  {Spectrum}
+  {Operator}
+  {The multiset of eigenvalues of an operator.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{K}
+  {Four-set}
+  {Subset}
+  {A four-subset of the coordinates.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{w}
+  {Hamilton-cycle weight}
+  {Integer}
+  {The sum $w(K)$ of the three signed Hamilton-cycle products of the four-set $K$.}
+  {It takes the values $3$ and $-1$; $K$ is aligned when $w(K)=3$.}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{c_Y}
+  {Aligned count}
+  {Integer}
+  {The number of aligned four-sets inside $Y$.}
+  {It satisfies $c_Y=c_{Y^c}$.}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{c_Y}{c_{Y^c}}
+\ReaderSymbol{sec:exchange-spectra}{F_d}
+  {Constant of the second moment}
+  {Integer}
+  {The polynomial $dq^2-2qd(d-1)+d(d-1)+12\binom d3-8\binom d4$ in $d$ and $q$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{L}
+  {Commutator}
+  {Matrix}
+  {The commutator $[D_Y,Q]$, which anticommutes with $Q$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{f}
+  {Aligned indicator}
+  {Function}
+  {The indicator of aligned four-sets, constant on four-sets when the second moment is cut-independent.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{a}
+  {Exchanged point}
+  {Element}
+  {A point of one of two balanced halves that differ in $a$ versus $b$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{b}
+  {Exchanged point}
+  {Element}
+  {The point of the other half in the one-element exchange.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{S}
+  {Three-subset}
+  {Subset}
+  {A three-subset of $Y\cap Y'$ in the exchange argument.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{\tau}
+  {Edge-sign product}
+  {Sign}
+  {The product of the three edge signs of a triple, when $d=3$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{\rho}
+  {Density of aligned sets}
+  {Number}
+  {The ratio $\rho=(d-3)/(2(2d-3))$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{\mathbf E}
+  {Expectation}
+  {Operator}
+  {The mean over a uniformly chosen balanced half.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{t}
+  {Variable}
+  {Variable}
+  {The variable of the characteristic polynomial $\det(tI-A)$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{P_\pm}{P_+,P_-}
+% ---------------------------------------------------------------- 5.3 Reconstructing the signing
+\ReaderSymbol{sec:reconstruct-signing}{\tau}
+  {Two-graph}
+  {Function}
+  {A two-graph on a finite set $V$: a map from triples to $\mathbf F_2$ satisfying the four-point parity equation.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{V}
+  {Vertex set}
+  {Set}
+  {The finite set on which the two-graph is defined.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{\mathcal A}
+  {Aligned family}
+  {Set}
+  {The family $\mathcal A(\tau)$ of four-sets on which the four values of $\tau$ are all equal.}
+  {Complementing $\tau$ preserves it.}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{r}
+  {Root}
+  {Element}
+  {A fixed vertex used to form the graph $G_r$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{G_r}
+  {Rooted graph}
+  {Graph}
+  {The graph on $V\setminus\{r\}$ with $ij$ an edge when $\tau(rij)=1$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{i}
+  {Vertex}
+  {Element}
+  {A vertex other than the root.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{j}
+  {Vertex}
+  {Element}
+  {A vertex other than the root.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{k}
+  {Vertex}
+  {Element}
+  {A vertex other than the root.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{Q}
+  {Aligned anchor}
+  {Subset}
+  {An aligned four-set $\{1,2,3,4\}$ whose edges are normalized to zero.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{p_x}
+  {Cut of an outside vertex}
+  {Vector}
+  {The vector $(e_{1x},e_{2x},e_{3x},e_{4x})\in\mathbf F_2^4$ of an outside vertex $x$, normalized with $(p_x)_4=0$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderAlias{sec:reconstruct-signing}{p_x}{p_y}
+\ReaderSymbol{sec:reconstruct-signing}{p}
+  {Cut}
+  {Vector}
+  {The cut $p_x$ of an outside vertex $x$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{s}
+  {Cut}
+  {Vector}
+  {The cut $p_y$ of a second outside vertex $y$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{e}
+  {Edge bit}
+  {Element}
+  {The edge $e_{xy}$ of $\mathbf F_2$ between the outside vertices $x$ and $y$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{e_{1x}}
+  {Edge bit to an anchor point}
+  {Element}
+  {The edge value between the anchor point $1$ and the outside vertex $x$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderAlias{sec:reconstruct-signing}{e_{1x}}{e_{2x},e_{3x},e_{4x},e_{xy}}
+\ReaderSymbol{sec:reconstruct-signing}{x}
+  {Outside vertex}
+  {Element}
+  {An outside vertex of the seven-point set.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{y}
+  {Outside vertex}
+  {Element}
+  {A second outside vertex.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{\mathcal B}
+  {Set of aligned pairs}
+  {Set}
+  {The set $\mathcal B(p,s,e)$ of pairs $ij\subset Q$ for which $\{i,j,x,y\}$ is aligned.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{B_{12}}
+  {Balanced cut}
+  {Vector}
+  {The balanced cut $1100$ of the signature table.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderAlias{sec:reconstruct-signing}{B_{12}}{B_{13},B_{14}}
+\ReaderSymbol{rem:six-point-witness}{G}
+  {First graph}
+  {Graph}
+  {The graph $\{12,15,24,25,35\}$ of the six-point witness.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{rem:six-point-witness}{H}
+  {Second graph}
+  {Graph}
+  {The graph $\{13,14,24,34,35\}$ of the six-point witness.}
+  {The two graphs have the same aligned four-sets.}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{n}
+  {Order}
+  {Integer}
+  {The number of vertices or the order of the conference matrix.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{C}
+  {Conference matrix}
+  {Matrix}
+  {A symmetric conference matrix of order $n\geq10$, with $C[Q]$ its principal submatrix on a four-set $Q$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{w}
+  {Hamilton-cycle weight}
+  {Integer}
+  {The weight $w(Q)$ with $\det C[Q]=3-2w(Q)$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{R}
+  {Ramsey number}
+  {Number}
+  {$R(3,3)=6$, which gives an aligned anchor on every seven-set.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{rem:alignment-query-count}{k}
+  {Number of tests}
+  {Integer}
+  {The number of alignment tests in a family that determines the two-graph.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{rem:alignment-query-count}{H}
+  {Binary entropy}
+  {Function}
+  {The function $H(p)=-p\log_2p-(1-p)\log_2(1-p)$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{p_i}
+  {Cut bit}
+  {Element}
+  {The $i$th bit of the cut $p$ of an outside vertex.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderAlias{sec:reconstruct-signing}{p_i}{p_j}
+\ReaderSymbol{sec:reconstruct-signing}{s_i}
+  {Cut bit}
+  {Element}
+  {The $i$th bit of the cut $s$ of the second outside vertex.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderAlias{sec:reconstruct-signing}{s_i}{s_j}
+\ReaderSymbol{sec:reconstruct-signing}{z}
+  {Third outside vertex}
+  {Element}
+  {The third outside vertex of the seven-point set $Q\cup\{x,y,z\}$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{A}
+  {Principal block}
+  {Matrix}
+  {The principal block of $C$ of Section 5.2, whose square the exchange invariant sees.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{sec:reconstruct-signing}{v}
+  {Number of points}
+  {Integer}
+  {The number of points of a graph in the cited hypomorphy theorem, whose range is $4\leq k\leq v-3$.}
+  {}
+  {sec:reconstruct-signing}
+\ReaderSymbol{rem:alignment-query-count}{u}
+  {Old vertex}
+  {Element}
+  {A vertex whose rooted value with the new vertex $v$ is to be decided.}
+  {}
+  {rem:alignment-query-count}
+\ReaderSymbol{rem:alignment-query-count}{v}
+  {New vertex}
+  {Element}
+  {The vertex attached to six anchor points whose rooted values are determined by the tests.}
+  {}
+  {rem:alignment-query-count}
+\ReaderSymbol{rem:alignment-query-count}{O}
+  {Big O}
+  {Notation}
+  {The order of growth of a query count, as in $O(n^2)$.}
+  {}
+  {rem:alignment-query-count}
+\ReaderSymbol{rem:alignment-query-count}{\tau}
+  {Two-graph}
+  {Function}
+  {The two-graph whose rooted values are recovered.}
+  {}
+  {rem:alignment-query-count}
+% ---------------------------------------------------------------- 6 The degree-six harmonic realization
+\ReaderUse{sec:harmonic}{paper-start}{\Q}
+\ReaderUse{sec:harmonic}{paper-start}{\sigma_3}
+\ReaderUse{sec:harmonic}{sec:introduction}{V}
+\ReaderUse{sec:harmonic}{sec:introduction}{y}
+\ReaderUse{sec:harmonic}{sec:introduction}{y_i}
+\ReaderUse{sec:harmonic}{sec:introduction}{\beta}
+\ReaderUse{sec:harmonic}{sec:introduction}{A_5}
+\ReaderSymbol{sec:harmonic}{\mathcal H_6}
+  {Degree-six harmonics}
+  {Vector space}
+  {The real degree-six spherical harmonics on the sphere $S^2$, of dimension 13.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{\phi}
+  {Golden ratio}
+  {Number}
+  {The number $(1+\sqrt5)/2$ in the coordinates of the face axes.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{v_{12}}
+  {Face axis}
+  {Vector}
+  {The vector of squared norm 3 that labels the face axis of the pair $\{i,j\}$ of the five labels.}
+  {}
+  {sec:harmonic}
+\ReaderAlias{sec:harmonic}{v_{12}}{v_{13},v_{14},v_{15},v_{23},v_{24},v_{25},v_{34},v_{35},v_{45},v_{ij}}
+\ReaderSymbol{sec:harmonic}{u_{ij}}
+  {Unit face axis}
+  {Vector}
+  {The unit representative $v_{ij}/\sqrt3$ of the face axis labelled by the two-subset $\{i,j\}$.}
+  {Two labels are adjacent in the Petersen graph when the pairs are disjoint.}
+  {sec:harmonic}
+\ReaderAlias{sec:harmonic}{u_{ij}}{u_{kl}}
+\ReaderSymbol{sec:harmonic}{\omega}
+  {Direction on the sphere}
+  {Vector}
+  {A point of the unit sphere $S^2$ at which the harmonics are evaluated.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{P_6}
+  {Legendre polynomial}
+  {Polynomial}
+  {The degree-six Legendre polynomial $\frac1{16}(231s^6-315s^4+105s^2-5)$.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{s}
+  {Argument}
+  {Variable}
+  {The variable of $P_6$.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{L}
+  {Zonal map}
+  {Linear map}
+  {The map $\mathbb R^{10}\to\mathcal H_6$ sending $a$ to $\sum a_{ij}P_6(u_{ij}\cdot\omega)$.}
+  {It is injective.}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{a_{ij}}
+  {Coefficient}
+  {Number}
+  {The coefficient of $P_6(u_{ij}\cdot\omega)$ in $L(a)$.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{a}
+  {Coefficient vector}
+  {Vector}
+  {A vector in $\mathbb R^{10}$ with entries $a_{ij}$.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{F_y}
+  {Zonal harmonic}
+  {Function}
+  {The harmonic $\sum_{i<j}(y_i+y_j)P_6(u_{ij}\cdot\omega)$ of a point $y\in V$.}
+  {Its spherical cubic is $-\frac{784000}{1247103}\sigma_3(y)$.}
+  {thm:harmonic-main}
+\ReaderSymbol{sec:harmonic}{f}
+  {Harmonic}
+  {Function}
+  {An element of $\mathcal H_6$ in the inner product.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{g}
+  {Harmonic}
+  {Function}
+  {A second element of $\mathcal H_6$ in the inner product.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{i}
+  {Label}
+  {Integer}
+  {One of the five labels.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{j}
+  {Label}
+  {Integer}
+  {One of the five labels.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{k}
+  {Label}
+  {Integer}
+  {One of the five labels.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{l}
+  {Label}
+  {Integer}
+  {One of the five labels.}
+  {}
+  {sec:harmonic}
+% ---------------------------------------------------------------- 6.1 Proof of Theorem 6.1
+\ReaderUse{sec:harmonic-proof}{sec:harmonic}{P_6}
+\ReaderUse{sec:harmonic-proof}{sec:harmonic}{F_y}
+\ReaderUse{sec:harmonic-proof}{sec:harmonic}{\mathcal H_6}
+\ReaderUse{sec:harmonic-proof}{sec:harmonic}{L}
+\ReaderUse{sec:harmonic-proof}{sec:harmonic}{\omega}
+\ReaderSymbol{sec:harmonic-proof}{u_e}
+  {Unit face axis}
+  {Vector}
+  {The unit axis of the label $e$, a two-subset of the five labels.}
+  {}
+  {sec:harmonic-proof}
+\ReaderAlias{sec:harmonic-proof}{u_e}{u_f}
+\ReaderSymbol{sec:harmonic-proof}{A}
+  {Petersen adjacency matrix}
+  {Matrix}
+  {The adjacency matrix of the Petersen graph in the labelling of the face axes; its eigenvalues are $3,-2,1$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{K_{ef}}
+  {Reproducing kernel}
+  {Matrix}
+  {The matrix $P_6(u_e\cdot u_f)$, equal to $\frac1{243}(196I+47J-112A)$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{G_{ef}}
+  {Gram matrix}
+  {Matrix}
+  {The Gram matrix $\langle P_6(u_e\cdot-),P_6(u_f\cdot-)\rangle=\frac1{13}K_{ef}$ for the normalized inner product.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{J}
+  {All-ones matrix}
+  {Matrix}
+  {The matrix with every entry one.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix of order ten.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{V_4}
+  {Four-dimensional constituent}
+  {Representation}
+  {The four-dimensional irreducible summand of $\mathbb R^{10}$, the $(-2)$-eigenspace of $A$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{V_5}
+  {Five-dimensional constituent}
+  {Representation}
+  {The five-dimensional irreducible summand of $\mathbb R^{10}$, the $1$-eigenspace of $A$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{\Phi}
+  {Covariant}
+  {Map}
+  {A hypothetical rotation-equivariant polynomial map from $H_{\mathbb R}$ to $\mathcal H_6$ extending the linear comparison.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{H_{\mathbb R}}
+  {Real harmonic cubics}
+  {Vector space}
+  {The real harmonic cubics, of dimension seven.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{S}
+  {Sphere}
+  {Notation}
+  {$S^2$ is the unit sphere on which the integrals are taken.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{y}
+  {Point of the four-space}
+  {Vector}
+  {A point of $V$; the fixed-line vector is $(4,-1,-1,-1,-1)$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{\omega_1}
+  {Coordinate of the sphere}
+  {Variable}
+  {The $k$th coordinate of the point $\omega$; the monomial integrals are $\omega_1^{2a}\omega_2^{2b}\omega_3^{2c}$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderAlias{sec:harmonic-proof}{\omega_1}{\omega_2,\omega_3}
+\ReaderSymbol{sec:harmonic-proof}{a}
+  {Exponent}
+  {Integer}
+  {An exponent in the monomial integral.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{b}
+  {Exponent}
+  {Integer}
+  {An exponent in the monomial integral.}
+  {}
+  {sec:harmonic-proof}
+\ReaderSymbol{sec:harmonic-proof}{c}
+  {Exponent}
+  {Integer}
+  {An exponent in the monomial integral.}
+  {}
+  {sec:harmonic-proof}
+% ---------------------------------------------------------------- Remark on the bond-order invariant
+\ReaderSymbol{rem:bond-order}{F}
+  {Spherical function}
+  {Function}
+  {A degree-six harmonic $\sum_{m=-6}^6q_{6m}Y_{6m}$ in the Condon--Shortley convention.}
+  {}
+  {rem:bond-order}
+\ReaderSymbol{rem:bond-order}{q_{6m}}
+  {Coefficient}
+  {Number}
+  {The coefficient of $Y_{6m}$ in $F$.}
+  {}
+  {rem:bond-order}
+\ReaderAlias{rem:bond-order}{q_{6m}}{q_{6m_1},q_{6m_2},q_{6m_3}}
+\ReaderSymbol{rem:bond-order}{Y_{6m}}
+  {Spherical harmonic}
+  {Function}
+  {The orthonormal spherical harmonic of degree six and order $m$.}
+  {}
+  {rem:bond-order}
+\ReaderSymbol{rem:bond-order}{W_6}
+  {Bond-order invariant}
+  {Number}
+  {The invariant $\sum_{m_1+m_2+m_3=0}\begin{pmatrix}6&6&6\\m_1&m_2&m_3\end{pmatrix}q_{6m_1}q_{6m_2}q_{6m_3}$ of $F$.}
+  {}
+  {rem:bond-order}
+\ReaderSymbol{rem:bond-order}{m}
+  {Order}
+  {Integer}
+  {An order of a spherical harmonic.}
+  {}
+  {rem:bond-order}
+\ReaderAlias{rem:bond-order}{m}{m_1,m_2,m_3}
+\ReaderSymbol{rem:bond-order}{F_y}
+  {Zonal harmonic}
+  {Function}
+  {The zonal harmonic of Theorem 6.1.}
+  {}
+  {rem:bond-order}
+\ReaderSymbol{rem:bond-order}{\sigma_3}
+  {Clebsch cubic}
+  {Polynomial}
+  {The invariant cubic on $V$.}
+  {}
+  {rem:bond-order}
+\ReaderSymbol{sec:harmonic}{\pi}
+  {Pi}
+  {Number}
+  {The constant in the normalization $\frac1{4\pi}\int_{S^2}$ of the spherical inner product.}
+  {}
+  {sec:harmonic}
+\ReaderSymbol{sec:harmonic}{S}
+  {Sphere}
+  {Notation}
+  {$S^2$ is the unit sphere on which the harmonics live.}
+  {}
+  {sec:harmonic}
+\ReaderAlias{sec:harmonic-proof}{K_{ef}}{K}
+\ReaderAlias{sec:harmonic-proof}{G_{ef}}{G}
+\ReaderAlias{sec:harmonic}{y_i}{y_k,y_l}
+\ReaderSymbol{sec:harmonic-proof}{\lambda}
+  {Scale}
+  {Number}
+  {A real scale applied to $y$ to compare homogeneous parts of $\Phi$.}
+  {}
+  {sec:harmonic-proof}
+\ReaderUse{rem:bond-order}{sec:harmonic}{\pi}
+% ---------------------------------------------------------------- 7 Conclusion
+\ReaderUse{sec:conclusion}{paper-start}{\Q}
+\ReaderUse{sec:conclusion}{paper-start}{J_0}
+\ReaderUse{sec:conclusion}{paper-start}{\sigma_3}
+\ReaderUse{sec:conclusion}{paper-start}{\mathcal O}
+\ReaderUse{sec:conclusion}{paper-start}{z}
+\ReaderUse{sec:conclusion}{paper-start}{xyz}
+\ReaderUse{sec:conclusion}{paper-start}{C}
+\ReaderUse{sec:conclusion}{sec:introduction}{Z_{\mathfrak m}}
+% ---------------------------------------------------------------- Series coda
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{A_5}
+  {Icosahedral group}
+  {Group}
+  {The alternating group of degree five acting on the six points of the projective line over the field with five elements, the common carrier of the series.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\mathbb{P}^1}
+  {Projective line}
+  {Curve}
+  {The projective line whose six points $\mathbb{P}^1(\F_5)$ are the carrier shared by the six papers.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\F_5}
+  {Field with five elements}
+  {Field}
+  {The field whose projective line carries the action of $A_5$.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\F_8}
+  {Field with eight elements}
+  {Field}
+  {The field of the Frobenius-orbit marking of Paper IV.}
+  {Only its sign torsor is compared with this paper.}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{X_0}
+  {Modular curve}
+  {Curve}
+  {The modular curve $X_0(3)$ of level three whose coordinate $z$ parametrizes the pencil of $A_5$-invariant cubic threefolds.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{z}
+  {Modular coordinate}
+  {Parameter}
+  {The coordinate on $X_0(3)$ naming the member of the pencil that each paper meets.}
+  {The conference cubic is $z=0$ and the chordal pair is $z=5$.}
+  {clebsch-rigidity-from-sparse-shadows}
+% ---------------------------------------------------------------- Appendix A Marking ambiguities
+\ReaderUse{app:marking-ambiguities}{paper-start}{xyz}
+\ReaderUse{app:marking-ambiguities}{paper-start}{\sigma_3}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{\mathfrak m}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{C_{\mathfrak m}}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{Z_{\mathfrak m}}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{q_i}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{\beta}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{B_+}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{B_-}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{y_i}
+\ReaderSymbol{app:marking-ambiguities}{C}
+  {Conference matrix}
+  {Matrix}
+  {The marked conference matrix, switched to $DCD$ by a diagonal sign matrix $D$.}
+  {}
+  {app:marking-ambiguities}
+\ReaderSymbol{app:marking-ambiguities}{Z}
+  {Marked cubic}
+  {Polynomial}
+  {The marked triangle cubic, which switching leaves fixed and which Galois conjugation negates.}
+  {}
+  {app:marking-ambiguities}
+\ReaderSymbol{app:marking-ambiguities}{D}
+  {Diagonal sign matrix}
+  {Matrix}
+  {A diagonal matrix of signs of axis representatives.}
+  {}
+  {app:marking-ambiguities}
+\ReaderSymbol{app:marking-ambiguities}{R}
+  {Exchanger}
+  {Matrix}
+  {The exchanger of Section 4 that transports the conjugate configuration at $[xyz]$.}
+  {}
+  {app:marking-ambiguities}
+% ---------------------------------------------------------------- Appendix B Reproducibility
+\ReaderUse{sec:verification}{paper-start}{\Q}
+\ReaderUse{sec:verification}{paper-start}{xyz}
+\ReaderSymbol{sec:verification}{C}
+  {Conference matrix}
+  {Matrix}
+  {A symmetric conference matrix, whose fourth-order principal minors the Lean gates identify with the aligned four-sets.}
+  {}
+  {sec:verification}
+\ReaderSymbol{sec:verification}{Q}
+  {Four-set}
+  {Subset}
+  {A four-subset of labels, with $\det C[Q]=3-2w(Q)$.}
+  {}
+  {sec:verification}
+\ReaderSymbol{sec:verification}{w}
+  {Hamilton-cycle weight}
+  {Integer}
+  {The weight $w(Q)$ of a four-set, equal to $3$ exactly when $Q$ is aligned.}
+  {}
+  {sec:verification}
+\ReaderSymbol{sec:verification}{n}
+  {Order}
+  {Integer}
+  {The order of the conference matrix, with $3n^2-23n+45$ selected tests.}
+  {}
+  {sec:verification}
+\ReaderSymbol{sec:verification}{R}
+  {Exchanger}
+  {Matrix}
+  {The exchanger of Section 4 whose transport of $C$ and $Z_C$ is checked.}
+  {}
+  {sec:verification}
+\ReaderSymbol{sec:verification}{Z_C}
+  {Marked triangle cubic}
+  {Polynomial}
+  {The triangle cubic of the displayed marked matrix.}
+  {}
+  {sec:verification}
+\ReaderUse{app:marking-ambiguities}{sec:introduction}{A_5}
+\ReaderSymbol{sec:conference-operator}{S_X}
+  {Symmetric group}
+  {Group}
+  {The group of permutations of the six axes $X$, acting on totals and three-subsets.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{K_X}
+  {Complete graph}
+  {Graph}
+  {The complete graph on the labelled set $X$, whose one-factorizations are the totals.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{p}
+  {Permutation}
+  {Permutation}
+  {A permutation of $X$ transporting the base total, with $\epsilon_{pT_0}(S)=\operatorname{sgn}(p)\epsilon_{T_0}(p^{-1}S)$.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:conference-operator}{x_i}
+  {Coordinate}
+  {Variable}
+  {The $i$th coordinate of $x$.}
+  {}
+  {sec:conference-operator}
+\ReaderSymbol{sec:four-shadows}{W}
+  {Polar vector}
+  {Vector}
+  {The six-tuple $(W_T)_{T\in\mathcal T}$ of centered determinants, the Segre--Igusa polar map.}
+  {}
+  {sec:four-shadows}
+\ReaderSymbol{sec:reconstruct-signing}{u}
+  {Remaining vertex}
+  {Element}
+  {A vertex outside the seven-set whose cut is recovered by applying the seven-point tables to $Q\cup\{x,y,u\}$.}
+  {}
+  {sec:reconstruct-signing}

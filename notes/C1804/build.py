@@ -63,6 +63,13 @@ elif flags == ['--pencil']:
     alias = 'icosahedral-cubic-pencil'
     title = 'The Icosahedral Cubic Pencil'
     route = 'paper/icosahedral-cubic-pencil/proof/'
+elif flags == ['--passages']:
+    import passages_manuscript as manuscript
+    import passages_network as network
+    import passages_guide as guide
+    alias = 'clebsch-passages'
+    title = 'The Clebsch Cubic'
+    route = 'paper/clebsch-passages/proof/'
 elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
@@ -93,7 +100,7 @@ elif flags == ['--m1']:
     route = 'paper/cubic-stabilization-m1/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --pencil | --rigidity | --barrier | --skewness | --cycle]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --pencil | --passages | --rigidity | --barrier | --skewness | --cycle]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

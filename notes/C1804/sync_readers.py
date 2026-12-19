@@ -30,6 +30,7 @@ READERS = {
     'clebsch-rigidity': ('--rigidity', 'clebsch_rigidity', None),
     'q13-passant-code': ('--q13', 'passant_code_q13', None),
     'icosahedral-cubic-pencil': ('--pencil', 'icosahedral_cubic_pencil', None),
+    'clebsch-passages': ('--passages', 'clebsch_passages', None),
     'skewness-k3': ('--skewness', 'main', None),
     'kuramoto-split-square-barrier': ('--barrier', 'main', None),
 }
@@ -115,7 +116,7 @@ def inputs(alias, root):
         paths.add('body.tex')
     if flag=='--rigidity':
         paths.add('FORMAL_COMPANION.json')
-    if flag in ('--q13','--pencil'):
+    if flag in ('--q13','--pencil','--passages'):
         # The build compares the rendered disclosure with README.md and reads the plate captions from it.
         paths.add('README.md')
     if flag=='--cycle':

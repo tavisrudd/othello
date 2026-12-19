@@ -244,7 +244,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         return mark(f'<ol type="{style}">')+''.join(mark('<li>')+s+mark('</li>') for s in items)+mark('</ol>')
 
     raw = source.split(r'\begin{thebibliography}')[0].replace(r'\appendix','')
-    raw = re.sub(r'\\begin\{figure\}\[H\](.*?)\\end\{figure\}',figure,raw,flags=re.S)
+    raw = re.sub(r'\\begin\{figure\}(?:\[[^\]]*\])?(.*?)\\end\{figure\}',figure,raw,flags=re.S)
     raw = re.sub(r'\\begin\{table\}(?:\[[^]]*\])?(.*?)\\end\{table\}',table,raw,flags=re.S)
     raw = raw.split(r'\bibliographystyle')[0]
     raw = raw.replace(r"\small\path",r"\path")
@@ -267,7 +267,8 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
                  r'(.*?)\\end\{enumerate\}',listing,raw,flags=re.S)
     raw = re.sub(r'\\begin\{enumerate\}\[(label=[^\]]*)\](.*?)\\end\{enumerate\}',labelled,raw,flags=re.S)
     raw = raw.replace(r'\small\ttfamily','').replace(r'@{\hskip 1.4em}','').replace('@{}','')
-    assert raw.count(r'\begin{enumerate}') == 0
+    # A plain enumerate is numbered by pandoc as printed. Options are handled above.
+    assert not re.search(r'\\begin\{enumerate\}\[',raw)
     raw = mark(
         f'<h1 id="paper-start">{escape(title)}</h1><p class="byline">{author} · {date}</p>'
         '<div class="reader-feedback">Experimental reader · '
