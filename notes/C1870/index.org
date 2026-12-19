@@ -47,6 +47,9 @@ Accept each paper when
 
 Context limits for workers: write build logs, audits and page dumps to files, print at most 20 lines per command,
 never print generated HTML, and look at no more than one screenshot per check.
+Also define the notation of the coda of =clebsch-rigidity= in =papers/clebsch-rigidity/notation/symbols.tex=. That
+file changes nothing in the paper, so it follows the notation-only export route and gets a patch tag.
+The browser fixtures reject an entry that matches no text. Symbols that occur only inside a figure get no entry.
 Paper exports and tags are done by the supervising session. Pushes are Tavis's.
 
 * TODO Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
@@ -55,9 +58,7 @@ Paper exports and tags are done by the supervising session. Pushes are Tavis's.
 :ADDED: [2026-12-18 Fri 19:57]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+See the scope and gate above.
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
