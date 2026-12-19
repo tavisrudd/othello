@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1856
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked for alias paths on the gh-pages reader with redirects so shared links keep working
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
 :ID: org:01a28be8-d5dc-7174-a2da-79dc8b57111a
 :ADDED: [2026-12-18 Fri 18:27]
+:END:
+:LOGBOOK:
+- Card state TODO → DONE [2026-12-18 Fri 18:39]
+  Note: Summary site uses alias paths with 121 tested redirects. Local mirror synced, reader baseline refreshed.
+  Agent: opus-5.5-medium
+  Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
 :END:
 #+title: C1856 — Use paper aliases in the summary site paths and redirect the title paths
 #+date: 2026-12-18
@@ -28,7 +34,7 @@ Use paper aliases in the summary site paths and redirect the title paths
 :ADDED: [2026-12-18 Fri 18:27]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Change the paper paths on the summary site from title slugs to aliases, forward every former path and keep page content unchanged. Pushing is Tavis's.
 
 * DONE Use paper aliases in the summary site paths and redirect the title paths
 :PROPERTIES:
@@ -41,9 +47,4 @@ Define allowed paths and acceptance evidence before implementation.
   Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Rules are in =papers/scripts/paper_routes.py= and the export conventions. The former paths are in =papers/summary/paper-redirects.json=. All 121 redirects kept the query and fragment in Chromium. All reader browser suites pass. Compared with the previous version, 197 page files differ only in the path.
