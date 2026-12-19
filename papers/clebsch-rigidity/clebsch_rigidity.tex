@@ -1746,7 +1746,7 @@ also kernel-checked: the derivative identity over
 any commutative ring containing a root of $t^2=t+1$ and the classification
 of singular points over any field containing such a root whose
 characteristic is not $2$, $3$, or $5$;
-Section~\ref{sec:verification} names the declarations.
+Appendix~\ref{sec:verification} names the declarations.
 
 The same pairing appears in the literature: the four-dimensional
 spectral-block space $\Lambda$ and its trace orthogonal $\Lambda^\perp$
@@ -1829,142 +1829,6 @@ $B-I$ has rank one and square zero.  This is precisely the degeneration
 \]
 No ambient characteristic-zero geometry is used here.
 \end{remark}
-
-\section{Proof sources and formal cross-check}
-\label{sec:verification}
-
-The rigidity and field-window arguments use three external mathematical
-inputs, while the conference-two-graph section uses one external model
-identification and no external singular-locus theorem. Dye's Brianchon bound and equality classification identify
-the Clebsch orbit
-\cite[\S2.2--2.3, Theorem~1, pp.~275--276]{Dye1991}; his stabilizer and
-associated-conic results supply the classical Clebsch geometry
-\cite[Theorems~2--3, pp.~276--278]{Dye1991}.  The even-order oval
-obstruction uses the standard nucleus theorem
-\cite[p.~177]{Hirschfeld1998}.  The upper conic-filling bound is
-Proposition~1.6 of Blokhuis, Brouwer, and Sz\H{o}nyi~\cite{BBS2010}.
-Cheltsov, Tschinkel, and Zhang supply a published $S_5$-symmetric equation
-inside their classification of cubics already assumed to be six-nodal.
-Section~\ref{sec:conference-two-graphs} gives the explicit coordinate
-identification, but does not use that citation to transfer singular-locus
-completeness.  Nor does it transfer that completeness from
-Hassett--Tschinkel.  Their Proposition~10 relates the determinantal
-hypersurfaces attached to a four-space in $\operatorname{End}(V)$ and its
-trace orthogonal, a cubic threefold with six ordinary nodes in linear
-general position corresponding to a smooth paired cubic surface
-\cite[\S3, Proposition~10]{HassettTschinkel2010}; that statement is
-recorded as context and is not load-bearing.  Singular-locus completeness
-is instead a kernel-checked theorem about the spectral-block family itself.
-Over any commutative ring containing a root of $t^2=t+1$,
-\begin{center}
-\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
-\small\path{derivative_crossGoldenDeterminantLine_eval}
-\end{center}
-identifies the partial derivatives of the spectral-block determinant with the
-gradient quadrics of the support cubic, and over any field containing such
-a root, provided $30$ is invertible there,
-\begin{center}
-\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
-\small\path{singularPoints_crossGoldenDeterminant_eq_axisClasses}
-\end{center}
-identifies the singular points with the six axis classes.  Neither uses a
-smoothness or transversality hypothesis. The chartwise Gr\"obner bases
-displayed in the node-frame argument are the load-bearing finite human
-certificate over $\mathbf Q$; these declarations rederive that result
-independently and extend it to every field containing a root of $t^2-t-1$
-whose characteristic is not $2$, $3$, or $5$.  At the root $t=8$ over
-$\F_{11}$, where $30=8$ is invertible, the specialization
-\begin{center}
-\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
-\small\path{singularPoints_crossGoldenDeterminant_eq_axisClasses_zmod_eleven}
-\end{center}
-and its ordinary-node companion in the same namespace record the six-class
-singular locus and the node type in the field over which the rest of this
-paper works.
-
-The line bound, chord-defect identity, partial-cover deduction, decoder
-reconstruction, support bipartition, and the complementary conference
-two-graphs are proved in the text.  In particular, the conference
-identity gives pair balance and the Hessian ranks, while the five-matching
-normalizer and six-coset bound give the $S_5/A_5$ stabilizer distinction.
-The spectral block, its
-four-dimensional trace complement, and the resulting gradient
-classification give singular-locus completeness without a smoothness
-input.  The paper-owned replay independently constructs
-the coset actions, signed operator, triangle products, diagonal pencil,
-spectral-block trace dual, switching class, gradient ideals, and Hessian blocks.
-Its gradient exhaustion independently recomputes the displayed human
-certificate rather than replacing it.
-It reads no later-paper artifact:
-\begin{center}
-\small\path{check_orientation_two_graph.py}.
-\end{center}
-None of the preceding manuscript conclusions is imported from the formal
-development.  After the structural proofs are complete, the formal gate
-independently rederives the displayed q11 code and decoder conclusions, the
-causal containing-quadratic rigidity spine, the projective-to-code correspondence,
-the chord-defect specialization, the $q=9$ obstruction, the small-arc moments,
-the intrinsic ten-plus-ten support split, the complete Brianchon matching
-dictionary, and the eight mechanisms connecting the antipodal cover,
-conference signs, and the rational and integral commutants.  Dye's ten-point
-bound and his equality
-classification are theorems of the development rather than assumptions: the
-bound is proved for every field in which two is invertible and specialized to
-$q=11$, and the classification is obtained from the Clebsch normal form together
-with the two explicit projectivities carrying its order-eleven instances onto
-the displayed witness.  The commutant theorems are unconditional: Lean checks
-equivariance of the conference operator on all sixty signed action matrices,
-proves the reverse
-containment from the displayed five-cycle and three-cycle commutation system,
-and checks the diagonal/off-diagonal integral test.  The generated q11
-rows are finite leaves internal to this redundant cross-check; they are not
-premises of the orbit--stabilizer or incidence proofs above.  The companion
-searches lie outside this gate.  The reusable Lean development is distributed in
-\href{https://github.com/tavisrudd/finitegeom}{\texttt{finitegeom}}, while
-the generated q11 tables are frozen in
-\href{https://github.com/tavisrudd/finitegeom-clebsch-q11-certificates}
-{\texttt{the q11 package}}.  Their proved compatibility with the human model is
-checked in
-\href{https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge}
-{\texttt{the rigidity bridge}}.  Neither upstream repository imports the other.  The
-version-independent archival locator of \texttt{finitegeom} is the Zenodo concept
-DOI \href{https://doi.org/10.5281/zenodo.21650878}
-{\texttt{10.5281/zenodo.21650878}}. The formalization uses Lean 4.32.0-rc1.
-The exact shared-library, certificate, and bridge commits are pinned once in
-\path{FORMAL_COMPANION.json}.  Their verification boundaries are
-\begin{center}
-\small
-human gate:
-\path{RelativeConicArcs/Gates/ClebschRigidityTrust.lean}\\
-certificate aggregate:
-\path{TavisRuddFiniteGeom/Certificates/Q11.lean}\\
-compatibility bridge:
-\path{TavisRuddFiniteGeom/Papers/ClebschRigidity/CertificateCompatibility.lean}\\
-Mathlib commit:
-\path{571b8a8e54219b4d393f75f4b8653fac08197fcc}.
-\end{center}
-The SHA-256 digest of
-\begin{center}
-\small\path{TavisRuddFiniteGeom/Papers/ClebschRigidity/CertificateCompatibility.lean}
-\end{center}
-is
-\begin{center}
-\small\path{8ac420a1afb1a6bb43598f0a6ea3dafee7b170c0c029a4d713f5473efe84860d}.
-\end{center}
-The SHA-256 digest of \path{verification/checker_outputs.json} is
-\begin{center}
-\small\path{98744378dee557bcd29a5ab5ab9f4fad827b62721c32558f47edefd06955397a}.
-\end{center}
-The three repository manifests record the exact source and verification-boundary
-hashes checked by the release verifier.
-The two-generator word ledger used in Proposition~\ref{prop:a5-point-orbits}
-is a formal finite certificate; the remaining formalization is an independent
-cross-check rather than a manuscript proof dependency.  Its
-recorded axiom audit lists the standard logical axioms alone for every audited
-terminal, and the gate uses neither admitted declarations nor native
-execution.  In particular, the rational and integral commutant terminals have
-no proposition-valued representation-theoretic interface in their trust
-boundary.
 
 \section{Conclusion}
 
@@ -2065,6 +1929,149 @@ Paper~VI, \emph{Equivariant Pfaffian Presentations of the Icosahedral Cubic Penc
 forms equivariant for the binary icosahedral group, and that a smooth member
 has exactly three such presentations.  The conference cubic of this paper is a
 member of that pencil.
+
+\appendix
+\section{Proof sources and formal cross-check}
+\label{sec:verification}
+
+\paragraph{Published theorems used.}
+The rigidity and field-window arguments use three external mathematical
+inputs, while the conference-two-graph section uses one external model
+identification and no external singular-locus theorem. Dye's Brianchon bound and equality classification identify
+the Clebsch orbit
+\cite[\S2.2--2.3, Theorem~1, pp.~275--276]{Dye1991}; his stabilizer and
+associated-conic results supply the classical Clebsch geometry
+\cite[Theorems~2--3, pp.~276--278]{Dye1991}.  The even-order oval
+obstruction uses the standard nucleus theorem
+\cite[p.~177]{Hirschfeld1998}.  The upper conic-filling bound is
+Proposition~1.6 of Blokhuis, Brouwer, and Sz\H{o}nyi~\cite{BBS2010}.
+Cheltsov, Tschinkel, and Zhang supply a published $S_5$-symmetric equation
+inside their classification of cubics already assumed to be six-nodal.
+Section~\ref{sec:conference-two-graphs} gives the explicit coordinate
+identification, but does not use that citation to transfer singular-locus
+completeness.  Nor does it transfer that completeness from
+Hassett--Tschinkel.  Their Proposition~10 relates the determinantal
+hypersurfaces attached to a four-space in $\operatorname{End}(V)$ and its
+trace orthogonal, a cubic threefold with six ordinary nodes in linear
+general position corresponding to a smooth paired cubic surface
+\cite[\S3, Proposition~10]{HassettTschinkel2010}; that statement is
+recorded as context and no proof here uses it.  Singular-locus completeness
+is instead a kernel-checked theorem about the spectral-block family itself.
+Over any commutative ring containing a root of $t^2=t+1$,
+\begin{center}
+\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
+\small\path{derivative_crossGoldenDeterminantLine_eval}
+\end{center}
+identifies the partial derivatives of the spectral-block determinant with the
+gradient quadrics of the support cubic, and over any field containing such
+a root, provided $30$ is invertible there,
+\begin{center}
+\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
+\small\path{singularPoints_crossGoldenDeterminant_eq_axisClasses}
+\end{center}
+identifies the singular points with the six axis classes.  Neither uses a
+smoothness or transversality hypothesis. The chartwise Gr\"obner bases
+displayed in the node-frame argument are the finite human
+certificate on which the proof over $\mathbf Q$ rests; these declarations rederive that result
+independently and extend it to every field containing a root of $t^2-t-1$
+whose characteristic is not $2$, $3$, or $5$.  At the root $t=8$ over
+$\F_{11}$, where $30=8$ is invertible, the specialization
+\begin{center}
+\small\path{RelativeConicArcs.SupportOrientationNodes.}\\
+\small\path{singularPoints_crossGoldenDeterminant_eq_axisClasses_zmod_eleven}
+\end{center}
+and its ordinary-node companion in the same namespace record the six-class
+singular locus and the node type in the field over which the rest of this
+paper works.
+
+\paragraph{What the text proves.}
+The line bound, chord-defect identity, partial-cover deduction, decoder
+reconstruction, support bipartition, and the complementary conference
+two-graphs are proved in the text.  In particular, the conference
+identity gives pair balance and the Hessian ranks, while the five-matching
+normalizer and six-coset bound give the $S_5/A_5$ stabilizer distinction.
+The spectral block, its
+four-dimensional trace complement, and the resulting gradient
+classification give singular-locus completeness without a smoothness
+input.  The paper-owned replay independently constructs
+the coset actions, signed operator, triangle products, diagonal pencil,
+spectral-block trace dual, switching class, gradient ideals, and Hessian blocks.
+Its gradient exhaustion independently recomputes the displayed human
+certificate rather than replacing it.
+It reads no later-paper artifact:
+\begin{center}
+\small\path{check_orientation_two_graph.py}.
+\end{center}
+
+\paragraph{The formal cross-check.}
+None of the preceding manuscript conclusions is imported from the formal
+development.  After the structural proofs are complete, the formal gate
+independently rederives the displayed q11 code and decoder conclusions, the
+causal containing-quadratic rigidity spine, the projective-to-code correspondence,
+the chord-defect specialization, the $q=9$ obstruction, the small-arc moments,
+the intrinsic ten-plus-ten support split, the complete Brianchon matching
+dictionary, and the eight mechanisms connecting the antipodal cover,
+conference signs, and the rational and integral commutants.  Dye's ten-point
+bound and his equality
+classification are theorems of the development rather than assumptions: the
+bound is proved for every field in which two is invertible and specialized to
+$q=11$, and the classification is obtained from the Clebsch normal form together
+with the two explicit projectivities carrying its order-eleven instances onto
+the displayed witness.  The commutant theorems are unconditional: Lean checks
+equivariance of the conference operator on all sixty signed action matrices,
+proves the reverse
+containment from the displayed five-cycle and three-cycle commutation system,
+and checks the diagonal/off-diagonal integral test.  The generated q11
+rows are finite leaves internal to this redundant cross-check; they are not
+premises of the orbit--stabilizer or incidence proofs above.  The companion
+searches lie outside this gate.
+
+The reusable Lean development is distributed in
+\href{https://github.com/tavisrudd/finitegeom}{\texttt{finitegeom}}, while
+the generated q11 tables are frozen in
+\href{https://github.com/tavisrudd/finitegeom-clebsch-q11-certificates}
+{\texttt{the q11 package}}.  Their proved compatibility with the human model is
+checked in
+\href{https://github.com/tavisrudd/finitegeom-clebsch-rigidity-bridge}
+{\texttt{the rigidity bridge}}.  Neither upstream repository imports the other.  The
+version-independent archival locator of \texttt{finitegeom} is the Zenodo concept
+DOI \href{https://doi.org/10.5281/zenodo.21650878}
+{\texttt{10.5281/zenodo.21650878}}. The formalization uses Lean 4.32.0-rc1.
+The exact shared-library, certificate, and bridge commits are pinned once in
+\path{FORMAL_COMPANION.json}.  Their verification boundaries are
+\begin{center}
+\small
+human gate:
+\path{RelativeConicArcs/Gates/ClebschRigidityTrust.lean}\\
+certificate aggregate:
+\path{TavisRuddFiniteGeom/Certificates/Q11.lean}\\
+compatibility bridge:
+\path{TavisRuddFiniteGeom/Papers/ClebschRigidity/CertificateCompatibility.lean}\\
+Mathlib commit:
+\path{571b8a8e54219b4d393f75f4b8653fac08197fcc}.
+\end{center}
+The SHA-256 digest of
+\begin{center}
+\small\path{TavisRuddFiniteGeom/Papers/ClebschRigidity/CertificateCompatibility.lean}
+\end{center}
+is
+\begin{center}
+\small\path{8ac420a1afb1a6bb43598f0a6ea3dafee7b170c0c029a4d713f5473efe84860d}.
+\end{center}
+The SHA-256 digest of \path{verification/checker_outputs.json} is
+\begin{center}
+\small\path{98744378dee557bcd29a5ab5ab9f4fad827b62721c32558f47edefd06955397a}.
+\end{center}
+The three repository manifests record the exact source and verification-boundary
+hashes checked by the release verifier.
+The two-generator word ledger used in Proposition~\ref{prop:a5-point-orbits}
+is a formal finite certificate; the remaining formalization is an independent
+cross-check rather than a manuscript proof dependency.  Its
+recorded axiom audit lists the standard logical axioms alone for every audited
+terminal, and the gate uses neither admitted declarations nor native
+execution.  In particular, the rational and integral commutant terminals have
+no proposition-valued representation-theoretic interface in their trust
+boundary.
 
 \section*{AI assistance disclosure}
 

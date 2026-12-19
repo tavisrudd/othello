@@ -2003,12 +2003,12 @@
     "manuscript": {
       "path": "clebsch_rigidity_computational_companion.tex",
       "repository": "paper",
-      "sha256": "ccdea410e9d66febf6bc3afbcafda1ab2792633547be3ba7c6853c0d4c64f354"
+      "sha256": "35f26d1f449fb0db74341198704e4ebf6f738688c365cf527671cd88405ee191"
     },
     "pdf": {
       "path": "clebsch_rigidity_computational_companion.pdf",
       "repository": "paper",
-      "sha256": "a0e7e1a5ae080a23b3b3b0ce40801c134814f90e146ddb706e8a6bafef427c0e"
+      "sha256": "94d87fd709d7b9396e0748d2fddf909d78b72ab0b7eaffab722963a1267d9713"
     },
     "trust_ledger": {
       "path": "verification/computational_companion_trust.json",
@@ -2056,9 +2056,9 @@
   "manuscript_pdf": {
     "path": "clebsch_rigidity.pdf",
     "repository": "paper",
-    "sha256": "5612c72dd41ad9fd6c05997951b83ad7b0df070b9eb66fc4f93bae9ecc5ca532"
+    "sha256": "bad9cd364ed6264bd9d247ab7f1143159014074b261e54b01ec9cc23a17b8cd4"
   },
-  "manuscript_sha256": "98856dcc21e827c5eab485762da7970a65b1eb32c37b778e24f6d714a6b6bd84",
+  "manuscript_sha256": "36bfd548082093462a4b24ed4d547fb5ec666d718cc2d381272872d67e7712bf",
   "public_documents": [
     {
       "path": "verification/README.md",
@@ -2093,7 +2093,7 @@
   "statement_identity": {
     "path": "verification/statement_identity.json",
     "repository": "paper",
-    "sha256": "e9dd8aedd41c20fc0a58577d7b5908386db6caed955978bc0e2e13010adfc779"
+    "sha256": "36919af6a2e11053b6eb9938f707f3f95d3794354fdb6cad46d2070c5389cce3"
   },
   "verify_all": {
     "checker_output_certificate": {
