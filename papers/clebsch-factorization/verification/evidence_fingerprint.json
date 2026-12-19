@@ -11,8 +11,8 @@
   "trust_manifest_sha256": "62cc17ce3810db416532c5520026f2109e608c5839383e05a57478c672400955",
   "runner_sha256": "b7cec64bdfdc4cd659f21ad0023981ec81bae61f19354a1dd72c64a8ea46dac1",
   "review_sources_sha256": {
-    "manuscript": "c8492f66948ec6a0fc5316c3438c826ff6327ecd40f08919b63c0ed431c5a976",
-    "statement_identity": "e091233a076a7923783103d827f5f3da6fc95355717191ed44fe1063384fd429",
+    "manuscript": "29be2260493ee003b0254e4501c3e1b3ccdb5231da67bd2bc20e24e9ba4513ff",
+    "statement_identity": "da0062c0eefaa41938aa63666d88da09353fc264e875aae8a12da1505283f469",
     "statement_extractor": "902ba1d31789d308d74b9e97252004ec55a8de79e5d8432773d4ccf64756d5db",
     "release_boundary_checker": "b98529574a5b526363dd454a9da49a9a92312bed5ce3685a7058edf63cc3593a",
     "manuscript_checker": "f8e9beb7ad5653f5354027d210b09ab64709f5aed3a62c7448aa92cf6fe2adcd",
