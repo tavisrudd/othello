@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1870
+:LANE:     clebsch
+:TODO_STATE: TODO
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-18: get Sonnet to work on the rest of the clebsch series in the reader with complete symbol mapping
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:ID: org:01a28c3b-9053-756a-97cc-3be5270b29f6
+:ADDED: [2026-12-18 Fri 19:57]
+:END:
+#+title: C1870 — Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c3b-9053-756a-97cc-3be4751010de
+:ADDED: [2026-12-18 Fri 19:57]
+:END:
+
+Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c3b-9053-756a-97cc-3be34c8b38e2
+:ADDED: [2026-12-18 Fri 19:57]
+:END:
+
+Starts after C1860 is released and the portfolio site is rebuilt and synced, because both use =notes/C1804=.
+Worker model: Sonnet. One paper at a time, one fresh agent per paper, in this order:
+q13-passant-code, icosahedral-cubic-pencil, clebsch-passages, clebsch-factorization.
+
+Allowed paths: =notes/C1804/= (a =<paper>_manuscript.py=, =<paper>_network.py= and guide adapter, plus registration in
+=build.py=, =sync_readers.py= and =release.py=) and =papers/<alias>/notation/symbols.tex=. No manuscript edits.
+Use =clebsch_series.py= for the article and the programme map. The coda scope is =clebsch-rigidity-from-sparse-shadows=;
+model its entries on the end of =notes/C1804/chordal_symbols.tex=.
+
+Accept each paper when
+- statement, equation and figure numbers agree with the released PDF and every proof is reachable from its result,
+- every symbol is defined in each section that uses it, the coda included, and each audit gap is mapped or recorded with a reason,
+- figures are native, on the shared palette and type scale, and =check_readers.py --browser= passes,
+- the disclosure is verbatim, and the checklist in =notes/C1804/batch_one/checklist.org= is recorded,
+- the supervising session has read the symbol meanings against the paper and looked at the rendered pages.
+
+Context limits for workers: write build logs, audits and page dumps to files, print at most 20 lines per command,
+never print generated HTML, and look at no more than one screenshot per check.
+Paper exports and tags are done by the supervising session. Pushes are Tavis's.
+
+* TODO Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
+:PROPERTIES:
+:ID: org:01a28c3b-9050-7393-b447-dde2790a2cc9
+:ADDED: [2026-12-18 Fri 19:57]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
