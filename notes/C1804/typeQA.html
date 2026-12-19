@@ -40,7 +40,8 @@ for(const [width,page] of [[1440,'read/'],[1300,'proof/'],[390,'proof/']])for(co
   if(!figure||!prose)continue;
   const inner=figure.querySelector('iframe');
   if(inner)await until(()=>inner.contentWindow.demo&&parseInt(inner.style.height)>200);
-  // Let the drawing's resize observer run before measuring.
+  // Let the drawing appear and its resize observer run before measuring.
+  await wait(80);
   for(let i=0;i<3;i++)await new Promise(r=>w.requestAnimationFrame(r));
   const T=parseFloat(w.getComputedStyle(prose).fontSize);
   let big=null,tiny=null;
