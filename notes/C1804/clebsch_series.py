@@ -72,6 +72,23 @@ def programme(pdf_path, info):
             [(frames[n], f'paper/{route}/', f'Paper {n}') for n, route in PROGRAMME.items()])
 
 
+def verse(html):
+    """Set the six lines as printed, each linked to its paper's page on the site."""
+    head, coda = html.split(f'<h2 id="{CODA}">')
+    start = coda.index('<table')
+    end = coda.index('</table>')
+    table = coda[start:end]
+    for n, route in PROGRAMME.items():
+        table, count = re.subn(
+            rf'(<tr>\s*<td[^>]*>)<span>{n}</span>(</td>\s*<td[^>]*>)(.*?)(</td>)',
+            lambda m: (f'{m[1]}<span>{n}</span>{m[2]}'
+                       f'<a href="paper/{route}/" title="Paper {n}">{m[3]}</a>{m[4]}'),
+            table,flags=re.S)
+        assert count == 1, n
+    table = table.replace('<table','<table class="series-verse"',1)
+    return head+f'<h2 id="{CODA}">'+coda[:start]+table+coda[end:]
+
+
 def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_papers,
             pdf_path, diagrams=None):
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
@@ -203,6 +220,8 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
                   lambda m: m[1]+'<p>'+escape(disclosure,quote=False)+'</p>', html, flags=re.S)
     assert escape(disclosure,quote=False) in html
     assert html.count('<table') == source.count(r'\begin{tabular}')
+    if f'id="{CODA}"' in html:
+        html = verse(html)
     assert html.count('<li id="bib-') == len(bib)
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in
         re.findall(r'\\cite(?:\[[^]]+\])?\{([^}]+)\}',source))
