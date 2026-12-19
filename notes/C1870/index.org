@@ -50,6 +50,13 @@ Accept each paper when
 - the disclosure is verbatim, and the checklist in =notes/C1804/batch_one/checklist.org= is recorded,
 - the supervising session has read the symbol meanings against the paper and looked at the rendered pages.
 
+Lessons from q13-passant-code, binding for the next papers:
+- The paper pane shows only the manuscript's text. Add no headings, proof labels or end-of-proof marks. Where a proof runs
+  through sections without a proof environment, use invisible anchors and link to the paper's own section names.
+- A Connections note is at most two sentences of mathematics: what is proved by hand, what rests on computation. It never
+  talks about the Reader, the manuscript or files.
+- Show each pair of related items once, with the strongest true relation.
+
 Context limits for workers: write build logs, audits and page dumps to files, print at most 20 lines per command,
 never print generated HTML, and look at no more than one screenshot per check.
 Also define the notation of the coda of =clebsch-rigidity= in =papers/clebsch-rigidity/notation/symbols.tex=. That
