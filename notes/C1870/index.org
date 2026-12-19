@@ -53,6 +53,8 @@ Accept each paper when
 Lessons from q13-passant-code, binding for the next papers:
 - The paper pane shows only the manuscript's text. Add no headings, proof labels or end-of-proof marks. Where a proof runs
   through sections without a proof environment, use invisible anchors and link to the paper's own section names.
+- Tavis: workers never edit equations, in a manuscript or in the Reader adapter. Each formula in the paper pane carries the
+  manuscript's TeX in the same order, checked by an assertion. A conversion problem in a formula is reported, not fixed.
 - A Connections note is at most two sentences of mathematics: what is proved by hand, what rests on computation. It never
   talks about the Reader, the manuscript or files.
 - Show each pair of related items once, with the strongest true relation.
