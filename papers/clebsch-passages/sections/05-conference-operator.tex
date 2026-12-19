@@ -142,8 +142,8 @@ separates the four normalized formulas from their classical consequences.
   \(Z_T=J_T\)};
 \draw[eqline,rounded corners=3pt] (tri.west) -- ++(-4mm,0) |- (z.north west);
 \draw[eqline,rounded corners=3pt] (wedge.east) -- ++(4mm,0) |- (z.north east);
-\draw[eqline] (pf.south east) -- (z.west);
-\draw[eqline] (det.south west) -- (z.east);
+\draw[eqline] (pf.south) -- (pf.south |- z.north west);
+\draw[eqline] (det.south) -- (det.south |- z.north east);
 
 \node[target] (outer) at (0,-2.75) {six outer coordinates\\
   \((Z_T)_{T\in\mathcal T}\)};
