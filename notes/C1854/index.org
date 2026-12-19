@@ -44,7 +44,7 @@ Coordination only: order, decisions and gates. Work, evidence and drafts stay on
 Full status, decisions and sources needed: [[file:../handoffs/2026-12-18-information-geometry-dynamics.md][handoff of 2026-12-18]]. List members with =c C1854 members=.
 
 Order:
-1. C1850: read =cold-referee-2.org=, then revise the structural balance note.
+1. C1850: revise the structural balance note against =cold-referee-2.org= (accept after minor revision).
 2. C1855: read Kunin's papers, then C1852: finish the prior-work search and write out the irreducible representation result.
 3. C1849: repair the escape proofs and referee the threshold.
 4. C1851: waits on Mulholland 1970 and 1977, then a second cold read.

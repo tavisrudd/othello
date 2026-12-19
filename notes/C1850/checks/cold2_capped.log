@@ -1,0 +1,15 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+n=9, cliques 3+3+3: distinct numbers [np.int64(1), np.int64(7)]
+three near-equal cliques strictly jammed (formula and direct):
+  n in 6..60 where near-equal split fails, with (any three-clique split works): [(6, False), (7, False), (8, False), (10, False)]
+n=3: unbalanced strictly jammed switching classes found = 0 (of 2 classes)
+n=4: unbalanced strictly jammed switching classes found = 0 (of 8 classes)
+n=5: unbalanced strictly jammed switching classes found = 0 (of 64 classes)
+n=6: unbalanced strictly jammed switching classes found = 0 (of 1024 classes)
+n=7: unbalanced strictly jammed switching classes found = 0 (of 32768 classes)
+n=8: unbalanced strictly jammed switching classes found = 0 (of 2097152 classes)
+capped n=9: starts within 0.05 of the three-clique corner returning to it: 40/40
+capped n=9: starts within 0.2 of the three-clique corner returning to it: 40/40
+capped n=9: starts within 0.4 of the three-clique corner returning to it: 40/40
+capped n=9 uniform starts, 1500 trials: {'balanced': 1500, 'three-clique type / other sign pattern': 0, 'not at a corner': 0}
+exit 0

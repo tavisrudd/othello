@@ -1,0 +1,33 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+N=3: quadrature c(1)=0.2298488471 betainc=0.2298488471
+N=6: quadrature c(1)=0.1052761695 betainc=0.1052761695
+max of c(phi) - sin^{N-1}(phi)/2 over grid (should be <= 0): 0.0
+n=3: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 1.333e+00
+n=4: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 7.071e-01
+n=5: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 1.295e-01
+n=6: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 7.316e-03
+n=10: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 1.074e-13
+n=20: bound (a) 2^(n-2) (2/n)^((N-1)/2) = 8.290e-90
+n=7: rho=0.894 exact single-state tail=9.975e-09 bound e^-(n+1)/2=1.677e-04 union=6.384e-07 (2/e)^n=1.167e-01 exponent check 8.000000 vs n+1=8
+n=8: rho=0.816 exact single-state tail=3.318e-08 bound e^-(n+1)/2=6.170e-05 union=4.247e-06 (2/e)^n=8.588e-02 exponent check 9.000000 vs n+1=9
+n=10: rho=0.707 exact single-state tail=1.975e-08 bound e^-(n+1)/2=8.351e-06 union=1.011e-05 (2/e)^n=4.649e-02 exponent check 11.000000 vs n+1=11
+n=30: rho=0.378 exact single-state tail=1.483e-16 bound e^-(n+1)/2=1.721e-14 union=7.963e-08 (2/e)^n=1.005e-04 exponent check 31.000000 vs n+1=31
+n=100: rho=0.202 exact single-state tail=4.593e-47 bound e^-(n+1)/2=6.843e-45 union=2.911e-17 (2/e)^n=4.716e-14 exponent check 101.000000 vs n+1=101
+n=4: phi0=0.78540 sin=0.70711 sqrt(2/n)=0.70711; along the geodesic to the isolated-individual state: 0.98 phi0 in basin=True, 1.02 phi0 in basin=False
+   random directions at 0.500 phi0: escapes 0/300
+   random directions at 0.800 phi0: escapes 0/300
+   random directions at 0.950 phi0: escapes 0/300
+   random directions at 0.999 phi0: escapes 0/300
+n=5: phi0=0.68472 sin=0.63246 sqrt(2/n)=0.63246; along the geodesic to the isolated-individual state: 0.98 phi0 in basin=True, 1.02 phi0 in basin=False
+   random directions at 0.500 phi0: escapes 0/300
+   random directions at 0.800 phi0: escapes 0/300
+   random directions at 0.950 phi0: escapes 0/300
+   random directions at 0.999 phi0: escapes 0/300
+n=6: phi0=0.61548 sin=0.57735 sqrt(2/n)=0.57735; along the geodesic to the isolated-individual state: 0.98 phi0 in basin=True, 1.02 phi0 in basin=False
+   random directions at 0.500 phi0: escapes 0/150
+   random directions at 0.800 phi0: escapes 0/150
+   random directions at 0.950 phi0: escapes 0/150
+   random directions at 0.999 phi0: escapes 0/150
+n=4: smallest first-escape angle over tested rays = 0.78540; phi0 = 0.78540
+n=5: smallest first-escape angle over tested rays = 0.68472; phi0 = 0.68472
+exit 0

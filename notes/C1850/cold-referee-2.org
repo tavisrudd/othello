@@ -1,0 +1,378 @@
+Model: Claude Fable 5.2 (model ID claude-fable-5-2, as reported by the session's system prompt; no run ID is visible from inside the session, so the supervisor should record it).
+
+#+TITLE: Cold referee report 2: Almost Every Symmetric Start Reaches Structural Balance
+#+DATE: 2026-12-18
+
+Manuscript read: notes/C1850/draft/main.pdf (nine pages, dated December 2026) with its source main.tex.
+Cold read: no other file under notes/C1850/ or notes/C1848/ was opened. Read in full besides the
+manuscript: the repository CLAUDE.md and papers/style-guide.md. Audience assumed: researchers in
+control and network systems.
+
+* First impression
+
+A short, clean note that settles the symmetric half of a published conjecture with a proof a reader
+can check in one sitting. The decisive step is a second-variation computation that splits into
+$|A|^2-|B|^2$, made rigorous by a one-paragraph surjectivity lemma. After Section 4 the paper turns
+into a sequence of four short vignettes of unequal weight. I found no error in any theorem; every
+correction below is a repair of wording, a missing clause, or a citation qualifier.
+
+* Summary and contribution
+
+The paper studies $\dot X=\operatorname{off}(X^2)$ on symmetric zero-diagonal matrices (the
+pure-influence model of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo, CFPB below).
+
+1. Theorem 1 (thm:main). From an open dense full-measure set of symmetric starts, the solution
+   diverges in finite time and its direction tends to a balanced state $Z_s$. This is CFPB
+   Conjecture 1(ii).
+2. Theorem 2 (thm:landscape). At a connected equilibrium with $k$ positive eigenvalues the
+   linearization has $(k-1)(k+2)/2$ unstable, $(k-1)(n-k-1)$ neutral and $(n-k-1)(n-k+2)/2$ stable
+   directions; disconnected equilibria have an explicit unstable direction. The counts rest on
+   Lemma 3 (lem:onto), a special case of Dykema and Strawn, Lemma 4.2.
+3. Theorem 4 (thm:convex). The same equilibria, counts and almost-everywhere convergence hold on the
+   sphere for the gradient flow of $\operatorname{tr}F(Z)$ with $F'=\varphi$ strictly convex and
+   analytic; $\varphi(t)=t^3$ shows that some such hypothesis is needed.
+4. Corollary 5 (cor:equal). Under a switching-invariant law with a density, each balanced state has
+   probability $2^{1-n}$.
+5. Proposition 6 (prop:basins). An inscribed round cap has $\sin\varphi\le\sqrt{2/n}$ and holds at
+   most $2^{n-2}(2/n)^{(N-1)/2}$ of its basin; a uniform start is nearly orthogonal to every
+   balanced state.
+6. Proposition 7 (prop:four). For $n=4$ the flow splits into two independent triads $p$ and $q$,
+   and the outcome is read from which diverges first.
+7. Section 7. Conference-matrix jammed states are equilibria with $(n-2)(n+4)/8$ unstable
+   directions; in the capped model strictly jammed states are attractors, so for $n=9$ and
+   $n\ge11$ the balanced states have probability strictly below $2^{1-n}$.
+
+What is new, as far as a brief search shows: the unstable direction at every unbalanced symmetric
+equilibrium within the symmetric matrices (hence Theorem 1), the full inertia count, the convex
+generalization, and the $n=4$ decoupling. CFPB supplied the equilibria, the Łojasiewicz convergence
+and a partial instability lemma; Lee et al. supply the null-set theorem.
+
+* Significance and scope
+
+The result closes a conjecture stated in IEEE Trans. Automat. Control and backed there only by
+Monte Carlo evidence. The proof is short because the right three ingredients are combined:
+convergence to a point, a strict-saddle avoidance theorem that tolerates non-isolated equilibria,
+and an index computation that works on the whole continuum of equilibria at once. The index
+computation is the paper's own mathematics and is the part readers will reuse. The scope is stated
+accurately: symmetric starts only, asymmetric case open, no rate, no description of the exceptional
+set beyond null and nowhere dense.
+
+Theorem 4 is a real gain in understanding, with one caveat on reach: for general $\varphi$ the
+sphere flow is not the normalization of any appraisal model, so its interest for the venue audience
+is as an explanation. The homogeneous case $\varphi(t)=t^{2m}$ does come from a model,
+$\dot X=\operatorname{off}(X^{2m})$, and the full Theorem 1 transfers to it (see major comment 2).
+
+Sections 5 to 7 are correct but minor. Proposition 7 is the most attractive of them. Proposition
+6(b) is concentration of measure on a sphere and uses nothing about the dynamics.
+
+* Correctness
+
+I rederived every displayed formula and proof step by hand and then tested the main ones
+numerically with independent scripts (listed under Evidence). Verdicts:
+
+| Statement                     | Verdict                    | Notes                                                                       |
+|-------------------------------+----------------------------+-----------------------------------------------------------------------------|
+| Gradient structure, eq. (3)   | correct                    | $\lambda'=3\lvert Z'\rvert^2$; $-\lambda$ is CFPB's dissonance $-\operatorname{tr}X^3$ |
+| Three individuals, Figure 1   | correct                    | exceptional set is six great-circle arcs, one per saddle, joining the four sources |
+| Equilibria (4), (5)           | correct                    | agrees with CFPB Theorems 4.4, 4.5                                          |
+| Lemma 3                       | correct                    | faithful special case of Dykema–Strawn Lemma 4.2 (trivial partition)        |
+| Theorem 2(a), (b), (c)        | correct                    | dimension count closes: $\dim W+\dim\ker=N-1$; inertia confirmed by finite differences |
+| Neutral-directions paragraph  | correct                    | dimension matches Dykema–Strawn Theorem 4.6(i); twelve-vertex graph matches Theorem 5.3 |
+| Theorem 4                     | correct                    | hypotheses suffice; see below                                               |
+| Cubic counterexample          | correct                    | $\lambda-\varphi'(\beta)=n(n-3)\beta^2$ confirmed; $n=3$ degenerate as implied |
+| Theorem 1 and use of Lee      | correct                    | Lee et al. Theorem 2 and Definition 5 are quoted accurately                 |
+| Corollary 5                   | correct                    |                                                                             |
+| Proposition 6(a)              | correct                    | hypothesis $\varphi\le\pi/2$ is redundant                                   |
+| Proposition 6(b)              | correct as stated          | one-sided; the sentence after the proof needs the two-sided form            |
+| Proposition 7                 | correct                    | two clauses missing from the proof; a sharper statement is available        |
+| Jammed states, $n=6$ counts   | correct                    | five unstable, four neutral, five stable                                    |
+| Capped appraisals             | correct                    | effect is real but numerically very small at $n=9$                          |
+
+** Theorem 4 in detail
+
+1. Hypotheses. Strict convexity is used three times: at most two zeros of
+   $\varphi(t)-\lambda t-\delta$, the strict inequalities
+   $\varphi'(\beta)<\varphi[\alpha,\beta]<\varphi'(\alpha)$, and strict monotonicity of
+   $\nu\mapsto\varphi[\alpha,\nu]$ across $\nu=\alpha$ for the disconnected case. All three hold for
+   a strictly convex differentiable function, including one whose second derivative has isolated
+   zeros such as $t^{2m}$. Analyticity is used only for convergence to a single equilibrium.
+   Eigenvalues on the sphere lie in $[-\sqrt{(n-1)/n},\sqrt{(n-1)/n}]$, so compactness is not an
+   issue at the ends of $(-1,1)$. The hypotheses suffice.
+2. Second variation. On the sphere the Hessian of the restricted function at a critical point is
+   the ambient Hessian minus the multiplier, and the multiplier is
+   $\operatorname{tr}(Z\varphi(Z))=\lambda$. With Daleckii–Krein this gives the displayed
+   $q(H)=\sum_{a,b}(\varphi[\mu_a,\mu_b]-\lambda)H_{ab}^2$. For $\varphi=t^2$ it reduces to (6).
+   Finite-difference Jacobians of the vector field agree with this form to about $10^{-9}$ at every
+   equilibrium tested, for $t^2$, $e^t$, $t^4$ and $t^2+0.3t^3$.
+3. Connected case. The two coefficients $\varphi'(\alpha)-\lambda$ and $\lambda-\varphi'(\beta)$ are
+   no longer equal, but the form on $W$ is still nondegenerate with the same signature, and the
+   surjection and its kernel do not involve $\varphi$. The count transfers. Inertia confirmed
+   numerically for $k$ from one to six and $n$ from four to seven.
+4. Disconnected case. $H=uv^{\mathsf T}+vu^{\mathsf T}$ has only the $(u,v)$ and $(v,u)$ entries in
+   an eigenbasis, so $q(H)=2(\varphi[\alpha,\alpha']-\lambda)$ and $\lambda=\varphi[\alpha,\beta]$
+   on the first block. Positivity follows from $\alpha'\ge0>\beta$, including $\alpha'=\alpha$. The
+   remark that disconnected equilibria depend on $\varphi$ is right and can be illustrated: two
+   pairs of unequal strength are equilibria for $t^2$ and $t^4$ but not for $e^t$, while a triangle
+   plus a pair is an equilibrium for $e^t$ at one matched scale and never for $t^2$.
+5. Cubic counterexample. Correct. The simulated flow for $\varphi=t^3$ sends about half of uniform
+   starts to an all-unbalanced sink $-Z_s$ for $n=4,5,6$. For $n=3$ the potential
+   $\operatorname{tr}Z^4$ is constant on the sphere, which is why the text needs $n\ge4$; one
+   clause saying so would pre-empt the question.
+
+** Proposition 6 in detail
+
+1. Cap share. $c(\varphi)\le\frac12\sin^{N-1}\varphi$ on $[0,\pi/2]$ is correct; the argument
+   (difference vanishes at both ends, derivative is $\sin^{N-2}\varphi$ times a decreasing factor)
+   is complete once one notes that the factor must start positive, since otherwise the difference
+   would be strictly decreasing between two zeros. Checked against the regularized incomplete beta
+   function on a grid for $N$ from 3 to 4950.
+2. Radius. The fixed space of the single switching is invariant, the projection has norm
+   $\sqrt{1-2/n}$, and the normalized projection is the equilibrium "balanced on the other $n-1$,
+   individual 1 isolated". Correct. Since the conclusion gives $\varphi\le\arcsin\sqrt{2/n}<\pi/2$,
+   the hypothesis $\varphi\le\pi/2$ can be dropped.
+3. Constants. $2^{n-1}\cdot\frac12(2/n)^{(N-1)/2}$ is as stated; the value for $n=10$ is
+   $1.07\times10^{-13}$. In (b), $(N-1)\rho^2/2=n+1$ exactly, and
+   $2^{n-2}e^{-(n+1)}=(2/e)^n/(4e)$, so the stated bound holds with a factor $4e$ to spare.
+4. One-sidedness. (b) bounds the cosine from above only. The sentence "a typical start is nearly at
+   a right angle to every balanced state" needs $|\cos|$. Repair: by the symmetry $Z\mapsto-Z$ of
+   the uniform law the two-sided event costs a factor two, and $2^{n-1}e^{-(n+1)}<(2/e)^n$ still
+   holds. State (b) for the absolute value.
+
+** Proposition 7 in detail
+
+1. The six identities hold (checked by hand and symbolically).
+2. Starts where a triad does not diverge. By the three-individual analysis a triad fails to diverge
+   only when its two weakest magnitudes are equal and the product is nonpositive, a null set. The
+   proof of Proposition 7 defines $T$ only when one magnitude is strictly weakest and then says
+   "the other orders are the same after a permutation"; it never says that ties are discarded.
+   Repair: one clause, "starts with two equal magnitudes in $p$ or in $q$ form a null set and are
+   set aside".
+3. Equal divergence times. Homogeneity gives $T(cq)=T(q)/c$, so each ray meets $\{T(q)=T(p)\}$ at
+   most once. The Fubini step needs measurability of that set; $T$ is continuous on the open set
+   where it is defined, and $(p,q)$ is a linear change of coordinates. Repair: add "since $T$ is
+   continuous there".
+4. Outcomes. Both sign tables are right. Switching individual 1 exchanges $p$ and $q$, which shows
+   that either order has probability one half under a switching-invariant law and matches
+   Corollary 5 (four states on each side). Worth one sentence.
+5. A sharper statement is available at no cost. If $T(p)<T(q)\le\infty$ the argument of the last
+   paragraph still applies, because $q$ only needs to stay bounded up to $T(p)$. So for $n=4$
+   balance is reached exactly when $T(p)\ne T(q)$, with $T=\infty$ for a triad that does not
+   diverge. On $T(p)=T(q)<\infty$ the limit is a friendly or mixed triangle with one isolated
+   individual; on $T(p)=T(q)=\infty$ it is two separate pairs or a single tie. Simulation agrees
+   in all three cases. This gives the exact exceptional set for $n=4$, as Figure 1 does for $n=3$.
+
+** Capped appraisals
+
+1. Three cliques of three: the numbers are 7 inside and 1 across, as stated. Three near-equal
+   cliques are strictly jammed for every $n\ge11$ and for no split at $n=10$, in line with the
+   citation. An exhaustive search over switching classes finds no unbalanced strictly jammed
+   pattern for $n\le8$.
+2. The linearization at a sign pattern is diagonal with entries $-2S_{ij}(S^2)_{ij}$; the capped
+   flow commutes with switching; the inequality "strictly less than $2^{1-n}$" follows. Correct.
+3. Size of the effect. Starts within 0.4 of the three-clique corner all returned to it, but in
+   1500 uniform starts in the cube for $n=9$ none ended anywhere but a balanced corner. The deficit
+   below $2^{1-n}$ is real and, at $n=9$, below what a simulation of that size can see. The paper
+   should say that the inequality is qualitative, or give an estimate, so that a reader does not
+   infer a visible departure from $2^{1-n}$.
+4. Antal, Krapivsky and Redner prove "if and only if $N=9$ or $N\ge11$". The paper uses only
+   existence; saying "exactly for" would be accurate and more informative.
+
+** Main theorem
+
+No gap found. The time-one map is a diffeomorphism of the sphere, $Dg=e^L$ at an equilibrium, and
+Lee et al. Theorem 2 applies as quoted, including to non-isolated fixed points. The return to $X$
+is correct, and $T<\infty$ follows from $\lambda\to(n-2)/\sqrt{n(n-1)}>0$. The proposition of
+Freeman quoted as Proposition 18 in Markdahl, Thunberg and Gonçalves is a continuous-time statement
+with exactly the hypotheses available here (a $C^1$ field, every trajectory convergent, a set of
+exponentially unstable equilibria) and it also gives meagreness. The author could cite it as the
+primary tool and drop the passage to the time-one map, or keep the present route; both are sound.
+
+* Exposition and organization
+
+Strengths. The opening follows the style guide's default sequence: object, theorem on page one, key
+idea in a paragraph, then literature. The three-individual paragraph and Figure 1 are a good model
+case. Proofs are compressed where routine and explicit where a referee would probe (the surjectivity
+step, the non-isolated equilibria). Prior work is credited at theorem level.
+
+Length and number of results. Nine pages are not too many, but the paper has two halves of
+different density. Sections 1 to 4 are one argument. Sections 5 to 7 are four independent items
+(equal probabilities, cap bounds, four individuals, jammed and capped), and the abstract gives them
+the same weight as the theorem. My advice:
+
+1. Keep Theorem 1, Theorem 2, Lemma 3, Theorem 4, Corollary 5, the triad paragraph with Figure 1,
+   and Proposition 7.
+2. Shrink Proposition 6(b) to a remark of two sentences: it is a standard concentration estimate
+   and its proof occupies as much space as (a), which is the part tied to the dynamics.
+3. Keep the conference-matrix paragraph of Section 7 (it is a corollary of Theorem 2 and speaks to
+   the physics literature). Treat the capped model as a closing remark, shortened, or cut it for a
+   venue with a page limit: it concerns a different model and its effect is numerically small.
+4. Gather Sections 5 to 7 under one heading such as "Consequences and boundaries", so the hierarchy
+   shows that they are secondary.
+5. Trim the abstract to: model, theorem, mechanism (convexity, one sentence), equal probabilities,
+   open asymmetric case. The basin-shape sentence can go.
+
+Should convexity lead? No. For this audience the headline is the conjecture, and Theorem 1 should
+stay first and in the title. Convexity is the mechanism, and the paper already names it in the
+paragraph after Theorem 1 and in the abstract, which is the right weight. Two changes would make
+the mechanism land earlier without reordering:
+
+1. In the paragraph after Theorem 1, show the one line that carries it:
+   $q(H)=(\alpha-\beta)(|A|^2-|B|^2)$, with $A$ the part of the perturbation inside the positive
+   eigenspace. A reader then knows where the instability lives before the proof starts.
+2. Keep the square as the worked proof (Section 2) and Theorem 4 as the short section it is now.
+   Leading with general $\varphi$ would put Daleckii–Krein and a flow without a model in front of
+   readers who came for the conjecture, and would save less than half a page.
+
+* Major comments
+
+1. Proposition 7: add the two missing clauses and state the exact criterion (Correctness, items 2,
+   3 and 5 under Proposition 7). This turns "for almost every start" into a complete description
+   for $n=4$.
+2. Theorem 4: state the corollary for $\dot X=\operatorname{off}(X^{2m})$. The time change
+   $\mathrm d\tau=|X|^{2m-1}\mathrm dt$ gives the sphere flow with $\varphi=t^{2m}$, and
+   $\lambda(Z_s)=\operatorname{tr}Z_s^{2m+1}>0$, so finite-time divergence and balance follow as in
+   Section 4. This is the one case of Theorem 4 that is an appraisal model, and with the cubic
+   example it yields a clean contrast between chains of even and of odd length. Also say which
+   hypothesis serves which step (strict convexity for the equilibria and the signs, analyticity for
+   convergence to a point).
+3. Section 7, title and scope. "Jammed states become unstable" is shown for the conference-matrix
+   states only. A strictly jammed pattern is in general not an equilibrium of (3) at all (three
+   cliques of three: $(S^2)_{ij}$ is $7$ inside and $-1$ across, not proportional to $S$). The
+   title's claim can be made true for a strictly jammed state by an example: the regular two-graph
+   on 16 points (hostile on the edges of the Clebsch graph, friendly otherwise) has
+   $S_{ij}(S^2)_{ij}=2$ for every pair, eigenvalues $5$ and $-3$ with multiplicities 6 and 10, so
+   it is strictly jammed, an attractor of the capped model, and an equilibrium of (3) with $k=6$
+   and 20 unstable directions. Marvel, Strogatz and Kleinberg point to two-graphs for strict jammed
+   states. Either add such an example or retitle the section.
+4. Proposition 6: fix the one-sided cosine (repair above), and reconsider "We do not know whether
+   the radius in (a) is attained". For $n=3$ it is attained: the nearest boundary point of the
+   all-friendly basin is the saddle $+x$ at cosine $1/\sqrt3$, visible in Figure 1. For
+   $n=4,5,6$ I found no start closer than $\arcsin\sqrt{2/n}$ that leaves the basin (random
+   directions at 0.999 of the radius, and bisection along random and structured rays). That is
+   evidence, not proof, but it supports stating the equality as a question or conjecture, and the
+   $n=4$ case may be provable from Proposition 7. An exact inscribed radius would match the
+   comparison with Groisman.
+5. Capped model: say that the deficit below $2^{1-n}$ is qualitative, and check the original
+   Krawczyk–Kałużny–Kułakowski article for its own scope (see Literature, item 6).
+
+* Minor comments
+
+1. Abstract. "Round neighbourhoods of these states hold a vanishing part of their basins" is true
+   only for neighbourhoods inside the basin, as Proposition 6(a) says.
+2. Section 1, Theorem 1. Write $t\uparrow T$.
+3. Section 1, Earlier work. Marvel et al. prove that balance has probability tending to one under
+   conditions on the entry laws (their Theorem 3 assumes the density of $a_{11}-a_{12}$ is not
+   confined to negative values, and Theorem 2 is a large-$n$ limit). "For random symmetric starts
+   with independent entries" should carry "under mild conditions on the entry laws".
+4. Section 1, Earlier work. CFPB Lemma 5.4 is not restricted to connected equilibria (only to those
+   without a zero row). "Among connected equilibria this covers..." is accurate but could read as
+   if the lemma were so restricted.
+5. Section 2, proof of Lemma 3. "$\operatorname{diag}(t)$ commutes with $P$" deserves its half
+   line: $\operatorname{diag}(t)P=P\operatorname{diag}(t)P$ is symmetric.
+6. Section 2, Theorem 2(a). "the numbers of directions of the linearization" reads oddly; say
+   "the numbers of positive, zero and negative eigenvalues".
+7. Section 3. The symbol $\varphi$ is the convex function here and the cap radius in Section 5.
+   Rename one (for instance $\theta_0$ for the radius). The prime is used for $\mathrm d/\mathrm
+   d\tau$, for $\varphi'$ and for the second block's $\alpha'$.
+8. Section 3, after the proof. Add "for $n=3$ the potential $\operatorname{tr}Z^4$ is constant on
+   the sphere".
+9. Section 4. "It also needs every trajectory to converge to a point" is right; Markdahl et al.
+   state the conclusion as "zero measure and meager", which could be quoted.
+10. Section 5. $N$ is introduced in running text just before it is needed in a statement; define it
+    with the sphere in Section 2. At $n=7$ the bound in (b) is $\cos<0.89$, so "nearly at a right
+    angle" is a large-$n$ statement; say so.
+11. Section 5, last paragraph. Zhang and Strogatz give their heuristic under the condition that the
+    number of attractors grows subexponentially with system size. That condition holds here
+    ($2^{n-1}$ attractors in dimension about $n^2/2$), which makes Proposition 6 a proved instance
+    of their heuristic. Saying this would tighten the comparison.
+12. Section 6. $p$ is the part of $X$ fixed by the three double transpositions, which is why
+    $q=0$ is invariant; switching one individual exchanges $p$ and $q$. $T(p)$ is an incomplete
+    elliptic integral of the first kind; naming it helps readers who want to evaluate it.
+13. Section 7. "Such states exist for $n=9$ and for every $n\ge11$" can be "exactly for".
+14. References. Freeman is cited through Markdahl et al.; give a proposition number if the ACC
+    paper has one. The CFPB, Dykema–Strawn, Lee and Markdahl entries state which version the
+    numbering follows, which is helpful.
+
+* Literature and attribution
+
+Sources opened at the passages used: CFPB arXiv v1 (Definition 2.3, Definition 3.3, Theorems 4.4,
+4.5, 5.2, Lemma 5.4, Section 6, Conjecture 1, the open-problem sentence of Section 4); Dykema and
+Strawn arXiv v2 (Lemma 4.2, Theorem 4.6, Theorem 5.3); Lee et al. arXiv v1 (Definition 5, Theorems
+1 and 2); Markdahl, Thunberg and Gonçalves arXiv v4 (Propositions 18 and 19); Marvel et al.
+arXiv v1 (supporting Theorems 1 and 3, the binomial paragraph); Marvel, Strogatz and Kleinberg
+arXiv (definitions, Paley construction, the sentence on $n=9$ and $n\ge11$); Antal, Krapivsky and
+Redner arXiv cond-mat/0506476 (definition of jammed state, Section on jammed configurations);
+Kułakowski, Gawroński and Gronek arXiv physics/0501073 (equations, triad, envelope); Zhang and
+Strogatz arXiv v3; Groisman arXiv v2 (abstract, Proposition 2.1); Vaccario et al. arXiv v1
+(Section 4.2.3); Traag et al. arXiv (abstract-level statements); Kułakowski 2025 through the
+publisher's page (Section 3 statements, by machine summary only).
+
+Not opened: Freeman's ACC paper (paywalled; relied on the quotation in Markdahl et al.), the
+Krawczyk–Kałużny–Kułakowski article itself, Łojasiewicz's note, and the journal versions of CFPB,
+Lee et al. and Dykema–Strawn.
+
+1. CFPB: described fairly and at full strength. The conjecture, the equilibria, the convergence
+   theorem, the one-positive-eigenvalue result and Lemma 5.4 are all as the paper says.
+2. Dykema and Strawn: fair. Lemma 3 is their Lemma 4.2 for the trivial partition, and the paper
+   says they treat all projections.
+3. Lee et al.: quoted accurately.
+4. Zhang and Strogatz (arXiv:2106.05709): fair. Ring of identical Kuramoto oscillators,
+   octopus-like basins, nearly all volume in the tentacles, a geometric reason for generality. Add
+   their subexponential-attractor condition (minor comment 11). They and Groisman both credit
+   earlier observations of such basins in jammed sphere packings; a clause would be generous.
+5. Groisman (arXiv:2604.20541): fair. He assumes the coupling is $C^1$, odd, $2\pi$-periodic and
+   strictly increasing on $(-\pi,\pi)$; "any odd increasing coupling" should carry those
+   qualifiers. Volumes, exact inscribed radius, rays visiting every basin and the winding-number
+   labelling are all in his abstract and Proposition 2.1.
+6. Antal, Krapivsky and Redner; Marvel, Strogatz and Kleinberg: fair, including the difference in
+   terminology and the Paley construction on $q+1$ nodes with zero numbers.
+7. Krawczyk, Kałużny and Kułakowski: not verified at the source. Vaccario et al. report that the
+   $2^{1-N}$ value is established for a single triad and hypothesized for larger systems. A
+   conference slide deck by the same three authors, found by search, describes the equiprobability
+   as a conjecture open beyond small $N$ and notes that jammed states appear for $N>8$. If the
+   article says the same, the paper's remark that the probability is strictly smaller for $n=9$
+   and $n\ge11$ should acknowledge that the caveat was anticipated. The author should read the
+   article before the sentence "goes back to" stands.
+8. Possibly missing: Mei, Cisneros-Velarde, Chen, Friedkin and Bullo, "Dynamic social balance and
+   convergent appraisals via homophily and influence mechanisms" (arXiv:1710.09498), the closest
+   earlier convergence analysis from the same group for models with self-appraisals. One sentence
+   in Earlier work would cover it.
+
+Prior versions. Generic searches (no personal or project names) for a proof of the symmetric
+conjecture, for the convex generalization, and for the four-individual decoupling returned no
+prior statement of Theorem 1, Theorem 4 or Proposition 7. The searches were brief (a handful of queries)
+and are not a literature audit; "To our knowledge" is the right register, and the repository's
+literature-audit record should back it before release.
+
+* Evidence
+
+Scripts written for this report, in notes/C1850/checks/, each run from that directory:
+
+| Script                 | Command                                                                           | What it checks                                                        |
+|------------------------+-----------------------------------------------------------------------------------+-----------------------------------------------------------------------|
+| cold2_landscape.py     | uv run --no-project --with numpy --with scipy python cold2_landscape.py           | inertia counts, Daleckii–Krein form, disconnected cases, cubic sinks, simulated limits |
+| cold2_four.py          | uv run --no-project --with numpy --with scipy --with sympy python cold2_four.py   | triad identities, outcome rule against simulation, ties, non-divergent triads |
+| cold2_basins.py        | uv run --no-project --with numpy --with scipy python cold2_basins.py              | cap inequality, constants, inscribed-radius probe                     |
+| cold2_capped.py        | uv run --no-project --with numpy --with scipy python cold2_capped.py              | clique numbers, three-clique existence, search for $n\le8$, capped flow |
+| cold2_cubic_tally.py   | uv run --no-project --with numpy --with scipy python cold2_cubic_tally.py         | limits of the cubic flow with other seeds                             |
+| cold2_twograph.py      | uv run --no-project --with numpy python cold2_twograph.py                         | the 16-point strictly jammed equilibrium                              |
+
+Logs cold2_landscape.log, cold2_four.log, cold2_basins.log and cold2_capped.log sit beside them.
+All files are untracked; nothing was committed and the draft was not edited. The simulations are
+referee checks with fixed seeds, not paper-facing evidence.
+
+Not checked: the AI assistance disclosure was read but not diffed against the standard text.
+
+* Recommendation
+
+Accept after minor revision. The main theorem and all supporting statements are correct as far as
+I can verify, the proof is complete, and the citations are accurate with the qualifiers listed. The
+revision is a matter of two missing clauses in Proposition 7, a two-sided statement in Proposition
+6(b), a title or example in Section 7, one unverified source, and a rebalancing of the second half.
+
+Fitting venues, in order: IEEE Transactions on Automatic Control as a Technical Note (the
+conjecture appeared there, and the length fits after the trims above); Systems & Control Letters;
+Automatica as a Brief Paper; SIAM Journal on Applied Dynamical Systems if the author prefers to
+keep all of Sections 5 to 7. IEEE Control Systems Letters would need the paper cut to Sections 1
+to 4 with Corollary 5. Physical Review E is a reasonable alternative if the jammed-state and capped
+material is promoted, since that literature lives there.

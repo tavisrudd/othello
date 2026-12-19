@@ -19,7 +19,7 @@ holds its own state. This file gives the order and the open decisions.
 
 | Card  | Lane                | Subject                                 | State                                                      |
 |-------|---------------------|-----------------------------------------|------------------------------------------------------------|
-| C1850 | conference-networks | Structural balance note                 | Revised draft; second cold referee read was running        |
+| C1850 | conference-networks | Structural balance note                 | Second cold read done: accept after minor revision         |
 | C1851 | clebsch             | Mean absolute skewness note             | Revised after one cold read; needs Mulholland, then a read |
 | C1849 | conference-networks | Noise-driven escape, O'Keeffe's square  | Refereed: proofs need repair; threshold needs a referee    |
 | C1846 | main                | Fisher volume law                       | Waiting: Torgersen's 1991 book before any novelty wording  |
@@ -32,8 +32,9 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Next steps, in order
 
-1. Read `notes/C1850/cold-referee-2.org`. If it is missing or incomplete, the referee was
-   cut off: rerun a fresh Fable cold read of the draft. Then revise.
+1. C1850: revise the draft against `notes/C1850/cold-referee-2.org`. No errors in the main results; six small
+   correctness repairs, trimming and regrouping of Sections 5 to 7, and three citation fixes. Convexity
+   stays in its own section and does not lead. New proofs after that revision need one more check.
 2. C1855: read Daniel Kunin's papers against our results (brief on the card). Then C1852: finish the
    prior-work search and write out the proofs.
 3. C1849: repair the proofs listed at the top of `report.org`, referee `threshold.org`, and search

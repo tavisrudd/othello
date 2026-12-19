@@ -1,0 +1,8 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+symbolic: p and q obey the triad equations: True
+rule vs simulation: 400/400 agree; p first in 193/400; outcomes {'one against three': 207, 'two against two': 140, 'all friendly': 53}
+T(cp)*c constant: [2.8920941308, 2.8920941308, 2.8920941308]
+tie start p=q limit direction (12,13,14,23,24,34): [0.     0.     0.     0.4082 0.4082 0.4082]
+p non-divergent, q divergent: limit [-1. -1. -1.  1.  1.  1.]
+neither diverges: X(40) (12,13,14,23,24,34) = [-0.0323  -0.00114  0.00114  0.00132 -0.00132 -0.77392] expected x12,x34 = -0.0323 -0.77392
+exit 0
