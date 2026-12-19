@@ -149,7 +149,7 @@ Cover and Conference-Matrix Rigidity*
 - *Scope:* irreducible conjugate-orthogonal Weil representations of even dimension over an unramified quadratic extension of a local field of odd residue characteristic.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/frobenius-avoidance) · [DOI](https://doi.org/10.5281/zenodo.25196853).
 
-## Combinatorics: Enumeration, Search, and Graphs
+## Combinatorics: Graphs, Matrices, and Enumeration
 
 **Active unnumbered candidate · `conference-cut-spectra`** — *Balanced Cuts of Conference
 Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*
