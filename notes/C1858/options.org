@@ -1,0 +1,41 @@
+#+title: C1858 • Framing and audience of the structural balance paper
+#+date: 2026-12-18
+
+Opinion from the session that wrote the paper. Unreviewed. Tavis chose to leave the paper as it is for now.
+
+* Question
+Is the social network framing too narrow for what the theorem says?
+
+* The result without the social reading
+On symmetric zero-diagonal matrices of fixed norm, gradient ascent of tr F(Z) with F' strictly convex and
+analytic reaches one of 2^{n−1} equal-magnitude sign patterns from almost every start. Every other critical
+point has an unstable direction.
+
+* Options
+1. Keep the paper. Its strength is that experts posed the question. Add one abstract sentence on the general
+   statement with the entropy example, and keywords such as nonconvex optimization, correlation
+   matrices and spectral functions.
+2. A second paper for optimization readers: convex spectral functions of correlation matrices have no bad
+   local maxima. Candidate homes: SIAM Journal on Optimization, Mathematical Programming. It needs a new theorem.
+   - Which functions work, exactly. The cube fails.
+   - Wider constraints: unequal variances, missing pairs (C1853), complex entries ([[file:../C1850/connections.org][connections]] 1.7).
+   - A literature check in that field. The entropy maximum itself is known (Gao, Kirillova and Tong).
+3. "How systems polarize" or "how learning selects patterns": no clear readership and thin evidence. Not advised.
+
+* Examples for option 2
+Take C with unit diagonal and Σ c_ij² over pairs at most 1/2, and maximize tr G(C) with G' strictly convex and analytic.
+Checked by hand only, as corollaries of Theorem 4 of the paper.
+| objective                                | G or function                   |
+|------------------------------------------+---------------------------------|
+| Gaussian entropy, D-optimality           | log x                           |
+| A-optimality                             | −1/x                            |
+| von Neumann entropy of C/n               | −x log x                        |
+| tr C^p for p > 2 or 0 < p < 1            | x^p                             |
+| Estrada index, on the tie matrix itself  | e^x                             |
+| balanced minus unbalanced triads         | x³                              |
+
+* What would strengthen the present paper most
+1. A Lean proof of the landscape theorem and its convex version. The two classical inputs can stay cited.
+2. A reading by the conjecture's authors (C1857). No human expert has checked the paper as far as we know.
+3. A shorter version for IEEE Transactions on Automatic Control, after checking its AI policy.
+4. The asymmetric half of the conjecture, which is a gamble since the gradient structure is lost.

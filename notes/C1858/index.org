@@ -1,0 +1,40 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1858
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked on 2026-12-18 whether the social network framing is too narrow, and to review it later
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c27-9a6b-73dc-86b5-bdc747cc6b04
+:ADDED: [2026-12-18 Fri 19:35]
+:END:
+#+title: C1858 — Review the framing and audience of structural-balance-almost-every-start
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c27-9a6b-73dc-86b5-bdc6022864b1
+:ADDED: [2026-12-18 Fri 19:35]
+:END:
+
+Review the framing and audience of structural-balance-almost-every-start
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c27-9a6b-73dc-86b5-bdc58c8a82b3
+:ADDED: [2026-12-18 Fri 19:35]
+:END:
+
+Decide the audience and framing, and whether to write a second paper. Private notes only. No change to
+the released paper without Tavis. Close when the decision is recorded.
+
+* TODO Review the framing and audience of structural-balance-almost-every-start
+:PROPERTIES:
+:ID: org:01a28c27-9a6b-73dc-86b5-bdc4ca8daf60
+:ADDED: [2026-12-18 Fri 19:35]
+:END:
+
+Start from [[file:options.org][options.org]]. Deferred by Tavis on 2026-12-18. Any reply on C1857 should inform it.
