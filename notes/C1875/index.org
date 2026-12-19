@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1875
+:LANE:     main
+:TODO_STATE: TODO
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-18: a way to find papers by the keyword metadata
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:ID: org:01a28c66-1bf6-7650-9561-4aa4d9ca80dc
+:ADDED: [2026-12-18 Fri 20:43]
+:END:
+#+title: C1875 — Find papers by keyword on the portfolio site
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c66-1bf6-7650-9561-4aa3e0d2c41a
+:ADDED: [2026-12-18 Fri 20:43]
+:END:
+
+Find papers by keyword on the portfolio site
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c66-1bf6-7650-9561-4aa2b6d6a05e
+:ADDED: [2026-12-18 Fri 20:43]
+:END:
+
+Keywords and subject codes come from each manuscript's own metadata, read by the site generator into the shared paper
+records of C1873. No hand-kept copy. Start from the coverage found by the field check in
+=/tmp/persistent/tavis/field-check=.
+
+Proposed shape: the search box on Papers also matches keywords and subject codes and shows which keyword matched.
+Each paper page lists its keywords, and each one links to Papers with that search filled in. Near-duplicate spellings
+are merged by a small reviewed alias table. Adding keywords to papers that have none changes the papers, so list those
+for Tavis instead.
+
+Allowed paths: =notes/C1799/preview/=, =papers/scripts/=, generated pages in =papers/summary/=. Accept when the list check
+also compares the shown keywords with the manuscripts and the search has been tried in a browser.
+
+* TODO Find papers by keyword on the portfolio site
+:PROPERTIES:
+:ID: org:01a28c66-1bf6-7650-9561-4aa1618a3dae
+:ADDED: [2026-12-18 Fri 20:43]
+:END:
+
+See the scope and gate above.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
