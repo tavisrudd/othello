@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1863
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked on 2026-12-18: such a section breaks the reading before the conclusion
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
 :ID: org:01a28c30-4309-764d-a7dc-b83ab8923522
 :ADDED: [2026-12-18 Fri 19:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 21:31]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+- Card state STARTED → DONE [2026-12-18 Fri 21:37]
+  Note: Proof and verification boundary is Appendix A. q13-passant-code v0.6.6, mirror 64c1ad9. Text unchanged.
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 #+title: C1863 — q13-passant-code: move the verification section to an appendix
 #+date: 2026-12-18
@@ -33,10 +42,15 @@ Move it to an appendix after the conclusion and before the AI assistance disclos
 evidence boundary, label and hash. Fix references that say Section. Accept when the mathematics ends on the
 conclusion or open problems, the paper's own checks pass, and its Reader, README and manifests agree.
 
-* TODO q13-passant-code: move the verification section to an appendix
+* DONE q13-passant-code: move the verification section to an appendix
 :PROPERTIES:
 :ID: org:01a28c30-4309-764d-a7dc-b8371bfa4a96
 :ADDED: [2026-12-18 Fri 19:45]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 21:37] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 
 If a citation or attribution in the section is needed to follow the argument, leave that sentence in the body.
