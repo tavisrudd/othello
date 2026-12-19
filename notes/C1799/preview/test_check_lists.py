@@ -70,6 +70,11 @@ class ListTest(unittest.TestCase):
         self.write('visual-guides', '', text)
         return '\n'.join(guide_errors(self.site, self.records))
 
+    def test_formula_underscores(self):
+        body = catalogue.reading('linear [2m,m+1]_q codes over F_q and _Title Here_, [a](x_y_z.pdf)')
+        self.assertIn('[2m,m+1]_q codes over F_q and <em>Title Here</em>', body)
+        self.assertIn('href="x_y_z.pdf"', body)
+
     def test_guide_fields(self):
         self.assertEqual(self.guides(), '')
         for edit, message in [(('<h3>Graphs', '<h3>Networks'), 'unknown field Networks'),

@@ -56,7 +56,9 @@ def reading(text):
     # Keep the concept DOI as a readable link, without third-party badge images.
     text = re.sub(r"\[!\[([^\]]*DOI)\]\([^)]+\)\]\(https://doi.org/([^)]+)\)",
                   r"[\1 \2](https://doi.org/\2)", text)
-    body = markdown.markdown(text)
+    # An underscore inside a word or formula, such as F_q, is not emphasis.
+    text = re.sub(r"(?<=[^\s(\[*_])_(?=[^\s.,;:)*_])", "\ue000", text)
+    body = markdown.markdown(text).replace("\ue000", "_")
     return re.sub(r"MATHPLACEHOLDER(\d+)END", lambda m: r"\(" + formulas[int(m[1])-1] + r"\)", body)
 
 
