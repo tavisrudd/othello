@@ -23,6 +23,7 @@ BASE = '/math-papers-summary/'
 # Keep these expectations independent of the manuscript converter. The same
 # theorem label can denote different arguments in different papers.
 SECTION_PROOFS = {
+    'icosahedral-cubic-pencil': {'thm:A': ['sec:pfaffian-proof'], 'thm:pfaffian': ['sec:pfaffian-proof']},
     'q13-passant-code': {
         'thm:main': ['sec:distance', 'sec:minimum-geometry', 'sec:minimum-families',
                      'sec:pair-reconstruction', 'sec:hidden-field', 'sec:ambient-plane'],
@@ -174,7 +175,10 @@ def check(site, path):
         # The two opening summaries are proved through later results.
         summary = (path.parents[1].name,key) in {
             ('ame-lu','thm:quantitative-rounding'),
-            ('compositional-recovery','thm:main')}
+            ('compositional-recovery','thm:main'),
+            # Stated without a proof of their own: a summary, a quoted result, or an immediate consequence.
+            *[('icosahedral-cubic-pencil',k) for k in ('thm:C','prop:singular','cor:unirational',
+                                                       'prop:hauptmodul','cor:cm-dense')]}
         if 'data-proof' in attrs or not (summary or key.startswith(('def:','rem:'))):
             require(book.proofs.get('proof-'+target)==target, f'{key} missing proof {target}')
     for anchor,key in book.proofs.items():
@@ -231,7 +235,7 @@ SIZED = re.compile(r'font(?:-size)?\s*[:=]\s*["\']?[^;}"\']*?(?<![\w.-])\.?\d[\d
 def figure_style():
     """Figure files name a size from figure_type.css and a colour from palette.css."""
     demo = HERE.parent/'C1852/demo'
-    guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','plates','q13','recovery','rigidity','skewness')
+    guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','pencil','plates','q13','recovery','rigidity','skewness')
               for kind in ('css','js')] + [HERE/'barrier.js', HERE/'barrier_saddles.js', *sorted(demo.glob('*.html')), demo/'atlas.css', demo/'flow.js']
     found = []
     for path in guides:

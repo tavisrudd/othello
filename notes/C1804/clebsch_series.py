@@ -9,9 +9,11 @@ import figure_svg
 import notation
 
 
-KINDS = 'theorem|lemma|proposition|corollary|remark|definition'
-STATEMENT = (r'\\begin\{('+KINDS+r')\}(?:\[([^]]+)\])?\s*\\label\{([^}]+)\}')
-SECTION = r'\\(section|subsection)\*?\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?'
+KINDS = 'theorem|lemma|proposition|corollary|remark|definition|theoremA|theoremB|theoremC'
+# An optional name may hold one level of brackets, as in a citation with a locator.
+NAME = r'(?:\[((?:[^\[\]]|\[[^\]]*\])+)\])?'
+STATEMENT = (r'\\begin\{('+KINDS+r')\}'+NAME+r'\s*\\label\{([^}]+)\}')
+SECTION = r'\\(section|subsection)\*?\{((?:[^{}]|\{[^{}]*\})+)\}(?:\s*\\label\{([^}]+)\})?'
 
 
 def extract(source, pdf_path):
@@ -38,12 +40,28 @@ def extract(source, pdf_path):
             n = f'{section}.{subsection}'
             key = key or 'subsec-'+n
             anchor = 'subsection.'+n
+        elif kind in ('theoremA', 'theoremB', 'theoremC'):
+            # Unnumbered statements carry a letter. The PDF has no destination, so find the printed heading.
+            n = kind[-1]
+            with pymupdf.open(pdf_path) as pdf:
+                page = next(p.number for p in pdf if p.search_for(f'Theorem {n} ('))
+            labels[key] = dict(kind='theorem', number=n, title=name or '', page=page+1)
+            continue
         else:
             theorem += 1
             n = f'{section}.{theorem}'
             anchor = 'theorem.'+n
         labels[key] = dict(kind=kind, number=n, title=name or 'The triangle cubic',
                            page=anchors[anchor]['page']+1)
+    # Items of a list labelled (I1), (I2), ... are numbered by the PDF's Item destinations, which skip itemize lists.
+    ordinal = 0
+    for block in re.finditer(r'\\begin\{enumerate\}(?:\[([^\]]*)\])?(.*?)\\end\{enumerate\}',source,re.S):
+        prefix = re.fullmatch(r'label=\((\w+)\\arabic\*\)',block[1] or '')
+        for n, item in enumerate(block[2].split(r'\item')[1:],1):
+            ordinal += 1
+            tag = re.match(r'\s*\\label\{([^}]+)\}',item)
+            if prefix and tag:
+                labels[tag[1]] = dict(kind='item',number=prefix[1]+str(n),page=anchors[f'Item.{ordinal}']['page']+1)
     for i, key in enumerate(re.findall(r'\\label\{(fig:[^}]+)\}',source),1):
         labels[key] = dict(kind='figure',number=str(i),page=anchors[f'figure.{i}']['page']+1)
     for key in re.findall(r'\\tag\{\\\(\*\\\)\}\\label\{([^}]+)\}',source):
@@ -98,7 +116,7 @@ def verse(html):
 
 
 def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_papers,
-            pdf_path, diagrams=None):
+            pdf_path, diagrams=None, elsewhere=False):
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
     title = re.sub(r'\$(.*?)\$', r'\\(\1\\)', title)
     author = re.search(r'\\author\{(.*?)\}', main)[1]
@@ -120,7 +138,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
 
     def cite(m):
         note, keys = m.groups()
-        tail = ', '+note.replace(r'\S','§').replace('~',' ').replace('--','–') if note else ''
+        tail = ', '+note.replace(r'\S','§').replace('~',' ').replace('--','–').replace('``','“').replace("''",'”') if note else ''
         links = [f'<a href="#bib-{k}">{bib.index(k)+1}</a>' for k in map(str.strip,keys.split(','))]
         return mark('['+', '.join(links)+escape(tail)+']', False)
 
@@ -128,6 +146,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         kind, name, key = m.groups()
         if kind == 'subsection':
             key = key or next(subsections)
+        name = re.sub(r'\\(ref)\{([^}]+)\}',ref,name.replace('~','\u00a0').replace('--','–'))
         if key:
             name = labels[key]['number']+' '+name
         else:
@@ -157,8 +176,13 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
             closing = '<span class="qed" aria-label="End of proof">□</span></div>'
         else:
             previous = key
-            heading_text = escape(name or '').replace('--','–').replace('$A_5$',r'\(A_5\)')
-            head = f'{kind.title()} {labels[key]["number"]}'
+            # A name may carry a citation with its locator or a reference, set as in the other headings.
+            name = re.sub(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}',cite,name or '')
+            name = re.sub(r'\\(ref)\{([^}]+)\}',ref,name)
+            if name.startswith('{') and name.endswith('}'):
+                name = name[1:-1]
+            heading_text = escape(name.replace('~','\u00a0')).replace('--','–').replace('$A_5$',r'\(A_5\)')
+            head = f'{"theorem" if kind.startswith("theorem") else kind}'.title()+f' {labels[key]["number"]}'
             opening = (f'<div class="statement" id="{key}" data-for="{key}"><h3>'
                        f'<a href="#{key}">{head}</a> {heading_text}</h3>')
             closing = '</div>'
@@ -169,14 +193,22 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         caption = caption.split(r'\label')[0].strip().removesuffix('}')
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
         number = labels[key]['number']
-        content = programme(pdf_path, labels[key]) if key=='fig:programme-map' else diagrams[key](body)
+        content = programme(pdf_path, labels[key]) if key in ('fig:programme-map','fig:programme') else diagrams[key](body)
         return (mark(f'<figure id="{key}">{content}<figcaption>Figure {number}.')
                 +caption+mark('</figcaption></figure>'))
 
     def table(m):
-        body, caption = m[1].split(r'\caption{')
-        caption = caption.split(r'\label')[0].strip().removesuffix('}')
+        before, caption = m[1].split(r'\caption{')
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
+        if r'\begin{tabular}' in caption:
+            # The caption stands above the table, as in booktabs style. Keep that order.
+            caption, after = caption.split(r'\label{'+key+'}')
+            caption = caption.strip().removesuffix('}')
+            body = re.sub(r'\\(?:centering|footnotesize)\b','',before+after)
+            return (mark(f'<figure class="table" id="{key}"><figcaption class="above">Table {labels[key]["number"]}.')
+                    +caption+mark('</figcaption>')+body+mark('</figure>'))
+        body = before
+        caption = caption.split(r'\label')[0].strip().removesuffix('}')
         body = re.sub(r'\\(?:centering|footnotesize)\b','',body)
         return (mark(f'<figure class="table" id="{key}">')+body
                 +mark(f'<figcaption>Table {labels[key]["number"]}.')+caption+mark('</figcaption></figure>'))
@@ -186,6 +218,24 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
         return mark(f'<div class="equation" id="{key}"><div class="expressions"><div>'
                     +r'\['+escape(body)+r'\]'+f'</div></div><a href="#{key}">({labels[key]["number"]})</a></div>')
+
+    def labelled(m):
+        # Lists that name their own labels: (1), (i), 1. and the items (I1), (I2) that other passages cite.
+        option = m[1]
+        marks = re.fullmatch(r'label=\\textup\{\(\\(\w+)\*\)\}', option)
+        style = dict(roman='i',arabic='1',alph='a')[marks[1]] if marks else None
+        if option == r'label=\arabic*.':
+            style = '1'
+        items = m[2].split(r'\item')[1:]
+        if style:
+            return mark(f'<ol type="{style}">')+''.join(mark('<li>')+t+mark('</li>') for t in items)+mark('</ol>')
+        assert re.fullmatch(r'label=\(\w+\\arabic\*\)', option), option
+        out = mark('<ol class="imports">')
+        for t in items:
+            tag = re.match(r'\s*\\label\{([^}]+)\}', t)
+            assert tag, t[:40]
+            out += mark(f'<li id="{tag[1]}">')+t[tag.end():]+mark('</li>')
+        return out+mark('</ol>')
 
     def listing(m):
         fmt = m[1] or 'arabic'
@@ -204,7 +254,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     # so the reader can identify the diagonal matrix independently.
     raw = raw.replace('PD_x','P D_x').replace("VD_xV'", "V D_x V'")
     raw = re.sub(SECTION,section,raw)
-    raw = re.sub(r'\\begin\{('+KINDS+r'|proof)\}(?:\[([^]]+)\])?'
+    raw = re.sub(r'\\begin\{('+KINDS+r'|proof)\}'+NAME+
                  r'(?:\s*\\label\{([^}]+)\})?(.*?)\\end\{\1\}',statement,raw,flags=re.S)
     raw = re.sub(r'\\begin\{equation\}(.*?)\\end\{equation\}',equation,raw,flags=re.S)
     raw = re.sub(r'\\begin\{scope\}\{([^}]+)\}(.*?)\\end\{scope\}',
@@ -215,6 +265,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     raw = re.sub(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}',cite,raw)
     raw = re.sub(r'\\begin\{enumerate\}\[(?:label=\\textup\{\(\\(\w+)\*\)\},)?leftmargin=2.4em\]'
                  r'(.*?)\\end\{enumerate\}',listing,raw,flags=re.S)
+    raw = re.sub(r'\\begin\{enumerate\}\[(label=[^\]]*)\](.*?)\\end\{enumerate\}',labelled,raw,flags=re.S)
     raw = raw.replace(r'\small\ttfamily','').replace(r'@{\hskip 1.4em}','').replace('@{}','')
     assert raw.count(r'\begin{enumerate}') == 0
     raw = mark(
@@ -268,11 +319,19 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     pages = {route:(dest.parents[2]/route/'index.html').read_text() for route in routes}
     assert len(pages)==6
 
+    linked = 0
+
     def local_title(m):
-        route, = [path for path, page in pages.items() if m[2] in page]
+        nonlocal linked
+        routes = [path for path, page in pages.items() if m[2] in page]
+        if not routes and elsewhere:
+            # Another paper of the author that is not in the series has no page of its own to link.
+            return m[0]
+        route, = routes
+        linked += 1
         return m[0].replace(m[1],f'<a href="{route}">{m[1]}</a>',1)
 
-    html, count = re.subn(r'T\. Rudd, (.*?), preprint \(2026\), <a href="(https://doi.org/[^"]+)"',
+    html = re.sub(r'T\. Rudd, (.*?), preprint \(2026\), <a href="(https://doi.org/[^"]+)"',
                           local_title,html)
-    assert count==own_papers
+    assert linked==own_papers
     return html + f'<script id="notation" type="application/json">{symbols}</script>'

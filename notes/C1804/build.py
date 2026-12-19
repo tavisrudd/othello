@@ -56,6 +56,13 @@ elif flags == ['--q13']:
     alias = 'q13-passant-code'
     title = 'The Passant Code of PG(2,13)'
     route = 'paper/q13-passant-code/proof/'
+elif flags == ['--pencil']:
+    import pencil_manuscript as manuscript
+    import pencil_network as network
+    import pencil_guide as guide
+    alias = 'icosahedral-cubic-pencil'
+    title = 'The Icosahedral Cubic Pencil'
+    route = 'paper/icosahedral-cubic-pencil/proof/'
 elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
@@ -86,7 +93,7 @@ elif flags == ['--m1']:
     route = 'paper/cubic-stabilization-m1/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --rigidity | --barrier | --skewness | --cycle]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --pencil | --rigidity | --barrier | --skewness | --cycle]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal
