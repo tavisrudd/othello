@@ -2056,9 +2056,9 @@
   "manuscript_pdf": {
     "path": "clebsch_rigidity.pdf",
     "repository": "paper",
-    "sha256": "bad9cd364ed6264bd9d247ab7f1143159014074b261e54b01ec9cc23a17b8cd4"
+    "sha256": "2fb5d1f02ae009eb89ee1da032c2a40d79de375f247627ddec30fa3a633f1bfd"
   },
-  "manuscript_sha256": "36bfd548082093462a4b24ed4d547fb5ec666d718cc2d381272872d67e7712bf",
+  "manuscript_sha256": "7c360dac84f2588a8f34294287fb545bae0a3ce2d7614e6787d5bd9508cee32b",
   "public_documents": [
     {
       "path": "verification/README.md",
@@ -2093,7 +2093,7 @@
   "statement_identity": {
     "path": "verification/statement_identity.json",
     "repository": "paper",
-    "sha256": "36919af6a2e11053b6eb9938f707f3f95d3794354fdb6cad46d2070c5389cce3"
+    "sha256": "aeca5f377f8032b888971843df51a9432610dc8b04c64ec852ce6a72146b99ad"
   },
   "verify_all": {
     "checker_output_certificate": {
