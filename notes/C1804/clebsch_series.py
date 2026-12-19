@@ -77,7 +77,8 @@ def verse(html):
     head, coda = html.split(f'<h2 id="{CODA}">')
     start = coda.index('<table')
     end = coda.index('</table>')
-    table = coda[start:end]
+    # The PDF links each line to its repository; the site links it to the paper page.
+    table = re.sub(r'</?a\b[^>]*>','',coda[start:end])
     for n, route in PROGRAMME.items():
         table, count = re.subn(
             rf'(<tr>\s*<td[^>]*>)<span>{n}</span>(</td>\s*<td[^>]*>)(.*?)(</td>)',
