@@ -36,6 +36,10 @@ Lightweight verification appendices: a standard and two pilot drafts
 
 Tavis wants verification sections moved to appendices and made lighter. This card sets the pattern. Pilots:
 equivariant-robust-completion (C1862) and q13-passant-code, whose section moved unchanged in C1863.
+Pattern, from Tavis: the verification material lives in the repository. The appendix only points to it, with a SHA that
+ties the two together. The SHA is the SHA-256 of one evidence manifest, which lists the hash of every evidence file. The
+manifest leaves out the manuscript and its PDF, because the PDF prints the manifest's hash. A commit hash cannot serve,
+since the paper cannot contain the hash of the commit that contains it.
 Drafts and their PDFs stay in this card's directory until Tavis approves the pattern. No manuscript edit before that.
 Then the pattern goes into =papers/style-guide.md= and is applied in C1861, C1862 and C1864 to C1869, one release each.
 Accept when a referee can still tell, for every claim, what is proved in the text, what is computed, what is formalized,
