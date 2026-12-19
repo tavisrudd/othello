@@ -21,4 +21,4 @@ def extract(source):
 def article(dest):
     main, source = source_text()
     return series.article(dest, main, source, extract(source), feedback='Chordal-Conference',
-                          symbol_file='chordal_symbols.tex', counts=(18,23), own_papers=5)
+                          symbol_file='chordal_symbols.tex', counts=(18,23), own_papers=5, pdf_path=PDF)

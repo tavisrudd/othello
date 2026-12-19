@@ -312,6 +312,13 @@ should be evident in the exposition. Choose the right example, warn the reader
 at the right place, describe the difficulty accurately, and arrange the proof so
 that its idea is visible.
 
+Put this material in an appendix. Proof sources, formal cross-checks, trust
+boundaries, replay commands, file paths, commits and hashes come after the
+conclusion and before the AI assistance disclosure. The body runs from the last
+theorem to the conclusion or open problems without interruption. Where the
+argument needs a citation or a computation, name it in the sentence that uses
+it and point to the appendix. This holds for computational companions too.
+
 ### AI assistance disclosure (mandatory)
 
 Every paper carries an unnumbered section titled "AI assistance disclosure"

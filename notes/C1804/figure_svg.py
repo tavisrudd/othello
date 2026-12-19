@@ -1,5 +1,6 @@
 """Adapt the published PDF drawings for the two reader themes."""
 from collections import Counter
+from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
@@ -10,6 +11,7 @@ HREF = '{http://www.w3.org/1999/xlink}href'
 ET.register_namespace('', SVG[1:-1])
 ET.register_namespace('xlink', HREF[1:HREF.index('}')])
 
+SITE_PALETTE = Path(__file__).resolve().parents[1] / 'C1799/preview/palette.css'
 # The house print palette, and the name each colour has in the palette file of
 # the site (notes/C1799/preview/palette.css). Every paper uses this one.
 PRINT = {'ffffff': 'paper', '000000': 'ink', '282820': 'ink', '514f45': 'muted',
@@ -105,7 +107,7 @@ def label_boxes(root, italic, width, height):
         yield scope, form, ((area.x0+4)/width,(area.y0+4)/height,area.width/width,area.height/height)
 
 
-def render(page, letters, output, palette):
+def render(page, letters, output):
     root = ET.fromstring(page.get_svg_image())
     # A little breathing room for ascenders on tight PDF crops.
     w,h=page.rect.width,page.rect.height
@@ -134,17 +136,17 @@ def render(page, letters, output, palette):
     root.set('width',f'{w+8:g}')
     root.set('height',f'{h+8:g}')
     boxes = list(label_boxes(root,italic,w+8,h+8))
-    colors = {'#'+code:'var(--'+key+')' for key,(codes,_,_) in palette.items()
-              for code in codes.split()}
     for el in root.iter():
         for prop in ('fill', 'stroke'):
             if el.get(prop,'').startswith('#'):
-                el.set(prop,colors[el.get(prop)])
+                el.set(prop,themed(el.get(prop)))
     root.set('fill','var(--ink)')
-    def variables(index):
-        return ':root{' + ''.join(f'--{k}:#{v[index]};' for k,v in palette.items()) + '}'
+    # An external SVG cannot see the page's palette, so it carries a copy.
+    atlas, carbon = re.findall(r':root[^{]*\{([^}]*)\}', SITE_PALETTE.read_text())
+    def variables(block):
+        return ':root{' + ''.join(f'--{k}:{v};' for k,v in re.findall(r'--(\w+):(#\w{6})',block) if k in PRINT.values()) + '}'
     style = ET.Element(SVG+'style')
-    style.text = variables(1)+'@media(prefers-color-scheme:dark){'+variables(2)+'}'
+    style.text = variables(atlas)+'@media(prefers-color-scheme:dark){'+variables(carbon)+'}'
     root.insert(0,style)
 
     # Matplotlib repeats identical marker paths for every simulation sample.
@@ -182,10 +184,37 @@ def themed(value):
     raise ValueError(f'#{code} is not in the house palette. Recolour the figure in the paper.')
 
 
-def inline(doc, number, top, bottom, name, alt):
+def region(doc, number, caption):
+    """The band of a page between its topmost drawing and the given caption."""
+    page = doc[number-1]
+    found = [w for w in page.get_text('blocks') if w[4].startswith(caption)]
+    if len(found) != 1:
+        raise ValueError(f'{caption} is not unique on page {number}')
+    below = found[0][1]
+    return min(d['rect'].y0 for d in page.get_drawings() if d['rect'].y1 < below)-3, below-3
+
+
+def boxes(doc, number, top, bottom, names):
+    """Find the drawn box that holds each name."""
+    page = doc[number-1]
+    words = [w for w in page.get_text('words') if top < w[1] < bottom]
+    frames = [d['rect'] for d in page.get_drawings() if top-1 < d['rect'].y0 and d['rect'].y1 < bottom+1
+              and d['rect'].width > 40 and 12 < d['rect'].height < 60]
+    result = {}
+    for name in names:
+        hits = {tuple(round(v) for v in f): f for f in frames for w in words
+                if w[4] == name and f.contains(pymupdf.Rect(w[:4]))}
+        if len(hits) != 1:
+            raise ValueError(f'Expected one box for {name}, found {len(hits)}')
+        result[name] = next(iter(hits.values()))
+    return result
+
+
+def inline(doc, number, top, bottom, name, alt, links=()):
     """Redraw part of a released page as inline SVG that follows the Reader's theme.
 
-    The shapes and lettering are those of the PDF. Only colours change."""
+    The shapes and lettering are those of the PDF. Only colours change. Each link
+    is a rectangle on the page, an address and a title."""
     with pymupdf.open() as copy:
         copy.insert_pdf(doc, from_page=number-1, to_page=number-1, links=False, annots=False)
         page = copy[0]
@@ -223,11 +252,16 @@ def inline(doc, number, top, bottom, name, alt):
                 el.set(key, value.replace('url(#', f'url(#{name}-'))
             elif key in ('fill', 'stroke') and value.startswith('#'):
                 el.set(key, themed(value))
+    for area, address, title in links:
+        anchor = ET.SubElement(root, SVG+'a', href=address)
+        ET.SubElement(anchor, SVG+'title').text = title
+        ET.SubElement(anchor, SVG+'rect', x=f'{area.x0-box.x0:.2f}', y=f'{area.y0-box.y0:.2f}',
+                      width=f'{area.width:.2f}', height=f'{area.height:.2f}', rx='1.5', fill='transparent')
     root.set('fill', 'var(--ink)')
     root.set('viewBox', f'0 0 {box.width:g} {box.height:g}')
     for key in ('width', 'height'):
         root.attrib.pop(key, None)
-    root.set('role', 'img')
+    root.set('role', 'group' if links else 'img')
     root.set('aria-label', alt)
     root.set('class', 'drawing')
     # A print point is four thirds of a pixel. The Reader's text is a little larger than print.

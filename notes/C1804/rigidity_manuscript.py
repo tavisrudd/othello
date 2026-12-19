@@ -76,7 +76,7 @@ def article(dest):
     main, source = source_text()
     html = series.article(dest,main,source,extract(source),feedback='Clebsch-Rigidity',
                           symbol_file=SYMBOLS, counts=(26,17),own_papers=1,
-                          diagrams={'fig:synthematic-petersen':petersen})
+                          pdf_path=PDF, diagrams={'fig:synthematic-petersen':petersen})
     assert f'id="proof-{JOINT}"' in html
     html = html.replace(f'id="{COROLLARY}" data-for=', f'id="{COROLLARY}" data-proof="{JOINT}" data-for=')
     routes = {'Computational':'clebsch-rigidity-computational-companion',

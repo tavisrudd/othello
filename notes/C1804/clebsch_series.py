@@ -5,6 +5,7 @@ import subprocess
 from html import escape
 
 import pymupdf
+import figure_svg
 import notation
 
 
@@ -17,17 +18,21 @@ def extract(source, pdf_path):
     labels = {}
     with pymupdf.open(pdf_path) as pdf:
         anchors = pdf.resolve_names()
-    appendix = r'\appendix' in source
-    section = subsection = theorem = 0
+    appendix = source.find(r'\appendix')
+    section = subsection = theorem = letters = 0
     for m in re.finditer(SECTION+'|'+STATEMENT,source):
         kind, name, key = m.groups()[:3] if m[1] else m.groups()[3:]
         if kind == 'section':
             if not key:
                 continue
-            section += 1
             subsection = theorem = 0
-            n = 'A' if appendix and section==8 else str(section)
-            anchor = 'section.'+n if n!='A' else 'appendix.A'
+            if 0 <= appendix < m.start():
+                letters += 1
+                section = chr(64+letters)
+            else:
+                section += 1
+            n = str(section)
+            anchor = ('appendix.' if letters else 'section.')+n
         elif kind == 'subsection':
             subsection += 1
             n = f'{section}.{subsection}'
@@ -48,31 +53,23 @@ def extract(source, pdf_path):
     return labels
 
 
-def programme(body):
-    """Reflow the six spokes in source order and link each to its paper."""
-    routes = (
-        'clebsch-rigidity',
-        'clebsch-factorization',
-        'clebsch-passages',
-        'q13-passant-code',
-        'chordal-conference-reconstruction',
-        'icosahedral-cubic-pencil')
-    boxes = re.findall(r'\\node\[(?:paper|active)\] \(p(\d)\).*?\{\\textbf\{(\w+)\}\\\\(.*?)\};',body)
-    spokes = re.findall(r'node\[spoke\]\{(.*?)\}\(p(\d)\);',body)
-    assert len(boxes)==len(spokes)==6
-    rows = []
-    for i, ((number,roman,name),(spoke,tip),route) in enumerate(zip(boxes,spokes,routes),1):
-        assert number == tip == str(i)
-        title = name.replace(r'\\',' ')
-        detail = spoke.replace(r'\\',' ').replace(r'\ ',' ')
-        style = ' style="background:var(--rule)"' if rf'\node[active] (p{i})' in body else ''
-        rows.append(f'<tr{style}><th>{roman}</th><td><a href="paper/{route}/">{title}</a></td><td>{detail}</td></tr>')
-    return (r'<table><caption>Six points \(\Omega\), \(A_5\)</caption><tbody>'+
-            ''.join(rows)+'</tbody></table>')
+PROGRAMME = {'I': 'clebsch-rigidity', 'II': 'clebsch-factorization', 'III': 'clebsch-passages',
+             'IV': 'q13-passant-code', 'V': 'chordal-conference-reconstruction',
+             'VI': 'icosahedral-cubic-pencil'}
+
+
+def programme(pdf_path, info):
+    """Draw the printed map of the six papers, with each box linked to its paper."""
+    with pymupdf.open(pdf_path) as pdf:
+        top, bottom = figure_svg.region(pdf, info['page'], f'Figure {info["number"]}')
+        frames = figure_svg.boxes(pdf, info['page'], top, bottom, PROGRAMME)
+        return figure_svg.inline(pdf, info['page'], top, bottom, 'programme-map',
+            'Six papers around the six points with the action of A5. Each spoke names the member of the cubic pencil that the paper meets.',
+            [(frames[n], f'paper/{route}/', f'Paper {n}') for n, route in PROGRAMME.items()])
 
 
 def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_papers,
-            diagrams=None):
+            pdf_path, diagrams=None):
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
     author = re.search(r'\\author\{(.*?)\}', main)[1]
     date = re.search(r'\\date\{(.*?)\}', main)[1]
@@ -142,7 +139,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         caption = caption.split(r'\label')[0].strip().removesuffix('}')
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
         number = labels[key]['number']
-        content = programme(body) if key=='fig:programme-map' else diagrams[key](body)
+        content = programme(pdf_path, labels[key]) if key=='fig:programme-map' else diagrams[key](body)
         return (mark(f'<figure id="{key}">{content}<figcaption>Figure {number}.')
                 +caption+mark('</figcaption></figure>'))
 
@@ -201,7 +198,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     html = re.sub(r'(<h2 id="ai-assistance-disclosure">.*?</h2>\s*)<p>.*?</p>',
                   lambda m: m[1]+'<p>'+escape(disclosure,quote=False)+'</p>', html, flags=re.S)
     assert escape(disclosure,quote=False) in html
-    assert html.count('<table') == source.count(r'\begin{tabular}') + 1
+    assert html.count('<table') == source.count(r'\begin{tabular}')
     assert html.count('<li id="bib-') == len(bib)
     assert html.count('href="#bib-') == sum(len(keys.split(',')) for keys in
         re.findall(r'\\cite(?:\[[^]]+\])?\{([^}]+)\}',source))
@@ -212,7 +209,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     symbols = json.dumps(notation.glossary(labels,files=(symbol_file,)),ensure_ascii=False).replace('</',r'<\/')
     html = re.sub(r'doi:(10\.[^\s<>]+)\.(?=</p>)',r'<a href="https://doi.org/\1">doi:\1</a>.',html)
     html = re.sub(r'arXiv:(\d{4}\.\d+(?:v\d+)?)',r'<a href="https://arxiv.org/abs/\1">arXiv:\1</a>',html)
-    routes = re.findall(r'<td><a href="(paper/[^"]+/)">',html)
+    routes = [f'paper/{alias}/' for alias in PROGRAMME.values()]
     pages = {route:(dest.parents[2]/route/'index.html').read_text() for route in routes}
     assert len(pages)==6
 
