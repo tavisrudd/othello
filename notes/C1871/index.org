@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1871
+:LANE:     main
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-18: the dynamics papers are not part of the Clebsch series
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:ID: org:01a28c3f-b05e-7236-b6a7-eb8cb66466dc
+:ADDED: [2026-12-18 Fri 20:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 20:01]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:END:
+#+title: C1871 — Papers page: file every paper under a mathematical discipline and list series separately at the bottom
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c3f-b05e-7236-b6a7-eb8bea015bd2
+:ADDED: [2026-12-18 Fri 20:01]
+:END:
+
+Papers page: file every paper under a mathematical discipline and list series separately at the bottom
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c3f-b05e-7236-b6a7-eb8a77b30b62
+:ADDED: [2026-12-18 Fri 20:01]
+:END:
+
+Tavis: every paper, in a series or not, is listed under its own mathematical sub-discipline. A series is listed a
+second time under a "Series" heading at the bottom of the Papers page. Each series is a collapsible section like the
+disciplines. The dynamics papers are not part of the Clebsch series.
+
+Allowed paths: =notes/C1799/preview/=, =papers/summary/=, =papers/scripts/check_summary.py= and its tests.
+Accept when no discipline is named after a series, the six papers of "Clebsch: Rigidity from Sparse Shadows" appear in
+order I to VI in the series section, paper counts count each paper once, former subject URLs forward, search handles
+the repeated entries, =check_summary.py= and the preview checks pass, and the page has been looked at.
+
+* TODO Papers page: file every paper under a mathematical discipline and list series separately at the bottom
+:PROPERTIES:
+:ID: org:01a28c3f-b05e-7236-b6a7-eb89248fcf87
+:ADDED: [2026-12-18 Fri 20:01]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
