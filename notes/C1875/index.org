@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1875
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-18: a way to find papers by the keyword metadata
@@ -10,6 +10,11 @@
 :SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :ID: org:01a28c66-1bf6-7650-9561-4aa4d9ca80dc
 :ADDED: [2026-12-18 Fri 20:43]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 20:47]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 #+title: C1875 — Find papers by keyword on the portfolio site
 #+date: 2026-12-18
@@ -33,7 +38,11 @@ Keywords and subject codes come from each manuscript's own metadata, read by the
 records of C1873. No hand-kept copy. Start from the coverage found by the field check in
 =/tmp/persistent/tavis/field-check=.
 
-Proposed shape: the search box on Papers also matches keywords and subject codes and shows which keyword matched.
+Also in this card, approved by Tavis on 2026-12-18: conference-cut-spectra and balanced-trace-decoding move to
+Combinatorics with no guest listing, m0n-forgetful-rigidity moves to Combinatorics as a guest in Finite Geometry.
+The atlas grows to 44 plates, so Quantum Information returns to three plates and its AME verification question returns.
+
+Approved shape: the search box on Papers also matches keywords and subject codes and shows which keyword matched.
 Each paper page lists its keywords, and each one links to Papers with that search filled in. Near-duplicate spellings
 are merged by a small reviewed alias table. Adding keywords to papers that have none changes the papers, so list those
 for Tavis instead.
