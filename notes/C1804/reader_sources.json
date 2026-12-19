@@ -175,6 +175,33 @@
     },
     "revision": "e764b0b40dfab91cd4f147259d192f4973ae83c6"
   },
+  "clebsch-factorization": {
+    "inputs": {
+      "README.md": "5ac743f98211f97fe192b6d596f62664c97eba17f84a35ee8cf1717eaae75070",
+      "clebsch_factorization.pdf": "76d66103e0d3db1a326ad90084db70383a343b6b5a58923f05790d0a83489a24",
+      "clebsch_factorization.tex": "29be2260493ee003b0254e4501c3e1b3ccdb5231da67bd2bc20e24e9ba4513ff",
+      "notation/symbols.tex": "80fdae295e179f596debd4f92d351150b67612052b99e7bc149d1c13cc7612c1",
+      "visual_proof/guide.pdf": "6d556c31bcdd64a5c84f3f6eae7475268c9a781e5fcf9059d914ecc4d6e51ddf",
+      "visual_proof/pages/page-1.png": "93e118f742f5f15816710587322d32e1007c99f4d4fb29e23d32934c800848b1",
+      "visual_proof/pages/page-2.png": "e7a06a778787ee9cf5f983103de1941d29300e0a385f3948e903d882afa5f11f",
+      "visual_proof/pages/page-3.png": "a7049d55daa8691fa7087831083937a6edb3cd7f538e4eca9525649610c6e677",
+      "visual_proof/pages/page-4.png": "51ba37d0f6bf84237037c9594e24e6b2365d24fbe5784bffc0eeb6fc7e5be32d",
+      "visual_proof/pages/page-5.png": "c780d04ebc067e77f2a33a40b8d886f779fff62463406dbadb86d4cd95e7064e",
+      "visual_proof/pages/page-6.png": "9c83d42e62b02dbaf72cea9aa5a514dade764acedce0427a5a5db28efbf999f3",
+      "visual_proof/pages/page-7.png": "1a56ea1f32d36db88c70de4d7a81818e4cf49f4549f7b5dad787756de29c9384"
+    },
+    "lean": {},
+    "outputs": {
+      "proof/guide.css": "5a3afef819d46fdb7df334643de7506fec2f7d0685146733df69f2e911963219",
+      "proof/index.html": "daa274805a5eddefdddd7e56d40aa81803274f0313f6bc406975910cb5074476",
+      "proof/reader.css": "48abd7f8f3f7e2415cc9a4c0ca9a5fabfc68b3c3cbf7b536538522faafb1c1b0",
+      "proof/reader.js": "03c1915b0cdbcee152fb62562a7056c4ee82fb18bb698e83c623eee3316f236d",
+      "read/desk.css": "b1a3b6fe3ce64b9feff7dd31436fa72e9f12c66946711f15bcb215eea698f292",
+      "read/desk.js": "52fe7bb8ddecc5bc08b0e9a2d313e8eda1a17f018470ff44232b95a4ff76b1f5",
+      "read/index.html": "5852c187aaad191c892307fd0cbbe37f6152fcd18479c6568c25ec94ab1cdc86"
+    },
+    "revision": "60985b681b6fce0479e73f634dd19c9f4de76bab"
+  },
   "clebsch-passages": {
     "inputs": {
       "README.md": "becae02fcc66f245331486e5d40e7ca63a65d70b603ac0a8b85912cae7be4dc6",
