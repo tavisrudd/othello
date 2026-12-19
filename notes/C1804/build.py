@@ -70,6 +70,13 @@ elif flags == ['--passages']:
     alias = 'clebsch-passages'
     title = 'The Clebsch Cubic'
     route = 'paper/clebsch-passages/proof/'
+elif flags == ['--factorization']:
+    import factorization_manuscript as manuscript
+    import factorization_network as network
+    import factorization_guide as guide
+    alias = 'clebsch-factorization'
+    title = 'Quadratic Trade Rigidity'
+    route = 'paper/clebsch-factorization/proof/'
 elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
@@ -100,7 +107,7 @@ elif flags == ['--m1']:
     route = 'paper/cubic-stabilization-m1/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --pencil | --passages | --rigidity | --barrier | --skewness | --cycle]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --pencil | --passages | --factorization | --rigidity | --barrier | --skewness | --cycle]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal

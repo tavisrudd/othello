@@ -24,6 +24,8 @@ BASE = '/math-papers-summary/'
 # theorem label can denote different arguments in different papers.
 SECTION_PROOFS = {
     'icosahedral-cubic-pencil': {'thm:A': ['sec:pfaffian-proof'], 'thm:pfaffian': ['sec:pfaffian-proof']},
+    'clebsch-factorization': {
+        'thm:factorization-recovery': ['sec:matching-products', 'sec:rank-three', 'app:modular-detectors', 'sec:balanced']},
     'clebsch-passages': {
         'thm:arithmetic-main': ['sec:arithmetic-main-proof'],
         'thm:marked-sheet-comparison': ['sec:marked-normalization', 'sec:exchanger-negation', 'sec:transport-degree-six'],

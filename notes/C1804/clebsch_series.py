@@ -257,13 +257,15 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     raw = re.sub(r'\\begin\{('+KINDS+r'|proof)\}'+NAME+
                  r'(?:\s*\\label\{([^}]+)\})?(.*?)\\end\{\1\}',statement,raw,flags=re.S)
     raw = re.sub(r'\\begin\{equation\}(.*?)\\end\{equation\}',equation,raw,flags=re.S)
-    raw = re.sub(r'\\begin\{scope\}\{([^}]+)\}(.*?)\\end\{scope\}',
-                 lambda m: mark(f'<div id="{m[1]}">')+m[2]+mark('</div>'),raw,flags=re.S)
+    # A scope may hold another, so the innermost are set first.
+    innermost = re.compile(r'\\begin\{scope\}\{([^}]+)\}((?:(?!\\begin\{scope\}).)*?)\\end\{scope\}', re.S)
+    while innermost.search(raw):
+        raw = innermost.sub(lambda m: mark(f'<div id="{m[1]}">')+m[2]+mark('</div>'),raw)
     raw = re.sub(r'\\\[(\s*\\begin\{array\}(?:(?!\\\]).)*?)\\tag\{\\\(\*\\\)\}\\label\{([^}]+)\}\s*\\\]',
                  lambda m:mark(f'<div id="{m[2]}">')+r'\['+m[1]+r'\tag{*}\]'+mark('</div>'),raw,flags=re.S)
     raw = re.sub(r'\\(eqref|ref)\{([^}]+)\}',ref,raw)
     raw = re.sub(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}',cite,raw)
-    raw = re.sub(r'\\begin\{enumerate\}\[(?:label=\\textup\{\(\\(\w+)\*\)\},)?leftmargin=2.4em\]'
+    raw = re.sub(r'\\begin\{enumerate\}\[(?:label=\\textup\{\(\\(\w+)\*\)\},)?leftmargin=(?:2\.4em|\*)\]'
                  r'(.*?)\\end\{enumerate\}',listing,raw,flags=re.S)
     raw = re.sub(r'\\begin\{enumerate\}\[(label=[^\]]*)\](.*?)\\end\{enumerate\}',labelled,raw,flags=re.S)
     raw = raw.replace(r'\small\ttfamily','').replace(r'@{\hskip 1.4em}','').replace('@{}','')

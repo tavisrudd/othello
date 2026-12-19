@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8"><title>Clebsch factorization reader checks</title>
+<script type="module">
+const base='math-papers-summary/paper/clebsch-factorization/';
+const errors=[];
+function check(ok,label){if(!ok)errors.push(label)}
+const delay=()=>new Promise(r=>setTimeout(r,80));
+async function load(path,width){
+  const frame=document.createElement('iframe');
+  frame.width=width;frame.height=width>1100?960:840;frame.src=base+path;
+  const ready=new Promise(r=>frame.onload=r);
+  document.body.replaceChildren(frame);await ready;
+  const w=frame.contentWindow,d=w.document;
+  w.addEventListener('error',e=>errors.push(e.message));
+  await d.fonts.ready;await delay();
+  return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
+}
+const known=d=>[...d.querySelectorAll('.katex-error')];
+const results=[];
+window.onunhandledrejection=e=>document.body.textContent=e.reason.stack;
+for(const width of [1440,375]){
+  const [w,d,q,all]=await load('read/#thm:factorization-recovery',width);
+  w.dispatchEvent(new w.Event('beforeprint'));
+  check(all('#paperText .statement').length===38&&all('#paperText .written').length===30&&all('#paperText .qed').length===30,'blocks');
+  check(all('#paperText .equation').length===102,'equations '+all('#paperText .equation').length);
+  check(!known(d).length,'math '+known(d)[0]?.title);
+  check(!d.querySelector('.katex-error'),'a display KaTeX cannot set');
+  const raw=all('#paperText .katex-html').filter(el=>/\\[a-zA-Z]{3,}/.test(el.textContent));
+  check(!raw.length,'unrendered '+raw.slice(0,4).map(e=>e.textContent.slice(0,90)));
+  check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
+  check(q('#paperText').scrollWidth<=q('#paperText').clientWidth+1,'paper width '+width);
+  const heads={'thm:factorization-recovery':'Theorem 1.1','prop:matching-secant-quotient':'Proposition 2.1','lem:projective-trade-reduction':'Lemma 3.1',
+    'lem:uniform-sheet-exclusion':'Lemma 3.5','thm:balanced-orbit-completeness':'Theorem 3.6','lem:shared-radial-cycle':'Lemma 3.7','thm:rank-three-quotients':'Theorem 3.9',
+    'prop:radical-hadamard':'Proposition 4.1','thm:fixed-line-chow-rigidity':'Theorem 4.3','lem:hyperplane-square':'Lemma 4.5','thm:balanced-cubic':'Theorem 4.6',
+    'cor:secant-product-syzygies':'Corollary 4.9','thm:six-profile-reconstruction':'Theorem B.1','prop:modular-depth-quotient':'Proposition C.1','lem:split-inert-frames':'Lemma D.1',
+    'thm:rank-three-arithmetic-gluing':'Theorem D.2','lem:three-ray-cubic':'Lemma E.1','prop:relative-cubic-tate-plane':'Proposition F.1','rem:tate-depth-boundary':'Remark F.2'};
+  for(const [id,text] of Object.entries(heads))check(q('#'+CSS.escape(id)+' h3 a')?.textContent===text,'numbering '+id);
+  check(q('#tab\\:verification figcaption')?.textContent.startsWith('Table 1.')&&q('#fig\\:programme-map figcaption')?.textContent.startsWith('Figure 1.'),'table and figure numbers');
+  // The tags of the displays are the paper's own numbers, set beside the formulas in the order of the paper.
+  const tags=all('#paperText .equation>a').map(a=>a.textContent);
+  check(tags[0]==='(1.1)'&&tags[1]==='(2.1)'&&tags.includes('(3.2c0)')&&tags.includes('(A.17c)')&&tags.at(-1)==='(F.3)','display tags '+tags.slice(0,3)+' '+tags.at(-1));
+  check(all('#paperText table').length===4,'tables '+all('#paperText table').length);
+  const used=all('#paperText [data-symbol]').map(el=>+el.dataset.symbol);
+  results.push([width,used.length,new Set(used).size]);
+  check(new Set(used).size===JSON.parse(q('#notation').textContent).length,'notation coverage');
+  for(const el of all('#paperText [id^="par\\:"]'))check(el.querySelector('[data-symbol]'),'local rebinding '+el.id);
+  check(all('#paperText .series-verse a[href^="paper/"]').length===6,'series verse');
+  check(all('#paperText h2').length===15&&all('#paperText h4').length===41,'headings '+all('#paperText h2').length+' '+all('#paperText h4').length);
+  // The two diagrams are drawn natively, arrows included, and their parts link to the passages and papers they name.
+  const drawn={'reading-map':7,'fig\\:programme-map':6};
+  for(const [id,n] of Object.entries(drawn)){
+    const svg=q('#paperText #'+id+' svg.drawing');
+    check(svg&&svg.querySelectorAll('a').length===n,'diagram links '+id+' '+svg?.querySelectorAll('a').length);
+    check(svg&&svg.querySelectorAll('path').length>20&&svg.getBoundingClientRect().width>200,'diagram drawn '+id);
+    check(!q('#paperText #'+id+' table, #paperText #'+id+' ul'),'diagram as list '+id);
+    check(svg&&!/em/.test(svg.getAttribute('style')||''),'diagram width unit '+id);
+  }
+  check(all('#paperText #fig\\:programme-map svg a[href^="paper/"]').length===6,'programme map links');
+  check(all('#paperText #reading-map svg a').every(a=>/#/.test(a.getAttribute('href'))),'reading map targets');
+  check(all('#paperText #reading-map svg a').map(a=>a.getAttribute('href').split('#')[1]).join()==='sec:matching-products,sec:rank-three,sec:rank-three,app:modular-detectors,sec:rank-three,sec:balanced,sec:balanced','reading map sections');
+  check(all('.bibliography a[href^="paper/"]').length===1,'series references');
+  // Theorem 1.1 has no proof of its own: it links to the sections that the reading map gives for it.
+  const routes=all('#paperText .jumpbar a[data-passage]');
+  check(routes.map(a=>a.textContent).join()==='Section 2,Section 3,Appendix A,Section 4','section routes '+routes.map(a=>a.textContent));
+  routes[0]?.click();await delay();
+  check(w.location.hash==='#sec:matching-products','route '+w.location.hash);
+  w.history.back();await delay();
+  check(w.location.hash==='#thm:factorization-recovery','back '+w.location.hash);
+  check(q('#proof-thm\\:balanced-cubic')&&q('#proof-thm\\:fixed-line-chow-rigidity')&&q('#proof-lem\\:three-ray-cubic'),'proofs');
+  // Each plate opens from its result or section.
+  q('button[data-pane=visual]').click();await delay();
+  check(q('#model img')?.src.endsWith('/page-3.png'),'theorem plate '+q('#model img')?.src);
+  const steps=all('.chapters a:not(#indexLink)');
+  check(steps.length===6,'plate chapters '+steps.length);
+  steps.forEach(a=>check(a.hash.slice(1)&&d.getElementById(a.hash.slice(1)),'chapter anchor '+a.hash));
+  q('#theme').click();
+  check(!known(d).length,'alternate theme');
+  q('button[data-pane=notation]').click();await delay();
+  check(q('#companion [data-entry]'),'notation');
+  // Every note typesets its formulas between dollar signs: no placeholder, no Unicode mathematics, no undefined macro.
+  const entries=JSON.parse(q('#notation').textContent),prof=JSON.parse(q('#sources').textContent).profile;
+  for(const [n,e] of entries.entries()){
+    check(!e.title.includes('$'),'dollar in title '+n);
+    for(const field of ['title','kind','meaning','limits']){
+      const text=e[field]||'';
+      check(!/None\./.test(text),'placeholder '+n+' '+field);
+      check(!/[^\x00-\x7F]/.test(text.replace(/[éÉ\u2013\u2014\u2019\u201c\u201d]/g,'')),'unicode '+n+' '+field+': '+text.slice(0,60));
+      check((text.split('$').length-1)%2===0,'unbalanced dollars '+n+' '+field);
+      for(const m of text.matchAll(/\$([^$]+)\$/g)){
+        try{w.katex.renderToString(m[1],{macros:{...prof.macros},throwOnError:true,strict:'error'})}
+        catch(err){check(false,'katex '+n+' '+field+': '+m[1].slice(0,40)+' '+err.message.slice(0,70))}
+      }
+    }
+  }
+  q('#companion').querySelectorAll('details[data-entry]').forEach(row=>{row.open=true});await delay();
+  check(![...d.querySelectorAll('#companion .katex-error')].length,'katex error in an open notation entry');
+  const [v,doc,get,many]=await load('proof/#thm:factorization-recovery',width);
+  const chapters=many('.chapters a:not(#indexLink)');
+  check(chapters.length===6,'guide chapters');
+  chapters.forEach((a,n)=>{
+    a.click();
+    check(get('#model img'),'plate image '+a.hash);
+  });
+  for(const [n,a] of chapters.entries()){
+    a.click();await delay();
+    check(get('#model img')?.src.endsWith('/page-'+(n+2)+'.png'),'plate '+(n+1)+' '+get('#model img')?.src);
+    check(!known(doc).length,'guide math');
+    check(doc.body.scrollWidth<=width,'guide width '+width);
+  }
+  get('#model img').click();await delay();
+  check(get('dialog#plateViewer')?.open,'viewer opens');
+  doc.dispatchEvent(new v.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+}
+document.body.textContent=JSON.stringify({results,errors});
+</script>

@@ -1,0 +1,64 @@
+#+title: C1870 — Reader for clebsch-factorization (paper II of the Clebsch series)
+
+Built by Sonnet 5.5 (claude-sonnet-5-5) in one session, without sub-agents. Scratch site: =/tmp/persistent/tavis/c1870-fact/site=.
+Adapter: =notes/C1804/factorization_manuscript.py=, =factorization_network.py=, =factorization_guide.py=,
+=factorization_scopes.py=, =factorization.css=, fixture =factorizationQA.html=. Notation: =papers/clebsch-factorization/notation/symbols.tex=.
+The supervising session still owes: baseline entry in =reader_sources.json=, the notation export to the paper mirror, the full-site build.
+
+* Counts
+- 38 statements, 30 proofs (all proof environments), one table (Table 1), one figure (Figure 1), 102 hand-tagged displays.
+- Diagrams drawn from the PDF with =figure_svg.inline=: the reading map of the introduction (7 linked boxes, arrows included) and
+  the programme map of the coda (6 papers). The four tables of the text are tables in print and stay tables.
+- Notation: all definitions, whether declared or reused with =\ReaderUse=, 1015 spellings, 10 passage scopes and 9 subsection scopes.
+- Plates: 6, attached to Proposition 2.1, Theorem 1.1, Proposition 4.1, Theorem 4.6, Theorem 3.6 and Theorem 4.3.
+
+* Manual checks for each paper
+- [X] Opening question and statements. Theorem 1.1 has six parts; the pane shows them as printed. No statement was reworded.
+- [X] Numbering, by script against the PDF: all 38 statement headings (number and the title up to its first formula), Figure 1,
+  Table 1, and each of the 102 =\tag= numbers, in order, in the text of the PDF. The Reader sets each tag beside its display in the
+  wrapper of a numbered equation. The tag leaves the formula only because a tag letter such as =a= or =c= would otherwise be
+  decorated as a symbol and break the display.
+- [X] Proof boundaries: every one of the 30 proof environments belongs to the statement before it. Theorem 1.1 has no proof of its
+  own. Its reading map names Sections 2, 3 and 4 and Appendix A, so it links to them, and =check_readers.py= expects exactly those
+  four anchors in that order.
+- [X] Visual guide: plate n is PDF page n+1. Compared with the passages by the text of each plate:
+  | Plate | Result          | What the plate draws                                | What is not drawn                         |
+  |-------+-----------------+-----------------------------------------------------+-------------------------------------------|
+  | 1     | Proposition 2.1 | one four-endpoint switch with explicit factors      | switch chains, equivariance factor        |
+  | 2     | Theorem 1.1     | integer example of a strength-two trade             | the classification over finite fields     |
+  | 3     | Proposition 4.1 | rank 13 of the F_7 example by one minor             | the F_11 rows, the proof from hypotheses  |
+  | 4     | Theorem 4.6     | signed moments 0, 0, 0, 1 for one coordinate        | Gorenstein pairing, stabilizers (4.6)     |
+  | 5     | Theorem 3.6     | three maps exchanging or preserving the sheets      | exclusion of other fields and stabilizers |
+  | 6     | Theorem 4.3     | F_t = P_M - tQ^2 over F_7 and the divisibility test | invariant dimensions, normalizers         |
+- [X] Diagrams and equations on screen at desktop and phone width: opening, Theorem 1.1, the reading map, Theorem 4.6, the coda with
+  the programme map, the Notation pane. The phone view of Theorem 4.6 shows the display scrolling inside the pane.
+- [X] =check_readers.py= static pass on all 24 Readers of the scratch site; =factorizationQA.html= passes at 1440 and 375 pixels.
+- [X] Readers I, III, IV, V and VI rebuilt byte for byte identically with the extended =clebsch_series.py= (compared against the
+  tree at HEAD).
+
+* Flags for the supervising session
+1. Printed flaw, PDF page 3, the reading map: the double arrow of =\(\substack{\Downarrow\\[-2pt]\text{\scriptsize rank data used below}}\)=
+   strikes through the word "used" of the caption under the box "Compute the three quotient ranks". The Reader draws it as printed.
+2. KaTeX has no =\lhook= or =\joinrel=. They occur in Lemma 3.2(2) =S\lhook\joinrel\longrightarrow F=, in (A.4), (A.5) and (A.16) of
+   Appendix A. The TeX of the formulas is untouched. =factorization_guide.py= adds two render-only macros to the Reader's macro table,
+   =\lhook= as a subset sign and =\joinrel= as a negative kern, so the long hooked arrow shows as subset sign joined to arrow.
+   Drop the macros or replace them if a better arrow is wanted.
+3. Remark "Ambient and intrinsic sheet recovery" (Appendix C) has no label in the paper. The Reader gives it =rem:ambient-intrinsic=.
+   The headings without labels receive Reader anchors listed in =HEADINGS=. No manuscript edit.
+4. The bibliography entry for Paper I has no DOI, so it is the only own-paper entry that the Reader cannot link to a local page.
+5. The matcher decorates letters of an array's column specification (=\begin{array}{c|c}=) when =c= is defined in scope. Symbols
+   =c=, =l=, =r= are therefore defined only in passages that contain no array, or as longer forms such as =c(g)=.
+6. =@{...}= column spacing of arrays is dropped after the formula check, as the approved wrapper allows.
+
+* Notation audit
+=uv run papers/scripts/reader_audit.py --paper clebsch-factorization --site SITE= reports every definition used, no error, and
+the unmatched tokens below, none of which is a symbol of the paper.
+- Structure of TeX: =array=, =aligned=, =gathered=, =cases=, =split=, =pmatrix=, =smallmatrix=, column letters =c=, =l=, =r=, =ccl=, =pt=, words inside =\text=.
+- Relations and operators that the paper does not define: =\equiv=, =\perp=, =\backslash=, =\triangleleft=, =\deg=, =\xrightarrow=.
+- Letters directly after an underscore, as in =\operatorname{Hom}_G=, =\operatorname{Stab}_K=, =\sum_M=, =\sum_\omega=. The matcher
+  never matches after an underscore; the base letters are defined where they stand in running position.
+- References: letters of the cited titles (=A_5=, =\mathrm{PSL}_2(K)=, =\mathrm{PSL}(2,q)=, =\mathrm{SL}_2(q)=, =\mathrm{PGL}_2(k)=, a =p=-irregular).
+  These belong to the cited papers.
+- Symbols that occur only inside a figure (the programme map) have no entry.
+* Mystery ledger
+No mathematical claim was examined for correctness. Nothing in this build is open beyond the flags above.

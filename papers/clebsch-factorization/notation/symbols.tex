@@ -1,0 +1,3282 @@
+% Reader notation for clebsch-factorization. Read as data by the Reader and reader_audit.py; never input into the manuscript.
+% Scope IDs are the Reader anchors: paper-start is the title and abstract, the others are sections, subsections that rebind
+% letters, the series coda and the appendices.
+
+% ---------------------------------------------------------------- Title and abstract
+\ReaderSymbol{paper-start}{\F}
+  {Finite field}
+  {Field}
+  {The finite field whose size is the subscript, so $\F_7$ and $\F_{11}$ are the base fields of the two surviving orbits.}
+  {}
+  {sec:introduction}
+\ReaderAlias{paper-start}{\F}{\F_7,\F_{11}}
+\ReaderSymbol{paper-start}{B_3}
+  {Octahedral matching orbit}
+  {Orbit}
+  {The $\operatorname{PGL}_2(7)$-orbit of the octahedral base matching, one of the two full matching orbits whose strength-two trade space is one-dimensional and two-valued.}
+  {Its stabilizer is $S_4$ and it has $14$ points.}
+  {sec:rank-three}
+\ReaderSymbol{paper-start}{H_3}
+  {Icosahedral matching orbit}
+  {Orbit}
+  {The $\operatorname{PGL}_2(11)$-orbit of the icosahedral base matching, the other full matching orbit with a one-dimensional two-valued strength-two trade.}
+  {Its stabilizer is $A_5$ and it has $22$ points.}
+  {sec:rank-three}
+\ReaderSymbol{paper-start}{q}
+  {Field size}
+  {Integer}
+  {The odd prime power giving the field $\F_q$ over which the matchings and the ambient conic fiber are taken.}
+  {The fixed line in the conic fiber has $q$ rational points.}
+  {sec:rank-three}
+% ---------------------------------------------------------------- 1 Introduction
+\ReaderUse{sec:introduction}{paper-start}{\F}
+\ReaderAlias{sec:introduction}{\F}{\F_5}
+\ReaderUse{sec:introduction}{paper-start}{B_3}
+\ReaderUse{sec:introduction}{paper-start}{H_3}
+\ReaderUse{sec:introduction}{paper-start}{q}
+\ReaderSymbol{sec:introduction}{A_3}
+  {Tetrahedral matching orbit}
+  {Orbit}
+  {The $\operatorname{PGL}_2(5)$-orbit of the tetrahedral base matching, listed with the other two orbits in the table of ranks.}
+  {Its linear quotient has rank $3$, and the sheets and cubic do not apply to it.}
+  {sec:rank-three}
+\ReaderSymbol{sec:introduction}{G}
+  {Full projective group}
+  {Group}
+  {The group $\operatorname{PGL}_2(q)$, which acts on the matching orbit and has two extensions of a selected simple detector.}
+  {The two extensions are exchanged by the determinant square-class character.}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{H}
+  {Index-two subgroup}
+  {Group}
+  {The group $\operatorname{PSL}_2(q)$, of index two in $G$, on which the selected detector module is simple.}
+  {}
+  {sec:introduction}
+% ---------------------------------------------------------------- 2 Conic matching products
+\ReaderSymbol{sec:matching-products}{\cC}
+  {Standard conic}
+  {Curve}
+  {The conic $V(Q)$ in the projective plane, on which all matching products are compared.}
+  {Restriction to $\cC$ is what forgets the pairing.}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{V}
+  {Zero set}
+  {Operator}
+  {$V(Q)$ is the zero set of $Q$ in the projective plane.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{Q}
+  {Conic equation}
+  {Polynomial}
+  {The quadratic form $XZ-Y^2$ defining $\cC$, which divides the difference of any two matching products.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{X}
+  {First plane coordinate}
+  {Variable}
+  {The first homogeneous coordinate of the plane containing $\cC$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{Y}
+  {Middle plane coordinate}
+  {Variable}
+  {The second homogeneous coordinate, which restricts to $st$ on $\cC$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{Z}
+  {Last plane coordinate}
+  {Variable}
+  {The third homogeneous coordinate, which restricts to $t^2$ on $\cC$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{\nu}
+  {Conic parametrization}
+  {Map}
+  {The map $(s:t)\mapsto(s^2:st:t^2)$ from $\mathbb P^1$ onto $\cC$.}
+  {Pulling back along it has kernel $(Q)$.}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{s}
+  {First line coordinate}
+  {Variable}
+  {The first homogeneous coordinate of a point $(s:t)$ of $\mathbb P^1$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{t}
+  {Second line coordinate}
+  {Variable}
+  {The second homogeneous coordinate of a point $(s:t)$ of $\mathbb P^1$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{st}
+  {Middle monomial}
+  {Monomial}
+  {The product $st$, the middle coordinate of the parametrization.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{a}
+  {Endpoint}
+  {Point}
+  {A marked point $(a_0:a_1)$ of $\mathbb P^1$, an endpoint of a secant.}
+  {In the four-endpoint switch the endpoints are $a,b,c,d$.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{a}{a_0,a_1}
+\ReaderSymbol{sec:matching-products}{b}
+  {Second endpoint}
+  {Point}
+  {A marked point $(b_0:b_1)$ of $\mathbb P^1$, the other endpoint of the secant through $a$.}
+  {}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{b}{b_0,b_1}
+\ReaderSymbol{sec:matching-products}{c}
+  {Third endpoint}
+  {Point}
+  {The third of four distinct endpoints in the four-endpoint switch.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{x}
+  {Point of the line}
+  {Point}
+  {A point of $\mathbb P^1$ at which the matching products are evaluated on the conic.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{[a,b]}
+  {Endpoint bracket}
+  {Determinant}
+  {The determinant $a_0b_1-a_1b_0$ of two points of $\mathbb P^1$; it is the linear form of the point $a$ evaluated at $b$.}
+  {It vanishes exactly when the two points agree.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{[a,b]}{[a,(s:t)],[b,(s:t)],[a,d],[b,c]}
+\ReaderSymbol{sec:matching-products}{L_{ab}}
+  {Secant form}
+  {Linear form}
+  {The linear form of the secant through $\nu(a)$ and $\nu(b)$, scaled so that on the conic it equals $[a,(s:t)]\,[b,(s:t)]$.}
+  {The scaling makes every matching product comparable.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{L_{ab}}{L_{cd},L_{ac},L_{bd},L_{ga,gb}}
+\ReaderSymbol{sec:matching-products}{\Omega}
+  {Marked points}
+  {Set}
+  {The set of $2m$ distinct marked points of $\mathbb P^1$, with fixed vector representatives.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{m}
+  {Half the number of marked points}
+  {Integer}
+  {The number of pairs in a perfect matching of $\Omega$, which is also the degree of every matching product.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{M}
+  {Perfect matching}
+  {Set}
+  {A set of $m$ disjoint pairs covering every point of $\Omega$.}
+  {}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{M}{gM}
+\ReaderSymbol{sec:matching-products}{M_0}
+  {Reference matching}
+  {Set}
+  {The perfect matching chosen as the origin of the quotient configuration.}
+  {Changing it translates the whole configuration.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{M_0}{gM_0}
+\ReaderSymbol{sec:matching-products}{N}
+  {Second perfect matching}
+  {Set}
+  {A perfect matching of $\Omega$ compared with $M$.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{P_M}
+  {Matching product}
+  {Polynomial}
+  {The product of the secant forms $L_{ab}$ over the pairs $\{a,b\}$ of the matching $M$.}
+  {All matching products have the same restriction to $\cC$.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{P_M}{P_N,P_{M_0}}
+\ReaderSymbol{sec:matching-products}{\Phi_{M_0}}
+  {Quotient configuration}
+  {Map}
+  {The map sending a matching $M$ to the form $(P_M-P_{M_0})/Q$, which defines the affine configuration of quotients.}
+  {Its values lie in the forms of degree $m-2$.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{\Phi_{M_0}}{\Phi_{gM_0}}
+\ReaderSymbol{sec:matching-products}{\lambda}
+  {Representative scalar}
+  {Scalar}
+  {The factor by which the vector representative of the endpoint $a$ is rescaled, written $\lambda_a$.}
+  {Every matching product is multiplied by the same scalar $\prod_a\lambda_a$.}
+  {sec:matching-products}
+\ReaderAlias{sec:matching-products}{\lambda}{\lambda_a}
+\ReaderSymbol{sec:matching-products}{g}
+  {Linear change of variables}
+  {Group element}
+  {An element of $\mathrm{GL}_2$ that preserves $\Omega$ and acts on matchings and on binary quadratics.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{\rho}
+  {Action on binary quadratics}
+  {Representation}
+  {The representation $\rho(g)$ of $g\in\mathrm{GL}_2$ on binary quadratics, that is on forms of the plane restricted to the conic.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{k}
+  {Ground field}
+  {Field}
+  {The field over which the polynomial ring $k[X,Y,Z]$ and its pullback to $k[s,t]$ are taken.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{H}
+  {Sheaf cohomology}
+  {Functor}
+  {$H^0(\mathbb P^2,\mathcal O(m-2))$ is the space of forms of degree $m-2$ on the plane, where the quotients $\Phi_{M_0}(M)$ live.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{\mathcal O}
+  {Structure sheaf}
+  {Sheaf}
+  {$\mathcal O(m-2)$ is the sheaf of forms of degree $m-2$ on the plane.}
+  {}
+  {sec:matching-products}
+\ReaderSymbol{sec:matching-products}{\mathbb P}
+  {Projective space}
+  {Variety}
+  {The projective line $\mathbb P^1$ of the marked points and the plane $\mathbb P^2$ containing $\cC$.}
+  {}
+  {sec:matching-products}
+% ---------------------------------------------------------------- 3 Matching-orbit classification and quotient ranks
+\ReaderUse{sec:rank-three}{paper-start}{q}
+\ReaderUse{sec:rank-three}{paper-start}{B_3}
+\ReaderUse{sec:rank-three}{paper-start}{H_3}
+\ReaderUse{sec:rank-three}{paper-start}{\F}
+\ReaderAlias{sec:rank-three}{\F}{\F_q}
+\ReaderUse{sec:rank-three}{sec:introduction}{A_3}
+\ReaderUse{sec:rank-three}{sec:introduction}{H}
+\ReaderUse{sec:rank-three}{sec:matching-products}{\mathbb P}
+\ReaderSymbol{sec:rank-three}{\infty}
+  {Point at infinity}
+  {Point}
+  {The point $(0:1)$ of $\mathbb P^1(\F_q)$, added to $0,1,\ldots,q-1$ to make the $q+1$ points of the line.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{sec:rank-three}{T}
+  {Orbit type}
+  {Label}
+  {One of the Coxeter names $A_3,B_3,H_3$ of the three base matchings, which fixes the prime $q\in\{5,7,11\}$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{sec:rank-three}{G_q}
+  {Projective linear group}
+  {Group}
+  {The group $\operatorname{PGL}_2(q)$ acting on $\mathbb P^1(\F_q)$, which carries the base matching to its orbit.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{sec:rank-three}{M_T}
+  {Base matching}
+  {Set}
+  {The perfect matching of $\mathbb P^1(\F_q)$ displayed for the type $T$, with $3$, $4$ and $6$ pairs.}
+  {Its stabilizer in $G_q$ is $S_4,S_4,A_5$ respectively.}
+  {sec:rank-three}
+\ReaderAlias{sec:rank-three}{M_T}{M_{B_3},M_{H_3}}
+\ReaderSymbol{sec:rank-three}{\Omega_T}
+  {Rank-three matching configuration}
+  {Orbit}
+  {The orbit $G_q\cdot M_T$ of the base matching, with $5$, $14$ and $22$ points for $A_3,B_3,H_3$.}
+  {Its size is $|G_q|$ divided by the order of the stabilizer.}
+  {sec:rank-three}
+\ReaderAlias{sec:rank-three}{\Omega_T}{\Omega_{A_3},\Omega_{B_3},\Omega_{H_3}}
+\ReaderSymbol{sec:rank-three}{S_4}
+  {Symmetric group on four letters}
+  {Group}
+  {The stabilizer of the base matching of types $A_3$ and $B_3$, with presentation $a^3=b^4=(ab)^2=1$ or $a^2=b^3=(ab)^4=1$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{sec:rank-three}{A_5}
+  {Alternating group on five letters}
+  {Group}
+  {The stabilizer of the base matching of type $H_3$, with presentation $a^3=b^5=(ab)^2=1$.}
+  {}
+  {sec:rank-three}
+% ---------------------------------------------------------------- Points of the projective line
+\ReaderSymbol{par:points}{a}
+  {Finite point}
+  {Point}
+  {An element of $\F_q$, standing for the point $(1:a)$ of $\mathbb P^1(\F_q)$.}
+  {}
+  {sec:rank-three}
+% ---------------------------------------------------------------- Matrix action on the line
+\ReaderSymbol{par:matrix-action}{a}
+  {Upper left matrix entry}
+  {Scalar}
+  {The upper left entry of a matrix acting by $x\mapsto(ax+b)/(cx+d)$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:matrix-action}{b}
+  {Upper right matrix entry}
+  {Scalar}
+  {The upper right entry of a matrix acting by $x\mapsto(ax+b)/(cx+d)$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:matrix-action}{c}
+  {Lower left matrix entry}
+  {Scalar}
+  {The lower left entry of a matrix acting by $x\mapsto(ax+b)/(cx+d)$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:matrix-action}{d}
+  {Lower right matrix entry}
+  {Scalar}
+  {The lower right entry of a matrix acting by $x\mapsto(ax+b)/(cx+d)$.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:matrix-action}{x}
+  {Point of the line}
+  {Point}
+  {A point of $\mathbb P^1(\F_q)$ acted on by the matrix.}
+  {}
+  {sec:rank-three}
+% ---------------------------------------------------------------- Generators of the base stabilizers
+\ReaderSymbol{par:generators}{a}
+  {First generator}
+  {Group element}
+  {The first of two displayed generators of the stabilizer of the base matching, given as a matrix.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:generators}{b}
+  {Second generator}
+  {Group element}
+  {The second displayed generator of the stabilizer of the base matching.}
+  {}
+  {sec:rank-three}
+\ReaderSymbol{par:generators}{ab}
+  {Product of the generators}
+  {Group element}
+  {The product of the two generators, whose order closes the triangle presentation.}
+  {}
+  {sec:rank-three}
+% ---------------------------------------------------------------- 3.1 Trade reduction and the modular obstruction
+\ReaderSymbol{sec:trade-reduction}{k}
+  {Algebraically closed field}
+  {Field}
+  {An algebraically closed field of odd characteristic over which the modules and the group algebra $kG$ are taken.}
+  {The trivial and sign modules of $G/H$ are written $k$ and $k_\chi$.}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{k}{k_\chi}
+\ReaderSymbol{sec:trade-reduction}{G}
+  {Group acting on the orbit}
+  {Group}
+  {A group with a transitive action on $\Omega$, which in the application is $\operatorname{PGL}_2(q)$.}
+  {The group algebra $kG$ acts on every module below.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{H}
+  {Index-two normal subgroup}
+  {Group}
+  {The normal subgroup of $G$ of index two, which in the application is $\operatorname{PSL}_2(q)$.}
+  {Its two orbits on $\Omega$ are the candidate sheets.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{g}
+  {Outer element}
+  {Group element}
+  {An element of $G$ outside $H$, which exchanges the two $H$-orbits $\Omega_\pm$ and sends $S$ to ${}^gS$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{\chi}
+  {Sign character}
+  {Character}
+  {The nontrivial character of $G/H$, by which the two $G$-extensions of a module differ.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{\Omega}
+  {Matching orbit}
+  {Set}
+  {A transitive $G$-set that splits into two transitive $H$-sets $\Omega_+$ and $\Omega_-$.}
+  {}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{\Omega}{\Omega_+,\Omega_-}
+\ReaderSymbol{sec:trade-reduction}{\omega}
+  {Point of the orbit}
+  {Element}
+  {A point of $\Omega$, indexing a basis vector $[\omega]$ of $k[\Omega]$ and the point vector $v_\omega$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{M}
+  {Matching}
+  {Set}
+  {A matching in the orbit $\Omega$, whose class $[M]$ has moment $v_M^2$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{E}
+  {Point-vector module}
+  {Module}
+  {The $kG$-module that contains the point vectors $v_\omega$ and maps onto $k$ by $\epsilon$; it is the homogenized dual of the affine functions.}
+  {In the application $F$ is its translation submodule.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{F}
+  {Translation module}
+  {Module}
+  {The kernel of $\epsilon:E\to k$, so that $0\to F\to E\to k\to0$ is exact.}
+  {In the application $F=\operatorname{Sym}^{(q-3)/2}L(2)$.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{L}
+  {Simple module}
+  {Module}
+  {The simple $\operatorname{SL}_2$-module $L(n)$ of highest weight $n$; here $L(2)$ gives $F$ as a symmetric power.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{\epsilon}
+  {Augmentation}
+  {Map}
+  {The $G$-map $E\to k$ with $\epsilon(v_\omega)=1$ for every point of the orbit.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{v}
+  {Point-vector map}
+  {Map}
+  {The $G$-map $\omega\mapsto v_\omega$ from $\Omega$ to $E$, whose value $v_M$ at a matching $M$ is its evaluation vector.}
+  {}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{v}{v_\omega,v_M}
+\ReaderSymbol{sec:trade-reduction}{\mu}
+  {Quadratic moment map}
+  {Map}
+  {The map $k[\Omega]\to\operatorname{Sym}^2E$ sending $[\omega]$ to $v_\omega^2$, whose kernel is the trade space.}
+  {Its restriction to $T$ is $j$.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{a}
+  {Linear moment map}
+  {Map}
+  {The map $k[\Omega]\to E$ sending $[\omega]$ to $v_\omega$.}
+  {By the proof, $\partial\mu=2a$.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{S}
+  {Simple module of the subgroup}
+  {Module}
+  {A nontrivial simple $H$-submodule of $k[\Omega_+]$ that is isomorphic to its conjugate ${}^gS$ and extends to $G$; here $S^+$ and $S^-=S^+\otimes\chi$ are its two $G$-extensions.}
+  {}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{S}{S^+,S^-}
+\ReaderSymbol{sec:trade-reduction}{T}
+  {Chosen extension}
+  {Module}
+  {One of the two $G$-extensions $S^\pm$, embedded in $\operatorname{Sym}^2E$ by $j=\mu|_T$.}
+  {This replaces the orbit type $T$ of the section.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{j}
+  {Second-power embedding}
+  {Map}
+  {The embedding $\mu|_T:T\to\operatorname{Sym}^2E$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{i}
+  {Linear part of the embedding}
+  {Map}
+  {The map $\partial j:T\to E$, which is either zero or an embedding.}
+  {If $i=0$ then $j(T)$ lies in $\operatorname{Sym}^2F$.}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{i}{z_i}
+\ReaderSymbol{sec:trade-reduction}{\partial}
+  {Canonical map}
+  {Map}
+  {The $G$-map $\operatorname{Sym}^2E\to E$ with $\partial(xy)=\epsilon(x)y+\epsilon(y)x$, whose kernel is $\operatorname{Sym}^2F$.}
+  {}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{\partial}{\partial^{-1}}
+\ReaderSymbol{sec:trade-reduction}{x}
+  {Vector of the module}
+  {Element}
+  {A vector of $E$ in the formula for $\partial$, and a group element in the induction map $x\otimes s\mapsto xs$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{y}
+  {Second vector of the module}
+  {Element}
+  {A second vector of $E$ in the formula for $\partial(xy)$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{s}
+  {Vector of the simple module}
+  {Element}
+  {An element of $S$, taken to $xs$ by the isomorphism from the induced module.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{t}
+  {Vector of the chosen extension}
+  {Element}
+  {An element of $T$, on which the cocycle $z_i(g)$ evaluates to $i(t)c(g)$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{f}
+  {Vector of the translation module}
+  {Element}
+  {An element of $F$, with $ff'$ its product in $\operatorname{Sym}^2F$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{e}
+  {Splitting vector}
+  {Element}
+  {A vector of $E$ with $\epsilon(e)=1$, chosen only as a vector-space splitting $E=ke\oplus F$.}
+  {Changing $e$ changes the cocycle by a coboundary.}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{D}
+  {Preimage of the translation module}
+  {Module}
+  {The submodule $\partial^{-1}(F)$ of $\operatorname{Sym}^2E$, an extension of $F$ by $\operatorname{Sym}^2F$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{\pi}
+  {Canonical quotient}
+  {Map}
+  {The map $F\otimes F\to\operatorname{Sym}^2F$ with $\pi(f\otimes f')=ff'$.}
+  {}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{\pi}{\pi_*}
+\ReaderSymbol{sec:trade-reduction}{\xi}
+  {Affine extension class}
+  {Class}
+  {The class in $\operatorname{Ext}^1_G(k,F)$ of the extension $0\to F\to E\to k\to0$.}
+  {}
+  {sec:trade-reduction}
+\ReaderSymbol{sec:trade-reduction}{\delta}
+  {Connecting map}
+  {Map}
+  {The map $\delta_T:\operatorname{Hom}_G(T,E)\to\operatorname{Ext}^1_G(T,\operatorname{Sym}^2F)$ sending $i$ to the Yoneda class of the pullback along $i$.}
+  {It vanishes on $i$ exactly when the pullback splits.}
+  {sec:trade-reduction}
+\ReaderAlias{sec:trade-reduction}{\delta}{\delta_T}
+\ReaderSymbol{sec:trade-reduction}{c}
+  {Affine cocycle}
+  {Cocycle}
+  {The cocycle $g\mapsto ge-e$ with values in $F$, representing $\xi$.}
+  {}
+  {sec:trade-reduction}
+% ---------------------------------------------------------------- 3.2 Detector modules and their outer parity
+\ReaderSymbol{sec:detector-modules}{p}
+  {Characteristic}
+  {Prime}
+  {The prime with $q=p^e$, the characteristic of the field over which the detector modules live.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{e}
+  {Extension degree}
+  {Integer}
+  {The exponent in $q=p^e$; the extension-field branch is $e>1$ and the prime-field branch is $e=1$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{G}
+  {Projective general linear group}
+  {Group}
+  {The group $\operatorname{PGL}_2(q)$, whose two extensions of a detector are exchanged by $\chi$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{H}
+  {Projective special linear group}
+  {Group}
+  {The group $\operatorname{PSL}_2(q)$, on which the detector modules are simple.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{\chi}
+  {Outer character}
+  {Character}
+  {The nontrivial character of $G/H$, by which the two extensions of a detector differ.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{d}
+  {Symmetric-power degree}
+  {Integer}
+  {The integer $(q-3)/2$, the degree of the symmetric power defining $F$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{L}
+  {Simple module}
+  {Module}
+  {The simple $\operatorname{SL}_2$-module $L(n)$ of highest weight $n$, as in $L(2)$, $L(q-7)$ and $L(s)$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{F}
+  {Translation module}
+  {Module}
+  {The module $\operatorname{Sym}^dL(2)$, the translation module of the point-vector extension.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{E}
+  {Point-vector module}
+  {Module}
+  {The module in the extension $0\to F\to E\to k\to0$ whose symmetric square contains the moment map.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{k}
+  {Ground field}
+  {Field}
+  {The field of the modules, and the trivial module in the extension $0\to F\to E\to k\to0$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{S}
+  {Detector module}
+  {Module}
+  {One of the simple modules used to detect the trade: the Steinberg module, $L(q-7)$ in the extension-field branch, or $L(s)$ in the prime-field branch.}
+  {Its opposite outer extension is $S^\square$.}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{S^\square}
+  {Opposite extension}
+  {Module}
+  {The extension of $S$ to $G$ opposite to the covariant determinant-normalized extension.}
+  {The other extension is $S^\square\otimes\chi$.}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{s}
+  {Prime-field highest weight}
+  {Integer}
+  {The highest weight of $L(s)$, taken in $\{2,4,6,8,12\}$ in the prime-field branch.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{i}
+  {Embedding of the detector}
+  {Map}
+  {An embedding $S^\square\hookrightarrow F$ that has an $H$-retraction $\rho$.}
+  {}
+  {sec:detector-modules}
+\ReaderAlias{sec:detector-modules}{i}{i_*}
+\ReaderSymbol{sec:detector-modules}{\rho}
+  {Retraction}
+  {Map}
+  {An $H$-map $F\to S$ that is a left inverse of the embedding $i$.}
+  {}
+  {sec:detector-modules}
+\ReaderAlias{sec:detector-modules}{\rho}{\rho_*}
+\ReaderSymbol{sec:detector-modules}{j}
+  {Summand index}
+  {Integer}
+  {The index $0\le j\le\lfloor(p-3)/4\rfloor$ of the summands of $F$ in the prime-field branch.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{\partial}
+  {Canonical map}
+  {Map}
+  {The map $\operatorname{Sym}^2E\to E$ whose kernel is $\operatorname{Sym}^2F$.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{p^e}
+  {Field size}
+  {Integer}
+  {The size $q$ of the field.}
+  {}
+  {sec:detector-modules}
+\ReaderSymbol{sec:detector-modules}{T(2q)}
+  {Tilting module}
+  {Module}
+  {The indecomposable tilting module of highest weight $2q$, whose complete two-section Weyl filtration is used for the Steinberg source.}
+  {}
+  {sec:detector-modules}
+% ---------------------------------------------------------------- 3.3 Uniform sheet exclusion
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{p}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{e}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{G}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{F}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{E}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{S}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{S^\square}
+\ReaderUse{sec:uniform-exclusion}{sec:detector-modules}{\partial}
+\ReaderSymbol{sec:uniform-exclusion}{G^+}
+  {Determinant-square subgroup}
+  {Group}
+  {The group $\operatorname{PSL}_2(q)$, of index two in $G$, whose two orbits on $\Omega$ are the sheets.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{\Omega}
+  {Matching orbit}
+  {Set}
+  {A full $G$-orbit of perfect matchings that splits into two $G^+$-orbits.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{K}
+  {Matching stabilizer}
+  {Group}
+  {The stabilizer in $G^+$ of one matching, so that a sheet is $G^+/K$. It is a $p'$-group, hence cyclic, dihedral, $A_4$, $S_4$ or $A_5$ by Faber's theorem.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{k}
+  {Algebraic closure}
+  {Field}
+  {The algebraic closure $\overline{\F}_q$, over which the sheet module and the ambient modules are extended.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{k}{\overline{\F}_q}
+\ReaderSymbol{sec:uniform-exclusion}{\F}
+  {Finite field}
+  {Field}
+  {The finite field $\F_q$ over which the sheet module and the evaluation space are defined.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{\F}{\F_q}
+\ReaderSymbol{sec:uniform-exclusion}{P}
+  {Scalar-extended sheet module}
+  {Module}
+  {The module $k\otimes_{\F_q}P_0$ with $P_0=\F_q[G^+/K]$, projective because $K$ is a $p'$-group.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{P}{P_0}
+\ReaderSymbol{sec:uniform-exclusion}{\lambda}
+  {Sheet multiplicity}
+  {Integer}
+  {The positive integer with $|G^+/K|=q\lambda$; the aim is $\lambda=1$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{L(2)}
+  {Simple module}
+  {Module}
+  {The simple $\operatorname{SL}_2$-module of the highest weight in brackets: $F=\operatorname{Sym}^{(q-3)/2}L(2)$, the Steinberg module $L(q-1)$, $L(q-7)$ and the prime-field detectors $L(s)$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{L(2)}{L(4),L(6),L(8),L(12),L(q-1),L(q-7)}
+\ReaderSymbol{sec:uniform-exclusion}{L}
+  {Evaluation space}
+  {Vector space}
+  {The affine evaluation space $L\subseteq\F_q^\Omega$ of the conic-quotient configuration, whose scalar extension is $L_k$.}
+  {$L^{\circ2}$ is the span of pointwise products and $(L^{\circ2})^\perp$ is the trade space.}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{L}{L_k,L^{\circ2},L_k^{\circ2}}
+\ReaderSymbol{sec:uniform-exclusion}{\mathcal A}
+  {Affine functions}
+  {Vector space}
+  {The space of affine-linear functions on the ambient conic-quotient form space, after scalar extension to $k$.}
+  {Restriction to $\Omega$ maps it onto $L_k$.}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{\epsilon}
+  {Augmentation}
+  {Map}
+  {The map $E\to k$ whose kernel is $F$, dual to the inclusion of the constants in $\mathcal A$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{\mu}
+  {Moment map}
+  {Map}
+  {The transpose of evaluation of products of functions, sending $[M]$ to $v_M^2$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{a}
+  {Linear moment map}
+  {Map}
+  {The map $k[\Omega]\to E$ sending $[M]$ to $v_M$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{v_M}
+  {Evaluation vector}
+  {Vector}
+  {The vector of $E$ given by evaluation at the matching $M$, with $\epsilon(v_M)=1$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{M}
+  {Matching}
+  {Set}
+  {A perfect matching in $\Omega$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{j_\square}
+  {Square moment}
+  {Map}
+  {The restriction $\mu|_{S^\square}$ of the moment map.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{i_\square}
+  {Square linear moment}
+  {Map}
+  {The map $\partial j_\square=2a|_{S^\square}$, which would be zero or an embedding.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{C_2}
+  {Cyclic group of order two}
+  {Group}
+  {The point stabilizer of $A_4$ on six endpoints, contained in the two-point block $C_2<V_4$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{C_3}
+  {Cyclic group of order three}
+  {Group}
+  {A cyclic group of order three: the point stabilizer of $A_4$ on a four-point orbit for $q=7$, with $N_{A_4}(C_3)=C_3$, and of $S_4$ on the eight endpoints.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{D_4}
+  {Dihedral group of order four}
+  {Group}
+  {The type of $K$ in the case $q=5$ with three two-point orbits.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{D_6}
+  {Dihedral group of order six}
+  {Group}
+  {The type of $K$ in the case $q=5$ with $n=3$, whose reflection matching is preserved.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{D_{12}}
+  {Dihedral group of order twelve}
+  {Group}
+  {The normalizer of the dihedral $K=D_6$ for $q=5$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{A_4}
+  {Alternating group on four letters}
+  {Group}
+  {The tetrahedral type of $K$ in the exceptional cases.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{sec:uniform-exclusion}{A_4}{N_{A_4}}
+\ReaderSymbol{sec:uniform-exclusion}{V_4}
+  {Klein four-group}
+  {Group}
+  {The normal subgroup of $A_4$ whose cosets give the two-point blocks.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{N_G}
+  {Normalizer}
+  {Group}
+  {The normalizer in $G$ of $K$; its preservation of the unique matching rules out $\lambda>1$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{S_4}
+  {Symmetric group on four letters}
+  {Group}
+  {The type of $K$ in the exceptional cases and of the outer normalizer for $q=5,7$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{A_5}
+  {Alternating group on five letters}
+  {Group}
+  {The icosahedral type of $K$ in the exceptional cases.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{sec:uniform-exclusion}{n}
+  {Half the number of endpoints}
+  {Integer}
+  {The integer $(q+1)/2$, the order of the rotation subgroup of the full nonsplit dihedral normalizer $K$.}
+  {}
+  {sec:uniform-exclusion}
+% ---------------------------------------------------------------- Transitive dihedral stabilizer
+\ReaderSymbol{par:dihedral}{z}
+  {Generator of the nonsplit torus}
+  {Group element}
+  {A generator of the nonsplit torus of order $2n$ in $G$ with $z\notin G^+$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{par:dihedral}{r}
+  {Rotation}
+  {Group element}
+  {The element $z^2$ of order $n$, which generates the cyclic part of $K$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{par:dihedral}{w}
+  {Reflection}
+  {Group element}
+  {The involution of $K$ with $wrw=r^{-1}$, so that $K=\langle r,w\rangle$ is dihedral.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderAlias{par:dihedral}{w}{w^2}
+\ReaderSymbol{par:dihedral}{a}
+  {Conjugating exponent}
+  {Integer}
+  {The exponent in the conjugating element $r^az$, which preserves the matching of the reflections exactly when $2a+1=0\pmod n$.}
+  {}
+  {sec:uniform-exclusion}
+\ReaderSymbol{par:dihedral}{j}
+  {Reflection index}
+  {Integer}
+  {The exponent labelling the reflection $r^jw$, which conjugation by $r^az$ sends to $r^{j+2a+1}w$.}
+  {}
+  {sec:uniform-exclusion}
+% ---------------------------------------------------------------- 3.4 Balanced-orbit completeness
+\ReaderUse{sec:balanced-completeness}{sec:matching-products}{X}
+\ReaderUse{sec:balanced-completeness}{sec:matching-products}{Y}
+\ReaderUse{sec:balanced-completeness}{sec:matching-products}{Z}
+\ReaderUse{sec:balanced-completeness}{sec:matching-products}{Q}
+\ReaderUse{sec:balanced-completeness}{sec:uniform-exclusion}{G}
+\ReaderSymbol{sec:balanced-completeness}{g}
+  {Group element}
+  {Group element}
+  {An element of $G$, acting on matchings and on the cocycle values.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{M}
+  {Matching}
+  {Set}
+  {A perfect matching in $\Omega_T$, which the quotient map sends to $x_M=\Phi_{M_T}(M)$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{\Phi}
+  {Quotient configuration}
+  {Map}
+  {The map $M\mapsto(P_M-P_{M_T})/Q$ from $\Omega_T$ to the quotient forms, with reference matching $M_T$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{\Phi}{\Phi_{M_T},\Phi_{M_{H_3}},gM_T,gM_{H_3}}
+\ReaderSymbol{sec:balanced-completeness}{W_T}
+  {Quotient span}
+  {Vector space}
+  {The span over $\F_q$ of the quotients $\Phi_{M_T}(M)$, of dimension $3$, $6$, $10$ for $A_3,B_3,H_3$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{W_T}{W_{B_3},W_{H_3}}
+\ReaderSymbol{sec:balanced-completeness}{R_j}
+  {Space of forms}
+  {Vector space}
+  {The space $\F_q[X,Y,Z]_j$ of forms of degree $j$, with $R_j=0$ for $j<0$.}
+  {The quotients lie in $R_{m-2}$ with $m=3,4,6$.}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{R_j}{R_1,R_2,R_4,R_d,R_{m-2},R_d\longrightarrow R_{d-2}}
+\ReaderSymbol{sec:balanced-completeness}{\Delta_Q}
+  {Dual Laplacian}
+  {Operator}
+  {The operator $4\partial_X\partial_Z-\partial_Y^2$ attached to the dual quadratic form.}
+  {It maps $R_d$ to $R_{d-2}$.}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{\Delta_Q}{\Delta_Q^2,\Delta_Qf}
+\ReaderSymbol{sec:balanced-completeness}{\mathcal H}
+  {Harmonic forms}
+  {Vector space}
+  {The kernel $\mathcal H_d$ of $\Delta_Q$ on $R_d$, the top harmonic summand, while powers of $Q$ give the radial summands.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{\mathcal H}{\mathcal H_d,\mathcal H_1,\mathcal H_2,\mathcal H_4}
+\ReaderSymbol{sec:balanced-completeness}{Q^2}
+  {Deepest radial form}
+  {Polynomial}
+  {The square of the conic equation, spanning the deepest radial line of $R_4$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{M_r}
+  {Linearized Fischer summand}
+  {Module}
+  {The module $\operatorname{Sym}^r(V^\vee)\otimes\det^{r/2}\otimes\chi$ of highest weight $r$ in the linearized quartic or quadratic forms, with $M_0=\chi$. Here $M_2$, $M_4$ occur for $A_3$ and $B_3$, and $M_8$, $M_4$, $M_0$ for $H_3$.}
+  {For $H_3$, $M_8$ is the nine-dimensional top harmonic summand and $M_4$ the five-dimensional middle layer.}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{M_r}{M_2,M_4,M_8,M_0}
+\ReaderSymbol{sec:balanced-completeness}{c_8}
+  {Top harmonic cocycle}
+  {Cocycle}
+  {The projection of the base-choice cocycle to the top harmonic module $M_8$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{E_{c_8}}
+  {Homogeneous extension}
+  {Module}
+  {The module $M_8\oplus\F_{11}$ with $g\cdot(v,t)=(gv+tc_8(g),t)$, an extension of the trivial module by $M_8$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{H}
+  {Group cohomology}
+  {Functor}
+  {$H^1(G,M_8)$ is the first cohomology group of $G$ with coefficients in $M_8$, spanned by the class of $c_8$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{f}
+  {Quartic form}
+  {Polynomial}
+  {A form in $R_4$ decomposed as $h_4+Qh_2+cQ^2$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{h}
+  {Harmonic component}
+  {Polynomial}
+  {A harmonic form of the stated degree in the decomposition of $f$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{h}{h_2,h_4}
+\ReaderSymbol{sec:balanced-completeness}{cQ}
+  {Radial component}
+  {Polynomial}
+  {The multiple $cQ^2$ of the deepest radial form in the decomposition $f=h_4+Qh_2+cQ^2$ of a quartic form.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{cQ}{cQ^2}
+\ReaderSymbol{sec:balanced-completeness}{\F}
+  {Finite field}
+  {Field}
+  {The finite field $\F_q$ or $\F_{11}$ of the quotient forms.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{\F}{\F_q}
+\ReaderSymbol{sec:balanced-completeness}{d}
+  {Half the Coxeter number}
+  {Integer}
+  {The integer $h_T/2-1$, the degree of the quotient forms for a type $T$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{m}
+  {Number of pairs}
+  {Integer}
+  {The number $3,4,6$ of pairs in the base matching.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{j}
+  {Degree}
+  {Integer}
+  {The degree of the space of forms $R_j$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{r}
+  {Degree of a form}
+  {Integer}
+  {The degree of a homogeneous form $f$ in the identity $\Delta_Q(Qf)=(4r+6)f+Q\Delta_Qf$.}
+  {}
+  {sec:balanced-completeness}
+\ReaderSymbol{sec:balanced-completeness}{\partial_X}
+  {Partial derivative}
+  {Operator}
+  {The partial derivative in the coordinate $X$, and likewise $\partial_Y$ and $\partial_Z$, from which $\Delta_Q$ is built.}
+  {}
+  {sec:balanced-completeness}
+\ReaderAlias{sec:balanced-completeness}{\partial_X}{\partial_Y,\partial_Z}
+\ReaderSymbol{sec:balanced-completeness}{v}
+  {Vector of the homogeneous module}
+  {Vector}
+  {An element of $M_8$ in the pair $(v,t)$ of $E_{c_8}$, on which $g$ acts by $gv+tc_8(g)$.}
+  {}
+  {sec:balanced-completeness}
+% ---------------------------------------------------------------- Classification theorem and its proof
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{G^+}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{\Omega}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{K}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{L}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{M}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{S_4}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{A_4}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{A_5}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{C_2}
+\ReaderUse{par:classification-proof}{sec:uniform-exclusion}{C_3}
+\ReaderSymbol{par:classification-proof}{R}
+  {Trade line}
+  {Vector space}
+  {The annihilator $(L^{\circ2})^\perp$ of the products of evaluation functions, assumed one-dimensional.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{\tau}
+  {Trade vector}
+  {Vector}
+  {A nonzero vector of the trade line $R$, whose two level sets are the candidate sheets.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{J}
+  {Full stabilizer}
+  {Group}
+  {The stabilizer $\operatorname{Stab}_G(M)$, which contains $K$ and is shown to equal it.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{r}
+  {Subfield size}
+  {Integer}
+  {The size of the subfield with $q=r^e$ and $e\ge2$ in the bound on proper subfield subgroups.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{e}
+  {Subfield degree}
+  {Integer}
+  {The exponent in $q=r^e$ for a proper subfield subgroup.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{C_5}
+  {Cyclic group of order five}
+  {Group}
+  {The point stabilizer of $A_5$ on twelve endpoints.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{S_3}
+  {Symmetric group on three letters}
+  {Group}
+  {The normalizer of $C_3$ in $S_4$, the two-point block stabilizer for $q=7$.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{D_{10}}
+  {Dihedral group of order ten}
+  {Group}
+  {The normalizer $N_{A_5}(C_5)$, the two-point block stabilizer for $q=11$.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderAlias{par:classification-proof}{D_{10}}{N_{A_5}}
+\ReaderSymbol{par:classification-proof}{q}
+  {Field size}
+  {Integer}
+  {The odd prime power of the field; here the level sets of $\tau$ have $q$ points each.}
+  {}
+  {thm:balanced-orbit-completeness}
+\ReaderSymbol{par:classification-proof}{\Omega_{A_3}}
+  {Tetrahedral orbit}
+  {Orbit}
+  {The five-point orbit of the $A_4$-invariant matching for $q=5$.}
+  {}
+  {thm:balanced-orbit-completeness}
+% ---------------------------------------------------------------- Alternating-cycle lemma and its proof
+\ReaderSymbol{par:alternating-cycle}{\Omega}
+  {Sheets}
+  {Set}
+  {The two one-factorization sheets $\Omega_+$ and $\Omega_-$ of $\Omega_T$ for $q=7,11$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderAlias{par:alternating-cycle}{\Omega}{\Omega_+,\Omega_-}
+\ReaderSymbol{par:alternating-cycle}{e}
+  {Endpoint edge}
+  {Pair}
+  {An edge of the complete graph on the endpoints, which lies in exactly one matching of each sheet.}
+  {It is moved to $\{0,\infty\}$, whose secant is $Y$.}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{M_+}
+  {Matching of a sheet through the edge}
+  {Set}
+  {The matching of the sheet $\Omega_+$ that contains the edge $e$; $M_-(e)$ is the one in $\Omega_-$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderAlias{par:alternating-cycle}{M_+}{M_-}
+\ReaderSymbol{par:alternating-cycle}{n}
+  {Half the number of other endpoints}
+  {Integer}
+  {The integer $(q-1)/2$, the number of nonzero squares and half the length of the cycle on $q-1$ points.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{Q_0}
+  {Nonzero squares}
+  {Set}
+  {The set $(\F_q^\times)^2$ of nonzero squares of $\F_q$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{c}
+  {Torus parameter}
+  {Scalar}
+  {The nonsquare with $c^2=1/4$, so that $\{\{u,cu\}\}$ and $\{\{u,c^{-1}u\}\}$ are the two complementary matchings.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{u}
+  {Nonzero square}
+  {Scalar}
+  {An element of $Q_0$, indexing a pair $\{u,cu\}$ of a matching and a factor of $A_c$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{s}
+  {Scaling}
+  {Scalar}
+  {An element of $Q_0$ giving the multiplication $x\mapsto sx$ in the edge stabilizer.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{r}
+  {Nonsquare}
+  {Scalar}
+  {A nonsquare of $\F_q$ in the inversions $x\mapsto rs/x$ of the edge stabilizer.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{x}
+  {Point of the line}
+  {Point}
+  {The variable of the fractional-linear maps $x\mapsto sx$ and $x\mapsto rs/x$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{D_e}
+  {Edge stabilizer}
+  {Group}
+  {The setwise stabilizer of the edge $e$ in $G^+$, of order $q-1$, acting regularly on $\F_q^\times$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{A_c}
+  {Torus matching product}
+  {Polynomial}
+  {The product $\prod_{u\in Q_0}(cu^2X-(1+c)uY+Z)$ of the secant forms of the matching $\{\{u,cu\}\}$ other than the common secant $Y$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderAlias{par:alternating-cycle}{A_c}{A_{c^{-1}}}
+\ReaderSymbol{par:alternating-cycle}{\Psi_c}
+  {Quotient factor}
+  {Polynomial}
+  {The form with $A_{c^{-1}}-A_c=(XZ-Y^2)\Psi_c$, so that $Y\Psi_c$ is the full quotient.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderSymbol{par:alternating-cycle}{h_j}
+  {Dickson coefficient}
+  {Integer}
+  {The coefficient $\frac{n}{n-j}\binom{n-j}{j}$ in the Dickson recurrence for $A_{c^{-1}}-A_c$.}
+  {}
+  {lem:shared-radial-cycle}
+\ReaderAlias{par:alternating-cycle}{h_j}{h_jc^j}
+\ReaderSymbol{par:alternating-cycle}{j}
+  {Summation index}
+  {Integer}
+  {The index of the sum over $0\le j\le(n-1)/2$ in the Dickson recurrence.}
+  {}
+  {lem:shared-radial-cycle}
+% ---------------------------------------------------------------- Rank theorem and its proof
+\ReaderSymbol{par:rank-proof}{\chi}
+  {Square-class character}
+  {Character}
+  {The character $g\mapsto\det(g)^{(q-1)/2}$ of $G$, trivial on $G^+$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{b}
+  {Group element}
+  {Group element}
+  {An element of $G$ in the identity $b\,c(g)=c(bg)-c(b)$ that makes the cocycle values $G$-stable.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{c(g)}
+  {Base-choice cocycle}
+  {Cocycle}
+  {The affine cocycle $g\mapsto\Phi_{M_T}(gM_T)$ with $c(gh)=gc(h)+c(g)$.}
+  {It vanishes on the stabilizer $H$ of the base matching.}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{c(g)}{c(gh),c(h),c(bg),c(b)}
+\ReaderSymbol{par:rank-proof}{V}
+  {Standard module}
+  {Module}
+  {The plane $\F_{11}^2$ carrying the binary forms, whose dual $V^\vee$ gives the symmetric powers $M_r$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{u}
+  {Unipotent generator}
+  {Group element}
+  {The generator of the upper-unipotent Sylow $11$-subgroup $U$, with $1+u+\cdots+u^{10}=(u-1)^{10}$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{u}{u^{10}}
+\ReaderSymbol{par:rank-proof}{U}
+  {Sylow subgroup}
+  {Group}
+  {The upper-unipotent Sylow $11$-subgroup $\langle u\rangle$, to which cohomology is restricted.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{a}
+  {Torus generator}
+  {Group element}
+  {A generator of the diagonal torus of order $10$, which acts on the class of $x^r$ by $a^{4-r/2}$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{a}{a^{\,4-r/2}}
+\ReaderSymbol{par:rank-proof}{H}
+  {Base stabilizer}
+  {Group}
+  {The stabilizer $A_5$ of the base matching of type $H_3$, contained in $G^+$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{x}
+  {Variable of the module}
+  {Variable}
+  {A coordinate of $V^\vee$ whose power $x^r$ represents the class in $H^1(U,M_r)$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{r}
+  {Highest weight}
+  {Integer}
+  {The index $8,4,0$ of the module $M_r$, which is smaller than $10$ and so keeps the cyclic norm zero.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{s}
+  {First binary variable}
+  {Variable}
+  {A variable of the Dickson form $s^qt-st^q$, the common restriction of the matching products to the conic.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{s}{s^q,s^{11}}
+\ReaderSymbol{par:rank-proof}{t}
+  {Second binary variable}
+  {Variable}
+  {The second variable of the Dickson form $s^qt-st^q$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{t}{st^q,st^{11}}
+\ReaderSymbol{par:rank-proof}{\widetilde R}
+  {Linearized forms}
+  {Vector space}
+  {The space $R_j\otimes\det^{-1}$ of forms with the linearized $G$-action, which decomposes into the modules $M_r$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderAlias{par:rank-proof}{\widetilde R}{\widetilde R_1,\widetilde R_2,\widetilde R_4}
+\ReaderSymbol{par:rank-proof}{h_T}
+  {Coxeter number}
+  {Integer}
+  {The number $4,6,10$ attached to the type $T$, with $d=h_T/2-1$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{\lambda}
+  {Scalar}
+  {Scalar}
+  {The scalar of the central element $\lambda I$, which acts on $M_r$ by $\lambda^{-r}\lambda^r(\lambda^2)^5=1$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{I}
+  {Identity matrix}
+  {Matrix}
+  {The identity matrix in the central element $\lambda I$.}
+  {}
+  {thm:rank-three-quotients}
+\ReaderSymbol{par:rank-proof}{\rho}
+  {Action on binary quadratics}
+  {Representation}
+  {The representation $\rho(g)$ of $g\in\operatorname{GL}_2(11)$ on binary quadratics, through which $g$ acts on forms by $f\circ\rho(g)^{-1}$.}
+  {}
+  {thm:rank-three-quotients}
+% ---------------------------------------------------------------- 4 Balanced sheets and cubic orientation
+\ReaderUse{sec:balanced}{paper-start}{q}
+\ReaderUse{sec:balanced}{paper-start}{\F}
+\ReaderAlias{sec:balanced}{\F}{\F_q}
+\ReaderUse{sec:balanced}{paper-start}{B_3}
+\ReaderUse{sec:balanced}{paper-start}{H_3}
+\ReaderUse{sec:balanced}{sec:introduction}{A_3}
+\ReaderUse{sec:balanced}{sec:rank-three}{S_4}
+\ReaderUse{sec:balanced}{sec:rank-three}{A_5}
+\ReaderUse{sec:balanced}{sec:rank-three}{M_T}
+\ReaderUse{sec:balanced}{sec:uniform-exclusion}{C_3}
+\ReaderUse{sec:balanced}{par:classification-proof}{C_5}
+\ReaderUse{sec:balanced}{par:classification-proof}{S_3}
+\ReaderUse{sec:balanced}{par:classification-proof}{D_{10}}
+\ReaderUse{sec:balanced}{sec:matching-products}{Q}
+\ReaderUse{sec:balanced}{sec:matching-products}{M}
+\ReaderUse{sec:balanced}{sec:matching-products}{P_M}
+\ReaderUse{sec:balanced}{sec:balanced-completeness}{G}
+\ReaderUse{sec:balanced}{sec:balanced-completeness}{f}
+\ReaderUse{sec:balanced}{sec:balanced-completeness}{g}
+\ReaderUse{sec:balanced}{sec:balanced-completeness}{\Phi}
+\ReaderUse{sec:balanced}{sec:matching-products}{X}
+\ReaderUse{sec:balanced}{sec:matching-products}{Y}
+\ReaderUse{sec:balanced}{sec:matching-products}{Z}
+\ReaderSymbol{sec:balanced}{\overline{\F}_q}
+  {Algebraic closure}
+  {Field}
+  {The algebraic closure of $\F_q$, over which the Gorenstein statements are proved before they descend to $\F_q$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{T}
+  {Surviving type}
+  {Label}
+  {One of the two types $B_3,H_3$, with $q=7,11$ respectively.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{G^+}
+  {Determinant-square subgroup}
+  {Group}
+  {The group $\operatorname{PSL}_2(q)$, which splits $\Omega_T$ into two orbits.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\Omega_+}
+  {First sheet}
+  {Orbit}
+  {One of the two $G^+$-orbits of $\Omega_T$, each of size $q$ and a one-factorization; an element of the outer coset exchanges $\Omega_+$ and $\Omega_-$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{\Omega_+}{\Omega_-,\Omega_\pm,\Omega_T}
+\ReaderSymbol{sec:balanced}{\Omega}
+  {Evaluation set}
+  {Set}
+  {The set $\Omega_+\sqcup\Omega_-$ on which functions of the configuration are evaluated.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{x_M}
+  {Quotient point}
+  {Vector}
+  {The point $\Phi_{M_T}(M)$ of $W_T$ attached to the matching $M$; the points affinely span $W_T$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{x_M}{x_t,x_0,Qx_M}
+\ReaderSymbol{sec:balanced}{W_T}
+  {Quotient span}
+  {Vector space}
+  {The span of the quotient points $x_M$, of dimension $\dim W_T=q-1$ for the type $T$ and the translation space of the affine configuration.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{W_T}{W_{B_3},W_{H_3},W_T^\vee}
+\ReaderSymbol{sec:balanced}{L}
+  {Affine evaluation space}
+  {Vector space}
+  {The space of affine-linear functions on the configuration $\{x_M\}$, of dimension $q$, regarded inside $\F_q^{\Omega_T}$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{L}{L^{\circ2},L^{\circ3},L^{\circ d},L^{\circ0},L^{\circ(d-1)},L^{\perp_B}}
+\ReaderSymbol{sec:balanced}{\lambda}
+  {Linear functional}
+  {Functional}
+  {A linear functional on $W_T$, evaluated at the quotient points.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\mu}
+  {Second linear functional}
+  {Functional}
+  {A second linear functional on $W_T$, paired with $\lambda$ by the second-moment form $B$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{B}
+  {Second-moment form}
+  {Bilinear form}
+  {The form $B(\lambda,\mu)=\sum_{M\in\Omega_\pm}\lambda(x_M)\mu(x_M)$ on $W_T^\vee$, equal for the two sheets.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\tau}
+  {Field-valued trade}
+  {Weight}
+  {A weight in $k^\Omega$ with $\sum_M\tau(M)f(M)g(M)=0$ for all $f,g\in L$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{k}
+  {Field}
+  {Field}
+  {The field over which the evaluation spaces and weights are taken.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{k}{k^\Omega}
+\ReaderSymbol{sec:balanced}{\epsilon}
+  {Sheet sign}
+  {Weight}
+  {The weight that is $+1$ on $\Omega_+$ and $-1$ on $\Omega_-$, whose line is the annihilator of $L^{\circ2}$.}
+  {In the lemma on full support it is any vector in $(k^\times)^\Omega$.}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{\epsilon}{\epsilon_\omega}
+\ReaderSymbol{sec:balanced}{\eta}
+  {Annihilating vector}
+  {Vector}
+  {A vector annihilating $L^{\circ3}$, which would lie in $k\epsilon$ and have full support.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\omega}
+  {Point of the orbit}
+  {Element}
+  {An element of $\Omega$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\mu_1}
+  {Signed moment}
+  {Tensor}
+  {The signed moment $\mu_j=\sum_M\epsilon(M)x_M^{\odot j}$ in $\operatorname{Sym}^j(W_T)$, of degree $j$.}
+  {$\mu_1=\mu_2=0$ and $\mu_3\ne0$.}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{\mu_1}{\mu_2,\mu_3,\mu_j,\mu_0}
+\ReaderSymbol{sec:balanced}{\widehat x_M}
+  {Homogenized quotient point}
+  {Vector}
+  {The vector $(1,x_M)$, the column of the evaluation matrix $A$ attached to the matching $M$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{A}
+  {Evaluation matrix}
+  {Matrix}
+  {The $q$-by-$2q$ matrix whose columns are the homogenized points $(1,x_M)$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{A}{A^{\mathsf T},AD}
+\ReaderSymbol{sec:balanced}{z}
+  {Homogenizing coordinate}
+  {Coordinate}
+  {The coordinate of the homogenization, nonzero at every point and therefore regular on the coordinate ring.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{h}
+  {Hilbert difference}
+  {Vector}
+  {The $h$-vector $(1,q-1,q-1,1)$, the first difference of the Hilbert function of the homogenized configuration.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{u}
+  {Function on the orbit}
+  {Vector}
+  {A vector of $k^\Omega$ in the description $L^{\circ2}=\{u:\sum_\omega\epsilon_\omega u_\omega=0\}$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{u}{u_\omega}
+\ReaderSymbol{sec:balanced}{N_G}
+  {Normalizer}
+  {Group}
+  {The normalizer in $G$ of $K$, equal to $K$ by the proof of the classification theorem.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{N_G}{N_{S_4}}
+\ReaderSymbol{sec:balanced}{K}
+  {Reference stabilizer}
+  {Group}
+  {The stabilizer $S_4$ or $A_5$ of the reference matching $M_T$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{m}
+  {Half the number of marked points}
+  {Integer}
+  {The integer $(q+1)/2$, the degree of the forms in $\mathcal A_T$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{j}
+  {Degree of the moment}
+  {Integer}
+  {The degree of the symmetric power $\operatorname{Sym}^j(W_T)$ and of the signed moment $\mu_j$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{d}
+  {Degree of the translation}
+  {Integer}
+  {The integer $m-2$, the degree of the quotient forms.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\mathcal A_T}
+  {Affine space of forms}
+  {Affine space}
+  {The affine space of degree-$m$ forms whose restriction to the conic is the fixed binary form vanishing at all $q+1$ marked points.}
+  {Its members that split into linear factors form the geometric Chow locus.}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{\mathcal A_T}{\mathcal A_T^K}
+\ReaderSymbol{sec:balanced}{P_{M_T}}
+  {Reference product}
+  {Polynomial}
+  {The matching product of the reference matching $M_T$, a $K$-fixed point of $\mathcal A_T$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{R_d}
+  {Space of forms}
+  {Vector space}
+  {The space of forms of degree $d$, so that the translation space of $\mathcal A_T$ is $QR_d$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{R_d}{R_m,R_{m-2},R_1,R_2,R_3,R_4^{A_5},QR_d}
+\ReaderSymbol{sec:balanced}{r}
+  {Radial form}
+  {Polynomial}
+  {The form $Q^{d/2}$ spanning the radial character, which is trivial on $G^+$ and negated by the outer coset.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{Q^{d/2}}
+  {Radial form}
+  {Polynomial}
+  {The power $Q^{d/2}$ of the conic equation, which spans the radical of the second-moment form and the radial character.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{Q^{d/2}}{Q^2}
+\ReaderSymbol{sec:balanced}{Q^{d/2+1}}
+  {Fixed-line generator}
+  {Polynomial}
+  {The form $Q^{d/2+1}$ spanning the translation direction of the fixed line $\mathcal A_T^K$.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{\widehat X}
+  {Homogenized configuration}
+  {Point set}
+  {The set $\{[1:x_M]\}$ of $2q$ points in $\mathbb P^{q-1}$.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{\widehat X}{\widehat X_T,X_T}
+\ReaderSymbol{sec:balanced}{m_Q}
+  {Multiplication by the conic}
+  {Map}
+  {Multiplication $R_{m-2}\to R_m$ by $Q$, injective because the polynomial ring is a domain.}
+  {}
+  {sec:balanced}
+\ReaderSymbol{sec:balanced}{P_M^{\odot2}}
+  {Symmetric power of a product}
+  {Tensor}
+  {The symmetric tensor power of the matching product, not a polynomial power.}
+  {}
+  {sec:balanced}
+\ReaderAlias{sec:balanced}{P_M^{\odot2}}{P_M^{\odot3}}
+% ---------------------------------------------------------------- Radical-Hadamard recovery and its proof
+\ReaderSymbol{par:radical-hadamard}{e}
+  {Sheet indicator}
+  {Vector}
+  {The indicator vector of one sheet, $e_+$ of $\Omega_+$ and $e_-$ of $\Omega_-$, which lie in $L$ once the radical functional separates the sheets.}
+  {}
+  {prop:radical-hadamard}
+\ReaderAlias{par:radical-hadamard}{e}{e_+,e_-}
+\ReaderSymbol{par:radical-hadamard}{\mathbf1}
+  {All-ones vector}
+  {Vector}
+  {The constant function $1=e_++e_-$ in $L$, and its restriction $\mathbf1_{\Omega_\pm}$ to one sheet.}
+  {}
+  {prop:radical-hadamard}
+\ReaderAlias{par:radical-hadamard}{\mathbf1}{\mathbf1_{\Omega_+},\mathbf1_{\Omega_-}}
+\ReaderSymbol{par:radical-hadamard}{H_+}
+  {Zero-sum hyperplane}
+  {Vector space}
+  {The hyperplane of vectors on the sheet $\Omega_+$ with sum zero, onto which $L$ restricts; $H_-$ is its counterpart on $\Omega_-$.}
+  {}
+  {prop:radical-hadamard}
+\ReaderAlias{par:radical-hadamard}{H_+}{H_-,H_\pm}
+\ReaderSymbol{par:radical-hadamard}{a}
+  {Radical value}
+  {Scalar}
+  {The constant value $a_\pm$ of a nonzero radical functional on the sheet $\Omega_\pm$, with $a_+\ne a_-$.}
+  {}
+  {prop:radical-hadamard}
+\ReaderAlias{par:radical-hadamard}{a}{a_+,a_-}
+\ReaderSymbol{par:radical-hadamard}{u}
+  {Sheet vector}
+  {Vector}
+  {A vector $(u_+,u_-)$ of $k^\Omega$ with components on the two sheets.}
+  {}
+  {prop:radical-hadamard}
+\ReaderAlias{par:radical-hadamard}{u}{u_+,u_-}
+\ReaderSymbol{par:radical-hadamard}{b}
+  {Restriction to a sheet}
+  {Vector}
+  {A vector of $H_+$ whose standard pairing with a given vector $a\in H_+$ is nonzero.}
+  {}
+  {prop:radical-hadamard}
+% ---------------------------------------------------------------- Modular-permutation mechanism and its proof
+\ReaderSymbol{par:sheet-mechanism}{U_T}
+  {Harmonic part of the quotient span}
+  {Module}
+  {The summand of $W_T$ with $W_T=U_T\oplus\F_qr$, equal to $\mathcal H_2$ for $B_3$ and $\mathcal H_4$ for $H_3$, an irreducible $G^+$-module of dimension $q-2$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderAlias{par:sheet-mechanism}{U_T}{U_{B_3},U_{H_3},U_T^\vee,U_T^{G^+}}
+\ReaderSymbol{par:sheet-mechanism}{y_\omega}
+  {Projected sheet point}
+  {Vector}
+  {The projection of the quotient point $x_M$ to $U_T$, for the point $\omega$ of the sheet.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderAlias{par:sheet-mechanism}{y_\omega}{y_{\omega'}}
+\ReaderSymbol{par:sheet-mechanism}{a_\omega}
+  {Coefficient}
+  {Scalar}
+  {The coefficient of $y_\omega$ in a linear combination $\sum_\omega a_\omega y_\omega$ with $\sum_\omega a_\omega=0$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{P}
+  {Sheet function space}
+  {Vector space}
+  {The space $\F_q^{\Omega_+}$ of functions on one sheet, on which the standard dot product has radical $S$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{P_0}
+  {Zero-sum functions}
+  {Vector space}
+  {The subspace $\{(a_\omega):\sum_\omega a_\omega=0\}$ of $P$, which contains the constants.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{S}
+  {Constants}
+  {Vector space}
+  {The line $\F_q\mathbf1$ of constant functions, contained in $P_0$ because $q\cdot1=0$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{M_{q-3}}
+  {Irreducible module}
+  {Module}
+  {The module $\operatorname{Sym}^{q-3}(V^\vee)\otimes\det^{(q-3)/2}\otimes\chi$ of dimension $q-2$, isomorphic to $U_T$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{V}
+  {Standard plane}
+  {Module}
+  {The two-dimensional space whose dual $V^\vee$ gives the symmetric powers.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderSymbol{par:sheet-mechanism}{\chi}
+  {Square-class character}
+  {Character}
+  {The character of $G$ with kernel $G^+$, so that $\chi^2=1$.}
+  {}
+  {prop:modular-sheet-mechanism}
+\ReaderAlias{par:sheet-mechanism}{\chi}{\chi^2}
+\ReaderSymbol{par:sheet-mechanism}{r}
+  {Radial form}
+  {Polynomial}
+  {The radial vector spanning the one-dimensional radical of the second-moment form; its dual functional is $r^\vee$.}
+  {}
+  {prop:modular-sheet-mechanism}
+% ---------------------------------------------------------------- Cubic orientation theorem and its proof
+\ReaderSymbol{par:cubic-orientation}{D}
+  {Sign matrix}
+  {Matrix}
+  {The diagonal matrix $\operatorname{diag}(\epsilon(M))$ of the sheet signs.}
+  {}
+  {thm:balanced-cubic}
+\ReaderSymbol{par:cubic-orientation}{V}
+  {Coordinate space}
+  {Vector space}
+  {The space $\F_q^{\Omega_+}\oplus\F_q^{\Omega_-}$ of functions on both sheets, on which $B$ is defined.}
+  {}
+  {thm:balanced-cubic}
+\ReaderSymbol{par:cubic-orientation}{B}
+  {Signed coordinate form}
+  {Bilinear form}
+  {The nondegenerate form $B(u,v)=\sum_{\Omega_+}u_Mv_M-\sum_{\Omega_-}u_Mv_M$, for which $L$ is maximal isotropic.}
+  {}
+  {thm:balanced-cubic}
+\ReaderAlias{par:cubic-orientation}{B}{\perp_B}
+\ReaderSymbol{par:cubic-orientation}{u}
+  {First function}
+  {Vector}
+  {A function on $\Omega_T$ in the form $B(u,v)$.}
+  {}
+  {thm:balanced-cubic}
+\ReaderAlias{par:cubic-orientation}{u}{u_M,u_Mv_M}
+\ReaderSymbol{par:cubic-orientation}{v}
+  {Second function}
+  {Vector}
+  {A function on $\Omega_T$ in the form $B(u,v)$.}
+  {}
+  {thm:balanced-cubic}
+\ReaderAlias{par:cubic-orientation}{v}{v_M}
+\ReaderSymbol{par:cubic-orientation}{\overline R}
+  {Artinian reduction}
+  {Graded ring}
+  {The coordinate ring modulo the homogenizing coordinate, with $\overline R_1=L/\langle\mathbf1\rangle$, $\overline R_2=L^{\circ2}/L$ and $\overline R_3=V/L^{\circ2}$.}
+  {}
+  {thm:balanced-cubic}
+\ReaderAlias{par:cubic-orientation}{\overline R}{\overline R_1,\overline R_2,\overline R_3}
+% ---------------------------------------------------------------- Fixed line theorem and its proof
+\ReaderSymbol{par:fixed-line}{c}
+  {Radial sheet constant}
+  {Scalar}
+  {The nonzero value of the radial coordinate on the outer sheet, which becomes $c-2t$ along the fixed line.}
+  {}
+  {thm:fixed-line-chow-rigidity}
+\ReaderSymbol{par:fixed-line}{t}
+  {Fixed-line parameter}
+  {Scalar}
+  {The affine parameter of the fixed line $x_t=x_0+tr$; the coalescence parameter is $t=c/2$.}
+  {}
+  {thm:fixed-line-chow-rigidity}
+% ---------------------------------------------------------------- A Detector calculations for uniform exclusion
+\ReaderUse{app:modular-detectors}{sec:detector-modules}{p}
+\ReaderUse{app:modular-detectors}{sec:detector-modules}{e}
+\ReaderUse{app:modular-detectors}{sec:detector-modules}{L}
+\ReaderUse{app:modular-detectors}{sec:detector-modules}{d}
+\ReaderUse{app:modular-detectors}{paper-start}{q}
+\ReaderUse{app:modular-detectors}{paper-start}{\F}
+\ReaderAlias{app:modular-detectors}{\F}{\F_q}
+\ReaderSymbol{app:modular-detectors}{k}
+  {Algebraic closure}
+  {Field}
+  {The algebraic closure $\overline{\F}_q$, over which all modules in the appendix are taken.}
+  {}
+  {app:modular-detectors}
+\ReaderAlias{app:modular-detectors}{k}{\overline{\F}_q}
+\ReaderSymbol{app:modular-detectors}{E}
+  {Natural module}
+  {Module}
+  {The two-dimensional natural module $L(1)$ of $\operatorname{SL}_2$, whose symmetric power is $D=\operatorname{Sym}^dE$.}
+  {This replaces the point-vector module of Section 3.}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{\mathbf G}
+  {Algebraic group}
+  {Group}
+  {The algebraic group $\operatorname{SL}_2(k)$.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{\Gamma}
+  {Finite group}
+  {Group}
+  {The finite group $\operatorname{SL}_2(q)$, whose simple modules are classified by Steinberg’s tensor-product theorem.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{F}
+  {Translation module}
+  {Module}
+  {The module $\operatorname{Sym}^dL(2)$ with $d=(q-3)/2$.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{M}
+  {Quadratic module}
+  {Module}
+  {The module $\operatorname{Sym}^2F$, into which the opposite-parity maps are shown not to embed.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{Y_1}
+  {Twisted tensor module}
+  {Module}
+  {The module $L(1)\otimes L(1)^{(e)}$, tensored with the detector in the injection of the outer-parity argument.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{D}
+  {Costandard module}
+  {Module}
+  {The module $\nabla(d)=\operatorname{Sym}^dE$, whose symmetric square $\operatorname{Sym}^2D$ is isomorphic to $\operatorname{Sym}^d(\operatorname{Sym}^2E)$.}
+  {}
+  {app:modular-detectors}
+\ReaderSymbol{app:modular-detectors}{\nabla}
+  {Costandard module functor}
+  {Operator}
+  {The notation $\nabla(d)$ for the costandard module of highest weight $d$.}
+  {}
+  {app:modular-detectors}
+% ---------------------------------------------------------------- A.1 The linear detector channels
+\ReaderSymbol{app:linear-detectors}{S}
+  {Detector source}
+  {Module}
+  {The simple module $L(q-1)$, the Steinberg module, or $L(q-7)$, from which a $\Gamma$-map $\phi$ into $F$ is studied.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{\phi}
+  {Detector map}
+  {Map}
+  {A $\Gamma$-map $S\to F$ whose commutation with the root group is tested.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{u}
+  {Root group element}
+  {Group element}
+  {The positive root group element $u(t):(X,Y)\mapsto(X,Y+tX)$, with $u_F(t)$ and $u_S(t)$ its actions on $F$ and $S$.}
+  {}
+  {app:linear-detectors}
+\ReaderAlias{app:linear-detectors}{u}{u_F,u_S}
+\ReaderSymbol{app:linear-detectors}{t}
+  {Root parameter}
+  {Scalar}
+  {The parameter of the root group, taken in $\F_q$ and then in $k$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{D}
+  {Root defect}
+  {Matrix}
+  {The matrix $D(t)=u_F(t)\phi-\phi u_S(t)$, whose entries have degree at most $q-1$ and vanish on $\F_q$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{X}
+  {First variable}
+  {Variable}
+  {The first basis variable of $L(1)$, with $X^2$, $X^3$ the monomials spanning the symmetric powers.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{Y}
+  {Second variable}
+  {Variable}
+  {The second basis variable of $L(1)$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{Q}
+  {Discriminant}
+  {Polynomial}
+  {The discriminant in $\operatorname{Sym}^2L(2)$, multiplication by which embeds $\operatorname{Sym}^{d-2}L(2)$ into $F$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{j}
+  {Digit index}
+  {Integer}
+  {The index of the base-$p$ digit $r_j$ of $(q-7)/2$, or of the summand $L(p-3-4j)$ of $F$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{\chi}
+  {Weyl character}
+  {Character}
+  {The character $\chi_{2d-4j}$ of the Weyl module of the given highest weight in the Fischer decomposition of $\operatorname{Sym}^dL(2)$.}
+  {}
+  {app:linear-detectors}
+\ReaderAlias{app:linear-detectors}{\chi}{\chi_{2d-4j}}
+\ReaderSymbol{app:linear-detectors}{\Delta}
+  {Weyl module}
+  {Module}
+  {The module $\Delta(n)$ of highest weight $n$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{z}
+  {Weight variable}
+  {Variable}
+  {The variable recording weights in the generating function of $\operatorname{ch}\operatorname{Sym}^dL(2)$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{A}
+  {First catalecticant monomial}
+  {Monomial}
+  {The monomial $X^3$ in the $q=9$ model, with $B=X^2Y$, $C=XY^2$ and $D=Y^3$.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{B}
+  {Second catalecticant monomial}
+  {Monomial}
+  {The monomial $X^2Y$ in the $q=9$ model.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{C}
+  {Third catalecticant monomial}
+  {Monomial}
+  {The monomial $XY^2$ in the $q=9$ model.}
+  {}
+  {app:linear-detectors}
+\ReaderSymbol{app:linear-detectors}{r}
+  {Digit}
+  {Integer}
+  {The base-$p$ digit with $q-7=\sum_j2r_jp^j$.}
+  {}
+  {app:linear-detectors}
+\ReaderAlias{app:linear-detectors}{r}{r_j,r_jp}
+% ---------------------------------------------------------------- A.2 The opposite quadratic parity
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{k}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{\mathbf G}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{\Gamma}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{F}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{M}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{Y_1}
+\ReaderUse{app:outer-parity-proof}{app:linear-detectors}{S}
+\ReaderUse{app:outer-parity-proof}{app:linear-detectors}{u}
+\ReaderAlias{app:outer-parity-proof}{u}{u_M}
+\ReaderUse{app:outer-parity-proof}{app:linear-detectors}{t}
+\ReaderUse{app:outer-parity-proof}{app:linear-detectors}{\Delta}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{p}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{e}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{L}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{d}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{q}
+\ReaderUse{app:outer-parity-proof}{app:modular-detectors}{\F}
+\ReaderSymbol{app:outer-parity-proof}{X}
+  {Space of maps}
+  {Vector space}
+  {The space $\operatorname{Hom}_k(S,M)$, in which a finite-group map $\phi$ of opposite parity lies.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{h}
+  {Torus element}
+  {Group element}
+  {The element $h(1+st)$ of the torus in the Chevalley factorization of $u(s)\ell(t)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{N}
+  {Degree of the quadratic module}
+  {Integer}
+  {The polynomial degree $2q-6$ of $M$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{s}
+  {Detector weight}
+  {Integer}
+  {The highest weight of the detector source $S=L(s)$; in the Chevalley factorization it is also a root parameter.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{\phi}
+  {Opposite-parity map}
+  {Map}
+  {A map of opposite parity, uniquely written $\phi_++\phi_-$ with weights $q-1$ and $1-q$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{\phi}{\phi_+,\phi_-}
+\ReaderSymbol{app:outer-parity-proof}{\beta}
+  {Defect coefficient}
+  {Vector}
+  {The value $B(0)$, with $u_M(t)\phi u_S(-t)-\phi=(t^q-t)\beta_+$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{\beta}{\beta_+}
+\ReaderSymbol{app:outer-parity-proof}{B(t)}
+  {Cocycle polynomial}
+  {Polynomial}
+  {The polynomial of degree less than $q$ with $D(t)=(t^q-t)B(t)$ and $B(t+a)=B(t)u_S(a)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{B(t)}{B(0),B(t+a)}
+\ReaderSymbol{app:outer-parity-proof}{D(t)}
+  {Root defect}
+  {Polynomial}
+  {The root defect $u_M(t)\phi-\phi u_S(t)$, whose entries have degree below $2q$ and vanish on $\F_q$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{a}
+  {Group parameter}
+  {Scalar}
+  {An element of $\F_q$ and then of $k$ at which the cocycle identity for $B$ is checked, and an exponent in the monomial $s^at^b$ of the Chevalley comparison.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{b}
+  {Exponent}
+  {Integer}
+  {The exponent of $t$ in the monomial $s^at^b$ whose coefficient is compared in the Chevalley factorization.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{j}
+  {Weight multiple}
+  {Integer}
+  {The integer in the algebraic-torus weights $j(q-1)$ of a $\Gamma$-fixed element of $X$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{E^{(1)}}
+  {Raising divided power}
+  {Operator}
+  {The divided power $E^{(i)}$ of the raising operator in the distribution algebra, with $E^{(1)}$, $E^{(q)}$ and $E^{(q+1)}$ the ones used.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{E^{(1)}}{E^{(q)},E^{(q+1)},E^{(q-i)},E^{(i)}}
+\ReaderSymbol{app:outer-parity-proof}{F^{(1)}}
+  {Lowering divided power}
+  {Operator}
+  {The divided power $F^{(i)}$ of the lowering operator, with $F^{(1)}$, $F^{(q)}$ and $F^{(q+1)}$ the ones used.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{F^{(1)}}{F^{(q)},F^{(q+1)},F^{(i)},F^{(6)},F^{(p-5)}}
+\ReaderSymbol{app:outer-parity-proof}{A}
+  {Basis vector}
+  {Vector}
+  {The weight vector $x\otimes x^{(e)}$ of $Y_1$, with $C=y\otimes x^{(e)}$, $B=x\otimes y^{(e)}$ and $D=y\otimes y^{(e)}$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{A}{AC,AD}
+\ReaderSymbol{app:outer-parity-proof}{B}
+  {Basis vector}
+  {Vector}
+  {The weight vector $x\otimes y^{(e)}$ of $Y_1$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{C}
+  {Basis vector}
+  {Vector}
+  {The weight vector $y\otimes x^{(e)}$ of $Y_1$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{D}
+  {Basis vector}
+  {Vector}
+  {The weight vector $y\otimes y^{(e)}$ of $Y_1$, and also the root defect $D(t)=u_M(t)\phi-\phi u_S(t)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{x}
+  {First basis vector}
+  {Vector}
+  {The weight vector of $L(1)$ of highest weight, with Frobenius twist $x^{(e)}$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{x}{x^{(e)}}
+\ReaderSymbol{app:outer-parity-proof}{y}
+  {Second basis vector}
+  {Vector}
+  {The other weight vector of $L(1)$, with Frobenius twist $y^{(e)}$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{y}{y^{(e)}}
+\ReaderSymbol{app:outer-parity-proof}{w}
+  {Weyl element}
+  {Group element}
+  {The element with $wA=D$, $wC=-B$, $wB=-C$ and $wD=A$, which supplies the negative root group.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{app:outer-parity-proof}{w}{wA,wB,wC,wD}
+\ReaderSymbol{app:outer-parity-proof}{\Theta}
+  {Divided-power map}
+  {Map}
+  {The map $Y_1\to X$ determined by $\Theta(A)=-\beta_+$, $\Theta(C)=\phi_+$, $\Theta(B)=-\phi_-$ and $\Theta(D)=w\Theta(A)$.}
+  {It is a $\mathbf G$-map with $\Theta(C-B)=\phi$.}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{\ell}
+  {Negative root group element}
+  {Group element}
+  {The element $\ell(t)$ of the negative root group, with $\ell(t)\Theta(A)=\Theta(A)+t\Theta(C)+t^q\Theta(B)+t^{q+1}\Theta(D)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{T}
+  {Tilting module}
+  {Module}
+  {The indecomposable tilting module $T(n)$ of highest weight $n$, such as $T(q)$ and $T(2q)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{n}
+  {Highest weight}
+  {Integer}
+  {The highest weight of the tilting module $T(n)$ or of a summand of $M$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{H}
+  {Cartan element}
+  {Operator}
+  {The Cartan element of the Lie algebra in the commutator formula $E^{(q)}F^{(q)}=\sum_iF^{(q-i)}\binom{H-2q+2i}{i}E^{(q-i)}$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{app:outer-parity-proof}{i}
+  {Summation index}
+  {Integer}
+  {The index of the divided power in the commutator formula and the Chevalley factorization.}
+  {}
+  {app:outer-parity-proof}
+% ---------------------------------------------------------------- Plethystic normalization
+\ReaderUse{par:plethysm}{app:modular-detectors}{D}
+\ReaderSymbol{par:plethysm}{X}
+  {First variable}
+  {Variable}
+  {The first basis variable of $L(1)$, so that $e_i=X^{d-i}Y^i$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{par:plethysm}{X}{X^{d-i}}
+\ReaderSymbol{par:plethysm}{Y}
+  {Second variable}
+  {Variable}
+  {The second basis variable of $L(1)$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{par:plethysm}{Y}{Y^i}
+\ReaderSymbol{par:plethysm}{e_i}
+  {Basis vector of the symmetric power}
+  {Vector}
+  {The monomial $X^{d-i}Y^i$ in $D=\operatorname{Sym}^dE$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{par:plethysm}{e_i}{e_0,e_j,e_{i+r},e_{i-r}}
+\ReaderSymbol{par:plethysm}{a_{ij}}
+  {Symmetric product of basis vectors}
+  {Vector}
+  {The product $e_i\odot e_j$ in $\operatorname{Sym}^2D$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderAlias{par:plethysm}{a_{ij}}{a_{kl}}
+\ReaderSymbol{par:plethysm}{[i,j\mid k,l]}
+  {Nested symmetric product}
+  {Vector}
+  {The product $a_{ij}\odot a_{kl}$ in $M$, with indices ordered within each pair and then between the pairs; $k$ and $l$ are the indices of the second pair.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{\odot}
+  {Symmetric product}
+  {Operation}
+  {The product in a symmetric power, so that $e_i\odot e_j$ and $a_{ij}\odot a_{kl}$ are nested symmetric products with no hidden factor of $2$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{A(t)}
+  {Negative root image}
+  {Vector}
+  {The vector $\ell(t)(e_0\odot e_0)$ in $\operatorname{Sym}^2D$, whose coefficient of $[0,0\mid b,a]$ in $F^{(p-5)}X_0$ is computed.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{X_0}
+  {Highest vector of M}
+  {Vector}
+  {The vector $[0,0\mid0,0]$, spanning the highest-weight space of $M$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{Y_0}
+  {Next vector of M}
+  {Vector}
+  {The vector $[0,0\mid0,1]$, with $E^{(1)}Y_0=X_0$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{a}
+  {First half-integer}
+  {Integer}
+  {The integer $(p-3)/2$, one index of the target coefficient $[0,0\mid b,a]$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{b}
+  {Second half-integer}
+  {Integer}
+  {The integer $(p-7)/2$, so that $a+b=p-5$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{i}
+  {Index}
+  {Integer}
+  {An index of a basis vector $e_i$ or of the binomial in the root-group action.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{j}
+  {Index}
+  {Integer}
+  {An index of a basis vector $e_j$ in $a_{ij}$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{g}
+  {Highest vector of the source}
+  {Vector}
+  {A highest weight vector of the simple source or of the $\Delta(3)$-section, killed by a divided power of $F$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{v}
+  {Lift of the quotient generator}
+  {Vector}
+  {A vector lifting the highest generator of the $\Delta(1)$-quotient of $T(3)$, normalized by $E^{(1)}v=g$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{\alpha}
+  {Coefficient of the first image}
+  {Scalar}
+  {The scalar with $g\mapsto\alpha X_0$, shown to vanish.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{\beta}
+  {Coefficient of the second image}
+  {Scalar}
+  {The scalar with $v\mapsto\beta Y_0$, shown to vanish.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{R^{(2)}}
+  {Higher-digit factor}
+  {Module}
+  {The factor $\bigl(\bigotimes_{j=2}^{e-1}L(2)^{(j)}\bigr)\otimes L(1)^{(e)}$ of $L(q-7)\otimes Y_1$ for $p=3$.}
+  {}
+  {app:outer-parity-proof}
+\ReaderSymbol{par:plethysm}{r}
+  {Summation index}
+  {Integer}
+  {The index of the binomial sums in the actions of the negative and positive root groups on $e_i$.}
+  {}
+  {app:outer-parity-proof}
+% ---------------------------------------------------------------- A.3 Contraction and the prime-field affine class
+\ReaderUse{app:contraction-proof}{app:modular-detectors}{p}
+\ReaderUse{app:contraction-proof}{app:modular-detectors}{F}
+\ReaderUse{app:contraction-proof}{sec:detector-modules}{i}
+\ReaderUse{app:contraction-proof}{sec:detector-modules}{\rho}
+\ReaderUse{app:contraction-proof}{sec:trade-reduction}{c}
+\ReaderUse{app:contraction-proof}{sec:trade-reduction}{x}
+\ReaderUse{app:contraction-proof}{sec:trade-reduction}{y}
+\ReaderSymbol{app:contraction-proof}{S}
+  {Detector module}
+  {Module}
+  {The simple module $S=L(s)$ that embeds in $F$ by $i$ and is a retract by $\rho$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{H}
+  {Prime-field group}
+  {Group}
+  {The group $\operatorname{PSL}_2(p)$, in whose cohomology $H^1(H,F)$ the affine class $[c]$ lives; restriction from it to the Borel subgroup is injective.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{G}
+  {Projective general linear group}
+  {Group}
+  {The group $\operatorname{PGL}_2(p)$, acting on the exact sequence of forms.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{D_\rho}
+  {Contraction operator}
+  {Map}
+  {The map $\operatorname{Sym}^2F\to S\otimes F$ with $D_\rho(xy)=\rho(x)\otimes y+\rho(y)\otimes x$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{C_{\rho,i}}
+  {Contraction}
+  {Map}
+  {The $H$-map $\operatorname{Hom}(S,\operatorname{Sym}^2F)\to F$ obtained from $D_\rho$ by closing the $S$-loop.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{z_i}
+  {Cocycle of the embedding}
+  {Cocycle}
+  {The cocycle $g\mapsto(t\mapsto i(t)c(g))$, with values in $\operatorname{Hom}(S,\operatorname{Sym}^2F)$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{z_i}{z_i(g)}
+\ReaderSymbol{app:contraction-proof}{r}
+  {Half the characteristic}
+  {Integer}
+  {The integer $(p-1)/2$, so that $2r=-1$ in $k$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{r}{rX^{r-1},rZ}
+\ReaderSymbol{app:contraction-proof}{m}
+  {Degree of the base form}
+  {Integer}
+  {The integer $r+1$, the degree of the forms in $R_m$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{R_m}
+  {Space of forms}
+  {Vector space}
+  {The space $k[X,Y,Z]_m$ of forms of degree $m$, with $R_{m-2}$ and $QR_{m-2}$ the forms of lower degree and their multiples of $Q$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{R_m}{R_{m-2},QR_{m-2}}
+\ReaderSymbol{app:contraction-proof}{P_0}
+  {Base form}
+  {Polynomial}
+  {The form $Y(X^r-Z^r)$ of degree $m$, which restricts to the Dickson form $D$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{D}
+  {Dickson form}
+  {Polynomial}
+  {The binary form $s^pt-st^p$ which the base form restricts to on the conic.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{E_{\rm poly}}
+  {Polynomial point-vector module}
+  {Module}
+  {The space of forms $P\in R_m$ with $P\circ\nu\in kD$, an extension of $k$ by $QR_{m-2}$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{\epsilon_{\rm poly}}
+  {Polynomial augmentation}
+  {Map}
+  {The map $E_{\rm poly}\to k$ sending $P$ to the scalar $\lambda$ with $P\circ\nu=\lambda D$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{X}
+  {First plane coordinate}
+  {Variable}
+  {The first coordinate of the plane, with $R_m=k[X,Y,Z]_m$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{X}{X^r,X^{r-1}}
+\ReaderSymbol{app:contraction-proof}{Y}
+  {Middle plane coordinate}
+  {Variable}
+  {The second coordinate of the plane.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{Z}
+  {Last plane coordinate}
+  {Variable}
+  {The third coordinate of the plane, with $Z^r$ in the base form.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{Z}{Z^r}
+\ReaderSymbol{app:contraction-proof}{Q}
+  {Conic equation}
+  {Polynomial}
+  {The form $XZ-Y^2$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{\nu}
+  {Conic parametrization}
+  {Map}
+  {The map $(s:t)\mapsto(s^2:st:t^2)$ onto the conic.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{s}
+  {Binary variable}
+  {Variable}
+  {A variable of the Dickson form $s^pt-st^p$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{s}{s^p}
+\ReaderSymbol{app:contraction-proof}{t}
+  {Binary variable}
+  {Variable}
+  {A variable of the Dickson form.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{t}{st^p}
+\ReaderSymbol{app:contraction-proof}{u}
+  {Root group element}
+  {Group element}
+  {The element $u(z):(X,Y,Z)\mapsto(X,Y+zX,Z+2zY+z^2X)$ of the root group $U=C_p$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{z}
+  {Root parameter}
+  {Scalar}
+  {The parameter of $u(z)$; the coefficient of $z^{p-2}$ in the cocycle $c(u(z))$ is $-rX^{r-1}$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{z}{z^{p-2},z^2}
+\ReaderSymbol{app:contraction-proof}{U}
+  {Root group}
+  {Group}
+  {The root group $C_p$ of order $p$, a single Jordan block on $L(n)$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{C_p}
+  {Cyclic group of order p}
+  {Group}
+  {The root group, whose cohomology $H^1(U,L(n))$ is its coinvariant line.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{n}
+  {Highest weight}
+  {Integer}
+  {The highest weight of $L(n)$, even with $0\le n\le p-3$, on whose coinvariant line the torus acts by $a^{-(n+2)}$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{a}
+  {Torus element}
+  {Scalar}
+  {An element of the torus acting on the cohomology line by $a^{-(n+2)}$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{a}{a^{-(n+2)}}
+\ReaderSymbol{app:contraction-proof}{A}
+  {Coboundary element}
+  {Polynomial}
+  {An element of $R_{m-2}$ in the coboundary $u(z)A-A$, whose degree in $z$ is at most $p-3$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{\lambda}
+  {Augmentation value}
+  {Scalar}
+  {The scalar with $P\circ\nu=\lambda D$.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{g}
+  {Group element}
+  {Group element}
+  {An element of $H$ at which the cocycle is evaluated.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{L}
+  {Simple module}
+  {Module}
+  {The simple module $L(n)$ on which the root group acts as a single Jordan block.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{P}
+  {Form of the plane}
+  {Polynomial}
+  {A form in $R_m$ restricted to the conic.}
+  {}
+  {app:contraction-proof}
+\ReaderSymbol{app:contraction-proof}{k}
+  {Field}
+  {Field}
+  {The algebraically closed field of characteristic $p$.}
+  {}
+  {app:contraction-proof}
+\ReaderAlias{app:contraction-proof}{k}{kD}
+% ---------------------------------------------------------------- B Six profiles and matching-row reconstruction
+\ReaderUse{sec:six-profiles}{paper-start}{H_3}
+\ReaderUse{sec:six-profiles}{sec:rank-three}{A_5}
+\ReaderUse{sec:six-profiles}{sec:rank-three}{\Omega_T}
+\ReaderSymbol{sec:six-profiles}{G}
+  {Projective general linear group}
+  {Group}
+  {The group $\operatorname{PGL}_2(11)$ acting on the matchings of the $H_3$ orbit.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{G^+}
+  {Determinant-square subgroup}
+  {Group}
+  {The group $\operatorname{PSL}_2(11)$, of index two in $G$.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{H}
+  {Base stabilizer}
+  {Group}
+  {The stabilizer $A_5$ of the base matching of type $H_3$, so that the orbit is $G/H$.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{X}
+  {Icosahedral orbit}
+  {Orbit}
+  {The $22$-point orbit $\Omega_{H_3}\simeq G/H$, the union of the two sheets $X_\pm$ of eleven matchings each.}
+  {}
+  {sec:six-profiles}
+\ReaderAlias{sec:six-profiles}{X}{X_+,X_-,X_\pm}
+\ReaderSymbol{sec:six-profiles}{M}
+  {Matching}
+  {Set}
+  {A matching of the orbit $X$.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{A_4}
+  {Alternating group on four letters}
+  {Group}
+  {The tetrahedral subgroup $K$, the intersection of the stabilizers of the two parent sets.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{K}
+  {Tetrahedral subgroup}
+  {Group}
+  {The subgroup $A_4$ constructed from the unordered parent pair $\{A_+,A_-\}$, whose double cosets label the matchings.}
+  {}
+  {sec:six-profiles}
+\ReaderSymbol{sec:six-profiles}{A_+}
+  {Parent six-point set}
+  {Set}
+  {One of the two six-point sets $A_\pm$ of the unordered parent pair.}
+  {}
+  {sec:six-profiles}
+\ReaderAlias{sec:six-profiles}{A_+}{A_-,A_\pm}
+\ReaderSymbol{sec:six-profiles}{D}
+  {Depth profile}
+  {Map}
+  {The map $M\mapsto D(M)\in\F_{11}^4$ of signed incidence counts, which recovers the double-coset label in $K\backslash G/H$.}
+  {}
+  {sec:six-profiles}
+% ---------------------------------------------------------------- B.1 The decorated parent correspondence
+\ReaderUse{app:decorated-parent}{sec:six-profiles}{G}
+\ReaderUse{app:decorated-parent}{sec:six-profiles}{K}
+\ReaderUse{app:decorated-parent}{sec:six-profiles}{X}
+\ReaderUse{app:decorated-parent}{sec:six-profiles}{A_4}
+\ReaderUse{app:decorated-parent}{sec:six-profiles}{A_+}
+\ReaderUse{app:decorated-parent}{paper-start}{\F}
+\ReaderSymbol{app:decorated-parent}{q_0}
+  {Standard quadratic form}
+  {Polynomial}
+  {The form $x^2+y^2+z^2$ on $V=\F_{11}^3$, whose zero set is the conic $\cC_0$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{V}
+  {Ambient space}
+  {Vector space}
+  {The space $\F_{11}^3$ containing the conic $\cC_0$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{V}{\F_{11}^3}
+\ReaderSymbol{app:decorated-parent}{\cC_0}
+  {Parent conic}
+  {Curve}
+  {The conic $\mathbb P\{q_0=0\}$ onto which $\psi$ identifies the endpoint conic.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{\psi}
+  {Identifying projectivity}
+  {Map}
+  {The projectivity of the displayed matrix with $q_0(\psi(X,Y,Z)^t)=3(XZ-Y^2)$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{x}
+  {Coordinate of the standard form}
+  {Variable}
+  {The first coordinate of $V=\F_{11}^3$ in $q_0$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{x}{x^2}
+\ReaderSymbol{app:decorated-parent}{y}
+  {Second coordinate of the standard form}
+  {Variable}
+  {The second coordinate of $V$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{y}{y^2}
+\ReaderSymbol{app:decorated-parent}{z}
+  {Third coordinate of the standard form}
+  {Variable}
+  {The third coordinate of $V$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{z}{z^2}
+\ReaderSymbol{app:decorated-parent}{Y}
+  {Middle coordinate}
+  {Variable}
+  {The second coordinate of the endpoint conic, so that $Y^2$ appears in $XZ-Y^2$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{Y}{Y^2}
+\ReaderSymbol{app:decorated-parent}{Z}
+  {Last coordinate}
+  {Variable}
+  {The third coordinate of the endpoint conic.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{A}
+  {Six-point set}
+  {Set}
+  {A set in the orbit $\mathcal P=G\cdot A_+$, from which the matching $M_A$ is built.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{a}
+  {Point of a six-point set}
+  {Point}
+  {A point of $A$ whose deletion leaves five points through which the conic $C_{A,a}$ passes.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{C_{A,a}}
+  {Conic through five points}
+  {Curve}
+  {The conic through $A\setminus\{a\}$, which meets $\cC_0$ in a pair of points.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{M_A}
+  {Matching of a parent}
+  {Set}
+  {The perfect matching of the twelve points of $\cC_0$ formed by the six pairs $C_{A,a}\cap\cC_0$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{H_+}
+  {Stabilizer of a parent}
+  {Group}
+  {The stabilizer in $G$ of $A_+$, of order $60$; $H_-$ is that of $A_-$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{H_+}{H_-,H_\pm}
+\ReaderSymbol{app:decorated-parent}{J}
+  {Exchanging projectivity}
+  {Group element}
+  {The projectivity of the displayed matrix with $J(A_+)=A_-$, which normalizes $K$ and exchanges $X_+$ with $X_-$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{R_1}
+  {Cell of the scalar orbit partition}
+  {Set}
+  {The cell $R_i=\mathbb P(\widetilde Kr_i)$ of the scalar-$K$ orbit partition of $\mathbb P(V)$, for $i=1,3,6,9,10,11,13,14$.}
+  {}
+  {app:decorated-parent}
+\ReaderAlias{app:decorated-parent}{R_1}{R_3,R_6,R_9,R_{10},R_{11},R_{13},R_{14},R_i}
+\ReaderSymbol{app:decorated-parent}{t}
+  {Transpose}
+  {Notation}
+  {The superscript marking the column vector $(X,Y,Z)^t$ in the identity for $\psi$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{\nu}
+  {Conic parametrization}
+  {Map}
+  {The parametrization of the endpoint conic, which $\psi\circ\nu$ carries onto $\cC_0$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{i}
+  {Cell index}
+  {Integer}
+  {The index of the cell $R_i$ and of its representative vector $r_i$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{r_i}
+  {Representative vector}
+  {Vector}
+  {The vector of $V$ whose orbit under the scalar-extended group $\widetilde K=\F_{11}^\times K$ is the cell $R_i$.}
+  {}
+  {app:decorated-parent}
+\ReaderSymbol{app:decorated-parent}{\widetilde K}
+  {Scalar-extended group}
+  {Group}
+  {The group $\F_{11}^{\times}K$ generated by the scalars and $K$, whose orbits on $\mathbb P(V)$ give the cells.}
+  {}
+  {app:decorated-parent}
+% ---------------------------------------------------------------- B.2 Incidence profiles
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{G}
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{H}
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{K}
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{M}
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{D}
+\ReaderUse{app:incidence-profiles}{sec:six-profiles}{A_4}
+\ReaderUse{app:incidence-profiles}{paper-start}{\F}
+\ReaderAlias{app:incidence-profiles}{\F}{\F_{11}^4}
+\ReaderUse{app:incidence-profiles}{app:decorated-parent}{X}
+\ReaderUse{app:incidence-profiles}{app:decorated-parent}{M_A}
+\ReaderUse{app:incidence-profiles}{app:decorated-parent}{J}
+\ReaderUse{app:incidence-profiles}{app:decorated-parent}{R_1}
+\ReaderUse{app:incidence-profiles}{app:decorated-parent}{A}
+\ReaderSymbol{app:incidence-profiles}{v}
+  {Profile value}
+  {Vector}
+  {A value of the depth profile $D$, whose fibre $D^{-1}(v)$ is the set of matchings with profile $v$.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{S_M}
+  {Union of secants}
+  {Set}
+  {The union of the six secants of the matching $M$ in $\mathbb P^2(\F_{11})$.}
+  {}
+  {app:incidence-profiles}
+\ReaderAlias{app:incidence-profiles}{S_M}{S_{kM},S_{JM}}
+\ReaderSymbol{app:incidence-profiles}{Z_M}
+  {Incidence count}
+  {Integer}
+  {The number $|S_M\cap R|$ of points of the cell $R$ at which $P_M$ vanishes.}
+  {}
+  {app:incidence-profiles}
+\ReaderAlias{app:incidence-profiles}{Z_M}{Z_M(R)}
+\ReaderSymbol{app:incidence-profiles}{R}
+  {Cell}
+  {Set}
+  {A cell of the scalar-$K$ orbit partition, at which the incidence count $Z_M$ is evaluated.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{v_1}
+  {Singleton profile}
+  {Vector}
+  {The profile $(-6,0,12,-12)$ of the one-element $K$-orbit on the positive sheet.}
+  {}
+  {app:incidence-profiles}
+\ReaderAlias{app:incidence-profiles}{v_1}{v_i}
+\ReaderSymbol{app:incidence-profiles}{v_2}
+  {Four-orbit profile}
+  {Vector}
+  {The profile $(-3,3,0,3)$ of the four-element $K$-orbit on the positive sheet.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{v_3}
+  {Six-orbit profile}
+  {Vector}
+  {The profile $(3,-2,-2,0)$ of the six-element $K$-orbit on the positive sheet.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{kM}
+  {Image of a matching}
+  {Set}
+  {The image of the matching $M$ under an element $k\in K$, which has the same depth profile.}
+  {}
+  {app:incidence-profiles}
+\ReaderAlias{app:incidence-profiles}{kM}{JM}
+\ReaderSymbol{app:incidence-profiles}{k}
+  {Element of K}
+  {Group element}
+  {An element of $K$, which preserves every cell of the oriented pairs and carries $S_M$ to $S_{kM}$.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{M_{A_+}}
+  {Matching of the first parent}
+  {Set}
+  {The matching of the parent $A_+$, one of the two singleton-profile matchings.}
+  {}
+  {app:incidence-profiles}
+\ReaderAlias{app:incidence-profiles}{M_{A_+}}{M_{A_-}}
+\ReaderSymbol{app:incidence-profiles}{C_2}
+  {Cyclic group of order two}
+  {Group}
+  {The point stabilizer of the six-element orbit of $K$.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{C_3}
+  {Cyclic group of order three}
+  {Group}
+  {The point stabilizer of the four-element orbit of $K$.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{V_4}
+  {Klein four-group}
+  {Group}
+  {The normal subgroup of $K$ with $K/V_4$ of size three.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{P_M}
+  {Matching product}
+  {Polynomial}
+  {The product of the secant forms of $M$, whose zeros give $Z_M(R)$.}
+  {}
+  {app:incidence-profiles}
+\ReaderSymbol{app:incidence-profiles}{D^{-1}}
+  {Fibre of the profile}
+  {Set}
+  {The fibre $D^{-1}(v)$ of matchings with profile $v$, of size $1$, $4$ or $6$.}
+  {}
+  {app:incidence-profiles}
+% ---------------------------------------------------------------- Equations of the profile plane
+\ReaderSymbol{par:profile-plane}{a}
+  {First plane coordinate}
+  {Scalar}
+  {The first coordinate of $\F_{11}^4$ in the equations of the profile plane.}
+  {}
+  {thm:six-profile-reconstruction}
+\ReaderSymbol{par:profile-plane}{b}
+  {Second plane coordinate}
+  {Scalar}
+  {The second coordinate of $\F_{11}^4$ in the equations of the profile plane.}
+  {}
+  {thm:six-profile-reconstruction}
+\ReaderSymbol{par:profile-plane}{c}
+  {Third plane coordinate}
+  {Scalar}
+  {The third coordinate of $\F_{11}^4$ in the equations of the profile plane.}
+  {}
+  {thm:six-profile-reconstruction}
+\ReaderSymbol{par:profile-plane}{d}
+  {Fourth plane coordinate}
+  {Scalar}
+  {The fourth coordinate of $\F_{11}^4$ in the equations of the profile plane.}
+  {}
+  {thm:six-profile-reconstruction}
+% ---------------------------------------------------------------- 5 Conclusion
+\ReaderUse{sec:conclusion}{paper-start}{q}
+\ReaderUse{sec:conclusion}{paper-start}{B_3}
+\ReaderUse{sec:conclusion}{paper-start}{H_3}
+\ReaderUse{sec:conclusion}{paper-start}{\F}
+\ReaderUse{sec:conclusion}{sec:matching-products}{Q}
+\ReaderUse{sec:conclusion}{sec:balanced-completeness}{\mathcal H}
+% ---------------------------------------------------------------- Series coda
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{A_5}
+  {Icosahedral group}
+  {Group}
+  {The alternating group of degree five acting on the six points of the projective line over the field with five elements, the common carrier of the series.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\mathbb{P}^1}
+  {Projective line}
+  {Curve}
+  {The projective line whose six points $\mathbb{P}^1(\F_5)$ are the carrier shared by the six papers.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\F_5}
+  {Field with five elements}
+  {Field}
+  {The field whose projective line carries the action of $A_5$.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\F_8}
+  {Field with eight elements}
+  {Field}
+  {The field of the Frobenius-orbit marking of Paper IV.}
+  {Only its sign torsor is compared with this paper.}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{X_0}
+  {Modular curve}
+  {Curve}
+  {The modular curve $X_0(3)$ of level three whose coordinate $z$ parametrizes the pencil of $A_5$-invariant cubic threefolds.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{z}
+  {Modular coordinate}
+  {Parameter}
+  {The coordinate on $X_0(3)$ naming the member of the pencil that each paper meets.}
+  {The conference cubic is $z=0$ and the chordal pair is $z=5$.}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderUse{clebsch-rigidity-from-sparse-shadows}{paper-start}{H_3}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{A_4}
+  {Alternating group on four letters}
+  {Group}
+  {The tetrahedral group that occurs, with the group $A_5$, in the $H_3$ refinements of the appendices.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+\ReaderSymbol{clebsch-rigidity-from-sparse-shadows}{\F_{11}}
+  {Field with eleven elements}
+  {Field}
+  {The field over which Paper V assigns this paper’s cubic moment to a chordal cubic, which is the reduction of a Klein cubic in the pencil.}
+  {}
+  {clebsch-rigidity-from-sparse-shadows}
+% ---------------------------------------------------------------- G Verification architecture
+\ReaderUse{sec:verification}{paper-start}{q}
+\ReaderUse{sec:verification}{paper-start}{B_3}
+\ReaderUse{sec:verification}{paper-start}{H_3}
+\ReaderUse{sec:verification}{paper-start}{\F}
+\ReaderUse{sec:verification}{sec:introduction}{A_3}
+\ReaderUse{sec:verification}{sec:rank-three}{S_4}
+\ReaderUse{sec:verification}{sec:rank-three}{A_5}
+\ReaderSymbol{sec:verification}{A_4}
+  {Alternating group on four letters}
+  {Group}
+  {The tetrahedral group among the classical subgroup names that are cited inputs and are not inferred from an order.}
+  {}
+  {sec:verification}
+% ---------------------------------------------------------------- C Modular depth and the projective-cover bridge
+\ReaderUse{sec:modular-depth}{paper-start}{H_3}
+\ReaderUse{sec:modular-depth}{paper-start}{\F}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{G}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{H}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{K}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{X}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{M}
+\ReaderUse{sec:modular-depth}{sec:six-profiles}{D}
+\ReaderUse{sec:modular-depth}{sec:balanced-completeness}{g}
+\ReaderUse{sec:modular-depth}{sec:balanced-completeness}{c_8}
+\ReaderUse{sec:modular-depth}{sec:balanced-completeness}{E_{c_8}}
+\ReaderUse{sec:modular-depth}{sec:rank-three}{A_5}
+\ReaderSymbol{sec:modular-depth}{k}
+  {Ground field}
+  {Field}
+  {The field $\F_{11}$ over which the modules of this appendix are defined.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{k}{k^4}
+\ReaderSymbol{sec:modular-depth}{L}
+  {Simple group}
+  {Group}
+  {The group $G^+=\operatorname{PSL}_2(11)$, whose modules are studied.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{V}
+  {Sheet permutation module}
+  {Module}
+  {The permutation module $k[X_+]\simeq\operatorname{Ind}_H^L\mathbf 1$ on one eleven-point sheet, which is the projective cover $P(\mathbf1)$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{V}{V^K}
+\ReaderSymbol{sec:modular-depth}{\mathbf 1}
+  {Trivial module}
+  {Module}
+  {The trivial module, and the constant vector $e_1+e_4+e_6$ of $V^K$ spanning the socle of $P(\mathbf1)$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{\mathbf 1}{\mathbf1,P(\mathbf1),P(\mathbf1)^K,k\mathbf1}
+\ReaderSymbol{sec:modular-depth}{e_1}
+  {Orbit indicator}
+  {Vector}
+  {The indicator function of a $K$-orbit on the sheet $X_+$, with $e_1,e_4,e_6$ of the orbits of sizes $1,4,6$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{e_1}{e_4,e_6,e_i,ke_1,ke_4,ke_6}
+\ReaderSymbol{sec:modular-depth}{u_1}
+  {Profile of an orbit}
+  {Vector}
+  {The profile of the orbit of size $1$, equal to $v_1$, with $u_4=v_2$ and $u_6=v_3$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{u_1}{u_4,u_6,u_i}
+\ReaderSymbol{sec:modular-depth}{v_1}
+  {Singleton profile}
+  {Vector}
+  {The profile $v_1$ of the one-element orbit.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{v_1}{v_2,v_3}
+\ReaderSymbol{sec:modular-depth}{\mathcal D}
+  {Linearized profile map}
+  {Map}
+  {The map $V^K\to k^4$ sending $e_i$ to $iu_i$, which kills the constant vector $\mathbf1$.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{E}
+  {All-ones operator}
+  {Operator}
+  {The endomorphism of $V$ with all entries one, which satisfies $E^2=11E=0$ and makes $\operatorname{End}_L(V)$ local.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{\Phi}
+  {Map on the augmentation module}
+  {Map}
+  {The map sending $\sum a_M[M]$ to $\sum a_M\pi_8(x_M)$ on the kernel of augmentation.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{\pi_8}
+  {Top-harmonic projection}
+  {Map}
+  {The projection of the quotient forms to the top harmonic module $M_8$.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{a_M}
+  {Coefficient}
+  {Scalar}
+  {The coefficient of the basis vector $[M]$ in an element of the permutation module.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{x_M}
+  {Quotient point}
+  {Vector}
+  {The quotient $\Phi_{M_T}(M)$ of the matching $M$, with $x_{gM}$ its translate.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{x_M}{x_{gM}}
+\ReaderSymbol{sec:modular-depth}{M_8}
+  {Top harmonic module}
+  {Module}
+  {The nine-dimensional irreducible module that is the target of the bridge from $\operatorname{rad}P(\mathbf1)/\operatorname{soc}P(\mathbf1)$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{M_8}{M_0}
+\ReaderSymbol{sec:modular-depth}{\Theta}
+  {Homogeneous bridge}
+  {Map}
+  {The map sending $\sum a_M[M]$ to $(\sum a_M\pi_8(x_M),\sum a_M)$, which is a $G^+$-isomorphism after dividing by the socle.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{\widetilde E_c}
+  {Homogenization of the full quotient}
+  {Module}
+  {The homogenization of the affine quotient with translation space $M_8\oplus M_0$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{\widetilde E_c}{E_c}
+\ReaderSymbol{sec:modular-depth}{J}
+  {Exchanging projectivity}
+  {Group element}
+  {The projectivity of nonsquare determinant with $D(JM)=-D(M)$, which exchanges the two sheets.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{J}{JM}
+\ReaderSymbol{sec:modular-depth}{\chi}
+  {Square-class character}
+  {Character}
+  {The character of $G$ with $M_0=\chi$, trivial on $G^+$.}
+  {}
+  {sec:modular-depth}
+\ReaderSymbol{sec:modular-depth}{\downarrow}
+  {Restriction}
+  {Operation}
+  {The restriction of a $G$-module to its subgroup $G^+$, written $M_8\!\downarrow_{G^+}$.}
+  {}
+  {sec:modular-depth}
+\ReaderAlias{sec:modular-depth}{\downarrow}{\downarrow_{G^+}}
+\ReaderSymbol{sec:modular-depth}{i}
+  {Orbit index}
+  {Integer}
+  {The size $1,4,6$ of the $K$-orbit indexing $e_i$ and $u_i$.}
+  {}
+  {sec:modular-depth}
+% ---------------------------------------------------------------- D Arithmetic splitting of the marker algebra
+\ReaderUse{sec:arithmetic-splitting}{paper-start}{q}
+\ReaderUse{sec:arithmetic-splitting}{paper-start}{B_3}
+\ReaderUse{sec:arithmetic-splitting}{paper-start}{H_3}
+\ReaderUse{sec:arithmetic-splitting}{paper-start}{\F}
+\ReaderAlias{sec:arithmetic-splitting}{\F}{\F_q}
+\ReaderUse{sec:arithmetic-splitting}{sec:introduction}{A_3}
+\ReaderUse{sec:arithmetic-splitting}{sec:rank-three}{S_4}
+\ReaderUse{sec:arithmetic-splitting}{sec:rank-three}{A_5}
+\ReaderUse{sec:arithmetic-splitting}{sec:rank-three}{T}
+\ReaderUse{sec:arithmetic-splitting}{sec:rank-three}{\infty}
+\ReaderUse{sec:arithmetic-splitting}{sec:six-profiles}{K}
+\ReaderUse{sec:arithmetic-splitting}{sec:six-profiles}{A_4}
+\ReaderUse{sec:arithmetic-splitting}{sec:six-profiles}{M}
+\ReaderUse{sec:arithmetic-splitting}{sec:rank-three}{M_T}
+\ReaderSymbol{sec:arithmetic-splitting}{\Omega_{B_3}}
+  {Octahedral orbit}
+  {Orbit}
+  {The orbit of $B_3$, which contains the displayed matchings $M_{B,\pm}$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{\Omega_{B_3}}{\Omega_{H_3}}
+\ReaderSymbol{sec:arithmetic-splitting}{M_{A_3}}
+  {Tetrahedral base matching}
+  {Set}
+  {The base matching of type $A_3$, used twice for the conjugate pair of $A_3$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{M_{B,-}}
+  {Conjugate octahedral matching}
+  {Set}
+  {A matching of the $B_3$ orbit that $\sigma_T$ assigns to a root of $t^2-2$; $M_{B,+}$ is the other.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{M_{B,-}}{M_{B,+}}
+\ReaderSymbol{sec:arithmetic-splitting}{M_{H,-}}
+  {Conjugate icosahedral matching}
+  {Set}
+  {A matching of the $H_3$ orbit that $\sigma_T$ assigns to the second root of $t^2-t-1$, besides $M_{H_3}$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{f_T}
+  {Marker polynomial}
+  {Polynomial}
+  {The quadratic $t^2-2$ for $A_3$ and $B_3$ and $t^2-t-1$ for $H_3$, defining the marker algebra $\F_q[t]/(f_T)$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{f_T}{f_{A_3},f_{B_3},f_{H_3},\bar f_T}
+\ReaderSymbol{sec:arithmetic-splitting}{t}
+  {Marker indeterminate}
+  {Variable}
+  {The variable of the quadratic marker algebra $\F_q[t]/(f_T)$, whose roots are specialized to matchings.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{t}{t^2}
+\ReaderSymbol{sec:arithmetic-splitting}{\sigma_T}
+  {Root specialization}
+  {Map}
+  {The map sending a root of $f_T$ in a closure $\bar k$ to a matching of the orbit, as in the displayed table.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{k}
+  {Working field}
+  {Field}
+  {The working field, with $\bar k$ an algebraic closure of it.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{k}{\bar k}
+\ReaderSymbol{sec:arithmetic-splitting}{u}
+  {Square root of two}
+  {Scalar}
+  {An element of $\F_{25}$ with $u^2=2$, which the nontrivial automorphism sends to $-u$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{u}{u^2}
+\ReaderSymbol{sec:arithmetic-splitting}{x}
+  {Point of the line}
+  {Point}
+  {The variable of the projectivities $x\mapsto-x$ and $x\mapsto(x-1)/(x+1)$ that exchange the two root values.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{H_+}
+  {Singleton stabilizer}
+  {Group}
+  {The stabilizer of the singleton matching in a rational sheet, isomorphic to $A_5$; $H_-$ is the one of the other sheet.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{H_+}{H_-}
+\ReaderSymbol{sec:arithmetic-splitting}{J}
+  {Projectivity of nonsquare determinant}
+  {Group element}
+  {The projectivity that exchanges $H_+$ and $H_-$ and the two sheets.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderAlias{sec:arithmetic-splitting}{J}{JM}
+\ReaderSymbol{sec:arithmetic-splitting}{N_G}
+  {Normalizer}
+  {Group}
+  {The normalizer in $G$ of $K$, a rational $S_4$ whose determinant-square kernel is $K$.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{\F_{25}}
+  {Field with twenty-five elements}
+  {Field}
+  {The quadratic extension of $\F_5$ in which the roots of $t^2-2$ form one Frobenius orbit.}
+  {}
+  {sec:arithmetic-splitting}
+\ReaderSymbol{sec:arithmetic-splitting}{\F_5}
+  {Field with five elements}
+  {Field}
+  {The field over which the $A_3$ marker datum is fused.}
+  {}
+  {sec:arithmetic-splitting}
+% ---------------------------------------------------------------- E Cubic structure of the profile plane
+\ReaderUse{app:profile-cubic}{paper-start}{H_3}
+\ReaderUse{app:profile-cubic}{paper-start}{\F}
+\ReaderUse{app:profile-cubic}{sec:balanced}{G^+}
+\ReaderSymbol{app:profile-cubic}{i}
+  {Ray index}
+  {Integer}
+  {The index $1,2,3$ of the rays $u_i$ and weights $n_i$.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{k}
+  {Field}
+  {Field}
+  {A field of characteristic different from $2$ and $3$, or $\F_{11}$ in the application.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{u_1}
+  {Profile direction}
+  {Vector}
+  {A vector of the profile plane, with $u_1,u_2$ a basis and $u_3=-(n_1u_1+n_2u_2)/n_3$.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{u_1}{u_2,u_3,u_i}
+\ReaderSymbol{app:profile-cubic}{n_1}
+  {Weight of a ray}
+  {Scalar}
+  {A nonzero scalar weight of the ray $u_1$, with $n_1u_1+n_2u_2+n_3u_3=0$.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{n_1}{n_2,n_3,n_i}
+\ReaderSymbol{app:profile-cubic}{\xi}
+  {Signed antipodal measure}
+  {Measure}
+  {The measure $\sum_in_i(\delta_{u_i}-\delta_{-u_i})$ whose moments of degrees one and two vanish.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{\delta}
+  {Point mass}
+  {Measure}
+  {The point mass $\delta_u$ at a vector $u$ and $\delta_{-u}$ at its negative.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{\delta}{\delta_{u_i},\delta_{-u_i},\delta_{v_1},\delta_{v_2},\delta_{v_3},\delta_{-v_1},\delta_{-v_2},\delta_{-v_3}}
+\ReaderSymbol{app:profile-cubic}{M_3}
+  {Moment of a measure}
+  {Tensor}
+  {The $j$-th moment $M_j(\xi)=\sum_in_i(1-(-1)^j)u_i^{\odot j}$, whose cubic part is the half-cubic.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{M_3}{M_j}
+\ReaderSymbol{app:profile-cubic}{\odot}
+  {Symmetric product}
+  {Operation}
+  {The product in the symmetric power of the profile plane.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{\eta}
+  {Profile measure}
+  {Measure}
+  {The signed measure $\delta_{v_1}+4\delta_{v_2}+6\delta_{v_3}-\delta_{-v_1}-4\delta_{-v_2}-6\delta_{-v_3}$ of the incidence-normalized profiles.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{v_1}
+  {Profile}
+  {Vector}
+  {The incidence-normalized profile $v_i$ of the orbit of size $1,4,6$.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{v_1}{v_2,v_3,v_i}
+\ReaderSymbol{app:profile-cubic}{f}
+  {Profile-plane cubic}
+  {Polynomial}
+  {The projective cubic $f(x,y)$ in the basis $e_1=v_2$, $e_2=v_3$ of the profile plane.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{x}
+  {First plane coordinate}
+  {Variable}
+  {The coordinate of $e_1$ in the profile plane.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{x}{x^2,x^3}
+\ReaderSymbol{app:profile-cubic}{y}
+  {Second plane coordinate}
+  {Variable}
+  {The coordinate of $e_2$ in the profile plane.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{y}{y^2,y^3}
+\ReaderSymbol{app:profile-cubic}{e_1}
+  {Basis of the profile plane}
+  {Vector}
+  {The basis vector $e_1=v_2$ of the profile plane, with $e_2=v_3$.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{e_1}{e_2}
+\ReaderSymbol{app:profile-cubic}{L}
+  {Doubled line}
+  {Linear form}
+  {A linear form in the factorization $L^2R$ of a binary cubic, whose square is recovered by the Hessian.}
+  {}
+  {app:profile-cubic}
+\ReaderAlias{app:profile-cubic}{L}{L^2}
+\ReaderSymbol{app:profile-cubic}{R}
+  {Residual line}
+  {Linear form}
+  {The linear form $R$ distinct from $L$ in the cubic $L^2R$.}
+  {}
+  {app:profile-cubic}
+\ReaderSymbol{app:profile-cubic}{j}
+  {Moment degree}
+  {Integer}
+  {The degree of the moment $M_j(\eta)$.}
+  {}
+  {app:profile-cubic}
+% ---------------------------------------------------------------- F The relative-cubic Tate plane
+\ReaderUse{app:tate-plane}{paper-start}{H_3}
+\ReaderSymbol{app:tate-plane}{G}
+  {Projective general linear group}
+  {Group}
+  {The group $\operatorname{PGL}_2(11)$ acting on $W$.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{W}
+  {Quotient space}
+  {Vector space}
+  {The ten-dimensional quotient space $W_{H_3}$ of the rank theorem.}
+  {}
+  {app:tate-plane}
+\ReaderAlias{app:tate-plane}{W}{W_{H_3}}
+\ReaderSymbol{app:tate-plane}{\chi}
+  {Determinant character}
+  {Character}
+  {The determinant character of $G$, by which the relative cubics are twisted.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{M}
+  {Twisted cubic space}
+  {Vector space}
+  {The space $\operatorname{Sym}^3(W)\otimes\chi$.}
+  {}
+  {app:tate-plane}
+\ReaderAlias{app:tate-plane}{M}{M^G}
+\ReaderSymbol{app:tate-plane}{R}
+  {Invariant space}
+  {Vector space}
+  {The space $M^G$ of invariants, of dimension three, which contains the signed cubic.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{M_G}
+  {Coinvariant space}
+  {Vector space}
+  {The space of coinvariants of $M$, of dimension three.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{\pi}
+  {Canonical projection}
+  {Map}
+  {The projection $R\to M_G$, of rank two.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{N}
+  {Group norm}
+  {Map}
+  {The norm map $M_G\to R$, of rank one, with $N\pi=0$.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{\ell}
+  {Rank-one covector}
+  {Covector}
+  {The covector with $\ell^2$ the unique rank-one member of the invariant symmetric-form pencil.}
+  {}
+  {app:tate-plane}
+\ReaderAlias{app:tate-plane}{\ell}{\ell^2}
+\ReaderSymbol{app:tate-plane}{\iota_\ell}
+  {Contraction}
+  {Map}
+  {The map $R\to(\operatorname{Sym}^2W)^G$ contracting a cubic by $\ell$.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{f}
+  {Twisted cubic}
+  {Polynomial}
+  {An element of $\operatorname{Sym}^3W$ with $gf=\chi(g)f$.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{g}
+  {Group element}
+  {Group element}
+  {An element of $G$ acting on $\operatorname{Sym}^3W$.}
+  {}
+  {app:tate-plane}
+\ReaderAlias{app:tate-plane}{g}{gf}
+\ReaderSymbol{app:tate-plane}{s}
+  {Constant vector}
+  {Vector}
+  {The vector $(1,1,1)^t$, so that $B=s(1,4,6)$ and $Bs=11s$.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{B}
+  {Transfer matrix}
+  {Matrix}
+  {The matrix $s(1,4,6)$ with $B^2=11B$, which divided transfer uses.}
+  {}
+  {app:tate-plane}
+\ReaderAlias{app:tate-plane}{B}{B^2,Bs}
+\ReaderSymbol{app:tate-plane}{K}
+  {Tetrahedral subgroup}
+  {Group}
+  {The group whose three orbits of sizes $1,4,6$ on $X_+$ label the cubic orbit classes.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{t}
+  {Transpose}
+  {Notation}
+  {The superscript in $(1,1,1)^t$ marking a column vector.}
+  {}
+  {app:tate-plane}
+\ReaderSymbol{app:tate-plane}{a}
+  {Balanced relation}
+  {Vector}
+  {An integral vector with $(1,4,6)a=0$, which divided transfer kills.}
+  {}
+  {app:tate-plane}
