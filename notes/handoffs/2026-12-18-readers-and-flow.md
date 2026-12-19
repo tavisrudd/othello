@@ -16,6 +16,7 @@ regenerate identity records, `.#verify`, commit, export, tag. It may have stoppe
   the mirror's log and newest tag, and `asg +show agent-a774be1a2426078e4` (bounded).
 - Inputs: pack `~/lean-backups/q11-0d964975ceef7ff0.lake-pack.tar.gz`, certificates at 0d96497, bridge at
   6f0b927, replay area `~/.cache/othello-lean-build/c1822-replay/`. Method: `notes/C1822/review.org`.
+- The edit is committed at c258d9937, so the agent had reached step 3 of its brief (commit, then verify).
 - The PDFs from before the move are in `notes/C1860/tools/` for comparison. Delete them when closing the card.
 
 ## Next, in order
@@ -40,9 +41,9 @@ regenerate identity records, `.#verify`, commit, export, tag. It may have stoppe
 
 ## For Tavis to push (check each with `git rev-list --count origin/main..HEAD`)
 
-- `structural-balance-almost-every-start` v0.1.2, then a release.
+- `structural-balance-almost-every-start`: main is pushed. Check the v0.1.2 tag and release.
 - `conference-noise-metastability` v0.17.7, then a release.
-- `math-papers-summary`: one commit waits. Better after step 4, so the site matches the papers.
+- `math-papers-summary`: nothing waits now. Step 4 adds a commit.
 - `clebsch-rigidity` after C1860.
 - C1857: the note to the conjecture's authors, `notes/C1857/letter.org`, once the site is live.
 
