@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1870
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-18: get Sonnet to work on the rest of the clebsch series in the reader with complete symbol mapping
@@ -10,6 +10,11 @@
 :SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :ID: org:01a28c3b-9053-756a-97cc-3be5270b29f6
 :ADDED: [2026-12-18 Fri 19:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 20:49]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 #+title: C1870 — Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
 #+date: 2026-12-18
