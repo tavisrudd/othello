@@ -1,0 +1,838 @@
+#+title: C1850 • Extra juice, Tao pass and connections for the structural balance theorem
+#+date: 2026-12-18
+
+Model: claude-fable-5-2 (Fable 5.2), as stated by this sub-agent's own system prompt. The
+run ID is not visible from inside the run; the dispatching session must attach it.
+Inputs read in full: [[file:draft/main.tex][draft/main.tex]], [[file:../C1848/report.org][C1848 report]], [[file:../C1848/referee.org][C1848 referee]], [[file:../C1848/literature.org][C1848 literature]],
+[[file:basins.org][basins.org]] (coordinator's note, reviewed in section 5). The draft was not edited.
+Nothing is committed. No card state was changed.
+
+Labels: PROVED (argument given here, not refereed), NUMERIC (script named), KNOWN
+(source and read depth given), CONJECTURE, OUTLINE (argument sketched, steps missing).
+"New" always means: not found in the sources listed in section 8, at the depth
+stated there. Google Scholar and MathSciNet were not searched.
+
+Notation: V is the space of symmetric n×n matrices with zero diagonal ("hollow"),
+N = n(n−1)/2 its dimension, off deletes the diagonal, the flow is X' = off(X²), its
+direction Z = X/|X| obeys Z' = off(Z²) − λZ with λ = tr Z³, and
+Z_s = (ssᵀ − I)/√(n(n−1)) are the balanced states. c = 1/√(n(n−1)).
+
+* 0. The short list
+Ranked by value to the note and to follow-up work. Details in the numbered sections.
+1. *Convexity is the real hypothesis.* PROVED (2.1). For any strictly convex analytic
+   φ, the flow of tr F(Z), F' = φ, on the hollow unit sphere has the same
+   equilibria, the same table of unstable, neutral and stable directions, and
+   reaches balance from almost every start. φ(t) = t² is the note's theorem.
+   φ(t) = t^{2m} is "influence along walks of length 2m". φ(t) = 1/(1−t) is Hebbian
+   learning in a linear recurrent network (4.1). At φ(t) = t³ it fails: the
+   anti-balanced states are sinks too.
+2. *Four individuals are exactly solvable.* PROVED (1.2). The flow splits into two
+   independent copies of the triad. Which balanced state is reached is decided
+   by which triad diverges first, an explicit comparison of two elliptic
+   integrals. This answers the question the draft poses in its last paragraph.
+3. *The basins meet along single defections.* PROVED (1.4), with one step in outline.
+   For n ≥ 5 the only equilibria with exactly one unstable direction are "a
+   balanced faction structure on n−1 people plus one bystander". They are also
+   the highest unbalanced equilibria at every n ≥ 4. Above the next critical level
+   the basins are joined exactly when their factions differ by one person
+   changing sides: the n-cube with antipodes identified. The exceptional set has
+   codimension exactly one. A formula for the signature of every disconnected
+   equilibrium comes with it. (n = 4 has extra walls, see 1.4.)
+4. *An exact invariant family.* PROVED (1.1). x_ij = y_i y_j is invariant, with
+   u_i = y_i² obeying u_i' = u_i(Σu − 2u_i). It is solved by one quadrature, gives
+   the blow-up time as a hyperelliptic integral, and is the slow manifold of
+   every balanced state. Consequence: the direction converges like
+   (T−t)^{2/(n−2)}, and for n ≥ 5 differences of tie strengths grow without bound
+   even though their ratios tend to one.
+5. *Pairwise ties are special.* PROVED for the counterexamples, NUMERIC for the
+   pattern (2.3, 1.6). On an incomplete network, and for three-body ties, the
+   flow localises: one sub-clique balances and diverges while the rest is left
+   behind, possibly still unbalanced. The bystander states of item 3 are
+   saddles only because a bystander's ties enter the potential quadratically.
+6. *Best natural link:* Hebbian plasticity without self-connections (4.1).
+7. *Basins:* the coordinator's four statements are correct. √(2/n) is the true
+   inscribed radius numerically, with a proof on the slow family and a stated
+   inequality left to prove (5).
+
+* 1. Extra juice
+** 1.1 The rank-one family, blow-up time and rates
+PROVED.
+- /Invariant family./ If x_ij(0) = y_i y_j for i ≠ j, then x_ij(t) = y_i(t) y_j(t) with
+    y_i' = y_i (S/2 − y_i²),   S = Σ_k y_k².
+  Check: off(X²)_ij = y_i y_j (S − y_i² − y_j²). Signs of y never change.
+- /Lotka–Volterra form./ u_i = y_i² obeys u_i' = u_i(S − 2u_i) = u_i(Σ_{j≠i} u_j − u_i). The
+  shares p_i = u_i/S obey p_i' = −2S p_i (p_i − Σ_j p_j²), the replicator equation with
+  payoff matrix −I on a changed clock. Every share tends to 1/n.
+- /Quadrature./ 1/u_i − 1/u_j is a common function of time times its initial value, so
+  the ratios (1/u_i − 1/u_j)/(1/u_k − 1/u_l) are n−2 independent constants of motion.
+  With g(t) defined by t = ∫_0^g ds / Π_k (1 + 2s u_k(0))^{1/2},
+    x_ij(t) = x_ij(0) Π_{k≠i,j} (1 + 2 g(t) u_k(0))^{1/2},
+    T = ∫_0^∞ ds / Π_k (1 + 2s u_k(0))^{1/2}.
+  Elliptic for n = 3, 4, hyperelliptic beyond. For equal u_k = u this is 1/((n−2)u).
+- /It is the slow manifold./ Its tangent space at Z_s is the span of Z_s and the
+  n−1 slow directions H_ij = s_i s_j(a_i + a_j) of Theorem 2(b) of the draft. The
+  family contains every balanced state and every "balanced block plus isolated
+  nodes" equilibrium (put y_i = 0).
+- /Rates in real time./ On the balanced ray x_ij = s_i s_j/((n−2)(T−t)). Since
+  |X| ~ 1/(λ*(T−t)) with λ* = (n−2)c, a mode with rate −μ in sphere time decays like
+  (T−t)^{μ/λ*}. The two rates of the draft give
+    slow modes (T−t)^{2/(n−2)},   fast modes (T−t)^{n/(n−2)}.
+  So |x_ij|/|x_kl| − 1 = O((T−t)^{2/(n−2)}), slowly for large n. Absolute differences
+  |x_ij| − |x_kl| scale like (T−t)^{−(n−4)/(n−2)}: they vanish for n = 3, tend to
+  nonzero constants for n = 4, and diverge for n ≥ 5.
+- /Lower bound on T./ r' = λr² and λ ≤ λ* give T ≥ √(n(n−1))/((n−2)|X(0)|), with
+  equality only on a balanced ray. There is no upper bound: T is unbounded near
+  the exceptional set and near the anti-balanced sources. T(aX) = T(X)/a.
+NUMERIC, =checks/conn_exact.py= B and E: closed form against integration to 1e−13 for
+n = 3, 4, 5, 8; fitted exponents −2.0001, −0.9999, −0.6665, −0.4998, −0.3331 against
+−2/(n−2) for n = 3, 4, 5, 6, 8.
+Prior work: the family lies inside the set covered by Theorem 5.2 of
+Cisneros-Velarde et al. (one positive eigenvalue), which proves convergence there
+without a formula. The reduction and the quadrature were not found in that paper
+(keyword search of the cached text for "rank", "Lotka": no hit) or in the 2026
+review (same search). New to that extent.
+
+** 1.2 Four individuals: two independent triads
+PROVED. Pair the six ties by opposite edges: a = x12, a' = x34, b = x13, b' = x24, c = x14,
+c' = x23. Put p = (a+a', b+b', c+c') and q = −(a−a', b−b', c−c'). Then
+  p1' = p2 p3, p2' = p3 p1, p3' = p1 p2,   and the same for q,
+with no coupling. Each is the triad of the draft's n = 3 paragraph.
+- Each triad diverges at its own time. With |p1| ≥ |p2| ≥ |p3|, A = p1² − p3², B = p2² − p3²
+  and σ = sign(p1 p2),
+    T(p) = ∫_{σ p3}^∞ dw / √((w² + A)(w² + B)).
+- /Rule./ If T(p) < T(q) the limit has a = a', b = b', c = c' with the signs of the two
+  strongest p's kept and the weakest set to their product: the group ends all
+  friendly or split two against two. If T(q) < T(p) the limit has a = −a', and so
+  on, with the same rule on q: one against three.
+- /Exceptional set./ The hypersurface T(p) = T(q), together with the triad
+  exceptional sets of whichever side is first. On T(p) = T(q) the limit is a
+  balanced triangle with a bystander.
+- /All equilibria on the sphere./ λ ≠ 0: p or q or both are balanced triads of
+  modulus |λ|. λ = 0: one coordinate of p and one of q, nine circles through twelve
+  points. Six of the circles are the rank-two constant-diagonal projections,
+  a graph with twelve vertices and twenty-four edges, which is the count of
+  Dykema and Strawn. The other three are pairs of disjoint ties of unequal
+  strength.
+NUMERIC, =conn_exact.py= A: the identity holds to 2e−15; the rule predicts the limit in
+400 of 400 Gaussian starts; even splits 206 of 400 against the exact 1/2.
+Why it happens: the Klein four-group of double transpositions acts on the six
+ties with characters that split them 3 + 3, and the cubic has no mixed term.
+Nothing similar was found at n = 5 (not searched systematically).
+Prior work: one web search (section 8, query 2) and the cached texts of
+Cisneros-Velarde et al., Marvel et al. and the review: no four-node solution found.
+The 2005 paper of Kułakowski et al. was not opened.
+
+** 1.3 Signature of every disconnected equilibrium
+PROVED. Let Z have nonzero blocks c = 1..m of sizes n_c with k_c positive eigenvalues
+and top eigenvalue α_c (all with α_c + β_c = λ), and z isolated nodes. Split a tangent H
+into within-block and cross parts. The second variation is a direct sum.
+- Within block c: as in the draft, positive on traceless A_c, negative on traceless
+  B_c, zero on the (k_c−1)(n_c−k_c−1) kernel. Only one global constraint tr(ZH) = 0
+  remains, so there are m−1 extra directions that move norm between blocks.
+  Their form is Σ w_c t_c² on a hyperplane with w_c of the sign of n_c − 2k_c, the sign
+  of λ. They are unstable if λ > 0, stable if λ < 0, neutral if λ = 0.
+- Cross part between blocks c, c': an arbitrary n_c × n_c' matrix M, with form
+  2(μ + ν − λ) on (μ-eigenvector)(ν-eigenvector)ᵀ. This is positive on (α, α'),
+  negative on (β, β'), and has the sign of α_c − α_c' on (α_c, β_c') and the opposite
+  sign on (β_c, α_c').
+- Block against isolated node: positive on the α-eigenvectors, negative on the β.
+- Two isolated nodes: one direction of sign −λ.
+Index = Σ_c [k_c(k_c+1)/2 − 1] + (m−1)[λ>0] + Σ_{c<c'} (k_c k_c' + mixed) + z Σ_c k_c + C(z,2)[λ<0],
+where "mixed" is k_c(n_c'−k_c') if α_c > α_c', (n_c−k_c)k_c' if α_c < α_c', and 0 if equal
+(those directions are then neutral).
+NUMERIC, =conn_exact.py= C: formula against the directly assembled Hessian for 23
+block patterns with n ≤ 10, λ of each sign, no mismatch.
+
+** 1.4 Passes, basin adjacency and the size of the exceptional set
+PROVED, using 1.1 and 1.3.
+1. /Index one./ By 1.3, for n ≥ 5 an equilibrium has exactly one unstable direction
+   iff it is one balanced block on n−1 nodes plus one isolated node. There are
+   n·2^{n−2} of them and they are nondegenerate. For n = 3 the same count gives the
+   six single ties. For n = 4 there is a second family: two disjoint ties of
+   equal strength (λ = 0, index 1, nullity 3; =conn_exact.py= C, pattern (2,1),(2,1)).
+   By 1.2 these degenerate points do carry walls: inside the winning triad the
+   boundary between "all friendly" and a two-against-two split ends there.
+2. /They are the highest unbalanced equilibria./ λ = (n−3)/√((n−1)(n−2)). Any equilibrium
+   with λ > 0 and blocks of unit levels ℓ_c has λ = (Σ ℓ_c^{−2})^{−1/2} ≤ min ℓ_c, and
+   ℓ(m, k) = (m−2k)/√(mk(m−k)) is largest at k = 1 and increases with m.
+3. /Their unstable rate/ is 1/√((n−1)(n−2)), about half the slow rate 2c of the sinks.
+4. /Which basins they join./ The pass lies in the rank-one family (y_i = 0 for the
+   bystander i), and its unstable direction is ∂/∂y_i. Since signs of y are
+   preserved, its two unstable branches end at Z_{(s,+)} and Z_{(s,−)}: the two
+   balanced states that differ only in the side taken by the bystander.
+5. /Adjacency./ Sublevel sets {λ > h} for h just below the pass level are, by Morse
+   theory at nondegenerate points, the 2^{n−1} sinks joined by n·2^{n−2} handles:
+   the n-cube with antipodes identified. For n ≥ 5 every wall of codimension one
+   between two basins is the stable manifold of one of these passes (given the
+   outline in item 6). For n = 4 basins at Hamming distance two also share walls.
+6. /Size of the exceptional set./ It is closed, null, and has topological dimension
+   exactly N − 2 inside the sphere of dimension N − 1: a closed set of codimension
+   two cannot separate the 2^{n−1} open basins. It is the union of the n·2^{n−2}
+   smooth pass walls and a remainder that lies in countably many C¹ pieces of
+   codimension ≥ 2 (centre-stable manifolds at equilibria of index ≥ 2, as in the
+   proof of the theorem of Lee et al.). OUTLINE for the last clause.
+Reading: the cheapest way from one faction structure to another, measured by the
+least value of λ along the way, is one person at a time going neutral and then
+changing sides. Each step costs the same.
+NUMERIC, =conn_exact.py= D: signature (1, 0, N−2) and the rate, n = 4, 5, 6, 9.
+Topology of the equilibrium sets (asked): for rank k the connected equilibria are
+the level set of the diagonal map on the Grassmannian at the barycentre of the
+hypersimplex (3.2). For n = 5, k = 2 it is the orientable surface of genus 25
+(KNOWN: Dykema and Strawn, cached, statement at lines 181–184 and 2933 of the
+text extraction), which is the 16-fold switching cover of the space of planar
+equilateral pentagons up to reflection. A Morse–Bott count on the sphere gives no
+constraint when N − 1 is odd (n = 4, 5), because Z ↦ −Z swaps index and coindex.
+n = 6 is the first case with content and was not attempted. LEAD only.
+
+** 1.5 Which balanced state is reached
+- n = 3: the two strongest ties keep their signs (draft).
+- n = 4: 1.2. PROVED.
+- Rank-one family: s = sign(y). PROVED.
+- Large n, Gaussian starts. NUMERIC, =conn_random.py= A and =conn_basin.py= C. Write
+  v1 for the leading eigenvector of X(0) and e(s) = sᵀX(0)s / n^{3/2}.
+  | n   | runs | same as sign(v1) | node overlap | e(flow) | e(sign v1) | T·λ1(X(0)) |
+  |-----+------+------------------+--------------+---------+------------+------------|
+  | 8   |  300 |            0.863 |        0.958 |   1.104 |      1.083 |      1.535 |
+  | 16  |  300 |            0.703 |        0.941 |   1.198 |      1.167 |      1.333 |
+  | 32  |  200 |            0.540 |        0.949 |   1.221 |      1.205 |      1.240 |
+  | 64  |  100 |            0.350 |        0.957 |   1.253 |      1.242 |      1.188 |
+  | 128 |   40 |            0.200 |        0.952 |   1.237 |      1.224 |      1.160 |
+  Reference values for n → ∞: sign(v1) gives 4/π = 1.273 and the optimum is about
+  1.526 (both recalled, not re-derived; the second is twice the Parisi constant).
+  1. The flow tracks eigenvector rounding, not the optimum. It differs from
+     sign(v1) on about 2.5% of nodes at every n tested, so the chance of the
+     identical split decays, while the node overlap stays near 0.95.
+  2. The nodes that differ have small |v1| (mean rank 0.13 to 0.17 from the bottom)
+     and only 46% of them are improving single flips. The flow is not doing
+     local search on the cut. Its cut value exceeds that of sign(v1) by 0.01 to
+     0.03, far below the gain of one-flip local search (to about 1.39–1.41).
+  3. A first-order correction explains much of the difference. The sign of the
+     leading eigenvector of X(0) − ½(diag(X(0)²) − mean)/λ1 gives the identical
+     split in 0.79 (n = 32) and 0.65 (n = 64) of runs, against 0.57 and 0.36 for
+     sign(v1). Factors 1, 1.5 and 2 in place of ½ do worse than no correction.
+  4. T·λ1(X(0)) decreases towards 1: the blow-up time approaches that of the model
+     with self-appraisals, 1/λ1.
+  CONJECTURE: for Gaussian starts the node overlap with sign(v1) tends to a
+  constant strictly between 0 and 1 (near 0.95), T·λ1 → 1, and e(flow) → a constant
+  slightly above 4/π. Heuristic: X' = X² − D(t) with D = diag(X²) nearly scalar,
+  n(1 + O(n^{−1/2})); its fluctuation acts as a diagonal perturbation of size
+  comparable with the edge spacing only for nodes with small |v1|.
+  Structure versus randomness: the structured part is the leading eigenvector,
+  the pseudo-random part is the diagonal fluctuation Σ_k x_ik² − mean. The clean
+  question is the joint law of (v1, diag(X²)) at the spectral edge.
+
+** 1.6 Incomplete networks
+Setting: a graph G, ties on non-edges fixed at zero, X' = P_G(X²). This is the
+gradient flow of the same cubic summed over the triangles of G, so every
+direction still converges (Łojasiewicz).
+- PROVED. The symmetry group grows from switchings to all Z/2-valued 1-cocycles of
+  the clique complex: x_ij ↦ c_ij x_ij with c_ij c_jk c_ki = 1 on every triangle. A state
+  with every triangle positive is a two-faction state iff the first Z/2
+  cohomology of the clique complex vanishes. Otherwise there are locally
+  balanced states that are not two-faction states, permuted by the cocycles.
+- PROVED: the theorem fails on the bowtie (two triangles sharing a node). The two
+  triangles are independent triads. The one with the smaller T diverges first,
+  and the other may still have a negative product then. NUMERIC, =conn_general.py=
+  D: this happens for 2074 of 20000 Gaussian starts. On the sphere the limit has
+  the second triangle at zero.
+- PROVED: on the diamond (two triangles sharing a tie a, other ties b, c and d, e)
+  the balanced equilibria form a circle a² = b² + d², b = c, d = e, so magnitudes
+  are not unique.
+- NUMERIC, 100 Gaussian starts each, residual ≤ 4e−6: K6 minus a tie, K6 and K8 minus a
+  perfect matching: full support, all triangles positive (one K8 run partial).
+  Wheel on 7 nodes, 4×4 flag triangulation of the torus, two samples of G(10, p):
+  always partial support. In all 900 runs every triangle with three live ties
+  was positive.
+- CONJECTURE: on every graph, at every sink of the sphere flow all live triangles
+  are positive. The mechanism of loss of support is 2.3.
+The torus was chosen because its clique complex has nontrivial cohomology, so
+there are four classes of locally balanced states. They were never reached:
+the flow localised first.
+Prior work: the review (cached, §4.2 opening as quoted by the search tool) says
+the gradient model is usually considered on the complete graph. A different
+model for non-complete graphs is Mei et al., arXiv:2012.10151 (abstract/metadata
+only, already in the C1848 audit). No statement about localisation was found.
+
+** 1.7 Hermitian and quaternionic ties
+OUTLINE (the C1848 referee checked the dimension count for the Hermitian case).
+The proof of the draft goes through over C and H: D commutes with Z, Lemma 3 is
+unchanged, the positive and negative parts are traceless Hermitian forms.
+| ties       | unstable    | neutral               | stable              | maxima                 |
+|------------+-------------+-----------------------+---------------------+------------------------|
+| real       | k(k+1)/2−1  | k(n−k) − (n−1)        | (n−k)(n−k+1)/2 − 1  | 2^{n−1} points         |
+| complex    | k² − 1      | 2k(n−k) − (n−1)       | (n−k)² − 1          | a torus T^{n−1}        |
+| quaternion | k(2k−1) − 1 | 4k(n−k) − (n−1)       | (n−k)(2(n−k)−1) − 1 | (S³)^{n−1}             |
+At k = 1 the neutral count equals the dimension of the set of maxima
+x_ij = g_i g_j^{−1}/√(n(n−1)), |g_i| = 1, so the potential is Morse–Bott there and almost
+every start converges to it. Exact correspondence: tr X³ is the sum over
+triangles of the real part of the holonomy x_ij x_jk x_ki. The maxima are the flat
+connections on the complete graph for the groups Z/2, U(1), SU(2). Balance is
+flatness. The equal-probability corollary becomes: the limit is invariant in
+law under the gauge torus, which is no information.
+
+** 1.8 Small asymmetry, noise, discrete time
+- PROVED. Linearise the asymmetric flow at a symmetric balanced state. Symmetric
+  and antisymmetric perturbations decouple. On antisymmetric K the linearisation
+  is K ↦ c(ρ1ᵀ − 1ρᵀ) − cnK with ρ = K1 (at s = 1). It has eigenvalue 0 on
+  K = a1ᵀ − 1aᵀ, multiplicity n−1, and −nc on row-sum-zero K, multiplicity
+  (n−1)(n−2)/2. The neutral directions are tangent to the manifold of
+  scale-symmetric balanced equilibria D Z_s D^{−1}, D positive diagonal, which the
+  source paper already has. So that manifold is normally attracting.
+- PROVED, as a corollary. The set of asymmetric starts whose direction converges
+  to a sign-balanced equilibrium is open in the space of all hollow matrices and
+  contains every symmetric start of the full-measure set of the theorem. (Reach a
+  small neighbourhood of Z_s in finite time, then use normal hyperbolicity.) This
+  says nothing about measure in the asymmetric space, so Conjecture 1(i) stays
+  open. It does say balance survives asymmetry that is small relative to the
+  distance of the start from the exceptional set.
+- NUMERIC, =conn_general.py= B: spectrum as stated for n = 4, 5, 7. At n = 6, with an
+  antisymmetric part of relative size 0.05, 0.2, 0.5, 1.0 the limit was sign-balanced
+  in 200, 200, 199, 192 of 200 runs.
+- Noise. Sinks and index-one passes are hyperbolic, so the picture of 1.4 is
+  stable under C¹-small perturbations of the sphere flow. Not developed further.
+- Discrete time. The hollow power iteration Z ← off(Z²)/|off(Z²)| has multipliers
+  (n−4)/(n−2) and −2/(n−2) at a balanced state, inside the unit disc for n ≥ 5.
+  NUMERIC, =conn_general.py= C: 200 of 200 starts reached a balanced state at each of
+  n = 3, 4, 5, 6, 8, 12, 20, including the marginal n = 3, 4. OUTLINE: for the shifted
+  iteration Z ← (off(Z²) + γZ)/|·| with γ large the potential increases, the map is
+  a diffeomorphism near the sphere, and the same two cited theorems apply; this
+  is gradient ascent with step 1/γ. Not written out.
+
+* 2. Tao pass
+** 2.1 The conceptual reason, and the right generality in the function
+PROVED. Let φ be real-analytic and strictly convex on an interval containing the
+spectrum of every Z on the hollow sphere of radius ρ, F' = φ, and f(Z) = tr F(Z).
+The gradient flow on that sphere is Z' = off(φ(Z)) − λZ, λ = tr(Zφ(Z))/ρ².
+1. /Equilibria./ φ(Z) − λZ = D is diagonal and commutes with Z, so it is scalar on
+   blocks. A strictly convex function minus a linear one has at most two zeros.
+   So each nonzero block has two eigenvalues, and the equilibria are the same
+   matrices as for φ(t) = t².
+2. /Second variation./ By the Daleckii–Krein formula it is
+   Σ (φ[μ_a, μ_b] − λ)|H_ab|² over eigen-blocks, with φ[·,·] the divided difference.
+   On a block λ = φ[α, β]. Strict convexity gives φ'(α) > φ[α, β] > φ'(β). So the form is
+   positive on A = PHP, zero on the mixed part, negative on B = QHQ: the same
+   three counts. For two blocks, φ[α, α'] > φ[α, β] because α' ≥ 0 > β.
+3. Hence the same theorem: almost every start converges to a balanced state.
+One sentence: /the second variation of a convex spectral function at a two-valued
+point is a positive multiple of the Peirce grading (+1, 0, −1), and deleting the
+diagonal removes exactly n−1 dimensions from the 0 part and nothing else./
+Cases.
+- φ(t) = t^{2m}: X' = off(X^{2m}), homogeneous, so the unnormalised flow diverges in
+  finite time along a balanced ray. "Friends of friends" may be replaced by any
+  even number of steps.
+- φ(t) = e^t, φ(t) = 1/(1−t) on ρ < 1: all walk lengths with positive weights (4.1).
+- Edge of the hypothesis: φ(t) = t³, potential tr X⁴/4. Not convex, three roots
+  possible, and the potential is even, so −Z_s is a sink whenever Z_s is.
+NUMERIC, =conn_general.py= A: signature table reproduced for t⁴, e^t, 1/(1−t) at ρ = 0.8
+and t², every (n, k) with 4 ≤ n ≤ 7; 60 of 60 random starts balanced for each;
+for t³ at n = 6, 104 of 200 starts ended balanced and 96 anti-balanced.
+Prior work: Dynnikov and Veselov treat tr X³ on traceless matrices (C1848 audit,
+partial). One web search for convex spectral functions on the hollow slice
+(section 8, query 9) found nothing. New to that extent, and it costs the note
+four lines.
+
+** 2.2 Is there a one-line proof of the saddle property?
+No, and the reason is informative.
+- The trace argument of the source's Lemma 5.4 gives it when λ < 0: the trace of
+  the linearisation on the tangent space is −λ(N + 1). PROVED (one line). It says
+  nothing for λ ≥ 0, which is where the unbalanced equilibria that matter are.
+- The natural explicit direction H = DZ + ZD (rescale nodes, Σd_i = 0) is hollow and
+  tangent, and gives q(H) ∝ (n−2k)(dᵀ(P∘P)d − (k/n)²|d|²). PROVED. The average of
+  P∘P on sum-zero vectors is k(k−1)/(n(n−1)) < (k/n)², so this direction does not
+  settle it.
+- The direction H = uvᵀ + vuᵀ with u, v in the range of P has q > 0 but a nonzero
+  diagonal 2u_i v_i. Removing it costs nothing in q only because the mixed part is
+  neutral, and that it can be removed is exactly the lemma of Dykema and Strawn.
+  The Gram operator of that lemma is 4((k/n)I − P∘P), the Laplacian of the graph
+  with weights P_ij². So the cost of the correction is governed by the spectral
+  gap of that graph. That gap is the quantitative content (2.4).
+
+** 2.3 Which slices, and the natural counterexample
+The slice matters through one mechanism. PROVED in each case named.
+- Deleting the diagonal works because a dead part re-enters the potential
+  quadratically: a bystander's ties to a balanced block appear in triangles two
+  at a time, so the block is a saddle (the direction uvᵀ + vuᵀ of the draft).
+- If dead variables enter only cubically or higher, "one part balanced, the rest
+  zero" is a sink, with rate −λ in every dead direction. Examples:
+  1. the bowtie and other sparse graphs (1.6);
+  2. three-body ties x_ijk with potential Σ over 4-sets of the product of the four
+     faces. A face outside a live 4-set meets it in tetrads with three dead
+     faces. NUMERIC, =conn_threebody.py=: at n = 5, 82 of 100 starts end with one live
+     tetrad and six dead faces, 18 fully balanced with equal moduli. At n = 6 all
+     100 end partial (one live tetrad, or the ten faces of one 5-set). All are
+     converged sinks with every live tetrad positive.
+- So the theorem is about pairwise ties on a complete graph. The right general
+  statement to aim at is: /a sub-configuration is unstable to recruitment iff the
+  recruit's variables enter some monomial with exactly two of them./ CONJECTURE as a
+  criterion; it is a correct necessary condition for the Hessian test.
+- For slices of the symmetric matrices in general (zero pattern G), the convex
+  argument of 2.1 needs D to be scalar on blocks, which uses that the complement
+  of the slice is the diagonal subalgebra. No other slice with that property is
+  known to me except the Hermitian and quaternionic ones.
+
+** 2.4 Quantitative version
+- PROVED (compactness). The unbalanced equilibria form a compact set and the top
+  eigenvalue of the linearisation is continuous and positive on it. So there is
+  μ_n > 0 with an unstable rate ≥ μ_n at every unbalanced equilibrium.
+- PROVED: μ_n ≤ 1/√((n−1)(n−2)), the rate at a bystander pass.
+- CONJECTURE: equality, and more precisely the sum of the unstable rates is least
+  at the bystander passes.
+- Consequence if true: for a random start the time τ (sphere time) to enter a fixed
+  neighbourhood of the balanced states has P(τ > t) ≈ C exp(−t/√((n−1)(n−2))), since
+  spending time t near a saddle needs every unstable coordinate below e^{−μ_i t}.
+  NUMERIC: see 2.5.
+- There is no uniform bound on the time to balance; the bound is in probability.
+
+** 2.5 Tail of the time to balance
+NUMERIC, =conn_random.py= B: see 9.3. At n = 4 the fitted rate is 0.425 against 0.408.
+
+* 3. Connections to other theory
+Each with the exact correspondence and a first test. Rejected items are in 3.9.
+** 3.1 Frames and the frame potential
+- Correspondence. A connected equilibrium with k positive eigenvalues is
+  Z = (α−β)P + βI with (n/k)P the Gram matrix of an equal-norm tight frame of n
+  vectors in R^k. KNOWN (Cisneros-Velarde et al. for the equilibria; Dykema and
+  Strawn for the manifold; both cited in the draft).
+- Benedetto and Fickus: among unit-norm frames the local minimisers of the frame
+  potential Σ|⟨f_i, f_j⟩|² are the tight ones. KNOWN, secondary only (search summary,
+  query 11; paper not opened). The exact relation: for each k their minimiser set
+  is our rank-k equilibrium set. Their theorem is "no spurious minima within
+  rank k". Ours orders the ranks by the cubic and says only k = 1 is a maximum.
+- In frame language tr Z³ is the sum of triple products ⟨f_i,f_j⟩⟨f_j,f_k⟩⟨f_k,f_i⟩ over
+  distinct triples (Bargmann invariants) at fixed off-diagonal frame potential.
+  No source for this cubic as a potential was found (C1848 audit, queries 8, 9).
+- The Gram operator 4((k/n)I − P∘P) of 2.2 is a graph Laplacian. First test: does
+  its spectral gap vanish exactly at the singular (orthodecomposable) frames?
+  That would tie the degenerate equilibria of the flow to the singular points of
+  the frame variety. Not tested.
+** 3.2 Grassmannians and moment maps
+- Correspondence. The diagonal P ↦ (P_11, …, P_nn) is the moment map of the diagonal
+  torus on the Grassmannian, with image the hypersimplex. Rank-k equilibria are
+  the fibre over its barycentre. In the Hermitian case, equilibria modulo the
+  gauge torus are the symplectic quotient at the barycentre, which by the
+  Gelfand–MacPherson correspondence is the space of n points in projective
+  (k−1)-space, and for k = 2 the space of equilateral n-gons in R³. Dimension check:
+  2k(n−k) − 2(n−1) = 2(n−3) at k = 2. KNOWN in frame theory: Needham and Shonkwiler,
+  arXiv:1804.05899 (abstract/metadata only via search, query 10) use this
+  structure. The polygon statement is recalled, not sourced.
+- Real case, k = 2: f ↦ f² (complex squares) sends tight frames to closed equilateral
+  planar n-gons; switching is the choice of square roots. For n = 5 this gives
+  genus 25 from the genus-4 pentagon space: 16·(2−8)/2 = −48 = 2 − 2·25. This is a
+  consistency check, not a proof: the genus-4 value is recalled, the genus-25
+  value is from Dykema and Strawn (cached), and freeness of the reflection was
+  not checked.
+- What the flow adds: a Morse-type function on the sphere whose critical sets are
+  all these level sets at once, with known indices. First test: the n = 6 count
+  of 1.4.
+** 3.3 Jordan algebras and idempotents
+- Correspondence. (V, H∘K = ½off(HK + KH)) is a commutative non-associative algebra
+  with an associative inner product. Equilibria with λ ≠ 0 are its idempotents
+  e = Z/λ; those with λ = 0 are square-zero elements (conference matrices are
+  examples). The linearisation is 2λ(L_e − ½). So the table of the draft is the
+  Peirce spectrum of every idempotent: the number of eigenvalues of L_e above,
+  at and below ½. The eigenvalue ½ has multiplicity (k−1)(n−k−1), the dimension of
+  the idempotent variety, as it must contain its tangent space. PROVED (restating).
+- The algebra is the compression of the Jordan algebra of symmetric matrices by
+  its diagonal. It is not Jordan: the Peirce values are not confined to 0, ½, 1.
+- KNOWN framework: Fox and Tkachev (arXiv:2611.41364, 2609.25353, abstract only, from
+  the C1848 audit). First test: is V a known example in that theory, and does
+  their general theory give the uniform gap of 2.4? Needs a full read.
+** 3.4 Tensor power iteration and orthogonal decomposition
+- Correspondence. The cubic is a symmetric 3-tensor on R^N, the triangle tensor of
+  the complete graph; equilibria are its Z-eigenvectors; the hollow power
+  iteration of 1.8 is the tensor power method; the shifted one is SS-HOPM
+  (recalled, not sourced).
+- Mismatch with the orthogonally decomposable case: there the robust
+  eigenvectors are the N components and basins are unequal. Here there are
+  2^{n−1} ≫ N robust eigenvectors, pairwise at angle arccos of ((n−2a)² − n)/(n(n−1))
+  for a switched nodes, and equal basins. The tensor is not orthogonally
+  decomposable for n ≥ 4, yet has no spurious maximiser. At n = 4 it is the sum of
+  two orthogonal copies of the triad tensor (1.2).
+- First test: the symmetric rank and the count of all eigenvectors against the
+  generic count; not done.
+** 3.5 Max-Cut, spin glasses, Burer–Monteiro
+- Exact relation: ⟨X, Z_s⟩ = c·sᵀXs, the cut objective. The flow does not ascend it.
+  The flow's choice has cut value near eigenvector rounding (1.5), so it is not
+  a competitive heuristic. NUMERIC.
+- Spin-glass form: with link variables x_ij the potential is the pure 3-body
+  interaction on the triangles of the complete graph, a Z/2 lattice gauge
+  action on the 2-skeleton of the simplex with spherical relaxation. KNOWN as a
+  static model: Arab Mohammadi et al., arXiv:2611.02117 (abstract only, C1848 audit).
+  What the theorem adds: the zero-temperature gradient dynamics of that
+  spherical model has no trap at any n, while its Ising version has jammed
+  states. That is the same contrast as in the draft's section 4.
+- Burer–Monteiro and synchronisation landscapes are quadratic in the
+  factor; the benign-landscape theorems there are about rank relaxation. Here
+  the variable is the link matrix itself and the objective is cubic. Shared
+  tool (strict saddles), no exact correspondence. Partial reject.
+** 3.6 Community detection and signed clustering
+- Correspondence with the model with self-appraisals: its outcome is sign(v1),
+  spectral bisection of X(0). The hollow flow is a nonlinear refinement that
+  agrees on about 95% of nodes for unstructured starts (1.5). First test done in
+  4.2 on the karate club.
+** 3.7 Replicator and Lotka–Volterra dynamics
+- Exact, but only on the rank-one family: 1.1. The full flow is not a replicator
+  system in any coordinates found.
+** 3.8 Conference matrices
+- KNOWN from C1848: conference matrices are equilibria with λ = 0, k = n/2.
+- New here (9.1): the 16 balanced states reachable from the six-node conference
+  saddle are the faces of the icosidodecahedron with opposite faces identified,
+  6 pentagons and 10 triangles. PROVED for the list, NUMERIC for the frequencies.
+** 3.9 Rejected
+| candidate                          | reason                                                                     |
+|------------------------------------+----------------------------------------------------------------------------|
+| matrix Riccati flows               | X' = X² − diag(X²) is Riccati with a state-dependent diagonal; not isospectral, no linearising substitution found; only the n = 4 splitting survives |
+| random matrix theory, as a theorem | only the heuristic of 1.5; no exact statement                              |
+| Burer–Monteiro                     | shares the strict-saddle tool only (3.5)                                   |
+| orthogonal tensor decomposition    | the tensor is not orthogonally decomposable (3.4)                          |
+| adaptive Kuramoto                  | ties are slaved to phases, see 4.5                                         |
+| ten-oscillator metastability       | already rejected in C1848                                                  |
+
+* 4. Natural phenomena
+** 4.1 Hebbian plasticity without self-connections (best link)
+- The models. (a) Linear recurrent rate network with white-noise drive ξ and
+  symmetric weights W: one synaptic step gives x = Wξ and ⟨x_i x_j⟩ = (W²)_ij (in
+  general (WWᵀ)_ij). The Hebb rule w_ij' ∝ ⟨x_i x_j⟩ with no autapses is then exactly
+  W' = off(W²), and off(WWᵀ) without symmetry. (b) With leaky dynamics
+  x' = −x + Wx + ξ and symmetric W the stationary covariance is ½(I − W)^{−1}, so slow
+  Hebbian learning is W' = ½ off((I − W)^{−1}): all walk lengths, φ(t) = 1/(1−t).
+  Derivation PROVED here (Lyapunov equation); it is the standard slow–fast
+  reduction. Source for the standard setting: Galtier and Wainrib, J. Math.
+  Neurosci. 2:13 (2012), NOT OPENED (the publisher returned a cookie redirect and
+  an HTML page; not worked around). Galtier, Faugeras and Bressloff,
+  arXiv:1102.0166: abstract only via search.
+- Also exact: the rule Ẋ = XXᵀ of Traag, Van Dooren and De Leenheer (cached,
+  arXiv:1207.6588, equation (6) read) is Hebb's rule for one-step linear response
+  with autapses kept. They do not make this identification in the passages read.
+- Match and mismatch. Exact for symmetric, signed, linear, noise-driven networks
+  with multiplicative normalisation of the total weight. Real synapses obey
+  Dale's law (sign fixed by the presynaptic cell), are not symmetric, and are
+  bounded in other ways. So this is a statement about the standard rate-model
+  idealisation, where signed symmetric weights are routine (Hopfield networks).
+- Prediction (from 2.1 with φ(t) = 1/(1−t), PROVED for the idealised model, ρ < 1):
+  1. from almost every initial weight matrix, Hebbian learning with fixed total
+     weight ends at W = ρ Z_s: two mutually inhibiting assemblies, or one, with all
+     |w_ij| equal. This is the Hopfield matrix of one stored pattern s;
+  2. each of the 2^{n−1} patterns is equally likely for sign-symmetric initial
+     weights; assembly sizes are binomial;
+  3. three or more assemblies are never stable under multiplicative
+     normalisation, but can be under hard bounds: the nine-unit, three-assembly
+     state of the draft's section 4. This parallels the known difference
+     between multiplicative and subtractive constraints in feedforward Hebbian
+     learning (Miller and MacKay 1994, recalled, not opened);
+  4. with autapses kept the limit is the leading eigenvector with unequal
+     weights; removing them equalises weights at rate (T−t)^{2/(n−2)}.
+- Test. Simulate a standard noisy rate network with Hebbian plasticity,
+  homeostatic scaling of Σw² and no autapses; check equal moduli, the binomial
+  law, and that replacing scaling by clipping produces three-assembly states at
+  n = 9. The mean-field part is done (=conn_general.py= A, φ = 1/(1−t): 60 of 60). An
+  experiment: cultured networks are not symmetric or signed at the synapse
+  level, so the realistic test is on functional (correlation) connectivity,
+  where the review reports balanced triads to be more stable (§2.2.5, read).
+
+** 4.2 Alliances and group fission
+- Models in use: discrete triad dynamics (Antal, Krapivsky, Redner; via the
+  review), the model with self-appraisals tested by Marvel et al. on the karate
+  club and on Second World War alliances (cached; the figure caption gives their
+  starting matrices), and the saturated model of the Kraków group.
+- Exact match: the hollow model is the same data model with x_ii removed.
+- Prediction that differs from Marvel et al.: (a) a faction split that differs
+  from sign(v1) on a few weakly attached individuals, those with small |v1|;
+  (b) equal final tie strengths; (c) no need for a positive leading eigenvalue,
+  so a split is predicted even from all-hostile starts.
+- Test done here: karate club (9.2). NUMERIC. Result: identical split to the model
+  with self-appraisals on the standard start (one member misplaced), worse on a
+  variant. The test does not favour the hollow model.
+- Dataset tests not done: the Axelrod–Bennett propensity matrix used by Marvel et
+  al. (not in a public package I could verify), Correlates of War alliances and
+  disputes (review §2.2.2). The decisive comparison is the misclassified nodes of
+  the two models on the same starting matrix.
+
+** 4.3 Animal and human social networks
+- Data exist: baboon co-location, rock hyrax, Sampson-type human data (review
+  §2.2.1, §2.2.5, read at the passages quoted in section 8). The models used there
+  are static balance indices, not this flow.
+- Prediction specific to this model: the route between two faction structures
+  is by single defections through neutrality (1.4), and the newcomer effect
+  reported for hyraxes ("new individuals create social instability", review
+  §2.2.5) is the bystander pass: adding a node with zero ties puts the group at an
+  index-one saddle, whose escape rate is 1/√((n−1)(n−2)) in units where a tie of
+  the balanced state is c. Testable as: time for a newcomer to be absorbed grows
+  linearly with group size at fixed total tie strength. Mismatch: real ties
+  are bounded and sparse; by 1.6 sparsity changes the outcome qualitatively.
+
+** 4.4 Opinion formation
+- Exact sub-model: on the rank-one family ties are products of opinions,
+  x_ij = y_i y_j, and y_i' = y_i(½Σ_k y_k² − y_i²). Opinions keep their sign and equalise
+  in strength: everyone ends equally extreme. PROVED (1.1).
+- Coupled sign–attribute models in the literature (review §4.6, not read) add
+  independent opinion dynamics; no exact match claimed.
+
+** 4.5 Oscillators with adaptive coupling
+- Model in use: θ_i' = ω + Σ_j κ_ij sin(θ_j − θ_i)-type, κ_ij' = −ε(sin(θ_i − θ_j + β) + κ_ij)
+  (arXiv:2602.11981, cached, equation (1) and the paragraph on block-structured
+  networks read). Antipodal two-cluster states have κ = signed two-block matrix,
+  which that paper itself calls structurally balanced.
+- Mismatch: κ relaxes to a function of the phases, a Gram-type matrix of rank
+  ≤ 2. There is no term coupling ties through third parties, so the equation is
+  not ours. What is shared is the Z/2 gauge symmetry θ_i ↦ θ_i + π, which gives the
+  same equal-probability law for which nodes land in which cluster. Reject as
+  a model match; keep the symmetry remark.
+- The true analogue is the Hermitian flow of 1.7, whose maxima are phase
+  assignments. No oscillator model with that tie dynamics was found.
+
+** 4.6 Gene regulation and ecology
+- Gene regulation: balance is measured on static signed networks (review §2.2.5,
+  read). No evolutionary or regulatory dynamics of the form W' = off(W²) was
+  found. Shares vocabulary only. Reject.
+- Ecology: community matrices are not symmetric and their signs are fixed by
+  the interaction type. The Lotka–Volterra system of 1.1 is internal to our
+  model, not an ecological claim. Reject.
+
+* 5. Basins (review of basins.org section 1, and the comparison asked for)
+** 5.1 Check of the four statements
+1. Equal shares 2^{1−n}: correct, needs the theorem.
+2. Isolated-node argument: correct, and it does not need the theorem. A start
+   with node 1 isolated is fixed by the switching D of node 1, hence so is its
+   limit, and D moves Z_s. The projection of Z_s has cosine √(1 − 2/n). The
+   intermediate expression in the note simplifies to that. The nearest point is
+   itself an equilibrium: the bystander pass of 1.4.
+3. Cap share ≤ ½ sin^{N−1}φ and the head fraction ≤ 2^{n−2}(2/n)^{(N−1)/2}: correct. The
+   asymptotic exp(−(n²/4) log(n/2)(1 + o(1))) is correct.
+4. Near-orthogonality: correct. Variance 1/N and the union bound give
+   √(4 log 2)/√n ≈ 1.665/√n, consistent with the true maximum about 1.526/√n.
+Corrections to report: none of substance. Two wordings. "Exactly solvable" holds
+for the volumes and, by 1.2, for n = 3, 4; for n ≥ 5 the basin shapes are not known.
+And the cited mean cosine 1.245/√n at n = 80 agrees with my e(flow) column.
+** 5.2 Is √(2/n) the true inscribed radius?
+- Upper bound sin φ ≤ √(2/n): PROVED (item 2).
+- NUMERIC, =conn_basin.py= A: on the whole cap ⟨Z, Z_s⟩ ≥ √(1 − 2/n) the overlap
+  ℓ = ⟨Z, Z_s⟩ is non-decreasing along the flow. The minimum of dℓ/dτ over each level
+  is 0 at the edge (to 1e−8, n = 3..10, 30 restarts), positive inside, negative
+  just outside. If so, the open cap lies in the basin: ℓ increases, the limit is
+  an equilibrium with overlap above √(1 − 2/n), and Z_s is the only one. So the
+  inscribed radius is exactly asin √(2/n), attained at the n bystander passes of
+  that basin.
+- Exact reduction, PROVED and checked (=conn_capform.py=): with X = (J − I) + R,
+  1ᵀR1 = 0, m = n(n−1), r = |R|², p = |R1|², τ = tr R³, monotonicity on the cap is
+    m n r + p r ≥ 2 m p + r² + m τ   whenever r ≤ 2m/(n−2).
+- PROVED on the slow family R_ij = a_i + a_j: it reduces to a quadratic in |a| whose
+  smaller root is the cap edge, using |Σa_i³| ≤ (n−2)|a|³/√m. The general case
+  (fast part present) is open; a page of estimates should do it.
+- PROVED lower bound, weaker: the component of {λ > pass level} around Z_s lies in
+  the basin, which contains a cap of radius of order 1/n.
+** 5.3 Anisotropy
+NUMERIC, =conn_basin.py= B. First exit from the basin along 60 random great circles
+through Z_s:
+| n  | min   | median | max   | inscribed angle |
+|----+-------+--------+-------+-----------------|
+| 4  | 48.3° | 59.8°  | 74.2° | 45.0°           |
+| 6  | 42.9° | 57.9°  | 73.1° | 35.3°           |
+| 8  | 42.5° | 58.7°  | 69.4° | 30.0°           |
+| 12 | 48.9° | 63.1°  | 70.4° | 24.1°           |
+| 16 | 51.4° | 65.8°  | 72.1° | 20.7°           |
+The head is narrow only towards the n passes and reaches about 60° in a typical
+direction, with no sign of shrinking. Same qualitative statement as Groisman's
+Theorem D (inscribed radius against typical ray).
+** 5.4 Comparison with the two papers
+- Zhang and Strogatz, arXiv:2106.05709v3 (cached; abstract, lines 44–74 and 391–394
+  of the extraction read): numerical; rings of Kuramoto oscillators; basin sizes
+  Gaussian in the winding number; the argument for octopus shape assumes the
+  number of attractors grows subexponentially in the dimension.
+- Groisman, arXiv:2604.20541v2 (cached; abstract, results list (i)–(v) and the
+  paragraph containing "first rigorous instance" read; proofs not read): the
+  coupling is any odd increasing f, not sine. Then the winding number is
+  conserved, so the basin label is an explicit function of the start. From that
+  description he gets the volumes (Gaussian in q), the typical distance to the
+  attractor (π/√3)√n, the ray statistics, and the inscribed radius
+  (π/√2)(1 − 2|q|/n) against a typical first exit near (π/2)√(n/log n). The formulas
+  are from the abstract, whose text extraction is partly garbled.
+- What our model adds, stated exactly:
+  1. the basin label is not a conserved quantity; the flow is a genuinely
+     nonlinear gradient flow, and volumes come from symmetry, not from a formula;
+  2. 2^{n−1} attractors with exactly equal basins, at every n, not asymptotically;
+     the count is exp(O(√N)), subexponential in the dimension, as the heuristic
+     of Zhang and Strogatz requires;
+  3. a head bound that is super-exponentially small in n;
+  4. the adjacency structure of the basins (1.4), which the ring model has no
+     analogue of in the passages read;
+  5. for n = 4 explicit basins (1.2).
+- What it lacks compared with Groisman: no theorem on rays (his Theorem C), and
+  the inscribed radius is proved only as an upper bound.
+- Earlier basin-shape results for balance models: one web search (query 8) and
+  the review's §4.2.3 as read in the C1848 audit: none found. The source paper's
+  Corollary 5.3 is a sublevel certificate, not a shape result.
+** 5.5 The lead (which state for large random starts)
+Answered numerically in 1.5: eigenvector rounding, with a 2.5% correction that is
+not local search. e(flow) ≈ 1.24–1.25 at n = 64–128 against 1.22–1.24 for sign(v1) at
+the same n, and 1.526 for the optimum.
+
+* 6. Where things go
+** In this note
+1. Section 5 of the draft ("Open questions"), second paragraph: replace the
+   request for n = 4 by the statement of 1.2, in four sentences, and keep "no rule
+   for larger groups" with the eigenvector observation of 1.5 as one sentence
+   marked numerical.
+2. After Theorem 2: one remark stating 2.1 (any strictly convex φ; even walk
+   lengths), with its three-line proof. It explains why the theorem is true and
+   costs little. Mention the failure at tr X⁴.
+3. After the proof of Theorem 1, or in "What happens to jammed states": the pass
+   statement of 1.4 items 1, 2, 4 and the sentence on the exceptional set having
+   codimension one. This also sharpens the phrase "closed null set".
+4. One sentence in section 3: convergence rate (T−t)^{2/(n−2)} from the two rates
+   already in Theorem 2(b).
+5. Open questions, first paragraph: add the local statement of 1.8 (balance is
+   an open condition under asymmetry; the scale-symmetric manifold is normally
+   attracting). Two sentences.
+6. If Tavis wants the basin section proposed in basins.org: items 1–4 of that
+   note plus 5.2's status line. Keep it to a paragraph.
+Not for this note: incomplete graphs, three-body ties, Hebbian learning, the
+Hermitian case. Each would need its own evidence and would blur a short paper.
+** Own card
+1. *Which state, and the shape of basins.* n = 4 exact, the rank-one family, the pass
+   graph, the cap inequality of 5.2 (prove it), the eigenvector law of 1.5 with the
+   ½-diagonal correction. A second short paper, "basins of structural balance",
+   and the natural home for the Zhang–Strogatz comparison.
+2. *Convex spectral flows and Hebbian learning.* 2.1 with 4.1: the statement for
+   neuroscience readers, with a proper read of Galtier–Wainrib and a simulation
+   of a nonlinear rate network.
+3. *Localisation on incomplete networks and for higher-order ties* (1.6, 2.3). The
+   conjecture "live triangles are positive at every sink" and the recruitment
+   criterion. This is where the model meets real, sparse data.
+4. *Gauge version* (1.7): Hermitian and quaternionic ties, flat connections,
+   Morse–Bott. Small; could be a section of card 2.
+** Drop
+Riccati, Burer–Monteiro, tensor decomposition, adaptive Kuramoto as a model,
+gene regulation, ecology, the Morse–Bott count beyond a lead, Max-Cut as an
+algorithm.
+
+* 7. Mystery ledger
+- Settled: the draft's n = 4 question (1.2).
+- Settled: why the theorem is true (2.1): convexity plus a diagonal slice.
+- Settled: why the highest unbalanced critical value is (n−3)/√((n−1)(n−2)) and what
+  sits there (1.4).
+- Settled: why capped or sparse or higher-order versions fail where this one
+  succeeds (2.3): recruitment is second order only for pairwise ties on a
+  complete graph.
+- Open: is the cap of 5.2 exactly inscribed. Gate: the inequality stated there.
+- Open: the constant 0.95 and the factor ½ in 1.5. Gate: a perturbation
+  calculation at the spectral edge; then n up to 10³ on better numerics.
+- Open: is the least unstable rate over all saddles exactly 1/√((n−1)(n−2)) (2.4).
+  Gate: a bound on the spectral gap of the P∘P Laplacian near disconnected
+  frames.
+- Open: are live triangles positive at every sink on every graph (1.6).
+- Open: why the hollow power iteration converges at the marginal n = 3, 4 (1.8).
+- Open: any structure at n = 5 comparable to the n = 4 splitting. The ten ties carry
+  the representations 1 + 4 + 5 of the symmetric group; no splitting is forced.
+- Half settled, inherited: the 0.814 / 0.186 split at the six-node conference state.
+  The 6 + 10 reachable states are the faces of an icosidodecahedron (9.1). The
+  frequencies are still unexplained; the naive rule gives 0.714 / 0.286.
+- Open, inherited: Conjecture 1(i).
+
+* 8. Sources and searches (2026-12-18)
+No source below was read at full text. Counts: partial 9, abstract/metadata
+only 4, secondary only 2, not opened 4.
+| source                                                   | depth                  | access and what was read                                                                 |
+|----------------------------------------------------------+------------------------+------------------------------------------------------------------------------------------|
+| Cisneros-Velarde et al., arXiv:1909.11281v1              | partial                | cache, SHA c5794287…; Thm 5.2 statement, Cor 5.3, §6 with Conjecture 1, keyword hits     |
+| Vaccario et al., arXiv:2611.21963v1                      | partial                | cache, SHA c59f36c9…; contents list, §2.2.5 in full, keyword hits                        |
+| Marvel et al., arXiv:1010.1814v1                         | partial                | cache; lines 603–683 (empirical tests and figure caption)                                |
+| Dykema and Strawn, arXiv:math/0307367                    | partial                | cache; lines 38, 181–184, 2927–2934 (graph and genus statements)                         |
+| Traag, Van Dooren, De Leenheer, arXiv:1207.6588          | partial                | cache (added), SHA 52e64e51…; equation (6) and the following two paragraphs              |
+| arXiv:2602.11981 (signed Kuramoto, adaptation)           | partial                | cache (added), SHA c2cf9168…; equation (1), antipodal definitions, block-network paragraph |
+| Zhang and Strogatz, arXiv:2106.05709v3                   | partial                | cache (already present, SHA c63de8d5…); abstract, lines 44–74, 391–394                   |
+| Groisman, arXiv:2604.20541v2                             | partial                | cache (added), SHA 5d5887c4…; abstract, results (i)–(v), "first rigorous instance" paragraph |
+| Lee et al., arXiv:1710.07406                             | partial                | via the C1848 referee's read; not reopened                                               |
+| Needham and Shonkwiler, arXiv:1804.05899                 | abstract/metadata only | search summary                                                                           |
+| Galtier, Faugeras, Bressloff, arXiv:1102.0166            | abstract/metadata only | search summary                                                                           |
+| Fox and Tkachev, arXiv:2611.41364, 2609.25353            | abstract/metadata only | from the C1848 audit                                                                     |
+| Arab Mohammadi et al., arXiv:2611.02117                  | abstract/metadata only | from the C1848 audit                                                                     |
+| Benedetto and Fickus, frame potential                    | secondary only         | search summary quoting later papers                                                      |
+| Mei et al., arXiv:2012.10151                             | secondary only         | search summary; C1848 audit has it at abstract depth                                     |
+| Galtier and Wainrib, 10.1186/2190-8567-2-13              | NOT OPENED             | publisher PDF URL returned HTML, article page a cookie redirect; recorded not-a-pdf      |
+| Miller and MacKay 1994; Wiley, Strogatz, Girvan 2006     | NOT OPENED             | recalled only                                                                            |
+| Kułakowski, Gawroński, Gronek 2005                       | NOT OPENED             | abstract seen in a search summary only                                                   |
+| Hausmann–Knutson, Gelfand–MacPherson                     | NOT OPENED             | recalled only; statements marked as recalled where used                                  |
+Web searches (the tool returns ten links and a machine summary; I screened titles
+and summaries). No query carried private details.
+1. Hebbian plasticity structural balance signed network "dX/dt = X^2" OR "Heider" synaptic weights "no self-connections" two assemblies
+2. continuous-time structural balance model "four nodes" OR "n = 4" exact solution elliptic functions decouples two triads Kułakowski Heider differential equations
+3. structural balance continuous dynamics incomplete graph sparse network triads "dx_ij/dt" sum over common neighbours convergence unbalanced triangle remains
+4. Hebbian learning recurrent connections linear network white noise input covariance weight dynamics "dW/dt" correlation matrix (I-W)^{-1} symmetric Galtier Faugeras Bressloff geometrical perspective
+5. Traag Van Dooren De Leenheer "dynamical models explaining social balance" X X^T gossip interpretation model equation generic convergence normal matrices
+6. Kuramoto adaptive coupling "dK_ij/dt" cos(theta_i - theta_j) Hebbian two antipodal clusters Ha Noh Park synchronization adaptive couplings signed
+7. (arXiv API) ti:"slow-fast neuronal learning models with noise"; au:Galtier AND au:Wainrib: feeds returned with HTTP 200, the target paper not among them
+8. basin of attraction shape geometry "structural balance" OR "social balance" continuous dynamics basins volume inscribed ball tentacles octopus signed network
+9. gradient flow "trace" convex spectral function symmetric matrices zero diagonal sphere critical points two distinct eigenvalues strict saddle "equal-norm tight frames" OR "constant diagonal projections" even powers X^{2m} balance
+10. Needham Shonkwiler "Symplectic geometry and connectivity of spaces of frames" arXiv unit norm tight frames moment map Grassmannian polygon spaces Hausmann Knutson
+11. Benedetto Fickus "Finite normalized tight frames" frame potential local minimizers are tight frames theorem; "triple products" OR "Bargmann invariants" Gram matrix cubic frame invariant
+12. Hopfield network single stored pattern weight matrix J = xi xi^T zero diagonal Hebbian unsupervised weight normalization "Oja" recurrent "no autapses" emerges ferromagnetic Mattis gauge
+Searched and found nothing: a four-node solution; localisation of the gradient
+model on sparse graphs; a Hebbian reading of the balance equations; basin-shape
+results for balance models; convex spectral generalisations. Each rests on one
+or two searches and keyword reads, so every "new" above is "to our knowledge"
+and none should enter a manuscript without the full audit of
+=notes/literature-audit-conventions.md=. Not covered: Google Scholar, MathSciNet,
+zbMATH (not queried in this pass), forward citations of anything but the seed
+already done in C1848.
+
+* 9. Addendum: results that arrived after the main text
+** 9.1 The six-node conference saddle (for 3.8 and the inherited mystery)
+=conn_conference_karate.py= C. Let F be the 6×3 matrix with P = FFᵀ; its rows are the six
+axes of an icosahedron, scaled.
+- PROVED (geometry) and NUMERIC: the sign patterns s = sign(Fa), a in R³, are the
+  faces of the arrangement of the six planes f_i^⊥, which is the icosidodecahedron
+  with opposite faces identified: 6 pentagons and 10 triangles. Pentagons are
+  exactly the 6 balanced states with sᵀSs = 10, triangles the 10 with value 6.
+  That is why the flow from this saddle reaches 16 of the 32 balanced states and
+  no others, and why they come as 6 + 10.
+- For a uniform on the sphere the two classes have areas 0.7138 and 0.2862
+  (spherical excess with face angle arccos(1/√5); Monte Carlo 0.714, 0.286).
+- NUMERIC: the flow from the saddle plus noise gave 2422 and 578 of 3000, that is
+  0.807 and 0.193 (C1848 found 0.814 and 0.186). The rule "s = sign(Fa) with a the
+  leading eigenvector of the PP part of the noise" predicts the limit in 2445 of
+  3000 runs, 81.5%.
+- Status of the mystery: the list of reachable states is explained. The
+  probabilities are not: the eigenvector rule would give 0.714, the flow favours
+  pentagons more. Gate: the quadratic terms of the flow on the five-dimensional
+  unstable manifold, which the icosahedral group constrains to one invariant
+  cubic on traceless symmetric 3×3 forms (det A). OUTLINE of where to look only.
+** 9.2 Karate club (for 4.2)
+=conn_conference_karate.py= D, on the weighted graph shipped with networkx, with
+factions from its =club= attribute. My reading of the starting matrices of Marvel
+et al. is from their figure caption only.
+| start                                    | hollow flow: misplaced | with self-appraisals (sign v1): misplaced | same split |
+|------------------------------------------+------------------------+-------------------------------------------+------------|
+| capacity − 0.58 on every pair            | 1                      | 1                                         | yes        |
+| capacity − 0.58 on existing ties only    | no split (one faction) | no split (one faction)                    | yes        |
+| capacity, leaders' entry replaced by −11 | 4                      | 1                                         | no         |
+The first row reproduces their reported single misplaced member, and the hollow
+model gives the identical split. In the third the hollow model is worse. So on
+this dataset deleting self-appraisals does not improve the prediction, and
+the test cannot separate the models in its standard form. A sharper test needs
+a dataset where the leading eigenvector has many small entries.
+** 9.3 Tail of the time to balance (for 2.5)
+=conn_random.py= B, batches of Gaussian starts, time to exceed a level above every
+unbalanced critical value, rate fitted between survival 3e−3 and 1e−4.
+| n | starts | fitted rate | 1/√((n−1)(n−2)) |
+|---+--------+-------------+-----------------|
+| 4 | 400000 | 0.4246      | 0.4082          |
+Rows for n = 5, 6, 8 were still running when this file was closed; they will be in
+=checks/conn_random.log=. One row agreeing within 4% supports the conjecture of 2.4
+weakly. At n = 4 the two triads make an exact calculation possible; not done.
+
+* 10. Replay
+From =checks/=, all floating point, fixed seeds, Ergodis not used (ODE runs, matrix
+spectra and Monte Carlo sanity checks of hand arguments; whether Ergodis can
+express them was not tested).
+- =uv run --no-project --with numpy --with scipy python conn_exact.py= → =conn_exact.log=
+- =... python conn_general.py= → =conn_general.log= (about four minutes)
+- =... python conn_basin.py= → =conn_basin.log=
+- =... python conn_capform.py=, =... python conn_threebody.py=
+- =uv run --no-project --with numpy --with scipy --with networkx python conn_conference_karate.py= → its =.log=
+- =uv run --no-project --with numpy --with scipy --with networkx python conn_random.py= → =conn_random.log=
+  (pin with =taskset -c 4-14=). =conn_random_A_first_run.log= is the first, interrupted
+  run of part A with the same seed; an n = 256 row was dropped for time. Part B of
+  this script takes about half an hour, over the ten-minute target.
+=conn_common.py= holds the shared integrator. Untracked paths, all new:
+=notes/C1850/connections.org= and =notes/C1850/checks/conn_*=.
