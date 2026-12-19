@@ -28,6 +28,7 @@ READERS = {
     'ame_lu': ('--ame', 'main', 'ame-lu'),
     'chordal-conference-reconstruction': ('--chordal', 'chordal_conference_reconstruction', None),
     'clebsch-rigidity': ('--rigidity', 'clebsch_rigidity', None),
+    'q13-passant-code': ('--q13', 'passant_code_q13', None),
     'skewness-k3': ('--skewness', 'main', None),
     'kuramoto-split-square-barrier': ('--barrier', 'main', None),
 }
@@ -113,6 +114,9 @@ def inputs(alias, root):
         paths.add('body.tex')
     if flag=='--rigidity':
         paths.add('FORMAL_COMPANION.json')
+    if flag=='--q13':
+        # The build compares the rendered disclosure with README.md and reads the plate captions from it.
+        paths.add('README.md')
     if flag=='--cycle':
         paths.update(('disclosure.tex','README.md'))
     if flag=='--barrier':

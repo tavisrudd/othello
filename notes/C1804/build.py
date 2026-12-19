@@ -49,6 +49,13 @@ elif flags == ['--rigidity']:
     alias = 'clebsch-rigidity'
     title = 'The Clebsch Code'
     route = 'paper/clebsch-rigidity/proof/'
+elif flags == ['--q13']:
+    import q13_manuscript as manuscript
+    import q13_network as network
+    import q13_guide as guide
+    alias = 'q13-passant-code'
+    title = 'The Passant Code of PG(2,13)'
+    route = 'paper/q13-passant-code/proof/'
 elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
@@ -79,7 +86,7 @@ elif flags == ['--m1']:
     route = 'paper/cubic-stabilization-m1/proof/'
 else:
     if len(sys.argv) != 2:
-        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier | --skewness | --cycle]')
+        raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --q13 | --rigidity | --barrier | --skewness | --cycle]')
     alias = 'conference-noise-metastability'
     import manuscript
     import formal
@@ -147,7 +154,8 @@ if guide:
         template = template.replace('@chapters', chapters).replace('@title', escape(title))
     template = template.replace('@route#graph', '@route#'+profile['start'])
     head = head.replace('</head>', f'<link rel="stylesheet" href="{route}guide.css"></head>')
-    (dest/'guide.css').write_bytes((here/f'{assets}.css').read_bytes())
+    extra = getattr(guide, 'EXTRA', None)
+    (dest/'guide.css').write_bytes((here/f'{assets}.css').read_bytes() + (here/f'{extra}.css').read_bytes() if extra else (here/f'{assets}.css').read_bytes())
 body = template.replace('@paper',route[:-6]).replace('@route',route)
 initial = profile['start'] if guide else 'thm:graph'
 body = body.replace('Proof explorer</span>',f'<a href="{reading}#{initial}">Read alongside the paper →</a></span>')

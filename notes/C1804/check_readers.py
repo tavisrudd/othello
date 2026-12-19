@@ -227,7 +227,7 @@ SIZED = re.compile(r'font(?:-size)?\s*[:=]\s*["\']?[^;}"\']*?(?<![\w.-])\.?\d[\d
 def figure_style():
     """Figure files name a size from figure_type.css and a colour from palette.css."""
     demo = HERE.parent/'C1852/demo'
-    guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','plates','recovery','rigidity','skewness')
+    guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','plates','q13','recovery','rigidity','skewness')
               for kind in ('css','js')] + [HERE/'barrier.js', HERE/'barrier_saddles.js', *sorted(demo.glob('*.html')), demo/'atlas.css', demo/'flow.js']
     found = []
     for path in guides:

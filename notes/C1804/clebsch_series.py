@@ -48,6 +48,13 @@ def extract(source, pdf_path):
         labels[key] = dict(kind='figure',number=str(i),page=anchors[f'figure.{i}']['page']+1)
     for key in re.findall(r'\\tag\{\\\(\*\\\)\}\\label\{([^}]+)\}',source):
         labels[key] = dict(kind='table',number='*')
+    # Numbered displays and float tables take their numbers and pages from the PDF's own destinations.
+    for i, body in enumerate(re.findall(r'\\begin\{equation\}(.*?)\\end\{equation\}',source,re.S),1):
+        for key in re.findall(r'\\label\{([^}]+)\}',body):
+            labels[key] = dict(kind='equation',number=str(i),page=anchors[f'equation.{i}']['page']+1)
+    for i, body in enumerate(re.findall(r'\\begin\{table\}(.*?)\\end\{table\}',source,re.S),1):
+        for key in re.findall(r'\\label\{([^}]+)\}',body):
+            labels[key] = dict(kind='table',number=str(i),page=anchors[f'table.{i}']['page']+1)
     missing = set(re.findall(r"\\label\{([^}]+)\}",source)) - labels.keys()
     assert not missing, missing
     return labels
@@ -93,6 +100,7 @@ def verse(html):
 def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_papers,
             pdf_path, diagrams=None):
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
+    title = re.sub(r'\$(.*?)\$', r'\\(\1\\)', title)
     author = re.search(r'\\author\{(.*?)\}', main)[1]
     date = re.search(r'\\date\{(.*?)\}', main)[1]
     abstract = main.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
@@ -165,6 +173,20 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         return (mark(f'<figure id="{key}">{content}<figcaption>Figure {number}.')
                 +caption+mark('</figcaption></figure>'))
 
+    def table(m):
+        body, caption = m[1].split(r'\caption{')
+        caption = caption.split(r'\label')[0].strip().removesuffix('}')
+        key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
+        body = re.sub(r'\\(?:centering|footnotesize)\b','',body)
+        return (mark(f'<figure class="table" id="{key}">')+body
+                +mark(f'<figcaption>Table {labels[key]["number"]}.')+caption+mark('</figcaption></figure>'))
+
+    def equation(m):
+        body = re.sub(r'\\label\{[^}]+\}','',m[1]).replace('{split}','{aligned}').strip()
+        key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
+        return mark(f'<div class="equation" id="{key}"><div class="expressions"><div>'
+                    +r'\['+escape(body)+r'\]'+f'</div></div><a href="#{key}">({labels[key]["number"]})</a></div>')
+
     def listing(m):
         fmt = m[1] or 'arabic'
         style = dict(roman='i',arabic='1',alph='a')[fmt]
@@ -173,6 +195,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
 
     raw = source.split(r'\begin{thebibliography}')[0].replace(r'\appendix','')
     raw = re.sub(r'\\begin\{figure\}\[H\](.*?)\\end\{figure\}',figure,raw,flags=re.S)
+    raw = re.sub(r'\\begin\{table\}(?:\[[^]]*\])?(.*?)\\end\{table\}',table,raw,flags=re.S)
     raw = raw.split(r'\bibliographystyle')[0]
     raw = raw.replace(r"\small\path",r"\path")
     raw = re.sub(r'\\path\{([^}]+)\}',lambda m:mark('<code>'+escape(m[1])+'</code>',False),raw)
@@ -183,6 +206,9 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
     raw = re.sub(SECTION,section,raw)
     raw = re.sub(r'\\begin\{('+KINDS+r'|proof)\}(?:\[([^]]+)\])?'
                  r'(?:\s*\\label\{([^}]+)\})?(.*?)\\end\{\1\}',statement,raw,flags=re.S)
+    raw = re.sub(r'\\begin\{equation\}(.*?)\\end\{equation\}',equation,raw,flags=re.S)
+    raw = re.sub(r'\\begin\{scope\}\{([^}]+)\}(.*?)\\end\{scope\}',
+                 lambda m: mark(f'<div id="{m[1]}">')+m[2]+mark('</div>'),raw,flags=re.S)
     raw = re.sub(r'\\\[(\s*\\begin\{array\}(?:(?!\\\]).)*?)\\tag\{\\\(\*\\\)\}\\label\{([^}]+)\}\s*\\\]',
                  lambda m:mark(f'<div id="{m[2]}">')+r'\['+m[1]+r'\tag{*}\]'+mark('</div>'),raw,flags=re.S)
     raw = re.sub(r'\\(eqref|ref)\{([^}]+)\}',ref,raw)
@@ -228,9 +254,11 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         re.findall(r'\\cite(?:\[[^]]+\])?\{([^}]+)\}',source))
     for key, info in labels.items():
         refs = len(re.findall(r'\\(?:eqref|ref)\{' + re.escape(key) + r'\}',source))
-        self_link = info['kind'] in KINDS.split('|')
+        self_link = info['kind'] in KINDS.split('|') or info['kind'] == 'equation'
         assert html.count(f'href="#{key}"') == refs + self_link, key
     scopes = dict(labels)
+    if 'id="references"' in html:
+        scopes['references'] = dict(kind='references',number='')
     if f'id="{CODA}"' in html:
         scopes[CODA] = dict(kind='series coda',number='')
     symbols = json.dumps(notation.glossary(scopes,files=(symbol_file,)),ensure_ascii=False).replace('</',r'<\/')
