@@ -37,7 +37,7 @@
     },
     "outputs": {
       "proof/guide.css": "afce7b98cf291d6e44d389addd17e835d61c414b4144b7cbdbeb3f7cc61035f3",
-      "proof/index.html": "0c9fb0ac42a972239b378a9b4b97442446c14396e1078a850ba9fa8e66179c19",
+      "proof/index.html": "24396a5ec564996186cd087007445be515a8eb6ed55ce452cd0a61d87bd88e70",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "4e2753669dab86a336f7e691a997611c8bbd7b652f4490f3447e29450add3e74",
       "read/ame-1.png": "cb2fe85bfa2c2b956e1d4ed11af86c4d2cb465b74a229716728ee19fca739c64",
@@ -45,7 +45,7 @@
       "read/ame-3.png": "68ee928781773771998258fc706ad80f4a63c64dd367f65d2853e7a6c8603b43",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "24910d371ea14e3ae9ea28d0711972de4239a9915e4655d0e9739f5000903aca"
+      "read/index.html": "032f49c963f2cb2314575e178309108a124d7d0daa84dc1a58c5e56388754bdd"
     },
     "revision": "a0d1ee564eb3e065b303e6cdaba628515f03375f"
   },
@@ -56,8 +56,8 @@
       "disclosure.tex": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
       "finished.tex": "a2aa3fb651ad378b265573e74bee1b14f342eba8570f53e964569fbd49d75dc4",
       "game.tex": "ca384392c3bc8b90d86702c47018aa954c80b5ae07bde2659cee3d23cd3d35cd",
-      "main.pdf": "73cb533f727d1d8c3537841f16f904216a5ed0be4c3011aa0d073e0fd07e6e63",
-      "main.tex": "702fbbd1752aeb22728707f77cdcc2a4965b17d5913b75ba1fa2c78fbf25a7c2",
+      "main.pdf": "9e5358340e3e174cb0e483dbb4314bcf4e87d9b871e2f2731dc2d4c288fda36a",
+      "main.tex": "cff9bf1bf700d48a36b164d74f796c531623b7816aaacab04f16733842739893",
       "notation/symbols.tex": "9f4562d8bb7d96ac082b16df815dcf47550384582e1f3925828408d15d9e01cc",
       "stream.tex": "a68f225c288622038968be6c56e924649a3fb5dc2afe08ce01b741bf0ada7f69",
       "visual_proof/pages/page-1.png": "4320953df5b8058be425105b65342bd95845dc8440edaa827dd3440124de4173",
@@ -72,14 +72,14 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "ca3b7ac465f3200d5d4533db28c16a65c73d921e2b01d611f23368eaa3fdcdf4",
+      "proof/index.html": "94ea1b6b19080880f470507d124e1556a15c5fa3b7e54dcffb09f3a5e9614fcf",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "3cd04a79f12cd4e9689d7f3006a4c273fbc5df87635b6527d6561d3b0f90067f"
+      "read/index.html": "a7129e1d0dd23bd989321a29717d3fc1478611f9826a815a5c2384c5ae0db8f4"
     },
-    "revision": "f110d3de2b2e321fe75a3ea6dd10e10b91b483ee"
+    "revision": "cc5fb3e0ca785d00697951453b82fe7c92bd6dd3"
   },
   "balanced-trace-decoding": {
     "inputs": {
@@ -113,12 +113,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "ca674f03868ed814fc39c9aeb3309e2eb69e83f6022a5d68db851e189dbee1db",
+      "proof/index.html": "fb1f25f6f4a705b2d879dfd292b73dbcc9c84627b650132d098f702224aeb695",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "28991042d197445c6b4994763569421542b7ae24c992408c8216e665a03563b3"
+      "read/index.html": "fc1b2d89090eee4c2399c1b7d7d0ae6c4e942079bf6d1eead8f7e8b2e4a54f70"
     },
     "revision": "fb1ee423a0c2b339d402fda15f2fd7b60cc71cee"
   },
@@ -143,12 +143,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "5c45841759192de9309e4184d3c92d1f5e637ecb8501429ddaeb6d1b41c3da11",
+      "proof/index.html": "d5f3197a15e82c808b30af13fb728cd92cf033b10254c7678c0b5d91bba4a2c4",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "e6c1fbb0d08295058007763ae637c896fe6499848f61cf152dd9cff8f3db6251"
+      "read/index.html": "1deaa1aaa513ea54bf411a2baad2f4a611c52e56726a45af6323247300be61c9"
     },
     "revision": "ffa109a4ef84d235062a1f7f54da086546727786"
   },
@@ -166,12 +166,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "152e4ab5dd522d94cc2e5d922b3148adeffb8fe69cc013862e1a641e283070f3",
-      "proof/index.html": "57b4d4d7fd0241519770d5c66a89068d7ac42111eb8d00910dd6a53dcae47634",
+      "proof/index.html": "0390d6ab8b15d7b35bea5e8f202acd62a3df42f18eb62a65e7e7512cfc6469fd",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "a1fd851937f503604e8edd1298680a8342deba880a86e525783d9dadbaafa3e4",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "6bf443f0fb1675bfaee1407416f75bf6fa2ac2ac7b598cf5a40b9933eb22393b"
+      "read/index.html": "a0ca7b917b2fb938dd11e64138c72c0f7cbe232e6b9c53adf8e6622037e3a7ce"
     },
     "revision": "2ac9d51795634940c9b5b53e94b269572aa4a3ba"
   },
@@ -198,12 +198,12 @@
     },
     "outputs": {
       "proof/guide.css": "140a72307d202637d59455163d462dcade0868127851620acf6a37b142476896",
-      "proof/index.html": "ce7ec51b1a5aa5446006e341673d50bd45f80f144e3687cc0d83e06ccd58be0b",
+      "proof/index.html": "5552832133ccccdc2e8245b59a25c645ab5a16a2849631a35adc81296ee941a5",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "8d7b8281a6e0e05ab700f60b484b46b566c81466618b0d515cd1da0af906d7ed",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "d016d059e9cb7535a1f3325a799cfbf02cdd044d2cd32bbbccf0f35f3f9e2d37"
+      "read/index.html": "4e321185d15d40ec91476be9e6ec319d4c5b33721c1f42036dff80e6ef47d687"
     },
     "revision": "78720f8da7ce3a4de88294849ea0a7490ad8b2f0"
   },
@@ -249,12 +249,12 @@
     },
     "outputs": {
       "proof/guide.css": "290e6f8cee19bb5f4cea464bf15fcc5897c406f1e20c3f9d14a3862ca3a294c7",
-      "proof/index.html": "9e053c5e7dd3471bfff55e840aaabf5ba9916a5397285e0a927daa17b7737d1e",
+      "proof/index.html": "47788e8964c8e96773b87498c0e86b07fe98606f45b8f09bb5128c7132168014",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "4df71bfbff7a2521d1c2369ca46f2e118178a30d1c2820d5e1d19cc637416e63",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "38db5e4fdbcc9dfe8a067c9eff852c2b91ddc5c9d062727b4ef9bc571b5b65be"
+      "read/index.html": "1437d1b96b6aaa358ae0b56e44e8604cbcea5d82298974d50e86d6a3094a23bc"
     },
     "revision": "16da7e6acde58c2303c49a31e8ca55361fc6239b"
   },
@@ -294,12 +294,12 @@
       "conference-noise-metastability": "10e8735525316909377218b90db103b51f65d2e5"
     },
     "outputs": {
-      "proof/index.html": "0d33ec6ac231ebd9558338bba6b468cbc66c9dad81f0b6d552c635aeac1e9848",
+      "proof/index.html": "9d72e64fa627b75fedeeecf92f093ae71ad11a9dddaeea44f21a5cdcc02fc91a",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "a9d4535aa9461283ad605de438a7085ee32f50d7164d3e743dd98de8ce0caedb",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "25c08a3ef251331a914d002c840295c3951898082ecbc7204407de7ac5ac26f9",
+      "read/index.html": "9fe42629a22d5d93c1e208bd67507819f80c0f5793719935d92ad660072a801d",
       "read/landscapes.svg": "208d27d3266e889131c4f0be7e8ec68948e87ec6737ad7c7aa713f78a1de66cd",
       "read/model.svg": "f0bf84164499c1dbed4b29d6a748cccb25ba1cce411bd1039dadd36dd2b5d283",
       "read/quartic.svg": "b980b8925da914111290c1b96b206a02f5dae84060435d0a8562187f094b98cf",
@@ -354,12 +354,12 @@
     },
     "outputs": {
       "proof/guide.css": "a45f0ddcb7abe79d725f6116613e6065076e3dbfb5f83ccecf1905533dc0a5b2",
-      "proof/index.html": "9cc0e8bea2a8d0241aa127e44ae5fa40691a2526c21800fbd47127c45bdf3445",
+      "proof/index.html": "592465742af68f4e186093a9918d9fdc14bc426940c94e745911dd15d09d0313",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "af71e925a2b121009bf524c3da82ad8377153c58ee576007466196d9be796cbf",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "5ac17f8bdf57afab6af5704e8e61a883ef2465648867dbad0d2eee80f2090457"
+      "read/index.html": "1460731c74a18051bfef16961137ea6b1b379c6edd279168083067cd771d9066"
     },
     "revision": "c7ada8df2e797a195cd8365d52363d0bb0019c78"
   },
@@ -381,12 +381,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "da84bbbfd3bc4bf942058b30eb9d98e0684ec9e64b1b8a4997b6bc9459799138",
+      "proof/index.html": "d8341f5f2a7b9b89d7d603a5f276a88a442efbfdcd12af86598b32620c824403",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "6ec0b375f4f8c31ca13be539b578a92f87985d928d719f36edd9db4c2f0b2304"
+      "read/index.html": "9b470430537a3cbc86c95f03c338fb62d0b5dff0c9d8e10bc51b04e13bd4040f"
     },
     "revision": "2ddd7d5c20cb547cf11b7b373025777f71d6327b"
   },
@@ -411,12 +411,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "d0e884bb5cb09d67aeb826de581d7b351ae580c74204b943f18461d50045dd0f",
+      "proof/index.html": "80040b3964aaaaab491d151c11a40496be633dd20236821f521f3c19477c4c2f",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "7b93ce133d9cb53ddeb743439f4c962920872d7dc842d34583aef4f23465c912"
+      "read/index.html": "ad7d4601bdf62bd4dd0b71c47e6373c60443fac085aefbcf9dc3bc5672a0d9ac"
     },
     "revision": "3ea634725d870c2530241aa25480c211cd6088c2"
   },
@@ -438,12 +438,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "72442368269ec1ee90fab850da795bcab5006ca315eaba8d017f6bd9855267e2",
-      "proof/index.html": "7c1b3f1fcd383c3d445927c852f018d29ce654f4d2e81018facef5cd30df0949",
+      "proof/index.html": "8adcce4f8921dda7e3d9d0e6821490b0957fbe150170ba384dd229b4e700f945",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "30eab3a38f4a32a7c1b9eb1e5b79fed25bca178dc5bdf4c40f4f454473ac57c2",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "ea9b9723ead898b6eabd44f9798ca3ad07a944cf0bb7907eb232a843f71f3439"
+      "read/index.html": "7fbb330506fa6b063c88a3f1e084b6a56d5bed24900dd29e807565d3b4efa57d"
     },
     "revision": "c6f578bc6cd857fa66da505e6eb4c6043c73fdcb"
   },
@@ -463,12 +463,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "733e297ee9e441ba8bfe25cc812c864d74245dd9943c440261d619388a6d5ca4",
+      "proof/index.html": "f12d39e1b52956a1fadc1a84f429fb2a0c620c2058c1649dc60aeb0178168e9d",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "c373f4cea5884708729f8e25361ace2e8fdbb7174db2b078f6d86b800507710a"
+      "read/index.html": "212fec9c4bd2b2ec842d0b9352788bf937de766d71841dd51d5f0f17a0268c62"
     },
     "revision": "4f878921f5e4c80e20bd57c3ade2401c1784b343"
   },
@@ -497,12 +497,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "92629dcbb0d10a825c5b328d37720a3569b4c623274856308e4215d58418bd87",
+      "proof/index.html": "491e2d0f8a8ba779737f547c31f700e6afed5918d0c4b3ee5bce049a7243b08f",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "c806ccca59b6036c7bc8b5d90d5929e8908258bb477db8ba1647f9e03df3c8fc"
+      "read/index.html": "734690f6eeb39968b720869cc56a3321e2d14a5dc1df727629701b82ecc94ff8"
     },
     "revision": "ad1ba269d4dfde2bc63ecc7007ee7681a90f747d"
   },
@@ -539,12 +539,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "ba534373ccd029f9f6ca729d5c58be4bfcb101ad0bbca2ce95620cf9f473e227",
+      "proof/index.html": "a4f546e1c3c35a2e0829b73955357badcad6a0c623b6547c0fd0aade4e4af434",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "2f8696825ecd02965ee1b499efdabbe8f16093ed4d2b7841a76d80c50d748f8d"
+      "read/index.html": "89dde21219a4727d5a37cd6c1cf6c18565d105cc37f5572e9d7e23c6273111c8"
     },
     "revision": "299052d31d697e3c480f5b26855474764b840f36"
   },
@@ -581,12 +581,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "47300747e803a8c729070240e62c89e58a63ad365502866b360e447aab8ff172",
+      "proof/index.html": "349cf78d9a010d56f8217aab9d9b7142793c60667c21ac8f9f26072f9b91a294",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "ae91aa98fe56fa96c1934c926195e8672f43686d9d436f52c5633012aaa6f236"
+      "read/index.html": "8aefe0d9775f40a89928309ed02f642c4dcf3bd2fc4dc7c0343007b6e82c1082"
     },
     "revision": "6ad933eb94525688247753a1f23062c112b2dcba"
   },
@@ -615,12 +615,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "b21a28481ad88d56d7986a35b53129ac1d7a7928c8adf402f76e6aeac8fb9514",
+      "proof/index.html": "fa00a75be9d259888ceddb69cf5f5ef389b1165d3a1c6d143a7c575f24b7c11a",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "9ba6fddf0fc59fa00d3ac3706f5e2230c8ad0ca79dce41e28907799e583334c0"
+      "read/index.html": "a7df7dbab248f80298a93c9921c3416a9a631cb839e1fd2854032836b7cce723"
     },
     "revision": "83fdfb2de38d26d0d246cb889c7213ab961531af"
   },
@@ -652,12 +652,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "952066fd24626fb6046b827d7fdf88924427febbdf60d903ba8ff451b8219233",
-      "proof/index.html": "b0e865279e4d878cf105d8dd3714d893defdbfbccd92e7dcf8662540d34595ef",
+      "proof/index.html": "3da900544404775afc70eb0b35faa14dd50986056ed99ad77340e4eedf27194f",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
-      "proof/reader.js": "eebfb6035c1bbcdbda185414a35bb327a4fcc4f6325e94025b4b77b31cc1cbea",
+      "proof/reader.js": "11c372652505b93526181ecb64b4a2a4047a13d16f08d620e32d437cddfcd62c",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "2b571c8b0a6036ac40289e952b17e3e0f951d23080d3053302d3353d8dd3e0bf"
+      "read/index.html": "ab62052178c08250933da4aba8089edb508c949f9dda7a8cd87d08ad5d3b30b7"
     },
     "revision": "c470d147c97c9a5b43e65d45c86cdeaab5e8f796"
   },
@@ -693,12 +693,12 @@
     "lean": {},
     "outputs": {
       "proof/guide.css": "ca6895cd2662fb62e828a981548636c4e402d131f0912d7d0c2bc59db1367531",
-      "proof/index.html": "e76d85b8707c0d7cb1605e405049c76d26579188b99a2261fc02721e3b843511",
+      "proof/index.html": "c706a0d62ec300a40287bcdfed1694c84a64539dc0cc16f1c8ffe8703de6aa56",
       "proof/reader.css": "e826be9f0c0173773250dbf7e44055d2190c94c5717692cac41168f3e2d7c927",
       "proof/reader.js": "41158da6bbbd79fcd3b8137cda5d45363ff839a0c6477d069bee76e52411bba8",
       "read/desk.css": "17951d4ab29e43a85ef2afc9cdb49c19b62cb440590ee1d48d064ff01ad7f770",
       "read/desk.js": "9b6c7559fed827e50a96411dac810941c6d0313071d3721f13851c51079f1960",
-      "read/index.html": "254a80c8cfb3a42ac4adad0a33c97183d41559aa48a67bbab578a0b316dfe48f"
+      "read/index.html": "407a13f364e719a7d394828c0b62e64293e5a54ae095caf94121c0fd5ab6d3e7"
     },
     "revision": "a9a80969396ea0e7a8db19473ec8d0a04aae6559"
   }

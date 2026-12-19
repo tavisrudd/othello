@@ -1,0 +1,28 @@
+#+title: C1850 • Proposed closing section: implications and open questions
+#+date: 2026-12-18
+
+Proposed to Tavis on 2026-12-18. Not yet in the paper. It replaces Section 5.5, "Open questions".
+
+* Text
+#+begin_src latex
+\section{What follows, and what remains open}
+
+In this model a symmetric group does not stay unbalanced, except from a null set of starts. If a real group does, the model is missing something that matters. Section~\ref{sec:jammed} shows one candidate: a cap on the appraisals creates stable unbalanced states. The outcome also carries no preference for harmony. Under the symmetric laws of Corollary~\ref{cor:equal} the group ends as one friendly faction with probability only $2^{1-n}$, so a large group almost surely splits.
+
+What drives the group to balance is the convexity of the response. Any strictly convex analytic response on the sphere has the same stable states, and the cube shows that a response without convexity can also favour states in which every triad is unbalanced. The argument also does not need isolated equilibria. It finds an unstable direction at every point of a continuum of them by counting on two eigenspaces, which may be useful for other gradient flows of spectral functions with linear constraints.
+
+Five questions seem natural.
+\begin{enumerate}
+\item \emph{Asymmetric appraisals.} Does balance hold for almost every start in large groups, as \cite[Conjecture~1(i)]{CFPB} proposes? The flow is then no longer a gradient flow.
+\item \emph{Missing ties.} Suppose that some pairs never interact, so that their entries stay zero. Which networks still reach balance from almost every symmetric start?
+\item \emph{Weaker hypotheses.} Which functions $\varphi$ that are not convex still have only balanced stable states?
+\item \emph{Reading the outcome.} Can the factions be read from the start when $n\ge5$, as they can for $n\le4$?
+\item \emph{Sensitivity.} How does the chance that a small change of the start alters the factions grow with $n$? A first step is to decide whether the bound $\arcsin\sqrt{2/n}$ of Proposition~\ref{prop:basins} is attained for every $n$.
+\end{enumerate}
+#+end_src
+
+* Support
+- Polarization, equal probability, cap: Corollary 6 and Section 5.4 of the paper.
+- "A large group almost surely splits" means with probability 1 − 2^{1−n}, which tends to one.
+- Question 2 is card C1853. Question 5: numerical evidence only, in =../C1852/demo/spread.html=.
+  It is not quoted in the paper, since it has no certificate bundle.

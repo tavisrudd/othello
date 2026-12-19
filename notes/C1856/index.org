@@ -30,10 +30,15 @@ Use paper aliases in the summary site paths and redirect the title paths
 
 Define allowed paths and acceptance evidence before implementation.
 
-* TODO Use paper aliases in the summary site paths and redirect the title paths
+* DONE Use paper aliases in the summary site paths and redirect the title paths
 :PROPERTIES:
 :ID: org:01a28be8-d5db-7120-8b11-644533388895
 :ADDED: [2026-12-18 Fri 18:27]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 18:39] \\
+  Agent: opus-5.5-medium
+  Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
 :END:
 
 Refine this headline into a short, concrete outcome or unit of work before
