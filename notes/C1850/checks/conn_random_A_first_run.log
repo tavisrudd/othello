@@ -1,0 +1,11 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Installed 3 packages in 164ms
+== A. Gaussian starts: chosen state vs the leading eigenvector, and its cut value ==
+n runs | exact match with sign(v1) | mean overlap | e_flow  e_spectral  e_spectral+1flip  e_flow+1flip | T*lambda1 | mean tau
+   8  300 | 0.863 | 0.9583 | 1.1035 1.0827 1.1452 1.1471 | 1.5346 +- 0.1209 | 10.8
+  16  300 | 0.703 | 0.9413 | 1.1982 1.1668 1.2694 1.2758 | 1.3327 +- 0.0513 | 31.2
+  32  200 | 0.540 | 0.9491 | 1.2209 1.2052 1.3365 1.3368 | 1.2403 +- 0.0254 | 89.0
+  64  100 | 0.350 | 0.9566 | 1.2525 1.2415 1.3874 1.3881 | 1.1875 +- 0.0138 | 211.9
+/home/tavis/src/othello/notes/C1850/checks/conn_random.py:27: RuntimeWarning: overflow encountered in scalar multiply
+  Z, lam = rk4(Z, h); t += h/r; r *= math.exp(lam*h); tau += h
+ 128   40 | 0.200 | 0.9523 | 1.2374 1.2244 1.4066 1.4150 | 1.1599 +- 0.0083 | 512.0

@@ -9,10 +9,14 @@
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b32-52d0-7644-85c4-54540b7470de
 :ADDED: [2026-12-18 Fri 15:07]
+:GROUPS: C1854
 :END:
 :LOGBOOK:
 - Card state TODO → DONE [2026-12-18 Fri 15:11]
   Note: Four prior works cited in attention-subset-cost; 12 pages, check passes. Mirror and deposit pending author.
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:

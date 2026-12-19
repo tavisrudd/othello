@@ -9,6 +9,7 @@
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b0f-19be-718b-9563-038f9c0f3d24
 :ADDED: [2026-12-18 Fri 14:29]
+:GROUPS: C1854
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 14:31]
@@ -16,6 +17,9 @@
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 - Card state STARTED → DONE [2026-12-18 Fri 14:56]
   Note: Bridges reconciled with Fable read. New: beta=2 skewness closed forms (numeric), Fisher length law (outline). Attention citation gap.
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:

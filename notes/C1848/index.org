@@ -2,16 +2,24 @@
 :PROPERTIES:
 :CARD_ID:  C1848
 :LANE:     conference-networks
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asked to card up a dynamics implications review from C1843, starting from our papers that cite Strogatz
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b38-0b58-7534-970c-48c3c9a21173
 :ADDED: [2026-12-18 Fri 15:13]
+:GROUPS: C1854
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 15:43]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state STARTED → DONE [2026-12-18 Fri 17:31]
+  Note: Review finished. Balance theorem proved and refereed; continues as C1850, with C1849, C1852 and C1853.
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
@@ -35,10 +43,15 @@ Dynamics implications of the skewness and Fisher volume findings
 
 Private notes under =notes/C1848/= only. Accept when each lead in the brief is tested or rejected in =report.org=, with prior work opened for any lead that survives.
 
-* TODO Dynamics implications of the skewness and Fisher volume findings
+* DONE Dynamics implications of the skewness and Fisher volume findings
 :PROPERTIES:
 :ID: org:01a28b38-0b58-7534-970c-48c0ef650089
 :ADDED: [2026-12-18 Fri 15:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 17:31] \\
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
 
 [[file:brief.org][Brief with sources, ranked leads and first tests]]. Depends on the referee reports of C1846 and C1847 for leads 3 and 4.

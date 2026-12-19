@@ -9,6 +9,7 @@
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b32-530e-72b6-9619-7e2d66653537
 :ADDED: [2026-12-18 Fri 15:07]
+:GROUPS: C1854
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 15:11]
@@ -16,6 +17,16 @@
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 - Card state STARTED → WAITING [2026-12-18 Fri 15:38]
   Note: Proof refereed and repaired. Needs Torgersen 1981 full text before any priority statement.
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state WAITING → NEXT [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- Card state NEXT → WAITING [2026-12-18 Fri 17:31]
+  Note: Torgersen 1981 read: no pre-emption. Novelty wording waits on Torgersen's 1991 book, Chapters 6, 7 and 10.
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:

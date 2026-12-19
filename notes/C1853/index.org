@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1853
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1850 connections round: localisation where the theorem fails
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28bb5-40bf-70be-9390-66dc62dd10a0
+:ADDED: [2026-12-18 Fri 17:30]
+:GROUPS: C1854
+:DEPENDS_ON: C1850
+:CARD_PRIORITY: C
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- DEPENDS_ON (none) → C1850 [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- CARD_PRIORITY (none) → C [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1853 — Balance flow on incomplete networks and for higher-order ties
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28bb5-40bf-70be-9390-66db5b7125ad
+:ADDED: [2026-12-18 Fri 17:30]
+:END:
+
+Balance flow on incomplete networks and for higher-order ties
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28bb5-40bf-70be-9390-66dace5c21fb
+:ADDED: [2026-12-18 Fri 17:30]
+:END:
+
+Private notes only. Explain when the flow balances on an incomplete network or with three-body ties, and when it localises on one clique.
+
+* TODO Balance flow on incomplete networks and for higher-order ties
+:PROPERTIES:
+:ID: org:01a28bb5-40bf-70be-9390-66d9127ac95d
+:ADDED: [2026-12-18 Fri 17:30]
+:END:
+
+Evidence: [[file:../C1850/connections.org][connections round]], items 1.6 and 2.3. First test: the bowtie graph, where about one start in ten keeps an unbalanced triad at blow-up.
+

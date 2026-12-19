@@ -1,0 +1,9 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+== C. the six-node conference saddle and the icosidodecahedron ==
+sign(F a), a uniform on the sphere: value of s^T S s -> frequency {6: 0.286, 10: 0.714}
+spherical areas: 12 pentagons 0.7138 20 triangles 0.2862
+flow from the conference state + noise: s^T S s -> count {6: 578, 10: 2422}; rule 'sign(F a), a = top eigenvector of the PP part of the noise' right in 2445/3000
+== D. karate club ==
+capacity - 0.58 on every pair: misclassified by off(X^2) flow: 1 (smaller faction 16); by X'=X^2 (top eigenvector): 1 (smaller faction 16); same split: True
+capacity - 0.58 on ties only: misclassified by off(X^2) flow: 17 (smaller faction 0); by X'=X^2 (top eigenvector): 17 (smaller faction 0); same split: True
+capacity, leaders' entry set to -11: misclassified by off(X^2) flow: 4 (smaller faction 13); by X'=X^2 (top eigenvector): 1 (smaller faction 16); same split: False

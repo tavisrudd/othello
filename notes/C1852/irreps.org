@@ -1,0 +1,69 @@
+#+title: C1852 • Balance flow, irreducible representations and Hebbian learning
+#+date: 2026-12-18
+
+Private start note. Unreviewed. No novelty claim: one web search only.
+
+* Source of the idea
+Tavis pointed to Kunin, Kymn, Acosta, Marchetti and Miolane, "A Group-Theoretic
+Perspective on Neural Path Integration", arXiv:2612.09372v1. Read: abstract to the
+start of §5, and a keyword scan. It is not about Hebbian learning. It builds recurrent networks
+whose modules are irreducible representations (irreps), giving cosine wiring for head direction
+and hexagonal grid modules for planar navigation. It cites Kunin et al. 2026
+and Marchetti et al. 2026 for irrep modules emerging in training. Not opened.
+
+* Setting
+Z symmetric with zero diagonal, |Z| = 1, Z' = off(φ(Z)) − λZ, φ analytic and strictly
+convex. Hebbian reading, from [[file:../C1850/connections.org][connections.org]] 4.1, for an idealised linear
+network with symmetric signed weights, no self-connections and fixed total
+weight: one-step response gives φ = t², leaky dynamics gives φ = 1/(1−t).
+
+* Statement
+Let a finite group G act transitively on the n neurons, and let P be the projection
+onto a real irreducible invariant subspace of dimension k < n. Let Z be P with its
+diagonal deleted, normalized, and suppose its graph is connected.
+1. Z is an equilibrium. Transitivity makes the diagonal of P constant.
+2. In the space of all weights it has (k−1)(k+2)/2 unstable and (k−1)(n−k−1)
+   neutral directions (C1850, Theorems 2 and 4).
+3. Among G-invariant weights it has no unstable direction. For invariant H the block
+   PHP commutes with G and is symmetric, so it is a scalar by irreducibility, and
+   its trace is zero. If the representation occurs once, there is no neutral
+   direction either and Z is a sink in that class.
+4. If every irreducible occurs once, the flow on invariant weights keeps the
+   eigenspaces fixed and preserves the order of eigenvalues, since
+   (μ_i − μ_j)' = (μ_i − μ_j)(μ_i + μ_j − λ) for φ = t². The irreducible with the
+   largest starting eigenvalue wins for generic starts.
+5. Fully stable patterns have k = 1: the two-faction balanced states.
+Items 1 to 3 have short proofs here. Item 4 needs the limit step written out.
+
+* Reading
+With exact symmetry, learning selects a single irreducible module. Without it, every module of
+dimension at least two is unstable and weights run to two assemblies.
+- Head-direction ring: W_ij = cos(θ_i − θ_j), k = 2. Two unstable directions at any n.
+- Hexagonal grid kernel, three cosines at 60°: k = 6. Twenty unstable directions.
+
+* Numerical check
+=checks/irrep_hebb.py=, floating point:
+| kernel                       | unstable | neutral | stable |
+|------------------------------+----------+---------+--------|
+| ring, n = 24, harmonic 1     | 2        | 21      | 252    |
+| ring, n = 24, harmonic 5     | 2        | 21      | 252    |
+| 7×7 torus, hexagonal         | 20       | 210     | 945    |
+All match. From 40 invariant ring starts, the leading harmonic won each time.
+The cosine ring plus noise of size 10⁻³ ended balanced, with the ring cut into two arcs
+of twelve.
+
+* Limits
+- Symmetric linear signed networks only. Dale's law, nonlinearity and asymmetry are out.
+- The kernels match that paper's in form. Its network has squared-rectifier units and its
+  weights are constructed, so nothing here is about its dynamics. The fly data it
+  matches are feedforward inputs, not a recurrent kernel.
+- The disconnected case is not treated.
+
+* Next
+1. Prior work, the main gate. A search found that Hebbian plasticity can produce cosine
+   ring wiring (eLife 91533), that ring tuning must be precise (eLife 69841), and a
+   stability analysis of the ring (PMC6989593). None opened.
+   Also open the two 2026 papers on irreps emerging in training.
+2. Write out items 1 to 4 and the disconnected case.
+3. Test: how much symmetry breaking, or what extra term, keeps the ring stable? Compare
+   normalization with hard caps in a noisy rate network.

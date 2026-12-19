@@ -9,9 +9,17 @@
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b71-0774-76d0-8fa0-3527bad83b9b
 :ADDED: [2026-12-18 Fri 16:16]
+:GROUPS: C1854
+:CARD_PRIORITY: A
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 16:16]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- CARD_PRIORITY (none) → A [2026-12-18 Fri 17:31]
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:

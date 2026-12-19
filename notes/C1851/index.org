@@ -9,9 +9,13 @@
 :SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :ID: org:01a28b72-09f0-755e-9d70-778b67febbe4
 :ADDED: [2026-12-18 Fri 16:17]
+:GROUPS: C1854
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 16:17]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:31]
   Agent: opus-5.5-medium
   Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
 :END:
