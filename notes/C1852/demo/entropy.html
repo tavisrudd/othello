@@ -4,48 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entropy sorts correlations into two camps</title>
-<style>
-@font-face{font-family:'STIX Two Text';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/stix-regular.woff2) format('woff2')}
-@font-face{font-family:'STIX Two Text';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/stix-italic.woff2) format('woff2')}
-@font-face{font-family:'STIX Two Text';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/stix-semibold.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono.woff2) format('woff2')}
-:root{--paper:#f2eee3;--ink:#282820;--muted:#666458;--blue:#254c87;--rust:#ad3d28;--ochre:#80601f;
- --rule:color-mix(in srgb,var(--ink) 12%,transparent);--mono:'IBM Plex Mono',monospace;--serif:'STIX Two Text','STIX Two Math',Georgia,serif}
-:root[data-theme=carbon]{--paper:#181819;--ink:#eae4d8;--muted:#b1afab;--blue:#9db8e5;--rust:#dd8873;--ochre:#d9b675}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--serif)}
-main{max-width:1180px;margin:auto;padding:22px max(18px,3vw) 48px}
-.trail{display:flex;justify-content:space-between;align-items:center;gap:1em;font:13px/1.4 var(--mono);color:var(--blue)}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:400;margin:.45em 0 .25em}
-.lead{max-width:44em;margin:0 0 1em}
-button,select{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:.35em 0;min-height:44px;cursor:pointer}
-button[aria-pressed=true]{border-color:var(--rust)}
-button:disabled{color:var(--muted);cursor:default}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.controls{display:flex;flex-wrap:wrap;gap:.1em 1.5em;align-items:center;border-block:1px solid var(--rule);padding:.2em 0}
-.controls .go{color:var(--blue);font-weight:600;min-width:4.2em;text-align:left}
-.controls label{display:flex;align-items:center;gap:.6em}
-input[type=range]{accent-color:var(--rust);width:8.5em;height:44px}
-output{font:14px var(--mono);color:var(--blue);min-width:2.6em}
-.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:20px}
-figure,section{margin:0}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
-h2{font-size:22px;line-height:1.2;font-weight:400;margin:0}
-.head i{color:var(--muted);font-size:15px;white-space:nowrap;flex:none}
-svg{display:block;width:100%;height:auto;overflow:visible;font:16px var(--serif);fill:var(--ink)}
-figcaption,.cap{color:var(--muted);font-size:16px;line-height:1.4;border-top:1px solid var(--rule);padding-top:.5em;margin-top:.4em}
-#status{font-size:20px;text-align:center;margin:.9em 0 0;min-height:1.5em;font-weight:600}
-.why{border-top:1px solid var(--rule);margin-top:26px;padding-top:18px}
-.why p{margin:.5em 0}
-.math{text-align:center;font-size:1.1em;color:var(--blue);overflow-x:auto}
-.tie{cursor:pointer}.tie:hover .seen,.tie:focus .seen{stroke:var(--ochre)}.tie:focus{outline:none}
-.note{font:13px/1.5 var(--mono);color:var(--muted);margin-top:26px}
-@media(max-width:820px){.spread{grid-template-columns:minmax(0,1fr);gap:26px}}
-</style>
+<link rel="stylesheet" href="atlas.css">
 </head>
 <body>
 <main>
-<div class="trail"><span>VISUAL GUIDE / GAUSSIAN CORRELATIONS</span><button id="theme" type="button">Carbon</button></div>
+<header id="head"></header>
 <h1 id="title"></h1>
 <p class="lead" id="lead"></p>
 
@@ -93,65 +56,10 @@ figcaption,.cap{color:var(--muted);font-size:16px;line-height:1.4;border-top:1px
 </div>
 <p class="note">Private working demo. The flow is computed in floating point in this page.</p>
 </main>
+<script src="flow.js"></script>
 <script>
 'use strict';
 {
-const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
-const el=(tag,attrs,parent,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;parent.append(e);return e};
-const set=(e,attrs)=>{for(const k in attrs)e.setAttribute(k,attrs[k])};
-
-// Mathematics. Z is symmetric, hollow, of Frobenius norm one, and C = I + rZ.
-const zeros=n=>Array.from({length:n},()=>new Float64Array(n));
-function unit(Z){let s=0;for(const a of Z)for(const x of a)s+=x*x;s=Math.sqrt(s);return Z.map(a=>a.map(x=>x/s))}
-function randomZ(n){
-  const g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),Z=zeros(n);
-  for(let i=0;i<n;i++)for(let j=0;j<i;j++)Z[i][j]=Z[j][i]=g();
-  return unit(Z);
-}
-// Cholesky gives both the entropy ½ ln det C and the inverse of C.
-function factor(Z,r){
-  const n=Z.length,L=zeros(n);let h=0;
-  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
-    let s=(i===j?1:0)+r*Z[i][j];
-    for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];
-    if(i===j){if(!(s>0))return null;L[i][i]=Math.sqrt(s);h+=Math.log(L[i][i])}else L[i][j]=s/L[j][j];
-  }
-  return {L,h};
-}
-function inverse(L){
-  const n=L.length,M=zeros(n),A=zeros(n);
-  for(let c=0;c<n;c++)for(let i=c;i<n;i++){let s=i===c?1:0;for(let k=c;k<i;k++)s-=L[i][k]*M[k][c];M[i][c]=s/L[i][i]}
-  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=0;for(let k=i;k<n;k++)s+=M[k][i]*M[k][j];A[i][j]=A[j][i]=s}
-  return A;
-}
-// Gradient on the sphere, divided by r² so that small r runs at a similar speed.
-function gradient(Z,r,dir,L){
-  const n=Z.length,G=inverse(L);let s=0,q=0;
-  for(let i=0;i<n;i++)for(let j=0;j<n;j++){G[i][j]=i===j?0:dir*G[i][j]/(r*r);s+=G[i][j]*Z[i][j]}
-  for(let i=0;i<n;i++)for(let j=0;j<n;j++){G[i][j]-=s*Z[i][j];q+=G[i][j]**2}
-  return {G,size:Math.sqrt(q)};
-}
-function eigen(Z){ // Jacobi rotations
-  const n=Z.length,A=Z.map(a=>Float64Array.from(a)),V=zeros(n);for(let i=0;i<n;i++)V[i][i]=1;
-  for(let sweep=0;sweep<30;sweep++){
-    let off=0;for(let i=0;i<n;i++)for(let j=0;j<i;j++)off+=A[i][j]**2;
-    if(off<1e-22)break;
-    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
-      if(Math.abs(A[p][q])<1e-15)continue;
-      const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
-      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y}
-      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y}
-      for(let k=0;k<n;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}
-    }
-  }
-  return Array.from({length:n},(_,i)=>({value:A[i][i],vector:V.map(a=>a[i])})).sort((a,b)=>a.value-b.value);
-}
-function triads(Z){let bad=0,all=0;const n=Z.length;for(let i=0;i<n;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){all++;if(Z[i][j]*Z[j][k]*Z[k][i]<0)bad++}return {bad,all}}
-function bound(n,r,sign){ // entropy of C = I ± rZ_s
-  const a=Math.sqrt((n-1)/n),b=-1/Math.sqrt(n*(n-1));
-  return .5*(Math.log(1+sign*r*a)+(n-1)*Math.log(1+sign*r*b));
-}
-
 // State
 let n=8,r=.8,dir=1,Z,h,time,hist,running=true,settled=false,step=.02,size=1,pos,lines,nodes,epoch=0;
 function reset(next){Z=next;n=Z.length;h=factor(Z,r).h;time=0;hist=[[0,h]];settled=false;step=.02;size=1;epoch++;
@@ -264,9 +172,7 @@ $('stall').onclick=()=>{ // five friends in a ring, all other pairs negative: S�
 $('nudge').onclick=()=>{const e=randomZ(n);Z=unit(Z.map((a,i)=>a.map((x,j)=>x+.03*e[i][j])));running=true;keepGoing()};
 $('n').oninput=e=>{running=true;reset(randomZ(+e.target.value))};
 $('r').oninput=e=>{r=+e.target.value;keepGoing()};
-function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='carbon'?'Atlas':'Carbon'}
-$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='carbon'?'atlas':'carbon');
-theme(matchMedia('(prefers-color-scheme:dark)').matches?'carbon':'atlas');
+page(0);
 
 let drift=0;
 function frame(){

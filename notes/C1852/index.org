@@ -56,4 +56,4 @@ Start from [[file:irreps.org][irreps.org]] and [[file:../C1850/connections.org][
 
 
 Bridges to Gaussian entropy and eigenvalue skewness: [[file:cones.org][cones.org]].
-Interactive demo of the entropy bridge, White Atlas and Carbon: =demo/entropy.html= (open locally).
+Interactive plates, White Atlas and Carbon, opened locally from =demo/entropy.html=: entropy, three variables, unstable rest points, convexity, a ring of neurons. Shared core in =demo/flow.js=.
