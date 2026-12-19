@@ -174,7 +174,32 @@ def run(n, scale):
     return out
 
 
-res = {'n=5': run(5, R(-144, 5)), 'n=7': run(7, R(-5760, 7))}
+def general(n):
+    """Ingredients of the last section, n odd: skew-adjointness of the eliminated operator,
+    its leading coefficient, kappa != 0, and K_k^2 A'(t_k) = (-1)^(k-1) C_n binom(n,k)."""
+    c = equation(n); r = n-2; w = (n-1)//2
+    assert all(a == 0 for a in skew(c))
+    c = [expand(a/Poly(c[r], g).LC()) for a in c]; A = c[r]
+    prod = 1
+    for k in range(1, w+1): prod *= g**2 - R((n-2*k)**2, k*(n-k))
+    assert expand(A - prod) == 0 and expand(c[r-1] - R(r, 2)*diff(A, g)) == 0
+    nu = R(n-4, 2); s = Symbol('s', positive=True); jets = [s**nu]
+    for i in range(r-1): jets.append(diff(jets[-1], s))
+    lead = [0]*(r+1); lead[r] = g; lead[r-1] = R(r, 2)
+    kappa = simplify(concomitant(lead, jets, jets).subs(g, s)); assert kappa != 0
+    vol = 2*pi**R(n-1, 2)/gamma(R(n-1, 2))
+    Cn = 2*(2*pi/3)**(n-2)/(vol*gamma(R(n-2, 2)))**2
+    for k in range(1, w+1):
+        t = (n-2*k)/sqrt(R(k*(n-k))); ck = R(3*n, 2)/sqrt(R(k*(n-k)))
+        K2 = (binomial(n, k)*pi**R(n-2, 2)/(vol*gamma(R(n-2, 2))))**2/ck**(n-2)
+        assert simplify(K2*diff(A, g).subs(g, t)/((-1)**(k-1)*Cn*binomial(n, k))) == 1
+    return {'kappa': str(kappa), 'leading': str(factor(A)), 'C_n': str(simplify(Cn)),
+            'Q on intervals, over -kappa*C_n':
+                [str(1-(-1)**j*binomial(n-1, j)) for j in range(1, w+1)]}
+
+
+res = {'n=5': run(5, R(-144, 5)), 'n=7': run(7, R(-5760, 7)),
+       'general': {f'n={n}': general(n) for n in (5, 7, 9, 11)}}
 txt = json.dumps(res, indent=1, sort_keys=True) + '\n'
 if '--check' in sys.argv:
     assert open(sys.argv[sys.argv.index('--check')+1]).read() == txt

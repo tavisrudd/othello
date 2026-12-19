@@ -1,0 +1,13 @@
+n=5: derived equation = (-5/144) * (2.4)
+n=5: skew-adjoint, Q identity, half-line form, L g^2 = 616 g^3 - 476 g  OK
+n=5: constants and elimination give d(20 E|G| - 9d) = 80/(3 pi^2)  OK
+n=5: half-line integrations (4.3) and third-moment step confirmed on test functions
+n=7: derived equation = (-7/5760) * (5.1)
+n=7: skew-adjoint and (5.2) is a first integral  OK
+n=7: Q(h)/q at t1,t2,t3 = [-1, -3, -5]
+   test function: int_0^oo Lf / (5.4) = 1    int_0^oo g^2 Lf / (5.5) = 1
+   test function: int_0^oo Lf / (5.4) = 1    int_0^oo g^2 Lf / (5.5) = 1
+n=7: elimination gives (1.4)  OK
+general formula (6.1) from the stated Gram values, n = 5..13  OK
+n=5  E G^2 = 3/8  E G^4 = 81/224  kurtosis = 18/7
+n=7  E G^2 = 3/8  E G^4 = 27/64  kurtosis = 3

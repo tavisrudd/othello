@@ -18,6 +18,11 @@ typeset:
 	if test "$(ACTION)" = update; then cp "$$tmp/main.pdf" main.pdf; \
 	else cmp "$$tmp/main.pdf" main.pdf; fi
 
+UV := uv run --no-project --with sympy==1.14.0 --with mpmath==1.3.0 --with numpy==2.3.5 --with scipy==1.16.3 python -I
+
 verify:
 	cd ../checks && sha256sum -c SHA256SUMS && \
-	uv run --no-project --with sympy==1.14.0 python -I exact.py --check exact.json
+	$(UV) exact.py --check exact.json && \
+	for p in cold_derive cold_general cold_numeric; do $(UV) $$p.py | cmp - $$p.txt || exit 1; done && \
+	$(UV) density5.py | cmp - ../draft/density5.dat && \
+	$(UV) -W ignore numeric.py | cmp - numeric.txt

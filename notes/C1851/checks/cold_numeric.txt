@@ -1,0 +1,22 @@
+n = 5
+  t_2: half-integer coefficient on the right = -0.5941165767338493270422042 ;  on the right Lemma 3.1 predicts -0.5941165767338493270422042
+  f'(0) = -1.3198e-60   d = 0.6061151963646198004932   f''(0) = 0.03693726713510843561498
+  mass-1 = 6.223e-61  EG^2-3/8 = 1.1668e-61  EG^4-classical = -1.9447e-61
+  E|G| = 0.4956383660957614323636   E|G|^3 = 0.3475709662215196899145
+  sd|G| = 0.35964234   adjusted mean = 0.73885405
+  d - Gamma value = 2.3336e-61
+  residual of (1.1): 2.8004e-60
+  residual of 154E|G|^3=119E|G|-9d: -1.4935e-59
+  corollary value: 0.4956383660957614323636
+  residual of (4.2) [18 d f2 - 6 d^2 + 160/(9pi^2)]: 2.2558e-59
+n = 7
+  t_2: half-integer coefficient on the right = 0.4436443050614187236868688 ;  on the right Lemma 3.1 predicts 0.4436443050614187236868688
+  t_3: half-integer coefficient on the right = 1.160736911189845209032132e-58 ;  on the right Lemma 3.1 predicts 0
+  t_3: inner coefficient from f'(0)=0: -0.9286674381369435724189682 ; Lemma 3.1 predicts +-0.9286674381369435724189682 ; check f'''(0) = 5.3642e-58
+  f'(0) = -1.5558e-61   d = 0.6670040838490695933979   f''(0) = -1.414642469579660550365
+  mass-1 = 6.8453e-60  EG^2-3/8 = -7.7788e-62  EG^4-classical = -3.5004e-61
+  E|G| = 0.4856098355585169254812   E|G|^3 = 0.368568846248262666153
+  sd|G| = 0.3730725   adjusted mean = 0.62942228
+  bracket = 477.441833483135  (-675/2 f2 = 477.441833483135)
+  residual of (1.4): -5.9605e-53  (relative -2.6148e-58)
+  normal comparison: E|G| ratio 1.0061627  d ratio 0.97671069
