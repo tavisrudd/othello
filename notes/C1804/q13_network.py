@@ -115,7 +115,7 @@ def check(article, nodes):
     tangent = between('sec:tangent-weight-eight', 'sec:weight-ten')
     moment = between('sec:weight-ten', 'sec:minimum-geometry')
     hidden = between('sec:hidden-field', 'sec:ambient-plane')
-    ambient = between('sec:ambient-plane', 'sec:boundary')
+    ambient = between('sec:ambient-plane', 'sec:conclusion')
     # Sources: Ball and Lavrauw in the weight-eight argument, the others in the introduction.
     assert 'href="#bib-BallLavrauw2019"' in tangent
     for key in CITED_BY[MAIN]:
