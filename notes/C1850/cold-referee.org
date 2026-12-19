@@ -1,0 +1,185 @@
+Model: Claude Fable 5.2 (model ID claude-fable-5-2, as given in this run's system prompt; session directory 52f8344b-eb85-4784-aa3c-bc4b61e1a449). Cold read: the brief, notes/C1848 and all other notes on this result were not opened.
+#+TITLE: Cold referee report: Almost Every Symmetric Start Reaches Structural Balance
+#+DATE: 2026-12-18
+
+Manuscript read: notes/C1850/draft/main.pdf with main.tex, triad.tex, triad_figure.py and disclosure.tex.
+Checks written for this report: cold_landscape.py, cold_flows.py and cold_capped.py in notes/C1850/checks/.
+
+* First impression
+
+The paper proves that the pure-influence model with symmetric appraisals, $\dot X=\operatorname{off}(X^2)$, carries Lebesgue-almost every start to a balanced direction $Z_s$ in finite time, with all magnitudes equalizing. This settles part (ii) of Conjecture 1 of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo (IEEE TAC 2021). The mechanism is an inertia count of the linearization at every equilibrium of the normalized gradient flow, obtained from the splitting of a perturbation along the two eigenspaces and one regularity lemma from frame theory, followed by a standard measure-zero argument for unstable fixed sets. Readers of the TAC paper, and the physics community around the Kułakowski model, should read it; it is short, the proofs are complete, and I found no error in them.
+
+* Summary and contribution
+
+1. Theorem 1. For $n\ge3$ there is an open dense set of full measure in the symmetric zero-diagonal matrices from which the solution blows up at a finite time $T$ and $X/|X|\to Z_s$.
+2. Theorem 2. At a connected equilibrium with $k$ positive eigenvalues the linearization on the sphere has $\tfrac12(k-1)(k+2)$ unstable, $(k-1)(n-k-1)$ neutral and $\tfrac12(n-k-1)(n-k+2)$ stable directions. The balanced states are the case $k=1$, with rates $-2/\sqrt{n(n-1)}$ and $-n/\sqrt{n(n-1)}$. Every other equilibrium, connected or not, has an unstable direction.
+3. Lemma 3 (Dykema and Strawn) supplies the surjectivity that turns the eigenspace splitting into an exact inertia count.
+4. Corollary 4. Under a switching-invariant law with a density each balanced state has probability $2^{1-n}$.
+5. Side results: the three-individual phase portrait (Figure 1), the neutral directions as tangents to the equilibrium manifolds, the instability of the Paley jammed states under the normalized flow, and the failure of Theorem 1 and Corollary 4 for the capped model at $n=9$.
+
+The new content is Theorem 2(a) and (c) and their use for Theorem 1. The equilibrium classification, the gradient structure, pointwise convergence, the switching symmetry and the measure-zero tool are imported and credited.
+
+* Significance and scope
+
+1. The result closes a conjecture stated in a TAC paper and supported there only by Monte Carlo runs at $n\in\{3,5,6,15\}$. It is the natural finite-$n$ counterpart of the Marvel et al. large-$n$ statement for the model with self-appraisals, and it is cleaner: no exceptional open set, equal limiting magnitudes.
+2. The inertia table is of independent interest. It shows the equilibrium manifolds are normally hyperbolic at connected points, gives the Morse index of every connected critical point of $\operatorname{tr}Z^3$ on the sphere, and ties the model to equal-norm tight frames and (at $\lambda=0$) to symmetric conference matrices.
+3. Scope is stated accurately: symmetric starts only, part (i) of the conjecture untouched, no rate of approach, no description of the basins.
+4. Novelty. I searched for a prior proof (web search on the conjecture, the model name and the obvious method keywords; citing-work titles returned by those searches) and found none. This was a referee-level probe, not a forward-citation closure; the "to our knowledge" sentence needs the author's own recorded audit.
+
+* Correctness
+
+I rederived every step by hand and checked the main statements numerically. Verdict: the proofs of Theorems 1 and 2, Lemma 3 and Corollary 4 are correct. The items needing repair are in statements of side facts and in descriptions of sources, listed under the comments below.
+
+** Hand checks (all pass)
+
+1. Setup. $|ss^{\mathsf T}-I|^2=n(n-1)$; $Z_s=Z_{-s}$; gradient of $\tfrac13\operatorname{tr}X^3$ in $\mathcal V$ is $\operatorname{off}(X^2)$; sphere flow (3) with multiplier $\operatorname{tr}Z^3$.
+2. Equilibria. $Z^2-\lambda Z=D$ diagonal, $(d_i-d_j)z_{ij}=0$, $d=\sum_j z_{ij}^2>0$ on a nonzero block, two roots of opposite sign, both present by trace zero, $P_{ii}=-\beta/(\alpha-\beta)$ constant, same $\lambda$ on every block. Agrees with CFPB Theorem 4.4 ($p-q=\alpha$, $-q=\beta$, $D(Z^*)=-\lambda$).
+3. Lemma 3. Sum zero from $\operatorname{tr}(PMQ)=0$; annihilator computation; $P\operatorname{diag}(t)Q=0$ and its transpose give $[\operatorname{diag}(t),P]=0$; connectedness gives $t$ constant.
+4. Linearization. $D\lambda(H)=3\operatorname{tr}(Z^2H)=0$ on the tangent space, $L$ preserves it and is self-adjoint, $q(H)=2\operatorname{tr}(ZH^2)-\lambda|H|^2$.
+5. Part (a). $\operatorname{tr}(PH^2)=|A|^2+|M|^2$, so $q=(\alpha-\beta)(|A|^2-|B|^2)$; $\operatorname{tr}A=\operatorname{tr}B=0$; surjectivity onto pairs via Lemma 3; the three counts sum to $n(n-1)/2-1$; $\alpha,\beta,\lambda$ as stated.
+6. Part (b). $P=ss^{\mathsf T}/n$, $Z=Z_s$; $\sqrt{n(n-1)}L(H)_{ij}=h_i+h_j-nH_{ij}$; the two eigenfamilies and their dimensions.
+7. Part (c). $H=uv^{\mathsf T}+vu^{\mathsf T}$ has zero diagonal, is tangent, $|H|^2=2$, $q(H)=2(\alpha'-\beta)>0$. For a balanced block with isolated individuals the bound is attained: the largest rate equals $-\beta$.
+8. Theorem 1. Pointwise convergence (Łojasiewicz); time-one map is a diffeomorphism with $Dg=e^L$ at equilibria; Lee et al. Theorem 2 applies to non-isolated fixed points; basin of the sinks open; cone of full measure; time change $\mathrm d\tau=r\,\mathrm dt$, $r'=\lambda r$; $T<\infty$ because $\lambda\to(n-2)/\sqrt{n(n-1)}>0$.
+9. Corollary 4 and the faction-size probabilities, including the halving at $2j=n$.
+10. Triad. Conservation laws; the stated exceptional set is exact (I checked all tie cases: $xyz>0$ with ties still balances; $|y|=|z|\le|x|$ with $xyz<0$ runs to a saddle or sits at a source; $y=z=0$ is a saddle); on the sphere it is six great-circle arcs, the edges of a spherical tetrahedron on the four sources.
+11. Figure 1. The generator draws exactly those six arcs (three through $e_i$, three as rays through $-e_i$ toward the projection pole), shades the octants with $xyz<0$, and marks four sinks, four sources and six saddles; Euler characteristic $4+4-6=2$.
+12. Neutral directions and $n=4$. Equilibria near a connected one are connected with the same $k$; dimension $(k-1)(n-k-1)$ matches DS Theorem 4.6(i) after their swap of letters. For $n=4$, $k=2$ I solved the orthogonality equations directly: no solution has all six entries nonzero, the connected solutions are six circles each supported on a 4-cycle, meeting at the twelve matchings with $|a|=|f|$, twenty-four arcs in all. This is DS Theorem 5.3.
+13. Jammed states. $S_{ij}(S^2)_{ij}$ is balanced minus unbalanced triads on $\{i,j\}$; the MSK construction is the bordered Paley matrix, a symmetric conference matrix, so $S^2=(n-1)I$, $k=n/2$, $\lambda=0$, $(n-2)(n+4)/8$ unstable directions; at $n=6$ the counts are five, four, five.
+14. Capped model. Jacobian at a sign pattern is diagonal with entries $-2S_{ij}(S^2)_{ij}$; for three hostile cliques of three the numbers are $7$ and $1$.
+
+** Numerical checks
+
+Replay, in notes/C1850/checks/: =uv run --no-project --with numpy python -u cold_landscape.py=, and likewise cold_flows.py and cold_capped.py. Seeds are fixed in the scripts. These are referee sanity checks, not certificates.
+
+1. cold_landscape.py builds a rank-$k$ projection with constant diagonal by alternating projection for every $3\le n\le9$, $1\le k\le n-1$, confirms it is a connected equilibrium, compares the analytic $L$ with a finite-difference Jacobian of (3), and compares the inertia with the table: no mismatch. Rank of the Lemma 3 map is $n-1$ in every case. Rates at balanced states match for $n=3,4,5,7$. Four disconnected equilibria all have a positive rate. The six-person jammed state gives inertia (5, 4, 5) and $\lambda=0$. For $n=4$, $k=2$ only the three 4-cycle supports occur.
+2. cold_flows.py integrates the normalized flow from uniform random symmetric starts for $n=3,4,5,6,8,12$: every run ends balanced, with $\lambda$ at $(n-2)/\sqrt{n(n-1)}$ and a finite accumulated time $T$. At $n=12$ some runs are sign-balanced but still far from equal magnitudes at $\tau=90$; this is slow passage near a balanced block with a weakly attached bystander, whose escape rate $-\beta$ is small, and is consistent with the theorem. At $n=4$ the eight balanced states occur with equal frequency for uniform and for Gaussian starts ($\chi^2$ on seven degrees of freedom: 3.0 and 2.2). The triad rule (two strongest keep their signs, the weakest takes their product) held in every run, and the eight sampled points of the exceptional set ran to saddles or stayed at sources.
+3. cold_capped.py: figures quoted in major comment 1. Result lines of both flow scripts are recorded at the end of this report.
+
+** Sources opened
+
+| Source                            | Passage checked                                              | Outcome                                                                |
+|-----------------------------------+--------------------------------------------------------------+------------------------------------------------------------------------|
+| CFPB, arXiv:1909.11281v1          | Def. 2.3, 3.1, 3.3; Thm 4.4, 4.5; Cor. 4.7; Thm 5.2; Lemma 5.4; Section 6; Conjecture 1 | Numbers right. One description too strong (major comment 2).           |
+| CFPB, published TAC text          | theorem headers                                              | Same numbering with Roman section numerals (Theorem IV.4, V.2, ...).    |
+| Dykema–Strawn, math/0307367v2     | Lemma 4.2, Thm 4.6(i), Thm 5.3                               | Right. Their $k$ is the number of vectors and $n$ the rank: letters swapped relative to the draft. |
+| Lee et al., arXiv:1710.07406v1    | Section 2 setup, Def. 5, Thm 2 and proof                     | Right: manifold without boundary, $C^1$, $\det Dg\ne0$, non-isolated fixed points allowed. |
+| Markdahl et al., arXiv:1609.04885v4 | Section IV opening, Prop. 18, Prop. 19                     | Right. Prop. 18 (Freeman) is itself the continuous-time statement the proof needs. |
+| Marvel et al., arXiv:1010.1814    | three-node remark; Case 2 symmetry argument                  | Right: same switching argument, binomial $B(n,1/2)$.                     |
+| MSK, arXiv:0906.2893              | definition of jammed; Paley construction; Fig. 2 caption     | Right. The definition used is their weak one; the strict one is Antal et al. |
+| KGG, physics/0501073              | Section 2                                                    | Triad analysed there. The cap, eq. (5)-(6), is introduced there too.     |
+| Kułakowski 2025, Entropy 27, 841  | Sections 3 and 6                                             | Right. He attributes the (3,3,3) state to Antal et al.                   |
+| Traag et al., arXiv:1207.6588     | main text statement of the third result                      | Right.                                                                 |
+| Vaccario et al., arXiv:2611.21963v1 | Section 4.2.3                                              | Right, but the hypothesis is attributed there to Krawczyk, Kałużny and Kułakowski (EPL 118, 2017). |
+
+Not opened: the published versions of Dykema–Strawn, Lee et al. and Markdahl et al.; the Krawczyk et al. EPL paper (known here only through the review's citation); Antal, Krapivsky and Redner.
+
+* Exposition and organization
+
+1. The opening works. Object, question, conjecture and Theorem 1 are on the first page, followed by the mechanism in four sentences and a picture for $n=3$. The triad paragraph is the right model case.
+2. The proof of Theorem 2 is the heart of the paper and reads well up to the inertia count. The splitting $H=A+B+M+M^{\mathsf T}$ and the cancellation of the $M$ terms is the idea a reader should retain, and the text shows it.
+3. Places where a control or network-systems reader will stall:
+   - "In the language of frames, it describes when an equal-norm tight frame is a regular point." No frame has been defined and the map whose regular point is meant is not named. One sentence would do: the rows of an $n\times k$ matrix $V$ with $V^{\mathsf T}V=I$ and rows of equal length form such a frame, $P=VV^{\mathsf T}$, and the lemma says the diagonal map on the Grassmannian is a submersion at $P$.
+   - The Sylvester step. "$q$ is positive on the first factor, negative on the second, and zero on the kernel" compresses the one inference a referee tests: $q$ is the pull-back of a nondegenerate form of signature $(p,m)$ under a surjection, so its inertia is $(p,\dim\ker,m)$. Say so.
+   - $Z'$ in (3) is a derivative in a new time $\tau$ with $\mathrm d\tau=|X|\,\mathrm dt$. This is only said in Section 3. The "rates" of Theorem 2(b) are rates in $\tau$; in the original time everything happens before $T$.
+   - The time-one map. The reader is not told why a discrete-time theorem from optimization is used for a flow. Either say that the stable-set theorem is stated for maps, or cite the continuous-time form (Freeman, as quoted in Markdahl et al. Proposition 18), which also gives a meagre exceptional set.
+   - Which parts of Theorem 2 does Theorem 1 use? Only (b) and (c), and (c) for connected equilibria rests on (a) and Lemma 3. A sentence before the proof would let a first-pass reader skip the neutral count.
+4. Section 4 changes model twice in one page (discrete sign dynamics, normalized flow, capped flow). The Paley paragraph is a good application of Theorem 2. The capped paragraph is a boundary remark and should be visibly marked as such, with its sources straightened (major comment 3).
+5. Notation. $D$ is the diagonal matrix $Z^2-\lambda Z$ in (4), the switching matrix in Section 3, and collides with CFPB's dissonance $D$; "Let $J$ be the all-ones matrix" introduces a symbol that is never used.
+6. Style-guide points: title case is right; the abstract says "We prove"; the disclosure matches the standard text word for word; no process narration; date current. "What happens to jammed states" and "Does every group become balanced?" are question or sentence-case section titles, which is a venue matter.
+
+** What I would cut
+
+1. "With uniform starts on the sphere, the corollary says that the $2^{n-1}$ basins have equal volume." Switching is an isometry of the sphere that permutes the basins; this needs neither the corollary nor Theorem 1.
+2. The sentence on the review's hypothesis, in favour of one sentence citing the primary source.
+3. "Let $J$ be the all-ones matrix".
+4. One of the two statements that part (i) of the conjecture is open (Section 1 and Section 5 both say it; the abstract says it a third time).
+
+* Major comments
+
+1. *Capped model, last two sentences of Section 4.* "For nine individuals with uniform starts the probability is strictly smaller" is correct only once two things are said. (a) The law: the claim needs the support of the start to meet the basin of the three-clique pattern. For starts uniform on the cube $[-1,1]^{36}$, as in the source of the hypothesis, the basin contains a relatively open corner neighbourhood, so its probability is positive. For a narrow uniform law the draft gives no argument. (b) The symmetry: the capped model is also switching-equivariant, so all balanced states have equal probability $p$, and $2^{n-1}p\le 1-P(\text{three cliques})<1$. Without (b) the conclusion is only that some balanced state falls short. State both. Also say how small the effect is. In my runs (cold_capped.py, starts uniform on the cube) about six in ten thousand starts end unbalanced, every one of them in the switching class of the three-clique pattern (27 unbalanced triads), so each balanced state has probability about $2^{-8}(1-6\times10^{-4})$. From starts uniform on $[-0.1,0.1]$ or $[-0.01,0.01]$ I saw no unbalanced limit in five thousand runs each, and a start $0.2\,S$ plus noise already misses the three-clique pattern almost always. The hypothesis fails at $n=9$, but by a margin no earlier simulation would have seen, and for narrow starts the draft's sentence is unproved.
+2. *Description of CFPB Theorem 5.2.* The draft says they "proved convergence to balance when $X(0)$ has a single positive eigenvalue and no individual is isolated". Their statement (iii) is weaker: the limit has the form of their (24)-(25), a balanced block together with isolated individuals, "so that $G(Z(t))$ or one of its connected components (while the rest of nodes are isolated) reaches structural balance". The hypothesis "no individual is isolated" is not in their theorem, and the theorem does not exclude an initially attached individual becoming isolated in the limit; their Corollary 5.3 adds an energy condition to get full balance. I believe the stronger statement is true (near a balanced block with a bystander, an attached bystander on the stable manifold forces a second positive eigenvalue, of size $|w|^2/|\beta|$), but it is not what the source states. Reword to their statement, or prove the sharpening in a line and claim it.
+3. *Attribution in Section 4.* Three gaps.
+   - The cap (8) is the original model of Kułakowski, Gawroński and Gronek, their equations (5)-(6). The draft calls it "a common alternative" and credits [3] only with "the quadratic influence law".
+   - The three-cliques-of-three state and the notion of a jammed state come from Antal, Krapivsky and Redner (Phys. Rev. E 72 (2005) 036121); both MSK and Kułakowski 2025 say so. MSK's definition, which the draft uses, is their weakened one; the patterns with a positive number at every pair are exactly the strict jammed states of Antal et al. together with the balanced states. MSK's Figure 2 caption records that strict jammed states occur for $n=9$ and all $n\ge11$. That gives the draft a sharper and correctly credited sentence: the capped model has an unbalanced attracting sign pattern for $n=9$ and every $n\ge11$.
+   - The $2^{1-n}$ hypothesis is cited to a 2026 review. The review attributes it to Krawczyk, Kałużny and Kułakowski, "A small chance of paradise: equivalence of balanced states", EPL 118 (2017). Cite the primary source and read it first: by its title it claims equivalence of the balanced states, which the switching symmetry confirms for both models, so the draft should say exactly which part fails (the total, not the equality).
+4. *The measure-zero step.* It is correct as written. For this audience I would still (a) cite the published version of Lee et al. (Math. Program. 176 (2019) 311-337) beside the arXiv number, (b) cite Freeman's theorem directly, since the draft already points to Markdahl et al. Proposition 18, which is that theorem and is stated for flows, and (c) say in one clause that the fixed points of $g$ are allowed to be non-isolated because the proof covers the fixed set by countably many centre-stable charts. The remark after the proof ("Both ingredients of the first step are needed") then follows naturally.
+5. *Novelty record.* The sentence "To our knowledge the symmetric case of the conjecture had remained open" carries the paper. My probe found nothing against it, and CFPB's published version still lists generic convergence as open. The audit behind the sentence should cover work citing CFPB through 2026 and the physics literature on the Kułakowski model without self-loops, where the same statement may appear in other words.
+
+* Minor comments
+
+1. Abstract, sentence 5. "The appraisals diverge in finite time and their magnitudes become equal": their ratios tend to one; the magnitudes themselves diverge. The theorem says it correctly.
+2. Section 1, definition of balanced. Balance as defined needs every $x_{ij}\ne0$. Say that a zero appraisal counts as unbalanced, since saddles with zeros appear on the next page.
+3. Section 1, "Solutions of (1) can diverge in finite time, so what matters is the direction". Add that the direction obeys an autonomous equation after a change of time; this is where $\tau$ should be introduced.
+4. Three individuals. "keep their signs for ever": until the blow-up time. "The weakest ends with the sign of their product": one clause is missing. While $xyz<0$ all three magnitudes decrease, so there is no blow-up before the weakest crosses zero, and it crosses in finite time because $|\dot z|\ge\sqrt{c_1c_2}$.
+5. Three individuals. "Convergence to balance fails exactly when ...": say what happens instead (a saddle direction, or a stationary source direction with $X\to0$).
+6. Figure 1. Label the four sinks by their sign patterns and the axes $x,y,z$ of the saddles; a reader cannot tell which disc is which two-faction state. The clip circle removes most of the fourth unbalanced octant, so the outer shading appears as three slivers; say in the caption that the unbounded region beyond the outer squares is the all-hostile octant. State that each thick curve is an arc of a great circle $y=\pm z$ and so on.
+7. Earlier work. "The probability of balance tends to one as $n\to\infty$": name the law, namely the random symmetric starts with independent entries treated in [7].
+8. Earlier work. "They also gave an instability result for equilibria at which the sum ... is at most zero [Lemma 5.4]". Fair. It may help the reader to know why it does not suffice: the sign condition holds only for $k\ge n/2$, so it leaves out every connected equilibrium with $2\le k<n/2$, and their Jacobian is taken on all zero-diagonal matrices, not on the symmetric tangent space.
+9. Section 2, first paragraph. "The function $\lambda$ increases along trajectories": strictly, off equilibria.
+10. Theorem 2(a). State that every $k$ from $1$ to $n-1$ occurs; DS Theorem 4.6(i) says the connected stratum is nonempty.
+11. Theorem 2(a). Setting a table inside the theorem with "directions" in the header row reads oddly; a displayed triple with labels would be plainer.
+12. After Theorem 2. "The value of $\lambda$ is from [1, Theorem 4.4]" but the proof rederives it; say "agrees with".
+13. Lemma 3. Warn that Dykema and Strawn write $k$ for the number of vectors and $n$ for the dimension, and that their lemma is the general statement (a basis of the annihilator indexed by the components), of which this is the connected case.
+14. Proof of Theorem 2, part (a). "The kernel consists of the $M$ with ..." should read "of the $H=M+M^{\mathsf T}$ with $M=PMQ$ and ...".
+15. Proof of Theorem 2, part (b). "Conversely, (2) is an equilibrium of this form": show $\alpha-\beta=n/\sqrt{n(n-1)}$, which is the whole check.
+16. Proof of Theorem 2, part (c). Note that a nonzero block exists because $|Z|=1$, and that the bound $q(H)/|H|^2=\alpha'-\beta$ is the exact top rate for a balanced block with bystanders.
+17. "What the neutral directions mean." The equilibrium set consists of the matrices $(\alpha-\beta)P+\beta I$, not of the projections. Add the half-line that nearby equilibria are connected with the same $k$. Draw the conclusion the paragraph is heading for: the equilibrium manifolds are normally hyperbolic at connected points. "These manifolds can meet at disconnected equilibria": for $n=4$ give the picture (six circles through twelve two-pair states, plus the circles of two unequal pairs, which are disconnected equilibria and lie outside the Dykema–Strawn graph).
+18. Proof of Theorem 1. "By a theorem of Łojasiewicz": cite Łojasiewicz, not only the two papers that quote him.
+19. Proof of Theorem 1, "Return to $X$". Say that $X(0)=0$ and the null cone over the exceptional set are excluded, and that uniqueness for (1) identifies $rZ$ with the solution.
+20. Corollary 4. "has a density on $\mathcal V$": with respect to Lebesgue measure. The abstract's version (one individual's appraisals reverse sign) generates all switchings; say so once.
+21. After Corollary 4. Marvel et al. assume independent entries with symmetric distributions; the corollary's hypothesis is weaker (any switching-invariant density), which is worth one clause.
+22. Section 4, first paragraph. Cite Antal et al. for "jammed". "Jammed means that this number is never negative": for every pair.
+23. Section 4, second paragraph. Name the object: $S^2=(n-1)I$ with zero diagonal says $S$ is a symmetric conference matrix, so the statement covers every such matrix, not only the Paley family, and the corresponding frames are equiangular.
+24. Section 4, "No single reversal helps, but small simultaneous changes of several appraisals do." "Helps" has changed meaning between the clauses, from lowering the triad count to raising $\operatorname{tr}Z^3$ at second order. Say which.
+25. Section 4, capped model. "which keeps every $x_{ij}$ in $[-1,1]$": if it starts there.
+26. Section 5. "With three individuals ... the two strongest appraisals decide": for generic starts.
+27. References. [1]: give the published numbering, which differs only in Roman section numerals. [2]: the journal reference was not checked here. [5]: add the journal version. [10]: replace or supplement by the primary source.
+
+* Results of cold_flows.py and cold_capped.py
+
+#+BEGIN_EXAMPLE
+Theorem 1: random symmetric starts, normalized flow
+n= 3 starts=2000 balanced=2000 max|ratio-1|=5.3e-15 lambda-(n-2)/sqrt(n(n-1)) max=2.2e-16 blow-up time T*r0: median 3.449 (finite, log r end median 36)
+n= 4 starts=2000 balanced=2000 max|ratio-1|=1.1e-14 lambda-(n-2)/sqrt(n(n-1)) max=2.2e-16 blow-up time T*r0: median 2.969 (finite, log r end median 51)
+n= 5 starts=2000 balanced=2000 max|ratio-1|=2.9e-12 lambda-(n-2)/sqrt(n(n-1)) max=1.0e-15 blow-up time T*r0: median 2.713 (finite, log r end median 59)
+n= 6 starts=1000 balanced=1000 max|ratio-1|=1.7e-09 lambda-(n-2)/sqrt(n(n-1)) max=1.6e-15 blow-up time T*r0: median 2.670 (finite, log r end median 64)
+n= 8 starts=500 balanced=500 max|ratio-1|=3.1e-03 lambda-(n-2)/sqrt(n(n-1)) max=7.4e-07 blow-up time T*r0: median 2.680 (finite, log r end median 70)
+n=12 starts=200 balanced=200 max|ratio-1|=2.6e+02 lambda-(n-2)/sqrt(n(n-1)) max=1.2e-02 blow-up time T*r0: median 2.796 (finite, log r end median 76)
+
+Corollary 4 at n = 4: frequencies of the 8 balanced states, uniform and Gaussian starts
+uniform balanced 20000 of 20000 counts [2464, 2513, 2471, 2530, 2515, 2511, 2453, 2543] chi2(7 dof)=3.0
+gauss balanced 20000 of 20000 counts [2518, 2482, 2526, 2447, 2514, 2499, 2484, 2530] chi2(7 dof)=2.2
+
+Triad: exact rule versus integration of x'=yz, y'=zx, z'=xy on the sphere
+limit signs follow 'two strongest keep sign, weakest takes their product': 20000 of 20000
+  start [ 1.  0. -0.] -> direction [0.7071 0.     0.    ] not balanced
+  start [-1.  0.  0.] -> direction [-0.7071  0.      0.    ] not balanced
+  start [ 1.   0.3 -0.3] -> direction [ 0.7071  0.     -0.    ] not balanced
+  start [-1.   0.3  0.3] -> direction [-0.7071  0.      0.    ] not balanced
+  start [ 1.   0.7 -0.7] -> direction [ 0.7071  0.     -0.    ] not balanced
+  start [-1.   0.7  0.7] -> direction [-0.7071  0.      0.    ] not balanced
+  start [ 1.  1. -1.] -> direction [ 0.4082  0.4082 -0.4082] not balanced
+  start [-1.  1.  1.] -> direction [-0.4082  0.4082  0.4082] not balanced
+
+Capped model at n = 9
+numbers S_ij (S^2)_ij: inside [7.0] between [1.0]
+Jacobian at the three-clique pattern: off-diagonal max 0.0e+00 diagonal values [-14.0, -2.0]
+uniform on [-1.0,1.0]: 5000 starts, converged to a sign pattern 5000, balanced 4999, unbalanced sign patterns 1 (three cliques of three: 0), all-friendly 18 (2^-8 * B = 20)
+uniform on [-0.1,0.1]: 5000 starts, converged to a sign pattern 5000, balanced 5000, unbalanced sign patterns 0 (three cliques of three: 0), all-friendly 21 (2^-8 * B = 20)
+uniform on [-0.01,0.01]: 5000 starts, converged to a sign pattern 5000, balanced 5000, unbalanced sign patterns 0 (three cliques of three: 0), all-friendly 29 (2^-8 * B = 20)
+
+# cold_capped.py (last cumulative line, then the basin probe)
+starts so far 40000: not converged 0, unbalanced limits by number of unbalanced triads {27: 24}
+three hostile cliques of three have 27 unbalanced triads; switching preserves that number
+start 0.5*S + uniform noise of size 0.2: 922 of 2000 end at the three-clique pattern
+start 0.3*S + uniform noise of size 0.2: 61 of 2000 end at the three-clique pattern
+start 0.2*S + uniform noise of size 0.2: 4 of 2000 end at the three-clique pattern
+#+END_EXAMPLE
+
+* Recommendation
+
+Accept after minor revision.
+
+Reasons. The main theorem is correct, complete and settles a stated conjecture from the field's leading journal with a short argument whose key step (the $A$, $B$, $M$ splitting and the Dykema–Strawn lemma) is new in this context and reusable. Nothing in the proofs needs repair. The required changes are confined to one unsupported closing claim about the capped model, one over-strong description of a prior theorem, three attributions, and a handful of glosses for readers who do not know frames.
+
+Venue. The natural home is IEEE Transactions on Automatic Control as a Technical Note, since the conjecture was posed there and the tools (Łojasiewicz convergence plus null attraction of unstable sets) are the ones that readership already uses. IEEE Control Systems Letters and Systems & Control Letters also fit at this length; Automatica as a brief paper is possible. SIAM Journal on Applied Dynamical Systems would suit a version that expands the $n=4$ equilibrium graph and the basin geometry. Physical Review E would reach the Kułakowski-model community but would want Section 4 enlarged and the proofs shortened; I would not choose it first. For a control venue the sociological first paragraph can stay as short as it is, the theorem-first order is right, and the section titles should become declarative.
