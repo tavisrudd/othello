@@ -149,6 +149,21 @@ Cover and Conference-Matrix Rigidity*
 - *Scope:* irreducible conjugate-orthogonal Weil representations of even dimension over an unramified quadratic extension of a local field of odd residue characteristic.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/frobenius-avoidance) · [DOI](https://doi.org/10.5281/zenodo.25196853).
 
+## Combinatorics: Enumeration, Search, and Graphs
+
+**Active unnumbered candidate · `conference-cut-spectra`** — *Balanced Cuts of Conference
+Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*
+- *Lane:* `golden`.
+- *Status:* deposited as DOI `10.5281/zenodo.21766747`, with a standalone mirror and an
+  immutable-source release policy; no submission has occurred.
+- *Owns:* the classification of symmetric conference matrices whose normalized balanced
+  cross-block Gram spectrum is cut-independent; the order-six continuous-control optimum; the
+  Hermitian triangle-holonomy parametrization of the degree-three Pareto frontier; quantitative
+  rigidity relative to the real switching class; the general orientation refinement for port
+  transfers; and the six-mode conference-interferometer application.
+- *Lean:* the `conference_cut_spectra` export area is configured but is not adopted on the
+  finitegeom repository, so this paper's Lean development currently sits outside the shared library.
+
 ## Exact Sampling Distributions
 
 **`skewness-k3`** — *A K3 Period for the Density of Sample Skewness at Zero*
@@ -290,19 +305,6 @@ of Eight-Arcs*
 **Working notes · `punctured-conic-reconstruction`** — *Reconstructing a Conic from Two Punctured Cubes*
 - First public deposit 2026-12-13. [Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25141307).
 - A family of $2d+1$ chord concurrences determines the labelled conic configuration over any ambient field. A linear number of tests suffices after erasures that leave at least $7q/8$ labels.
-
-**Active unnumbered candidate · `conference-cut-spectra`** — *Balanced Cuts of Conference
-Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*
-- *Lane:* `golden`.
-- *Status:* deposited as DOI `10.5281/zenodo.21766747`, with a standalone mirror and an
-  immutable-source release policy; no submission has occurred.
-- *Owns:* the classification of symmetric conference matrices whose normalized balanced
-  cross-block Gram spectrum is cut-independent; the order-six continuous-control optimum; the
-  Hermitian triangle-holonomy parametrization of the degree-three Pareto frontier; quantitative
-  rigidity relative to the real switching class; the general orientation refinement for port
-  transfers; and the six-mode conference-interferometer application.
-- *Lean:* the `conference_cut_spectra` export area is configured but is not adopted on the
-  finitegeom repository, so this paper's Lean development currently sits outside the shared library.
 
 ## Quantum Information and Linear Recovery
 
