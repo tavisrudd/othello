@@ -116,10 +116,10 @@
     "companion_pdf_sha256": "94d87fd709d7b9396e0748d2fddf909d78b72ab0b7eaffab722963a1267d9713",
     "companion_trust_sha256": "884603c4596e2827acae3c9b26a5e43fa2bd2808c664438fd5f833d7ff19d90a",
     "formal_companion_sha256": "50ede42f3cb831d2fbef71ef62ab06279627cdeda86a868c195013dcb6d3603d",
-    "manuscript_pdf_sha256": "bad9cd364ed6264bd9d247ab7f1143159014074b261e54b01ec9cc23a17b8cd4",
-    "manuscript_sha256": "36bfd548082093462a4b24ed4d547fb5ec666d718cc2d381272872d67e7712bf",
-    "release_surface_sha256": "5428aabb7b4b80d04e9fd5321d3181cb692389da40a29b5f9c6ccf7e38bcea86",
-    "statement_identity_sha256": "36919af6a2e11053b6eb9938f707f3f95d3794354fdb6cad46d2070c5389cce3"
+    "manuscript_pdf_sha256": "2fb5d1f02ae009eb89ee1da032c2a40d79de375f247627ddec30fa3a633f1bfd",
+    "manuscript_sha256": "7c360dac84f2588a8f34294287fb545bae0a3ce2d7614e6787d5bd9508cee32b",
+    "release_surface_sha256": "2ff38549165f860c5ec55795d30d14c8ad230787fc26d3c4eab5f9a650efb802",
+    "statement_identity_sha256": "aeca5f377f8032b888971843df51a9432610dc8b04c64ec852ce6a72146b99ad"
   },
   "status": "passed"
 }
