@@ -60,6 +60,23 @@ for(const width of [1440,375]){
   check(!q('.katex-error'),'alternate theme');
   q('button[data-pane=notation]').click();await delay();
   check(q('#companion [data-entry]'),'notation');
+  // Every note typesets its formulas between dollar signs: no placeholder, no Unicode mathematics, no undefined macro.
+  const entries=JSON.parse(q('#notation').textContent),prof=JSON.parse(q('#sources').textContent).profile;
+  for(const [n,e] of entries.entries()){
+    check(!e.title.includes('$'),'dollar in title '+n);
+    for(const field of ['title','kind','meaning','limits']){
+      const text=e[field]||'';
+      check(!/None\./.test(text),'placeholder '+n+' '+field);
+      check(!/[^\x00-\x7F]/.test(text.replace(/[éÉ\u2013\u2014\u2019\u201c\u201d]/g,'')),'unicode '+n+' '+field+': '+text.slice(0,60));
+      check((text.split('$').length-1)%2===0,'unbalanced dollars '+n+' '+field);
+      for(const m of text.matchAll(/\$([^$]+)\$/g)){
+        try{w.katex.renderToString(m[1],{macros:{...prof.macros},throwOnError:true,strict:'error'})}
+        catch(err){check(false,'katex '+n+' '+field+': '+m[1].slice(0,40)+' '+err.message.slice(0,70))}
+      }
+    }
+  }
+  q('#companion').querySelectorAll('details[data-entry]').forEach(row=>{row.open=true});await delay();
+  check(!q('#companion .katex-error'),'katex error in an open notation entry');
   const [v,doc,get,many]=await load('proof/#thm:pfaffian',width);
   const chapters=many('.chapters a:not(#indexLink)');
   check(chapters.length===6,'guide chapters');
