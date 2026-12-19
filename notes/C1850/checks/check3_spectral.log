@@ -1,0 +1,37 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+/cache/tavis/uv/archive-v0/rPWv_xyHPvVganK4/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: overflow encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+/cache/tavis/uv/archive-v0/rPWv_xyHPvVganK4/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:106: RuntimeWarning: invalid value encountered in dot
+  return np.dot(K.T, self.E) * h
+item1 conf6: max |q-form|,|fd-q|,|trA|,|trB| = 3.24e-07
+item1 clebsch: max |q-form|,|fd-q|,|trA|,|trB| = 1.40e-07
+item1 Zs5: max |q-form|,|fd-q|,|trA|,|trB| = 6.95e-07
+item2 n=3: |skew-sqrt(n)lam|=2.2e-16 lam(Zs)=0.4082 max two-valued=0.4082 sampled max=0.4082
+item2 n=4: |skew-sqrt(n)lam|=9.4e-16 lam(Zs)=0.5774 max two-valued=0.5774 sampled max=0.5619
+item2 n=7: |skew-sqrt(n)lam|=1.0e-16 lam(Zs)=0.7715 max two-valued=0.7715 sampled max=0.4284
+item3 even m=2 n=4: balanced limit with finite T in 30/30
+item3 even m=2 n=6: balanced limit with finite T in 30/30
+item3 even m=3 n=4: balanced limit with finite T in 30/30
+item3 even m=3 n=6: balanced limit with finite T in 30/30
+item3 entropy n=4 r=0.3: logdet two-valued k=1..: argmax k=1 val=-0.04079 sampled max=-0.04097
+item3 entropy n=4 r=1.0: logdet two-valued k=1..: argmax k=1 val=-0.39807 sampled max=-0.39997
+item3 entropy n=6 r=0.3: logdet two-valued k=1..: argmax k=1 val=-0.03959 sampled max=-0.04150
+item3 entropy n=6 r=1.0: logdet two-valued k=1..: argmax k=1 val=-0.35937 sampled max=-0.40498
+item3 entropy n=9 r=0.3: logdet two-valued k=1..: argmax k=1 val=-0.03889 sampled max=-0.04186
+item3 entropy n=9 r=1.0: logdet two-valued k=1..: argmax k=1 val=-0.33902 sampled max=-0.45156
+item3 entropy beyond n=4 r=1.50: feasible k=[1, 2] argmax k=1
+item3 entropy beyond n=4 r=3.12: feasible k=[1] argmax k=1
+item3 entropy beyond n=6 r=1.50: feasible k=[1, 2, 3, 4] argmax k=1
+item3 entropy beyond n=6 r=4.93: feasible k=[1] argmax k=1
+item3 entropy ascent n=5 r=1: balanced limit in 30/30
+item3 expansion r=0.1: remainder/r^4 = -0.0818  (-tr Z^4/4 = -0.0832)
+item3 expansion r=0.05: remainder/r^4 = -0.0824  (-tr Z^4/4 = -0.0832)
+item3 domain: min eig bound -sqrt((n-1)/n), n=3: -0.816496580927726
+item3 cube n=3: Hessian eig range at -Zs [0.0000,0.0000], predicted -n(n-3)b^2=0.0000
+item3 cube n=4: Hessian eig range at -Zs [-0.3333,-0.1667], predicted -n(n-3)b^2=-0.3333
+item3 cube n=5: Hessian eig range at -Zs [-0.5000,-0.2000], predicted -n(n-3)b^2=-0.5000
+item3 cube n=8: Hessian eig range at -Zs [-0.7143,-0.1786], predicted -n(n-3)b^2=-0.7143
+item3 cube n=5: starts near -Zs returning to -Zs: 20/20
+item3 odd power 3: (phi[a,b]-phi'(b))/b^(2m) for n=3,4,5 = [0.0, 4.0, 10.0]
+item3 odd power 5: (phi[a,b]-phi'(b))/b^(2m) for n=3,4,5 = [6.0, 56.0, 200.0]
+item3 odd power 7: (phi[a,b]-phi'(b))/b^(2m) for n=3,4,5 = [36.0, 540.0, 3270.0]

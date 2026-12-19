@@ -1,0 +1,13 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+cap bound: min over n=3..12 of (1/2)sin^(N-1) - c = -1.11e-16 (>= 0 up to quadrature)
+n=3: bound 2^(n-2)(2/n)^((N-1)/2) = 1.333e+00; exact cap share/basin share = 8.453e-01
+n=4: bound 2^(n-2)(2/n)^((N-1)/2) = 7.071e-01; exact cap share/basin share = 3.023e-01
+n=5: bound 2^(n-2)(2/n)^((N-1)/2) = 1.295e-01; exact cap share/basin share = 4.097e-02
+n=10: bound 2^(n-2)(2/n)^((N-1)/2) = 1.074e-13; exact cap share/basin share = 1.428e-14
+n=3: sampled share of basin (+,+,+) = 0.2504 (1/4); largest cosine outside the basin = 0.5768; smallest cosine inside = 0.3351; cos(arcsin sqrt(2/3)) = 0.5774
+n=3: all sampled points with cosine > 1/sqrt3 lie in the basin: True
+n=7: rho=0.894 exact P(|cos|>=rho)=1.99e-08 <= (1-rho^2)^((N-1)/2)=1.02e-07 <= e^-(n+1)=3.35e-04; union 2.15e-02 <= (2/e)^n=1.17e-01
+n=10: rho=0.707 exact P(|cos|>=rho)=3.95e-08 <= (1-rho^2)^((N-1)/2)=2.38e-07 <= e^-(n+1)=1.67e-05; union 8.55e-03 <= (2/e)^n=4.65e-02
+n=30: rho=0.378 exact P(|cos|>=rho)=2.97e-16 <= (1-rho^2)^((N-1)/2)=2.97e-15 <= e^-(n+1)=3.44e-14; union 1.85e-05 <= (2/e)^n=1.00e-04
+n=4: min of T on the unit sphere of q = 1.73205 (sqrt3 = 1.73205)
+n=4: largest cosine on T(p)=T(q): 0.707107; cos(arcsin sqrt(2/4)) = 0.707107; on the triad separatrix p=(1,0,0), q=0: 0.577350

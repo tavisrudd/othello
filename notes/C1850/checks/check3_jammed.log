@@ -1,0 +1,17 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Clebsch: degree {np.int64(5)} A spectrum {np.int64(-3): np.int64(5), np.int64(1): np.int64(10), np.int64(5): np.int64(1)} S spectrum {np.int64(-3): np.int64(10), np.int64(5): np.int64(6)}
+S^2 = 2S + 15I: True ; S_ij (S^2)_ij off-diagonal values: {np.int64(2)}
+unbalanced triads: 240 of 560
+equilibrium residual 0.0e+00; lambda=0.129099 (4/sqrt960=0.129099); inertia (+,0,-) = (20,45,54)  predicted (20,45,54)
+capped Jacobian at Clebsch S: off-diagonal max 0.0e+00; diagonal values {np.float64(-4.0)} (predicted -2*2)
+capped flow from a perturbed start returns to S: True
+n=4: switching classes with S_ij(S^2)_ij > 0 for all pairs and not balanced: 0
+n=5: switching classes with S_ij(S^2)_ij > 0 for all pairs and not balanced: 0
+n=6: switching classes with S_ij(S^2)_ij > 0 for all pairs and not balanced: 0
+n=7: switching classes with S_ij(S^2)_ij > 0 for all pairs and not balanced: 0
+n=8: switching classes with S_ij(S^2)_ij > 0 for all pairs and not balanced: 0
+n=9: strictly jammed pattern found by descent after 35 random starts
+   n=9 example, S*(S@S) off-diagonal values: {np.int64(1), np.int64(7)}
+n=10: none found in the random-start descent (no proof of absence)
+n=11: strictly jammed pattern found by descent after 280 random starts
+n=12: strictly jammed pattern found by descent after 344 random starts

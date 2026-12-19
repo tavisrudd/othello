@@ -1,0 +1,268 @@
+#+TITLE: C1850 check 3: targeted mathematical check of selected passages
+#+DATE: 2026-12-18
+
+* Identity and scope
+
+- Reviewer model, as stated by my system prompt: Claude Fable 5.2, model ID
+  =claude-fable-5-2=, run as a sub-agent. No run ID is visible from inside
+  the run; the launching session holds it.
+- Input: =notes/C1850/draft/main.tex= as on disk at the time of the run,
+  read once in full, and =papers/style-guide.md= in full. No other file in
+  =notes/C1850/=, =notes/C1848/= or =notes/C1852/= was opened, apart from the
+  scripts I wrote (below).
+- This is a targeted check of six named passages. It is not a full cold
+  referee read and must not be counted as one. Sections 4 and the proofs of
+  the landscape and convexity theorems were read for context only and are
+  not certified here. Citations (AKR, K25, KGG, V26, DS) were not checked
+  against their sources.
+- Nothing in the manuscript was edited and nothing was committed.
+
+* Verdicts
+
+| Item | Passage                                                    | Verdict                                                       |
+|------+------------------------------------------------------------+---------------------------------------------------------------|
+| 1    | Sec. 1, second variation in one line                       | Correct. One presentational gap (G1).                         |
+| 2    | Sec. 2, skewness and its maximum                           | Correct. Maximum is asserted without reason or citation (G2). |
+| 3a   | Sec. 3, cor:even                                           | Correct as written.                                           |
+| 3b   | Sec. 3, "Balance as greatest entropy"                      | Correct. Two gaps of statement (G3, G4).                      |
+| 3c   | Sec. 3, "Odd powers fail"                                  | Correct for the cube; heading claims more than is shown (G5). |
+| 4    | Sec. 5.2, prop:basins, n = 3 radius, near-orthogonality    | Correct. One wording point (E4).                              |
+| 5    | Sec. 5.3, prop:four (a)-(c), integral for T(p)             | Correct, including ties, signs, infinite times, null set.     |
+| 6    | Sec. 5.4, Clebsch example and capped paragraph             | Correct. One scope gap (G6); one imported claim not rechecked.|
+
+I found no mathematical error in any of the six passages. Every formula and
+number in them was rederived by hand and, where a test was possible,
+confirmed numerically.
+
+* Rederivations, by item
+
+** 1. Second variation
+- With f = (1/3) tr Z^3 on the sphere and H tangent, the second derivative
+  along the great circle is d^2 f(H,H) - df(Z)|H|^2 = 2 tr(Z H^2) - lambda |H|^2,
+  which is q(H) of eq:q. So "second variation of the potential" is exact for
+  the potential (1/3) tr Z^3, with no stray factor.
+- Z = alpha P + beta Q gives tr(Z H^2) = alpha(|A|^2+|M|^2) + beta(|B|^2+|M|^2),
+  |H|^2 = |A|^2+|B|^2+2|M|^2, and the M terms cancel because
+  lambda = alpha + beta. Result (alpha-beta)(|A|^2-|B|^2). Confirmed.
+- tr A = tr B = 0 follows from tr H = 0 and tr(ZH) = 0 since alpha != beta.
+- Balanced: rank P = 1, traceless A on a line is 0. Other connected
+  equilibria: k >= 2, a nonzero traceless A exists, and Lemma lem:onto
+  supplies M so that H has zero diagonal with B = 0.
+- Numerical: q, the closed form and a finite-difference second derivative
+  agree to 1e-6 at the six-person conference state, the Clebsch state and a
+  balanced state.
+
+** 2. Skewness
+- Eigenvalues have mean 0 and variance 1/n, so the skewness is
+  (lambda/n)/(1/n)^{3/2} = sqrt(n) lambda. Correct.
+- Maximum: over all real spectra with sum 0 and sum of squares 1 the
+  critical spectra are two-valued with value (n-2k)/sqrt(nk(n-k)), decreasing
+  in k, so the maximum is (n-2)/sqrt(n(n-1)), attained on S exactly at the
+  balanced states (a rank-one P with zero-diagonal Z forces P = ss^T/n).
+  The claim is true, and the balanced states are the only maximizers.
+
+** 3a. cor:even
+- X = rZ: dr/dt = r^{2m} tr Z^{2m+1}, dZ/dt = r^{2m-1}(off(Z^{2m}) - lambda Z).
+  With d tau = r^{2m-1} dt this is eq:convex and r' = lambda r; t = int r^{1-2m} d tau.
+- t^{2m} is real-analytic and strictly convex on (-1,1) (second derivative
+  vanishes only at 0 for m >= 2, which does not spoil strictness).
+- lambda(Z_s) = alpha^{2m+1} + (n-1) beta^{2m+1} with alpha = (n-1)|beta|:
+  the printed value is right and positive for n >= 3.
+- Numerical: for exponents 4 and 6, random starts in small groups all reach
+  a balanced direction with a convergent time integral.
+
+** 3b. Entropy
+- Range and domain: the least eigenvalue on S is at least -sqrt((n-1)/n) > -1,
+  so I + rZ is positive definite for r <= 1 with unit diagonal. phi(t) = r/(1+rt)
+  has its pole at -1/r <= -1, so it is analytic on (-1,1), and
+  phi'' = 2r^3/(1+rt)^3 > 0. The hypotheses of thm:convex hold exactly for
+  0 < r <= 1. (phi is decreasing and lambda = n - tr C^{-1} <= 0; neither
+  matters on the sphere.)
+- Time change: the gradient of (1/2) log det(I+rZ) is (1/2) off(phi(Z)), so
+  the factor is 1/2. F = log(1+rt) has F' = phi. Correct.
+- Sum of squares: over ordered pairs i != j the sum is r^2 |Z|^2 = r^2.
+- Maximality: true. Among two-valued spectra k = 1 maximizes log det for
+  every tested n and r, and random sampling never exceeds it.
+- Expansion: r tr Z - (r^2/2) tr Z^2 + (r^3/3) tr Z^3 - ... with tr Z = 0,
+  tr Z^2 = 1. Correct; the remainder is -(r^4/4) tr Z^4 + O(r^5), confirmed.
+- Numerical: entropy ascent at r = 1 reaches a balanced state from every
+  random start tried. Note for anyone re-running: lambda < 0 here, so the
+  unit sphere repels numerically and the integrator must divide by the
+  exact norm.
+
+** 3c. Cube
+- n = 3: tr Z^4 = (tr Z^2)^2/2 on traceless 3x3 matrices. Constant. Correct.
+- phi[alpha,beta] - phi'(beta) = alpha^2 + alpha beta - 2 beta^2
+  = (alpha-beta)(alpha+2beta) = n(n-3) beta^2. Correct, positive for n >= 4.
+- Z_s is an equilibrium for any phi (two eigenvalues), the Daleckii-Krein
+  form holds for any smooth phi, the M-coefficient vanishes, and the kernel
+  of H -> (A,B) has dimension k(n-k)-(n-1) = 0 at k = 1. So the form is
+  negative definite on the tangent space, Z_s is a sink, and by oddness of
+  the vector field so is -Z_s. In -Z_s every triad product is negative.
+- Numerical: Hessian at -Z_s is negative definite for n = 4, 5, 8 with
+  extreme eigenvalue -n(n-3) beta^2, and vanishes for n = 3; starts near
+  -Z_s return to it.
+
+** 4. Basins
+- Fixed set of E, invariance, projection norm sqrt(1-2/n), angle: correct.
+- Cap inequality: D = (1/2) sin^{N-1} - c vanishes at 0 and pi/2 and
+  D' = sin^{N-2} ((N-1) cos/2 - 1/I) with a decreasing bracket, so D' changes
+  sign at most once, from + to -, and D >= 0. Correct for N >= 3. Checked by
+  quadrature for n = 3..12.
+- Fraction: (1/2)(2/n)^{(N-1)/2} / 2^{1-n}. Correct. Ten individuals:
+  2^8 (1/5)^22 = 1.07e-13. Correct.
+- n = 3: the basin of (+,+,+) is the set where the two largest magnitudes
+  are positive (plus ties with positive product). Its boundary lies on the
+  great circles y+z = 0, x+z = 0, x+y = 0, and on (x, y, -y), x >= y >= 0, the
+  cosine to (1,1,1)/sqrt3 is x/sqrt(3(x^2+2y^2)), greatest at the saddle
+  (1,0,0), where it is 1/sqrt3. So the inscribed radius is
+  arccos(1/sqrt3) = arcsin sqrt(2/3). Attained. Sampling agrees.
+- Near-orthogonality: N-1 = (n-2)(n+1)/2, (N-1) rho^2/2 = n+1, rho < 1 needs
+  n >= 7, two-sided probability is 2c(arccos rho) <= (1-rho^2)^{(N-1)/2}, and
+  the union bound gives 2^{n-1} e^{-(n+1)} = (2/e)^n/(2e). All correct; the
+  stated bound has a spare factor 2e.
+
+** 5. Four individuals
+- All six equations for p and q verified by hand and on random matrices.
+- Triad dichotomy: differences of squares are conserved, so the order of
+  magnitudes is; with product > 0 the weakest magnitude w obeys
+  w' = sqrt((w^2+a)(w^2+b)) with a, b >= 0, including ties; with a tie of the
+  two weakest and product <= 0 the solution is global and bounded. So
+  "fails to diverge exactly when" is right, and the exceptional set has
+  codimension one. w(T-t) -> 1 follows from T-t = 1/w + O(w^{-3}).
+- (a), (b): x_12 = (p_1-q_1)/2, x_34 = (p_1+q_1)/2 and so on. Sign cases
+  checked one by one, including "only x_34 positive gives individual 2
+  alone". T(q) = infinity is covered in (a) since q is then global.
+- (c): finite tie gives three zero entries in the limit direction; both
+  infinite gives no finite-time divergence, and a balanced limit would force
+  one. Scaling T(cq) = T(q)/c, lower semicontinuity (so T is Borel) and
+  Fubini in polar coordinates for q give the null set.
+- T(p): with w = sign(p_1 p_2) p_3, w' = |p_1 p_2| = sqrt((w^2+a)(w^2+b))
+  holds throughout, also while w < 0, since p_1, p_2 keep their signs. The
+  integral is correct for both sign cases and is of the first kind.
+- Switching individual 1 exchanges p and q exactly; switching another
+  exchanges them up to two sign changes, which preserve T. So the two
+  orders are equally likely.
+- Numerical: the integral matches integrated blow-up times to 1e-11; the
+  rule (compare T, then apply the triad rule) matches the simulated limit
+  on every random start tried, with outcome frequencies near 1/8, 3/8, 1/2;
+  a start built with T(p) = T(q) approaches a direction with three zeros.
+
+** 6. Clebsch and capped appraisals
+- Clebsch: spectrum 5, 1 (x10), -3 (x5). S = J-I-2A: 5 (x6), -3 (x10).
+  S^2 = 2S + 15 I, S_ij (S^2)_ij = 2. k = 6, unstable (k-1)(k+2)/2 = 20;
+  neutral 45, stable 54, total N-1 = 119. The numerical inertia of q on the
+  tangent space is (20, 45, 54).
+- The count identity S_ij (S^2)_ij = balanced minus unbalanced triads on
+  {i,j}, and the flip criterion, are correct.
+- Capped model: the cube is invariant; the Jacobian at a sign pattern is
+  diagonal with entries -2 S_ij (S^2)_ij (finite differences give -4 at the
+  Clebsch pattern, off-diagonal 0). Strictly jammed implies attractor,
+  open basin, positive probability. Switching equivariance holds, and the
+  balanced probabilities then sum to less than one.
+- "Exactly for n = 9 and n >= 11": imported from AKR. My partial check:
+  exhaustive search up to switching finds none for n <= 8; descent finds
+  examples for n = 9, 11, 12 and none for n = 10 (no proof of absence).
+
+* Errors and gaps
+
+No errors. Gaps, in order of weight:
+
+** G2. Maximum skewness is asserted, not justified (Sec. 2, "attain its maximum")
+- Why it matters: it is a global statement about lambda on S made before
+  any equilibrium is classified; a reader in control theory may not know
+  the classical bound (n-2)/sqrt(n-1) for the skewness of n numbers.
+- Smallest repair: either cite the classical bound, or move the clause
+  after thm:landscape and add "since a maximum of lambda is an equilibrium
+  with no unstable direction".
+
+** G3. "Therefore the greatest possible" skips the reason (Sec. 3, entropy)
+- Equal values at the balanced states do not by themselves make that value
+  the maximum. The missing step: the maximum over the compact S is attained
+  at an equilibrium with no unstable direction, hence at a balanced state.
+- Smallest repair: "A maximum is an equilibrium with no unstable direction,
+  so it is one of these states, and by switching symmetry all of them have
+  the same entropy."
+
+** G4. The verbal conclusion drops r <= 1 (Sec. 3, entropy)
+- "When the sum of squared correlations is fixed" reads as holding for any
+  value. The argument covers sum r^2 <= 1 over ordered pairs only, so the
+  common magnitude is at most 1/sqrt(n(n-1)) (0.29 for four variables).
+  Also "sum of squared correlations" will be read over unordered pairs,
+  where it is r^2/2.
+- Smallest repair: "when the sum of squared correlations is fixed and at
+  most 1/2" (unordered), or keep r and say "for these r".
+- Opportunity, not proved here: the same spectral computation suggests the
+  maximality statement holds for every r below sqrt(n(n-1)), on the set
+  where C is positive definite; two-valued spectra with k = 1 stay optimal
+  in the cases tested.
+
+** G5. "Odd powers fail" shows the cube only (Sec. 3)
+- Why it matters: the heading claims all odd powers; the text reuses the
+  form from thm:convex for a phi outside its hypotheses without saying the
+  formula does not need convexity.
+- The general fact is true: for phi = t^{2m+1}, m >= 1,
+  (lambda - phi'(beta))/beta^{2m} = ((n-1)^{2m+1}+1)/n - (2m+1), positive for
+  n >= 4, and for n = 3 when m >= 2.
+- Smallest repair: retitle "The cube fails", or add that one sentence; and
+  write "the formula for q above holds for any smooth phi".
+- Sentence order: "Take ... n >= 4. For n = 3 the potential ... is constant."
+  reads better as "For n = 3 the potential tr Z^4 is constant on S, so take
+  n >= 4."
+
+** G1. The "one line" leans on Lemma lem:onto (Sec. 1)
+- "At every other such equilibrium there are directions with A != 0 and
+  B = 0" needs an M that restores the zero diagonal; that is the lemma, and
+  it is where connectedness is used. H must also be tangent to the sphere
+  for "both of trace zero".
+- Smallest repair: "a tangent direction H", and "(Lemma 3)" after "B = 0".
+
+** G6. Scope of "strictly less than 2^{1-n}" (Sec. 5.4, capped)
+- The strict inequality is proved only where strictly jammed states exist
+  (n = 9, n >= 11), but the sentence reads as general.
+- Smallest repair: "so for these n the balanced states remain equally
+  likely, each with probability strictly less than ...".
+
+* Exposition problems in these passages
+
+- E1. Sec. 5.4: "Theorem 1 depends on how the appraisals are kept bounded."
+  In Theorem 1 nothing is kept bounded; the appraisals diverge. Suggest
+  "The conclusion changes when the appraisals are capped."
+- E2. Sec. 5.4: A is the adjacency matrix here and the alpha-part of H in
+  Secs. 1-3. Eq. (cap) uses I for an integral while I is the identity
+  everywhere else. The style guide asks for one notation per role.
+- E3. Sec. 5.3: "strictly the weakest component" should say "in magnitude",
+  as Sec. 1 does. In (c), "by the last part of the proof of Theorem 1" is
+  used in contrapositive for a start not in G; "a balanced limit forces
+  divergence in finite time, by the last part of ..." says what is used.
+- E4. Sec. 5.2: "nearly at a right angle" is asymptotic and slow: the bound
+  rho = 2/sqrt(n-2) is 0.89 at n = 7 and 0.2 at n = 102. A clause such as
+  "within order n^{-1/2}" would calibrate the reader. The bound for
+  prop:basins exceeds one at n = 3 and is 0.71 at n = 4; saying that it
+  bites from n = 5 on would prevent a puzzled check.
+- E5. Sec. 5.4: existence of strictly jammed patterns for n = 9 and n >= 11
+  has a two-line witness that would make the paragraph self-contained on
+  that side: three mutually hostile factions of sizes a, b, c with
+  a+b-2 > c for each choice of c. Nonexistence at n = 10 still needs AKR.
+
+* Observations beyond the brief
+
+- The question "Is it attained for every n?" has a numerical answer for
+  n = 4. By prop:four the complement of the basin of the all-friendly state
+  nearest to it lies on T(p) = T(q) or on the triad separatrix of p.
+  Minimizing T on the unit sphere of q gives sqrt3, at q proportional to
+  (1,1,1) up to an even sign change; maximizing the cosine over p then
+  gives 0.707107 = cos(arcsin sqrt(2/4)), at the state with one individual
+  isolated. The separatrix branch gives only 1/sqrt3. So the radius appears
+  to be attained for n = 4. This is numerical, not a proof.
+
+* Scripts
+
+All in =notes/C1850/checks/=, run with
+=taskset -c 0-2,4-14,16-23 uv run --no-project --with numpy --with scipy python <script>=;
+each wrote a =.log= beside it. Untracked; not committed.
+
+- =check3_spectral.py=: items 1, 2, 3.
+- =check3_basins.py=: item 4 and the n = 4 probe.
+- =check3_four.py=: item 5.
+- =check3_jammed.py=: item 6.
