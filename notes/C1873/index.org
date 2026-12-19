@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1873
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-18: yes to moving the four papers flagged in C1871, and to updating the atlas headline of sym5-fano-second-fibre
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 20:18]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+- Card state STARTED → DONE [2026-12-18 Fri 20:34]
+  Note: Four papers moved, thirteen cross-listed from cross-listings.json, home fields, field-page links, shared records with an independent list check, atlas guests. 357ec913a. Site install follows C1874.
   Agent: opus-5.5-medium
   Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
@@ -39,10 +43,15 @@ included. Update the atlas headline of sym5-fano-second-fibre to the bound in it
 Allowed paths: those of C1871 and C1872. No site install. Accept when =check_summary.py=, the atlas checks and the
 preview checks pass, former subject URLs still resolve, and abstracts are unchanged.
 
-* TODO File transvection-paths, strand-deletion-images, cycle-power-cusps and ordered-allocation-tests under their own disciplines
+* DONE File transvection-paths, strand-deletion-images, cycle-power-cusps and ordered-allocation-tests under their own disciplines
 :PROPERTIES:
 :ID: org:01a28c4e-f324-733d-a684-db8e031d9c58
 :ADDED: [2026-12-18 Fri 20:18]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-18 Fri 20:34] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 
 See the scope and gate above.
