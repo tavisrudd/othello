@@ -12,7 +12,7 @@
       {
         "id": "conference_cut_spectra",
         "label": "Cuts",
-        "side": "below",
+        "side": "left",
         "text": "Use the same splits to cut a 6 × 6 conference matrix in half. Whichever three rows we take against the other three columns, the exchange spectrum is 1/5, 4/5, 4/5."
       },
       {
@@ -39,21 +39,21 @@
       }
     ],
     "window": [
-      351,
-      214,
-      580
+      345,
+      60,
+      755
     ],
     "legs": [
       [
-        376,
-        372,
-        392,
-        424
+        560,
+        215,
+        880,
+        170
       ],
       [
-        498,
-        466,
-        590,
+        1000,
+        340,
+        830,
         400
       ],
       [
@@ -132,7 +132,7 @@
       {
         "id": "conference_cut_spectra",
         "label": "Cuts",
-        "side": "below",
+        "side": "left",
         "text": "Instead of triangles, take two triples and keep the signs between them. Among symmetric conference matrices of order greater than two, only order six gives the same exchange spectrum for every balanced cut."
       },
       {
@@ -143,9 +143,9 @@
       }
     ],
     "window": [
-      272,
-      253,
-      480
+      280,
+      60,
+      815
     ],
     "legs": [
       [
@@ -155,15 +155,15 @@
         346
       ],
       [
-        462,
-        376,
-        448,
-        424
+        590,
+        220,
+        880,
+        170
       ],
       [
-        498,
-        466,
-        590,
+        1000,
+        340,
+        830,
         400
       ]
     ]

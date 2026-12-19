@@ -85,9 +85,9 @@
     "color": "#7A3548",
     "label_pos": [1029, 132],
     "lettering": [10.5, -3, 3],
-    "window": [690, 0, 410],
+    "window": [660, 0, 440],
     "island": "grid",
-    "bounds": [968, 30, 1080, 310]
+    "bounds": [968, 30, 1080, 340]
   },
   {
     "code": "AS",
@@ -157,7 +157,6 @@
     "window": [226, 511, 423],
     "island": "continent",
     "bounds": [270, 540, 585, 745],
-    "pages": 2,
     "secondary": {
       "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?",
       "ame_verification": "Under a total site budget across four registers, how many allocations suffice to verify an AME state?"

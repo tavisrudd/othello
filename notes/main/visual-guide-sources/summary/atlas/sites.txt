@@ -33,7 +33,7 @@ FG 31 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_compan
 FG 32 396 511 Quadratic trades | clebsch_factorization
 AG 33 450 336 Double cover | clebsch_passages
 AG 34 385 338 Two cubics | chordal_conference_reconstruction
-FG 35 420 452 Cut spectra | conference_cut_spectra
+GR 35 1064 238 Cut spectra @l | conference_cut_spectra
 QI 36 462 552 Cubic phase | clebsch_cubic_phase
 DN 37 670 459 Ten oscillators | conference_noise_metastability
 AG 38 550 350 Icosahedral pencil | icosahedral_cubic_pencil
@@ -43,7 +43,7 @@ FG 41 196 356 Integral secants | integral_secant_arcs
 FG 42 100 429 Continuations | continuation_graph_rigidity
 FG 43 153 394 Eight-arcs | equivariant_robust_completion
 FG 44 94 350 Caps | secant_hyperplane_defects
-FG 45 78 522 Forgetful maps | m0n_forgetful_rigidity
+GR 45 1048 282 Forgetful maps @l | m0n_forgetful_rigidity
 FG 46 181 546 Conic code | q13_passant_code
 FG 47 256 535 Symplectic graphs | symplectic_graph_reconstruction
 FG 48 160 452 Punctured cubes | punctured_conic_reconstruction
@@ -62,7 +62,7 @@ AS 60 122 196 Private sampling | private_multisampling
 ST 61 824 442 Five observations | skewness_k3_five
 ST 62 948 446 Weighted skewness | weighted_sphere_moments
 FG 63 130 532 Line records @l | projective_block_recovery
-FG 64 224 566 Fourth traces | balanced_trace_decoding
+GR 64 1062 324 Fourth traces @l | balanced_trace_decoding
 QI 65 546 662 Limited independence | limited_independence_leakage
 QI 66 452 618 Transversal survival | transversal_survival
 QI 67 352 678 One subspace loss | surviving_block_loss
