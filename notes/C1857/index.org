@@ -1,0 +1,40 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1857
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis decided on 2026-12-18 to write to them after the release
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c07-a24c-7237-a8f6-04cbd72fff6b
+:ADDED: [2026-12-18 Fri 19:00]
+:END:
+#+title: C1857 — Tell the structural balance conjecture's authors about structural-balance-almost-every-start
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c07-a24c-7237-a8f6-04caf59688bc
+:ADDED: [2026-12-18 Fri 19:00]
+:END:
+
+Tell the structural balance conjecture's authors about structural-balance-almost-every-start
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c07-a24c-7237-a8f6-04c94e0a37bd
+:ADDED: [2026-12-18 Fri 19:00]
+:END:
+
+Files under =notes/C1857/= only. Agents draft. Tavis edits and sends. Record the date sent and any reply here.
+Close when a reply is handled or Tavis decides to stop.
+
+* TODO Tell the structural balance conjecture's authors about structural-balance-almost-every-start
+:PROPERTIES:
+:ID: org:01a28c07-a24c-7237-a8f6-04c8e6b2e12c
+:ADDED: [2026-12-18 Fri 19:00]
+:END:
+
+Draft: [[file:letter.org][letter.org]]. Send after the paper page and Reader of C1850 are live.

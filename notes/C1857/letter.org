@@ -1,0 +1,49 @@
+#+title: C1857 • Draft note to the authors of the structural balance conjecture
+#+date: 2026-12-18
+
+Draft for Tavis to edit and send. Nothing has been sent.
+
+* Before sending
+- Wait until the paper page and Reader are live, so that the links work.
+- Check current addresses. The accepted manuscript (2020) gives pacisne@gmail.com for Cisneros-Velarde and
+  friedkin@ucsb.edu and bullo@ucsb.edu. It has no address for Proskurnikov in the text read. They may be out of date.
+- Suggested: one message to all four, or to Bullo and Cisneros-Velarde first.
+
+* Message
+Subject: Your structural balance conjecture: a proof for symmetric appraisals
+
+#+begin_example
+Dear Pedro Cisneros-Velarde, Noah Friedkin, Anton Proskurnikov and Francesco Bullo,
+
+Your paper "Structural balance via gradient flows over signed graphs" conjectures that the
+pure-influence model reaches structural balance from every generic symmetric start
+(Conjecture 1(ii)). I have written a short paper that proves this for Lebesgue-almost every
+symmetric start:
+
+  Almost Every Symmetric Start Reaches Structural Balance
+  https://tavisrudd.github.io/structural-balance-almost-every-start/main.pdf
+  https://doi.org/10.5281/zenodo.25402666
+
+It starts from your classification of the symmetric equilibria and your convergence theorem. At a
+connected equilibrium the second variation of your dissonance function splits over the two
+eigenspaces. A lemma of Dykema and Strawn on tight frames then gives an unstable direction at every
+unbalanced equilibrium. The equilibria come in continua, and the centre-stable manifold theorem
+still shows that the starts leading to them have measure zero. The same argument works for any
+strictly convex analytic function in place of the square.
+
+Your part (i), for asymmetric appraisals, is untouched, since the flow is no longer a gradient flow.
+
+I would be glad to hear of any error, of earlier work I have missed, or of progress on the
+asymmetric case. The paper was developed with extensive AI assistance, as its disclosure says.
+
+With thanks for a lovely problem,
+Tavis Rudd
+#+end_example
+
+* Optional, not in the message
+- Their Lemma 5.4 at potential exactly zero: its proof takes a trace over all zero-diagonal matrices, so the
+  positive eigenvalue might lie outside the symmetric matrices ([[file:../C1850/brief.org][brief]], section 8). Our
+  proof does not use the lemma. Raise it only if they ask.
+- Marvel, Kleinberg, Kleinberg and Strogatz are a separate audience. Supplement Theorem 1 of
+  arXiv:1010.1814 needs unequal magnitudes, not only unequal values. The published supplement has
+  not been opened, so check it first.
