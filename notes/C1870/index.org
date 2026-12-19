@@ -61,6 +61,8 @@ Lessons from q13-passant-code, binding for the next papers:
   Model: =reading_map= in =notes/C1804/q13_manuscript.py=.
 - A Connections note is at most two sentences of mathematics: what is proved by hand, what rests on computation. It never
   talks about the Reader, the manuscript or files.
+- Symbol notes typeset their mathematics as TeX between dollar signs, as in the q13-passant-code map. The second note is a
+  fact that helps the reader, or the field is empty. Never write "None.". Define symbols, not whole equations.
 - Show each pair of related items once, with the strongest true relation.
 
 Context limits for workers: write build logs, audits and page dumps to files, print at most 20 lines per command,
