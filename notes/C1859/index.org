@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1859
+:LANE:     conference-networks
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked on 2026-12-18 for one palette across all papers, this paper included
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c2a-f7de-711b-811b-d0d48d59903d
+:ADDED: [2026-12-18 Fri 19:39]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 19:39]
+  Agent: opus-5.5-medium
+  Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:END:
+#+title: C1859 — Redraw the conference-noise-metastability figures in the house palette
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c2a-f7de-711b-811b-d0d3bd9c4276
+:ADDED: [2026-12-18 Fri 19:39]
+:END:
+
+Redraw the conference-noise-metastability figures in the house palette
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c2a-f7de-711b-811b-d0d283c967d6
+:ADDED: [2026-12-18 Fri 19:39]
+:END:
+
+Edit =papers/conference-noise-metastability/= only: plotting scripts, the five figure PDFs, the caption that
+names a colour, rebuilt PDFs and the evidence hashes these change. Plotted data, shapes, labels and all other
+text stay the same. Accept when the paper's checks pass and the Reader needs no table of its own.
+
+* TODO Redraw the conference-noise-metastability figures in the house palette
+:PROPERTIES:
+:ID: org:01a28c2a-f7de-711b-811b-d0d16551df3b
+:ADDED: [2026-12-18 Fri 19:39]
+:END:
+
+Then delete =UNTIL_REDRAWN= from =notes/C1804/illustrations.py= and use the shared converter.
