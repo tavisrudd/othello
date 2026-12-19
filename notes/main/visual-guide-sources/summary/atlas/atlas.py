@@ -58,7 +58,8 @@ ISLAND_SEEDS = {
     ],
     "physics": [
         (618, 648), (652, 576), (718, 563), (770, 588), (841, 567),
-        (940, 586), (983, 638), (1032, 656), (1043, 722), (1009, 783),
+        (940, 586), (966, 572), (1020, 566), (1066, 572), (1086, 606),
+        (1088, 662), (1080, 728), (1064, 770), (1009, 788),
         (909, 800), (779, 778), (722, 744), (668, 736), (624, 704),
     ],
     "approx": [
@@ -66,8 +67,10 @@ ISLAND_SEEDS = {
         (166, 208), (146, 256), (84, 268), (24, 244), (12, 194),
     ],
     "grid": [
-        (956, 48), (986, 18), (1054, 20), (1086, 62),
-        (1084, 128), (1048, 162), (986, 154), (960, 108),
+        (956, 48), (986, 18), (1054, 14), (1088, 46), (1090, 88),
+        (1084, 128), (1086, 170), (1086, 210), (1086, 250), (1080, 290),
+        (1058, 318), (1032, 298), (1026, 264), (1042, 236), (1046, 200),
+        (1040, 170), (1014, 148), (976, 136), (954, 104),
     ],
     "ergodis": [
         (55, 730), (76, 670), (166, 638), (231, 662), (238, 699),
@@ -711,14 +714,14 @@ def run_render(destination, is_site):
                 line([(x, y), tip, base_pt], tint, 0.65, water if side_dir == 1 else tint)
         tx(x, y - 35, "N", 13, "T", tint, "c")
 
-    def coast(vertices, rough=0.285):
+    def coast(vertices, rng, rough=0.285):
         def split(a, b):
             x, y = a
             u, v = b
             dx, dy = u - x, v - y
             if hypot(dx, dy) < 6:
                 return [a]
-            j = R.uniform(-rough, rough)
+            j = rng.uniform(-rough, rough)
             m = ((x + u) / 2 - j * dy, (y + v) / 2 + j * dx)
             return split(a, m) + split(m, b)
 
@@ -726,8 +729,19 @@ def run_render(destination, is_site):
             operator.iadd, (split(a, b) for a, b in zip(vertices, vertices[1:] + vertices[:1])), []
         )
 
-    def isle(points, small=False):
-        shape = coast(points)
+    def island_coast(name, mainland):
+        """Each island has its own stream, so reshaping one leaves the others alone."""
+        for n in range(400):
+            shape = coast(ISLAND_SEEDS[name], Random(f"{name}{n}"))
+            if all(
+                7 < x < 1093 and 7 < y < 847 and min(hypot(x - u, y - v) for u, v in mainland) > 9
+                for x, y in shape
+            ):
+                return shape
+        raise ValueError(f"The {name} island has no clear water")
+
+    def isle(points, small=False, shape=None):
+        shape = shape or coast(points, R)
         for c, w in [("#C4DCE0", 8), (water, 6), ("#719093", 1.45)]:
             if not small or w < 8:
                 line(shape, c, w, land)
@@ -805,11 +819,12 @@ def run_render(destination, is_site):
     def geography():
         rect(0, 0, 1100, 854, water)
         continent = isle(ISLAND_SEEDS["continent"])
-        physics = isle(ISLAND_SEEDS["physics"])
-        isle(ISLAND_SEEDS["ergodis"])
-        approx = isle(ISLAND_SEEDS["approx"])
-        isle(ISLAND_SEEDS["grid"])
-        for x, y, r in [(299, 784, 12), (590, 95, 9), (602, 748, 7), (1016, 347, 8), (18, 286, 6)]:
+        islands = {
+            k: isle(ISLAND_SEEDS[k], shape=island_coast(k, continent))
+            for k in ("physics", "ergodis", "approx", "grid")
+        }
+        physics, approx = islands["physics"], islands["approx"]
+        for x, y, r in [(299, 784, 12), (590, 95, 9), (602, 748, 7), (1034, 396, 8), (18, 286, 6)]:
             isle([polar(x, y, r * R.uniform(0.7, 1.25), j * pi / 5) for j in range(10)], True)
         rivers(
             continent,
@@ -890,10 +905,10 @@ def run_render(destination, is_site):
         ridge(810, 720, 3, 17, -4, 21)
         woods(112, 474, 6)
         woods(748, 358, 5)
-        woods(107, 688, 8)
+        woods(122, 690, 8)
         woods(325, 560, 4)
         woods(124, 142, 4)
-        compass(1038, 558)
+        compass(1046, 486)
 
     def roads(active=None):
         for u, v in intra_roads:
@@ -1014,6 +1029,14 @@ def run_render(destination, is_site):
             rect(-1.5, 4, 3, 5, stroke)
             for u in [-3, 3]:
                 line([(u, -12), (u, -9)], stroke)
+        elif a == "GT":
+            # Gatehouse whose two pillars are joined by crossing strands.
+            for u in [-10, 6]:
+                rect(u, -6, 4, 15, land, stroke, 1.15)
+            for u in [-6, 6]:
+                curve((u, 9), (u, 3), (-u, 0), (-u, -6), stroke, 1.3)
+            draw([(-13, -6), (-9, -12), (9, -12), (13, -6)], c)
+            draw([(-6, -12), (0, -17), (6, -12)], c)
         elif a == "RW":
             # Stepped stone bridge-house and compass beacon.
             draw([(-12, 9), (-12, -1), (12, -1), (12, 9)], land)
@@ -1278,8 +1301,9 @@ def run_render(destination, is_site):
             link(chapter(a, i), x, 745, w_tab, 46)
             x_cursor = x - 8
         assert x_cursor + 8 > 235, (a, tab_widths)
-        q = next(i for i, item in enumerate(questions) if item["area"] == a)
-        question = questions[q]
+        # A region without a question plate asks about one of its papers.
+        q = next((i for i, item in enumerate(questions) if item["area"] == a), None)
+        question = questions[q] if q is not None else {"refs": []}
         if set(chunk).intersection(question["refs"]):
             cited = " & ".join(sites[k][1] if k != "ERG" else "E" for k in question["refs"])
             target = "q" + str(q)
@@ -1527,6 +1551,11 @@ def run_render(destination, is_site):
                 "window": list(windows[a]),
                 "range": interval(keys(a)),
             }
+            | (
+                {}
+                if any(item["area"] == a for item in questions)
+                else {"prompt": next(iter(by_code[a]["secondary"].items()))}
+            )
             for a in order
         }
         links = {key: hotspots[key] for key in views}

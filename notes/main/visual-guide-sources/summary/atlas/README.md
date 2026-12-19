@@ -29,7 +29,7 @@ Checks `sites.txt`, `headlines.json`, `areas.json`, and built `papers/summary/do
 ## Adding a brand-new research area
 
 1. Add an entry to `areas.json` (code, exact `ABSTRACTS.md` heading, display label, map label, color, label position, window, island name, and placement bounds).
-2. Add its regional question to `questions.json` (one entry with `"area": "<CODE>"`).
+2. Add its regional question to `questions.json` (one entry with `"area": "<CODE>"`). A region may do without one, which keeps the plate count. Its plate then shows the first `secondary` question in `areas.json`.
 3. If the new area needs a new island polygon or custom architectural silhouette, add it to `ISLAND_SEEDS` / `town()` in `atlas.py`. Optional `pages` in `areas.json` fixes the number of regional plates when the default split would change the plate count.
 4. Run `make -C notes/main/visual-guide-sources/summary/atlas sync`, update the region count in `papers/summary/README.md`, and visually inspect `papers/summary/atlas/map.png`.
 

@@ -41,11 +41,27 @@
     "map_label": "FEYNMAN INTEGRALS",
     "subtitle": "Sunset integrals",
     "color": "#395D83",
-    "label_pos": [890, 756],
+    "label_pos": [872, 756],
     "lettering": [16.5, -6, -3],
     "window": [678, 534, 405],
     "island": "physics",
-    "bounds": [805, 585, 1020, 775]
+    "bounds": [805, 585, 945, 775]
+  },
+  {
+    "code": "GT",
+    "heading": "Group Theory: Braids and Matrix Groups",
+    "label": "Group theory",
+    "map_label": "GROUP THEORY",
+    "subtitle": "Braids and symplectic matrices",
+    "color": "#514F45",
+    "label_pos": [1002, 608],
+    "lettering": [14.0, 4, 2],
+    "window": [800, 540, 300],
+    "island": "physics",
+    "bounds": [965, 585, 1080, 775],
+    "secondary": {
+      "strand_deletion_images": "Can a single braid realize a given matrix and come undone whichever designated strand we remove?"
+    }
   },
   {
     "code": "RW",
@@ -62,16 +78,16 @@
   },
   {
     "code": "GR",
-    "heading": "Grid Enumeration and Data Structures",
-    "label": "Grid data structures",
-    "map_label": "GRID STRUCTURES",
-    "subtitle": "Thin grid sets and adaptive lists",
+    "heading": "Combinatorics: Enumeration, Search, and Graphs",
+    "label": "Combinatorics",
+    "map_label": "COMBINATORICS",
+    "subtitle": "Grids, search and cycles",
     "color": "#7A3548",
-    "label_pos": [1022, 138],
-    "lettering": [11.0, -3, 3],
-    "window": [760, 0, 340],
+    "label_pos": [1029, 132],
+    "lettering": [10.5, -3, 3],
+    "window": [690, 0, 410],
     "island": "grid",
-    "bounds": [968, 30, 1076, 146]
+    "bounds": [968, 30, 1080, 310]
   },
   {
     "code": "AS",
@@ -141,6 +157,7 @@
     "window": [226, 511, 423],
     "island": "continent",
     "bounds": [270, 540, 585, 745],
+    "pages": 2,
     "secondary": {
       "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?",
       "ame_verification": "Under a total site budget across four registers, how many allocations suffice to verify an AME state?"

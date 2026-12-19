@@ -17,7 +17,7 @@
   "sym5_griffiths_density": "For almost every elliptic curve over ℚ by naive height, the Sym⁵ part of the Griffiths group is infinite-dimensional.",
   "sym5_griffiths_exceptional": "Outside a finite set of rational j-invariants, the Sym⁵ part of the Griffiths group of E⁵ is infinite-dimensional.",
   "sym5_griffiths_level3": "Five of the eight level-three curves have no rational points above non-CM j-invariants.",
-  "sym5_fano_second_fibre": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 1.13 parts per million of 405/29³.",
+  "sym5_fano_second_fibre": "At u = 3/2, assuming the stated local factors and finite heights, the ratio lies within 0.9 parts per billion of 405/29³.",
   "sym3_bst_comparison": "Under the height and L-value assumptions, the draft’s ratio for 39a4 agrees with 1/638976 to about 13 digits.",
   "sym3_griffiths_cofinite": "For j of bounded degree, the rational Griffiths group of one-cycles on E³ over the algebraic numbers is infinite-dimensional outside finitely many j.",
   "sym5_griffiths_all_depth": "Under the cycle, trace and 3-adic transport hypotheses, 176c2 yields Griffiths classes at every positive depth.",

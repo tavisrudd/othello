@@ -415,13 +415,14 @@
       {
         "id": "edit_robust_summaries",
         "label": "k-thin sets",
-        "side": "left",
+        "side": "above",
         "text": "Call a subset of an R × R grid k-thin if each member lies above at most k others. Weighting boundary paths shows the logarithm of their count grows like πR times the square root of k/3, fixing the exact bit cost of dominance summaries after k edits."
       },
       {
         "id": "ordered_allocation_tests",
         "label": "Adaptive lists",
         "side": "below",
+        "offset": [-24, 0],
         "text": "On an unknown monotone two-resource completion table, append menus and read only the optimal total reward. Each failed comparison in a staircase search rules out a region of loads, so four adaptive lists suffice where fixed designs need at least n/4."
       }
     ]

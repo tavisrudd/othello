@@ -70,11 +70,11 @@ QI 68 302 676 Multiple losses | surviving_multiple_losses
 AR 69 720 326 Odd symmetric powers | odd_symmetric_nonvanishing
 AR 70 696 292 Generic cohomology | sym5_fano_rigidity
 AR 71 804 142 Paired division towers | paired_division_fields
-FI 72 996 712 Strand deletion @l | strand_deletion_images
-FI 73 985 663 Transvection paths @l | transvection_paths
-GR 74 998 66 k-thin grid sets @l | edit_robust_summaries
+GT 72 1022 714 Strand deletion @l | strand_deletion_images
+GT 73 1004 660 Transvection paths @l | transvection_paths
+GR 74 1001 72 k-thin grid sets @l | edit_robust_summaries
 GR 75 1054 102 Adaptive lists @l | ordered_allocation_tests
-AS 76 132 134 Cycle-power cusps @l | cycle_power_cusps
+GR 76 1055 40 Cycle-power cusps @l | cycle_power_cusps
 QI 77 464 678 CSS equivalence @r | css_local_equivalence
 QI 78 514 708 Leakage tradeoff @l | transversal_leakage_cost
 QI 79 396 600 Local circuits @l | local_circuit_traversal

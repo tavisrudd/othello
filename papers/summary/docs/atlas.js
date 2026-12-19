@@ -136,7 +136,10 @@ menu.addEventListener('focusout', e => {
 
 function region(key) {
   const {members,label} = fields[key];
-  const q = questionId(key), question = questions[+q.slice(1)];
+  // A region without a question plate asks about one of its papers.
+  const {prompt} = fields[key];
+  const q = prompt ? prompt[0] : questionId(key);
+  const question = prompt ? {refs:[prompt[0]],question:prompt[1]} : questions[+q.slice(1)];
   notes.append(link('papers','‹ All regions','kicker'), make('h2',label));
   syncMenu(fieldId(key), 'Choose another region', keys.map(area => [fieldId(area),fields[area].label]));
   const refs = question.refs.map(id => papers[id].n).join(' & ');
