@@ -1,13 +1,14 @@
 """Check the generated site using each page's actual base URL."""
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+import json
 from urllib.request import Request, urlopen
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
-from check_lists import guide_errors, list_errors
-from records import Catalogue
+from check_lists import guide_errors, keyword_errors, list_errors
+from records import Catalogue, keywords, paper_routes
 
 root = Path(sys.argv[1]).resolve()
 base = 'https://localhost/math-papers-summary/'
@@ -36,10 +37,15 @@ class Links(HTMLParser):
                 assert target.is_file(), (self.url, value)
 
 
-records = Catalogue.load(Path(__file__).resolve().parents[3]/'papers/summary')
-if errors := [*list_errors(root, records), *guide_errors(root, records)]:
+papers = Path(__file__).resolve().parents[3]/'papers'
+records = Catalogue.load(papers/'summary')
+routes = paper_routes.catalogue((papers/'summary/ABSTRACTS.md').read_text())
+aliases = json.loads(keywords.ALIASES.read_text())
+if errors := [*list_errors(root, records), *guide_errors(root, records),
+              *keyword_errors(root, routes, papers, aliases)]:
     raise SystemExit('Paper lists disagree:\n' + '\n'.join(errors[:10]))
 print(f'{len(records.fields)} fields and {len(records.series)} series list the same papers on both pages, and Visual Guides uses the same fields')
+print('The keywords on every paper page and in the search data match the manuscripts')
 
 pages = list(root.rglob('index.html'))
 for path in pages:

@@ -1,15 +1,15 @@
 """Run with uv run --no-project --with markdown python -m unittest discover -s notes/C1799/preview."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import sys
 import unittest
 import unittest.mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue
-from check_lists import guide_errors, list_errors
-from records import Catalogue
-
+from check_lists import guide_errors, keyword_errors, list_errors
+from records import Catalogue, keywords, paper_routes
 
 
 def entry(title, repo):
@@ -24,6 +24,27 @@ class ListTest(unittest.TestCase):
         (self.site/'ABSTRACTS.md').write_text(
             '# Abstracts\n\n## Codes & Arcs\n\n' + entry('One', 'ame-lu') + entry('Two', 'two') + entry('Three', 'three')
             + '## Graphs\n\n' + entry('Four', 'four') + entry('Five', 'five'))
+        # One source of each kind, and a paper without keywords.
+        self.sources = {
+            'ame-lu': (r'\textbf{Keywords.} Cubic' + '\n' + r'threefold; \(A_5\)-action; Abel--Jacobi map.' + '\n\n'
+                       + r'\textbf{2020 Mathematics Subject Classification.} 14G25,' + '\n14J30.\n\n', ['unused']),
+            'two': ('\\hypersetup{pdfkeywords={elliptic curve,\n  Néron--Severi torus}}', ['unused']),
+            'three': ('', ['K3 surfaces', 'SL(2,q)']), 'four': ('', []), 'five': ('', ['R&D <codes>'])}
+        rows = ''
+        for repo, (tex, deposit) in self.sources.items():
+            folder = self.site/'papers'/repo
+            folder.mkdir(parents=True)
+            (folder/('main.tex' if repo != 'ame-lu' else 'source.tex')).write_text(
+                '\\documentclass{article}\n% \\textbf{Keywords.} hidden\n\\begin{document}\n' + tex + '\n\\end{document}\n')
+            (folder/'.zenodo.json').write_text(json.dumps({'keywords': deposit}))
+            rows += f'[[repository]]\nname = "{repo}"\nsource = "papers/{repo}"\n'
+        (self.site/'papers/repositories.toml').write_text(rows)
+        self.aliases = {'cubic threefolds': ['Cubic threefold'], 'elliptic curves': ['elliptic curve']}
+        (self.site/'aliases.json').write_text(json.dumps(self.aliases))
+        for name, value in [('PAPERS', self.site/'papers'), ('ALIASES', self.site/'aliases.json')]:
+            patch = unittest.mock.patch.object(keywords, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
         with unittest.mock.patch.multiple(
                 'records.paper_routes', cross_listings=lambda _: {'three': ['Graphs'], 'two': ['Graphs']},
                 series=lambda _: [{'title': 'A Series', 'slug': 'a', 'papers': ['five', 'ame-lu']}]):
@@ -57,6 +78,46 @@ class ListTest(unittest.TestCase):
                               (('subject/graphs/', 'subject/old/'), 'does not link'),
                               (('>Series<', '>Geometry<'), 'unknown field label')]:
             self.assertIn(message, self.guides(edit))
+
+    def keyword_errors(self):
+        routes = paper_routes.catalogue((self.site/'ABSTRACTS.md').read_text())
+        return '\n'.join(keyword_errors(self.site, routes, self.site/'papers', self.aliases))
+
+    def test_keyword_sources(self):
+        self.assertEqual(self.keyword_errors(), '')
+        found = {paper.alias: (paper.keywords, paper.codes) for paper in self.records.papers}
+        self.assertEqual(found['ame-lu'], (('cubic threefolds', 'A₅-action', 'Abel–Jacobi map'), ('14G25', '14J30')))
+        self.assertEqual(found['two'][0], ('elliptic curves', 'Néron–Severi torus'))
+        self.assertEqual(found['three'][0], ('K3 surfaces', 'SL(2,q)'))
+        self.assertEqual(found['four'], ((), ()))
+        self.assertNotIn('class="keywords"', (self.site/'paper/four/index.html').read_text())
+
+    def test_keyword_mismatches(self):
+        for page, edit, message in [
+            ('papers', ('"A₅-action",', ''), 'paper/ame-lu/: the search keywords differ'),
+            ('papers', ('"K3 surfaces"', '"K3 surfaces","invented"'), 'paper/three/: the search keywords differ'),
+            ('papers', ('MSC 14J30', 'MSC 14J31'), 'paper/ame-lu/: the search codes differ'),
+            ('papers', ('"paper/four/":[],', ''), 'does not cover every paper'),
+            ('papers', ('"SL(2,q)"', '"SL(3,q)"'), 'paper/three/: searching for SL(2,q) does not find'),
+            ('paper/two', ('>elliptic curves<', '>elliptic curve<'), 'paper/two/: the page and the search data'),
+            ('paper/two', ('q=elliptic+curves', 'q=elliptic'), 'paper/two/: the keyword elliptic curves links'),
+            ('paper/three', ('papers/?q=K3', 'paper/?q=K3'), 'paper/three/: the keyword K3 surfaces links'),
+        ]:
+            with self.subTest(message):
+                path = self.site/page/'index.html'
+                before = path.read_text()
+                self.change(page, edit)
+                self.assertIn(message, self.keyword_errors())
+                path.write_text(before)
+        source = self.site/'papers/three/.zenodo.json'
+        source.write_text(json.dumps({'keywords': ['K3 surfaces']}))
+        self.assertIn('paper/three/: the search keywords differ', self.keyword_errors())
+
+    def test_keyword_aliases(self):
+        for table in ({'a': ['b'], 'c': ['b']}, {'a': ['b'], 'b': ['c']}, {'a': ['a']}):
+            (self.site/'aliases.json').write_text(json.dumps(table))
+            with self.subTest(table), self.assertRaises(ValueError):
+                keywords.aliases()
 
     def errors(self):
         return '\n'.join(list_errors(self.site, self.records))

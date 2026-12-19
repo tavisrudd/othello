@@ -2,12 +2,18 @@
 
 Each field and series has a section on the Papers page and a page of its own.
 Both must show the same papers. Only the list itself is read, so a page can
-carry other prose and links. Run by check.py on every release.
+carry other prose and links. The keywords are read from the manuscripts again
+here, without keywords.py. Run by check.py on every release.
 """
 from collections import Counter
 from html.parser import HTMLParser
+import json
 from pathlib import Path
+import re
+import tomllib
 from typing import NamedTuple
+import unicodedata
+from urllib.parse import parse_qs, urlsplit
 
 VOID = {'area', 'base', 'br', 'col', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
@@ -154,6 +160,95 @@ def list_errors(site, records):
         reader = (site/page/'read/index.html').is_file()
         if any(row.reader != reader for rows in sections.values() for row in rows if row.path == page):
             yield f'{page}: Reader sigil without a Reader, or a Reader without a sigil'
+
+
+def signature(text):
+    """The letters and digits of a term, whatever its TeX, accents or dashes."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', text) if c.isalnum()).lower()
+
+
+def stated(folder, pdf):
+    """The keywords, as signatures, and the codes that a manuscript states."""
+    named = folder/(pdf + '.tex')
+    sources = [named] if named.is_file() else [p for p in folder.glob('*.tex') if '\\begin{document}' in p.read_text()]
+    if len(sources) != 1:
+        return None, None
+    lines = [line for line in sources[0].read_text().splitlines() if not line.lstrip().startswith('%')]
+
+    def paragraph(label):
+        at = next((i for i, line in enumerate(lines) if '\\textbf{' + label in line), len(lines))
+        found = []
+        for line in lines[at:]:
+            if not line.strip():
+                break
+            found.append(line)
+        return ' '.join(found).partition('}')[2]
+
+    printed, joined = paragraph('Keywords'), ' '.join(lines)
+    if printed:
+        words = printed.split(';')
+    elif 'pdfkeywords' in joined:
+        words = joined.split('pdfkeywords', 1)[1].split('{', 1)[1].split('}', 1)[0].split(',')
+    else:
+        deposit = folder/'.zenodo.json'
+        words = json.loads(deposit.read_text()).get('keywords', []) if deposit.is_file() else []
+    codes = re.findall(r'\d\d[A-Z-][\dx]{2}', paragraph('2020 Mathematics Subject Classification'))
+    return {signature(word) for word in words} - {''}, codes
+
+
+def finds(query, heading, listed):
+    """Whether the search box shows a paper, by the rules in catalogue.py."""
+    def folded(text):
+        text = ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c))
+        return re.sub('[\u2010-\u2015]', '-', text).lower()
+
+    def spaced(text):
+        return ' ' + ' '.join(re.findall('[a-z0-9]+', folded(text)))
+
+    def in_keyword(term):
+        start = spaced(term)
+        start = start.removesuffix('s') if len(start) > 4 else start
+        return start != ' ' and any(start in spaced(word) for word in listed)
+
+    return all(term in folded(heading) or in_keyword(term) for term in folded(query).split())
+
+
+def keyword_errors(site, papers, root, aliases):
+    """Yield every disagreement over keywords between the pages, the search data and the manuscripts.
+
+    papers maps each alias to its title, home field and PDF link.
+    """
+    site, root = Path(site), Path(root)
+    same = {signature(variant): signature(shown) for shown, variants in aliases.items() for variant in variants}
+    repositories = {row['name']: root.parent/row['source']
+                    for row in tomllib.loads((root/'repositories.toml').read_text())['repository']}
+    scripts = [n for n in Tree(site/'papers/index.html').root.all('script') if n.attrs.get('id') == 'paper-keywords']
+    data = json.loads(scripts[0].text) if len(scripts) == 1 else {}
+    if list(data) != [f'paper/{alias}/' for alias in papers]:
+        yield 'the search data does not cover every paper once'
+    for alias, (title, home, link) in papers.items():
+        page = f'paper/{alias}/'
+        found = data.get(page, [])
+        words = [word for word in found if not word.startswith('MSC ')]
+        repo, pdf = re.search(r'github\.io/([^/]+)/(.+)\.pdf', link).groups()
+        wanted, codes = stated(repositories[repo], pdf)
+        if wanted is None:
+            yield f'{page}: no single manuscript for {pdf}.pdf'
+            continue
+        if {signature(word) for word in words} != {same.get(word, word) for word in wanted}:
+            yield f'{page}: the search keywords differ from the manuscript'
+        if found[len(words):] != ['MSC ' + code for code in codes]:
+            yield f'{page}: the search codes differ from the manuscript'
+        links = [a for p in Tree(site/page/'index.html').root.all('p', 'keywords') for a in p.all('a')]
+        if [a.text for a in links] != words:
+            yield f'{page}: the page and the search data list different keywords'
+        for a in links:
+            url = urlsplit(a.attrs['href'])
+            query = parse_qs(url.query).get('q', [''])[0]
+            if url.path != 'papers/' or query != a.text:
+                yield f'{page}: the keyword {a.text} links to {a.attrs["href"]}'
+            elif not finds(query, f'{home} {title}', found):
+                yield f'{page}: searching for {query} does not find this paper'
 
 
 def guide_errors(site, records):

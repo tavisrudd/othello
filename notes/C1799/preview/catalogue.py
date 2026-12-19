@@ -1,6 +1,8 @@
 """Build the public subject and paper views from the portfolio reading guides."""
+import json
 import re
 from html import escape
+from urllib.parse import quote_plus
 
 import markdown
 
@@ -29,6 +31,19 @@ def field_link(title):
     return f'<a href="subject/{slug(title)}/">{escape(title)}</a>'
 
 
+def keyword_list(paper):
+    """Each keyword opens the Papers page with that search filled in."""
+    links = "; ".join(f'<a href="papers/?q={quote_plus(word)}">{escape(word)}</a>' for word in paper.keywords)
+    return f'<p class="keywords">Keywords: {links}</p>' if links else ""
+
+
+def search_data(papers):
+    """The keywords and codes of every paper, for the search box."""
+    data = {paper.path + "/": [*paper.keywords, *("MSC " + code for code in paper.codes)] for paper in papers}
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/json" id="paper-keywords">{text}</script>'
+
+
 def reading(text):
     # Keep both sorts of TeX delimiters out of Markdown's emphasis and escape rules.
     formulas = []
@@ -48,7 +63,7 @@ def reading(text):
 SEARCH = r"""
 <div class="paper-tools">
 <button type="button" id="toggle-fields" hidden>Expand all</button>
-<label for="paper-query" class="eyebrow">Search by title or field</label>
+<label for="paper-query" class="eyebrow">Search by title, field or keyword</label>
 <input type="search" id="paper-query" autocomplete="off">
 <span id="paper-count" role="status"></span>
 </div>
@@ -57,6 +72,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const input = document.querySelector("#paper-query");
   const toggle = document.querySelector("#toggle-fields");
   const groups = [...document.querySelectorAll(".paper-group")];
+  // check_lists.py repeats these matching rules.
+  const fold = text => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u2010-\u2015]/g, "-").toLowerCase();
+  const words = text => " " + fold(text).replace(/[^a-z0-9]+/g, " ").trim();
+  const keywords = JSON.parse(document.querySelector("#paper-keywords").textContent);
+  for (const path in keywords) keywords[path] = keywords[path].map(text => ({text, words: words(text)}));
+  // Keywords match from the start of a word, in the singular or plural.
+  const has = (keyword, term) => {
+    const start = words(term);
+    return start !== " " && keyword.words.includes(start.length > 4 ? start.replace(/s$/, "") : start);
+  };
+  function byKeyword(path, terms) {
+    const whole = keywords[path].find(keyword => terms.every(term => has(keyword, term)));
+    return whole ? [whole] : terms.map(term => keywords[path].find(keyword => has(keyword, term)));
+  }
   let previous = null;
   function updateButton() {
     const visible = groups.filter(group => !group.hidden);
@@ -93,15 +123,19 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("blur", cancelHover);
   function search() {
     cancelHover();
-    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const terms = fold(input.value).trim().split(/\s+/).filter(Boolean);
     if (terms.length && !previous) previous = new Set(groups.filter(group => group.open));
     const matched = new Set();  // series and guest entries repeat papers
     for (const group of groups) {
-      const subject = group.querySelector("summary span").textContent.toLowerCase();
+      const subject = group.querySelector("summary span").textContent;
       let found = 0;
       for (const link of group.querySelectorAll("a.row")) {
-        const text = subject + " " + link.textContent.toLowerCase();
-        const match = terms.every(term => text.includes(term));
+        const text = fold(subject + " " + link.textContent);
+        const missing = terms.filter(term => !text.includes(term));
+        const hits = missing.length ? byKeyword(link.getAttribute("href"), missing) : [];
+        const match = hits.every(Boolean);
+        if (match && hits.length) link.dataset.match = [...new Set(hits.map(hit => hit.text))].join("; ");
+        else delete link.dataset.match;
         link.hidden = !match;
         link.closest(".guest")?.toggleAttribute("hidden", !match);
         if (match) { found++; matched.add(link.getAttribute("href")); }
@@ -118,7 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("#paper-count").textContent =
       count === 0 ? "No matches" : count + (count === 1 ? " paper" : " papers");
     updateButton();
+    const url = new URL(location), query = input.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
   }
+  input.value = new URL(location).searchParams.get("q") ?? input.value;
   input.addEventListener("input", search);
   window.addEventListener("pageshow", search);
   search();
@@ -151,7 +190,7 @@ def generate(root, papers, page):
         body = reading(texts[paper.title].strip().removesuffix("---").rstrip())
         page(paper.path, paper.title,
              f'<article class="reading"><p class="eyebrow home-field">{"Home field: " if others else ""}{home}</p>'
-             f'{others}<h1>{escape(paper.title)}</h1>{body}<p>More in {home}</p></article>')
+             f'{others}<h1>{escape(paper.title)}</h1>{body}{keyword_list(paper)}<p>More in {home}</p></article>')
 
     sections = {"subject": "", "series": ""}
     for group in papers.fields + papers.series:
@@ -162,5 +201,5 @@ def generate(root, papers, page):
              f'<a class="eyebrow" href="{back}">{name}</a><h1>{escape(group.title)}</h1>{listing}')
         sections[group.kind] += group_row(group, listed, listing)
     page("papers", "Papers", f"""<div class="eyebrow">Papers</div><h1>Fields of research</h1>
-<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp;</p>{SEARCH}{sections["subject"]}
+<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp;</p>{search_data(papers.papers)}{SEARCH}{sections["subject"]}
 <h2 id="series">Series</h2>{sections["series"]}""")
