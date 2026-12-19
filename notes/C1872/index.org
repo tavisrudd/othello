@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1872
+:LANE:     main
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   C1871, Tavis 2026-12-18: categorization consistent with the summary readme and elsewhere
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:ID: org:01a28c44-0096-76a6-a3a8-d702f61ca7d2
+:ADDED: [2026-12-18 Fri 20:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 20:06]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:END:
+#+title: C1872 — Atlas: adopt the Papers page disciplines
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c44-0096-76a6-a3a8-d701c567906d
+:ADDED: [2026-12-18 Fri 20:06]
+:END:
+
+Atlas: adopt the Papers page disciplines
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c44-0096-76a6-a3a8-d700f7cf258d
+:ADDED: [2026-12-18 Fri 20:06]
+:END:
+
+Bring the portfolio atlas (PDF, map image, interactive map under =papers/summary/docs/=) to the disciplines set in
+C1871. The map needs a region for Dynamical Systems on Networks, and the papers of the old series region move to their
+disciplines. Also align =papers/papers-index.md=. The dated snapshot =notes/work-summary-results-snapshot.md= stays.
+
+Allowed paths: =notes/main/visual-guide-sources/summary/atlas/=, =papers/summary/{atlas,docs,assets}/=,
+=papers/papers-index.md=, =papers/scripts/check_summary.py= and its test.
+Accept when the atlas drift check passes, =check_summary.py= reports no atlas difference, and the map and changed plates
+have been inspected in colour and grayscale under =notes/visual-proof-design.md=.
+
+* TODO Atlas: adopt the Papers page disciplines
+:PROPERTIES:
+:ID: org:01a28c44-0096-76a6-a3a8-d6ffa0b1769a
+:ADDED: [2026-12-18 Fri 20:06]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
