@@ -24,8 +24,8 @@ TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES, RADIAL, REPAIR = PAPERS
     'radial-moment-inversion', 'repair-prices')
 STEMS = {REPAIR: 'repair_prices'}
 # Papers edited here since their last export. The Reader keeps the released text.
-# Remove an entry when the paper is exported. C1845 added citations to COST.
-AWAITING_RELEASE = {COST}
+# Remove an entry when the paper is exported.
+AWAITING_RELEASE = set()
 PROOFS = {
     RADIAL: 'lem:rolle lem:smooth-transfer lem:adaptive-interpolation thm:risk',
     REPAIR: ('lem:expose prop:visible-circuits prop:coefficient-port prop:small-fields thm:context '
