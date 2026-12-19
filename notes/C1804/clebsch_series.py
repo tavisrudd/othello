@@ -117,7 +117,7 @@ def verse(html):
 
 def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_papers,
             pdf_path, diagrams=None, elsewhere=False):
-    title = re.search(r'\\title\{(.*?)\}', main, re.S)[1].replace('\\\\\n', ' ')
+    title = re.sub(r'\\\\\s*', ' ', re.search(r'\\title\{(.*?)\}', main, re.S)[1])
     title = re.sub(r'\$(.*?)\$', r'\\(\1\\)', title)
     author = re.search(r'\\author\{(.*?)\}', main)[1]
     date = re.search(r'\\date\{(.*?)\}', main)[1]

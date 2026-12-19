@@ -1,0 +1,57 @@
+#+title: C1870 — Reader for icosahedral-cubic-pencil (Clebsch VI)
+#+date: 2026-12-18
+
+Worker: Sonnet 5.5 sub-agent (claude-sonnet-5-5), run for the supervising session. Built from the released mirror
+=~/src/math-papers/icosahedral-cubic-pencil= (tag v0.4.1) and its PDF. The authority TeX differs from the mirror only
+in the hyperlinks of the series verse (C1874), which the Reader strips.
+
+* Build and files
+- Adapters: =notes/C1804/pencil_manuscript.py=, =pencil_network.py=, =pencil_guide.py=, =pencil.css=, fixture =pencilQA.html=.
+- Shared converter =clebsch_series.py= extended only where this TeX needs it: unnumbered Theorems A to C, a statement name
+  with a bracketed citation, a section heading with a reference or a nested brace, lists labelled (I1) to (I3) and
+  =\item \label=, a table whose caption stands above it, a title with =\\= not followed by a newline, curly quotes in
+  locators, and own papers outside the series left unlinked (=elsewhere=). Papers I, IV (mirror v0.6.6) and V rebuild
+  byte-identically against a build of HEAD before the change (=diff -rq= of their =proof/= and =read/= directories).
+- Registration in =build.py= (=--pencil=), =sync_readers.py=, =check_readers.py= (figure-style list, section-proof entry for
+  Theorem A and Theorem 3.2, and a no-proof exemption for Theorem C, Proposition 2.1, Corollaries 3.3 and 4.6 and
+  Proposition 4.1, all stated without a proof of their own).
+- Notation: =papers/icosahedral-cubic-pencil/notation/symbols.tex=, scopes: abstract, each section, the appendix, the
+  references, the series coda, the subsections 4.3, 4.4 and 6.3 and five passages (id =par:*=) where a letter is rebound.
+
+* Manual checks (batch_one/checklist.org)
+- [X] Opening question and statements: title, abstract, Theorems A to C with their brackets, Theorem 3.2, 5.3, 7.1.
+  Heading of Theorem A reads "Theorem A (Theorem 3.2)". Disclosure compared by the build with the README text.
+- [X] Numbering against the PDF by script: 71 labelled items (statements, equations, items I1 to I3, tables, figure,
+  sections and subsections) agree with the PDF destination page. Unnumbered Theorems A to C found on PDF page 2. The shared
+  counter for definitions, theorems, remarks and lemmas gives Definition 3.1, Theorem 3.2, Corollary 3.3, Remarks 3.4 and 3.5,
+  Lemma 3.6 as printed.
+- [X] Proof boundaries: the 16 proof environments follow their statements (the proof of Theorem 7.1 is named and follows
+  Lemma 7.2). Theorem 3.2 and Theorem A link to Section 3.3 (a subsection ending in a printed end mark). Theorem B is
+  proved with Theorem 5.3 (=data-proof=). Theorem C, Proposition 2.1, Corollaries 3.3 and 4.6 and Proposition 4.1 have no
+  proof in the paper.
+- [X] Plates against passages, text of =visual_proof/guide.pdf= (plate n is page n+1): plate 1 with the proof of
+  Theorem 3.2, plate 2 with Theorem 3.2, plate 3 with Theorem 5.3, plate 4 with Section 4.1, plate 5 with Theorem 4.4,
+  plate 6 with Theorem 7.1. The numbers on plate 6 (4965, 5475, 5730 against 5220, steps of 255) and the identity
+  j(R_{729/z}) = j(E_z) on plate 4 were recomputed. Plate 2 branch values and plate 5 degree 4 x 2 agree with the text.
+- [X] Deep link, route and back (fixture): Theorem 3.2 to Section 3.3 and back; plate chapters, viewer; desktop 1440 and
+  phone 375 widths. Screenshots of the opening, Theorem 5.3 with its proof, the coda with the native programme map, and the
+  phone width were looked at once each.
+- [X] Long displays: aligned display of the sections P1, P2 renders; Table 1 to 4 render with captions above their tables.
+- [ ] Atlas and Carbon themes were not inspected visually; the fixture checks the alternate theme for math errors only.
+
+* Audit (=papers/scripts/reader_audit.py=)
+All 530 definitions are used; no errors. Gaps left, none a symbol: structural commands and typography
+(=\Bigl \Bigr \bigl \bigr \frac \tfrac \cdot \colon \cong \in \notin \ge \le \ne \equiv \simeq \pm \mp \mapsto \to \oplus \otimes
+\times \cup \cap \subset \supset \setminus \sum \mid \lfloor \rfloor \bmod \pmod \quad \qquad \dots \Longleftrightarrow \sqrt
+\overline \mathbf=), and the environment names =begin end aligned smallmatrix=. =\sqrt= and the operators are left unmapped
+because wrapping a command with an argument breaks KaTeX. Juxtaposed subscripted letters (=x_ix_jx_k=, =T_wT_u=, =gA_5g^{-1}=)
+are mapped as whole expressions because the matcher does not split them.
+
+* Flags for the supervising session
+1. Pandoc turns =\begin{align*}= (the sections P_1, P_2 in Section 5.2) into =\begin{aligned}=. The mathematics is
+   identical and it renders; the fixture compares the body only.
+2. Two remarks have no label in the TeX (Remark 3.4 and Remark 6.5) and unnumbered subsections have none; the adapter adds
+   labels only as Reader anchors. Nothing in the manuscript changed.
+3. =\qed= after the proof of Theorem 3.2 is shown as the character □.
+4. Lists labelled =(i)= or =(1)= show =i.= and =1.= like the other Readers.
+5. The notation map, the check exemptions and the five =par:*= passages need the supervising session's reading of meanings.
