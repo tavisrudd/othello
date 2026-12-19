@@ -23,13 +23,34 @@ def guard(name):
             or git(name,"remote","get-url","--all","origin") != f"git@github.com:{owner}/{name}.git"):
         raise SystemExit(f"Refusing non-paper, missing checkout or wrong origin: {name}")
 
+def warn(message):
+    color = sys.stderr.isatty() and not os.environ.get("NO_COLOR")
+    print(f"\033[1;33m{message}\033[0m" if color else message, file=sys.stderr, flush=True)
+
 def select(requested):
     names = sorted(set(requested) or active)
     if not names:
         raise SystemExit("No active papers")
+    if requested:
+        for name in names:
+            guard(name)
+        return names
+    # A registered paper may not be exported yet. Leave it out and do the rest.
+    usable = []
     for name in names:
-        guard(name)
-    return names
+        try:
+            guard(name)
+        except (SystemExit, subprocess.CalledProcessError) as error:
+            if isinstance(error, SystemExit):
+                reason = "no local checkout yet" if not (root/name).exists() else str(error)
+            else:
+                reason = "no usable Git origin"
+            warn(f"WARNING: skipping {name}: {reason}")
+        else:
+            usable.append(name)
+    if not usable:
+        raise SystemExit("No usable paper checkouts")
+    return usable
 
 def auth(action, required=True):
     key = "PAPER_"+action.upper()+"_TOKEN"
