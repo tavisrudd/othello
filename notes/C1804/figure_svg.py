@@ -10,25 +10,11 @@ HREF = '{http://www.w3.org/1999/xlink}href'
 ET.register_namespace('', SVG[1:-1])
 ET.register_namespace('xlink', HREF[1:HREF.index('}')])
 
-# Preserve the colour names in the published captions, including the
-# three oscillator groups and the red prediction against a blue scale.
-PALETTE = {
-    'paper': ('ffffff', 'f2eee3', '181819'),
-    'ink': ('000000 1f2a36', '282820', 'eae4d8'),
-    'muted': ('475569 626e77 8a9399', '666458', 'b1afab'),
-    'rule': ('cbd5e1 b0b0b0', 'c6c0b2', '585859'),
-    'arcs': ('94a3b8', '8e8b83', '959390'),
-    'grey': ('b8c0c8', '928e84', '959390'),
-    'teal': ('0f766e', '236d68', '87c9ba'),
-    'orange': ('b45309', 'b05020', 'ef9f69'),
-    'purple': ('6d28d9', '674f91', 'bdabed'),
-    'wash': ('e6f2f1 dfeeec', 'dce2e9', '293241'),
-    'red': ('c0392b b16c2e b5813f', 'ad3d28', 'dd8873'),
-    'blue': ('2e6aa8 176b70 1f8a80 156b70 193c52', '254c87', '9db8e5'),
-    'blue1': ('9ec5e8', '92b2d1', '527da3'),
-    'blue2': ('5b9bd5', '578aba', '78a0ca'),
-    'blue4': ('0b3a6e', '162f50', 'd6e6fa'),
-}
+# The house print palette, and the name each colour has in the palette file of
+# the site (notes/C1799/preview/palette.css). Every paper uses this one.
+PRINT = {'ffffff': 'paper', '000000': 'ink', '282820': 'ink', '514f45': 'muted',
+         '254c87': 'blue', 'ad3d28': 'rust', '94712b': 'ochre'}
+
 
 
 def lettering(assets):
@@ -119,7 +105,7 @@ def label_boxes(root, italic, width, height):
         yield scope, form, ((area.x0+4)/width,(area.y0+4)/height,area.width/width,area.height/height)
 
 
-def render(page, letters, output):
+def render(page, letters, output, palette):
     root = ET.fromstring(page.get_svg_image())
     # A little breathing room for ascenders on tight PDF crops.
     w,h=page.rect.width,page.rect.height
@@ -148,7 +134,7 @@ def render(page, letters, output):
     root.set('width',f'{w+8:g}')
     root.set('height',f'{h+8:g}')
     boxes = list(label_boxes(root,italic,w+8,h+8))
-    colors = {'#'+code:'var(--'+key+')' for key,(codes,_,_) in PALETTE.items()
+    colors = {'#'+code:'var(--'+key+')' for key,(codes,_,_) in palette.items()
               for code in codes.split()}
     for el in root.iter():
         for prop in ('fill', 'stroke'):
@@ -156,7 +142,7 @@ def render(page, letters, output):
                 el.set(prop,colors[el.get(prop)])
     root.set('fill','var(--ink)')
     def variables(index):
-        return ':root{' + ''.join(f'--{k}:#{v[index]};' for k,v in PALETTE.items()) + '}'
+        return ':root{' + ''.join(f'--{k}:#{v[index]};' for k,v in palette.items()) + '}'
     style = ET.Element(SVG+'style')
     style.text = variables(1)+'@media(prefers-color-scheme:dark){'+variables(2)+'}'
     root.insert(0,style)
@@ -173,3 +159,77 @@ def render(page, letters, output):
             path.set(HREF,'#'+markers[path.attrib.pop('d')])
     ET.ElementTree(root).write(output, encoding='utf-8')
     return round((w+8)*3),round((h+8)*3),boxes
+
+
+def rgb(code):
+    return [int(code[i:i+2],16) for i in (0,2,4)]
+
+
+def themed(value):
+    """Name a house colour, or a tint of one on white, in the site's palette."""
+    code = value.lstrip('#').lower()
+    code = ''.join(c*2 for c in code) if len(code)==3 else code
+    if code in PRINT:
+        return f'var(--{PRINT[code]})'
+    color = rgb(code)
+    for base, name in PRINT.items():
+        if name == 'paper':
+            continue
+        depth = [255-c for c in rgb(base)]
+        share = sum(d*(255-c) for d,c in zip(depth,color)) / sum(d*d for d in depth)
+        if 0 < share < 1 and all(abs(255-share*d-c) <= 2 for d,c in zip(depth,color)):
+            return f'color-mix(in srgb,var(--paper),var(--{name}) {100*share:.0f}%)'
+    raise ValueError(f'#{code} is not in the house palette. Recolour the figure in the paper.')
+
+
+def inline(doc, number, top, bottom, name, alt):
+    """Redraw part of a released page as inline SVG that follows the Reader's theme.
+
+    The shapes and lettering are those of the PDF. Only colours change."""
+    with pymupdf.open() as copy:
+        copy.insert_pdf(doc, from_page=number-1, to_page=number-1, links=False, annots=False)
+        page = copy[0]
+        band = pymupdf.Rect(0, top, page.rect.width, bottom)
+        marks = [d['rect'] for d in page.get_drawings() if d['rect'].intersects(band)]
+        marks += [pymupdf.Rect(w[:4]) for w in page.get_text('words', clip=band)]
+        box = pymupdf.Rect(min(m.x0 for m in marks), top, max(m.x1 for m in marks), bottom)
+        box = (box + (-4, 0, 4, 0)) & page.rect
+        page.set_cropbox(box)
+        root = ET.fromstring(page.get_svg_image())
+    # The export keeps the whole page behind the crop. Drop its other lettering.
+    def outside(el):
+        if el.tag != SVG+'use':
+            return False
+        x, y = map(float, re.findall(r'-?[\d.]+(?:e-?\d+)?', el.get('transform'))[4:6])
+        return not (-12 < x < box.width+12 and -12 < y < box.height+12)
+    for parent in list(root.iter()):
+        for el in [el for el in parent if outside(el)]:
+            parent.remove(el)
+    used = {el.get(HREF)[1:] for el in root.iter(SVG+'use')}
+    for defs in root.iter(SVG+'defs'):
+        for el in [el for el in defs if el.tag == SVG+'path' and el.get('id') not in used]:
+            defs.remove(el)
+    for el in root.iter(SVG+'path'):
+        # A hundredth of a print point is far below one pixel.
+        el.set('d', re.sub(r'-?\d*\.\d{3,}', lambda m: f'{float(m[0]):.2f}', el.get('d')))
+    # Several drawings can share a document, so their internal names must differ.
+    for el in root.iter():
+        for key, value in list(el.attrib.items()):
+            if key == 'id':
+                el.set(key, f'{name}-{value}')
+            elif key == HREF and value.startswith('#'):
+                el.set(key, f'#{name}-{value[1:]}')
+            elif 'url(#' in value:
+                el.set(key, value.replace('url(#', f'url(#{name}-'))
+            elif key in ('fill', 'stroke') and value.startswith('#'):
+                el.set(key, themed(value))
+    root.set('fill', 'var(--ink)')
+    root.set('viewBox', f'0 0 {box.width:g} {box.height:g}')
+    for key in ('width', 'height'):
+        root.attrib.pop(key, None)
+    root.set('role', 'img')
+    root.set('aria-label', alt)
+    root.set('class', 'drawing')
+    # A print point is four thirds of a pixel. The Reader's text is a little larger than print.
+    root.set('style', f'width:min(100%,{box.width*1.8:.0f}px)')
+    return ET.tostring(root, encoding='unicode')

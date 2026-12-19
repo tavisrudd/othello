@@ -40,6 +40,7 @@ SECTION_PROOFS = {
         'thm:list': ['sec:inverse'], 'thm:settings': ['sec:settings', 'sec:adaptive']},
     'repair-prices': {'thm:depth': ['sec:depth']},
 }
+HEX = re.compile(r'(?<![&\w])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])')
 REAL_TIME = {'balanceQA.html', 'typeQA.html'}
 WIDTH_PAPER = 'surviving-block-loss'
 
@@ -223,21 +224,24 @@ SIZED = re.compile(r'font(?:-size)?\s*[:=]\s*["\']?[^;}"\']*?(?<![\w.-])\.?\d[\d
                    r'|["\']?font-size["\']?\s*[:=]\s*["\']?\d+(?![\d.]*%)')
 
 
-def type_scale():
-    """Figure files name a size from figure_type.css and never write a number."""
+def figure_style():
+    """Figure files name a size from figure_type.css and a colour from palette.css."""
     demo = HERE.parent/'C1852/demo'
     guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','plates','recovery','rigidity','skewness')
-              for kind in ('css','js')] + [HERE/'barrier.js', HERE/'barrier_saddles.js', *sorted(demo.glob('*.html'))]
+              for kind in ('css','js')] + [HERE/'barrier.js', HERE/'barrier_saddles.js', *sorted(demo.glob('*.html')), demo/'atlas.css', demo/'flow.js']
     found = []
     for path in guides:
         for n, line in enumerate(path.read_text().splitlines() if path.is_file() else [], 1):
             # The prose beside a figure and fluid sizes between two named sizes are exempt.
             for rule in re.split(r'(?<=})', line):
-                if '#text' not in rule and '#paperText' not in rule and 'clamp(var(--' not in rule and SIZED.search(rule):
+                if HEX.search(rule):
+                    found.append(f'{path.name}:{n} colour')
+                # atlas.css also sets the headings of the stand-alone pages.
+                if path.name != 'atlas.css' and '#text' not in rule and '#paperText' not in rule and 'clamp(var(--' not in rule and SIZED.search(rule):
                     found.append(f'{path.name}:{n}')
     if found:
-        raise ValueError(f'Use a size from figure_type.css: {found[:8]}')
-    print('figure type scale: local styles name their sizes')
+        raise ValueError(f'Use a size from figure_type.css and a colour from palette.css: {found[:8]}')
+    print('figure styles name their sizes and colours')
 
 
 def real_time(url, server):
@@ -324,7 +328,7 @@ def main():
     parser.add_argument('site',type=Path)
     parser.add_argument('--browser',action='store_true')
     args = parser.parse_args()
-    type_scale()
+    figure_style()
     site = args.site.resolve()
     readers = paper_routes.pages(site/'paper', '*/read/index.html')
     if not readers:

@@ -417,6 +417,29 @@ breadcrumbs without a Home prefix, 7% separators and no permanently visible
 index scrollbar. Check keyboard, touch and narrow screens. Preserve the
 reader's place and make the starting state recoverable.
 
+### Colour in every figure
+
+One palette serves every paper, guide, Reader and interactive plate. No paper
+has its own. The print values are in the table under
+[White Atlas](#white-atlas--print-layout). The web values for Atlas and Carbon
+are in `notes/C1799/preview/palette.css`, the only file that defines them.
+
+| Print hex | Name on the web | Role                                               |
+|-----------|-----------------|----------------------------------------------------|
+| `254C87`  | `--blue`        | Established structure, positive or attracting      |
+| `AD3D28`  | `--rust`        | Selected object, exception, negative or repelling  |
+| `94712B`  | `--ochre`       | Intermediate or complementary class                |
+| `282820`  | `--ink`         | Labels, main lines                                 |
+| `514F45`  | `--muted`       | Captions, secondary lines                          |
+
+- [ ] Draw the figures in the manuscript in these colours from the start, and
+  give a mark the same colour in the paper, the guide and the interactive plate.
+  Use a tint of one of them for shading. Keep a second cue in shape or line style.
+- [ ] Let the Reader redraw a TeX or PDF figure with `figure_svg.inline`. It keeps
+  the printed shapes and follows the theme. It stops at any other colour. Recolour
+  the paper's figure. Do not add an exception. Never paste in a picture of a drawing.
+- [ ] `check_readers.py` refuses a colour written directly in a Reader figure.
+
 ### Type in interactive figures
 
 Text in a figure matches the prose beside it. Hierarchy comes from weight,
@@ -469,7 +492,8 @@ every Reader and to the stand-alone plates.
   Inspect the README at reading width. Check alt text, relative PNG paths,
   image order and count, Pages PDF links and page fragments. Test the live
   PDF after deployment. If deployment is pending, record the outstanding check.
-- [ ] **Interactive type.** Complete the checklist under
+- [ ] **Colour and type.** Complete the checklists under
+  [Colour in every figure](#colour-in-every-figure) and
   [Type in interactive figures](#type-in-interactive-figures).
 - [ ] **Interactive notation.** For native Reader guides, keep
   notation.json beside the guide source. Reuse the paper's scoped

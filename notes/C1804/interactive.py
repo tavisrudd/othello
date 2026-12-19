@@ -26,15 +26,15 @@ def publish(alias, paper):
     out = paper/'interactive'
     out.mkdir(exist_ok=True)
     css = (source/'atlas.css').read_text()
-    (out/'atlas.css').write_text((TYPE/'figure_type.css').read_text() + ''.join(line for line in css.splitlines(True) if not line.startswith('@font-face')))
+    (out/'atlas.css').write_text((NOTES/'C1799/preview/palette.css').read_text() + (TYPE/'figure_type.css').read_text() + ''.join(line for line in css.splitlines(True) if not line.startswith('@font-face')))
     (out/'flow.js').write_text((TYPE/'figure_type.js').read_text() + swap((source/'flow.js').read_text(), 'const PUBLIC=false;', 'const PUBLIC=true;'))
     for name in names:
         page = (source/f'{name}.html').read_text()
         page = swap(page, '<link rel="stylesheet" href="atlas.css">',
                     '<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">')
         page = swap(page, 'src="flow.js"', 'src="../flow.js"')
-        # The shared type scale is bundled with the copies of atlas.css and flow.js.
-        page = swap(page, '<link rel="stylesheet" href="../../C1804/figure_type.css">', '')
+        # The shared palette and type scale are bundled with the copies of atlas.css and flow.js.
+        page = swap(page, '<link rel="stylesheet" href="../../C1799/preview/palette.css"><link rel="stylesheet" href="../../C1804/figure_type.css">', '')
         page = swap(page, '<script src="../../C1804/figure_type.js"></script>\n', '')
         if 'Private' in page or 'working note' in page:
             raise ValueError(f'Private wording in {name}')

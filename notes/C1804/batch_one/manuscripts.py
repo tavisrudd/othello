@@ -2,7 +2,6 @@
 # dependencies = ["pymupdf>=1.25"]
 # ///
 """Private Reader fragments for verified source layouts. Requires Pandoc 3."""
-import base64
 from collections import Counter
 from html import escape, unescape
 from pathlib import Path
@@ -16,6 +15,8 @@ import pymupdf
 PAPERS = Path(__file__).resolve().parents[3] / 'papers'
 sys.path.insert(0, str(PAPERS / 'scripts'))
 import reader_batch as batch
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import figure_svg
 
 TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES, RADIAL, REPAIR, BALANCE = PAPERS_IN_BATCH = (
     'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries',
@@ -71,7 +72,7 @@ ARGUMENTS = {
     'thm:lists': ('main.tex', 492, 569, (2, 3, 4, 5)),
     'thm:scores': ('main.tex', 258, 346, ()),
 }
-# Figures drawn in TeX are cropped from the released PDF: page, top, bottom, description.
+# Figures drawn in TeX are redrawn from the released PDF: page, top, bottom, description.
 FIGURES = {
     'fig:hidden': (1, 458, 555, 'Two data sets shade the same query cells before deletion.'),
     'fig:triad': (3, 72, 259, 'Directions of three appraisals in the plane. Four balanced states attract. Thick curves separate their basins and join four sources through six saddles.'),
@@ -228,11 +229,7 @@ def article(alias):
             keys = [k for _, _, _, k in FLOAT.findall(main)]
             for key, (page, top, bottom, alt) in ((k, FIGURES[k]) for k in keys if k in FIGURES):
                 require(idx[key]['page'] == page, key)
-                p = pdf[page-1]
-                clip = pymupdf.Rect(75, top, p.rect.width-75, bottom)
-                pix = p.get_pixmap(clip=clip, dpi=190)
-                data = base64.b64encode(pix.tobytes('png')).decode()
-                images[key] = f'<img src="data:image/png;base64,{data}" alt="{alt}" style="max-width:100%">'
+                images[key] = figure_svg.inline(pdf, page, top, bottom, key.replace(':','-'), alt)
 
     tags = {}
     def token(html, inline=False):
@@ -275,7 +272,7 @@ def article(alias):
     def floating(m):
         kind, content, caption, k = m.groups()
         art = token(images[k]) if kind == 'figure' else content
-        return (token(f'<figure id="{k}">') + art + token(f'<figcaption>{idx[k]["title"]}: ')
+        return (token(f'<figure id="{k}">') + art + token('<figcaption>') + token(f'{idx[k]["title"]}: ', True)
                 + caption + token('</figcaption></figure>'))
 
     def ref(m):

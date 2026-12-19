@@ -28,7 +28,7 @@ for folder in ['docs/art', 'guides', 'atlas', 'figures']:
 banner = 'The Hidden Structure of Hard Problems'
 wordmark = '<span>Hard Problems</span><em>Hidden Structure</em>'
 routes = ['Discover', 'Papers', 'Visual Guides']
-(out / 'site.css').write_text((here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
+(out / 'site.css').write_text((here/'palette.css').read_text() + (here/'site.css').read_text() + (here/'brand.css').read_text() + discover.CSS)
 (out / 'site.js').write_text((here/'site.js').read_text())
 
 
@@ -249,7 +249,7 @@ small {font-size:.875rem}
 </head>""")
 atlas = atlas.replace('PAPER_ROUTES', json.dumps(atlas_routes, indent=1))
 # Use the same theme, header layout and breakpoints as the portfolio.
-header_css = (here/'site.css').read_text().split('.eyebrow {text-transform:', 1)[0]
+header_css = ((here/'palette.css').read_text() + (here/'site.css').read_text()).split('.eyebrow {text-transform:', 1)[0]
 header_css = header_css.replace('main,.bar,footer', '.bar').replace('nav,button,footer,.eyebrow,small', 'nav,button')
 header_css = header_css.replace('nav', 'header nav').replace('button', 'header button')
 brand_css = header_css + (here/'brand.css').read_text()

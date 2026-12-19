@@ -8,6 +8,26 @@ import figure_svg
 
 PAPER = Path(__file__).resolve().parents[2] / 'papers/conference-noise-metastability'
 
+# These five figures were published before the house palette. One caption says
+# teal. Delete this table once they are redrawn in house colours.
+UNTIL_REDRAWN = {
+    'paper': ('ffffff', 'f2eee3', '181819'),
+    'ink': ('000000 1f2a36', '282820', 'eae4d8'),
+    'muted': ('475569 626e77 8a9399', '666458', 'b1afab'),
+    'rule': ('cbd5e1 b0b0b0', 'c6c0b2', '585859'),
+    'arcs': ('94a3b8', '8e8b83', '959390'),
+    'grey': ('b8c0c8', '928e84', '959390'),
+    'teal': ('0f766e', '236d68', '87c9ba'),
+    'orange': ('b45309', 'b05020', 'ef9f69'),
+    'purple': ('6d28d9', '674f91', 'bdabed'),
+    'wash': ('e6f2f1 dfeeec', 'dce2e9', '293241'),
+    'red': ('c0392b b16c2e b5813f', 'ad3d28', 'dd8873'),
+    'blue': ('2e6aa8 176b70 1f8a80 156b70 193c52', '254c87', '9db8e5'),
+    'blue1': ('9ec5e8', '92b2d1', '527da3'),
+    'blue2': ('5b9bd5', '578aba', '78a0ca'),
+    'blue4': ('0b3a6e', '162f50', 'd6e6fa'),
+}
+
 # Numbers in the published main.pdf (pp. 4, 12, 13, 15, 16).
 REFS = {'fig:switching': '2', 'eq:arcmass': '16', 'thm:cap': '5.1',
         'thm:time': '6.1', 'thm:poincare': '7.1', 'thm:markov': '7.2'}
@@ -79,7 +99,7 @@ def extract(dest):
                 if len(doc) != 1:
                     raise ValueError(f'Expected a single page for {stem}')
                 page = doc[0]
-                width, height, boxes = figure_svg.render(page, letters, dest/f'{stem}.svg')
+                width, height, boxes = figure_svg.render(page, letters, dest/f'{stem}.svg', UNTIL_REDRAWN)
             targets = ''.join(
                 f'<button class="diagram-symbol" data-scope="{scope}" data-spelling="{escape(form)}" '
                 f'style="left:{x:.4%};top:{y:.4%};width:{w:.4%};height:{h:.4%}"></button>'

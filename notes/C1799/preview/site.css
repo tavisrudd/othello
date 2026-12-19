@@ -1,13 +1,3 @@
-:root {
-  --paper:#f2eee3; --ink:#282820; --muted:#666458; --blue:#254c87; --rust:#ad3d28;
-  --rule:color-mix(in srgb,var(--ink) 12%,transparent);
-  --mono:'IBM Plex Mono',monospace;
-}
-:root[data-theme=carbon] {
-  --paper:#181819; --ink:#eae4d8; --muted:#b1afab; --blue:#9db8e5; --rust:#dd8873;
-  --inset-tint:var(--blue);
-  color-scheme:dark;
-}
 * {box-sizing:border-box}
 body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 'STIX Two Text',Georgia,serif}
 main,.bar,footer {width:min(89%,1280px);margin:auto}
