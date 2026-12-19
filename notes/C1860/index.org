@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1860
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked on 2026-12-18: such a section breaks the reading before the conclusion
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c30-421b-75d3-a2c3-33bad39e8ba6
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 19:45]
+  Agent: opus-5.5-medium
+  Session-ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:END:
+#+title: C1860 — clebsch-rigidity: move the verification section to an appendix
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c30-421b-75d3-a2c3-33b9c00301ed
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+clebsch-rigidity: move the verification section to an appendix
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c30-421b-75d3-a2c3-33b85e88774b
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+Edit =papers/clebsch-rigidity/= only. The section is Section 9, "Proof sources and formal cross-check", before the Conclusion. Also "Trust and exact replay" before the Conclusion of the computational companion.
+Move it to an appendix after the conclusion and before the AI assistance disclosure. Keep every claim, citation,
+evidence boundary, label and hash. Fix references that say Section. Accept when the mathematics ends on the
+conclusion or open problems, the paper's own checks pass, and its Reader, README and manifests agree.
+
+* TODO clebsch-rigidity: move the verification section to an appendix
+:PROPERTIES:
+:ID: org:01a28c30-421b-75d3-a2c3-33b77eb7fcf7
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+If a citation or attribution in the section is needed to follow the argument, leave that sentence in the body.
+Release and push are Tavis's.

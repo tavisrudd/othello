@@ -1,0 +1,43 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1865
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked on 2026-12-18: such a section breaks the reading before the conclusion
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c30-438e-7152-afca-75d422f2f8fc
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+#+title: C1865 — sym5-griffiths-density: move the verification section to an appendix
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c30-438e-7152-afca-75d3f216e179
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+sym5-griffiths-density: move the verification section to an appendix
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c30-438e-7152-afca-75d22e49864f
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+Edit =papers/sym5-griffiths-density/= only. The section is "Dependencies and trust boundary", before the last two sections.
+Move it to an appendix after the conclusion and before the AI assistance disclosure. Keep every claim, citation,
+evidence boundary, label and hash. Fix references that say Section. Accept when the mathematics ends on the
+conclusion or open problems, the paper's own checks pass, and its Reader, README and manifests agree.
+
+* TODO sym5-griffiths-density: move the verification section to an appendix
+:PROPERTIES:
+:ID: org:01a28c30-438e-7152-afca-75d1502131ba
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+If a citation or attribution in the section is needed to follow the argument, leave that sentence in the body.
+Release and push are Tavis's.

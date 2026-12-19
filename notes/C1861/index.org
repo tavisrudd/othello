@@ -1,0 +1,43 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1861
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked on 2026-12-18: such a section breaks the reading before the conclusion
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28c30-4263-7031-9ccf-12706016066a
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+#+title: C1861 — compositional-recovery: move the verification section to an appendix
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28c30-4263-7031-9ccf-126f85c6c548
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+compositional-recovery: move the verification section to an appendix
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28c30-4263-7031-9ccf-126e9bf11b29
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+Edit =papers/compositional-recovery/= only. The section is "Verification scope", before the Conclusion.
+Move it to an appendix after the conclusion and before the AI assistance disclosure. Keep every claim, citation,
+evidence boundary, label and hash. Fix references that say Section. Accept when the mathematics ends on the
+conclusion or open problems, the paper's own checks pass, and its Reader, README and manifests agree.
+
+* TODO compositional-recovery: move the verification section to an appendix
+:PROPERTIES:
+:ID: org:01a28c30-4263-7031-9ccf-126da3c76e00
+:ADDED: [2026-12-18 Fri 19:45]
+:END:
+
+If a citation or attribution in the section is needed to follow the argument, leave that sentence in the body.
+Release and push are Tavis's.
