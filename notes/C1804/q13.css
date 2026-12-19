@@ -1,8 +1,6 @@
 /* Clebsch IV: the printed reading map and the proof-modes table. */
-#paperText ol.reading-map{list-style:none;padding:0;margin:.8em 0;display:grid;grid-template-columns:1fr 1fr;gap:.6em .8em}
-#paperText ol.reading-map>li{border:1px solid var(--rule);padding:.45em .7em;font-size:var(--fs-note);margin:0}
-#paperText ol.reading-map>li:nth-child(3),#paperText ol.reading-map>li:nth-child(4),#paperText ol.reading-map>li:nth-child(7){grid-column:1/-1}
-@media(max-width:720px){#paperText ol.reading-map{grid-template-columns:1fr}}
+#paperText figure.reading-map{margin:1em 0;overflow-x:auto}
+#paperText figure.reading-map svg{min-width:560px}
 #paperText figure.table{margin:1em 0;overflow-x:auto}
 #paperText figure.table table{font-size:var(--fs-note);border-collapse:collapse}
 #paperText figure.table td,#paperText figure.table th{vertical-align:top;padding:.3em .5em;border-top:1px solid var(--rule)}

@@ -440,6 +440,14 @@ are in `notes/C1799/preview/palette.css`, the only file that defines them.
   the paper's figure. Do not add an exception. Never paste in a picture of a drawing.
 - [ ] `check_readers.py` refuses a colour written directly in a Reader figure.
 
+### Diagrams stay diagrams
+
+A Reader never turns a printed diagram into a table, a list or boxes of text. The arrows, positions and
+connections carry the meaning. This includes diagrams that the TeX builds from `tabular`, `\fbox` and arrow
+symbols. Redraw them from the released PDF with `notes/C1804/figure_svg.py`, `inline`, and link their parts to
+the sections or papers they name. On a narrow screen let the drawing scroll. Add a check to the paper's
+browser fixture that the drawing and its links are present.
+
 ### Type in interactive figures
 
 Text in a figure matches the prose beside it. Hierarchy comes from weight,

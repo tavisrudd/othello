@@ -219,7 +219,8 @@ def inline(doc, number, top, bottom, name, alt, links=()):
         copy.insert_pdf(doc, from_page=number-1, to_page=number-1, links=False, annots=False)
         page = copy[0]
         band = pymupdf.Rect(0, top, page.rect.width, bottom)
-        marks = [d['rect'] for d in page.get_drawings() if d['rect'].intersects(band)]
+        # A level or upright rule has an empty rectangle, which never counts as intersecting.
+        marks = [d['rect'] for d in page.get_drawings() if d['rect'].y1 > band.y0 and d['rect'].y0 < band.y1]
         marks += [pymupdf.Rect(w[:4]) for w in page.get_text('words', clip=band)]
         box = pymupdf.Rect(min(m.x0 for m in marks), top, max(m.x1 for m in marks), bottom)
         box = (box + (-4, 0, 4, 0)) & page.rect

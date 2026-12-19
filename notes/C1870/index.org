@@ -56,6 +56,9 @@ Lessons from q13-passant-code, binding for the next papers:
 - Tavis: workers never edit equations, in a manuscript or in the Reader adapter. Each formula in the paper pane carries the
   manuscript's TeX in the same order, checked by an assertion. A conversion problem in a formula is reported, not fixed.
   Workers flag such problems, and any suspected error in the paper, to the supervising session and carry on with the rest.
+- Tavis: a diagram is never turned into a table, list or boxes of text, including a diagram that the TeX builds from
+  =tabular=, =\fbox= and arrow symbols. Draw it from the PDF with =figure_svg.inline=, arrows included, and link its boxes.
+  Model: =reading_map= in =notes/C1804/q13_manuscript.py=.
 - A Connections note is at most two sentences of mathematics: what is proved by hand, what rests on computation. It never
   talks about the Reader, the manuscript or files.
 - Show each pair of related items once, with the strongest true relation.

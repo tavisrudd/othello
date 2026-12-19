@@ -8,7 +8,10 @@ from pathlib import Path
 import re
 import subprocess
 
+import pymupdf
+
 import clebsch_series as series
+import figure_svg
 from clebsch_series import KINDS
 
 ROOT = Path.home() / 'src/math-papers/q13-passant-code'
@@ -39,6 +42,45 @@ def replace_once(text, old, new):
     return text.replace(old, new)
 
 
+def reading_map_span(text):
+    start = text.index(r'\medskip' + '\n' + r'\noindent\textbf{Proof and reading map.}')
+    return start, text.index(r'\end{center}', start) + len(r'\end{center}')
+
+
+def reading_map():
+    """Draw the printed map of the proof, with each box linked to its section."""
+    with pymupdf.open(PDF) as pdf:
+        page, = [page for page in pdf if page.search_for('Proof and reading map.')]
+        heading, = page.search_for('Proof and reading map.')
+        # Each box is drawn as four rules. Two level rules with the same ends are its top and bottom.
+        rules = sorted((d['rect'] for d in page.get_drawings()
+                        if d['rect'].height < 1 and d['rect'].width > 90 and d['rect'].y0 > heading.y1),
+                       key=lambda r: r.y0)
+        frames = []
+        while rules:
+            top = rules.pop(0)
+            bottom = next(r for r in rules if abs(r.x0-top.x0) < .5 and abs(r.x1-top.x1) < .5)
+            rules.remove(bottom)
+            frames.append(pymupdf.Rect(top.x0, top.y0, top.x1, bottom.y1))
+        links = []
+        for text, key in MAP:
+            first = ' '.join(re.sub(r'\\\(.*', '', text).split()[:3])
+            frame, = [f for f in frames if ' '.join(page.get_textbox(f).split()).startswith(first)]
+            links.append((frame, f'@route/#{key}', plain(text)))
+        assert len(frames) == len(MAP)
+        drawing = figure_svg.inline(pdf, page.number+1, min(f.y0 for f in frames)-3, max(f.y1 for f in frames)+3,
+            'reading-map', 'Map of the proof. Weights eight and ten are excluded separately, so the distance is twelve. '
+            'The minimum supports give weighted pairs, which recover the code on one side and the field action and group '
+            'on the other. Both lead to the ambient plane, conic and polarity.', links)
+    return f'<figure class="reading-map">{drawing}</figure>'
+
+
+def plain(text):
+    text = text.replace(r'\(\F_8\)', 'F₈').replace(r'\(\PGL(2,13)\)', 'PGL(2,13)')
+    assert '\\' not in text, text
+    return ' '.join(text.split())
+
+
 def source_text():
     main = PDF.with_suffix('.tex').read_text()
     source = main.split(r'\end{abstract}')[1]
@@ -49,12 +91,9 @@ def source_text():
                            (r'\section{Proof and verification boundary}', 'sec:boundary'),
                            (r'\section{Conclusion}', 'sec:conclusion')]:
         source = replace_once(source, heading, heading + r'\label{' + label + '}')
-    # The printed reading map is a diagram of boxes. Keep its boxes, in reading order.
-    start = source.index(r'\medskip' + '\n' + r'\noindent\textbf{Proof and reading map.}')
-    end = source.index(r'\end{center}', start) + len(r'\end{center}')
-    items = ''.join(rf'\item {text}\\' + '\n' + rf'\emph{{Section~\ref{{{key}}}}}' + '\n' for text, key in MAP)
-    source = (source[:start] + r'\textbf{Proof and reading map.}' + '\n\n'
-              + r'\begin{enumerate}[leftmargin=2.4em]' + '\n' + items + r'\end{enumerate}' + source[end:])
+    # The printed reading map is a diagram. It is drawn from the PDF after conversion.
+    start, end = reading_map_span(source)
+    source = source[:start] + r'\textbf{Proof and reading map.}' + '\n\nREADINGMAP\n\n' + source[end:]
     source = source.replace(r'\nolinkurl', r'\path')
     source = source.replace(r'[label=(\roman*)]', r'[label=\textup{(\roman*)},leftmargin=2.4em]')
     source = re.sub(r'\\(?:Needspace|clearpage|medskip|smallskip)\b(?:\{[^}]*\})?', '', source)
@@ -86,10 +125,11 @@ def extract(source):
 
 def words(html):
     """Prose words of a page, without math, links to labels, diagrams and the Reader's own lines."""
-    html = re.sub(r'<script.*?</script>|<svg.*?</svg>|<ol class="reading-map">.*?</ol>|<a href="#[^"]*">.*?</a>'
+    html = re.sub(r'<script.*?</script>|<svg.*?</svg>|<a href="#[^"]*">.*?</a>'
                   r'|<div class="(?:reader-feedback|jumpbar)">.*?</div>|<h1.*?class="byline">.*?</p>'
                   r'|<h4>Abstract</h4>|<figcaption>(?:Figure|Table) \d+\.', '', html, flags=re.S)
     html = re.sub(r'<span class="math[^"]*">.*?</span>|\\\(.*?\\\)|\\\[.*?\\\]', '', html, flags=re.S)
+    html = re.sub(r'(<h[24][^>]*>)[A-Z]\u2002', r'\1', html)  # the letter of an appendix
     html = unescape(re.sub(r'<[^>]+>', ' ', html))
     return re.findall(r'[A-Za-z]+', html)
 
@@ -118,11 +158,12 @@ def check_text(html, main):
 
 
 def manuscript_formulas(main):
-    """Formulas of the TeX in order. Left out: TikZ source and the arrows between the reading map's boxes."""
+    """Formulas of the TeX in order. Left out: the two diagrams, which are drawn from the PDF."""
     title = re.search(r'\\title\{(.*?)\}', main, re.S)[1]
     body = main.split(r'\begin{document}')[1]
     body = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', '', body, flags=re.S)
-    body = re.sub(r'\\\((?:\\searrow|\\swarrow|\\Downarrow)\\\)|\\\\\[[^\]]*\]', '', body)
+    start, end = reading_map_span(body)
+    body = re.sub(r'\\\\\[[^\]]*\]', '', body[:start] + body[end:])
     pattern = r'\\begin\{equation\}(.*?)\\end\{equation\}|\\\[(.*?)\\\]|\\\((.*?)\\\)|(?<!\\)\$(.*?)(?<!\\)\$'
     found = [next(g for g in m.groups() if g is not None)
              for text in (title, body) for m in re.finditer(pattern, text, re.S)]
@@ -150,7 +191,7 @@ def article(dest):
     main, source = source_text()
     html = series.article(dest, main, source, extract(source), feedback='Q13-Passant-Code',
                           symbol_file=SYMBOLS, counts=(2, 0), own_papers=1, pdf_path=PDF)
-    html = html.replace('<ol type="1">', '<ol class="reading-map">', 1)
+    html = replace_once(html, '<p>READINGMAP</p>', reading_map())
     check_text(html, main)
     check_formulas(html, main)
     # Headings of the illustrated subsections name themselves as the desk context.

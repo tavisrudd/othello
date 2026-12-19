@@ -33,10 +33,11 @@ for(const width of [1440,375]){
   check(all('#paperText .series-verse a[href^="paper/"]').length===6,'series verse');
   check(all('#paperText #fig\\:programme-map a[href^="paper/"]').length===6,'programme map links');
   check(all('.bibliography a[href^="paper/"]').length===1,'series references');
-  const map=all('#paperText ol.reading-map>li');
-  check(map.length===7,'reading map');
-  const [a,b,c]=map.map(el=>el.getBoundingClientRect());
-  check(width>720?Math.abs(a.top-b.top)<2&&a.right<=b.left+1&&c.top>a.bottom:Math.abs(a.left-b.left)<2&&b.top>a.bottom,'reading map layout '+width);
+  // The reading map is a diagram with arrows. Its seven boxes link to their sections.
+  const map=q('#paperText figure.reading-map svg.drawing'),boxes=[...map.querySelectorAll('a')];
+  check(boxes.length===7&&boxes.every(a=>d.getElementById(a.getAttribute('href').split('#')[1])),'reading map links');
+  const [a,b,c]=boxes.map(el=>el.getBoundingClientRect());
+  check(Math.abs(a.left-b.left)>100&&c.top>a.bottom&&c.left>a.right-2&&c.right<b.left+2,'reading map layout '+width);
   // The pane adds no headings of its own: h4 are the abstract and the four subsections, h3 the two statements.
   check(all('#paperText h4').length===5&&all('#paperText h3').length===2,'added headings');
   // The theorem and the proposition link to the sections that carry their arguments.
