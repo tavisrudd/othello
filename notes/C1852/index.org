@@ -54,3 +54,5 @@ Private notes only. Settle prior work first, then prove the statements in [[file
 
 Start from [[file:irreps.org][irreps.org]] and [[file:../C1850/connections.org][the connections round]], items 2.1 and 4.1.
 
+
+Bridges to Gaussian entropy and eigenvalue skewness: [[file:cones.org][cones.org]].

@@ -1,0 +1,62 @@
+#+title: C1852 • Bridges from cones of positive matrices
+#+date: 2026-12-18
+
+Private. Unreviewed. Prompted by Combe and Manin, "F-manifolds and geometry of information",
+arXiv:2004.08808 (read in part: cones, simplices, Section 4 on potentials). No novelty claim.
+
+* The common source
+For a cone of positive elements, their Section 3 (after Vinberg) takes a potential ln φ, uses
+its Hessian as metric and its third derivatives as a commutative product.
+- Positive orthant: ln φ = −Σ ln x_i. The cubic at (1,…,1) is −2Σh_i³.
+- Positive definite matrices: ln φ = −((n+1)/2) ln det X + const. The cubic at I is
+  −(n+1) tr H³.
+Our cubics are slices of these two at the identity, up to a constant.
+
+| object                  | algebra                 | removed      | cubic on the unit sphere        |
+|-------------------------+-------------------------+--------------+---------------------------------|
+| sample skewness         | vectors, entrywise      | the mean     | Σh³                             |
+| matrix skewness (C1843) | symmetric or Hermitian  | the trace    | tr H³                           |
+| balance potential       | symmetric matrices      | the diagonal | tr Z³                           |
+
+Slicing destroys associativity, so balance does not give an F-manifold. For n ≥ 3 let a, b, c be the ties
+12, 23, 13. Then a∘a = 0 but a∘(a∘b) is a nonzero multiple of b.
+
+* Bridge 1. Balance flow increases eigenvalue skewness
+PROVED. If tr Z = 0 and |Z| = 1, the skewness of the n eigenvalues is √n tr Z³ = √n λ(Z).
+The flow of C1850 is the gradient flow of eigenvalue skewness under the constraint of zero diagonal.
+Connected equilibria have two eigenvalues, as critical points of skewness have two values,
+and λ = (n−2k)/√(nk(n−k)) is the two-valued skewness divided by √n.
+
+* Bridge 2. Entropy of correlated Gaussians
+PROVED from C1850 =thm:convex=, which is itself awaiting one more check.
+Let C = I + rZ be a correlation matrix, Z in the sphere of C1850 and 0 < r < √(n/(n−1)), so
+that C is positive definite for every Z. Then r² is the sum of all squared off-diagonal
+correlations. The entropy of the Gaussian law is ½ ln det C + const.
+1. Entropy ascent at fixed r has φ(t) = r/(1+rt), strictly convex and analytic. From almost every start it
+   tends to C = I + rZ_s: equal correlation strengths, signs given by two factions. This is a
+   one-factor model with equal loadings up to sign.
+2. Entropy descent is the same theorem for −Z, with φ(t) = r/(1−rt). It tends to
+   C = I − rZ_s, where every triad is unbalanced.
+3. ln det(I + rZ) = −r²/2 + r³ tr Z³/3 + O(r⁴). So the balance flow is the weak-correlation limit.
+Reading: at a fixed total correlation strength, balance is the state of greatest entropy. Equivalently, it has the least
+total correlation (multi-information), which is −½ ln det C.
+
+NUMERIC for item 1, r = 1: 40 uniform starts at each of n = 4, 5, 6, 8 all ended balanced.
+Replay: =uv run --no-project --with numpy python checks/entropy_ascent.py=.
+
+* Bridge 3. Other cones
+LEAD. The irreducible cones include positive matrices over R, C and H. The Hermitian and quaternionic
+balance flows are outlined in [[file:../C1850/connections.org][connections.org]] 1.7. Bridge 2 then reads as entropy of
+complex and quaternionic Gaussians. The octonionic 3×3 case would be a triad with octonion ties. Not tried.
+
+* No bridge found
+- Fisher volume law: the orthant metric is Σdx²/x², not the Fisher metric Σdx²/x. Only the algebra at the
+  centre of the simplex is shared.
+- Noise-driven escape: nothing.
+
+* Use
+1. C1850: Bridge 1 is two sentences beside the definition of λ. Bridge 2 item 1 is one example after
+   =thm:convex=. It gives general φ a meaning that the referee found missing.
+2. C1852: Bridge 2 is a second source of convex φ besides the Hebbian one. Leaky dynamics gave
+   φ = 1/(1−t), which is item 2 here.
+   Test next whether that identity reflects the covariance (I−W)^{-1} of a noise-driven network.

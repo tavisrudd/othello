@@ -61,8 +61,8 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Rules that matter here
 
-- Drafts stay in `notes/C1850/` and `notes/C1851/` until Tavis approves the briefs.
-- Nobody has approved either brief. Do not record approval.
+- Drafts stay in `notes/C1850/` and `notes/C1851/` until a release round is agreed.
+- Tavis approved both briefs on 2026-12-18. Releases and contact with authors still need Tavis.
 - No "new" or "first" wording without the audits named above.
 - Unfixed problems found under `papers/` are listed in `notes/C1841/report.org`, chiefly the
   `sym5-fano-selmer` claim ledger and the `sym3-bst-selmer` hypotheses.

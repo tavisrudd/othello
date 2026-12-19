@@ -1,7 +1,7 @@
 #+title: C1851 • Editorial brief: mean absolute skewness of five and seven normal observations
 #+date: 2026-12-18
 
-*Status: PROPOSED. Tavis has not approved this brief or the draft. Approval is pending.*
+*Status: APPROVED by Tavis, 2026-12-18 ("1851 approved"). This approves the brief, not a release.*
 Owner: Tavis. Lane: clebsch. Source revision: 6934c4e69, with the files of this card uncommitted.
 Draft: [[file:draft/main.tex][main.tex]], [[file:draft/main.pdf][main.pdf]], nine pages, second version. Checks: [[file:checks/][checks]].
 Review: [[file:cold-referee.org][cold referee report]] on the first version. Dispositions are in section 9.
@@ -247,7 +247,7 @@ All required changes are in the second version. "Accepted" means done.
 - [X] Calibration. Provisional: no source was reread in full.
 - [X] Results assigned; cuts and protected passages named.
 - [X] Cold read of the first version, with dispositions.
-- [ ] Tavis's approval. *Pending.*
+- [X] Tavis's approval, 2026-12-18.
 - [ ] Cold read of the second version.
 - [ ] README, export and mirror steps. Not applicable to a private draft.
 

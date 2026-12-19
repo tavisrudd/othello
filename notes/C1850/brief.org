@@ -1,8 +1,8 @@
 #+title: C1850 • Structural balance note • editorial brief
 #+date: 2026-12-18
 
-Status: PROPOSED. Approval by Tavis: PENDING. Tavis asked for this brief and a first
-draft. Tavis has not approved the audience, claims, scope or title below.
+Status: APPROVED by Tavis, 2026-12-18 ("1850: approved yc"), with the open choices in
+section 1 left to the agent. This approves the brief, not a release or any contact with authors.
 
 - Proposed alias: =structural-balance-almost-every-start=
 - Owner: Tavis Rudd. Lane: conference-networks. Card: C1850.
@@ -251,7 +251,7 @@ Draft stage, 2026-12-18. From =notes/editorial/checklist.md=.
 - [X] Principal theorem, mechanism, steps, example and exclusions (section 2).
 - [X] Calibration against five papers (section 4).
 - [X] Results assigned; cuts and protected passages named (section 5).
-- [ ] Tavis's approval of the charter. PENDING.
+- [X] Tavis's approval of the charter, 2026-12-18.
 - [X] Cold read of the first draft: [[file:cold-referee.org][report]], accept after minor revision. Answered below.
 - [ ] Review of the new Sections 3, 5 and 6, and a fresh cold read of the whole. Not started.
 - [ ] Second pass against this brief. Not started.
