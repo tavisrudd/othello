@@ -19,7 +19,7 @@ holds its own state. This file gives the order and the open decisions.
 
 | Card  | Lane                | Subject                                 | State                                                      |
 |-------|---------------------|-----------------------------------------|------------------------------------------------------------|
-| C1850 | conference-networks | Structural balance note                 | Exported locally as v0.1.0; waiting for Tavis to push      |
+| C1850 | conference-networks | Structural balance note                 | Released; v0.1.1 and the Reader wait for a push            |
 | C1851 | clebsch             | Mean absolute skewness note             | Revised after one cold read; needs Mulholland, then a read |
 | C1849 | conference-networks | Noise-driven escape, O'Keeffe's square  | Refereed: proofs need repair; threshold needs a referee    |
 | C1846 | main                | Fisher volume law                       | Waiting: Torgersen's 1991 book before any novelty wording  |
@@ -32,11 +32,11 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Next steps, in order
 
-1. C1850: `structural-balance-almost-every-start` is at `~/src/math-papers/`, commit dca3155, tag v0.1.0.
-   Tavis pushes, enables Pages and releases. Then record the DOI in README, `.zenodo.json` stays as is,
-   add the paper to `papers/summary/` (ABSTRACTS, GUIDES, README map and table, atlas preview), write
-   `notation/symbols.tex`, build the Reader with the plates in `notes/C1852/demo/` as figures, and
-   sync both mirrors. The Reader builder needs the DOI.
+1. C1850: released, concept DOI 10.5281/zenodo.25402666 (v0.1.0). Local, waiting for Tavis to push: paper
+   v0.1.1 (DOI and notation) and the summary site with the Reader at `paper/structural-balance-almost-every-start/`.
+   Its interactive figures come from `notes/C1852/demo/` through `notes/C1804/interactive.py`, and
+   `notes/C1804/balanceQA.html` tests them. Then send the note on card C1857. Possible extra result: the
+   inscribed radius at n = 4 (`notes/C1850/release-check.org`, P1).
 2. C1855: read Daniel Kunin's papers against our results (brief on the card). Then C1852: finish the
    prior-work search and write out the proofs.
 3. C1849: repair the proofs listed at the top of `report.org`, referee `threshold.org`, and search
@@ -45,7 +45,7 @@ holds its own state. This file gives the order and the open decisions.
 
 ## Decisions for Tavis
 
-1. C1850: approved and released to the local mirror. Still open: whether to contact the conjecture's authors.
+1. C1850: approved and released to the local mirror. Tavis will write to the conjecture's authors (C1857).
 2. C1851: approve the brief, title, alias `mean-absolute-skewness`, and keeping it separate from
    `skewness-distribution`, which would take the general theorem.
 3. Add the Torgersen citation to `ordered-reconstruction`? Wording is in `notes/C1846/torgersen.org`.
