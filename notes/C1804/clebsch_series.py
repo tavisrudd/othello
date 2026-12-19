@@ -182,7 +182,7 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
                 +mark(f'<figcaption>Table {labels[key]["number"]}.')+caption+mark('</figcaption></figure>'))
 
     def equation(m):
-        body = re.sub(r'\\label\{[^}]+\}','',m[1]).replace('{split}','{aligned}').strip()
+        body = re.sub(r'\\label\{[^}]+\}','',m[1]).strip()
         key = re.search(r'\\label\{([^}]+)\}',m[1])[1]
         return mark(f'<div class="equation" id="{key}"><div class="expressions"><div>'
                     +r'\['+escape(body)+r'\]'+f'</div></div><a href="#{key}">({labels[key]["number"]})</a></div>')

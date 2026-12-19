@@ -1,12 +1,12 @@
 """Render Clebsch IV, whose proofs run through its sections, from the released manuscript.
 
-The paper has no proof environments. Its closing sentence of Section 5 says that the
-argument of Sections 2 to 5 completes the proof of Theorem 1.1. The Reader therefore
-cuts those sections at their headings into lettered parts of that proof, and treats the
-paragraphs after Proposition 4.1 up to the orbit-Gram count as that proposition's proof.
+The paper has no proof environments. The text is shown as written. Theorem 1.1 and Proposition 4.1
+link to the sections that carry their arguments, as the Readers of other section-proved papers do.
 """
+from html import unescape
 from pathlib import Path
 import re
+import subprocess
 
 import clebsch_series as series
 from clebsch_series import KINDS
@@ -17,29 +17,10 @@ PDF = ROOT / 'passant_code_q13.pdf'
 MAIN = 'thm:main'
 FIELD = 'prop:hidden-field'
 
-# Each part starts after the label of its section, and ends before the next heading.
-THEOREM = r'Proof of Theorem~\ref{thm:main} \textup{(%s)}: %s'
-PARTS = [
-    (r'\label{sec:distance}', 'a', 'every word has weight at least eight',
-     r'\subsection{The tangent obstruction in weight eight}'),
-    (r'\label{sec:tangent-weight-eight}', 'b', 'weight eight does not occur',
-     r'\subsection{The two weight-ten profiles}'),
-    (r'\label{sec:weight-ten}', 'c', 'weight ten does not occur and weight twelve does',
-     r'\section{Minimum geometry and weighted pairs}'),
-    (r'\label{sec:minimum-geometry}', 'd', 'there are 364 minimum supports',
-     r'\subsection{One octahedral and three toric families}'),
-    (r'\label{sec:minimum-families}', 'e', 'the four families',
-     r'\subsection{Exact arity-two reconstruction}'),
-    (r'\label{sec:pair-reconstruction}', 'f', 'weighted pairs recover the scheme, the rows and the code',
-     r'\section{The hidden field, spanning, and automorphisms}'),
-    (r'\label{sec:hidden-field}', 'g', r'the operator \(B=A_9\) on \(K\)',
-     r'\begin{proposition}[The operator field]'),
-    (r'\label{sec:ambient-plane}', 'i', 'the ambient plane, conic and polarity',
-     r'\section{Proof and verification boundary}'),
-]
-SPANNING = ('If \\(N_i\\) is the 91-by-78 support matrix', 'h',
-            r'every orbit spans and the automorphism group is \(\PGL(2,13)\)',
-            r'\section{Recovery of the ambient conic plane}')
+ROUTES = {MAIN: [('sec:distance', 'Section 2'), ('sec:minimum-geometry', 'Section 3'),
+                 ('sec:minimum-families', 'Section 3.1'), ('sec:pair-reconstruction', 'Section 3.2'),
+                 ('sec:hidden-field', 'Section 4'), ('sec:ambient-plane', 'Section 5')],
+          FIELD: [('sec:hidden-field', 'Section 4')]}
 
 MAP = [
     (r'Weight eight gives a seven-clique in the tangent graph; the rank-28 positive semidefinite form bounds its cliques by five.', 'sec:distance'),
@@ -80,15 +61,6 @@ def source_text():
     source = re.sub(r'\\small\b|\\footnotesize\b', '', source)
     source = source.replace(r'\begin{flushleft}', '').replace(r'\end{flushleft}', '')
     source = source.replace(r'\begin{center}' + '\n\n' + r'\texttt{make check}', r'\texttt{make check}')
-    # Cut the argument of Sections 2 to 5 into proofs, at headings and at Proposition 4.1.
-    for anchor, letter, what, end in PARTS:
-        source = replace_once(source, anchor, anchor + '\n' + r'\begin{proof}[' + THEOREM % (letter, what) + ']')
-        source = replace_once(source, end, r'\end{proof}' + '\n\n' + end)
-    # The paragraphs after Proposition 4.1 prove it, up to the orbit-Gram count.
-    source = replace_once(source, r'\end{proposition}', r'\end{proposition}' + '\n' + r'\begin{proof}')
-    anchor, letter, what, end = SPANNING
-    source = replace_once(source, anchor, r'\end{proof}' + '\n' + r'\begin{proof}[' + THEOREM % (letter, what) + ']\n' + anchor)
-    source = replace_once(source, end, r'\end{proof}' + '\n\n' + end)
     for key, (name, start, end) in PASSAGES.items():
         a = source.index(start)
         b = source.index(end, a) + len(end)
@@ -112,17 +84,81 @@ def extract(source):
     return labels
 
 
+def words(html):
+    """Prose words of a page, without math, links to labels, diagrams and the Reader's own lines."""
+    html = re.sub(r'<script.*?</script>|<svg.*?</svg>|<ol class="reading-map">.*?</ol>|<a href="#[^"]*">.*?</a>'
+                  r'|<div class="(?:reader-feedback|jumpbar)">.*?</div>|<h1.*?class="byline">.*?</p>'
+                  r'|<h4>Abstract</h4>|<figcaption>(?:Figure|Table) \d+\.', '', html, flags=re.S)
+    html = re.sub(r'<span class="math[^"]*">.*?</span>|\\\(.*?\\\)|\\\[.*?\\\]', '', html, flags=re.S)
+    html = unescape(re.sub(r'<[^>]+>', ' ', html))
+    return re.findall(r'[A-Za-z]+', html)
+
+
+# Words that the converted text may gain or lose against pandoc's reading of the TeX: the locators of citations,
+# the statement headings with their names, and the captions' run-in numbers.
+LOST = {'theorem', 'proposition', 'proof', 'modes', 'and', 'trust', 'boundaries', 'for'}
+GAINED = LOST | {'table', 'corollary', 'i', 'sections', 'section', 'lemma', 'of', 'references'}
+
+
+def check_text(html, main):
+    """The paper pane holds the manuscript's text and nothing else: no added headings or proof markers."""
+    import difflib
+    assert 'class="written"' not in html and 'class="qed"' not in html and html.count('<h4>') == 1
+    raw = re.sub(r'\\(?:eq)?ref\{[^}]*\}|\\cite(?:\[[^]]*\])?\{[^}]*\}', '', main)
+    raw = raw.replace(r'\begin{abstract}', '\n\n').replace(r'\end{abstract}', '\n\n')
+    ref = subprocess.run(['pandoc', '-f', 'latex', '-t', 'html', '--wrap=none'], input=raw, text=True,
+                         capture_output=True, check=True).stdout
+    a, b = words(ref), words(html)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == 'equal':
+            continue
+        gained = {w.lower() for w in b[j1:j2]}
+        lost = {w.lower() for w in a[i1:i2]}
+        assert gained <= GAINED and lost <= LOST and j2 - j1 <= 7 and i2 - i1 <= 8, (a[i1:i2], b[j1:j2])
+
+
+def manuscript_formulas(main):
+    """Formulas of the TeX in order. Left out: TikZ source and the arrows between the reading map's boxes."""
+    title = re.search(r'\\title\{(.*?)\}', main, re.S)[1]
+    body = main.split(r'\begin{document}')[1]
+    body = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', '', body, flags=re.S)
+    body = re.sub(r'\\\((?:\\searrow|\\swarrow|\\Downarrow)\\\)|\\\\\[[^\]]*\]', '', body)
+    pattern = r'\\begin\{equation\}(.*?)\\end\{equation\}|\\\[(.*?)\\\]|\\\((.*?)\\\)|(?<!\\)\$(.*?)(?<!\\)\$'
+    found = [next(g for g in m.groups() if g is not None)
+             for text in (title, body) for m in re.finditer(pattern, text, re.S)]
+    return [normal(f) for f in found]
+
+
+def normal(formula):
+    """Only labels and whitespace that TeX ignores in math are dropped."""
+    return re.sub(r'\s+', '', re.sub(r'\\label\{[^}]*\}', '', formula))
+
+
+def pane_formulas(html):
+    html = html.split('<script id="notation"')[0]
+    return [normal(unescape(next(g for g in m.groups() if g is not None)))
+            for m in re.finditer(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', html, re.S)]
+
+
+def check_formulas(html, main):
+    """Every formula of the pane is the manuscript's, in the same order."""
+    a, b = manuscript_formulas(main), pane_formulas(html)
+    assert a == b, [(i, x, y) for i, (x, y) in enumerate(zip(a, b)) if x != y][:3] or (len(a), len(b))
+
+
 def article(dest):
     main, source = source_text()
     html = series.article(dest, main, source, extract(source), feedback='Q13-Passant-Code',
-                          symbol_file=SYMBOLS, counts=(2, 10), own_papers=1, pdf_path=PDF)
+                          symbol_file=SYMBOLS, counts=(2, 0), own_papers=1, pdf_path=PDF)
     html = html.replace('<ol type="1">', '<ol class="reading-map">', 1)
-    # The desk follows the last element with data-for. Headings and the opening of the proof parts
-    # that sit under an illustrated subsection or under the hidden-field section name it there.
+    check_text(html, main)
+    check_formulas(html, main)
+    # Headings of the illustrated subsections name themselves as the desk context.
     for key in ('sec:minimum-families', 'sec:pair-reconstruction'):
         html = replace_once(html, f'<h4 id="{key}">', f'<h4 id="{key}" data-for="{key}">')
-    for part, key in (('e', 'sec:minimum-families'), ('f', 'sec:pair-reconstruction'),
-                      ('g', FIELD), ('i', 'sec:ambient-plane')):
-        html = replace_once(html, f'id="proof-{MAIN}-{part}" data-for="{MAIN}"><h4>',
-                            f'id="proof-{MAIN}-{part}" data-for="{MAIN}"><h4 data-for="{key}">')
+    # Each result links to the sections that carry its argument.
+    for key, targets in ROUTES.items():
+        heading = re.search(rf'<h3><a href="#{re.escape(key)}">.*?</h3>', html, re.S)[0]
+        links = ' · '.join(f'<a data-passage href="@route/#{anchor}">{name}</a>' for anchor, name in targets)
+        html = replace_once(html, heading, heading + f'<div class="jumpbar">Proof in {links}</div>')
     return html

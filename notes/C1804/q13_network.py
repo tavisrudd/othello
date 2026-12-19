@@ -10,39 +10,28 @@ import re
 from q13_manuscript import extract as labels, source_text, MAIN, FIELD
 
 STATUS = 'Computer-assisted'
-PROOF_MODES = (
-    'The paper’s Table 1 divides the proof of Theorem 1.1 into human reductions, exact finite certificates and Lean. '
-    'Proved in the text: the tangent-product reduction, the line moment, the conic-pencil construction of the toric words, '
-    'the weighted-pair arguments and the adjoint-model identification of the plane. '
-    'Rest on exact computation: the rank-28 positive semidefinite certificate, the four line-stabilizer and thirty-three '
-    'point-stabilizer leaves in weight ten, the exhaustion of the 56 fixed-point words, the pair counts, the four-anchor '
-    'test and the Sylow and involution census, replayed by the programs under verification/.')
-LEAN = ('Lean: the manuscript says that its terminals are checked in a separately distributed Lean package, that some '
-        'terminals are kernel-checked relative to printed axioms and that others are native evaluation. '
-        'The formal package is not part of this release and the Reader records no Lean claim for this statement. '
-        'Three transports stay human: projective transitivity and double counting for the 364 words, weighted-pair '
-        'equivariance for the polar scheme, and the adjoint trace model for the plane. Segre’s lemma is a cited classical input.')
-
+MAIN_NOTE = ('The reductions are proved by hand: the tangent-product and line-moment arguments, the toric construction, '
+             'the weighted-pair arguments and the adjoint model of the plane. The rank-28 certificate, the stabilizer and '
+             'fixed-point exhaustions, the pair counts and the group census rest on exact computation, with Lean status per step in Table 1.')
 SECTIONS = {
+    'sec:distance': ('Distance twelve', 'Section 2',
+        'Weights eight and ten are excluded by hand, through a clique bound and a line moment. The rank of the clique matrix and the stabilizer leaves rest on exact computation.',
+        ['thm:main'], []),
     'sec:minimum-geometry': ('Minimum geometry and weighted pairs', 'Section 3',
-        'Exhausts the fixed-point domains by exact computation and transports the 56 words to all 364 by transitivity. '
-        'Part (d) of the proof of Theorem 1.1.', ['thm:main'], []),
+        'The 364 minimum words are obtained by transporting an exact exhaustion of the fixed-point domains, by transitivity.',
+        ['thm:main'], []),
     'sec:minimum-families': ('One octahedral and three toric families', 'Section 3.1',
-        'The toric words are proved to be codewords by a discriminant argument in the text. The octahedral family is '
-        'identified by an exact matching-profile check and a stabilizer computation. Part (e) of the proof of Theorem 1.1.',
+        'The toric words are codewords by a discriminant argument done by hand. The octahedral family rests on an exact matching-profile check.',
         ['thm:main'], []),
     'sec:pair-reconstruction': ('Exact arity-two reconstruction', 'Section 3.2',
-        'The concurrence table comes from direct counting on the four orbits, checked by the replay '
-        'verification/verify_pair_reconstruction.py. The deductions from it are in the text. '
-        'Part (f) of the proof of Theorem 1.1.', ['thm:main', 'sec:minimum-families'], []),
+        'The deductions from the pair table are done by hand. The table itself rests on exact counting.',
+        ['thm:main', 'sec:minimum-families'], []),
     'sec:hidden-field': ('The hidden field, spanning, and automorphisms', 'Section 4',
-        'Reads the relation matrices as operators on K. The intersection rows come from exact counting at one point, the '
-        'rank of B + I from exact elimination, and the algebra from the text. Parts (g) and (h) of the proof of Theorem 1.1 '
-        'and the proof of Proposition 4.1.', ['thm:main'], ['sec:pair-reconstruction']),
+        'The algebra of the relation operators is done by hand. The intersection rows and the rank of B + I rest on exact computation.',
+        ['thm:main'], ['sec:pair-reconstruction']),
     'sec:ambient-plane': ('Recovery of the ambient conic plane', 'Section 5',
-        'The Sylow and involution rules are identified with trace polarity in the adjoint model by a proof in the text. '
-        'The group-theoretic census and the 183-point plane axioms are exact finite checks. '
-        'Part (i) of the proof of Theorem 1.1.', ['thm:main'], []),
+        'The identification of the Sylow and involution rules with trace polarity is proved by hand in the adjoint model. The group census and the 183-point plane axioms rest on exact computation.',
+        ['thm:main'], []),
 }
 SECTION_USES = {'sec:ambient-plane': ['sec:minimum-geometry', 'sec:hidden-field']}
 
@@ -54,8 +43,7 @@ SOURCES = {
         'Credit and context. The code family, the interval 8 ≤ d ≤ 12 and the parameters at q = 13 are theirs. '
         'The second-conic construction of low-weight words is due to them, and the paper proves its own discriminant argument for each parameter.'),
     'MadisonWu2012': ('Madison and Wu · binary codes from conics', 'Corollary 5.4 and Theorem 5.1(i)',
-        'The nullity formula (q − 1)²/4 gives dim K = 36, which the paper checks independently by exact elimination of rank 42. '
-        'The module theorem is used only in the descent paragraph after Proposition 4.1, not in the proof of the proposition.'),
+        'The nullity formula (q − 1)²/4 gives dim K = 36, which exact elimination confirms. The module theorem is used only for the descent from the closure, after Proposition 4.1.'),
     'MaLiuTian2024': ('Ma, Liu and Tian · quadric codes', 'Table 1', 'Context only. Their table records the same interval for the minimum distance.'),
     'HollmannXiang2006': ('Hollmann and Xiang · the elliptic scheme', 'Sections 3 to 5 and Theorem 5.3',
         'Context and comparison. The paper proves its scheme computations itself. Their cross-ratio formula is used only to give a dictionary between their labels and the paper’s relations A₀ to A₁₂.'),
@@ -80,25 +68,21 @@ def extract(article):
                           statusText=status, detail=detail, uses=list(uses), context=list(context),
                           sources=['bib-'+s for s in sources])
 
-    node(MAIN, 'Minimum words recover the conic plane', 'Theorem 1.1', PROOF_MODES + '\n\n' + LEAN, STATUS,
-         uses=[FIELD, 'eq:weight-ten-moment', 'eq:scheme'], context=['tab:trust'],
-         sources=CITED_BY[MAIN])
+    node(MAIN, 'Minimum words recover the conic plane', 'Theorem 1.1', MAIN_NOTE, STATUS,
+         uses=[FIELD, 'eq:weight-ten-moment', 'eq:scheme'], context=['tab:trust'], sources=CITED_BY[MAIN])
     node(FIELD, 'The operator field', 'Proposition 4.1',
-         'Proved in the text from the parity reductions of the intersection rows, with the rank of B + I from exact elimination '
-         '(verification/verify_hidden_field.py). Table 1 lists the hidden field and spanning as human algebra, a finite certificate and a Lean theorem. '
-         'The manuscript records no Lean statement here that the Reader reproduces.', STATUS,
-         uses=['eq:scheme'], context=[MAIN], sources=CITED_BY[FIELD])
+         'The cubic identity for B is proved by hand from the parity reductions of the intersection rows. '
+         'The rank of B + I and the intersection rows rest on exact computation, with a Lean theorem listed in Table 1.',
+         STATUS, uses=['eq:scheme'], sources=CITED_BY[FIELD])
     for key, (title, number, detail, parents, uses) in SECTIONS.items():
         node(key, title, number, detail, STATUS, uses=uses + SECTION_USES.get(key, []), context=parents)
     node('eq:weight-ten-moment', 'The line moment', 'Equation 1',
-         'The identity 4n₄ + 12n₆ + 24n₈ + … = 10 − m, proved in the text from incidence counting and pencil parity.', 'Manuscript',
-         context=[MAIN])
+         'The identity 4n₄ + 12n₆ + 24n₈ + … = 10 − m is proved by hand from incidence counting and pencil parity.', 'Manuscript')
     node('eq:scheme', 'Parity reductions of the intersection rows', 'Equation 2',
-         'The mod-two identities of the six relation matrices. They are the parity reductions of integral rows computed at one point '
-         'and transported by transitivity on each relation.', STATUS, uses=['sec:pair-reconstruction'], context=[MAIN, FIELD])
+         'The mod-two identities of the relation matrices follow by hand from integral rows that exact counting computes at one point.',
+         STATUS, uses=['sec:pair-reconstruction'])
     node('tab:trust', 'Proof modes and trust boundaries', 'Table 1',
-         'The paper’s own division of the proof of Theorem 1.1 into human reductions, finite certificates and Lean, row by row.',
-         'Manuscript', context=[MAIN])
+         'Each step of Theorem 1.1 is marked as a hand reduction, a finite certificate, or Lean.', 'Manuscript')
 
     entries = dict(re.findall(r'<li id="(bib-[^"]+)">(.*?)</li>', article, re.S))
     for key, (title, where, detail) in SOURCES.items():
@@ -112,35 +96,41 @@ def extract(article):
     return nodes
 
 
-def block(article, key, kind='statement'):
-    """Every block of one kind owned by a result."""
-    return re.findall(rf'<div class="{kind}"(?: data-part="[^"]+")? id="[^"]+" data-for="{re.escape(key)}">(.*?)(?=<div class="(?:statement|written)"|<h[24] id=)',
-                      article, re.S)
-
-
 def check(article, nodes):
     """Each recorded edge must be anchored in the manuscript text."""
     assert all(t in nodes for n in nodes.values() for g in ('uses', 'context', 'sources') for t in n[g])
-    intro = article.split('id="sec:introduction"')[1].split('id="sec:distance"')[0]
-    proofs = ''.join(block(article, MAIN, 'written'))
-    field_proof = ''.join(block(article, FIELD, 'written'))
-    # Sources: the proof cites Ball and Lavrauw; the introduction credits the rest.
-    assert 'href="#bib-BallLavrauw2019"' in proofs
+    # Nothing is listed twice, and no pair is related in both directions.
+    pairs = set()
+    for key, n in nodes.items():
+        for g in ('uses', 'context', 'sources'):
+            for t in n[g]:
+                assert (key, t) not in pairs and (t, key) not in pairs, (key, t)
+                pairs.add((key, t))
+
+    def between(a, b=None):
+        text = article.split(f'id="{a}"')[1]
+        return text.split(f'id="{b}"')[0] if b else text
+
+    intro = between('sec:introduction', 'sec:distance')
+    tangent = between('sec:tangent-weight-eight', 'sec:weight-ten')
+    moment = between('sec:weight-ten', 'sec:minimum-geometry')
+    hidden = between('sec:hidden-field', 'sec:ambient-plane')
+    ambient = between('sec:ambient-plane', 'sec:boundary')
+    # Sources: Ball and Lavrauw in the weight-eight argument, the others in the introduction.
+    assert 'href="#bib-BallLavrauw2019"' in tangent
     for key in CITED_BY[MAIN]:
-        assert f'href="#bib-{key}"' in intro + proofs, key
-    assert 'href="#bib-MadisonWu2012"' in article.split('id="sec:hidden-field"')[1].split('id="sec:ambient-plane"')[0]
-    assert 'href="#bib-RuddPencil2026"' in article.split('id="clebsch-rigidity-from-sparse-shadows"')[1]
-    # Uses: the proofs name both equations, and the proposition's proof names the scheme.
-    assert 'href="#eq:weight-ten-moment"' in proofs and 'href="#eq:scheme"' in proofs
-    assert 'href="#eq:scheme"' in field_proof
-    # The spanning part reads the operators as scalars of F8^12, which is Proposition 4.1.
-    assert 'nonzero scalars' in proofs and r'\F_8^{12}' in proofs
-    # Section uses: the hidden field part builds on the relation representatives of Section 3.2,
-    # and the ambient plane part names Sections 3 and 4.
-    assert 'href="#sec:pair-reconstruction"' in article.split('id="sec:hidden-field"')[1].split('id="sec:ambient-plane"')[0]
-    ambient = article.split('id="sec:ambient-plane"')[1].split('id="sec:boundary"')[0]
+        assert f'href="#bib-{key}"' in intro + tangent + between('sec:minimum-geometry', 'sec:hidden-field'), key
+    assert 'href="#bib-MadisonWu2012"' in hidden
+    assert 'href="#bib-RuddPencil2026"' in between('clebsch-rigidity-from-sparse-shadows')
+    # Uses: the weight-ten argument names its moment, Section 4 names the scheme, and the proposition's proof does too.
+    assert 'href="#eq:weight-ten-moment"' in moment and 'href="#eq:scheme"' in hidden
+    proof = hidden.split('Exact elimination gives')[1].split('The module statement')[0]
+    assert 'href="#eq:scheme"' in proof
+    # The spanning argument reads the Gram matrices as nonzero scalars of F8^12, which is Proposition 4.1.
+    assert 'nonzero scalars' in hidden and r'\F_8^{12}' in hidden
+    # Section uses: Section 4 builds on the relation representatives of Section 3.2, Section 5 names Sections 3 and 4.
+    assert 'href="#sec:pair-reconstruction"' in hidden
     assert 'href="#sec:minimum-geometry"' in ambient and 'href="#sec:hidden-field"' in ambient
-    # The table caption names the theorem.
     assert 'Proof modes and trust boundaries for Theorem' in article
 
 

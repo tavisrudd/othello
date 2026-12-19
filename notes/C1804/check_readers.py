@@ -23,6 +23,10 @@ BASE = '/math-papers-summary/'
 # Keep these expectations independent of the manuscript converter. The same
 # theorem label can denote different arguments in different papers.
 SECTION_PROOFS = {
+    'q13-passant-code': {
+        'thm:main': ['sec:distance', 'sec:minimum-geometry', 'sec:minimum-families',
+                     'sec:pair-reconstruction', 'sec:hidden-field', 'sec:ambient-plane'],
+        'prop:hidden-field': ['sec:hidden-field']},
     'edit-robust-summaries': {'thm:scores': ['sec:order']},
     'ordered-reconstruction': {
         'thm:path': ['sec:path'], 'thm:binomial': ['sec:binomial'],
@@ -80,7 +84,7 @@ class Page(HTMLParser):
         if 'data-ref' in a:
             self.refs.append(a['href'])
         classes = a.get('class','').split()
-        if tag == 'h2' and key:
+        if tag in ('h2', 'h4') and key:
             self.sections.add(key)
         if 'equation' in classes:
             self.equations.add(key)
@@ -136,7 +140,7 @@ def check(site, path):
     require(data == explorer.data['sources'], 'different reader and explorer data')
     nodes, claims = data['nodes'], data['claims']
     profile = data['profile'] or {}
-    require(bool(book.statements and book.proofs and book.refs), 'empty manuscript')
+    require(bool(book.statements and (book.proofs or path.parents[1].name in SECTION_PROOFS) and book.refs), 'empty manuscript')
     for ref in book.refs:
         url = urlsplit(urljoin(BASE,ref))
         require(not url.netloc and url.path == route and unquote(url.fragment) in book.ids, f'broken ref {ref}')

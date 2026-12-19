@@ -17,10 +17,7 @@ Scratch site: =/tmp/persistent/tavis/c1870-q13/site= (a copy of =papers/summary=
 :ADDED: [2026-12-18 Fri 21:14]
 :END:
 - Two statements: Theorem 1.1 and Proposition 4.1. One figure (the programme map), one table (the trust table), two equations.
-- There are no proof environments. The paper closes Section 5 with "This completes the proof of Theorem 1.1", so the
-  Reader cuts Sections 2 to 5 at their headings into nine lettered parts of that proof, (a) to (i), and treats the paragraphs after
-  Proposition 4.1 up to the orbit-Gram count as the proof of Proposition 4.1. The descent paragraph about the Madison-Wu module
-  theorem is left outside any proof, because it proves a claim of the introduction, not the proposition.
+- There are no proof environments. The text is shown exactly as written, with no added headings or proof markers. Theorem 1.1 links to Sections 2, 3, 3.1, 3.2, 4 and 5, and Proposition 4.1 to Section 4, as the other section-proved Readers do.
 - Five headings carry no label in the paper (Sections 1, 6, 7 and Subsections 2.1, 2.2). The adapter adds anchors for them.
   The anchors change no number.
 - The reading map in the introduction is a diagram of boxes in a tabular. It is rendered as the same seven boxes, in grid form.
@@ -46,17 +43,15 @@ Scratch site: =/tmp/persistent/tavis/c1870-q13/site= (a copy of =papers/summary=
 - [X] Script check of every Reader number against the released PDF text and destinations: Theorem 1.1 (p. 2), Proposition 4.1 (p. 10),
   Equation 1 (p. 5), Equation 2 (p. 9), Table 1 (p. 13), Figure 1 (p. 15), Sections 1 to 7 and Subsections 2.1, 2.2, 3.1, 3.2
   (pages 1, 3, 3, 5, 6, 7, 7, 9, 11, 12, 14). Labels the paper defines also agree with its =.aux= file.
-** Proof boundaries
+** Proof routes and text
 :PROPERTIES:
-:ID: org:01a28c81-fecc-7140-8394-8219a3a2c24e
-:ADDED: [2026-12-18 Fri 21:14]
+:ID: org:01a28c8e-f8eb-763b-a87f-0b2b5064aa97
+:ADDED: [2026-12-18 Fri 21:28]
 :END:
-- [X] Part (a) starts at the opening of Section 2 and ends before Subsection 2.1. Part (b) is Subsection 2.1, part (c) is Subsection 2.2 and ends
-  with the twelve-point word and d(K) = 12. Part (d) is the opening of Section 3. Parts (e) and (f) are Subsections 3.1 and 3.2.
-  Part (g) is the opening of Section 4 up to the proposition. The proposition's proof starts at "Exact elimination gives" and ends before the
-  descent paragraph. Part (h) starts at "If N_i is the 91-by-78 support matrix". Part (i) is Section 5, ending with
-  "This completes the proof of Theorem 1.1".
-- [X] Each of the nine parts has its own button on the theorem and its own anchor, =proof-thm:main= and =-b= to =-i=.
+- [X] Each link names a section of the paper and goes to its heading. =check_readers.py= checks the destinations.
+- [X] The pane's prose equals pandoc's reading of the TeX apart from citation locators, statement headings and caption run-ins (assertion =check_text= in =q13_manuscript.py=).
+- [X] The ordered formulas of the pane equal those of the manuscript, with only delimiters, labels, the equation wrapper and ignorable whitespace normalized (=check_formulas=). Tested to fail on a changed sign, a dropped formula and a swapped pair. =split= renders unchanged in KaTeX.
+- [X] Accepted display changes: title =$..$= shown as =\(..\)=, the labels of the two equations dropped, the reading map's arrows omitted, the programme map drawn natively.
 ** Plates
 :PROPERTIES:
 :ID: org:01a28c81-fecc-7140-8394-8218487214b5
@@ -74,19 +69,12 @@ Plate n is page n+1 of =visual_proof/guide.pdf=. Each plate was read against its
 - Alt text is the README caption of each plate, unchanged. The fixture checks that plate n shows page n+1 and that the viewer opens, at both widths.
 ** Connections
 :PROPERTIES:
-:ID: org:01a28c81-fecc-7140-8394-82171078ade7
-:ADDED: [2026-12-18 Fri 21:14]
+:ID: org:01a28c8e-f8eb-763b-a87f-0b2a0ecf098c
+:ADDED: [2026-12-18 Fri 21:28]
 :END:
-- Theorem 1.1 uses Proposition 4.1, Equation 1 and Equation 2. The edge to Proposition 4.1 is not a cross-reference in the text. It rests on
-  part (h), which reads the orbit Gram matrices as nonzero scalars of F_8^12.
-- Proposition 4.1 uses Equation 2, which its proof cites.
-- Section nodes (3, 3.1, 3.2, 4, 5) carry the plate links and the order of use: Section 4 uses Section 3.2 (its relation representatives) and
-  Section 5 uses Sections 3 and 4 (the matrix M and the group G). Subsection 3.1 is context for Subsection 3.2, not a dependency.
-- Sources. Ball and Lavrauw (Lemma 27) is used in part (b). Madison and Wu give dim K = 36 and the module theorem. Their module theorem is used only in
-  the descent paragraph. The rest are credited or compared: Droms, Mellinger and Meyer, Hollmann and Xiang (dictionary only), Hollmann's thesis,
-  Tranchida and Ma, Liu and Tian. Each source node says which. Paper VI is a node in the coda and attached to nothing.
-- Formal evidence. The released paper excludes its Lean package. All nodes carry coverage =absent=. The detail text states, from Table 1 and
-  Section 6, which steps are proved in the text, which rest on exact computation and which are Lean or native evaluation in the separate package.
+- Notes are at most two sentences on what is done by hand and what rests on exact computation. Lean status is given only where Table 1 supports it.
+- Each pair of items is related once. Theorem 1.1 uses Proposition 4.1, Equation 1 and Equation 2. Proposition 4.1 uses Equation 2. The edge to Proposition 4.1 has no cross-reference in the text and rests on the spanning argument reading the Gram matrices as scalars of F_8^12.
+- Sources: Ball and Lavrauw (Lemma 27) is used; Madison and Wu give dim K = 36 and a module theorem used only for descent; the others are credited or compared.
 ** Notation
 :PROPERTIES:
 :ID: org:01a28c81-fecc-7140-8394-82166354ca4e
@@ -94,7 +82,7 @@ Plate n is page n+1 of =visual_proof/guide.pdf=. Each plate was read against its
 :END:
 =papers/q13-passant-code/notation/symbols.tex=. All scopes: the abstract, Sections 1 to 7, Subsections 2.1, 2.2, 3.1 and 3.2, the references,
 the coda =clebsch-rigidity-from-sparse-shadows=, and two passages of Subsection 2.1 where letters are rebound.
-- Local rebinding in 2.1: the passage on the positive semidefinite certificate rebinds x (polynomial variable) and t (evaluation point), and
+- Local rebinding in 2.1 (invisible wrapper ids): the passage on the positive semidefinite certificate rebinds x (polynomial variable) and t (evaluation point), and
   adds chi_C, f, g. The clique passage binds c and v. This keeps them off the array column specifiers of the tables, which a one-letter symbol would
   otherwise decorate and break.
 - Reused letters with their own scoped entries: P, Q, R, S, X, A, B, C, I, i, j, r, t, x, y, z, f, g, Delta, h, c, d, D_{24} and others.
@@ -121,7 +109,7 @@ Unmapped tokens (55). None is a paper symbol:
 :END:
 - =q13QA.html= (desktop 1440 and phone 375): block counts, math errors, notation coverage, local rebinding, series verse and programme links,
   reading map layout, proof navigation and Back, plate chapters, plate dialog, alternate theme, guide page.
-- Full =check_readers.py SITE --browser= on the scratch site, after the adapter commit: 21 Readers passed and all 15 fixtures passed
+- Full =check_readers.py SITE --browser= on the scratch site, before the revision to section routes (rerun afterwards: q13QA, readerQA, deskQA, typeQA and the batch fixture pass): 21 Readers passed and all 15 fixtures passed
   (ameQA, balanceQA, barrierQA, chordalQA, cycleQA, deskQA, m1QA, plateQA, q13QA, readerQA, recoveryQA, rigidityQA, skewnessQA, typeQA, batch browserQA).
   Rebuilding clebsch-rigidity and chordal-conference-reconstruction with the committed =clebsch_series.py= and with its previous version gave
   identical =read/= and =proof/= trees.
@@ -130,21 +118,19 @@ Unmapped tokens (55). None is a paper symbol:
 :ID: org:01a28c81-fecc-7140-8394-8213b67e52c6
 :ADDED: [2026-12-18 Fri 21:14]
 :END:
-Opening, Theorem 1.1 with its proof buttons, proof part (b), the programme map and its caption, the coda, and a phone view, in headless Chromium.
+Opening, Theorem 1.1 with its section links, the programme map and its caption, the coda, and a phone view, in headless Chromium.
 
 * Uncertain
 :PROPERTIES:
-:ID: org:01a28c81-fecc-7140-8394-82128d641ad8
-:ADDED: [2026-12-18 Fri 21:14]
+:ID: org:01a28c8e-f8eb-763b-a87f-0b290e628eb9
+:ADDED: [2026-12-18 Fri 21:28]
 :END:
-- The edge from Theorem 1.1 to Proposition 4.1 (above).
-- The boundaries of the proof parts. They are the Reader's reading of an argument that the paper does not mark.
+- The edge from Theorem 1.1 to Proposition 4.1.
 - The meaning given to chi, which the paper uses without restating it, and to p_{3,9}^{10}, whose convention is inferred from the count 78 times 14 times 2.
 
 * Observations on the manuscript
 :PROPERTIES:
-:ID: org:01a28c81-fecb-75fa-8591-bb7140951b47
-:ADDED: [2026-12-18 Fri 21:14]
+:ID: org:01a28c8e-f8eb-763b-a87f-0b28eefc6dfb
+:ADDED: [2026-12-18 Fri 21:28]
 :END:
-No error found. One gap in evidence: Equation 2 includes A_1(A_9 + A_10 + A_12) = 0 and the same for A_3, which need the products A_1 A_r and A_3 A_r.
-The displayed intersection table lists no such row, and the text says that a "same representative multiplication" gives them.
+No error found.

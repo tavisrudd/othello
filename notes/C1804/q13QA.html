@@ -19,7 +19,7 @@ window.onunhandledrejection=e=>document.body.textContent=e.reason.stack;
 for(const width of [1440,375]){
   const [w,d,q,all]=await load('read/#thm:main',width);
   w.dispatchEvent(new w.Event('beforeprint'));
-  check(all('#paperText .statement').length===2&&all('#paperText .written').length===10,'blocks');
+  check(all('#paperText .statement').length===2&&all('#paperText .written,#paperText .qed').length===0,'blocks');
   check(all('#paperText .equation').length===2&&all('#paperText figure.table').length===1,'equations and table');
   check(!q('.katex-error'),'math '+q('.katex-error')?.title);
   const raw=all('#paperText .katex-html').filter(el=>/\\[a-zA-Z]+/.test(el.textContent));
@@ -37,11 +37,13 @@ for(const width of [1440,375]){
   check(map.length===7,'reading map');
   const [a,b,c]=map.map(el=>el.getBoundingClientRect());
   check(width>720?Math.abs(a.top-b.top)<2&&a.right<=b.left+1&&c.top>a.bottom:Math.abs(a.left-b.left)<2&&b.top>a.bottom,'reading map layout '+width);
-  // The theorem links to its nine proof parts and the proposition to its proof.
-  const parts=all('.jumpbar button').filter(b=>b.textContent.startsWith('Proof'));
-  check(parts.length===10,'proof navigation '+parts.length);
-  parts[1]?.click();await delay();
-  check(w.location.hash==='#proof-thm:main-b','proof part '+w.location.hash);
+  // The pane adds no headings of its own: h4 are the abstract and the four subsections, h3 the two statements.
+  check(all('#paperText h4').length===5&&all('#paperText h3').length===2,'added headings');
+  // The theorem and the proposition link to the sections that carry their arguments.
+  const routes=all('#paperText .jumpbar a[data-passage]');
+  check(routes.length===7&&routes[0].textContent==='Section 2'&&routes[2].textContent==='Section 3.1','section routes '+routes.map(a=>a.textContent));
+  routes[0]?.click();await delay();
+  check(w.location.hash==='#sec:distance','route '+w.location.hash);
   w.history.back();await delay();
   check(w.location.hash==='#thm:main','back '+w.location.hash);
   // Each plate opens from its result or section.
