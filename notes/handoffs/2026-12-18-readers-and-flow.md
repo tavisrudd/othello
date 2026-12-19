@@ -6,35 +6,37 @@
 
 Follows `2026-12-18-information-geometry-dynamics.md`, which covers the mathematics cards.
 
-## State, evening of 2026-12-18
+## State, night of 2026-12-18
 
-- C1860 closed: `clebsch-rigidity` v0.11.6 (mirror c69af1d). C1859, C1871 and C1872 closed. Site at 007790ba1 equals
-  `math-papers-summary` e5a7bf1. Papers page is by discipline, with a Series list from `papers/summary/series.json`.
-- C1874 (sub-agent): repository links on the verse in six Clebsch PDFs, coda notation for `clebsch-rigidity`,
-  releases of `clebsch-rigidity` v0.11.7 and `chordal-conference-reconstruction`.
-- C1873 (sub-agent): home fields for four more papers, cross-listing under secondary fields, guest markers on the atlas.
+- Site at the commit "Site: Reader for icosahedral-cubic-pencil" equals `math-papers-summary` ecb048d. 22 Readers.
+- Closed: C1859, C1860, C1863, C1871 to C1875. Papers page by field with home and guest fields, Series, keyword search.
+  All lists come from `notes/C1799/preview/records.py` and are checked by `check_lists.py`.
+- C1870 (Readers): papers I, IV, V, VI done. A Sonnet worker is on `clebsch-passages` (scratch under
+  `/tmp/persistent/tavis`). `clebsch-factorization` is last. Also open: coda notation exists for papers I, IV, V, VI.
+  The card holds the rules from each review: manuscript text only in the pane, no equation edits, diagrams stay diagrams,
+  typeset symbol notes.
+- C1876: drafts of short verification appendices with one manifest hash, in `notes/C1876/drafts/`. They wait for
+  Tavis's approval of wording and length.
 
 ## Next, in order
 
-1. Review C1873 and C1874, reinstall the site (`release.py --install`), run `check_readers.py --browser`, commit and sync
-   the summary mirror.
-2. Refresh `notes/C1804/reader_sources.json` with `sync_readers.py --rebuild --candidate NEW`. It stops while a paper
-   differs from its mirror. The baseline predates the palette and native figures.
-3. C1870: Readers for `q13-passant-code`, `icosahedral-cubic-pencil`, `clebsch-passages`, `clebsch-factorization`, by
-   Sonnet, one fresh agent per paper. Their verse links (C1874) ship in the same release.
-4. C1861 to C1869: move verification sections to appendices in nine papers. Tavis had not yet said whether to start.
-   Scan: `python3 notes/C1860/tools/scan_verification_sections.py`. Leave the introductions' "strategy and trust
-   boundary" subsections for Tavis: `sym5-griffiths-exceptional`, `sym5-griffiths-all-depth`, `sym3-bst-selmer`,
+1. Review `clebsch-passages`: check doubtful symbols and connections against the paper, look at the diagrams, run the
+   paper's checks, export and tag, `release.py --install`, full `check_readers.py --browser` on a frozen copy, commit,
+   sync the summary mirror, refresh `notes/C1804/reader_sources.json`. Then `clebsch-factorization` the same way.
+   Its finite replays and the Lean gates of both papers were not rerun in C1874.
+2. After approval, apply C1876: style guide paragraph, then one release each for `q13-passant-code` and C1861, C1862,
+   C1864 to C1869. `high-weight-grs-cosets` needs a decision from Tavis first. The Lean claim in the draft for
+   `equivariant-robust-completion` must be confirmed against the source.
+3. Asked, not answered: trimming D.3 of `cubic-stabilization-m1`, and shortening "Strategy and trust boundary" in
    `icosahedral-cubic-pencil`.
 
 Local preview: serve `/tmp/persistent/tavis/site-preview-42965` (site plus paper repositories, by symlink) on 42965.
 
 ## For Tavis to push (check each with `git rev-list --count origin/main..HEAD`)
 
-- `structural-balance-almost-every-start`: main is pushed. Check the v0.1.2 tag and release.
-- `conference-noise-metastability` v0.17.7, then a release.
-- `math-papers-summary`: e5a7bf1, with a further commit after C1873.
-- `clebsch-rigidity`: v0.11.6 is ready, v0.11.7 follows from C1874. `chordal-conference-reconstruction` after C1874.
+- Papers before the summary: `clebsch-rigidity` v0.11.7, `chordal-conference-reconstruction` v0.6.4,
+  `q13-passant-code` v0.6.6, `icosahedral-cubic-pencil` v0.4.2, `conference-noise-metastability` v0.17.7.
+- Then `math-papers-summary` ecb048d.
 - C1857: the note to the conjecture's authors, `notes/C1857/letter.org`, once the site is live.
 
 ## Standards set on 2026-12-18
