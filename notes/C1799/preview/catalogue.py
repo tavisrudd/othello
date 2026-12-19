@@ -166,7 +166,7 @@ def generate(root, out, page):
     sections = re.split(r"^## (.+)$", source, flags=re.M)
     subjects = []
     catalogue = ["""<div class="eyebrow">Papers</div><h1>Fields of research</h1>
-<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>""", SEARCH]
+<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp;</p>""", SEARCH]
     paths = set()
     routes = paper_paths(root)
     for subject, section in zip(sections[1::2], sections[2::2]):
