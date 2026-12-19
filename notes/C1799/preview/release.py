@@ -16,7 +16,7 @@ mode.add_argument('--stage-batch', type=Path, metavar='NEW_DIR',
 mode.add_argument('--install', action='store_true', help='write changed site files to papers/summary')
 args = parser.parse_args()
 fixed = ['index.html', 'docs/index.html', 'site.css', 'site.js', 'absence.js', 'repair.js', 'clocks.js']
-sections = ['discover', 'papers', 'investigate', 'explore', 'visual-guides', 'ergodis', 'paper', 'subject']
+sections = ['discover', 'papers', 'investigate', 'explore', 'visual-guides', 'ergodis', 'paper', 'subject', 'series']
 
 with tempfile.TemporaryDirectory() as work:
     site = Path(work) / 'math-papers-summary'
@@ -36,7 +36,8 @@ with tempfile.TemporaryDirectory() as work:
         files.extend(p.relative_to(site) for p in sorted((site/'paper').glob('*/'+folder+'/*'))
                      if p.suffix in {'.css', '.js', '.svg'} or p.match('ame-*.png'))
     # A changed path must not silently leave an old page or its assets behind.
-    # Keep former paper paths in papers/summary/paper-redirects.json.
+    # Keep former paper paths in papers/summary/paper-redirects.json
+    # and former subject paths in papers/summary/subject-redirects.json.
     stale = {p.relative_to(root) for s in sections for p in (root/s).rglob('index.html')} - set(files)
     stale |= {p.relative_to(root) for p in (root/'paper').rglob('*') if p.is_file()} - set(files)
     if stale:

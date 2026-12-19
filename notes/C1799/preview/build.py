@@ -37,6 +37,7 @@ atlas_data = json.loads((root/'docs/data.js').read_text().split('=', 1)[1].strip
 headlines = {}
 atlas_routes = {}
 paths = catalogue.paper_paths(root)
+disciplines = catalogue.disciplines(root)
 for key, entry in atlas_data['papers'].items():
     if key == 'ERG':
         continue
@@ -47,23 +48,17 @@ for key, entry in atlas_data['papers'].items():
         name += ' (companion)'
     atlas_routes[key] = "../" + paths[name] + "/"
     assert name not in headlines
-    headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
+    headlines[name] = entry['headline']
 
 # The catalogue can receive a release before its town appears in the atlas.
 # Keep these explicit so an accidental title mismatch still fails the build.
 pending_atlas = {
-    'Almost Every Symmetric Start Reaches Structural Balance': (
-        'Signed networks',
+    'Almost Every Symmetric Start Reaches Structural Balance':
         'When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow.',
-    ),
-    'The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators': (
-        'Coupled oscillators',
+    'The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators':
         'In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.',
-    ),
-    'Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves': (
-        'Arithmetic geometry',
+    'Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves':
         'On three curves the two Buhler–Schoen–Top cycles are independent modulo 5. Under the Extended Riemann Hypothesis they give an integral basis of the 5-adic Selmer group.',
-    ),
 }
 pending_routes = {paths[t] + '/' for t in pending_atlas if t not in headlines}
 for title, preview in pending_atlas.items():
@@ -72,7 +67,7 @@ for title, preview in pending_atlas.items():
 previews = {}
 paper_titles = {}
 papers = {}
-library = Library(root, out)
+library = Library(root, out, catalogue.series(root), disciplines)
 
 
 def site_header(path, prefix=''):
@@ -94,7 +89,7 @@ def page(path, title, body):
     body = library.enrich(path, body)
     if path.startswith('paper/'):
         paper_titles[path + '/'] = title
-        field, headline = headlines.pop(title)
+        field, headline = disciplines[path], headlines.pop(title)
         image = re.search(r'<section class="guide">.*?<img [^>]*src="([^"]+)"', body, re.S)
         attrs = f'data-field="{escape(field)}" data-headline="{escape(headline)}"'
         if image:

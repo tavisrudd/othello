@@ -4,25 +4,16 @@ from html import escape
 from pathlib import Path
 import re
 
+from catalogue import slug
 from discover import relative_urls
 
 
-# The six papers identified on pp. 10–11 of the series guide.
-CLEBSCH = {
-    'clebsch-rigidity/clebsch_rigidity.pdf',
-    'clebsch-factorization/clebsch_factorization.pdf',
-    'clebsch-passages/clebsch_passages.pdf',
-    'q13-passant-code/passant_code_q13.pdf',
-    'chordal-conference-reconstruction/chordal_conference_reconstruction.pdf',
-    'icosahedral-cubic-pencil/icosahedral_cubic_pencil.pdf',
-}
-
-
 class Library:
-    def __init__(self, root, out):
+    def __init__(self, root, out, all_series, disciplines):
         self.root, self.out = root, out
+        self.all_series, self.disciplines = all_series, disciplines
         self.by_paper = defaultdict(list)
-        self.series = {}
+        self.thematic = {}
         self.sections = {}
         for line in (root/'GUIDES.md').read_text().splitlines():
             if line.startswith('## '):
@@ -34,7 +25,7 @@ class Library:
             title, pdf = links[0]
             self.sections[section].append((title, pdf, links[1][1] if len(links) > 1 else None))
             if pdf.startswith('guides/'):
-                self.series[pdf.split('/')[1]] = (title, pdf)
+                self.thematic[pdf.split('/')[1]] = (title, pdf)
             if len(links) > 1:
                 self.by_paper[links[1][1]].append((title, pdf))
 
@@ -86,44 +77,39 @@ class Library:
                 self.asset(url)
             manuscript = pdfs[0]
             extra = ''.join(self.gallery(*item) for item in self.by_paper.get(manuscript, []))
-            if manuscript[3:] in CLEBSCH:
-                extra += self.gallery(*self.series['clebsch-series'],'Series guide')
+            for series in self.all_series:
+                if 'guide' in series and path in {route for _, _, route in series['parts']}:
+                    extra += self.gallery(*self.thematic[series['guide']],'Series guide')
             if extra:
                 assert '</blockquote>' in body
                 body = body.replace('</blockquote>', '</blockquote>'+extra, 1)
-        if path == 'subject/the-clebsch-and-conference-matrix-series':
-            body = body.replace('</h1>', '</h1>'+self.gallery(*self.series['clebsch-series'],'Series guide')+'<h2>Papers</h2>')
+        for series in self.all_series:
+            if 'guide' in series and path == 'series/' + series['slug']:
+                body = body.replace('</h1>', '</h1>'+self.gallery(*self.thematic[series['guide']],'Series guide')+'<h2>Papers</h2>')
         return body
 
     def index(self, papers, paper_titles):
         """Use catalogue titles for links, keeping the illustrated titles on the PDFs."""
         thematic, *subjects = self.sections
         groups = {}
-        for i, subject in enumerate(subjects, 1):
-            for item in self.sections[subject]:
-                _, _, manuscript = item
-                field, anchor = subject.capitalize(), f'field-{i}'
-                if subject == 'Probability and dynamics':
-                    repo = manuscript.split('/')[1]
-                    if repo.startswith(('skewness-', 'weighted-sphere-')):
-                        field, anchor = 'Statistics and sample skewness', 'statistics'
-                    elif repo.startswith(('conference-', 'kuramoto-')):
-                        field, anchor = 'Coupled oscillators', 'oscillators'
-                    else:
-                        field = 'Random walks and exact moments'
-                groups.setdefault((anchor, field), []).append(item)
+        for field in subjects:
+            for item in self.sections[field]:
+                if self.disciplines[papers[item[2]].rstrip('/')] != field:
+                    raise ValueError(f'GUIDES.md lists {item[2]} under {field}')
+            groups[slug(field), field] = self.sections[field]
 
         # Paper repositories linked by the thematic PDFs, in reading order.
+        # Without a label, use the discipline of the first paper.
         themes = {
-            'two-hard-problems-one-fool': ('Finite geometry and arithmetic geometry', '''sym5-fano-selmer sym5-fano-heights sym5-fano-second-fibre
+            'two-hard-problems-one-fool': (None, '''sym5-fano-selmer sym5-fano-heights sym5-fano-second-fibre
                 sym5-fano-family sym5-fano-rigidity odd-symmetric-nonvanishing
                 sym5-griffiths-tower sym5-griffiths-all-depth sym5-griffiths-density
                 sym5-griffiths-exceptional sym5-griffiths-level3 sym5-griffiths-certificates'''),
-            'information-at-the-cut': ('Information theory', '''channel-information-profiles
+            'information-at-the-cut': (None, '''channel-information-profiles
                 repair-prices skewness-distribution ame-verification compositional-recovery
                 skewness-k3 skewness-k3-five weighted-sphere-moments ame-lu css-local-equivalence
                 mds-css-transversal-groups'''),
-            'one-arithmetic-many-languages': ('Arithmetic geometry', '''sym5-fano-selmer
+            'one-arithmetic-many-languages': (None, '''sym5-fano-selmer
                 sym5-fano-heights conference-noise-metastability skewness-k3
                 chordal-conference-reconstruction clebsch-cubic-phase conference-cut-spectra
                 mds-css-transversal-groups sunset-monodromy/sunset-congruence.pdf skewness-distribution skewness-k3-five
@@ -131,10 +117,8 @@ class Library:
             'research-programme': ('Across the portfolio', '''clebsch-rigidity/clebsch_rigidity.pdf
                 conference-noise-metastability skewness-k3 cubic-stabilization-m1/irrationality_after_one_stabilization.pdf
                 cubic-stabilization-irrationality sym5-griffiths-density compositional-recovery'''),
-            'clebsch-series': ('The Clebsch series', '''clebsch-passages clebsch-rigidity/clebsch_rigidity.pdf
-                clebsch-factorization q13-passant-code chordal-conference-reconstruction
-                icosahedral-cubic-pencil'''),
         }
+        series_of = {series['guide']: series for series in self.all_series if 'guide' in series}
 
         def paper_link(route):
             return f'<a class="related-paper" href="{route}">{escape(paper_titles[route])}&nbsp;→</a>'
@@ -147,17 +131,22 @@ class Library:
                     field_label = ""
                     related = paper_link(papers[manuscript])
                 else:
-                    label, repos = themes[pdf.split('/')[1]]
-                    field_label = f'<div class="guide-field">{escape(label)}</div>'
-                    links = []
+                    name, links = pdf.split('/')[1], []
+                    series = series_of.get(name)
+                    label, repos = ('Series', '') if series else themes[name]
+                    if series:
+                        links = [paper_link(route + '/') for _, _, route in series['parts']]
                     for repo in repos.split():
                         routes = {r for path, r in papers.items() if path == f'../{repo}' or path.startswith(f'../{repo}/')}
                         assert len(routes) == 1, (repo, routes)
-                        links.append(paper_link(routes.pop()))
+                        route = routes.pop()
+                        label = label or self.disciplines[route.rstrip('/')]
+                        links.append(paper_link(route))
+                    field_label = f'<div class="guide-field">{escape(label)}</div>'
                     related = (links[0] + f'<details><summary>{len(links)-1} more papers</summary>'
                                + ''.join(links[1:]) + '</details>')
-                    if pdf == self.series['clebsch-series'][1]:
-                        related += '<a class="series-link" href="subject/the-clebsch-and-conference-matrix-series/">Series overview →</a>'
+                    if series:
+                        related += f'<a class="series-link" href="series/{series["slug"]}/">Series overview →</a>'
                 cards.append(f'''<article><a class="guide-cover" href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
 <span>{escape(title)}&nbsp;↗</span></a>{field_label}{related}</article>''')
             return '<div class="guide-grid">' + ''.join(cards) + '</div>'

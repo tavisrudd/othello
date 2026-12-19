@@ -136,7 +136,7 @@ Another trail leads from the original hexagon to
 <a href="docs/#r1">which gates a quantum code allows</a>.</p>
 <p>We tell the story of the six papers in
 <a href="guides/clebsch-series/guide.pdf"><em>Clebsch: Rigidity from Sparse Shadows</em> ↗</a>.
-<a href="subject/the-clebsch-and-conference-matrix-series/">Browse the series →</a></p>
+<a href="series/clebsch/">Browse the series →</a></p>
 </section>""")
         if key == 'repair':
             html.append("""<section id="compose" class="switching">

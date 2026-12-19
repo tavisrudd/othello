@@ -20,11 +20,13 @@ def mark_readers(site):
     readers = {p.parent.parent.relative_to(site).as_posix() + '/'
                for p in paper_routes.pages(site/'paper', '*/read/index.html')}
 
+    marked = set()
+
     def mark(match):
         path, title = match.groups()
         if path not in readers:
             return match[0]
-        readers.remove(path)
+        marked.add(path)
         return (f'<div class="reader-entry">{match[0]}'
                 f'<a class="reader-sigil" href="{path}read/" title="Open Interactive Reader" '
                 f'aria-label="Open Interactive Reader for {title}">'
@@ -34,8 +36,8 @@ def mark_readers(site):
                 '</svg></a></div>')
 
     html = re.sub(r'<a class="row" href="(paper/[^"]+/)"[^>]*>([^<]*)</a>', mark, index.read_text())
-    if readers:
-        raise ValueError(f'Readers missing from Papers list: {sorted(readers)}')
+    if readers != marked:
+        raise ValueError(f'Readers missing from Papers list: {sorted(readers - marked)}')
     index.write_text(html)
 
 
@@ -105,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelHover();
     const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (terms.length && !previous) previous = new Set(groups.filter(group => group.open));
-    let count = 0;
+    const matched = new Set();  // a paper in a series is listed twice
     for (const group of groups) {
       const subject = group.querySelector("summary span").textContent.toLowerCase();
       let found = 0;
@@ -113,15 +115,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const text = subject + " " + link.textContent.toLowerCase();
         const match = terms.every(term => text.includes(term));
         link.hidden = !match;
-        if (match) found++;
+        if (match) { found++; matched.add(link.getAttribute("href")); }
       }
       group.hidden = !found;
       group.querySelector("small").textContent = found;
       if (terms.length) group.open = !!found;
       else if (previous) group.open = previous.has(group);
-      count += found;
     }
     if (!terms.length) previous = null;
+    const series = document.querySelector("#series");
+    if (series) series.hidden = groups.every(group => group.hidden || !group.matches(".series"));
+    const count = matched.size;
     document.querySelector("#paper-count").textContent =
       count === 0 ? "No matches" : count + (count === 1 ? " paper" : " papers");
     updateButton();
@@ -137,10 +141,23 @@ document.addEventListener("DOMContentLoaded", () => {
 def paper_paths(root):
     """Map each catalogue title to its page path."""
     source = (root / "ABSTRACTS.md").read_text(encoding="utf-8")
-    entries = re.split(r"^#{3,4} (.+)$", re.sub(r"^## .+$", "", source, flags=re.M), flags=re.M)
-    pairs = [(title.replace("*(companion)*", "(companion)"), text)
-             for title, text in zip(entries[1::2], entries[2::2])]
-    return {title: "paper/" + alias for title, alias in paper_routes.aliases(pairs).items()}
+    return {title: "paper/" + alias
+            for alias, (title, _, _) in paper_routes.catalogue(source).items()}
+
+
+def disciplines(root):
+    """Map each page path to the discipline that ABSTRACTS.md assigns to the paper."""
+    source = (root / "ABSTRACTS.md").read_text(encoding="utf-8")
+    return {"paper/" + alias: subject
+            for alias, (_, subject, _) in paper_routes.catalogue(source).items()}
+
+
+def series(root):
+    """Return the series with their (numeral, title, path) lists."""
+    papers = paper_routes.catalogue((root / "ABSTRACTS.md").read_text(encoding="utf-8"))
+    return [{**entry, "parts": [(paper_routes.numeral(n), papers[alias][0], "paper/" + alias)
+                                for n, alias in enumerate(entry["papers"], 1)]}
+            for entry in paper_routes.series(papers)]
 
 
 def generate(root, out, page):
@@ -175,5 +192,16 @@ def generate(root, out, page):
                          f'<small>{len(rows)}</small></summary>{listing}</details>')
     if not paths or len(paths) != source.count("> **Abstract.**"):
         raise ValueError("Check catalogue coverage")
+    # Series repeat papers already counted under their disciplines.
+    catalogue.append('<h2 id="series">Series</h2>')
+    for entry in series(root):
+        title = escape(entry["title"])
+        rows = [f'<a class="row" href="{path}/" data-part="{part}">{escape(name)}</a>'
+                for part, name, path in entry["parts"]]
+        listing = '<div class="listing">' + "".join(rows) + '</div>'
+        page("series/" + entry["slug"], entry["title"],
+             f'<a class="eyebrow" href="papers/#series">All series</a><h1>{title}</h1>{listing}')
+        catalogue.append(f'<details class="paper-group series"><summary><span>{title}</span>'
+                         f'<small>{len(rows)}</small></summary>{listing}</details>')
     page("papers", "Papers", "".join(catalogue))
     return subjects

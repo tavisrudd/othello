@@ -10,16 +10,25 @@ Mermaid node IDs use the repository slug with hyphens replaced by underscores.
 For a repository with several manuscripts append __ and the normalized PDF stem
 to each ID. The single ERG software node is excluded from manuscript totals.
 
+ABSTRACTS.md alone assigns and orders the disciplines. The README tables, map,
+navigation and Discover leads, and the GUIDES.md sections, must agree with it.
+series.json lists the series. --refresh rewrites the README copy of that list.
+The atlas is built separately, so its differences are printed as a note.
+
 Checks consistency, not mathematical classification, rendering or remote state.
 """
 import argparse
 from collections import Counter
+import json
 from pathlib import Path
 import re
 import sys
 import tomllib
 
+import paper_routes
+
 PAPERS = Path(__file__).resolve().parents[1]
+ATLAS_AREAS = "notes/main/visual-guide-sources/summary/atlas/areas.json"
 PDF = re.compile(r"\[(?:PDF|companion)\]\(https://tavisrudd\.github\.io/([^/]+)/([^)]+\.pdf)\)")
 DOI = re.compile(r"https://doi\.org/(10\.5281/zenodo\.\d+)")
 DATE = re.compile(r"(?:Originally published |First public deposit |first release )(\d{4}-\d\d-\d\d)")
@@ -95,6 +104,67 @@ def guide_errors(index, summary, sources):
                 pair = re.search(r"\[(?:Paper|Working notes)\]\(" + re.escape(prefix) + r"([^)]+\.pdf)\)", line)
                 if not pair or not (roots[prefix] / pair[1]).is_file():
                     yield f"guide index: missing matching paper for {url}"
+
+
+SERIES_BLOCK = re.compile(r"(?s)(?<=<!-- series:start -->\n).*?(?=<!-- series:end -->)")
+
+
+def series_block(abstracts):
+    """The README copy of the series list, from series.json and ABSTRACTS.md."""
+    papers = paper_routes.catalogue(abstracts)
+    parts = []
+    for entry in paper_routes.series(papers):
+        rows = [("Part", "Paper", "Links")]
+        for n, alias in enumerate(entry["papers"], 1):
+            title, _, pdf = papers[alias]
+            rows.append((paper_routes.numeral(n), f"[{title}](ABSTRACTS.md#{anchor(title)})", pdf))
+        widths = [max(map(len, column)) for column in zip(*rows)]
+        lines = ["| " + " | ".join(map(str.ljust, row, widths)) + " |" for row in rows]
+        lines.insert(1, "|" + "|".join("-" * (w + 2) for w in widths) + "|")
+        parts.append(f"### {entry['title']}\n\n" + "\n".join(lines) + "\n")
+    return "\n" + "\n".join(parts) + "\n"
+
+
+def series_errors(readme, expected):
+    if SERIES_BLOCK.findall(readme) != [expected]:
+        yield "README series list differs from series.json (run with --refresh)"
+
+
+def grouping_errors(readme, index, abstracts):
+    """Compare the groupings outside the audited tables and map with ABSTRACTS.md."""
+    papers = paper_routes.catalogue(abstracts).values()
+    link = re.compile(r"\[(?:Paper|Working notes)\]\(([^) ]+\.pdf)\)")
+    area = {paper_routes.PDF.search(pdf)[0][6:-1]: subject for _, subject, pdf in papers}
+    order = {url: n for n, url in enumerate(area)}
+    for name, url in re.findall(r"(?m)^\*\*([^*]+)\*\* · \[Paper\]\(([^)]+)\)", readme):
+        if area.get(url) != name:
+            yield f"README Discover lead: {url} is under {area.get(url)}, not {name}"
+    names = list(dict.fromkeys(area.values()))
+    headings, listed = [], []
+    # The first section holds the guides that cross disciplines.
+    for section in index.split("\n## ")[2:]:
+        name = section.splitlines()[0]
+        headings.append(name)
+        for url in link.findall(section):
+            if area.get(url) != name:
+                yield f"guide index: {url} is under {area.get(url)}, not {name}"
+            listed.append(order.get(url, -1))
+    if headings != [name for name in names if name in headings]:
+        yield "guide index: discipline names or order"
+    if listed != sorted(listed):
+        yield "guide index: guides are not in catalogue order"
+
+
+def atlas_differences(abstracts, summary, areas_path):
+    """Papers whose region in the separately built atlas differs from ABSTRACTS.md."""
+    if not areas_path.is_file():
+        return []
+    headings = {row["code"]: row.get("heading") for row in json.loads(areas_path.read_text())}
+    data = json.loads((summary / "docs/data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
+    placed = {row["url"].removeprefix("../paper/").strip("/"): headings.get(row["area"])
+              for key, row in data["papers"].items() if key != "ERG"}
+    return [alias for alias, (_, subject, _) in paper_routes.catalogue(abstracts).items()
+            if placed.get(alias) != subject]
 
 
 def anchor(title):
@@ -173,10 +243,15 @@ def audit(readme, abstracts, sources):
     for key in sorted(rows.keys() | papers.keys()):
         check(rows.get(key) == papers.get(key), f"catalogue/abstract category or PDF mismatch {key}")
     check(list(dict.fromkeys(rows.values())) == areas, "area order or duplicate heading")
+    check(list(rows) == list(papers), "catalogue table order")
     for name in areas:
         for file, body in [("README", readme), ("ABSTRACTS", abstracts)]:
             front = body.split("\n## " + areas[0] + "\n", 1)[0]
-            check(f"](#{anchor(name)})" in front, f"{file} navigation {name}")
+            check(f"[{name}](#{anchor(name)})" in front, f"{file} navigation {name}")
+    for file, body in [("README", readme), ("ABSTRACTS", abstracts)]:
+        front = body.split("\n## " + areas[0] + "\n", 1)[0] if areas else ""
+        links = [name for name, _ in re.findall(r"\[([^\]]+)\]\(#([^)]+)\)", front) if name in areas]
+        check(links == areas, f"{file} navigation order")
     header = f"{len(papers)} preprints including companions · 1 exact Rust solver"
     check(header in readme.split("\n## ", 1)[0], f"header should say {header}")
     check(len(areas) > 0 and len(papers) > 0, "empty portfolio")
@@ -198,7 +273,7 @@ def audit(readme, abstracts, sources):
             nodes[name] = group
         elif "-->" in line or ".->" in line:
             edges.update(re.split(r"\s+(?:-->|-\. .+? \.->)\s+", line))
-    check(set(groups) == set(areas) and len(groups) == len(areas), "map category headings")
+    check(groups == areas, "map category headings or order")
     for dangling in sorted(edges - nodes.keys()):
         check(False, f"undeclared map endpoint {dangling}")
     check("ERG" in nodes, "missing software node ERG")
@@ -222,6 +297,9 @@ def main():
     paths = (summary / "README.md", summary / "ABSTRACTS.md")
     original = tuple(path.read_text() for path in paths)
     bodies = refresh(*original, sources) if args.refresh else original
+    block = series_block(bodies[1])
+    if args.refresh:
+        bodies = (SERIES_BLOCK.sub(lambda _: block, bodies[0], count=1), bodies[1])
     errors, counts, repos = audit(*bodies, sources)
     guide_path = summary / "GUIDES.md"
     old_index = guide_path.read_text()
@@ -230,6 +308,9 @@ def main():
     if GUIDE_HEADER.findall(index) != [expected] or expected not in index.split("\n## ", 1)[0]:
         errors.append(f"GUIDES.md header should say {expected}")
     errors.extend(guide_errors(index, summary, sources))
+    errors.extend(grouping_errors(bodies[0], index, bodies[1]))
+    errors.extend(series_errors(bodies[0], block))
+    differ = atlas_differences(bodies[1], summary, PAPERS.parent / ATLAS_AREAS)
     paths += (guide_path,)
     original += (old_index,)
     bodies += (index,)
@@ -241,6 +322,9 @@ def main():
     print(f"{sum(counts.values())} preprints · {repos} repositories · {len(counts)} areas")
     for area, count in counts.items():
         print(f"  {count:2}  {area}")
+    if differ:
+        print(f"NOTE: the atlas needs a rebuild: {len(differ)} papers differ from ABSTRACTS.md: "
+              + ", ".join(differ))
     for error in errors[:10]:
         print("ERROR:", error, file=sys.stderr)
     print(f"FAIL ({len(errors)} findings)" if errors else "PASS")

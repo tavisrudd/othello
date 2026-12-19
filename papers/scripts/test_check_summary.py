@@ -3,7 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_summary import audit, guide_errors, refresh
+from check_summary import audit, grouping_errors, guide_errors, refresh, series_block, series_errors
+import paper_routes
 
 
 class PortfolioTest(unittest.TestCase):
@@ -85,3 +86,32 @@ flowchart LR
         issues, _, _ = audit(self.readme, self.abstracts.replace("**Abstract.**", ""), self.sources)
         self.assertIn("abstract text", " ".join(issues))
         self.assertIn("new-paper", " ".join(issues))
+
+    def test_groupings_outside_the_tables(self):
+        site = "https://tavisrudd.github.io"
+        abstracts = "".join(f"## {area}\n### {name}\n[PDF]({site}/{name}/{name}.pdf)\n"
+                            for area, name in [("Geometry", "a"), ("Geometry", "b"), ("Codes", "c")])
+        lead = f"**Codes** · [Paper]({site}/c/c.pdf)\n"
+        row = "- [Guide](g.pdf) · [Paper](" + site + "/{0}/{0}.pdf)\n"
+        index = ("# Guides\n\n## Across\n\n## Geometry\n" + row.format("a") + row.format("b")
+                 + "\n## Codes\n" + row.format("c"))
+        self.assertEqual(list(grouping_errors(lead, index, abstracts)), [])
+        for readme, guides, diagnostic in [
+            (lead.replace("Codes", "Coding"), index, "Discover lead"),
+            (lead, index.replace("## Codes", "## Coding"), "not Coding"),
+            (lead, index.replace("a/a.pdf", "c/c.pdf"), "not Geometry"),
+            (lead, index.replace("a/a", "x/x").replace("b/b", "a/a").replace("x/x", "b/b"), "catalogue order"),
+        ]:
+            with self.subTest(diagnostic=diagnostic):
+                self.assertIn(diagnostic, " ".join(grouping_errors(readme, guides, abstracts)))
+
+    def test_series_list_and_numerals(self):
+        self.assertEqual([paper_routes.numeral(n) for n in (1, 4, 6, 9, 14)], ["I", "IV", "VI", "IX", "XIV"])
+        abstracts = (paper_routes.SUMMARY / "ABSTRACTS.md").read_text()
+        block = series_block(abstracts)
+        readme = f"<!-- series:start -->\n{block}<!-- series:end -->"
+        self.assertEqual(list(series_errors(readme, block)), [])
+        for bad in (readme.replace("| IV ", "| V "), readme.replace("<!-- series:end -->", "")):
+            self.assertTrue(list(series_errors(bad, block)))
+        with self.assertRaises(ValueError):
+            paper_routes.series({})

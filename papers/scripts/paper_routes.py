@@ -3,6 +3,10 @@
 A page lives at paper/<alias>/. The alias is the repository name. A further
 manuscript in the same repository uses its own PDF name. Published aliases are
 permanent. If one must change, add the old alias to paper-redirects.json.
+Former subject/<slug>/ pages forward through subject-redirects.json.
+
+ABSTRACTS.md assigns each paper to one discipline. series.json lists the series,
+which repeat papers in reading order.
 """
 from html import escape, unescape
 import json
@@ -11,6 +15,7 @@ import re
 
 SUMMARY = Path(__file__).resolve().parents[1] / 'summary'
 MOVED = json.loads((SUMMARY / 'paper-redirects.json').read_text())
+MOVED_SUBJECTS = json.loads((SUMMARY / 'subject-redirects.json').read_text())
 PDF = re.compile(r'\[PDF\]\(https://tavisrudd\.github\.io/([\w.-]+)/([^)\s]+)\.pdf\)')
 ALIAS = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 MARK = '<meta name="paper-moved" content="'
@@ -30,6 +35,45 @@ def aliases(entries):
         if not ALIAS.fullmatch(alias) or alias in found.values() or alias in MOVED:
             raise ValueError(f'Check the alias {alias} for {title}')
         found[title] = alias
+    return found
+
+
+def catalogue(source):
+    """Map each alias to its (title, discipline, PDF link), in catalogue order."""
+    entries, subject = [], None
+    for block in re.split(r'(?m)^(?=#{2,4} )', source)[1:]:
+        head, text = block.split('\n', 1)
+        level, title = head.split(' ', 1)
+        if level == '##':
+            subject = title
+        else:
+            title = title.replace('*(companion)*', '(companion)')
+            entries.append((title, subject, text))
+    found = aliases([(title, text) for title, _, text in entries])
+    if len(found) != len(entries):
+        raise ValueError('Two catalogue entries share a title')
+    return {found[title]: (title, subject, PDF.search(text)[0]) for title, subject, text in entries}
+
+
+def numeral(n):
+    parts = ''
+    for value, sign in ((10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
+        parts += sign * (n // value)
+        n %= value
+    return parts
+
+
+def series(papers):
+    """Read series.json and check it against the catalogue aliases."""
+    found = json.loads((SUMMARY / 'series.json').read_text())
+    for entry in found:
+        listed = entry['papers']
+        if not ALIAS.fullmatch(entry['slug']) or not listed or len(set(listed)) != len(listed):
+            raise ValueError(f'Check the series {entry["title"]}')
+        if unknown := set(listed) - set(papers):
+            raise ValueError(f'Series {entry["title"]} lists unknown papers {sorted(unknown)}')
+    if len({entry['slug'] for entry in found}) != len(found):
+        raise ValueError('Two series share a slug')
     return found
 
 
@@ -75,4 +119,12 @@ def redirects(site):
             folder.mkdir(parents=True, exist_ok=True)
             (folder/'index.html').write_text(stub(f'{up}{alias}/{sub}', unescape(title)))
             count += 1
+    for old, target in MOVED_SUBJECTS.items():
+        page, folder = site/target/'index.html', site/'subject'/old
+        if not page.is_file() or (folder/'index.html').exists():
+            raise ValueError(f'Check the subject redirect {old} to {target}')
+        title = re.search(r'<title>(.*?) · Tavis Rudd</title>', page.read_text())[1]
+        folder.mkdir(parents=True)
+        (folder/'index.html').write_text(stub(f'../../{target}/', unescape(title)))
+        count += 1
     return count
