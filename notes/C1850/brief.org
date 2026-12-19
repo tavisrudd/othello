@@ -254,7 +254,10 @@ Draft stage, 2026-12-18. From =notes/editorial/checklist.md=.
 - [X] Tavis's approval of the charter, 2026-12-18.
 - [X] Cold read of the first draft: [[file:cold-referee.org][report]], accept after minor revision. Answered below.
 - [X] New proofs checked: [[file:check-3.org][targeted check]], no errors, gaps repaired in the draft.
-- [ ] Fresh cold read of the whole. Not started.
+- [X] Fresh cold read of the whole: [[file:cold-referee-3.org][third cold report]], accept after minor revision, answered in the draft.
+- [X] Literature closed: [[file:literature-close.org][audit]], Google Scholar and MathSciNet not covered. Context: [[file:context.org][sources]].
+- [X] Guide and late changes: [[file:release-check.org][check 1]], [[file:release-check-2.org][check 2]]. One error (even-power rate) repaired.
+- [X] Tavis approved the context text and closing section, 2026-12-18.
 - [ ] Second pass against this brief. Not started.
 - [ ] Style-guide item-by-item check for a first release. Not started.
 - [ ] Export checks. Not applicable before approval.

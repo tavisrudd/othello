@@ -1,0 +1,282 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/structural-balance-almost-every-start}{\mono{github.com/tavisrudd/structural-balance-almost-every-start}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}[1][5.4]{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,#1);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt},
+ friend/.style={blue,line width=1.3pt},foe/.style={red,line width=1.2pt,dash pattern=on 4.5pt off 3pt},
+ person/.style={circle,draw=ink,fill=white,line width=.8pt,inner sep=0pt,minimum size=15pt}}
+\hypersetup{pdftitle={From almost any start to two camps},pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={A visual guide to Almost Every Symmetric Start Reaches Structural Balance}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / STRUCTURAL BALANCE}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}From almost any start\\to two camps\par}
+\vspace{14pt}{\sizeat{15}{19}A visual guide to balance in networks\\of friendship and hostility\par}
+\vspace{28pt}{\sizeat{13}{16}Almost Every Symmetric Start\\Reaches Structural Balance\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+\foreach \i in {0,...,4}{\coordinate (a\i) at ({3+1.95*cos(90+72*\i)},{3.2+2.25*sin(90+72*\i)});}
+\foreach \i in {0,1,2}{\coordinate (b\i) at ({9.2+1.45*cos(120*\i)},{3.2+1.65*sin(120*\i)});}
+\foreach \i in {0,...,4}\foreach \j in {0,1,2}{\draw[foe,line width=.8pt,red!75] (a\i)--(b\j);}
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,3/4}{\draw[friend] (a\i)--(a\j);}
+\foreach \i/\j in {0/1,0/2,1/2}{\draw[friend] (b\i)--(b\j);}
+\foreach \p in {a0,a1,a2,a3,a4,b0,b1,b2}{\node[person] at (\p) {};}
+\end{tikzpicture}\par\vspace{10pt}\raggedright
+\captionline{\argumentlabel{illustration}\quad A balanced group of eight. Solid lines are friendly ties and dashed lines are hostile. Any three people have either no hostile tie or exactly two.}
+\end{minipage}\par\vfill
+\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{THREE INDIVIDUALS}{For three individuals, the two strongest appraisals fix the ending}{Let $x,y,z$ measure the ties of the three pairs, positive for friendship and negative for hostility.}
+\begin{panel}
+\sub{The weakest takes the sign of $xy$}{local argument}
+Each tie changes at the product of the other two: $\dot x=yz$, $\dot y=zx$, $\dot z=xy$. So $x^2-z^2$ and $y^2-z^2$ never change. If $z$ is strictly the weakest, then $x$ and $y$ cannot reach zero and they keep their signs.
+\begin{fig}[5.0]
+\foreach \X/\s/\w/\c in {1.9/friend/1.9/{$z$ shrinks},6/zero/.6/{$z$ crosses zero},10.1/foe/2.1/{$z$ grows}}{
+\coordinate (A) at (\X,4.15);\coordinate (B) at (\X-1.35,1.75);\coordinate (C) at (\X+1.35,1.75);
+\draw[friend,line width=2.6pt] (A)--(B) node[midway,left=3pt,ink] {$x$};
+\draw[foe,line width=2.4pt] (A)--(C) node[midway,right=3pt,ink] {$y$};
+\ifdim\w pt<1pt \draw[secondary,line width=.5pt,dotted] (B)--(C);\else\draw[\s,line width=\w pt] (B)--(C);\fi
+\node[below=3pt] at (\X,1.75) {$z$};
+\foreach \p in {A,B,C}{\node[person] at (\p) {};}
+\node[secondary,anchor=base] at (\X,.45) {\c};}
+\draw[secondary,->] (3.6,3)--(4.35,3);\draw[secondary,->] (7.7,3)--(8.45,3);
+\end{fig}
+\captionline{Here $x>0>y$ and the weak tie starts friendly. Its rate $xy$ is negative and stays away from zero. It ends hostile, with the sign of $xy$.}
+\vspace{9pt}
+Afterwards $xyz>0$. All three sizes grow without bound and their ratios tend to one. In a larger group each tie adds up such products over every third person,
+\[
+ \dot x_{ij}=\sum_{k\ne i,j}x_{ik}x_{kj}\qquad(i\ne j),\qquad x_{ij}=x_{ji}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Every direction of $(x,y,z)$ on one map}{exact example}
+Only the direction matters, so map the sphere of directions onto the plane. The state with three friendly ties is at the centre.
+\begin{fig}[7.0]
+\begin{scope}[shift={(4.1,3.5)},x=1.4cm,y=1.4cm]
+\input{triad}
+\end{scope}
+\begin{scope}[shift={(8.1,.3)}]
+\fill[blue] (.15,4.9) circle(3pt);\node[right] at (.4,4.9) {balanced, attracting};
+\draw[gold,fill=white,line width=1.1pt] (.15,3.75) +(-2.8pt,-2.8pt) rectangle +(2.8pt,2.8pt);\node[right] at (.4,3.75) {saddle};
+\draw[red,fill=white,line width=1.1pt] (.15,2.6) circle(3pt);\node[right] at (.4,2.6) {source};
+\fill[red!13] (0,1.32) rectangle (.3,1.58);\node[right] at (.4,1.45) {$xyz<0$};
+\end{scope}
+\end{fig}
+\captionline{Stereographic projection. Arrows show the flow. Heavy curves are the starts whose two weakest sizes are equal with $xyz\le0$. They alone miss balance. The fourth source is at infinity.}
+\end{panel}
+\takeaway{When the weakest appraisal is unique, the two strongest fix all three final signs.}
+
+\plate{2}{REST POINTS}{At an unbalanced rest point, some small change raises the potential}{For $n$ people put the ties in a symmetric matrix $X$ with zero diagonal. The direction $Z=X/|X|$ climbs $\lambda=\tr Z^3$. Where can it stop?}
+\begin{panel}
+\sub{The mixed part of a change cancels}{local argument}
+A connected rest point has two eigenvalues, $\alpha>0>\beta$, with $\alpha+\beta=\lambda$. Write a small change $H$ in the eigenvectors. Its second-order effect weighs the square of each entry by the sum of its two eigenvalues, less $\lambda$.
+\begin{fig}[5.1]
+\begin{scope}[shift={(3.5,.1)}]
+\fill[blue!14] (0,2.4) rectangle (2.1,4.5);\fill[red!14] (2.1,0) rectangle (4.5,2.4);
+\draw[ink,line width=.9pt] (0,0) rectangle (4.5,4.5);\draw[ink,line width=.9pt] (2.1,0)--(2.1,4.5) (0,2.4)--(4.5,2.4);
+\node at (1.05,3.95) {\large$A$};\node at (1.05,3.4) {$2\alpha-\lambda$};\node at (1.05,2.9) {$=\alpha-\beta$};
+\node at (3.3,1.8) {\large$B$};\node at (3.3,1.2) {$2\beta-\lambda$};\node at (3.3,.7) {$=-(\alpha-\beta)$};
+\node at (3.3,3.7) {$\alpha+\beta-\lambda$};\node at (3.3,3.2) {$=0$};\node at (1.05,1.45) {$\alpha+\beta-\lambda$};\node at (1.05,.95) {$=0$};
+\node[left] at (-.15,3.45) {$\alpha$};\node[left] at (-.15,1.2) {$\beta$};
+\node[above] at (1.05,4.5) {$\alpha$};\node[above] at (3.3,4.5) {$\beta$};
+\end{scope}
+\end{fig}
+\captionline{Weights on the four blocks of $H$. The blue block raises the potential, the red block lowers it and the two white blocks do nothing.}
+\vspace{9pt}
+The total is $(\alpha-\beta)(|A|^2-|B|^2)$, with $\tr A=\tr B=0$. In a two-camp state all ties have equal size and one camp may be empty. Its $\alpha$-space is a line, so $A=0$. At any other connected rest point a change with $A\ne0$ and $B=0$ exists (Lemma 3).
+\end{panel}\hfill
+\begin{panel}
+\sub{A stalemate of six people}{exact example}
+Five people are friends around a ring. All other pairs are hostile. Pick any tie and count the four triads that contain it. Two are balanced and two are not, so the pushes cancel.
+\begin{fig}[5.1]
+\foreach \i in {0,...,4}{\coordinate (p\i) at ({3+2.3*cos(90+72*\i)},{2.45+2.2*sin(90+72*\i)});}
+\coordinate (h) at (3,2.45);
+\foreach \i/\j in {0/2,2/4,4/1,1/3,3/0}{\draw[foe] (p\i)--(p\j);}
+\foreach \i in {0,...,4}{\draw[foe] (h)--(p\i);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{\draw[friend] (p\i)--(p\j);}
+\foreach \p in {p0,p1,p2,p3,p4,h}{\node[person] at (\p) {};}
+\node[anchor=west] at (6.6,4.35) {$\alpha$ and $\beta=-\alpha$, three times each};
+\foreach \i in {0,...,4}{\fill[blue] (6.7+.42*\i,3.0) rectangle +(.3,.3);}
+\foreach \i in {0,...,3}{\draw[secondary,line width=.8pt] (6.7+.42*\i,2.0) rectangle +(.3,.3);}
+\foreach \i in {0,...,4}{\fill[red!35] (6.7+.42*\i,1.0) rectangle +(.3,.3);\draw[red,line width=.8pt] (6.7+.42*\i,1.0) rectangle +(.3,.3);}
+\node[right] at (8.95,3.15) {raise $\lambda$};\node[right] at (8.95,2.15) {flat};\node[right] at (8.95,1.15) {lower $\lambda$};
+\end{fig}
+\captionline{Solid ties are friendly and dashed ties hostile. With equal sizes $\lambda=0$. Each square is one of the fourteen independent directions of change.}
+\vspace{9pt}
+Reversing one tie never reduces the number of unbalanced triads. Changing several a little at once does raise $\lambda$. For a network in separate pieces, linking two of the pieces raises $\lambda$ as well.
+\end{panel}
+\takeaway{Every rest point except a two-camp state has an unstable direction.}
+
+\plate{3}{CONVEXITY}{Convexity leaves two camps as the only stable ending}{Replace the square in the flow by another function $\varphi$. Any connected $Z$ with two eigenvalues is still a rest point. Now compare slopes.}
+\begin{panel}
+\sub{Compare the chord with its end tangents}{local argument}
+The slope of the chord from $\beta$ to $\alpha$ is $\lambda$. A change inside an eigenspace grows when the tangent there has a larger slope than the chord. A mixed change meets the slope of the chord itself.
+\begin{fig}[5.6]
+\draw[axis] (.6,1.1)--(11.4,1.1) node[right] {$t$};\draw[axis] (5.6,.4)--(5.6,5.4) node[above right] {$\varphi$};
+% phi(t)=t^2 drawn with t=(x-5.6)/4.6 and height 1.1+3.6 t^2, beta=-.6 and alpha=.9
+\draw[ink,line width=1.2pt] plot[domain=-.98:1.07,samples=90] ({5.6+4.6*\x},{1.1+3.6*\x*\x});
+\draw[gold,line width=1.5pt] ({5.6-4.6*.6},{1.1+3.6*.36})--({5.6+4.6*.9},{1.1+3.6*.81});
+\draw[friend,line width=1.9pt] ({5.6+4.6*.66},{1.1+3.6*(.81-.24*1.8)})--({5.6+4.6*1.09},{1.1+3.6*(.81+.19*1.8)});
+\draw[foe,line width=1.8pt] ({5.6-4.6*.95},{1.1+3.6*(.36+.35*1.2)})--({5.6-4.6*.3},{1.1+3.6*(.36-.3*1.2)});
+\draw[secondary,dotted,line width=.8pt] ({5.6+4.6*.9},{1.1+3.6*.81})--({5.6+4.6*.9},1.1) ({5.6-4.6*.6},{1.1+3.6*.36})--({5.6-4.6*.6},1.1);
+\fill[ink] ({5.6+4.6*.9},{1.1+3.6*.81}) circle(2.6pt) ({5.6-4.6*.6},{1.1+3.6*.36}) circle(2.6pt);
+\node[below] at ({5.6+4.6*.9},1.05) {$\alpha$};\node[below] at ({5.6-4.6*.6},1.05) {$\beta$};
+\node[gold!80!black] at (6.9,3.75) {slope $\lambda$};
+\node[blue,anchor=west] at (5.9,4.8) {slope above the chord's};
+\node[red,anchor=west,align=left] at (.3,2.0) {slope\\below the\\chord's};
+\end{fig}
+\captionline{Drawn for $\varphi(t)=t^2$ with $\alpha=0.9$, $\beta=-0.6$, scaled for visibility. For every strictly convex $\varphi$ the slopes satisfy $\varphi'(\beta)<\lambda<\varphi'(\alpha)$.}
+\vspace{9pt}
+So changes inside the $\alpha$-space always grow. Trace zero leaves no room for one only when that space is a line. Those rest points are the two-camp states. This covers every even power $t^{2m}$.
+\end{panel}\hfill
+\begin{panel}
+\sub{The cube lets every triad stay unbalanced}{exact example}
+Take $\varphi(t)=t^3$ and six people, all hostile with equal strength. Then $\alpha=1/\sqrt{30}$ occurs five times and $\beta=-5/\sqrt{30}$ once.
+\begin{fig}[5.6]
+\draw[axis] (.6,4.55)--(11.4,4.55) node[right] {$t$};\draw[axis] (9.0,.3)--(9.0,5.35) node[above] {$\varphi$};
+% t=(x-9)/7.4, height 4.55+4.4 t^3
+\draw[ink,line width=1.2pt] plot[domain=-.985:.27,samples=90] ({9.0+7.4*\x},{4.55+4.4*\x^3});
+\draw[gold,line width=1.5pt] ({9.0-7.4*.91287},{4.55-4.4*.76073})--({9.0+7.4*.18257},{4.55+4.4*.0060858});
+\draw[friend,line width=1.9pt] ({9.0+7.4*(.18257-.17)},{4.55+4.4*(.0060858-.17*.1)})--({9.0+7.4*(.18257+.1)},{4.55+4.4*(.0060858+.1*.1)});
+\draw[foe,line width=1.8pt] ({9.0-7.4*(.91287+.07)},{4.55-4.4*(.76073+.07*2.5)})--({9.0-7.4*(.91287-.15)},{4.55-4.4*(.76073-.15*2.5)});
+\draw[secondary,dotted,line width=.8pt] ({9.0-7.4*.91287},{4.55-4.4*.76073})--({9.0-7.4*.91287},4.55);
+\fill[ink] ({9.0-7.4*.91287},{4.55-4.4*.76073}) circle(2.6pt) ({9.0+7.4*.18257},{4.55+4.4*.0060858}) circle(2.6pt);
+\node[above] at ({9.0-7.4*.91287},4.6) {$\beta$, once};\node[above] at ({9.0+7.4*.18257},4.65) {$\alpha$, five times};
+\node[gold!80!black,below right] at (5.6,2.75) {slope $\lambda$};
+\end{fig}
+\captionline{The tangent at $\alpha$ has slope $1/10$ and the chord has slope $7/10$. The slope at $\beta$ is larger, but $\beta$ occurs once and leaves no room for a change.}
+\vspace{9pt}
+Nothing can grow, so this state is stable and an open set of starts runs to it. All twenty of its triads are unbalanced. The same happens for every $n\ge4$.
+\end{panel}
+\takeaway{For a strictly convex function, the only stable rest points are the two-camp states.}
+
+\plate{4}{ALMOST EVERY START}{Starts that miss balance have volume zero}{Cisneros-Velarde, Friedkin, Proskurnikov and Bullo conjectured that every generic symmetric start tends to balance. Theorem 1 proves it.}
+\begin{panel}
+\sub{Only a thin set can end at a saddle}{from the paper}
+The flow climbs an analytic function on a compact sphere, so each direction settles at one rest point (Łojasiewicz). By the last two plates, every unbalanced rest point has an escape direction.
+\begin{fig}[4.9]
+\begin{scope}[shift={(5.9,2.45)}]
+\draw[ink,line width=1.3pt,-{Stealth[length=6pt]}] (-4.6,-.75) .. controls (-2.9,-.75) and (-1.5,-.3) .. (-.13,-.02);
+\draw[ink,line width=1.3pt,-{Stealth[length=6pt]}] (4.6,.75) .. controls (2.9,.75) and (1.5,.3) .. (.13,.02);
+\foreach \s in {1,-1}{\begin{scope}[rotate=90*(1-\s)]
+\draw[blue,line width=1pt,->] (-4.5,-.2) .. controls (-2.4,-.1) and (-.7,.15) .. (-.35,1.95);
+\draw[blue,line width=1pt,->] (-4.4,.55) .. controls (-2.8,.65) and (-1.3,.9) .. (-.8,1.95);
+\draw[blue,line width=1pt,->] (4.4,1.25) .. controls (2.9,1.15) and (1.0,.75) .. (.45,1.95);
+\end{scope}}
+\draw[gold,fill=white,line width=1.2pt] (-3pt,-3pt) rectangle (3pt,3pt);
+\node[above] at (0,2.0) {one ending};\node[below] at (0,-2.0) {another ending};
+\end{scope}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A saddle in the plane. Only the two heavy curves run into it. In higher dimensions the rest points can form continua, and the starts that reach them still have volume zero (Lee et al.).}
+\vspace{9pt}
+From every other start the ties diverge at a finite time $T$ and
+\[
+ \frac{X(t)}{|X(t)|}\longrightarrow\frac{ss^{\mathsf T}-I}{\sqrt{n(n-1)}}\qquad(t\uparrow T),\qquad s\in\{-1,1\}^n .
+\]
+The signs $s_i$ name the camps. The sizes of any two ties have ratio tending to one. Reversing all ties of one person maps solutions to solutions. So for random starts whose law is unchanged by this, the $2^{n-1}$ endings are equally likely (Corollary 6).
+\end{panel}\hfill
+\begin{panel}
+\sub{Four people are two triads in a race}{from the paper}
+Pair each tie with the opposite one. Let $p$ hold the three sums and $q$ the three differences. Each follows the rule for three individuals, and neither affects the other (Fairlie and Ueno). Proposition 8 compares the times at which they diverge.
+\begin{fig}[5.2]
+\coordinate (a) at (.7,4.6);\coordinate (b) at (3.5,4.6);\coordinate (c) at (3.5,1.8);\coordinate (d) at (.7,1.8);
+\draw[ink,line width=1.3pt] (a)--(b) (c)--(d);\draw[ink,line width=1.3pt,dash pattern=on 5pt off 3pt] (a)--(d) (b)--(c);
+\draw[ink,line width=1.4pt,dash pattern=on 1pt off 2.5pt] (a)--(c) (b)--(d);
+\foreach \p/\n in {a/1,b/2,c/3,d/4}{\node[person] at (\p) {$\n$};}
+\node[secondary] at (2.1,.75) {three opposite pairs};
+\node[anchor=west] at (5.0,4.6) {$p$ diverges first};
+\node[anchor=west] at (5.0,2.9) {$q$ diverges first};
+\node[anchor=west] at (5.0,1.2) {both together};
+\begin{scope}[every node/.style={circle,fill=ink,inner sep=0pt,minimum size=5pt}]
+\foreach \x/\y in {8.5/4.75,8.8/4.75,8.5/4.45,8.8/4.45, 10.2/4.75,10.2/4.45,11.1/4.75,11.1/4.45, 8.6/2.9,9.5/3.05,9.8/3.05,9.65/2.75}{\node at (\x,\y) {};}
+\end{scope}
+\node at (9.5,4.6) {or};
+\node[anchor=west] at (8.35,1.2) {no balance};
+\draw[quiet,line width=1pt] (5,3.75)--(11.6,3.75) (5,2.05)--(11.6,2.05);
+\end{fig}
+\captionline{The two ties of one style are opposite. Styles mark pairs, not signs. Dots show the camps at the end: all four together, two against two, or one against three.}
+\vspace{9pt}
+If $p$ wins, opposite ties become equal. If $q$ wins, they become opposite. Equal times occur only on a set of volume zero. Those are exactly the starts from which four people miss balance.
+\end{panel}
+\takeaway{Almost every symmetric start reaches at most two camps. The conjecture for asymmetric starts is open.}
+
+\plate{5}{ENTROPY}{Two camps give correlated variables their greatest entropy}{Take Gaussian variables of variance one and fix the sum of their squared correlations. Which signs leave the most entropy?}
+\begin{panel}
+\sub{All correlations of three variables}{exact example}
+Use the correlations $x,y,z$ as coordinates. The correlation matrix $C$ is positive definite inside a rounded tetrahedron. Fixing $x^2+y^2+z^2$ gives a sphere.
+\begin{fig}[6.2]
+\begin{scope}[shift={(5.6,3.4)},x=2.1cm,y=2.1cm]
+\input{solid}
+\end{scope}
+\node[above left=1pt] at (corner3) {${-}\,{-}\,{+}$};\node[above right=1pt] at (corner0) {${+}\,{+}\,{+}$};
+\node[right=4pt] at (corner2) {${-}\,{+}\,{-}$};
+\draw[secondary,thin] (corner1)--(9.6,1.95) node[right,ink] {${+}\,{-}\,{-}$};
+\end{fig}
+\captionline{Parallel projection. The surface is $\det C=0$ and the edges shown lie on it. Blue dots on the sphere have the greatest entropy, open circles the least, squares are saddles. The red path raises entropy from the cross. Ink dots mark the corners, and the faded corner ${+}{-}{-}$ lies behind the sphere.}
+\vspace{8pt}
+Expand $\det C=1-(x^2+y^2+z^2)+2xyz$. On the sphere only $xyz$ can change, so entropy rises exactly when $xyz$ does. This is the flow of plate 1.
+\end{panel}\hfill
+\begin{panel}
+\sub{The same answer for any number}{from the paper}
+Write $C=I+\kappa Z$ with $0<\kappa\le1$. Up to a constant the entropy is $\frac12\log\det C$. Its flow uses $\varphi(t)=\kappa/(1+\kappa t)$, which is strictly convex. Plate 3 applies.
+\begin{fig}[5.5]
+\draw[axis] (1.1,.8)--(11.3,.8) node[right] {$t$};\draw[axis] (1.1,.8)--(1.1,5.1) node[above] {$\det C$};
+\draw[solidline,line width=1.6pt] plot[domain=0:1,samples=90] ({1.1+9.6*\x},{.8+3.8*(1-\x)^2*(1+2*\x)});
+\draw[foe,line width=1.6pt] plot[domain=0:.5,samples=90] ({1.1+9.6*\x},{.8+3.8*(1+\x)^2*(1-2*\x)});
+\draw[gold,line width=1.3pt] ({1.1+9.6*.4},{.8+3.8*.648})--({1.1+9.6*.4},{.8+3.8*.392});
+\fill[blue] ({1.1+9.6*.4},{.8+3.8*.648}) circle(2.8pt);\draw[red,fill=white,line width=1.1pt] ({1.1+9.6*.4},{.8+3.8*.392}) circle(2.8pt);
+\node[anchor=west] at (6.3,3.0) {product plus};\node[anchor=east] at (4.1,1.6) {product minus};
+\node[left] at (1.1,4.6) {$1$};\node[below] at (1.1,.75) {$0$};\node[below] at (5.9,.75) {$\frac12$};\node[below] at (10.7,.75) {$1$};
+\end{fig}
+\captionline{Three correlations of equal size $t$. The determinant is $(1-t)^2(1+2t)$ when their product is positive and $(1+t)^2(1-2t)$ when it is negative. The marks are the dots and circles on the sphere at left, $t=0.4$.}
+\vspace{8pt}
+For weak correlations
+\[
+ \log\det(I+\kappa Z)=-\tfrac12\kappa^2+\tfrac13\kappa^3\tr Z^3+O(\kappa^4).
+\]
+The first term that depends on the signs is the potential of the balance flow.
+\end{panel}
+\takeaway{At fixed strength up to $\kappa=1$, entropy is greatest when all correlations have equal size and balanced signs.}
+\end{document}

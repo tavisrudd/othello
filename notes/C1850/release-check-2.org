@@ -1,0 +1,200 @@
+#+TITLE: C1850 release check 2: narrow read of newly added text
+#+DATE: 2026-12-18
+
+* Reviewer identity
+- Model as stated by the reviewer's own system prompt: Claude Fable 5.2, model ID
+  =claude-fable-5-2=. No run ID is visible to the sub-agent; the launching session holds it.
+- Fresh sub-agent context. Nothing under =notes/C1850/= was opened; this file is the only
+  write there.
+
+* Scope
+- Read once in full: =papers/structural-balance-almost-every-start/main.tex= (working tree,
+  2026-12-18) and =papers/style-guide.md=.
+- Checked only: (1) Heider and Harary sentences, Section 1; (2) control paragraph ending
+  "Earlier work"; (3) McRae and Boumal sentence, Section 4; (4) section "What follows, and
+  what remains open"; (5) Corollary =cor:even= with its rate and the sentence after
+  Proposition =prop:basins= on the fraction within angle theta; bibliography entries Alt, Har,
+  Hei, MB against Crossref.
+- Not checked: everything else, the PDF rendering, the AI assistance disclosure.
+
+* Sources opened
+| Source                         | Cache key / route                            | Place read                                                 |
+|--------------------------------+----------------------------------------------+------------------------------------------------------------|
+| Harary 1953                    | =10.1307/mmj/1028989917= (scan, page images) | pp. 143-144: definitions, Theorems 1-3                     |
+| Altafini 2013                  | =10.1109/TAC.2012.2224251= (author preprint) | system (4), Definitions 1-2, Theorem 1 and proof           |
+| McRae-Boumal                   | =arXiv:2307.02941= (v2, sha 8b59d3ef...)     | abstract, Section 1.2, Corollary 1 and the paragraph after |
+| Vaccario et al.                | =arXiv:2611.21963= (v1, sha c59f36c9...)     | abstract; Section 4 passage on incomplete networks         |
+| Cartwright-Harary 1956         | =10.1037/h0046049=                           | its verbatim quotation of Heider 1946, p. 110              |
+| CFPB                           | =10.1109/TAC.2020.3018435=                   | Conjecture 1 (i), (ii)                                     |
+| Crossref API                   | four DOIs, generic client name               | author, title, journal, volume, pages, year                |
+
+Heider 1946 itself was not opened (not in the cache). Its sentence was checked only against
+the quotation in Cartwright-Harary 1956 ("a balanced state exists if all three relations are
+positive ... or if two are negative and one positive (p. 110)").
+
+* Errors
+None found in the checked text. Every rederivation in (5) closes, the cited statements exist
+at the cited places, and the four bibliography entries agree with Crossref.
+
+* Gaps
+** G1. Question 2 (missing ties) is not well posed under the paper's own definition
+- Location: final section, item 2; definition in Section 1, second sentence.
+- The paper defines balance by $x_{ij}x_{jk}x_{ki}>0$ for every triad "so a zero appraisal
+  counts as unbalanced". With entries held at zero no network with a missing tie is ever
+  balanced in that sense, so the literal answer is "only the complete graph".
+- Two inequivalent readings exist off the complete graph: every triangle of the network
+  positive (local), or every cycle positive, Harary's definition with his Theorem 3 (global).
+  The dynamics sees only triangles. On a triangle-free network every start is an
+  equilibrium, so a chordless 4-cycle has an open set of starts that never become
+  cycle-balanced, while a tree is always cycle-balanced. V26 itself stresses that local
+  balance need not imply global balance on incomplete graphs.
+- Smallest repair: name the sense, e.g. "Which networks still reach balance, in the sense
+  that every cycle is positive \cite[Theorem~3]{Har}, from almost every symmetric start?"
+- Openness was not searched; the paper gives no evidence either way.
+
+** G2. Question 5, first sentence, has no scale
+- Location: final section, item 5.
+- For any fixed start in an (open) basin a small enough change alters nothing, so "the chance
+  that a small change of the start alters the factions" is zero or undefined until the law of
+  the start and the size of the change are fixed. "Grow with $n$" also presupposes the answer.
+- Smallest repair: "For a uniform random direction and a perturbation of fixed angle
+  $\varepsilon$, how does the probability that the factions change depend on $n$ and
+  $\varepsilon$?"
+
+** G3. "The outcome also carries no preference for harmony" is stated more broadly than proved
+- Location: final section, first paragraph.
+- What the paper proves is that the dynamics commute with switching, so a switching-invariant
+  law gives equal probabilities. For a start biased towards friendship the outcome is biased
+  too (an all-positive start stays all positive). The next sentence supplies the hypothesis,
+  but the lead sentence reads as unconditional.
+- Smallest repair: "The dynamics themselves carry no preference for harmony." (keep the
+  following sentence as is).
+
+** G4. Question 4 is answerable as literally worded
+- Location: final section, item 4.
+- The factions are a function of the start for almost every start, so "can be read" needs its
+  intended meaning. Section 5.3 means an explicit rule (comparison of two elliptic integrals).
+- Smallest repair: "Is there an explicit rule for the factions when $n\ge5$, like the one for
+  $n\le4$?"
+
+** G5. Question 3 has a cheap partial answer and leaves $n$ unquantified
+- Location: final section, item 3; Theorem =thm:convex=.
+- (a) Eigenvalues of $Z\in\Sph$ lie in $[-\sqrt{1-1/n},\sqrt{1-1/n}]$, so for fixed $n$ a
+  $\varphi$ strictly convex only on that interval already qualifies by the same proof.
+  (b) Adding $at+b$ to $\varphi$ does not change the flow, and for strictly concave
+  $\varphi$ the form $q$ changes sign, so the stable connected states are the $-Z_s$. The
+  answer also depends on $n$ (the cube is trivial for $n=3$).
+- Smallest repair: add "for every $n$" (then (a) disappears, the intervals exhaust $(-1,1)$).
+
+** G6. Question 5, second sentence: $n=4$ looks decidable with the paper's own tools
+- Location: final section, item 5; Proposition =prop:four=.
+- In the $(p,q)$ coordinates the angle from the all-friendly state has
+  $\cos^2\theta=(p\cdot\mathbf 1)^2/\bigl(3(|p|^2+|q|^2)\bigr)$ and the basin boundary is
+  $T(q)=T(p)$. A second-order expansion gives $T(a\mathbf 1+\varepsilon v)=
+  a^{-1}(1+\varepsilon^2/(30a^2))+\dots$ for unit $v\perp\mathbf 1$, which makes
+  $p=q\propto\mathbf 1$ (the isolated-individual point at $45^\circ$) a local minimum of the
+  angle on the boundary. This is a local computation by the reviewer, not a proof; it
+  suggests the bound is attained for $n=4$.
+- Smallest repair: none required; optionally ask the question for $n\ge5$ after settling
+  $n=4$, or leave as is.
+
+** G7. Altafini theorem number checked on the author preprint only
+- Location: bibliography entry Alt; citation \cite[Theorem~1]{Alt}.
+- The cached copy is the author's preprint (archived author page). Theorem 1 there is the
+  cited statement. The journal numbering was not seen. Other entries carry "Numbering
+  follows ..." where a preprint was used.
+- Smallest repair: confirm the journal PDF has the same Theorem 1, or nothing if already
+  confirmed.
+
+* Checked and found correct
+** (1) Heider and Harary
+- Heider: "all three relations positive, or one positive and two negative" matches the
+  p. 110 sentence as quoted by Cartwright-Harary. It is the same condition as a positive
+  product of three nonzero signs, so the paper's definition agrees with it.
+- Harary: he defines balance by "all its cycles are positive" (p. 143), not by triads.
+  Theorem 1 is exactly the cited statement: a complete s-graph is balanced iff its points
+  split into two subsets, "one of which may be empty", positive inside and negative across.
+  "At most two factions" is right. The paper attributes the theorem to Harary, not the triad
+  definition, so the attribution is right.
+- Consistency with the paper's triad definition holds on complete graphs: Harary's proof of
+  necessity uses only cycles of length 3, and sufficiency gives all cycles. The paper does
+  not say this (see P1).
+- The scan's footnote reads "Received by the editors August 6, 1954" while Crossref dates
+  volume 2 to 1953. The entry follows Crossref.
+
+** (2) Control paragraph
+- Altafini Theorem 1: connected signed graph, symmetric $A$, system (4) $\dot x=-Lx$; a
+  bipartite consensus solution (Definition 1: $\lim|x_i(t)|=\alpha>0$ for all $i$) exists
+  iff the graph is structurally balanced, with limit $\frac1n\mathbf 1^{\mathsf T}Dx(0)\,D\mathbf 1$;
+  otherwise $x(t)\to0$ for every $x(0)$. The limit is nonzero exactly off the hyperplane
+  $\mathbf 1^{\mathsf T}Dx(0)=0$, so the paper's "almost every start" is correct and slightly
+  sharper than the source's wording. "Every start to zero if it is not" is verbatim in
+  substance.
+- Vaccario et al., abstract: "Across domains, the evidence is strongest for local triadic
+  stability and weakest for system-wide balance." The paper's paraphrase is faithful.
+  Authors and title match the entry.
+
+** (3) McRae and Boumal
+- Corollary 1 (arXiv v2): "For any connected graph $G$, the St$(r,p)$-valued Kuramoto
+  oscillator network on $G$ synchronizes if $p\ge r+2$", with St$(r,p)$ the $r\times p$
+  matrices with orthonormal rows, and "synchronize" meaning convergence for generic
+  initialization. The paragraph after it gives the argument: every non-synchronized critical
+  point is a strict saddle, analyticity gives convergence to a single critical point, the
+  starts converging to a strict saddle have measure zero. "Used unstable critical points in
+  the same way" and "almost every start synchronizes" are both supported.
+
+** (4) Final section, implications
+- "does not stay unbalanced, except from a null set": Theorem =thm:main=.
+- "a cap ... creates stable unbalanced states for $n=9$ and $n\ge11$": supported by the
+  capped-appraisals paragraph; the linearization at a sign pattern is diagonal with entries
+  $-2S_{ij}(S^2)_{ij}$ because the factor $1-x_{ij}^2$ vanishes there (rederived).
+- "probability only $2^{1-n}$ ... split tends to one": Corollary =cor:equal=.
+- "Any strictly convex analytic response on the sphere has the same stable states":
+  Theorem =thm:convex=; the qualifier "on the sphere" is needed and present.
+- "the cube ... can also favour states in which every triad is unbalanced": supported for
+  $n\ge4$ by the paragraph "The cube fails"; triad products are switching-invariant and
+  $-Z_s$ switches to an all-negative matrix.
+- Question 1 matches CFPB Conjecture 1(i) ("generic asymmetric initial conditions ... for a
+  sufficiently large $n$"). "No longer a gradient flow" is right for the trace inner product,
+  since the gradient of $\frac13\tr X^3$ is $(X^2)^{\mathsf T}$.
+
+** (5) Rederivations
+- Corollary =cor:even=. With $X=rZ$, $\dd\tau=r^{2m-1}\dd t$: $\dd X/\dd\tau=r\,\off(Z^{2m})$,
+  so $r'=r\tr Z^{2m+1}=\lambda r$ and $Z'=\off(Z^{2m})-\lambda Z$, which is \eqref{eq:convex}
+  with $\varphi(t)=t^{2m}$ (strictly convex on $(-1,1)$ although $\varphi''(0)=0$ for $m\ge2$;
+  the proof of Theorem =thm:convex= uses only strict convexity). At $Z_s$:
+  $\lambda=|\beta|^{2m+1}\bigl((n-1)^{2m+1}-(n-1)\bigr)$. Then $\dd r/\dd t=\lambda r^{2m}$,
+  $\dd(r^{1-2m})/\dd t=-(2m-1)\lambda$, so $(T-t)r^{2m-1}\to1/((2m-1)\lambda)$, and with
+  $|x_{ij}|\sim r|\beta|$, $\beta^2=1/(n(n-1))$:
+  $(T-t)|x_{ij}|^{2m-1}\to|\beta|^{2m-1}/((2m-1)\lambda)=n/\bigl((2m-1)((n-1)^{2m}-1)\bigr)$.
+  Matches. For $m=1$ it gives $1/(n-2)$, matching Theorem =thm:main=.
+- Sentence after Proposition =prop:basins=. Cap share $c(\theta)\le\frac12\sin^{N-1}\theta$
+  for $\theta\le\pi/2$ (rederived: the difference vanishes at $0$ and $\pi/2$ and its
+  derivative is $\sin^{N-2}\theta\,(\frac12(N-1)\cos\theta-1/I)$ with a strictly decreasing
+  second factor, which must start positive). Basin share $2^{1-n}$. Quotient
+  $2^{n-2}\sin^{N-1}\theta$. Matches. The bound is informative only when
+  $\sin\theta<2^{-(n-2)/(N-1)}$. "About $10^{-13}$" for $n=10$: $2^8\cdot0.2^{22}\approx1.07\times10^{-13}$.
+- $n=3$ attainment (context for Question 5): a start lies outside the basin of the
+  all-friendly state iff one of its two strongest appraisals is not positive, and then
+  $x+y+z\le1$ on the unit sphere, with equality at the saddles. So the cap of radius
+  $\arcsin\sqrt{2/3}$ is in the basin. Correct.
+
+** Bibliography against Crossref
+| Key | Crossref                                                             | Entry agrees |
+|-----+----------------------------------------------------------------------+--------------|
+| Alt | C. Altafini, IEEE Trans. Automat. Contr. 58(4), 935-946, 2013        | yes          |
+| Har | F. Harary, Michigan Math. J. 2(2), 143-146, 1953                     | yes          |
+| Hei | F. Heider, The Journal of Psychology 21(1), 107-112, 1946            | yes          |
+| MB  | A. D. McRae, N. Boumal, SIAM J. Optim. 34(2), 1427-1454, 2024        | yes          |
+
+* Preferences
+- P1. Section 1, Harary sentence: a reader who knows Harary's all-cycles definition may
+  pause at the triad definition. Optional clause: "Harary defined balance by all cycles; in
+  a complete graph the triads suffice." This also prepares Question 2.
+- P2. Final section, "can also favour": "can also have attractors in which every triad is
+  unbalanced" says exactly what the cube paragraph proves.
+- P3. Final section, Question 1: "Does balance hold for almost every start" reads more
+  directly as "Does almost every asymmetric start reach balance when $n$ is large".
+- P4. Final section, "If a real group does, the model is missing something that matters":
+  the inference also allows an asymmetric start, which the paper leaves open; "symmetric"
+  in the previous sentence covers it only by implication.

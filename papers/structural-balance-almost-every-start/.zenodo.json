@@ -1,0 +1,23 @@
+{
+  "title": "Almost Every Symmetric Start Reaches Structural Balance",
+  "description": "In the pure-influence model of structural balance, appraisals evolve by Ẋ = X² with the diagonal deleted, so that nobody appraises themselves. We prove that from Lebesgue-almost every symmetric start the group ends as one friendly faction, or as two that are friendly inside and hostile to each other. This is the symmetric case of a conjecture of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo. The appraisals diverge in finite time, and the ratios of their magnitudes tend to one. The reason is convexity of the square, which gives every unbalanced equilibrium of the normalized gradient flow an unstable direction. For random starts whose law has a density and is unchanged when one individual's appraisals all reverse sign, the 2ⁿ⁻¹ balanced states are equally likely. The asymmetric case remains open.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "structural balance",
+    "signed networks",
+    "gradient flows",
+    "opinion dynamics",
+    "strict saddle points"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

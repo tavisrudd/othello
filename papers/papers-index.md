@@ -316,6 +316,13 @@ JCTA's shorter-paper format or J. Geometry as secondary fits; explicitly **not**
   path-corrected weighted seven-cluster branch, including the eighth-order
   limit and the four saddles of the limiting Cayley cubic.
 
+**`structural-balance-almost-every-start`** — *Almost Every Symmetric Start Reaches Structural Balance*
+- *Lane:* `conference-networks`.
+- *Status:* prepared for its first public deposit, December 2026.
+- *Owns:* almost-sure balance for symmetric starts in the zero-diagonal quadratic
+  influence model, the index count at every connected equilibrium, its strictly
+  convex generalization and the rule for four individuals.
+
 **Active unnumbered candidate · `conference-cut-spectra`** — *Balanced Cuts of Conference
 Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy*
 - *Lane:* `golden`.

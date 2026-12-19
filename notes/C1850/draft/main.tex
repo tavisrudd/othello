@@ -33,7 +33,7 @@ In the pure-influence model of structural balance, appraisals evolve by $\dot X=
 
 \section{The pure-influence model and balance}\label{sec:model}
 
-Let $x_{ij}$ record how individual $i$ regards individual $j$, positive for friendship and negative for hostility. The appraisals are \emph{balanced} when $x_{ij}x_{jk}x_{ki}>0$ for every triad, so a zero appraisal counts as unbalanced. A balanced group forms either one friendly faction or two factions that are friendly inside and hostile to each other \cite[Definition~2.3]{CFPB}. How does a group get there?
+Let $x_{ij}$ record how individual $i$ regards individual $j$, positive for friendship and negative for hostility. The appraisals are \emph{balanced} when $x_{ij}x_{jk}x_{ki}>0$ for every triad, so a zero appraisal counts as unbalanced. Heider \cite{Hei} called a triad balanced when all three relations are positive, or when one is positive and two are negative. Harary \cite[Theorem~1]{Har} proved that a complete signed graph is balanced exactly when it consists of at most two factions, friendly inside and hostile to each other. How does a group get there?
 
 In the \emph{pure-influence model} of Cisneros-Velarde, Friedkin, Proskurnikov and Bullo \cite{CFPB}, each appraisal responds to the opinions of third parties,
 \begin{equation}\label{eq:flow}
@@ -84,6 +84,8 @@ The remaining starts are those with the two weakest magnitudes equal and $xyz\le
 Kułakowski, Gawroński and Gronek \cite{KGG} introduced the quadratic influence law. They studied symmetric appraisals, and for three individuals their equations are those above. Cisneros-Velarde et al.\ named the model without self-appraisals and extended it to asymmetric ones. Marvel, Kleinberg, Kleinberg and Strogatz \cite{MKKS} recorded as open whether $\dot X=X^2$, or any of the related systems of \cite{KGG}, brings a generic start to balance. They settled the first, in which self-appraisals are included, by solving it exactly for symmetric starts. In their solution, when the largest eigenvalue is positive and simple, with an eigenvector $\omega$ that has no zero entry, the direction of $X$ tends to $\omega\omega\T/|\omega|^2$ and the signs of $\omega$ give the factions. For random symmetric starts with independent entries, under mild conditions on their laws, the probability of balance tends to one as $n\to\infty$. At each fixed $n$, however, negative definite starts form an open set from which $X$ decays to zero. Deleting the diagonal removes this explicit solution, but also the exceptional open set, and Theorem~\ref{thm:main} settles this system. Traag, Van Dooren and De Leenheer \cite{TVD} showed that another rule, $\dot X=XX\T$, leads generically to balance from asymmetric starts too. Mei et al.\ \cite[Theorems~3.7 and 4.6]{Mei} studied two normalized discrete-time models with self-appraisals. There a group reaches balance in finite time exactly when its appraisals stay bounded away from zero.
 
 For the pure-influence model itself, Cisneros-Velarde et al.\ found all symmetric equilibria and proved that every trajectory of the normalized flow converges to one of them \cite[Theorems~4.4, 4.5 and 5.2(i)]{CFPB}. When $X(0)$ has exactly one positive eigenvalue, they proved that the limit is a balanced state on some of the individuals, while the others, if any, are isolated \cite[Theorem~5.2]{CFPB}. They also gave an instability result for equilibria at which the sum of $x_{ij}x_{jk}x_{ki}$ over triads is at most zero \cite[Lemma~5.4]{CFPB}. A connected equilibrium satisfies this condition when it has at least $n/2$ positive eigenvalues. The lemma linearizes on all zero-diagonal matrices. The proof below needs an unstable direction at every unbalanced equilibrium, within the symmetric matrices.
+
+In much of the control literature the signed network is given and the opinions evolve. For a connected network with constant symmetric weights, Altafini \cite[Theorem~1]{Alt} showed that linear opinion dynamics lead almost every start to opinions of equal nonzero magnitude, with opposite signs in the two factions, if the network is balanced, and every start to zero if it is not. There balance is a hypothesis on the network. Here the network is the state and balance is the outcome. In a recent review, Vaccario et al.\ \cite{V26} find the evidence for balance in real networks strongest for single triads and weakest for whole networks.
 
 \section{The equilibria and their unstable directions}\label{sec:landscape}
 
@@ -239,7 +241,7 @@ Then $X=rZ$ satisfies
 so by uniqueness this is the solution of \eqref{eq:flow}, and it exists for $0\le t<T=t(\infty)$. Along it $\lambda(Z(\tau))$ tends to $(n-2)/\sqrt{n(n-1)}>0$. Hence $r$ grows at least exponentially in $\tau$ for large $\tau$, the integral defining $T$ converges, and $|X(t)|=r\to\infty$ as $t\to T$. The direction $X/|X|=Z$ tends to a balanced state $Z_s$. All off-diagonal entries of $Z_s$ have the same nonzero magnitude $1/\sqrt{n(n-1)}$, so $X$ is eventually balanced. Since $\dd(1/r)/\dd t=-\lambda$ and $\lambda\to(n-2)/\sqrt{n(n-1)}$, we get $(T-t)\,r\to\sqrt{n(n-1)}/(n-2)$, which is the last claim.
 \end{proof}
 
-A continuous-time form of the theorem on null sets, due to Freeman, is quoted in \cite[Proposition~18]{MTG}. It also needs every trajectory to converge to a point. A set of exponentially unstable equilibria can attract a set of positive measure, but only if some trajectories fail to converge to a point \cite[Section~IV]{MTG}.
+A continuous-time form of the theorem on null sets, due to Freeman, is quoted in \cite[Proposition~18]{MTG}. It also needs every trajectory to converge to a point. A set of exponentially unstable equilibria can attract a set of positive measure, but only if some trajectories fail to converge to a point \cite[Section~IV]{MTG}. McRae and Boumal \cite[Corollary~1]{MB} used unstable critical points in the same way for oscillators on a connected graph whose states are $r\times p$ matrices with orthonormal rows: if $p\ge r+2$, almost every start synchronizes.
 
 \section{Consequences and boundaries}\label{sec:consequences}
 
@@ -325,16 +327,25 @@ A strictly jammed state can be an equilibrium too. Let sixteen individuals be ho
 \paragraph{Capped appraisals.}
 The conclusion changes when the appraisals are capped. Kułakowski, Gawroński and Gronek \cite[Section~2]{KGG} introduced such a cap. Scaled to one, and without self-appraisals, it multiplies the right side of \eqref{eq:flow} by $1-x_{ij}^2$ and keeps every $x_{ij}$ in $[-1,1]$ if it starts there. The linearization at a sign pattern $S$ is diagonal with entries $-2S_{ij}(S^2)_{ij}$, so every strictly jammed state is an attractor \cite[Sections~3 and~6]{K25}. Such states exist exactly for $n=9$ and $n\ge11$ \cite{AKR}. For these $n$ and independent starts uniform on $[-1,1]$, they are reached with positive probability. The capped model also commutes with switching, so for these $n$ the balanced states remain equally likely, each with probability strictly less than $2^{1-n}$. The argument does not say how much less. The value $2^{1-n}$ was found for one triad by Krawczyk, Kałużny and Kułakowski and hypothesized for larger groups, as reported in \cite[Section~4.2.3]{V26}.
 
-\subsection{Open questions}
+\section{What follows, and what remains open}
 
+In this model a symmetric group does not stay unbalanced, except from a null set of starts. If a real group does, the model is missing something that matters. Section~\ref{sec:jammed} shows one candidate: a cap on the appraisals creates stable unbalanced states for $n=9$ and $n\ge11$. The dynamics do not favour harmony either. Under the symmetric laws of Corollary~\ref{cor:equal} the group ends as one friendly faction with probability only $2^{1-n}$, so the probability of a split tends to one as $n$ grows.
+
+What drives the group to balance is the convexity of the response. Any strictly convex analytic response on the sphere has the same stable states, and the cube shows that a response without convexity can also favour states in which every triad is unbalanced. The argument also does not need isolated equilibria. It finds an unstable direction at every point of a continuum of them by counting on two eigenspaces, which may be useful for other gradient flows of spectral functions with linear constraints.
+
+Five questions seem natural.
 \begin{enumerate}
-\item Does balance hold for almost every asymmetric start in large groups, as \cite[Conjecture~1(i)]{CFPB} proposes? The flow is then no longer a gradient flow.
-\item Is the bound $\arcsin\sqrt{2/n}$ in Proposition~\ref{prop:basins} attained for every $n$?
-\item Can the factions be read from the start when $n\ge5$?
+\item \emph{Asymmetric appraisals.} Does balance hold for almost every start in large groups, as \cite[Conjecture~1(i)]{CFPB} proposes? The flow is then no longer a gradient flow.
+\item \emph{Missing ties.} Suppose that some pairs never interact, so that their entries stay zero. Balance then means that every cycle of nonzero entries has positive product \cite{Har}. On which networks does almost every symmetric start reach it?
+\item \emph{Weaker hypotheses.} Which functions $\varphi$ that are not convex still have only balanced stable states for every $n$?
+\item \emph{Reading the outcome.} Is there an explicit rule that gives the factions from the start when $n\ge5$, as there is for $n\le4$?
+\item \emph{Sensitivity.} Take a uniform random start on $\Sph$ and move it by a fixed small angle in a random direction. How does the chance that the factions change depend on $n$? A related question is whether the bound $\arcsin\sqrt{2/n}$ of Proposition~\ref{prop:basins} is attained for every $n$.
 \end{enumerate}
 
 \input{disclosure}
 \begin{thebibliography}{99}\footnotesize\raggedright\setlength{\itemsep}{0pt}
+\bibitem{Alt} C. Altafini, Consensus problems on networks with antagonistic interactions,
+\emph{IEEE Trans. Automat. Control} 58 (2013), \href{https://doi.org/10.1109/TAC.2012.2224251}{935--946}.
 \bibitem{AKR} T. Antal, P. L. Krapivsky and S. Redner, Dynamics of social balance on networks,
 \emph{Phys. Rev. E} 72 (2005), \href{https://doi.org/10.1103/PhysRevE.72.036121}{036121}.
 \bibitem{CFPB} P. Cisneros-Velarde, N. E. Friedkin, A. V. Proskurnikov and F. Bullo,
@@ -353,6 +364,10 @@ Numbering follows \href{https://arxiv.org/abs/hep-th/9710079v3}{arXiv:hep-th/971
 \href{https://arxiv.org/abs/1909.05420v1}{arXiv:1909.05420v1} (2019).
 \bibitem{Gro} P. Groisman, The tentacles landscape: geometric properties of high-dimensional basins of attraction,
 \href{https://arxiv.org/abs/2604.20541v2}{arXiv:2604.20541v2} (2026).
+\bibitem{Har} F. Harary, On the notion of balance of a signed graph,
+\emph{Michigan Math. J.} 2 (1953), \href{https://doi.org/10.1307/mmj/1028989917}{143--146}.
+\bibitem{Hei} F. Heider, Attitudes and cognitive organization,
+\emph{J. Psychol.} 21 (1946), \href{https://doi.org/10.1080/00223980.1946.9917275}{107--112}.
 \bibitem{KGG} K. Kułakowski, P. Gawroński and P. Gronek, The Heider balance: a continuous approach,
 \emph{Internat. J. Modern Phys. C} 16 (2005), \href{https://doi.org/10.1142/S012918310500742X}{707--716}.
 \bibitem{K25} K. Kułakowski, Heider balance---a continuous dynamics,
@@ -367,12 +382,15 @@ Numbering follows \href{https://arxiv.org/abs/1609.04885v4}{arXiv:1609.04885v4}.
 \bibitem{MKKS} S. A. Marvel, J. Kleinberg, R. D. Kleinberg and S. H. Strogatz,
 Continuous-time model of structural balance,
 \emph{Proc. Natl. Acad. Sci. USA} 108 (2011), \href{https://doi.org/10.1073/pnas.1013213108}{1771--1776}. Preprint with supporting text: Analysis of a continuous-time model of structural balance, \href{https://arxiv.org/abs/1010.1814v1}{arXiv:1010.1814v1}.
+\bibitem{MSK} S. A. Marvel, S. H. Strogatz and J. M. Kleinberg, Energy landscape of social balance,
+\emph{Phys. Rev. Lett.} 103 (2009), \href{https://doi.org/10.1103/PhysRevLett.103.198701}{198701}.
+\bibitem{MB} A. D. McRae and N. Boumal, Benign landscapes of low-dimensional relaxations for orthogonal synchronization on general graphs,
+\emph{SIAM J. Optim.} 34 (2024), \href{https://doi.org/10.1137/23M1584642}{1427--1454}.
+Numbering follows \href{https://arxiv.org/abs/2307.02941v2}{arXiv:2307.02941v2}.
 \bibitem{Mei} W. Mei, P. Cisneros-Velarde, G. Chen, N. E. Friedkin and F. Bullo,
 Dynamic social balance and convergent appraisals via homophily and influence mechanisms,
 \emph{Automatica} 110 (2019), \href{https://doi.org/10.1016/j.automatica.2019.108580}{108580}.
 Numbering follows \href{https://arxiv.org/abs/1710.09498v6}{arXiv:1710.09498v6}.
-\bibitem{MSK} S. A. Marvel, S. H. Strogatz and J. M. Kleinberg, Energy landscape of social balance,
-\emph{Phys. Rev. Lett.} 103 (2009), \href{https://doi.org/10.1103/PhysRevLett.103.198701}{198701}.
 \bibitem{TVD} V. A. Traag, P. Van Dooren and P. De Leenheer,
 Dynamical models explaining social balance and evolution of cooperation,
 \emph{PLoS ONE} 8 (2013), \href{https://doi.org/10.1371/journal.pone.0060063}{e60063}.

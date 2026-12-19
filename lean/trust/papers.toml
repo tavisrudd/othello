@@ -717,6 +717,12 @@ main = "main.tex"
 lane = "conference-networks"
 
 [[paper]]
+id = "structural_balance_almost_every_start"
+dir = "papers/structural-balance-almost-every-start"
+main = "main.tex"
+lane = "conference-networks"
+
+[[paper]]
 id = "sym3_bst_selmer"
 dir = "papers/sym3-bst-selmer"
 main = "sym3_bst_selmer.tex"
