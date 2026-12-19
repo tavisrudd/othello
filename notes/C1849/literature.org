@@ -1,0 +1,137 @@
+#+title: C1849 — Targeted priority search: noise-driven escape and the thermal threshold
+#+date: 2026-12-18
+
+Auditor: Claude Fable 5.2 (claude-fable-5-2), sub-agent. Conventions: =notes/literature-audit-conventions.md=.
+
+* Opening summary
+
+- Sources read at full text in this audit: *none*. Every source below is =partial= or
+  =abstract/metadata only=, as marked. Sources carried over from =report.org= §9 keep the depth recorded
+  there and were not re-read, except where a passage is quoted.
+- *No absence claim is licensed.* "Located nothing" below means: nothing in the screened search rows
+  listed under Search record. MathSciNet, zbMATH and Google Scholar were not covered.
+- What matters for a paper:
+  1. The Eyring–Kramers law for Kuramoto networks exists for the nearest-neighbour ring
+     (Berglund–Medvedev–Simpson). Nothing located treats a dense or split network, or a network where
+     well, saddles and barrier shrink together.
+  2. The crossover at noise comparable to the barrier has clear precedents in method and idea:
+     Berglund–Gentz (uniform prefactor through a pitchfork) and Hathcock–Sethna (universal scaling of
+     the escape time through a noisy saddle-node, one dimension). Both must be cited. The auditor's
+     inference: Theorem 2 is a two-dimensional, slow–fast instance of the same idea, not a new idea.
+  3. The thermal tilt is the harmonic (spin-wave) free energy (T/2)Σ log of restoring coefficients.
+     That is the order-by-disorder mechanism of frustrated magnets (Villain et al.; Henley; see
+     Stasiak–McClarty–Gingras). What was not located is its use as a /linear force/ that removes a
+     marginally stable state at a temperature with a power law in the splitting. The physics
+     literature on the self-consistent harmonic approximation for XY and Josephson arrays was not
+     searched and is the most likely place for a predecessor of the formula r_c≈1−T/(2c_c).
+  4. Seven-population self-consistency equations are a direct extension of the two-community noisy
+     Kuramoto model (Meylahn; Achterhof–Meylahn). The method of =threshold.org= is not new; the regime
+     (T→0 with the geometry) is what was not located.
+  5. For finite n: Banerjee (sharp exponential time scales e^{N·depth} for mean-field diffusions on the
+     circle, one population) and Bashiri–Menz (Eyring–Kramers with prefactor for a mean-field
+     double-well model, started from the last-exit law) are the tools and the nearest results.
+
+* Sources
+
+Keys are shared-cache keys (=/tmp/persistent/tavis/lit-search=). SHA-256 prefixes are of the cached PDF.
+Text read is the =pdftotext= extraction of the arXiv version named.
+
+| Source                                                              | Depth                  | Read / accessed                                                                 | Bearing (auditor's reading unless quoted)                                                            |
+|---------------------------------------------------------------------+------------------------+---------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------|
+| Berglund–Medvedev–Simpson, arXiv:2412.15136v2                       | partial                | Depth as in report §9 (§1, end of §3, Thm 5.4). Here: keyword hits only         | Eyring–Kramers for twisted states on the ring. Closest in model. Published version (Nonlinearity, DOI 10.1088/1361-6544/ae05aa per OpenAlex) not read |
+| Berglund–Gentz, arXiv:0807.1681                                     | partial                | Depth as in report §9. Here: abstract lines and the sentence at text line 170   | "parameter-dependent potentials for parameter values in a full neighbourhood of" a bifurcation point. Method precedent for uniform laws |
+| Hathcock–Sethna, arXiv:1902.07382v3 (3f839bd799373d66)              | partial                | Abstract, first paragraph of §I                                                 | "universal scaling behavior ... for the mean escape time in overdamped systems with arbitrary barrier height" at a noisy saddle-node. Precedent for a scaling function of ε/barrier. Published version (Phys. Rev. Research 3, 013156 per search result) not read |
+| Bashiri–Menz, arXiv:1910.11828v4 (5709b66066b3a1a6)                 | partial                | Abstract; keyword hits near text lines 105–180                                  | N mean-field diffusions, double well, J>1; Eyring–Kramers-type formula for the mean transition time from the last-exit distribution. Same starting law as Theorem 3 |
+| Banerjee, arXiv:2610.08755v2 (682b7704e0aef861)                     | partial                | Abstract; related-work passage, text lines 352–368; keyword hits                | Metastability modulo rotation for mean-field diffusions on the circle, times e^{N(D±ε)}; application to noisy Kuramoto. One population, exponent only. No hit for communities or multi-species in a keyword scan |
+| Meylahn, arXiv:1812.05896v2 (a1fb62320181c884)                      | partial                | Abstract; self-consistency equations (2.26) and surrounding lines               | Two-community noisy Kuramoto; stationary states from four self-consistency equations. Direct ancestor of the seven-population system |
+| Achterhof–Meylahn, arXiv:2007.11303v1 (f5d3f33043f97462), 2007.11321 | abstract/metadata only | arXiv API metadata; search-result summary. Part I fetched, not opened           | General interaction strengths, classification of the phase diagram (per search summary, unverified)    |
+| Bertini–Giacomin–Poquet, arXiv:1209.4537v1 (4a1c0e611433ad50)       | abstract/metadata only | Abstract from the PDF                                                           | Mean-field plane rotators at finite N: Brownian motion of the synchronization centre on times of order N. Relevant to finite-n dynamics near a stationary state |
+| Gkogkas–Jüttner–Kuehn–Martens, arXiv:2203.16839v2 (0ee08d092b419d39) | abstract/metadata only | Abstract from the PDF                                                           | Mean-field limit for stochastic Kuramoto on heterogeneous graphs; threshold of incoherence. Covers block weights as a limit object; different question |
+| Ionita–Labavić–Zaks–Meyer-Ortmanns, arXiv:1306.2647v2 (99de11e462d2dd4e) | partial            | Abstract; first page of the introduction                                        | Numerical "order-by-disorder" in repulsively coupled rotators on hexagonal lattices; noise-driven migration between coexisting patterns. No effective-potential calculation seen in the part read |
+| Stasiak–McClarty–Gingras, arXiv:1108.6053v1 (c50120b4793810c2)      | partial                | Abstract; opening paragraph of "Computation of the free energy"                 | "free energy computed from harmonic fluctuations about the classical ground states" selects states. Same mechanism as the thermal tilt |
+| Villain–Bidaux–Carton–Conte (1980); Henley (1989)                   | secondary only         | Via the search-result summary of Rao–Knolle, arXiv:2506.08867 (itself abstract/metadata only) | Origin of order by disorder; Henley for vector spins. Not opened. Bibliographic details not verified  |
+| Hanai, Phys. Rev. X 14, 011029                                      | abstract/metadata only | Search-result snippet only; citation as given by the search result              | Noise lifts accidental degeneracy by an "emergent entropic force" in nonreciprocal systems (snippet)   |
+| Irvine–Gottwald, arXiv:2510.12342v3 (3ce9247ecb50799a)              | abstract/metadata only | Abstract from the PDF                                                           | Finite-size switching of chimeras in two populations; Kramers estimate from a reduced model            |
+| Liu–Uchida, arXiv:2610.29269v3 (ced706547084fe13)                   | partial                | First page                                                                      | Noisy nonlocal rings and chimeras. Peripheral                                                         |
+| Ishii–Kori, arXiv:2602.24039v1 (69da45735ccf1215)                   | abstract/metadata only | Abstract from the PDF                                                           | Escape in networks of bistable elements by one-dimensional reductions. Different model                |
+| DeVille, Nonlinearity (2012), DOI 10.1088/0951-7715/25/5/1473       | abstract/metadata only | Search result (title, DOI). Content only via a snippet of Tyloo et al.          | Transitions among synchronous solutions of the stochastic Kuramoto model. Should be opened before any Kuramoto priority sentence |
+| Gupta–Campa–Ruffo, arXiv:1403.2083                                  | abstract/metadata only | Search-result summary                                                           | Review; Kramers picture with barrier N times a free-energy barrier (per summary, unverified)          |
+| Giacomin–Merle 1307.4255; Avelin–Julin–Viitasaari 2206.13206; Tyloo–Delabays–Jacquod 1812.09497; Hindes–Schwartz 1805.09718; TSS; O'Keeffe 2610.21271v2, 2612.02130v1 | as in report §9 | Not re-read | As in report §9 |
+
+* Verdicts by claim (each is "located / not located", not a novelty claim)
+
+1. /Eyring–Kramers law for a Kuramoto or XY network./ Located for the ring (BMS). DeVille (2012) is
+   earlier on the exponential scale and was not opened. Not located: any dense-network case.
+2. /Well, saddles and barrier shrinking together; noise comparable to the barrier./ Located:
+   Berglund–Gentz and Hathcock–Sethna as precedents. Not located: the limit potential u²+v²−u²v², a
+   slow–fast version with a Schur-complement mobility, or the cosh form from a √τ splitting. One search
+   for multiscale Eyring–Kramers laws returned nothing relevant; the effective-dynamics literature
+   (reaction coordinates, conditional expectations) was not searched further.
+3. /Thermal destruction of a marginal state./ Located: the mechanism (order by disorder). Not located:
+   a temperature threshold with a power law in a geometric parameter for an oscillator network, or the
+   statement that it is independent of system size. Open gap: self-consistent harmonic approximation
+   for XY and Josephson networks; thermal depinning of current-carrying states.
+4. /Noisy mean-field Kuramoto with block structure./ Located: two communities (Meylahn;
+   Achterhof–Meylahn), graph limits (Gkogkas et al.). Not located: low-temperature analysis near a
+   degenerate cluster state.
+5. /Finite-n metastability./ Located: Banerjee; Bashiri–Menz; Bertini–Giacomin–Poquet. These do not
+   cover several populations with shrinking wells.
+
+* Search record (2026-12-18)
+
+Tool: the session's web search (US index), standard mode; each query returned about ten title rows
+plus a generated summary. Screen: title and snippet, discriminator "noise-driven escape, thermal
+selection or mean-field stationary states of phase-oscillator or XY systems, or Eyring–Kramers laws
+uniform in a parameter". Queries, verbatim:
+1. =Eyring-Kramers law Kuramoto model noise metastability transition time between synchronized states capacity=
+2. =XY model network phase slips Kramers escape rate thermal noise Josephson junction array twisted state saddle=
+3. =noisy Kuramoto model multiple populations block structure mean-field free energy von Mises self-consistency stochastic block model synchronization transition=
+4. ="order by disorder" thermal fluctuations select or destabilize degenerate state XY model entropic selection frustrated clusters phase oscillators=
+5. =Eyring-Kramers formula small parameter potential well and saddle merging joint limit noise and bifurcation parameter saddle-node avoided metastability sharp asymptotics=
+6. =noise-induced destabilization of twisted states Kuramoto ring finite temperature critical temperature stability of q-twisted state thermal=
+7. =two-community noisy Kuramoto model bifurcation analysis phase diagram Meylahn Achterhof=
+8. =Bertini Giacomin Poquet synchronization random long time dynamics mean-field plane rotators finite N fluctuations stationary manifold=
+9. =Hathcock Sethna reaction rates and the noisy saddle-node bifurcation renormalization group barrier crossing arbitrary barrier height=
+10. =metastability mean-field interacting diffusions Eyring-Kramers large N low temperature Bashiri Menz local mean-field Bovier capacity=
+11. =Kuramoto frustrated cluster state "order by disorder" OR "entropic" noise shifts stability identical oscillators unequal clusters thermal fluctuations effective potential=
+12. =Eyring-Kramers slow-fast diffusion effective mobility reaction coordinate stiff directions capacity Schur complement anisotropic friction coarse-graining transition rate=
+13. =Villain "order as an effect of disorder" Henley "ordering due to disorder" XY antiferromagnet spin-wave free energy T log frequencies thermal selection=
+14. =multiscale Eyring-Kramers formula slow-fast reversible diffusion averaging metastability effective dynamics conditional expectation transition rate error=
+15. =dense Kuramoto networks that do not synchronize stochastic noise escape time from non-synchronized stable state energy barrier 2026=
+16. =thermal fluctuations destroy metastable state entropic force linear in temperature spin-wave free energy gradient "fluctuation-induced" instability XY Josephson network current-carrying state critical temperature mean-field=
+17. =DeVille "Transitions amongst synchronous solutions in the stochastic Kuramoto model" Nonlinearity=
+18. =Eyring-Kramers "degenerate" quartic saddle scaling limit noise comparable to barrier universal function mean exit time two-dimensional potential x^2+y^2-x^2y^2=
+No query contained the repository author's name or project details.
+
+Metadata: arXiv API =id_list= queries for the arXiv identifiers above (all resolved; an author-title
+search for DeVille and one for Hanai returned no entry, which for that API is an empty feed, not an
+error, so those two are recorded from search results only).
+
+Forward citations of one seed, Berglund–Medvedev–Simpson, resolved by DOI 10.48550/arXiv.2412.15136
+(OpenAlex W4414516818, published DOI 10.1088/1361-6544/ae05aa):
+- OpenAlex =filter=cites:W4414516818=: 6 works listed (the work record says 7).
+- Semantic Scholar =paper/arXiv:2412.15136/citations=: 7 rows, 6 distinct titles.
+- Crossref =is-referenced-by-count=: 4.
+Screened by title, all rows of the two lists: twisted states on other graphs, minimum energy paths,
+opinion dynamics, one unrelated title. None concerns dense networks, degenerate states or thermal
+thresholds. The counts disagree, as expected for a 2025 paper. Empty versus error: each call returned
+a JSON body with a count field.
+
+* Coverage statement
+
+- NOT COVERED: MathSciNet (needs authentication). zbMATH Open (reachable, not queried). Google
+  Scholar (not attempted). Forward citations of Berglund–Gentz, TSS, O'Keeffe 2610.21271 and
+  Hathcock–Sethna. The condensed-matter literature on self-consistent harmonic approximations and on
+  thermal stability of current-carrying XY states. The effective-dynamics literature for slow–fast
+  reversible diffusions.
+- Could not access: none attempted behind a paywall or bot check. Published versions were not opened.
+- Fetched to =/tmp/claude-1000/s/071458952631/scratchpad/lit= and added to the shared cache under keys
+  arXiv:1812.05896, 2007.11303, 2610.08755, 1306.2647, 1902.07382, 1910.11828, 1209.4537, 2203.16839,
+  2610.29269, 2510.12342, 1108.6053, 2602.24039.
+
+* For a manuscript
+
+Cite: Berglund–Medvedev–Simpson, Berglund–Gentz, Hathcock–Sethna, Bashiri–Menz, Banerjee,
+Meylahn (and Achterhof–Meylahn after reading), one order-by-disorder source read at full text, and
+DeVille after reading. Before any "to our knowledge" sentence: open DeVille and the published BMS;
+search the self-consistent harmonic approximation literature; run zbMATH; write the ledger row first.

@@ -1,0 +1,219 @@
+Referee model: Claude Fable 5.2 (model ID claude-fable-5-2, as given by this session's system prompt; no run ID is visible to me), run as a fresh sub-agent on 2026-12-18.
+#+title: C1849 — Referee report on "How long noise takes to leave the split square"
+#+date: 2026-12-18
+
+Read in full: =notes/C1849/report.org=, =papers/kuramoto-split-square-barrier/main.tex=,
+=checks/model.py=, =checks/tilt.py=, =checks/split_n.py=. Not read: C1806 (the weak-noise section that
+Theorem 2 says it extends), =mc.py=, =backward2d.py=, =fixed_s.py=. This is a first cold read. I was told
+that the prefactor algebra, the constants 0.791 and 2.522 and the n=8 prediction had been confirmed
+separately, and did not repeat those beyond the hand checks listed below.
+
+* 1. Summary and contribution
+
+The report studies the reversible diffusion (1) of the seven weighted clusters of O'Keeffe's
+path-corrected split square, with noise variance 2ε/m_i on cluster i, and asks how long it takes to
+leave the split minimum φ. The barrier paper gives the scaled limit F=u²+v²+w²+2uvw+|R|²/2 with
+barrier D≍s⁶τ². The report adds three statements.
+
+- Proposition 1: the four saddle heights are D(1+sgn(x)χ+O(τ)), χ≍√τ explicit.
+- Theorem 2: at fixed κ=ε/D the exit time from a local tube, in units 1/√(g_x g_y), converges in law
+  and in mean to that of a two-dimensional diffusion in V=u²+v²−u²v² with mobility ratio R².
+- Theorem 3: for Dτ≪ε≪D the mean time is π/(4√(g_x g_y))·e^{D/ε}/cosh(χD/ε).
+
+It then gives scaling regimes above the barrier, a thermal tilt for real clusters, and a comparison
+with published simulations.
+
+* 2. Significance and scope
+
+The interest is the regime, not the method. The well, the four saddles and the barrier shrink
+together, two directions are soft and four stiff with a diverging ratio, and the result is a clean
+Eyring–Kramers law whose prefactor contains no stiff determinant and whose only memory of the stiff
+directions is a Schur-complement mobility and a √τ splitting of the passes. That is a worthwhile
+statement for readers of Berglund–Gentz and Berglund–Medvedev–Simpson.
+
+Scope limits the report should state more prominently:
+
+1. Everything proved concerns the seven-unit diffusion (1). Section 6 of the report itself shows
+   that (1) with ε=T/n describes n oscillators only when n s²√τ≪1, while link quantization (report,
+   mystery ledger) asks n²≫s^{-4}τ^{-3/2}. At t=0 these are n≪s^{-2.5} and n≫s^{-2.75}: disjoint for
+   unweighted graphs with generic rounding. So the theorems are about a weighted seven-node model or a
+   weighted block network of moderate size, not about O'Keeffe's graphs.
+2. The range of Theorem 3 is one power of τ wide (at t=0, s⁹≪ε≪s⁸).
+3. All three statements are local. Nothing is proved about reaching synchrony.
+
+* 3. Correctness, statement by statement
+
+** Model and reversibility — correct
+
+- Drift: −M⁻¹∇E has i-th entry Σ_j m_j P_ij sin(θ_j−θ_i), the Kuramoto mean-phase drift. Noise 2ε/m_i is
+  the variance of a mean of m_i n independent noises of strength T with ε=T/n. The TSS conversion
+  ε=T_osc/n², t_TSS=t/n is right.
+- Generator ε e^{E/ε}∇·(e^{−E/ε}M⁻¹∇): symmetric in L²(e^{−E/ε}dθ) on the torus. Σ_i ∂_iE=0, so the
+  mass-weighted mean phase is a free Brownian motion driven by the M-orthogonal part of the noise and
+  is independent of the difference coordinates. The quotient process is therefore autonomous, has
+  constant cometric G=(TᵀM_qT)⁻¹ with M_q=M−mmᵀ (no Itô correction), and is reversible for e^{−E/ε}dX.
+  I see no gap.
+- I recomputed the mass form by hand: 4a x²+4a(y−z)²+8a y²−16a²(z−2y)²+(a/2)|r|². Its inverse gives the
+  listed G_yy, G_yz, G_zz, G_rr, and its restriction to z=r=0 gives σ_x=1/4, σ_y=(6+ρ)/(4(2+3ρ)).
+
+** Schur complement mobility — correct, with one unwritten step
+
+S=G_ss−G_sfG_ff⁻¹G_fs=((G⁻¹)_ss)⁻¹ is the right slow mobility because the fast variables are
+constrained, not averaged, and the slow manifold is asymptotically parallel to the slow coordinate
+plane (slopes dz/dx≍√τ, dh/dξ≍s). Time scale and anisotropy check: D/(aL_x²)=a s²a_x, so the u-rate is
+g_x, the v-rate g_y, R²=g_y/g_x. Correct.
+
+The unwritten step: the fibre coordinate R is defined through r=h(ξ)+√D R/a, so the physical slow
+derivative is L⁻¹∂_u−(∂_xh)(a/√D)∂_R. The extra term is of relative size τ^{-1/2}∂_R f. It is harmless,
+because bounded forms give ‖∂_R f‖=O(s√τ), but the lower-semicontinuity step must say so.
+
+** Proposition 1 — correct; proof is an audit with two cancellations asserted, not shown
+
+- I checked the size bookkeeping line by line against the scales x,y≍s²√τ, z≍s²τ, D/a²≍s⁶τ². The
+  dangerous monomials are s³xy (would be O(s/τ), order one at t=0), s³xz and s²t·xz (O(√τ)), and z-free
+  cubics with coefficient O(τ) (O(√τ)). The paper's remainder allows the last two classes.
+- z-free cubics: the argument is right. At s=0 the minimized energy is exactly −2a²ρΣ sin d_k for every
+  t. At order s the breathing gain −½gᵀH⁻¹g is O(s²) because g vanishes identically at s=0; the rigid
+  part gives Σ_k c'_k d_k³/6 with equal block flows c'_k by first-order balance, hence a multiple of
+  xyz. So cubic corrections are O(τ)·xyz plus O(sτ)|ξ|³.
+- s³xy and s³xz: the proof says "the coefficients cancel between A and C" and gives e_s without the
+  computation. I did not redo this algebra. I did rerun =model.py=: at s=1e-5, t=0 the reduced Hessian
+  over 2a²s² has xy entry 1.33 s², xz entry −3.08 s², yz entry −1.30344 s = (e_s/2)s. At (1e-5,1e-5) the
+  yz entry is −0.228348 τ = (e_t+e_s)τ/4. So both cancellations and both constants e_t, e_s are confirmed
+  numerically by a route independent of the saddle search. The numerical evidence is strong; the written
+  proof is incomplete until the block-sum computation is displayed.
+- Perturbation step: the perturbation is −χvw; at (u,v,w)=(±1,±1,−uv) its value is χu, and the
+  second-order shift is O(χ²)=O(τ). Correct. χ=0.17315√s at t=0 recomputed by hand.
+
+Verdict: true. Repair: display the yz, xy, xz coefficients of the block sum.
+
+** Theorem 2 — limit correct; the stated starting law is wrong; point starts are not covered
+
+1. *Starting law (error in the statement).* On (−3,3)² the potential V is not bounded below by its
+   value at the well: V(3,3)=−63, and V<0 on a large part of the box beyond the passes. The Gibbs law
+   conditioned on the tube, and the limit density ∝e^{−V/κ} on the box, therefore sit at the four
+   corners of the box (weight e^{63/κ}) for every κ of interest. The theorem as stated is true but
+   describes the exit of a process that starts next to the exit. The parenthetical alternative (Gibbs
+   conditioned on a fixed open slow subset) is the statement wanted, with the subset inside
+   {V<1, |u|,|v|<1}. The proof covers it: P(T>t)=⟨1_U,P_t1⟩/μ(U)≤(μ(tube)/μ(U))^{1/2}e^{−λ_1t}, a finite
+   constant at fixed κ. The numerical tables start at the origin, which is neither.
+2. *Start at φ (gap).* An L² initial density is essential to the resolvent argument. A point start
+   needs something else. Parabolic smoothing is not uniform, since the fast coefficients diverge.
+   Repair: prove the averaging limit pathwise. Remove the singular cross term with y'=y−(G_yz/G_zz)z,
+   show tightness of (u,v') in C[0,T] from any start with bounded scaled fast coordinates, identify the
+   limit by the martingale problem (the fast variables are uniformly convex and enter the slow drift
+   linearly through 2vw, 2uw), then use continuity of the exit time for the nondegenerate limit in a
+   box and the Markov property for a uniform exponential tail. This gives law and mean from φ.
+3. *Law from L² starts (sketch is sound).* What is used is Mosco convergence on varying spaces with a
+   limit form defined only on functions of (u,v). Needed and missing in the text: (a) the limit of
+   bounded-form sequences lies in H¹_0 of the slow box, which follows from the fast Poincaré inequality
+   and Cov(f,∂_uF)≤(Var f·Var ∂_uF)^{1/2}; (b) the remark above on ∂_R; (c) the recovery sequence: the
+   corrector −(z/L)(G_yz/G_zz)∂_yf is not small on the tube, where |z|/L reaches δ/√τ. It is small in the
+   weighted norm because of the Gaussian tail in w, and f itself needs a fast cut-off to meet the
+   Dirichlet condition on the fast walls, at cost e^{−c/(κτ²)}. The report mentions the wall cost only in
+   Theorem 3.
+4. *Uniformity of the scaled energy on the tube (checked, holds).* With |x|,|y|≲s²√τ, |z|≤δs² each
+   term of the paper's remainder divided by D/a² is either O(√τ)(1+|w|) or at most (τ+δτ+δ²s²)w². Second
+   z-derivatives of all non-quadratic terms are O(δs³), against 2a²s²C_0. Jointly in (z,r) the Hessian
+   has Schur complement 2a²s²C_0(1+o(1)) by the definition of C_0. So uniform fast convexity holds for
+   small δ. One detail: the fast section {|z|<δs², |r−h(ξ)|<δ} is convex only up to the nonlinearity of h
+   in z. Either define the tube with |r|<δ or note that the Poincaré constant is stable under the shear.
+5. *Mean (correct at fixed κ).* The compactness argument for liminf λ_1 is right once 3(a) is in place:
+   fast Poincaré plus Rellich on the box gives strong L² convergence of normalized minimizers.
+
+Verdict: the convergence statement is right for L² starts in the well; restate the starting law; the
+start at φ is unproved and has a clear repair.
+
+** Theorem 3 — formula and range correct; three gaps, all repairable
+
+1. *Linear variation near a pass (argument wrong as written, conclusion right).* The report says the
+   variation of the √τ term over a κ^{1/2}-ball contributes O(√τ/√κ). Integrating out w'=w+uv turns
+   −χvw into χuv²−χ²v²/4, so the slow potential is V_χ=V+χuv²+O(τ). Over the ball of radius
+   (κ log 1/κ)^{1/2} used for the test function its linear variation divided by κ is
+   (τ log(1/κ)/κ)^{1/2}, which need not tend to zero in the stated range (take τ=κ/log log(1/κ)).
+   Repair: centre the test function, the segments and the Laplace expansions at the exact saddles of
+   V_χ. These are uniformly nondegenerate, lie within O(χ)≪√κ of (±1,±1), and have heights
+   1±χ+O(χ²). The linear terms are then absent and the remainder is O(χ²/κ)+O(τ/κ)→0. The cross term
+   −χvw' shifts the fast Gaussian by O(χ) and changes its integral by e^{O(χ²/κ)}. So Dτ≪ε is the
+   right lower limit and the errors do vanish on the whole range: they are O(√(τ/κ)) from the
+   corrector (w≈∓1 at a pass, second derivatives of the profile cost κ^{-1/2}), O(τ/κ), O(√τ) from the
+   tilt of the slow manifold in the lower bound, and the usual O(√κ log^{3/2}(1/κ)).
+2. *Starting law.* The identity gives E_ν T_B for the last-exit law ν on ∂A, and A is a large set
+   (V<1/2). ν is carried by the part of ∂A facing the passes. The Answer section states "E[T_esc]~"
+   with no qualifier. To start from φ, or from any law with density g in L²(μ_A) of norm e^{o(1/κ)},
+   one needs either a Harnack-type comparison, whose constants are not uniform here, or a spectral
+   argument: E_gT_B=⟨g,L_D⁻¹1⟩, split 1 along the principal Dirichlet eigenfunction; the remainder is at
+   most ‖g‖‖1‖/λ_2 and λ_2≳√(g_xg_y) by the compactness argument of Theorem 2 together with convexity
+   of the scaled well. Then E_gT_B=(1+o(1))/λ_1=(1+o(1))E_νT_B. This is not in the report.
+3. *Numerator.* Fine and simpler than written: h=1 on A, and μ(A)=(1+o(1))μ(B^c)=(1+o(1))πκ c_fast, since
+   {V≤1/2} has only the central and the outer components (for |u|>1>|v| one has V>1).
+4. *Lower bound.* The Cauchy–Schwarz step ∇hᵀG∇h≥(q·∇h)²/(qᵀG⁻¹q) with (G⁻¹)_ss=S⁻¹ is right, and
+   the segments do end in A and B. With the recentring of item 1 it matches the upper bound.
+5. *Constant.* Hessians 2I at the well and off-diagonal ∓4 at a pass, unstable rate 4√(g_xg_y),
+   ratio 1/2, four passes: total rate (4/π)√(g_xg_y)e^{−1/κ}cosh(χ/κ). Rechecked.
+
+Suggestion that removes item 1 and the lower restriction at once: state the theorem with the exact
+heights Δ_i(s,t) of the four saddles, E T=(1+o(1))π/√(g_xg_y)·(Σ_i e^{−Δ_i/ε})⁻¹ for ε≪D, and deduce
+the cosh form from Proposition 1 when Dτ≪ε. The report expects this ("not written out"). The one new
+point is the corrector error (τ log(1/κ))^{1/2} for κ<e^{−1/τ}; use the sheared lift
+ψ(u, v−(G_yz/G_zz)(z−z_0)/L_y), whose gradient has the optimal fast part exactly.
+
+Verdict: the law is right on the stated range. "Proved" should read "proved for E_ν, sketch level".
+
+** Local exit versus synchrony — the report's labelling is accurate
+
+Proved (modulo the above): exit from the tube, or arrival in the outer region V≤1/2 beyond a pass.
+Conjectural: time to synchrony. Missing: (i) the ω-limit sets of the unstable manifolds of the four
+saddles; the paper builds one descending path per pass, which is not the gradient flow; (ii) no other
+local minimum of the seven-cluster energy below E(φ) on the way; (iii) a return bound from |ξ|≍s² to
+the well. Item (i) is a deterministic statement that validated numerics at fixed (s,t) could settle,
+and in the rescaled cubic regime it reduces to the flow ẋ∝−∂(xyz).
+
+* 4. Exposition and organization
+
+- The Answer section should carry the starting law and the model (seven units) in items 1–3.
+- Theorem 2's proof depends on C1806, which a reader of this note cannot see. It needs to be
+  self-contained.
+- "Proved" is used for sketches. The capacity argument is standard in outline, but each uniformity
+  (C² remainder on growing sets, corrector on an unbounded fibre, fast Poincaré on the sheared section)
+  is a place where anisotropic problems fail, so they should be written.
+- Section 6 says "destroys the split minimum". That is the accurate phrase: in V−hu the point (h/2,0)
+  remains critical for h>2 and becomes a saddle. Any wording such as "no critical point" would be
+  false. See =threshold.org=.
+
+* 5. Major comments
+
+1. Restate Theorem 2 for a start in the well; add the pathwise averaging proof for the start at φ.
+2. Theorem 3: recentre at the exact saddles (or state it with exact heights); add the starting-law
+   step; mark as E_ν until then.
+3. Display the block-sum computation behind e_s and the vanishing of the s³ xy and xz coefficients.
+4. State in the Answer that the n-oscillator reading with ε=T/n requires n s²√τ≪1, and that for
+   unweighted graphs this conflicts with link quantization.
+
+* 6. Minor comments
+
+1. Proposition 1, last cubic bullet: the remainder is O(sτ|ξ|³), not O(s²|ξ|³); either gives O(τ).
+2. Section 3 uses R both for the breathing fibre and for the mobility ratio.
+3. Theorem 3, step 2: "always multiplied by √τ, and τ≪κ" should name the actual quantity,
+   √τ·|w|·κ^{-1/2} with |w|≈1 at a pass.
+4. The mirror "interchange A,C and reverse half signs" maps φ to itself under θ→π−θ and acts as
+   (x,y,z)→(x,−y,−z). The path support is not invariant under it, which is why the y>0 and y<0 saddle
+   heights differ at relative O(τ) (1.001828 against 1.001809 at s=1e-4). Worth one sentence.
+5. The table "Exact seven-cluster diffusion against the theory" uses the box start of the backward
+   solver; say which start the Monte Carlo used.
+6. Section 5's regime table is scaling plus numerics and is labelled so. Keep it out of any theorem list.
+
+* 7. Checks I ran or did by hand
+
+- =model.py= rerun (110 digits): constants of Table 1 reproduced; mixed Hessian entries as quoted above.
+- Hand: mass form, G, S; time scale and R; χ at t=0; critical points and heights of V−hu;
+  T_c constant 48.43; the Gaussian tilt −T a(1−q)x from c_A, c_B, c_C, c_W.
+- Not checked: Monte Carlo, backward solver, Section 5 constants, the C1806 argument.
+
+* 8. Recommendation
+
+Major revision, favourable. No statement is false except the starting law of Theorem 2, and no
+constant changes. Proposition 1 is right. Theorem 2 is right for the restated start. Theorem 3 is
+right on its range for E_ν. The proofs are detailed sketches whose gaps all have identified repairs.
+After those repairs, and with the thermal threshold in the form proved in =threshold.org=, the
+material supports a separate short paper.

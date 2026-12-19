@@ -25,7 +25,20 @@ carries noise of strength T (coupling normalized by 1/n) then ε=T/n.
 6. *TSS's ε is a radius of initial displacement.* Noise gives their square the time
    1.99 (nT_osc)^{-1/3}, with T_osc the noise per oscillator in their equation (2). Confirmed on their n=8 graph.
 
-The proofs here have had no independent review.
+*Status after review.* See [[file:referee.org][the referee report]] (claude-fable-5-2): major revision, no
+constant changes. The text below is the original and these corrections override it.
+- Theorem 2: the stated starting law is wrong. The Gibbs law conditioned on the
+  whole tube concentrates at the box corners, since V(3,3) = −63. Condition on the
+  well instead. A start at the minimum itself still needs an averaging argument.
+- Theorem 3: formula and range stand, for the last-exit law only and at sketch
+  level. The claimed error O(√τ/√κ) is wrong. Recentre at the exact saddles.
+- Proposition 1: true, but the block sums behind e_s must be displayed.
+- Item 5 is now a theorem for the seven-population mean-field free energy, with n
+  infinite first: [[file:threshold.org][threshold.org]]. Above T_c there is no local minimum, but a saddle
+  remains. At s = 0.1 the exact threshold is 1.22 times the leading formula. Its
+  proof has had no independent review beyond a check of the limiting algebra.
+- The theorems concern weighted models, not O'Keeffe's unweighted graphs.
+- Literature: [[file:literature.org][literature.org]].
 
 * 1. Model
 

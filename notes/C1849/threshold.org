@@ -1,0 +1,239 @@
+#+title: C1849 — The thermal threshold of the split state in the weighted block network
+#+date: 2026-12-18
+
+Author of this note: Claude Fable 5.2 (claude-fable-5-2), sub-agent, same session as =referee.org=.
+Notation as in =report.org= and kuramoto-split-square-barrier. No independent review.
+
+* Verdict
+
+1. *Sign and constant of the Gaussian tilt: confirmed.* ΔE=−T a(1−q)x, and
+   T_c⁰=2a s⁴a_x√a_y/((1−q)√K)=48.426 s^{5.5} at t=0. Rederived by hand and from the exact
+   self-consistency equations (ratio of the exact x-gradient to −T a(1−q): 0.99852 at s=1e-3,
+   0.999985 at s=1e-5).
+2. *Exponent and constant: proved as the leading term, in the mean-field limit.* Theorem A below:
+   take n→∞ at fixed (s,t,T), then s+t→0 with θ=T/T_c⁰ fixed. For θ<1 the mean-field free energy has
+   a nondegenerate local minimum near the split state; for θ>1 it has none in any fixed scaled
+   neighbourhood. So T_c/T_c⁰→1.
+3. *"Destroyed" must mean "no local minimum". "No critical point" is false.* For θ>1 a critical point
+   stays at (u,v)≈(θ,0). It has index one. In the scaled limit the minimum meets the two passes with
+   x>0 at (1,0) in a subcritical pitchfork. At finite (s,t) the v-symmetry is broken at relative O(τ)
+   and the pitchfork is a fold of the minimum with one pass, while the other pass continues into
+   the surviving saddle.
+4. *Next order in T does not matter.* The terms beyond Gaussian order are smaller by a factor
+   O(T)=O(s⁴τ^{3/2}). The corrections that do matter are geometric:
+   θ_c=1+χ/2−(3/4)|μ|^{2/3}+O(τ), with χ≍√τ from Proposition 1 and μ≍τ the scaled coefficient of uv.
+   Derived and confirmed numerically, not proved.
+5. *"Whatever the number of oscillators" is right at n=∞ and needs a rider at finite n.* T_c is
+   independent of n, but the state is metastable only if in addition
+   n a(1−q)L_x(1−θ)²/(2θ)≫1, that is 0.0521 n s^{5/2}(1−θ)²/θ≫1 at t=0. The joint limit is not proved.
+
+* 1. Setting
+
+n oscillators in seven populations of sizes m_c n. Every oscillator of population c couples to every
+oscillator of c' with weight P_cc' (P_cc=1; the P of the path-corrected family), so there is no link
+quantization:
+: dθ_j = n⁻¹ Σ_k P_{c(j)c(k)} sin(θ_k−θ_j) dt + √(2T) dB_j.
+This is the gradient diffusion of H_n=−(2n)⁻¹Σ_{j,k}P cos(θ_j−θ_k) at temperature T. As n→∞ at fixed T
+the seven empirical laws follow the seven-population McKean–Vlasov equation, which is the Wasserstein
+gradient flow of
+: 𝓕_T[ρ] = −½ Σ_{c,c'} m_c m_c' P_cc' Re(z_c z̄_c') + T Σ_c m_c ∫ρ_c log ρ_c,   z_c=∫e^{iθ}ρ_c.
+(These two sentences are the standard mean-field picture. I use them only to interpret the theorem.
+I did not check a reference for the multi-population case.)
+
+*Lemma 1 (reduction).* Put Λ*(r)=sup_k(kr−log I_0(k)), A=I_1/I_0, and
+: Φ(z) = −½ Σ m_c m_c' P_cc' Re(z_c z̄_c') + T Σ m_c Λ*(|z_c|).
+(a) 𝓕_T[ρ]≥Φ(z(ρ))−T log 2π, with equality exactly for von Mises laws. (b) Critical points of 𝓕_T
+are the von Mises laws ρ_c∝exp(Re(h̄_c e^{iθ})/T), h_c=Σ_c' m_c' P_cc' z_c', with
+: z_c = A(|h_c|/T) h_c/|h_c|,                                             (SC)
+and z↦ρ is a bijection from critical points of Φ to critical points of 𝓕_T. (c) ρ is a local minimum
+of 𝓕_T (weak topology) if and only if z(ρ) is a local minimum of Φ.
+
+Proof. (a) is entropy minimization at fixed first Fourier coefficient. (b): the first variation of
+𝓕_T gives the exponential form and then (SC); ∂Φ/∂z̄_c=0 says z_c∥h_c and Λ*'(|z_c|)=|h_c|/T, which is
+(SC). (c): if Φ(z')<Φ(z) for z' near z, the von Mises law with moment z' is near ρ and has lower 𝓕_T; the
+converse is (a). ∎
+
+Write z_c=r_c e^{iψ_c}. (SC) is seven amplitude equations r_c=A(k_c),
+k_c=T⁻¹Σ_c' m_c'P_cc' r_c' cos(ψ_c'−ψ_c), and seven phase equations Σ_c' m_c'P_cc' r_c' sin(ψ_c'−ψ_c)=0,
+one of which is redundant by rotation.
+
+* 2. The theorem
+
+Scaled coordinates (u,v,w,R) of the mean phases ψ are those of the paper: ψ=φ+displacement,
+x=L_x u, y=L_y v, z=L_z w, r=h(ξ)+√D R/a. 𝒩(C) is the set of states with all r_c≥1/2 and
+|u|,|v|,|w|,|R|≤C. Put θ=T/T_c⁰ with
+: T_c⁰ = 2D/(a(1−q)L_x) = 2a s⁴ a_x √a_y / ((1−q)√K).
+(Constants at q_* as in the paper. Using the actual q=q_*−t in a(1−q) changes T_c⁰ by a factor 1+O(t).)
+
+*Theorem A.* Fix Θ>1, δ∈(0,1) and C>2+Θ. There is τ_0>0 such that for all s>0, t≥0 with s+t<τ_0:
+
+1. For every θ∈[0,Θ], every critical point of 𝓕_T in 𝒩(C) lies in 𝒩(C/2).
+2. For θ∈[0,1−δ] there are exactly five critical points in 𝒩(C) modulo rotation. One is a
+   nondegenerate local minimum, at (u,v)=(θ,0)+o(1). Four have index one, at (1,±√(1−θ))+o(1) and
+   (−1,±√(1+θ))+o(1), with free energy above the minimum D((1−θ)²+o(1)) and D((1+θ)²+o(1)).
+3. For θ∈[1+δ,Θ] there are exactly three, at (θ,0)+o(1) and (−1,±√(1+θ))+o(1), all of index one.
+   There is no local minimum of 𝓕_T in 𝒩(C).
+4. Consequently the branch of local minima issuing from the split state at T=0 ceases to be a
+   nondegenerate minimum at some T_c(s,t)∈[(1−δ)T_c⁰,(1+δ)T_c⁰]. Thus T_c/T_c⁰→1, and at t=0
+   T_c=48.426 s^{11/2}(1+o(1)).
+
+All o(1) are uniform in θ on the stated intervals as s+t→0. w=−uv+o(1), R=o(1) at each point.
+
+Order of limits: n=∞ first (the theorem is about 𝓕_T), then s+t→0 at fixed θ. No statement is made
+for finite n. "Near the split state" means a scaled neighbourhood of radius C·s²√τ in x,y. Minima
+farther away, at |ξ|≫s²√τ, are not excluded by this theorem.
+
+** Proof
+
+*Step 1. Amplitudes.* Let c_c(ψ)=Σ_c' m_c'P_cc' cos(ψ_c'−ψ_c), the restoring coefficient. Near φ,
+c_c≥c_0>0 (c_A=2a+O(s), c_W=aρ+O(s)). On [1/2,1]⁷ the map r↦A(C(ψ)r/T), C_cc'=m_c'P_cc' cos(ψ_c'−ψ_c), has
+Lipschitz constant O(T), because A'(k)=O(k⁻²) and k≥c_0/(4T). So for T<T_0 there is exactly one
+solution r(ψ,T) of the amplitude equations with all r_c≥1/2, smooth in ψ. Every critical point in
+𝒩(C) lies on this branch, and is a critical point of Φ_T(ψ)=Φ(r(ψ,T),ψ). At such a point
+Φ_rr=−W̃+T diag(m_c/A'(k_c))≥(2c_0²m_c/T)(1+o(1)) is positive definite, so the index of Φ equals that of Φ_T.
+
+*Step 2. Low-temperature form.* A(1/ε) and e^{−k}√(2πk)I_0(k) at k=1/ε extend to smooth functions of ε
+on [0,ε_0] (Watson's lemma applied to π⁻¹∫e^{k cos θ}cos(νθ)dθ; the expansions may be differentiated),
+with A=1−ε/2+O(ε²). Insert in the critical-value identity Φ=½rᵀW̃r−TΣm_c log I_0(k_c),
+W̃_cc'=m_c m_c'P_cc' cos(ψ_c−ψ_c'), and use Σ_c m_c T k_c=1ᵀW̃r:
+: Φ_T(ψ) = E(ψ) + (T/2) Σ_c m_c log c_c(ψ) + Tγ(T) + T² G_2(ψ,T),              (LT)
+where E(ψ)=−½1ᵀW̃1 is the paper's energy up to a constant, γ does not depend on ψ, and G_2 is bounded
+in C³ on {c_c≥c_0}, uniformly in T∈(0,T_0]. Indeed ½rᵀW̃r−1ᵀW̃r=E+½(1−r)ᵀW̃(1−r) and 1−r=O(T).
+
+*Step 3. The tilt.* Let f_1=½Σ_c m_c log c_c over the seven populations. At s=0 and the square,
+to first order in the displacement (d as in the paper, halves at η∓r/2):
+: c_{A∓} = 2a + aρ(d_0+d_3) ± a(1−q) r_B/2,      c_{C∓} = 2a + aρ(d_1+d_2) ∓ a(1−q) r_B/2,
+: c_{B∓} = 2a + aρ(d_0+d_1) ∓ a(1−q)(r_A−r_C)/2,  c_W = aρ + 2a(d_2+d_3).
+The breathing terms cancel between the halves, which have equal m_c/c_c. With Σd_k=0 and d_0+d_1=2x,
+: Σ_c m_c δc_c/c_c = aρ(d_0+d_1) + 2a(d_2+d_3) = −2a(1−q)x,   so   ∇f_1 = −a(1−q) x̂ at s=0, for every t.
+Since f_1 is analytic in the phases and weights, ∇f_1(φ)=−a(1−q)x̂+O(s) at the split state.
+Sign: the weaker restoring coefficient of W (aρ<2a) lets it spread more, so its mean phasor is
+shorter than B's and A is pulled towards B: x increases.
+
+*Step 4. Scaling.* Divide (LT), minus its value at φ, by D and write it in (u,v,w,R).
+- E gives F_τ→F=u²+v²+w²+2uvw+|R|²/2 in C² on compact sets (paper, Section 3).
+- T f_1: the linear part is T(−a(1−q)+O(s))L_x u/D=−2θu(1+O(s)), plus
+  T·O(s)·(L_y+L_z+s L_x+√D/a)/D=O(θs) from the other components. The remainder is
+  T·O(|δψ|²)/D=O(θ T_c⁰L_x²/D)=O(θ s²√τ), with the same bound for two scaled derivatives.
+- T²G_2: O(T²L_x/D)=O(θT), also in C².
+Hence the scaled increment of Φ_T converges in C² on compact sets to
+: F_h = F − h u,   h=2θ,
+uniformly for θ∈[0,Θ].
+
+*Step 5. Critical points of F_h.* They have R=0, w=−uv, and (u,v) critical for V_h=u²+v²−u²v²−hu:
+either v=0, u=h/2, with Hessian diag(2, 2−h²/2); or u=1, v²=1−h/2 (only for h≤2), Hessian
+determinant −16(1−h/2); or u=−1, v²=1+h/2, determinant −16(1+h/2). Values: V_h(h/2,0)=−h²/4,
+V_h(1,·)=1−h, V_h(−1,·)=1+h, so the passes lie (1∓h/2)² above the minimum. For h≠2 all are
+nondegenerate. All lie in |u|,|v|≤1+Θ, |w|≤(1+Θ)², so in the interior of the C/2-box once C is
+chosen accordingly (enlarge C if needed; the statement is monotone in C).
+
+*Step 6. Conclusion.* ∇F_h is bounded away from zero on the closed shell between the C/2-box and the
+C-box, uniformly in h∈[0,2Θ]; C¹ convergence gives item 1. For h∈[0,2−2δ] or [2+2δ,2Θ] the critical
+points of F_h are uniformly nondegenerate, so by the implicit function theorem each has exactly one
+critical point of the scaled Φ_T nearby, with the same index, and there are no others in the box.
+Lemma 1 and Step 1 transfer this to 𝓕_T: items 2 and 3. For item 4, the T=0 minimum is nondegenerate
+(the paper) and continues smoothly in T while it stays nondegenerate; by item 1 it cannot leave
+𝒩(C), by item 2 it is the minimum near (θ,0) for θ≤1−δ, and by item 3 it is not a minimum at
+θ=1+δ. ∎
+
+Dependencies: the C² convergence of the scaled energy from the barrier paper; classical Bessel
+asymptotics; nothing from Theorems 2 and 3 of =report.org=.
+
+* 3. What happens at the threshold, and the corrections (derived, numerical; not proved)
+
+Keep the first corrections to F_h. Proposition 1 of the report adds −χvw, which after eliminating
+w is χuv². The O(s⁴) coefficient of xy in the reduced Hessian (2.65 a²s⁴ xy at t=0, from =model.py=)
+adds μ_1 uv with μ_1=0.0915 s at t=0. Eliminating u near (1,0) gives the normal form
+: W(v) = const + λ v² − v⁴ + μ v,   λ = 1−θ²+χθ+O(τ),   μ = μ_1θ+O(τ).
+- μ=0: a subcritical pitchfork at θ=1+χ/2. The minimum (θ,0) and the two passes (1,±√(1−θ)) merge and
+  leave one saddle.
+- μ≠0: the minimum and one pass meet in a fold at λ=(3/2)|μ|^{2/3}, at v=−sgn(μ)(λ/6)^{1/2}. The
+  other pass continues smoothly into the saddle near (θ,0).
+: θ_c = 1 + χ/2 − (3/4)|μ|^{2/3} + O(τ).
+For s≪t the imperfection is O(s²/τ) and the pitchfork is nearly perfect.
+
+Above the threshold the saddle near (θ,0) is unstable along v with scaled curvature 2−2θ²+2χθ.
+In the mean-field dynamics the departure rate is therefore about 2g_y(θ²−1), and it vanishes at the
+threshold. A mean-field path that starts at φ first relaxes to this saddle. It leaves only through
+the O(τ) asymmetry or finite-n noise.
+
+* 4. Numerical verification
+
+=checks/threshold_mf.py= solves (SC) for the exact path-corrected weights at 110 digits (50 for
+s=0.1). It evaluates A and log I_0 to working precision, eliminates the amplitudes by the contraction
+of Step 1 and runs Newton on the phases with the exact reduced Hessian. Nothing is expanded in T.
+Not interval arithmetic.
+
+- =verify=: at the converged points the raw complex residual max_c|z_c−A(|h_c|/T)h_c/|h_c|| is below
+  1e-108, with =mpmath.besseli= in place of the script's own series. 1−r_c agrees with T/(2c_c) to four digits.
+- =grad=: exact Hessian against central differences agrees to 1e-42 or better. Scaled gradient of Φ_T at φ
+  for T=T_c⁰, s=1e-5: (−2.0000, 2e-19, 3e-32, 1e-12, −4e-13, 1e-12). So the tilt is along x only.
+- =table 1e-3 0=: below threshold, all found by Newton from the limit positions.
+  |    θ | min u    | min v   | slow λ_min (limit 2−2θ²) | x>0 passes over D  | (1−θ)² | x<0 passes over D  | (1+θ)² |
+  |------+----------+---------+--------------------------+--------------------+--------+--------------------+--------|
+  |    0 | 0        | 0       | 1.9971                   | 1.00648, 1.00627   | 1      | 0.99526, 0.99541   | 1      |
+  | 0.25 | 0.24999  | −1.3e-5 | 1.877                    | 0.56767, 0.56748   | 0.5625 | 1.55612, 1.55629   | 1.5625 |
+  |  0.5 | 0.499976 | −3.3e-5 | 1.5058                   | 0.25366, 0.25351   | 0.25   | 2.24178, 2.24197   | 2.25   |
+  | 0.75 | 0.749958 | −8.6e-5 | 0.88542                  | 0.064449, 0.064343 | 0.0625 | 3.05226, 3.05246   | 3.0625 |
+  |  0.9 | 0.899946 | −2.4e-4 | 0.39355                  | 0.010825, 0.010757 | 0.01   | 3.59845, 3.59866   | 3.61   |
+  The minimum has index 0 and each pass index 1.
+  Above threshold (θ=1.3 and 2): Newton from (θ,0), (1,±0.3) and (0,0) all reach one point,
+  (1.29991, 1.0e-4) resp. (1.99981, 4e-5), of index one; the two x<0 passes persist with index one.
+  No index-zero point was found. This agrees with items 2 and 3 of Theorem A.
+- =thresh=: bisection on θ for "Newton continued from the last minimum converges to an index-zero
+  point" (30 halvings).
+  | s    | t    | θ_c=T_c/T_c⁰ | 1+χ/2      | (θ_c−1−χ/2)/τ^{2/3} | T_c/s^{5.5} | v at last minimum |
+  |------+------+--------------+------------+---------------------+-------------+-------------------|
+  | 1e-1 | 0    | 1.2201867    | 1.0273773  | 0.895               | 59.0887     | −0.157            |
+  | 3e-2 | 0    | 1.0501469    | 1.0149952  | 0.364               | 50.8543     | −0.087            |
+  | 1e-2 | 0    | 1.0145495    | 1.0086575  | 0.127               | 49.1305     | −0.056            |
+  | 1e-3 | 0    | 1.0022893    | 1.0027377  | −0.045              | 48.5368     | −0.0236           |
+  | 1e-4 | 0    | 1.0006442    | 1.0008657  | −0.103              | 48.4571     | −0.0106           |
+  | 1e-5 | 0    | 1.0002139    | 1.0002738  | −0.129              | 48.4363     | −0.0049           |
+  | 1e-6 | 0    | 1.0000724    | 1.0000866  | −0.141              | 48.4294     | −0.0023           |
+  | 1e-8 | 0    | 1.00000796   | 1.00000866 | −0.150              | 48.42630    | −0.00048          |
+  | 1e-5 | 1e-5 | 1.0000041    | 1.0000747  | −0.096              |             | −0.0042           |
+  | 1e-4 | 1e-3 | 0.9950587    | 0.9982588  | −0.300              |             | −0.0056           |
+  | 1e-6 | 1e-3 | 0.9945195    | 0.9977938  | −0.327              |             | −0.00027          |
+  Reading: T_c/s^{5.5}→48.4259 at t=0. The fifth column tends to −0.15, against the predicted
+  −(3/4)μ_1^{2/3}=−0.152 from Section 3. The nonzero v at the last minimum shows the fold. In the rows
+  with t=1e-3 most of the deficit is the factor (1−q_*)/(1−q)=1−2.86t from evaluating the tilt at q_*
+  (exact x-gradient over −T a(1−q_*): 1.00285 at s=1e-4, t=1e-3).
+  At s=0.1, where the report's n=6120 simulation ran, the mean-field threshold is 1.22 T_c⁰=1.87e-4. The
+  simulation kept the state at 0.15 and 0.30 T_c⁰ and lost it at 1.5 and 3 T_c⁰, which is consistent
+  and does not test the factor 1.22.
+
+Replay, from =notes/C1849/checks/=:
+: taskset -c 4-14 uv run --no-project --with mpmath python threshold_mf.py {grad|table|verify|thresh} S T [digits]
+=thresh= takes about 40 s per case at 110 digits for s≤1e-2; =thresh 1e-1 0 50= takes 140 s; =table= 70 s.
+SHA-256 of =threshold_mf.py=: fbc1797b55b98257732e05a848b1877e883d58a23de240e48a2ef7f972f54926.
+Ergodis was not used: no =ergodis= binary is on PATH, and the task needs 110-digit Bessel ratios with
+Newton continuation, as an uncertified floating-point check.
+
+* 5. Order of limits and what is not proved
+
+1. *Proved:* n=∞, then τ→0 at fixed θ≠1 (Theorem A).
+2. *Thermal expansion:* controlled. The Bessel expansion is in T/c_c with c_c≥0.2, and T≍s⁴τ^{3/2}.
+   The first neglected thermal term changes the tilt by a relative O(T).
+3. *Finite n.* The slow collective coordinates then see noise ε=T/n in the tilted potential D·V_h. The
+   Arrhenius exponent of the report's (5) is
+   : nD(1−θ)²/T = n a(1−q)L_x (1−θ)²/(2θ) = 0.0521 n s^{5/2}(1−θ)²/θ at t=0.
+   Three regimes follow, none proved: n s²√τ→0 (tilt invisible, the seven-unit law with ε=T/n);
+   n s²√τ≍1 (two-dimensional diffusion in V−hu with κ and h both of order one); n s²√τ→∞ (mean-field
+   threshold sharp, Kramers below it with the exponent above). A proof needs either propagation of
+   chaos uniform over times 1/(s²τ) or a capacity estimate for the n-particle Gibbs measure. There is
+   also a relative O(1/n) change of the tilt, from m_c n−1 internal modes in place of m_c n.
+4. *Unweighted graphs.* Not covered. Link rounding of size 1/n² in the densities must be ≪s⁴τ^{3/2},
+   and random-like rounding adds quenched disorder inside clusters, which this argument does not see.
+5. *Region.* Scaled neighbourhood only (see the remark after Theorem A).
+
+* 6. Mystery ledger for this part
+
+- Settled: the transition is a pitchfork in the limit, not a fold, and why (v→−v, w→−w symmetry of F
+  and of the χ term; broken at O(τ) because the correction path A₋B₋C₋WC₊B₊A₊ is not invariant under
+  the mirror A↔C, θ→π−θ).
+- Settled: why the tilt has no y, z or breathing component at s=0 (cancellation between halves; only
+  d_0+d_1=2x survives).
+- Open: the exact y-gradient at φ is far smaller than the O(s) bound used (scaled 2e-11 at s=1e-3,
+  2e-19 at s=1e-5, that is 17.3 s⁴). Unexplained; not needed.
+- Open: a mirror-symmetric correction support would make the pitchfork exact. Not examined.
