@@ -6,27 +6,23 @@
 
 Follows `2026-12-18-information-geometry-dynamics.md`, which covers the mathematics cards.
 
-## State, night of 2026-12-18
+## State, 2026-12-19
 
-- Site at the commit "Site: Reader for icosahedral-cubic-pencil" equals `math-papers-summary` ecb048d. 22 Readers.
-- Closed: C1859, C1860, C1863, C1871 to C1875. Papers page by field with home and guest fields, Series, keyword search.
-  All lists come from `notes/C1799/preview/records.py` and are checked by `check_lists.py`.
-- C1870 (Readers): papers I, IV, V, VI done. A Sonnet worker is on `clebsch-passages` (scratch under
-  `/tmp/persistent/tavis`). `clebsch-factorization` is last. Also open: coda notation exists for papers I, IV, V, VI.
-  The card holds the rules from each review: manuscript text only in the pane, no equation edits, diagrams stay diagrams,
-  typeset symbol notes.
-- C1876: drafts of short verification appendices with one manifest hash, in `notes/C1876/drafts/`. They wait for
-  Tavis's approval of wording and length.
+- All six Clebsch papers have Readers. C1870 is closed. 24 Readers pass in one browser run. The site equals
+  `math-papers-summary` d22c438. `notes/C1804/reader_sources.json` is current.
+- Papers page by field with home and guest fields, Series and keyword search (C1871 to C1875). All lists come from
+  `notes/C1799/preview/records.py` and are checked by `check_lists.py`.
+- The rules for a new Reader are on the C1870 card.
 
 ## Next, in order
 
-1. Review `clebsch-passages`: check doubtful symbols and connections against the paper, look at the diagrams, run the
-   paper's checks, export and tag, `release.py --install`, full `check_readers.py --browser` on a frozen copy, commit,
-   sync the summary mirror, refresh `notes/C1804/reader_sources.json`. Then `clebsch-factorization` the same way.
-   Its finite replays and the Lean gates of both papers were not rerun in C1874.
-2. After approval, apply C1876: style guide paragraph, then one release each for `q13-passant-code` and C1861, C1862,
-   C1864 to C1869. `high-weight-grs-cosets` needs a decision from Tavis first. The Lean claim in the draft for
-   `equivariant-robust-completion` must be confirmed against the source.
+1. C1876: short verification appendices with one manifest hash. Drafts in `notes/C1876/drafts/` wait for Tavis's approval
+   of wording and length. Then the style guide paragraph, and one release each for `q13-passant-code` and C1861, C1862,
+   C1864 to C1869. `high-weight-grs-cosets` needs a decision from Tavis. Confirm the Lean claim in the draft for
+   `equivariant-robust-completion` against the source. `clebsch-factorization` and `clebsch-passages` also have long
+   verification appendices.
+2. `clebsch-passages`: `verification/trust_manifest.json` (OPER-1) calls the outer-family coherence and the spectral-block
+   comparison formalized, its Appendix B calls them human proofs. Check the Lean source and correct one of them.
 3. Asked, not answered: trimming D.3 of `cubic-stabilization-m1`, and shortening "Strategy and trust boundary" in
    `icosahedral-cubic-pencil`.
 
@@ -34,9 +30,8 @@ Local preview: serve `/tmp/persistent/tavis/site-preview-42965` (site plus paper
 
 ## For Tavis to push (check each with `git rev-list --count origin/main..HEAD`)
 
-- Papers before the summary: `clebsch-rigidity` v0.11.7, `chordal-conference-reconstruction` v0.6.4,
-  `q13-passant-code` v0.6.6, `icosahedral-cubic-pencil` v0.4.2, `conference-noise-metastability` v0.17.7.
-- Then `math-papers-summary` ecb048d.
+- Papers first: `icosahedral-cubic-pencil` v0.4.2, `clebsch-passages` v0.11.4, `clebsch-factorization` v0.9.4.
+- Then `math-papers-summary` d22c438.
 - C1857: the note to the conjecture's authors, `notes/C1857/letter.org`, once the site is live.
 
 ## Standards set on 2026-12-18

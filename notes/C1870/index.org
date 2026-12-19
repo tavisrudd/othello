@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1870
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 2026-12-18: get Sonnet to work on the rest of the clebsch series in the reader with complete symbol mapping
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-18 Fri 20:49]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+- Card state STARTED → DONE [2026-12-19 Sat 00:03]
+  Note: Readers for papers II, III, IV and VI, so all six Clebsch papers have one. clebsch-factorization v0.9.4, clebsch-passages v0.11.4, q13-passant-code v0.6.6, icosahedral-cubic-pencil v0.4.2. 24 Readers pass, site mirrored at d22c438.
   Agent: opus-5.5-medium
   Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
@@ -72,10 +76,15 @@ file changes nothing in the paper, so it follows the notation-only export route 
 The browser fixtures reject an entry that matches no text. Symbols that occur only inside a figure get no entry.
 Paper exports and tags are done by the supervising session. Pushes are Tavis's.
 
-* TODO Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
+* DONE Readers for the four remaining Clebsch papers: clebsch-factorization, clebsch-passages, q13-passant-code, icosahedral-cubic-pencil
 :PROPERTIES:
 :ID: org:01a28c3b-9050-7393-b447-dde2790a2cc9
 :ADDED: [2026-12-18 Fri 19:57]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-19 Sat 00:03] \\
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
 :END:
 
 See the scope and gate above.
