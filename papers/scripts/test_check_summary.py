@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_summary import ATLAS_AREAS, PAPERS, atlas_differences, audit, grouping_errors, guide_errors, refresh, series_block, series_errors
+from check_summary import ATLAS_AREAS, PAPERS, atlas_differences, audit, cross_listed, grouping_errors, guide_errors, refresh, series_block, series_errors
 import paper_routes
 
 
@@ -120,6 +120,37 @@ flowchart LR
         summary = paper_routes.SUMMARY
         abstracts = (summary / "ABSTRACTS.md").read_text()
         areas = PAPERS.parent / ATLAS_AREAS
-        self.assertEqual(atlas_differences(abstracts, summary, areas), [])
+        listings = paper_routes.cross_listings(paper_routes.catalogue(abstracts))
+        self.assertEqual(atlas_differences(abstracts, summary, areas, listings), [])
+        alias = "conference-noise-metastability"
+        wrong = {**listings, alias: ["Random Walks and Exact Moments"]}
+        self.assertEqual(atlas_differences(abstracts, summary, areas, wrong), [alias])
         moved = abstracts.replace("\n## Dynamical Systems on Networks\n", "\n")
-        self.assertIn("conference-noise-metastability", atlas_differences(moved, summary, areas))
+        self.assertIn("conference-noise-metastability", atlas_differences(moved, summary, areas, listings))
+
+    def test_cross_listings(self):
+        site = "https://tavisrudd.github.io"
+        abstracts = "".join(f"## {area}\n### {name.title()}\n[PDF]({site}/{name}/{name}.pdf)\n"
+                            for area, name in [("Codes: Linear", "a"), ("Graphs", "b")])
+        papers = paper_routes.catalogue(abstracts)
+        for found, diagnostic in [
+            ({"x": ["Graphs"]}, "unknown paper x"),
+            ({"a": ["Groups"]}, "unknown field Groups"),
+            ({"a": ["Codes: Linear"]}, "repeats its home field"),
+            ({"a": []}, "one or two"),
+            ({"a": ["Graphs", "Graphs"]}, "one or two"),
+        ]:
+            with self.subTest(diagnostic=diagnostic):
+                self.assertIn(diagnostic, " ".join(paper_routes.cross_listing_errors(found, papers)))
+        self.assertEqual(list(paper_routes.cross_listing_errors({"a": ["Graphs"]}, papers)), [])
+        self.assertEqual(paper_routes.guests(papers, {"a": ["Graphs"]}), {"Graphs": ["a"]})
+
+        labels = {"Codes: Linear": "Codes", "Graphs": "Graph theory"}
+        plain = ("Intro\n## Codes: Linear\n\n| **A** | x |\n\n---\n\n## Graphs\n\n| **B** | x |\n\n---\n"
+                 '```mermaid\n    a["One<br/>two"]\n    b["B"]\n```\n')
+        listed = cross_listed(plain, abstracts, {"a": ["Graphs"]}, labels)
+        self.assertIn("| **B** | x |\n\n<!-- guests:start -->", listed)
+        self.assertIn("- [A](ABSTRACTS.md#a) · Home field: [Codes: Linear](#codes-linear)\n", listed)
+        self.assertIn('a["One<br/>two<br/>also in graph theory"]', listed)
+        self.assertEqual(cross_listed(listed, abstracts, {"a": ["Graphs"]}, labels), listed)
+        self.assertEqual(cross_listed(listed, abstracts, {}, labels), plain)

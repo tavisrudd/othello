@@ -4,14 +4,13 @@ from html import escape
 from pathlib import Path
 import re
 
-from catalogue import slug
 from discover import relative_urls
+from records import slug
 
 
 class Library:
-    def __init__(self, root, out, all_series, disciplines):
-        self.root, self.out = root, out
-        self.all_series, self.disciplines = all_series, disciplines
+    def __init__(self, root, out, records):
+        self.root, self.out, self.records = root, out, records
         self.by_paper = defaultdict(list)
         self.thematic = {}
         self.sections = {}
@@ -77,15 +76,15 @@ class Library:
                 self.asset(url)
             manuscript = pdfs[0]
             extra = ''.join(self.gallery(*item) for item in self.by_paper.get(manuscript, []))
-            for series in self.all_series:
-                if 'guide' in series and path in {route for _, _, route in series['parts']}:
-                    extra += self.gallery(*self.thematic[series['guide']],'Series guide')
+            for series in self.records.series:
+                if series.guide and series.slug in self.records.by_path[path].series:
+                    extra += self.gallery(*self.thematic[series.guide],'Series guide')
             if extra:
                 assert '</blockquote>' in body
                 body = body.replace('</blockquote>', '</blockquote>'+extra, 1)
-        for series in self.all_series:
-            if 'guide' in series and path == 'series/' + series['slug']:
-                body = body.replace('</h1>', '</h1>'+self.gallery(*self.thematic[series['guide']],'Series guide')+'<h2>Papers</h2>')
+        for series in self.records.series:
+            if series.guide and path == series.path:
+                body = body.replace('</h1>', '</h1>'+self.gallery(*self.thematic[series.guide],'Series guide')+'<h2>Papers</h2>')
         return body
 
     def index(self, papers, paper_titles):
@@ -94,7 +93,7 @@ class Library:
         groups = {}
         for field in subjects:
             for item in self.sections[field]:
-                if self.disciplines[papers[item[2]].rstrip('/')] != field:
+                if self.records.by_path[papers[item[2]].rstrip('/')].home != field:
                     raise ValueError(f'GUIDES.md lists {item[2]} under {field}')
             groups[slug(field), field] = self.sections[field]
 
@@ -118,7 +117,7 @@ class Library:
                 conference-noise-metastability skewness-k3 cubic-stabilization-m1/irrationality_after_one_stabilization.pdf
                 cubic-stabilization-irrationality sym5-griffiths-density compositional-recovery'''),
         }
-        series_of = {series['guide']: series for series in self.all_series if 'guide' in series}
+        series_of = {series.guide: series for series in self.records.series if series.guide}
 
         def paper_link(route):
             return f'<a class="related-paper" href="{route}">{escape(paper_titles[route])}&nbsp;→</a>'
@@ -135,18 +134,18 @@ class Library:
                     series = series_of.get(name)
                     label, repos = ('Series', '') if series else themes[name]
                     if series:
-                        links = [paper_link(route + '/') for _, _, route in series['parts']]
+                        links = [paper_link(entry.paper.path + '/') for entry in self.records.entries(series)]
                     for repo in repos.split():
                         routes = {r for path, r in papers.items() if path == f'../{repo}' or path.startswith(f'../{repo}/')}
                         assert len(routes) == 1, (repo, routes)
                         route = routes.pop()
-                        label = label or self.disciplines[route.rstrip('/')]
+                        label = label or self.records.by_path[route.rstrip('/')].home
                         links.append(paper_link(route))
                     field_label = f'<div class="guide-field">{escape(label)}</div>'
                     related = (links[0] + f'<details><summary>{len(links)-1} more papers</summary>'
                                + ''.join(links[1:]) + '</details>')
                     if series:
-                        related += f'<a class="series-link" href="series/{series["slug"]}/">Series overview →</a>'
+                        related += f'<a class="series-link" href="{series.path}/">Series overview →</a>'
                 cards.append(f'''<article><a class="guide-cover" href="{pdf}"><img loading="lazy" src="{src}" alt="{desc}">
 <span>{escape(title)}&nbsp;↗</span></a>{field_label}{related}</article>''')
             return '<div class="guide-grid">' + ''.join(cards) + '</div>'

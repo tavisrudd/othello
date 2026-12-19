@@ -13,7 +13,9 @@ to each ID. The single ERG software node is excluded from manuscript totals.
 ABSTRACTS.md alone assigns and orders the disciplines. The README tables, map,
 navigation and Discover leads, and the GUIDES.md sections, must agree with it.
 series.json lists the series. --refresh rewrites the README copy of that list.
-The regions of the built atlas must also agree. Its Makefile rebuilds it.
+cross-listings.json names further fields for a paper. --refresh rewrites the
+guest lists under those headings and the "also in" lines of the map.
+The regions and guests of the built atlas must also agree. Its Makefile rebuilds it.
 
 Checks consistency, not mathematical classification, rendering or remote state.
 """
@@ -130,6 +132,35 @@ def series_errors(readme, expected):
         yield "README series list differs from series.json (run with --refresh)"
 
 
+GUEST_BLOCK = re.compile(r"(?s)\n<!-- guests:start -->.*?<!-- guests:end -->\n")
+ALSO = re.compile(r"<br/>also in .*$")
+
+
+def cross_listed(readme, abstracts, listings, labels):
+    """The README with the guest lists and map lines that cross-listings.json implies."""
+    papers = paper_routes.catalogue(abstracts)
+    counts = Counter(repo for repo, _ in PDF.findall(abstracts))
+    nodes = {node_id(*PDF.search(pdf).groups(), counts): listings[alias]
+             for alias, (_, _, pdf) in papers.items() if alias in listings}
+
+    def label(match):
+        names = [labels[name] for name in nodes.get(match[2], ())]
+        also = "<br/>also in " + " and ".join(name[0].lower() + name[1:] for name in names) if names else ""
+        return f'{match[1]}{match[2]}["{ALSO.sub("", match[3])}{also}"]'
+
+    front, *sections = GUEST_BLOCK.sub("", readme).split("\n## ")
+    guests = paper_routes.guests(papers, listings)
+    for i, section in enumerate(sections):
+        name = section.splitlines()[0]
+        if name in guests:
+            rows = "".join(f"- [{papers[a][0]}](ABSTRACTS.md#{anchor(papers[a][0])}) · "
+                           f"Home field: [{papers[a][1]}](#{anchor(papers[a][1])})\n" for a in guests[name])
+            end = section.index("\n", section.rindex("\n| **")+1) + 1
+            sections[i] = (f"{section[:end]}\n<!-- guests:start -->\n\n**Also in this field**\n\n{rows}"
+                           f"\n<!-- guests:end -->\n{section[end:]}")
+    return re.sub(r'(?m)^( +)(\w+)\["(.+)"\]$', label, "\n## ".join([front, *sections]))
+
+
 def grouping_errors(readme, index, abstracts):
     """Compare the groupings outside the audited tables and map with ABSTRACTS.md."""
     papers = paper_routes.catalogue(abstracts).values()
@@ -155,14 +186,15 @@ def grouping_errors(readme, index, abstracts):
         yield "guide index: guides are not in catalogue order"
 
 
-def atlas_differences(abstracts, summary, areas_path):
-    """Papers whose region in the built atlas differs from ABSTRACTS.md."""
+def atlas_differences(abstracts, summary, areas_path, listings):
+    """Papers whose regions in the built atlas differ from the catalogue."""
     headings = {row["code"]: row.get("heading") for row in json.loads(areas_path.read_text())}
     data = json.loads((summary / "docs/data.js").read_text().split("=", 1)[1].strip().rstrip(";"))
-    placed = {row["url"].removeprefix("../paper/").strip("/"): headings.get(row["area"])
+    placed = {row["url"].removeprefix("../paper/").strip("/"):
+              (headings.get(row["area"]), [headings.get(code) for code in row.get("also", [])])
               for key, row in data["papers"].items() if key != "ERG"}
     return [alias for alias, (_, subject, _) in paper_routes.catalogue(abstracts).items()
-            if placed.get(alias) != subject]
+            if placed.get(alias) != (subject, listings.get(alias, []))]
 
 
 def anchor(title):
@@ -296,9 +328,19 @@ def main():
     original = tuple(path.read_text() for path in paths)
     bodies = refresh(*original, sources) if args.refresh else original
     block = series_block(bodies[1])
+    papers = paper_routes.catalogue(bodies[1])
+    listings = json.loads((summary / "cross-listings.json").read_text())
+    if faults := list(paper_routes.cross_listing_errors(listings, papers)):
+        listings = {}
+    areas_path = PAPERS.parent / ATLAS_AREAS
+    labels = {row["heading"]: row["label"] for row in json.loads(areas_path.read_text())}
     if args.refresh:
         bodies = (SERIES_BLOCK.sub(lambda _: block, bodies[0], count=1), bodies[1])
+        bodies = (cross_listed(*bodies, listings, labels), bodies[1])
     errors, counts, repos = audit(*bodies, sources)
+    errors.extend(faults)
+    if not faults and cross_listed(*bodies, listings, labels) != bodies[0]:
+        errors.append("README guest lists or map differ from cross-listings.json (run with --refresh)")
     guide_path = summary / "GUIDES.md"
     old_index = guide_path.read_text()
     expected = guide_header(old_index, sum(counts.values()))
@@ -308,8 +350,8 @@ def main():
     errors.extend(guide_errors(index, summary, sources))
     errors.extend(grouping_errors(bodies[0], index, bodies[1]))
     errors.extend(series_errors(bodies[0], block))
-    if differ := atlas_differences(bodies[1], summary, PAPERS.parent / ATLAS_AREAS):
-        errors.append("atlas regions differ from ABSTRACTS.md (run its Makefile): " + ", ".join(differ))
+    if differ := atlas_differences(bodies[1], summary, areas_path, listings):
+        errors.append("atlas regions differ from the catalogue (run its Makefile): " + ", ".join(differ))
     paths += (guide_path,)
     original += (old_index,)
     bodies += (index,)
@@ -319,8 +361,9 @@ def main():
                 path.write_text(new)
                 print(f"Updated {path.name}")
     print(f"{sum(counts.values())} preprints · {repos} repositories · {len(counts)} areas")
+    guests = paper_routes.guests(papers, listings)
     for area, count in counts.items():
-        print(f"  {count:2}  {area}")
+        print(f"  {count:2}  {area}" + (f" (+{len(guests[area])} guests)" if area in guests else ""))
     for error in errors[:10]:
         print("ERROR:", error, file=sys.stderr)
     print(f"FAIL ({len(errors)} findings)" if errors else "PASS")

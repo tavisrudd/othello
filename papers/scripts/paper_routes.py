@@ -5,8 +5,9 @@ manuscript in the same repository uses its own PDF name. Published aliases are
 permanent. If one must change, add the old alias to paper-redirects.json.
 Former subject/<slug>/ pages forward through subject-redirects.json.
 
-ABSTRACTS.md assigns each paper to one discipline. series.json lists the series,
-which repeat papers in reading order.
+ABSTRACTS.md assigns each paper to one discipline, its home field. series.json
+lists the series, which repeat papers in reading order. cross-listings.json maps
+an alias to at most two further disciplines, where the paper is a guest.
 """
 from html import escape, unescape
 import json
@@ -74,6 +75,39 @@ def series(papers):
             raise ValueError(f'Series {entry["title"]} lists unknown papers {sorted(unknown)}')
     if len({entry['slug'] for entry in found}) != len(found):
         raise ValueError('Two series share a slug')
+    return found
+
+
+def cross_listing_errors(found, papers):
+    """Check {alias: [discipline, ...]} against the catalogue."""
+    names = {subject for _, subject, _ in papers.values()}
+    for alias, fields in found.items():
+        if alias not in papers:
+            yield f'Cross-listing of unknown paper {alias}'
+            continue
+        if not 1 <= len(fields) <= 2 or len(set(fields)) != len(fields):
+            yield f'Cross-listing of {alias} needs one or two distinct fields'
+        for field in fields:
+            if field not in names:
+                yield f'Cross-listing of {alias} in unknown field {field}'
+            elif field == papers[alias][1]:
+                yield f'Cross-listing of {alias} repeats its home field {field}'
+
+
+def cross_listings(papers):
+    """Map each cross-listed alias to the disciplines beside its home field."""
+    found = json.loads((SUMMARY / 'cross-listings.json').read_text())
+    if errors := list(cross_listing_errors(found, papers)):
+        raise ValueError('; '.join(errors))
+    return found
+
+
+def guests(papers, listings):
+    """Map each discipline to the aliases of its guests, in catalogue order."""
+    found = {}
+    for alias in papers:
+        for field in listings.get(alias, ()):
+            found.setdefault(field, []).append(alias)
     return found
 
 

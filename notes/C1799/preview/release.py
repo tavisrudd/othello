@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import catalogue
+from records import paper_routes
 
 here = Path(__file__).resolve().parent
 root = here.parents[2] / 'papers/summary'
@@ -26,8 +26,7 @@ with tempfile.TemporaryDirectory() as work:
     from sync_readers import READERS, build_command
     for alias in READERS:
         subprocess.run(build_command(alias, site), check=True)
-    catalogue.mark_readers(site)
-    catalogue.paper_routes.redirects(site)
+    paper_routes.redirects(site)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]
     for section in sections:

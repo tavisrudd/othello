@@ -6,6 +6,9 @@ from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
+from check_lists import list_errors
+from records import Catalogue
+
 root = Path(sys.argv[1]).resolve()
 base = 'https://localhost/math-papers-summary/'
 urls = set()
@@ -32,6 +35,11 @@ class Links(HTMLParser):
                     target /= 'index.html'
                 assert target.is_file(), (self.url, value)
 
+
+records = Catalogue.load(Path(__file__).resolve().parents[3]/'papers/summary')
+if errors := list(list_errors(root, records)):
+    raise SystemExit('Paper lists disagree:\n' + '\n'.join(errors[:10]))
+print(f'{len(records.fields)} fields and {len(records.series)} series list the same papers on both pages')
 
 pages = list(root.rglob('index.html'))
 for path in pages:

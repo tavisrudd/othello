@@ -12,6 +12,7 @@ from markdown import markdown
 import catalogue
 import discover
 from guides import Library
+from records import Catalogue
 
 here = Path(__file__).resolve().parent
 root = here.parents[2] / "papers/summary"
@@ -36,8 +37,8 @@ routes = ['Discover', 'Papers', 'Visual Guides']
 atlas_data = json.loads((root/'docs/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 headlines = {}
 atlas_routes = {}
-paths = catalogue.paper_paths(root)
-disciplines = catalogue.disciplines(root)
+records = Catalogue.load(root)
+paths = {paper.title: paper.path for paper in records.papers}
 for key, entry in atlas_data['papers'].items():
     if key == 'ERG':
         continue
@@ -67,7 +68,7 @@ for title, preview in pending_atlas.items():
 previews = {}
 paper_titles = {}
 papers = {}
-library = Library(root, out, catalogue.series(root), disciplines)
+library = Library(root, out, records)
 
 
 def site_header(path, prefix=''):
@@ -89,13 +90,13 @@ def page(path, title, body):
     body = library.enrich(path, body)
     if path.startswith('paper/'):
         paper_titles[path + '/'] = title
-        field, headline = disciplines[path], headlines.pop(title)
+        field, headline = records.by_path[path].home, headlines.pop(title)
         image = re.search(r'<section class="guide">.*?<img [^>]*src="([^"]+)"', body, re.S)
         attrs = f'data-field="{escape(field)}" data-headline="{escape(headline)}"'
         if image:
             attrs += f' data-cover="{escape(image[1])}"'
         previews[path + '/'] = attrs
-    body = re.sub(r'href="(paper/[^"]+/)"', lambda m: m[0] + ' ' + previews[m[1]], body)
+    body = re.sub(r'href="(paper/[^"/]+/)"', lambda m: m[0] + ' ' + previews[m[1]], body)
     dest = out / path
     dest.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(path).parts) or './'
@@ -167,7 +168,7 @@ def diagram():
 </figcaption></figure>'''
 
 
-subjects = catalogue.generate(root, out, page)
+catalogue.generate(root, records, page)
 assert not headlines, list(headlines)
 assert {v[3:] for v in atlas_routes.values()} | pending_routes == set(paper_titles)
 atlas_routes['ERG'] = '../ergodis/'
@@ -196,7 +197,7 @@ for i,plate in enumerate(plates,1):
 page('',banner,f'''<section class="hero"><div>
 <h1>The Hidden Structure <em>of Hard Problems</em></h1>
 {markdown(lead)}<div class="actions"><a href="discover/">Explore interactive demos →</a>
-<a href="papers/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
+<a href="papers/">All {len(records.papers)} papers →</a></div></div>{diagram()}</section>
 <section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
 <section><h2>The Hidden Structure of Hard Problems</h2>
 <p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="visual-guides/">All visual guides →</a> · <a href="docs/">Explore the portfolio map →</a></p>

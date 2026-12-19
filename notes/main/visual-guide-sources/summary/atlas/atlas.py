@@ -78,6 +78,11 @@ ISLAND_SEEDS = {
     ],
 }
 
+# Ridges and woods, which guest markers avoid.
+SCENERY = [(232, 270, 118, 58), (584, 318, 120, 58), (326, 70, 76, 40), (786, 690, 88, 42), (82, 455, 60, 24),
+           (718, 338, 60, 26), (94, 670, 58, 26), (296, 542, 58, 24), (94, 122, 60, 26)]
+
+
 def load_areas():
     items = json.loads((here / "areas.json").read_text())
     by_code = {a["code"]: a for a in items}
@@ -117,6 +122,13 @@ def parse_catalogue(by_heading):
             abs_text = abs_match.group(1).strip() if abs_match else ""
             abstract_hashes[k] = hashlib.sha256(abs_text.encode("utf-8")).hexdigest()[:12]
 
+    papers = paper_routes.catalogue(abstracts)
+    also = {
+        node_id(*PDF.search(papers[alias][2]).groups(), counts): [by_heading[field] for field in fields]
+        for alias, fields in paper_routes.cross_listings(papers).items()
+        if not missing_headings
+    }
+
     readme = (pub / "README.md").read_text()
     readme_summaries = {}
     for line in readme.splitlines():
@@ -141,6 +153,7 @@ def parse_catalogue(by_heading):
         "url": url,
         "name": name,
         "area_of": area_of,
+        "also": also,
         "abstract_hashes": abstract_hashes,
         "readme_summaries": readme_summaries,
         "mermaid_edges": mermaid_edges,
@@ -379,6 +392,9 @@ def check_drift():
                 if p.get("title") != cat["name"].get(k) or p.get("headline") != headlines.get(k) or p.get("area") != sites[k][0]:
                     errors.append(f"docs/data.js title, headline or region stale for {k} — run `make update`")
                     break
+                if p.get("also", []) != cat["also"].get(k, []):
+                    errors.append(f"docs/data.js guest regions stale for {k} — run `make update`")
+                    break
 
     state_path = here / "sync_state.json"
     if state_path.exists():
@@ -460,6 +476,11 @@ def run_render(destination, is_site):
 
     def keys(a):
         return [k for k, v in sites.items() if v[0] == a]
+
+    # Papers cross-listed in a region, whose home is elsewhere.
+    guests = {
+        a: sorted((k for k, others in cat["also"].items() if a in others), key=lambda k: sites[k][1]) for a in order
+    }
 
     def interval(items):
         numbers = [sites[k][1] for k in items]
@@ -606,6 +627,58 @@ def run_render(destination, is_site):
             if pair not in seen_edges:
                 seen_edges.add(pair)
                 intra_roads.append((u, v))
+
+    def road(u, v):
+        (x, y), (s, t) = xy(u), xy(v)
+        return (
+            (x, y),
+            (x * 0.74 + s * 0.26, y * 0.6 + t * 0.4 + 8),
+            (x * 0.29 + s * 0.71, y * 0.4 + t * 0.6 - 7),
+            (s, t),
+        )
+
+    def place_guests():
+        """Put each guest on clear ground beside the home sites of its region."""
+        busy = [site_link_box(k, placement[k][0]) for k in sites] + field_boxes + SCENERY
+        for pair in intra_roads:
+            p = road(*pair)
+            for i in range(41):
+                s = i / 40
+                w = ((1 - s) ** 3, 3 * s * (1 - s) ** 2, 3 * s * s * (1 - s), s**3)
+                busy.append((*(sum(c * q[j] for c, q in zip(w, p)) for j in (0, 1)), 1, 1))
+        spots = {}
+        for a in order:
+            cfg = by_code[a]
+            x0, y0, x1, y1 = cfg["bounds"]
+            wx, wy, span = windows[a]
+            poly = ISLAND_SEEDS[cfg["island"]]
+            home = [xy(k) for k in keys(a)]
+            cx, cy = (sum(c) / len(home) for c in zip(*home))
+            last = None
+            for k in guests[a]:
+                best = None
+                for x in range(x0, x1 + 1, 3):
+                    for y in range(y0, y1 + 1, 3):
+                        box = (x - 8, y - 10, 32, 20)
+                        middle = (x + 8, y)
+                        if not point_in_poly(*middle, poly) or dist_to_poly_edges(*middle, poly) < 19:
+                            continue
+                        if not (wx + 2 < box[0] and box[0] + 34 < wx + span and wy + 2 < box[1]):
+                            continue
+                        if box[1] + 22 > wy + span * 552 / 696 or any(boxes_overlap(box, b, 3) for b in busy):
+                            continue
+                        if min(sites, key=lambda q: hypot(x - sites[q][2], y - sites[q][3])) not in keys(a):
+                            continue
+                        cost = hypot(x - cx, y - cy) + (hypot(x - last[0], y - last[1]) * 1.5 if last else 0)
+                        if best is None or cost < best[0]:
+                            best = (cost, x, y, box)
+                assert best, f"No room for guest {k} in {a}"
+                last = best[1:3]
+                spots[a, k] = last
+                busy.append(best[3])
+        return spots
+
+    guest_spots = place_guests()
 
     hotspots = {}
     paper_links = {}
@@ -912,18 +985,8 @@ def run_render(destination, is_site):
 
     def roads(active=None):
         for u, v in intra_roads:
-            x, y = xy(u)
-            u_x, u_y = xy(v)
             color = "#B59A77" if active is None or (u in active and v in active) else "#EBE4D5"
-            curve(
-                (x, y),
-                (x * 0.74 + u_x * 0.26, y * 0.6 + u_y * 0.4 + 8),
-                (x * 0.29 + u_x * 0.71, y * 0.4 + u_y * 0.6 - 7),
-                (u_x, u_y),
-                color,
-                1.1,
-                [2, 3.2],
-            )
+            curve(*road(u, v), color, 1.1, [2, 3.2])
 
     def base(title, subtitle, section, *, window=(0, 0, 1100), map_width=1100, map_height=854):
         nonlocal viewport
@@ -1108,6 +1171,14 @@ def run_render(destination, is_site):
         span = 34 + (width(t, "I", 16) + 3 if t else 0)
         link(k, 42 + x - (15 if dx > 0 else span), 175 + y - 16, span + 15, 30)
 
+    def guest_marker(a, k):
+        """An open ring with the paper's own number, in its home colour."""
+        x, y = guest_spots[a, k]
+        c = areas[sites[k][0]][1]
+        dot(x, y, 4.4, white, c, 1.4)
+        caption(x + 8, y + 4, sites[k][1], 13.5, c, "l", "T")
+        link(k, 42 + x - 8, 175 + y - 10, 32, 20)
+
     def lettering(x, y, t, z, arc=0, rot=0, f="B", c=red, tracking=1, halo=land):
         size = width(t, f, z) + (len(t) - 1) * tracking
         assert all(ord(char) in fonts.getFont(f).face.charWidths for char in t), (t, f)
@@ -1182,6 +1253,8 @@ def run_render(destination, is_site):
         fieldnames()
         for k in sites:
             marker(k)
+        for a, k in guest_spots:
+            guest_marker(a, k)
         fieldlinks()
         side()
         tx(1180, 204, "MAP KEY", 19, "D", blue)
@@ -1207,10 +1280,16 @@ def run_render(destination, is_site):
                 lbl_x = max(1278 if compact else 1283, 1216 + width(numbers, "D", num_z) + 10)
                 tx(lbl_x, y, label, lbl_z, "B", c)
             tx(1216, y + (21 if len(order) > 10 else 22 if compact else 26), a_cfg["subtitle"], sub_z, "T", grey)
+            if guests[a]:
+                visiting = interval(guests[a]).replace(", ", ",")
+                tx(1558, y + 21, visiting, 12.5, "M", grey, "r")
+                ring = 1558 - width(visiting, "M", 12.5) - 9
+                dot(ring, y + 17, 3.6, white, grey, 1.2)
+                assert 1216 + width(a_cfg["subtitle"], "T", sub_z) + 8 < ring, (a, visiting)
             link("field" + a, 1176, y - (23 if compact else 28), 384, key_step - 6)
             y += key_step
         line([(1180, y - (24 if compact else 30)), (1558, y - (24 if compact else 30))], pale)
-        paragraph(
+        y = paragraph(
             1180,
             y + (2 if compact else 5),
             "Dotted paths join neighbouring papers. Choose Objects to follow a trail across fields.",
@@ -1220,6 +1299,9 @@ def run_render(destination, is_site):
             "I",
             grey,
         )
+        if guest_spots:
+            dot(1186, y - 6, 4.4, white, grey, 1.4)
+            paragraph(1198, y, "A ring marks a guest from another home region.", 358, 18, 22, "I", grey)
         bottom(1)
 
     def rail(items, idx, prefix, label, left, span, top):
@@ -1276,6 +1358,7 @@ def run_render(destination, is_site):
         base(
             title,
             "Choose a landmark or a title to visit the paper’s GitHub repository."
+            + (" A ring marks a guest from another home region." if guests[a] else "")
             if a != "E"
             else "Open the windmill to visit the Ergodis repository.",
             0,
@@ -1287,6 +1370,8 @@ def run_render(destination, is_site):
         fieldnames(a, local=True)
         for k in keys(a):
             marker(k)
+        for k in guests[a]:
+            guest_marker(a, k)
         side()
         tx(42, 779, "‹  All regions", 23, "B", blue)
         link("papers", 42, 750, 187, 42)
@@ -1445,7 +1530,8 @@ def run_render(destination, is_site):
                     assert {"field" + a for a in areas} <= destinations
                 boxes = hotspots[key]
                 if key == "papers" or key.startswith("field"):
-                    expected = sites.keys() if key == "papers" else keys(key.split("-")[0][5:])
+                    a = key.split("-")[0][5:]
+                    expected = [*sites, *(k for _, k in guest_spots)] if key == "papers" else keys(a) + guests[a]
                     assert [to for to, *_ in boxes if to in sites] == list(expected)
                 if key in journeys:
                     stops = [stop["id"] for stop in journeys[key]["stops"]]
@@ -1540,6 +1626,7 @@ def run_render(destination, is_site):
                 "n": n if n != "00" else "E",
                 "headline": headlines[k],
             }
+            | ({"also": cat["also"][k]} if k in cat["also"] else {})
             for k, (a, n, _, _, _s) in sites.items()
         }
         fields = {
@@ -1551,6 +1638,7 @@ def run_render(destination, is_site):
                 "window": list(windows[a]),
                 "range": interval(keys(a)),
             }
+            | ({"guests": guests[a], "guestRange": interval(guests[a])} if guests[a] else {})
             | (
                 {}
                 if any(item["area"] == a for item in questions)
