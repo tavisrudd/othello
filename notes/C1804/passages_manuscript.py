@@ -198,6 +198,8 @@ def article(dest):
     check_numbers(html, labels)
     check_text(html, main)
     check_formulas(html, main)
+    # KaTeX has no @{...} column spacing. The table of signatures loses that gap, nothing else.
+    html = replace_once(html, r'{c|c@{\qquad}c|c}', '{c|cc|c}')
     # Each result with its argument in sections links to them.
     for key, targets in ROUTES.items():
         heading = re.search(rf'<h3><a href="#{re.escape(key)}">.*?</h3>', html, re.S)[0]

@@ -14,9 +14,7 @@ async function load(path,width){
   await d.fonts.ready;await delay();
   return [w,d,s=>d.querySelector(s),s=>[...d.querySelectorAll(s)]];
 }
-// KaTeX has no @{...} column specifier, so the first display of the proof of Theorem 5.6 stays as TeX source. The
-// manuscript's TeX is shown unchanged, and this one error is expected. Any other error fails.
-const known=d=>[...d.querySelectorAll('.katex-error')].filter(e=>!(e.closest('#proof-thm\\:aligned-faithfulness')&&/column alignment: @/.test(e.title)));
+const known=d=>[...d.querySelectorAll('.katex-error')];
 const results=[];
 window.onunhandledrejection=e=>document.body.textContent=e.reason.stack;
 for(const width of [1440,375]){
@@ -25,7 +23,7 @@ for(const width of [1440,375]){
   check(all('#paperText .statement').length===14&&all('#paperText .written').length===8&&all('#paperText .qed').length===8,'blocks');
   check(all('#paperText .equation').length===7,'equations');
   check(!known(d).length,'math '+known(d)[0]?.title);
-  check([...d.querySelectorAll('.katex-error')].length===1,'the one display KaTeX cannot set');
+  check(!d.querySelector('.katex-error'),'a display KaTeX cannot set');
   const raw=all('#paperText .katex-html').filter(el=>/\\[a-zA-Z]+/.test(el.textContent));
   check(!raw.length,'unrendered '+raw.slice(0,4).map(e=>e.textContent.slice(0,90)));
   check(!all('#paperText a[data-ref]').some(a=>!d.getElementById(a.hash.slice(1))),'paper refs');
