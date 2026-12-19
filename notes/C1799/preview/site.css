@@ -114,6 +114,7 @@ nav a {white-space:nowrap}
 .guide-topic {display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin:1.8em 0 1em;padding-top:1em;border-top:1px solid var(--rule)}
 .guide-topic h3 {font-size:1.45rem;scroll-margin-top:1rem}
 .guide-topic a {white-space:nowrap;color:var(--blue)}
+.guide-topic span {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2em 1.4em}
 .guide-jumps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6em 1.5em;border-block:1px solid var(--rule);padding:1em 0;margin:1em 0;scroll-margin-top:1em}
 .guide-jumps a {color:var(--blue);white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:.6em;line-height:1.25}
 .guide-jumps small {color:var(--muted)}

@@ -162,5 +162,6 @@ class Library:
 <h2 id="per-paper">Per Paper</h2>''']
         for (anchor, field), items in groups.items():
             parts.append(f'<div class="guide-topic"><h3 id="{anchor}">{escape(field)}</h3>'
-                         f'<a href="visual-guides/#fields">All fields ↑</a></div>{grid(items, grouped=True)}')
+                         f'<span><a href="subject/{anchor}/" aria-label="Field page: {escape(field)}">Field page →</a>'
+                         f'<a href="visual-guides/#fields">All fields ↑</a></span></div>{grid(items, grouped=True)}')
         return ''.join(parts)

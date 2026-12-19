@@ -7,7 +7,7 @@ import unittest.mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue
-from check_lists import list_errors
+from check_lists import guide_errors, list_errors
 from records import Catalogue
 
 
@@ -35,6 +35,28 @@ class ListTest(unittest.TestCase):
         folder = self.site/path
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'index.html').write_text(f'<html><body><main>{body}</main></body></html>')
+
+    def guides(self, *edits):
+        def topic(field, path, paper):
+            return (f'<div class="guide-topic"><h3>{field}</h3><a href="{path}/">Field page</a></div><div class="guide-grid">'
+                    f'<article><a class="related-paper" href="paper/{paper}/">P</a></article></div>')
+        text = ('<nav class="guide-jumps"><a>Codes &amp; Arcs <small>1</small></a><a>Graphs <small>1</small></a></nav>'
+                '<div class="guide-field">Series</div>'
+                + topic('Codes &amp; Arcs', self.records.fields[0].path, 'ame-lu') + topic('Graphs', 'subject/graphs', 'four'))
+        for old, new in edits:
+            assert old in text, old
+            text = text.replace(old, new)
+        self.write('visual-guides', '', text)
+        return '\n'.join(guide_errors(self.site, self.records))
+
+    def test_guide_fields(self):
+        self.assertEqual(self.guides(), '')
+        for edit, message in [(('<h3>Graphs', '<h3>Networks'), 'unknown field Networks'),
+                              (('paper/four/', 'paper/three/'), 'its home is Codes & Arcs'),
+                              (('Graphs <small>1', 'Graphs <small>2'), 'field menu differs'),
+                              (('subject/graphs/', 'subject/old/'), 'does not link'),
+                              (('>Series<', '>Geometry<'), 'unknown field label')]:
+            self.assertIn(message, self.guides(edit))
 
     def errors(self):
         return '\n'.join(list_errors(self.site, self.records))

@@ -154,3 +154,38 @@ def list_errors(site, records):
         reader = (site/page/'read/index.html').is_file()
         if any(row.reader != reader for rows in sections.values() for row in rows if row.path == page):
             yield f'{page}: Reader sigil without a Reader, or a Reader without a sigil'
+
+
+def guide_errors(site, records):
+    """Yield every field label on the Visual Guides page that differs from the Papers page fields."""
+    page = Tree(Path(site)/'visual-guides/index.html').root
+    homes = {paper.path + '/': paper.home for group in records.fields
+             for paper in (entry.paper for entry in records.entries(group))}
+    paths = {group.title: group.path + '/' for group in records.fields}
+    order = list(paths)
+    nodes = list(page.walk())
+    grids = [n for n in nodes if n.tag == 'div' and 'guide-grid' in (n.attrs.get('class') or '').split()]
+    topics = page.all('div', 'guide-topic')
+    shown = {}
+    for topic in topics:
+        title = topic.all('h3')[0].text
+        if title not in paths:
+            yield f'Visual Guides: unknown field {title}'
+            continue
+        if paths[title] not in [href for _, href in field_links(topic)]:
+            yield f'Visual Guides: {title} does not link to its field page'
+        grid = next(g for g in grids if nodes.index(g) > nodes.index(topic))
+        cards = grid.all('article')
+        shown[title] = len(cards)
+        for card in cards:
+            for link in card.all('a', 'related-paper'):
+                if homes.get(link.attrs['href']) != title:
+                    yield f'Visual Guides: {link.attrs["href"]} is under {title}, its home is {homes.get(link.attrs["href"])}'
+    if [title for title in order if title in shown] != list(shown) or len(shown) != len(topics):
+        yield 'Visual Guides: fields repeat or are not in the order of the Papers page'
+    jumps = [(a.text, a.all('small')[0].text) for nav in page.all('nav', 'guide-jumps') for a in nav.all('a')]
+    if jumps != [(f'{title} {count}', str(count)) for title, count in shown.items()]:
+        yield 'Visual Guides: the field menu differs from the sections below it'
+    for label in page.all('div', 'guide-field'):
+        if label.text not in paths and label.text not in ('Series', 'Across the portfolio'):
+            yield f'Visual Guides: unknown field label {label.text}'

@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
-from check_lists import list_errors
+from check_lists import guide_errors, list_errors
 from records import Catalogue
 
 root = Path(sys.argv[1]).resolve()
@@ -37,9 +37,9 @@ class Links(HTMLParser):
 
 
 records = Catalogue.load(Path(__file__).resolve().parents[3]/'papers/summary')
-if errors := list(list_errors(root, records)):
+if errors := [*list_errors(root, records), *guide_errors(root, records)]:
     raise SystemExit('Paper lists disagree:\n' + '\n'.join(errors[:10]))
-print(f'{len(records.fields)} fields and {len(records.series)} series list the same papers on both pages')
+print(f'{len(records.fields)} fields and {len(records.series)} series list the same papers on both pages, and Visual Guides uses the same fields')
 
 pages = list(root.rglob('index.html'))
 for path in pages:
