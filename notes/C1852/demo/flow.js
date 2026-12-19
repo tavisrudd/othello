@@ -85,7 +85,7 @@ function pentagon(){const S=zeros(6);for(let i=0;i<6;i++)for(let j=0;j<i;j++)S[i
 const minus=(x,d=2)=>x.toFixed(d).replace(/^-(0\.?0*)$/,'$1').replace('-','−');
 
 // Page frame: running label, plate links and theme. The theme is kept across plates.
-const PLATES=[['entropy.html','Entropy'],['three.html','Three variables'],['rest.html','Unstable rest points'],['convex.html','Convexity'],['ring.html','A ring of neurons']];
+const PLATES=[['entropy.html','Entropy'],['three.html','Three variables'],['rest.html','Unstable rest points'],['convex.html','Convexity'],['ring.html','A ring of neurons'],['spread.html','Sensitivity']];
 let repaint=()=>{};
 function page(k){
   const h=$('head');
