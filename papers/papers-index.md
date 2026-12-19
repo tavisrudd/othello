@@ -318,7 +318,7 @@ JCTA's shorter-paper format or J. Geometry as secondary fits; explicitly **not**
 
 **`structural-balance-almost-every-start`** — *Almost Every Symmetric Start Reaches Structural Balance*
 - *Lane:* `conference-networks`.
-- *Status:* prepared for its first public deposit, December 2026.
+- *Status:* first public deposit 2026-12-19. [Repository](https://github.com/tavisrudd/structural-balance-almost-every-start) · [DOI](https://doi.org/10.5281/zenodo.25402666).
 - *Owns:* almost-sure balance for symmetric starts in the zero-diagonal quadratic
   influence model, the index count at every connected equilibrium, its strictly
   convex generalization and the rule for four individuals.

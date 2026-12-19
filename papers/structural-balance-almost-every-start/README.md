@@ -1,5 +1,7 @@
 # Almost Every Symmetric Start Reaches Structural Balance
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25402666-blue.svg)](https://doi.org/10.5281/zenodo.25402666) · Originally published 2026-12-19 ([10.5281/zenodo.25402667](https://doi.org/10.5281/zenodo.25402667))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/structural-balance-almost-every-start/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/structural-balance-almost-every-start/visual_proof/guide.pdf) · [TeX source](main.tex) · [Build](#build)
@@ -88,7 +90,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Almost Every Symmetric Start Reaches Structural Balance*, December 2026.
+Tavis Rudd, *Almost Every Symmetric Start Reaches Structural Balance*, December 2026, DOI [10.5281/zenodo.25402666](https://doi.org/10.5281/zenodo.25402666).
 
 ## License
 
