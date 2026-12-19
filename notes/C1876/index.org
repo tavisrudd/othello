@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1876
+:LANE:     main
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-18: absolutely yes to moving the verification sections, and make them more lightweight
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:ID: org:01a28ca0-907b-72c1-8131-7adf093153dd
+:ADDED: [2026-12-18 Fri 21:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-18 Fri 21:47]
+  Agent: opus-5.5-medium
+  Session-ID: 7a85c260-6ea9-4efb-92ca-d19bce2d7748
+:END:
+#+title: C1876 — Lightweight verification appendices: a standard and two pilot drafts
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28ca0-907b-72c1-8131-7ade9b8e45cd
+:ADDED: [2026-12-18 Fri 21:47]
+:END:
+
+Lightweight verification appendices: a standard and two pilot drafts
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28ca0-907b-72c1-8131-7addb015165a
+:ADDED: [2026-12-18 Fri 21:47]
+:END:
+
+Tavis wants verification sections moved to appendices and made lighter. This card sets the pattern. Pilots:
+equivariant-robust-completion (C1862) and q13-passant-code, whose section moved unchanged in C1863.
+Drafts and their PDFs stay in this card's directory until Tavis approves the pattern. No manuscript edit before that.
+Then the pattern goes into =papers/style-guide.md= and is applied in C1861, C1862 and C1864 to C1869, one release each.
+Accept when a referee can still tell, for every claim, what is proved in the text, what is computed, what is formalized,
+and where to find and run the evidence, and when everything cut from the paper is in =verification/README.md=.
+
+* TODO Lightweight verification appendices: a standard and two pilot drafts
+:PROPERTIES:
+:ID: org:01a28ca0-907b-72c1-8131-7adc558d9a77
+:ADDED: [2026-12-18 Fri 21:47]
+:END:
+
+See the scope and gate above.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
