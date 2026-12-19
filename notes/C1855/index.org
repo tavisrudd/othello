@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1855
+:LANE:     conference-networks
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for a card on the author's other work after arXiv:2612.09372
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:ID: org:01a28bb9-c60e-7413-a76d-dc36bf10f209
+:ADDED: [2026-12-18 Fri 17:35]
+:GROUPS: C1854
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1854 [2026-12-18 Fri 17:35]
+  Agent: opus-5.5-medium
+  Session-ID: b4003d5d-bd49-46b1-a293-6e161ec67af0
+:END:
+#+title: C1855 — Read Daniel Kunin's learning-dynamics papers against the balance flow results
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28bb9-c60e-7413-a76d-dc350f63165b
+:ADDED: [2026-12-18 Fri 17:35]
+:END:
+
+Read Daniel Kunin's learning-dynamics papers against the balance flow results
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28bb9-c60e-7413-a76d-dc342fc820bd
+:ADDED: [2026-12-18 Fri 17:35]
+:END:
+
+Private notes only. Follow [[file:brief.org][the brief]]. Accept when each priority paper has a correspondence or a rejection with read depth, and C1852 has a priority verdict.
+
+* TODO Read Daniel Kunin's learning-dynamics papers against the balance flow results
+:PROPERTIES:
+:ID: org:01a28bb9-c60e-7413-a76d-dc33e73e75cb
+:ADDED: [2026-12-18 Fri 17:35]
+:END:
+
+See [[file:brief.org][the brief]]. This is the first half of the prior-work gate on C1852. Contact with the author is Tavis's decision.
+

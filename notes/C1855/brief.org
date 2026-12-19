@@ -1,0 +1,44 @@
+#+title: Kunin's learning-dynamics papers against the balance flow • reading brief
+#+date: 2026-12-18
+
+Nothing here has been read beyond arXiv titles and the opening of each abstract,
+except arXiv:2612.09372, read to the start of its section 5. The links are guesses to test.
+
+* Question
+Do these papers already contain, imply or sharpen our results on the normalized
+balance flow ([[file:../C1850/draft/main.tex][C1850 draft]]) and its symmetric version ([[file:../C1852/irreps.org][C1852]])? What can each side use?
+
+* Read first, in this order
+1. arXiv:2506.06489, Alternating Gradient Flows (2025), and arXiv:2602.03655, Sequential
+   Group Composition (2026). How do features or irrep modules emerge one after
+   another in training? Compare with our claim that, among invariant weights, the
+   largest starting eigenvalue wins and one irreducible module remains. Main
+   priority risk for C1852.
+2. arXiv:1901.08168, Loss Landscapes of Regularized Linear Autoencoders (2019).
+   Critical points there may also be projections with countable saddle directions.
+   Compare with our index table and the convexity argument.
+3. arXiv:2306.04251, Stochastic Collapse (2023). Invariant sets created by symmetry.
+   Our cap bound uses one: states with an isolated node are fixed by a switching.
+   Ask whether noise drives the balance flow towards such sets.
+4. arXiv:2409.14623, From Lazy to Rich (2024), and arXiv:2406.06158, Get rich quick (2024).
+   Exact solutions of deep linear networks. Compare with the solvable model with
+   self-ties, X' = X², and with our solutions for three and four nodes.
+5. arXiv:2012.04728, Neural Mechanics (2020), and arXiv:2105.02716, Noether's Learning Dynamics
+   (2021). Conservation laws and broken symmetry. Compare with the conserved
+   differences of squares in the triad, and with normalization against caps.
+
+* Skim for relevance only
+- 2604.21691 (theory of deep learning, 2026), 2601.22257 (symmetry breaking in
+  transformers, 2026), 2210.03820 (maximum margin bias, 2022), 2204.11326 (multiscale loss
+  landscapes, 2022), 2107.09133 (limiting dynamics of SGD, 2021), 2003.01513 (credit assignment
+  without weight symmetry, 2020), 2006.05467 (synaptic flow pruning, 2020).
+- 2003.01513 may bear on our symmetric-weight assumption.
+
+The list is the arXiv author search for the full name on 2026-12-18, sixteen papers.
+Check authorship on each paper, and add work that is not on arXiv.
+
+* Deliver
+=report.org=: for each paper in the first list, the exact correspondence or why there is
+none, with theorem numbers and read depth. Then a priority verdict for C1852, citations
+to add to C1850, and at most three questions worth pursuing, each with a first test.
+Reject links that share only vocabulary.

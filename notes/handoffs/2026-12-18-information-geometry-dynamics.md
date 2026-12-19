@@ -24,6 +24,7 @@ holds its own state. This file gives the order and the open decisions.
 | C1849 | conference-networks | Noise-driven escape, O'Keeffe's square  | Refereed: proofs need repair; threshold needs a referee    |
 | C1846 | main                | Fisher volume law                       | Waiting: Torgersen's 1991 book before any novelty wording  |
 | C1852 | conference-networks | Convex flows, irreps, Hebbian learning  | Start note in `irreps.org`; prior-work search is the gate  |
+| C1855 | conference-networks | Reading Kunin's learning dynamics papers  | Carded with a ranked brief; gate for C1852                 |
 | C1853 | conference-networks | Incomplete networks, higher-order ties  | Carded only; evidence in C1850 `connections.org`           |
 | C1847 | clebsch             | Odd-sample skewness theorem             | Proved and refereed; feeds C1851; six readings still open  |
 | C1848 | conference-networks | Dynamics review                         | Finished; its theorem moved to C1850                       |
@@ -33,7 +34,8 @@ holds its own state. This file gives the order and the open decisions.
 
 1. Read `notes/C1850/cold-referee-2.org`. If it is missing or incomplete, the referee was
    cut off: rerun a fresh Fable cold read of the draft. Then revise.
-2. C1852: prior-work search, then write out the proofs.
+2. C1855: read Daniel Kunin's papers against our results (brief on the card). Then C1852: finish the
+   prior-work search and write out the proofs.
 3. C1849: repair the proofs listed at the top of `report.org`, referee `threshold.org`, and search
    the XY and Josephson literature on self-consistent harmonic approximation.
 4. C1851: after the Mulholland papers, correct the description of them and get a fresh cold read.
