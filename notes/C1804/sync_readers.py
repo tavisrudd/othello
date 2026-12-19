@@ -46,6 +46,7 @@ BATCH_GUIDES = {
     'channel-information-profiles': 'guide.pdf',
     'radial-moment-inversion': 'radial.pdf',
     'repair-prices': 'repair_guide.pdf',
+    'structural-balance-almost-every-start': 'guide.pdf',
 }
 
 
@@ -194,8 +195,8 @@ def formal(data, mirror):
 
 
 def outputs(root):
-    return {str(p.relative_to(root)):digest(p.read_bytes()) for sub in ('read','proof')
-            for p in (root/sub).iterdir() if p.is_file()}
+    return {str(p.relative_to(root)):digest(p.read_bytes()) for sub in ('read','proof','interactive')
+            for p in (root/sub).rglob('*') if p.is_file()}
 
 
 def audit(alias, route):

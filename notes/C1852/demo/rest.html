@@ -49,7 +49,7 @@
  <p>At any other connected rest point the positive eigenspace has dimension at least two. There is room for <i>A</i>, and the state gives way. Choose “Two camps” and the first slider switches off.</p>
 </section>
 </div>
-<p class="note">Private working demo. From the structural balance working note, Theorem 2. Curves are computed in floating point in this page.</p>
+<p class="note">From Theorem 2 of the paper. Curves are computed in floating point in this page.</p>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -137,7 +137,7 @@ for(const b of document.querySelectorAll('[data-state]'))b.onclick=()=>choose(b.
 $('back').onclick=()=>{for(const q of KEYS)$(q).value=0;update()};
 $('release').onclick=()=>{loose=true;draw()};
 function frame(){if(loose&&ending(Z)!==1){const f=powerFlow(Z,2,.12);Z=f.Z;if(f.size<1e-9){loose=false;draw();$('status').textContent='It stays at the rest point. Move a slider first.'}else draw()}requestAnimationFrame(frame)}
-page(2);choose('pent');requestAnimationFrame(frame);
+page('rest');choose('pent');requestAnimationFrame(frame);
 window.demo={choose,check(){ // second differences of λ against the formula, and the diagonal
   return KEYS.filter(q=>dirs[q]).map(q=>{const h=1e-3,f=t=>cube(unit(combine(Z0,dirs[q],t))),d=(f(h)+f(-h)-2*f(0))/(h*h),p=3*(al-be)*({a:1,b:-1,m:0})[q]*norm2(q);
     return q+' '+d.toFixed(5)+' '+p.toFixed(5)+' diag '+Math.max(...dirs[q].map((r,i)=>Math.abs(r[i]))).toExponential(1)+' mixA '+norm2(q).toFixed(3)}).join('; ')}};

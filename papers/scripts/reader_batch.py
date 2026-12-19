@@ -105,7 +105,7 @@ def statements(source):
             counters[key] += 1
             sec = chr(64 + section) if appendix and section <= 26 else str(section)
             number = (sec + "." if reset else "") + str(counters[key])
-            label = re.match(r"\s*(?:\[[^\]]*\]\s*)?\\label\s*\{([^{}]+)\}", body[event.end():])
+            label = re.match(r"\s*(?:\[(?:[^\[\]]|\[[^\]]*\])*\]\s*)?\\label\s*\{([^{}]+)\}", body[event.end():])
             rows.append(dict(kind=event[2], title=title, number=number,
                              destination=family + "." + number, label=label[1] if label else None,
                              supported=reset in (None, "section")))

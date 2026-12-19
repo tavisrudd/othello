@@ -43,3 +43,6 @@ canvas{display:block;width:100%;touch-action:none;cursor:grab}
 .row label{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.6em;align-items:center;gap:.6em;flex:1 1 15em}.row input[type=range]{flex:1}
 .row label input[type=range]{width:100%}
 .row output{min-width:3.4em;text-align:right}
+.trail a{color:inherit}
+.embed,.embed body{background:transparent}.embed header,.embed h1,.embed .lead,.embed .why,.embed .note{display:none}
+.embed main{padding:0 1px 6px}.embed body{font-size:17px;overflow:hidden}.embed .controls{border-top:0}

@@ -120,6 +120,16 @@ PAPERS = {
             'thm:lists': (2,'Turn','Changing the high option at a turn'),
         }, {'sec:1':'thm:precision','sec:fixed':'thm:precision','sec:3':'thm:precision',
             'sec:4':'thm:precision','sec:6':'thm:lists'}),
+    ms.BALANCE: ('structural-balance-almost-every-start',
+        'Structural Balance', 'guide.pdf', {
+            'thm:main': (4,'Theorem','Starts that miss balance have volume zero'),
+            'sec:model': (1,'Three people','The two strongest appraisals fix the ending'),
+            'thm:landscape': (2,'Rest points','What gives way at an unbalanced rest point?'),
+            'thm:convex': (3,'Convexity','Compare a chord with its two tangents'),
+            'sec:convex': (5,'Entropy','Two camps have the greatest entropy'),
+            'prop:four': (4,'Four people','Two independent triads in a race'),
+        }, {'sec:landscape':'thm:landscape','sec:almost':'thm:main','sec:consequences':'prop:four',
+            'sec:6':'thm:main'}),
     ms.GRID: ('edit-robust-summaries',
         'Grid Sets with Few Predecessors', 'grid-guide.pdf', {
             'thm:sharp': (6,'Sharp rate','The lower bound at the sharp rate'),
@@ -137,6 +147,36 @@ PAPERS = {
 }
 
 
+# Steps whose figure can be worked in the page. See interactive.py.
+INTERACTIVE = {ms.BALANCE: {'thm:main':'spread','sec:model':'three','thm:landscape':'rest',
+                            'thm:convex':'convex','sec:convex':'entropy','prop:four':'race'}}
+# The argument beside an interactive figure, then what to try in it.
+LESSONS = {ms.BALANCE: {
+    'thm:main': ('Each direction settles at a single rest point. Every unbalanced rest point has an unstable direction, so the starts that end there have volume zero. They form the boundaries between the endings.',
+        'Sixty copies of one start are each changed by the same small amount. Choose “On a boundary” and watch them part. Reduce ε to magnify the map.'),
+    'sec:model': ('Each tie changes at the product of the other two. The squares keep constant differences, so the two strongest ties keep their signs. The weakest crosses zero if it has to and takes the sign of their product.',
+        'Read the three coordinates of the solid as ties. Drag the red point to choose a start. Its two strongest coordinates name the corner it will reach.'),
+    'thm:landscape': ('A connected rest point has two eigenvalues, α > 0 > β. A small change splits into A inside the α-space, B inside the β-space and a mixed part. The mixed part cancels, and what is left is (α − β)(|A|² − |B|²).',
+        'Move one slider at a time. Then choose “Two camps”. The α-space is now a line, there is no room for A, and the first slider switches off.'),
+    'thm:convex': ('Replace the square by another function φ. The slope of the chord from β to α is the growth rate λ. A change inside an eigenspace grows when the slope of φ there is larger than λ. For a strictly convex φ this always happens at α and never at β.',
+        'Choose the cube and the largest number of positive eigenvalues. The state with every triad unbalanced becomes stable, and some random starts run to it.'),
+    'sec:convex': ('Take Gaussian variables of variance one and fix the sum of their squared correlations. The entropy is a strictly convex case of Theorem 4. Raising it leads from almost every start to correlations of equal size with balanced signs.',
+        'Raise the entropy, then lower it. Start at the unstable rest point and nudge it to watch the six variables sort themselves.'),
+    'prop:four': ('Pair each tie with the opposite one. The three sums p and the three differences q each follow the rule for three people. If p diverges first the group ends as one camp or two against two. If q does, one person stands against three.',
+        'Move the head start from p to q and watch the outcome change. At a dead heat, one person is left isolated.')}}
+# Short names where the first words of a citation are only initials.
+CREDITS = {ms.BALANCE: {
+    'Alt': 'Altafini · consensus with antagonistic ties', 'AKR': 'Antal, Krapivsky and Redner · jammed states',
+    'CFPB': 'Cisneros-Velarde, Friedkin, Proskurnikov and Bullo · the conjecture', 'DS': 'Dykema and Strawn · tight frames',
+    'DV': 'Dynnikov and Veselov · cubic flows without the diagonal constraint', 'FU': 'Fairlie and Ueno · the split for four',
+    'GKT': 'Gao, Kirillova and Tong · determinants of correlation matrices', 'Gro': 'Groisman · basins with tentacles',
+    'Har': 'Harary · balance and two factions', 'Hei': 'Heider · balanced triads',
+    'KGG': 'Kułakowski, Gawroński and Gronek · the symmetric model', 'K25': 'Kułakowski · capped dynamics',
+    'Lee': 'Lee and coauthors · avoiding saddles', 'MTG': 'Markdahl, Thunberg and Gonçalves · almost global convergence',
+    'MKKS': 'Marvel and coauthors · the model with self-appraisals', 'MSK': 'Marvel, Strogatz and Kleinberg · energy landscape',
+    'MB': 'McRae and Boumal · synchronization landscapes', 'Mei': 'Mei and coauthors · discrete-time models',
+    'TVD': 'Traag, Van Dooren and De Leenheer · another influence rule', 'V26': 'Vaccario and coauthors · review',
+    'ZS': 'Zhang and Strogatz · octopus-like basins'}}
 # Direct dependencies checked against the written arguments.
 USES = {
     ms.RADIAL: {'thm:main':['thm:fold','lem:rolle'],
@@ -168,6 +208,10 @@ USES = {
     ms.TRACE: {'thm:robust': ['lem:seven'], 'thm:checks': ['thm:clean']},
     ms.LISTS: {'thm:precision': ['lem:axes', 'lem:row'], 'lem:axes': ['lem:run'],
                'thm:lists': ['lem:row'], 'prop:queries': ['prop:columns']},
+    ms.BALANCE: {'thm:landscape': ['lem:onto'], 'thm:main': ['thm:landscape'],
+                 'thm:convex': ['thm:landscape', 'lem:onto'], 'cor:even': ['thm:convex'],
+                 'cor:equal': ['thm:main'], 'prop:basins': ['cor:equal'],
+                 'prop:four': ['thm:main']},
     ms.GRID: {'thm:sharp': ['prop:upper', 'lem:lower'], 'lem:ck': ['prop:upper', 'lem:lower'],
               'thm:sharpscores': ['lem:ck'], 'thm:scores': ['lem:boxes']},
 }
@@ -217,6 +261,10 @@ class Reader:
                 raise ValueError(f'Plate number mismatch {key}')
             visuals[key] = dict(tab=tab,title=title,plate=n,alt=alt,
                 intro=alt.split('. ',1)[1],lesson='')
+            if key in LESSONS.get(self.alias, {}):
+                visuals[key]['intro'],visuals[key]['lesson'] = LESSONS[self.alias][key]
+            if plate := INTERACTIVE.get(self.alias, {}).get(key):
+                visuals[key]['interactive'] = f'paper/{self.slug}/interactive/{plate}/'
         start = next(iter(self.steps))
         return dict(directory=f'../{self.alias}/', pdf=ms.STEMS.get(self.alias,'main')+'.pdf',start=start,macros={},
                     sections={'paper-start':start,**self.sections,**{k:k for k in visuals if k.startswith('sec:')}},
@@ -225,6 +273,7 @@ class Reader:
                                     'subsec:depth-bounded','subsec:depth-rank','subsec:separate-columns',
                                     'sec:field-separation'],
                         ms.LOSS: ['sec:4.1','sec:5.2'],
+                        ms.BALANCE: ['sec:5.1','sec:5.2','sec:four','sec:jammed'],
                         ms.COST: ['sec:1.1','sec:3.2','sec:3.3','sec:3.4','sec:3.5','sec:4.1'],
                         ms.PROFILES: ['sec:4.2','subsec:coloring'],
                     }.get(self.alias, []),
@@ -249,7 +298,8 @@ class Reader:
             nodes['thm:ambiguity']['context'] = ['sec:experiments','sec:improvement']
         for key,entry in re.findall(r'<li id="(bib-[^"]+)">(.*?)</li>',article,re.S):
             text = ' '.join(unescape(re.sub('<[^>]+>','',entry)).split())
-            nodes[key].update(bib=key,number="Source",title=text.split('.')[0],citation=text,
+            credits = CREDITS.get(self.alias)
+            nodes[key].update(bib=key,number="Source",title=credits[key[4:]] if credits else text.split('.')[0],citation=text,
                               urls=re.findall(r'href="(https?://[^"]+)"',entry))
         for block in re.split(r'(?=<h2 id=")',article):
             h = re.match(r'<h2 id="((?:sec|app):[^"]+)"',block)

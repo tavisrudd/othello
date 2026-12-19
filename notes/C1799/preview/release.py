@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as work:
     files = [Path(name) for name in fixed]
     for section in sections:
         files.extend(p.relative_to(site) for p in sorted((site/section).rglob('index.html')))
-    for folder in ('read', 'proof'):
+    for folder in ('read', 'proof', 'interactive'):
         files.extend(p.relative_to(site) for p in sorted((site/'paper').glob('*/'+folder+'/*'))
                      if p.suffix in {'.css', '.js', '.svg'} or p.match('ame-*.png'))
     # A changed path must not silently leave an old page or its assets behind.

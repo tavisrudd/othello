@@ -54,7 +54,7 @@
  <p>Runs close to a boundary linger near an unstable rest point. There the part of the change that points along an unstable direction grows exponentially, until one ending wins.</p>
 </section>
 </div>
-<p class="note">Private working demo. From the structural balance working note, Theorem 1 and Section 4. All runs are computed in floating point in this page.</p>
+<p class="note">From Theorem 1 and Section 4 of the paper. The frequencies are observations, not part of the paper. All runs are computed in floating point in this page.</p>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -194,7 +194,7 @@ function frame(){tick++;
   if(head<fan[0].length-1){head=Math.min(fan[0].length-1,head+Math.ceil(fan[0].length/240));apart()}
   requestAnimationFrame(frame)}
 repaint=()=>{if(map)paint()};
-page(5);choose('rest');flips();new ResizeObserver(paint).observe($('map'));requestAnimationFrame(frame);
+page('spread');choose('rest');flips();new ResizeObserver(paint).observe($('map'));requestAnimationFrame(frame);
 window.demo={choose,set(a,e){n=a;eps=e},finish(){while(refine(1e9));head=fan[0].length-1;paint();apart()},sample(k){while(stat[0].runs<k)sample(50);flips();return stat},split(){return copies.filter(c=>c.end[0]!==ref[0]).length},
  // Lock: after decision the pattern never changes; compare with the slower general integrator.
  check(N,m){let keep=0,agree=0;for(let i=0;i<N;i++){const Z=randomZ(m),z=flat(Z),[c,t]=decide(z,m);for(let k=0;k*DT<t+30;k++)step(z,m);if(camps(z,m)===c)keep++;

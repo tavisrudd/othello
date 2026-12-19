@@ -25,7 +25,9 @@ const cases=[
   {'thm:main':['sec:upper'],'thm:fold':['sec:fold'],'thm:uniform':['sec:long'],
    'thm:list':['sec:inverse'],'thm:settings':['sec:settings','sec:adaptive']}],
  ['repair-prices','repair-prices',21,
-  'thm:order',3,'thm:ambiguity',{'thm:depth':['sec:depth']}]
+  'thm:order',3,'thm:ambiguity',{'thm:depth':['sec:depth']}],
+ ['structural-balance-almost-every-start','structural-balance-almost-every-start',8,
+  'thm:landscape',2,'lem:onto',{}]
 ];
 const errors=[], delay=()=>new Promise(resolve=>setTimeout(resolve,100));
 for(const [slug,alias,count,start,plate,proof,routes] of cases){
@@ -60,6 +62,19 @@ for(const [slug,alias,count,start,plate,proof,routes] of cases){
      return top>=box.top-1&&top<box.bottom};
    test(visible(id(start)),'initial position');
    test(id('plate').hash==='#page='+(plate+1),'guide '+id('plate').hash);
+   const plateFrame=id('model').querySelector('iframe');
+   test(Boolean(plateFrame)===Boolean(profile.visuals[start].interactive),'interactive figure');
+   if(plateFrame){
+    for(let i=0;i<40&&!parseInt(plateFrame.style.height);i++)await delay();
+    const inner=plateFrame.contentWindow.document;
+    test(parseInt(plateFrame.style.height)>300,'interactive height');
+    test(inner.documentElement.classList.contains('embed')&&inner.getElementById('status').textContent.length>5,'interactive content');
+    test(inner.documentElement.scrollWidth<=inner.documentElement.clientWidth+1,'interactive overflow');
+    test(inner.documentElement.dataset.theme===d.documentElement.dataset.theme,'interactive theme');
+    id('choices').querySelector('button').click();
+    const picture=id('model').querySelector('img');
+    for(let i=0;i<40&&!picture?.naturalWidth;i++)await delay();
+   }
    const image=id('model').querySelector('img');
    test(image?.alt.startsWith('Plate '+plate+'. ')&&image.naturalWidth>0,'guide image');
    const expected=[];

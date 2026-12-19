@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Interactive figures in the proof explorer</title>
+<script type="module">
+// Work each figure inside the proof explorer, on a desktop and a phone width.
+const base='/math-papers-summary/paper/structural-balance-almost-every-start/proof/';
+const errors=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(f,n=400)=>{for(let i=0;i<n;i++){try{const v=f();if(v)return v}catch(e){}await wait(10);await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)})}return null};
+const set=(doc,id,v)=>{const e=doc.getElementById(id);e.value=v;e.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}))};
+const status=doc=>doc.getElementById('status').textContent;
+const steps={
+ 'thm:main':['spread',async d=>{d.querySelector('[data-kind=edge]').click();const n=+status(d).match(/(\d+) of 60/)?.[1];return n>10}],
+ 'sec:model':['three',async d=>{
+   const w=d.defaultView,c=d.getElementById('solid'),label=()=>c.getAttribute('aria-label'),b=c.getBoundingClientRect();
+   c.setPointerCapture=()=>{};const p=w.demo.where(),before=label();
+   const ev=(t,x,y)=>c.dispatchEvent(new w.PointerEvent(t,{clientX:b.left+x,clientY:b.top+y,bubbles:true,pointerId:1}));
+   ev('pointerdown',p[0],p[1]);ev('pointermove',p[0]+25,p[1]+25);ev('pointerup',p[0]+25,p[1]+25);
+   const dragged=label()!==before;d.getElementById('down').click();return dragged&&status(d).includes('product is minus')}],
+ 'thm:landscape':['rest',async d=>{set(d,'a',0);set(d,'b',.4);const falls=status(d).includes('falls');d.querySelector('[data-state=bal]').click();return falls&&d.getElementById('a').disabled}],
+ 'thm:convex':['convex',async d=>{d.querySelector('[data-m="3"]').click();set(d,'k',5);return status(d).includes('all-unbalanced state: stable')}],
+ 'sec:convex':['entropy',async d=>{d.getElementById('stall').click();const held=d.defaultView.demo.finish().includes('at rest');d.getElementById('nudge').click();return held&&/^Settled/.test(d.defaultView.demo.finish())}],
+ 'prop:four':['race',async d=>{set(d,'c',-.8);const a=status(d);set(d,'c',.8);const b=status(d);d.getElementById('heat').click();return a.includes('sums p')&&b.includes('differences q')&&status(d).includes('together')}],
+};
+for(const width of [1300,390]){
+ const frame=document.createElement('iframe');frame.width=width;frame.height=1000;
+ const fail=m=>errors.push(width+' '+m);
+ const loaded=new Promise(r=>frame.onload=r);frame.src=base+'#thm:main';document.body.replaceChildren(frame);await loaded;
+ const w=frame.contentWindow,d=w.document;w.addEventListener('error',e=>fail(e.message));
+ for(const [key,[name,act]] of Object.entries(steps)){
+  // Move by the step links, as a reader does.
+  const link=[...d.querySelectorAll('.chapters a')].find(a=>a.hash==='#'+key);
+  if(!link){fail('no step link '+key);continue}
+  link.click();
+  const plate=await until(()=>{const f=d.querySelector('#model iframe');return f?.src.includes('/interactive/'+name+'/')&&f.contentWindow.demo!==undefined&&parseInt(f.style.height)>250&&f});
+  if(!plate){fail(key+' figure did not load');continue}
+  const inner=plate.contentWindow.document;
+  plate.contentWindow.addEventListener('error',e=>fail(key+' '+e.message));
+  plate.scrollIntoView(); // browsers pause layout callbacks in frames that are off screen
+  try{if(!await act(inner))fail(key+' interaction: '+status(inner))}catch(e){fail(key+' '+e)}
+  if(inner.documentElement.scrollWidth>inner.documentElement.clientWidth+1)fail(key+' overflow');
+  if(getComputedStyle(inner.querySelector('header')).display!=='none')fail(key+' frame header shown');
+  if(d.querySelector('#text').textContent.length<150)fail(key+' explanation missing');
+  if(d.documentElement.scrollWidth>d.documentElement.clientWidth+1)fail(key+' page overflow');
+  if(!await until(()=>Math.abs(parseInt(plate.style.height)-inner.querySelector('main').getBoundingClientRect().height)<=3))fail(key+' height '+plate.style.height+' '+inner.querySelector('main').getBoundingClientRect().height);
+ }
+ // The figure follows the page theme, and the printed plate can replace it.
+ const root=d.documentElement,old=root.dataset.theme;root.dataset.theme=old==='carbon'?'atlas':'carbon';
+ if(!await until(()=>d.querySelector('#model iframe').contentWindow.document.documentElement.dataset.theme===root.dataset.theme))fail('theme');
+ d.querySelector('#choices button').click();
+ if(!await until(()=>d.querySelector('#model img')?.naturalWidth))fail('printed plate');
+ d.querySelector('#choices button').click();
+ if(!d.querySelector('#model iframe'))fail('return to the figure');
+}
+await fetch('/report',{method:'POST',body:JSON.stringify({errors})});
+</script>

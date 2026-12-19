@@ -43,7 +43,7 @@
  <p>On a heavy curve the two weakest have equal size and the product is negative or zero. Neither can win, and the flow stops at a saddle, where a single correlation is left. The red circles are the exception: they are already at rest.</p>
 </section>
 </div>
-<p class="note">Private working demo. Paths are computed in floating point in this page.</p>
+<p class="note">From Sections 1 and 3 of the paper. Paths are computed in floating point in this page.</p>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -174,7 +174,7 @@ cv.onpointermove=e=>{if(!grip)return;
 cv.onpointerup=cv.onpointercancel=()=>{if(grip?.point&&!calm)head=0;grip=null};
 cv.onkeydown=e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();yaw+=k[0];tilt=Math.max(-1.5,Math.min(1.5,tilt+k[1]));draw()};
 function frame(){if(!grip&&head<path.length-1){head=Math.min(path.length-1,head+2);draw();plot(path[head])}requestAnimationFrame(frame)}
-turn();start([-.62,.5,.6]);repaint=draw;page(1);new ResizeObserver(draw).observe(cv);document.fonts?.ready.then(draw);requestAnimationFrame(frame);
+turn();start([-.62,.5,.6]);repaint=draw;page('three');new ResizeObserver(draw).observe(cv);document.fonts?.ready.then(draw);requestAnimationFrame(frame);
 window.demo={where(){return view(p.map(v=>v*t*Math.sqrt(3)))},go(u,d){dir=d;start(u);return path.at(-1)},end(){head=path.length-1;words();draw()}};
 }
 </script>

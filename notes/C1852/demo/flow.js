@@ -85,14 +85,29 @@ function pentagon(){const S=zeros(6);for(let i=0;i<6;i++)for(let j=0;j<i;j++)S[i
 const minus=(x,d=2)=>x.toFixed(d).replace(/^-(0\.?0*)$/,'$1').replace('-','−');
 
 // Page frame: running label, plate links and theme. The theme is kept across plates.
-const PLATES=[['entropy.html','Entropy'],['three.html','Three variables'],['rest.html','Unstable rest points'],['convex.html','Convexity'],['ring.html','A ring of neurons'],['spread.html','Sensitivity']];
+// The public copy sets PUBLIC. The ring of neurons is not part of the paper.
+const PUBLIC=false;
+const PLATES=[['entropy','Entropy'],['three','Three variables'],['rest','Unstable rest points'],['convex','Convexity'],['race','Four people'],['spread','Sensitivity'],['ring','A ring of neurons']].filter(([name])=>!PUBLIC||name!=='ring');
+// Inside a Reader the plate shows only its controls and figures, and follows the Reader's theme.
+const EMBED=parent!==window&&new URLSearchParams(location.search).has('embed');
 let repaint=()=>{};
-function page(k){
-  const h=$('head');
-  h.innerHTML=`<div class="trail"><span>VISUAL GUIDE / 0${k+1} / CONVEX BALANCE FLOWS</span><button id="theme" type="button"></button></div><nav class="plates" aria-label="Plates"></nav>`;
-  PLATES.forEach(([href,name],i)=>{const a=document.createElement('a');a.textContent=name;if(i===k)a.setAttribute('aria-current','page');a.onclick=()=>{a.href=href+'#'+document.documentElement.dataset.theme};a.href=href;h.querySelector('nav').append(a)});
-  const theme=t=>{document.documentElement.dataset.theme=t;$('theme').textContent=t==='carbon'?'Atlas':'Carbon';repaint()};
-  $('theme').onclick=()=>theme(document.documentElement.dataset.theme==='carbon'?'atlas':'carbon');
-  theme(['carbon','atlas'].includes(location.hash.slice(1))?location.hash.slice(1):matchMedia('(prefers-color-scheme:dark)').matches?'carbon':'atlas');
+function page(name){
+  const root=document.documentElement,h=$('head'),k=PLATES.findIndex(p=>p[0]===name);
+  const back=PUBLIC?'<a href="../../">← Structural balance</a>':'INTERACTIVE / STRUCTURAL BALANCE';
+  h.innerHTML=`<div class="trail"><span>${back}</span><button id="theme" type="button"></button></div><nav class="plates" aria-label="Plates"></nav>`;
+  PLATES.forEach(([key,title],i)=>{const a=document.createElement('a');a.textContent=title;if(i===k)a.setAttribute('aria-current','page');a.href=PUBLIC?`../${key}/`:`${key}.html`;h.querySelector('nav').append(a)});
+  const theme=t=>{root.dataset.theme=t;$('theme').textContent=t==='carbon'?'◑ Atlas':'◐ Carbon';repaint()};
+  if(EMBED){
+    root.classList.add('embed');
+    const outer=parent.document.documentElement,follow=()=>theme(outer.dataset.theme==='carbon'?'carbon':'atlas');
+    follow();new MutationObserver(follow).observe(outer,{attributes:true,attributeFilter:['data-theme']});
+    const main=document.querySelector('main');
+    new ResizeObserver(()=>parent.postMessage({plateHeight:Math.ceil(main.getBoundingClientRect().height)},location.origin)).observe(main);
+    return;
+  }
+  // The theme choice is shared with the rest of the site.
+  let saved;try{saved=localStorage.theme}catch(e){}
+  $('theme').onclick=()=>{const t=root.dataset.theme==='carbon'?'atlas':'carbon';try{localStorage.theme=t}catch(e){}theme(t)};
+  theme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'carbon':'atlas'));
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

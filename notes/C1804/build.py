@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import highlight
+import interactive
 
 here = Path(__file__).resolve().parent
 site = Path(sys.argv[1]).resolve()
@@ -176,6 +177,7 @@ html = html.replace('</head>',f'<link rel="stylesheet" href="{desk_asset("desk.c
                                f'<script src="{route}reader.js"></script><script src="{desk_asset("desk.js")}"></script></body></html>')
 for asset in ('desk.js','desk.css'):
     (book/asset).write_bytes((here/asset).read_bytes())
+interactive.publish(alias, dest.parent)
 # Keep the publication record separate from the reading actions. A second
 # build may start from a page that already contains the companion links.
 if 'class="paper-actions"' not in page:

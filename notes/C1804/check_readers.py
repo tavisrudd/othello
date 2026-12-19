@@ -40,6 +40,7 @@ SECTION_PROOFS = {
         'thm:list': ['sec:inverse'], 'thm:settings': ['sec:settings', 'sec:adaptive']},
     'repair-prices': {'thm:depth': ['sec:depth']},
 }
+REAL_TIME = {'balanceQA.html'}
 WIDTH_PAPER = 'surviving-block-loss'
 
 
@@ -206,10 +207,33 @@ class LocalHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_POST(self):
+        self.server.report = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        self.server.reported.set()
+        self.send_response(204)
+        self.end_headers()
+
     def end_headers(self):
         self.send_header('Content-Security-Policy',
             "default-src 'self' 'unsafe-inline' data:; connect-src 'self'; object-src 'none'")
         super().end_headers()
+
+
+def real_time(url, server):
+    """Animated figures need real frames. An accelerated clock starves them."""
+    server.reported = threading.Event()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        process = subprocess.Popen(['chromium','--headless=new','--disable-gpu','--disable-background-networking',
+            '--no-first-run','--no-proxy-server','--remote-debugging-port=0',
+            '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--window-size=1400,1100',
+            '--user-data-dir='+profile,url],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        try:
+            if not server.reported.wait(120):
+                return ['no report within two minutes']
+            return server.report['errors']
+        finally:
+            process.terminate()
+            process.wait(timeout=20)
 
 
 def browser(site, tests=None):
@@ -240,6 +264,12 @@ def browser(site, tests=None):
             try:
                 for test in tests:
                     url = f'http://127.0.0.1:{server.server_port}/{test.name}'
+                    if test.name in REAL_TIME:
+                        errors = real_time(url, server)
+                        if errors != []:
+                            raise ValueError(f'{test.name}: {str(errors)[:350]}')
+                        print(f'{test.name} passed',flush=True)
+                        continue
                     with tempfile.TemporaryDirectory() as profile:
                         result = subprocess.run(['chromium','--headless','--disable-gpu',
                             '--disable-background-networking','--no-first-run','--no-proxy-server',

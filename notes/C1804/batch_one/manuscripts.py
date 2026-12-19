@@ -17,11 +17,11 @@ PAPERS = Path(__file__).resolve().parents[3] / 'papers'
 sys.path.insert(0, str(PAPERS / 'scripts'))
 import reader_batch as batch
 
-TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES, RADIAL, REPAIR = PAPERS_IN_BATCH = (
+TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES, RADIAL, REPAIR, BALANCE = PAPERS_IN_BATCH = (
     'balanced-trace-decoding', 'ordered-allocation-tests', 'edit-robust-summaries',
     'surviving-block-loss', 'attention-subset-cost', 'projective-block-recovery',
     'ordered-reconstruction', 'channel-information-profiles',
-    'radial-moment-inversion', 'repair-prices')
+    'radial-moment-inversion', 'repair-prices', 'structural-balance-almost-every-start')
 STEMS = {REPAIR: 'repair_prices'}
 # Papers edited here since their last export. The Reader keeps the released text.
 # Remove an entry when the paper is exported.
@@ -39,6 +39,7 @@ PROOFS = {
     ACCESS: 'lem:plane lem:plane-distance lem:votes lem:extract prop:star prop:integration prop:lift lem:sample lem:threshold lem:overlap prop:verification',
     TRACE: 'thm:clean lem:seven prop:vote',
     LISTS: 'lem:run lem:axes lem:row prop:columns prop:queries',
+    BALANCE: 'lem:onto thm:landscape thm:convex cor:even thm:main cor:equal prop:basins prop:four',
     GRID: 'prop:states lem:boxes prop:upper lem:lower thm:sharp thm:one thm:fixed lem:ck thm:sharpscores',
 }
 # Reading routes for results proved across sections. Do not wrap intervening
@@ -55,6 +56,7 @@ ROUTES = {
     TRACE: {'thm:robust': (5,), 'thm:checks': (6,)},
     LISTS: {'thm:precision': (2, 3, 4, 5), 'thm:lists': (6,)},
     GRID: {'thm:scores': (3,)},
+    BALANCE: {},
 }
 # Source spans, inclusive, from batch_review/sol-oracle.org. The route
 # links are coarse section anchors, not proof wrappers or exact boundaries.
@@ -69,18 +71,20 @@ ARGUMENTS = {
     'thm:lists': ('main.tex', 492, 569, (2, 3, 4, 5)),
     'thm:scores': ('main.tex', 258, 346, ()),
 }
+# Figures drawn in TeX are cropped from the released PDF: page, top, bottom, description.
 FIGURES = {
     'fig:hidden': (1, 458, 555, 'Two data sets shade the same query cells before deletion.'),
+    'fig:triad': (3, 72, 259, 'Directions of three appraisals in the plane. Four balanced states attract. Thick curves separate their basins and join four sources through six saddles.'),
     'fig:hook': (6, 173, 295, 'A boundary path with six steps of each kind and the cell specified by steps i and j.'),
 }
 BIB = re.compile(r'\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', re.S)
 CITE = re.compile(r'\\cite(?:\[([^]]+)\])?\{([^}]+)\}')
 HEAD = re.compile(r'\\(section\*?|subsection)\{([^}]+)\}(?:\s*\\label\{([^}]+)\})?')
-BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|remark|example)\}(?:\[[^\]]+\])?\s*\\label\{([^}]+)\}')
+BEGIN = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|remark|example)\}(\[(?:[^\[\]]|\[[^\]]*\])+\])?\s*\\label\{([^}]+)\}')
 PROOF = re.compile(r'\\begin\{proof\}(?:\[(?:Proof|Completion of the proof) of (?:the first bound in Theorem~\\ref|Theorem~\\ref|\\eqref)\{([^}]+)\}\])?')
 MATH = re.compile(r'\$([^$]+)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]|\\begin\{align\*\}(.*?)\\end\{align\*\}', re.S)
 EQ = re.compile(r'\\begin\{equation\}\\label\{([^}]+)\}(.*?)\\end\{equation\}', re.S)
-FLOAT = re.compile(r'\\begin\{(figure|table)\}\[ht\](.*?)\\caption\{(.*?)\}\\label\{([^}]+)\}\s*\\end\{\1\}', re.S)
+FLOAT = re.compile(r'\\begin\{(figure|table)\}\[h?t\](.*?)\\caption\{(.*?)\}\s*\\label\{([^}]+)\}\s*\\end\{\1\}', re.S)
 
 
 def require(ok, msg):
@@ -105,6 +109,10 @@ def inputs(alias):
 
     stem = STEMS.get(alias, 'main')
     raw = read(stem+'.tex').decode()
+    if alias == BALANCE:
+        require(raw.count(r'\input{triad}') == 1, 'triad figure')
+        read('triad.tex')
+        raw = raw.replace(r'\input{triad}', '')
     full = re.sub(r'\\input\{([\w-]+)\}', lambda m: read(m[1]+'.tex').decode(), raw)
     if alias == REPAIR:
         require(full.count(r'\input{separations}') == 1, 'nested separations section')
@@ -192,7 +200,7 @@ def prepare(alias, full, disclosure, pdf):
         idx[k]['prior'] = [sections[n] for n in prior]
         idx[k]['argument'] = [name, first, last]
     for k, m, (page,n) in zip(keys, PROOF.finditer(main), proof_pages, strict=True):
-        previous = list(BEGIN.finditer(main[:m.start()]))[-1][2]
+        previous = list(BEGIN.finditer(main[:m.start()]))[-1][3]
         require((m[1] or previous) == k, (k, previous))
         expected_title = 'Proof.'
         if m[1]:
@@ -216,8 +224,9 @@ def article(alias):
     with pdf:
         idx, headings, (title, author, date), intro, main = prepare(alias, full, disclosure, pdf)
         images = {}
-        if alias == GRID:
-            for key, (page, top, bottom, alt) in FIGURES.items():
+        if alias in (GRID, BALANCE):
+            keys = [k for _, _, _, k in FLOAT.findall(main)]
+            for key, (page, top, bottom, alt) in ((k, FIGURES[k]) for k in keys if k in FIGURES):
                 require(idx[key]['page'] == page, key)
                 p = pdf[page-1]
                 clip = pymupdf.Rect(75, top, p.rect.width-75, bottom)
@@ -237,9 +246,14 @@ def article(alias):
         return token(f'<{h} id="{key}">{escape(idx[key]["title"])}</{h}>')
 
     def statement(m):
-        k = m[2]
-        subtitle = re.search(r'\[([^]]+)\]', m[0])
-        suffix = ' (' + escape(subtitle[1]) + ')' if subtitle else ''
+        k = m[3]
+        suffix = ''
+        if m[2]:
+            # A credit such as [Author {\cite[Lemma~1]{key}}] keeps its link.
+            text = re.sub(r'\{(\\cite(?:\[[^]]*\])?\{[^}]+\})\}', r'\1', m[2][1:-1])
+            marks = []
+            text = CITE.sub(lambda c: marks.append(cite(c)) or marks[-1], text)
+            suffix = ' (' + escape(text) + ')'
         return token(f'<div class="statement" id="{k}" data-for="{k}">'
                      f'<h3><a href="#{k}">{idx[k]["title"]}</a>{suffix}</h3>')
 

@@ -35,16 +35,16 @@
 <div class="spread why">
 <section>
  <div class="head"><h2>The rule at each end</h2><i>local argument</i></div>
- <p>The slope of the chord is the multiplier λ that holds the total strength fixed. A small change inside the α-eigenspace grows if φ is steeper at α than the chord. A change inside the β-eigenspace grows if φ is steeper at β than the chord. Mixed changes meet the chord's own slope and do neither.</p>
- <p>If φ is strictly convex, the tangent at α is always steeper than the chord and the tangent at β is always less steep. So the only stable case is the one with no room for a change at α: a single positive eigenvalue. Those are the balanced states.</p>
+ <p>The slope of the chord is the multiplier λ that holds the total strength fixed. A small change inside the α-eigenspace grows if φ has a larger slope at α than the chord. A change inside the β-eigenspace grows if φ has a larger slope at β than the chord. Mixed changes meet the chord's own slope and do neither.</p>
+ <p>If φ is strictly convex, the slope at α is always larger than the chord's and the slope at β is always smaller. So the only stable case is the one with no room for a change at α: a single positive eigenvalue. Those are the balanced states.</p>
 </section>
 <section>
  <div class="head"><h2>The cube lets the wrong answer win</h2><i>exact example</i></div>
- <p>Choose the cube and set the number of positive eigenvalues to its largest value. This is the all-unbalanced state. The curve bends down on the left of zero. At α it is now less steep than the chord, so nothing grows there. It is steeper at β, but β is a single eigenvalue and leaves no room for a change. The state is stable, and some random starts run to it.</p>
+ <p>Choose the cube and set the number of positive eigenvalues to its largest value. This is the all-unbalanced state. The curve bends down on the left of zero. At α its slope is now smaller than the chord's, so nothing grows there. Its slope at β is larger, but β is a single eigenvalue and leaves no room for a change. The state is stable, and some random starts run to it.</p>
  <p>Convexity is what rules this out. The square and the fourth power have it. The cube does not.</p>
 </section>
 </div>
-<p class="note">Private working demo. From the structural balance working note, Section 3. The runs are computed in floating point in this page.</p>
+<p class="note">From Section 3 of the paper. The runs are computed in floating point in this page.</p>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -69,8 +69,8 @@ function draw(){
     el('line',{x1:x(t),x2:x(t),y1:y(f(t)),y2:y(0),stroke:'var(--muted)','stroke-dasharray':'2 3'},s);
     el('text',{x:x(t),y:y(0)+(f(t)<0?-10:22),'text-anchor':'middle'},s,`${l} × ${mult}`)}
   el('text',{x:44,y:24,'font-size':16},s,'φ(t) = t'+({2:'²',3:'³',4:'⁴'})[m]);
-  const word=d=>Math.abs(d)<1e-12?'equal to':d>0?'steeper than':'less steep than';
-  $('slopes').textContent=`The curve at α (solid blue) is ${word(q.sa)} the chord: ${q.A?(q.sa>0?`${q.A} unstable directions`:`${q.A} directions, none unstable`):'no room for a change here'}. At β (dashed red) it is ${word(q.sb)} the chord: ${q.B?(q.sb>1e-12?`${q.B} unstable directions`:`${q.B} directions, none unstable`):'no room for a change here'}.`;
+  const word=d=>Math.abs(d)<1e-12?'equal to':d>0?'larger than':'smaller than';
+  $('slopes').textContent=`The slope at α (solid blue) is ${word(q.sa)} the chord's: ${q.A?(q.sa>0?`${q.A} unstable directions`:`${q.A} directions, none unstable`):'no room for a change here'}. At β (dashed red) it is ${word(q.sb)} the chord's: ${q.B?(q.sb>1e-12?`${q.B} unstable directions`:`${q.B} directions, none unstable`):'no room for a change here'}.`;
   s.setAttribute('aria-label',$('slopes').textContent);
   const kind=k===1?'the balanced state':k===n-1?'the all-unbalanced state':'a rest point with '+k+' positive eigenvalues';
   $('status').textContent=`For ${kind}: ${q.up===0?'stable':q.up+' unstable direction'+(q.up>1?'s':'')}.`;
@@ -91,7 +91,7 @@ $('n').oninput=e=>{n=+e.target.value;k=Math.min(k,n-1);$('k').max=n-1;$('k').val
 $('k').oninput=e=>{k=+e.target.value;draw()};
 $('again').onclick=start;
 function frame(){if(runs.some(r=>!r.end&&r.t<4000)){advance();tally()}requestAnimationFrame(frame)}
-page(3);draw();start();requestAnimationFrame(frame);
+page('convex');draw();start();requestAnimationFrame(frame);
 window.demo={set(a,b,c){m=a;n=b;k=c;$('n').value=n;$('k').max=n-1;$('k').value=k;draw();start()},finish(){for(let i=0;i<1500&&runs.some(r=>!r.end);i++)advance();return tally().join(' ')},info};
 }
 </script>

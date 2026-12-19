@@ -20,7 +20,7 @@
  <button id="stall" type="button">Start at an unstable rest point</button>
  <button id="nudge" type="button">Nudge</button>
  <label for="n">Variables <input id="n" type="range" min="3" max="12" step="1" value="8"><output id="nOut" for="n"></output></label>
- <label for="r">Strength <i>r</i> <input id="r" type="range" min="0.1" max="1" step="0.05" value="0.8"><output id="rOut" for="r"></output></label>
+ <label for="r">Strength <i>κ</i> <input id="r" type="range" min="0.1" max="1" step="0.05" value="0.8"><output id="rOut" for="r"></output></label>
 </div>
 
 <p id="status" role="status"></p>
@@ -43,18 +43,18 @@
 <div class="spread why">
 <section>
  <div class="head"><h2>Triads with product plus raise the entropy</h2><i>local argument</i></div>
- <p>Give every variable variance one. Write the correlations as <i>r z<sub>ij</sub></i>, with the sum of <i>z<sub>ij</sub></i>² over ordered pairs fixed at one. When <i>r</i> is small, the entropy is</p>
- <p class="math">½ ln det <i>C</i> = −<i>r</i>²/4 + <i>r</i>³ ∑ <i>z<sub>ij</sub> z<sub>jk</sub> z<sub>ki</sub></i> + …</p>
+ <p>Give every variable variance one. Write the correlations as <i>κ z<sub>ij</sub></i>, with the sum of <i>z<sub>ij</sub></i>² over ordered pairs fixed at one. When <i>κ</i> is small, the entropy is</p>
+ <p class="math">½ ln det <i>C</i> = −<i>κ</i>²/4 + <i>κ</i>³ ∑ <i>z<sub>ij</sub> z<sub>jk</sub> z<sub>ki</sub></i> + …</p>
  <p>up to the constant for independent variables. The sum runs over triads. The first term is the same for every arrangement. The second is the first to see the signs: a triad whose three signs multiply to plus raises the entropy, and one whose signs multiply to minus lowers it. If every triad multiplies to plus, the variables form at most two camps, positive inside and negative across.</p>
 </section>
 <section>
  <div class="head"><h2>Every other rest point is unstable</h2><i>from the paper</i></div>
- <p>The flow has many other points of rest. Every one except the two-camp states has a direction in which the entropy can still rise, so almost every start misses them. This holds at each strength up to <i>r</i> = 1. It is the strictly convex case of the theorem in the structural balance working note, which is under review.</p>
+ <p>The flow has many other points of rest. Every one except the two-camp states has a direction in which the entropy can still rise, so almost every start misses them. This holds at each strength up to <i>κ</i> = 1. It is Theorem 4 of the paper, applied to the entropy.</p>
  <p>To see one, select “Start at an unstable rest point”. Six variables rest with half of their triads of each kind. Then nudge them.</p>
  <p>Lowering the entropy reverses every sign in the answer. The final correlations again have equal strength, but every triad multiplies to minus.</p>
 </section>
 </div>
-<p class="note">Private working demo. The flow is computed in floating point in this page.</p>
+<p class="note">From Section 3 of the paper. The flow is computed in floating point in this page.</p>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -172,7 +172,7 @@ $('stall').onclick=()=>{ // five friends in a ring, all other pairs negative: S�
 $('nudge').onclick=()=>{const e=randomZ(n);Z=unit(Z.map((a,i)=>a.map((x,j)=>x+.03*e[i][j])));running=true;keepGoing()};
 $('n').oninput=e=>{running=true;reset(randomZ(+e.target.value))};
 $('r').oninput=e=>{r=+e.target.value;keepGoing()};
-page(0);
+page('entropy');
 
 let drift=0;
 function frame(){

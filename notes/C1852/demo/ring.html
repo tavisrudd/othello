@@ -112,7 +112,7 @@ $('fresh').onclick=()=>start();$('clean').onclick=()=>start(false);
 $('e').oninput=e=>{eps=10**+e.target.value;start()};
 let tick=0;
 function frame(){if(running&&!done){advance(.12);if(ending(Z)===1&&hist.at(-1)[2]<1e-3)done=true;if(++tick%2===0||done)draw()}requestAnimationFrame(frame)}
-page(4);start();requestAnimationFrame(frame);
+page('ring');start();requestAnimationFrame(frame);
 window.demo={begin(e,noise=true){eps=e;start(noise)},finish(){for(let i=0;i<4000&&!done;i++){advance(.1);if(ending(Z)===1)done=true}draw();return $('status').textContent+' t='+time.toFixed(1)},run(span){for(let t=0;t<span;t+=.1)advance(.1);draw()}};
 }
 </script>

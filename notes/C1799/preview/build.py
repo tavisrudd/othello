@@ -52,6 +52,10 @@ for key, entry in atlas_data['papers'].items():
 # The catalogue can receive a release before its town appears in the atlas.
 # Keep these explicit so an accidental title mismatch still fails the build.
 pending_atlas = {
+    'Almost Every Symmetric Start Reaches Structural Balance': (
+        'Signed networks',
+        'When friends of friends influence one another, almost every symmetric group ends in at most two camps. Every other resting state has a direction in which small changes grow.',
+    ),
     'The Energy Barrier to Synchrony in a Split Square of Kuramoto Oscillators': (
         'Coupled oscillators',
         'In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.',
