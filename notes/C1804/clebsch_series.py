@@ -58,6 +58,10 @@ PROGRAMME = {'I': 'clebsch-rigidity', 'II': 'clebsch-factorization', 'III': 'cle
              'VI': 'icosahedral-cubic-pencil'}
 
 
+# The series coda has an unnumbered heading, so symbol maps name it by its anchor.
+CODA = 'clebsch-rigidity-from-sparse-shadows'
+
+
 def programme(pdf_path, info):
     """Draw the printed map of the six papers, with each box linked to its paper."""
     with pymupdf.open(pdf_path) as pdf:
@@ -206,7 +210,10 @@ def article(dest, main, source, labels, *, feedback, symbol_file, counts, own_pa
         refs = len(re.findall(r'\\(?:eqref|ref)\{' + re.escape(key) + r'\}',source))
         self_link = info['kind'] in KINDS.split('|')
         assert html.count(f'href="#{key}"') == refs + self_link, key
-    symbols = json.dumps(notation.glossary(labels,files=(symbol_file,)),ensure_ascii=False).replace('</',r'<\/')
+    scopes = dict(labels)
+    if f'id="{CODA}"' in html:
+        scopes[CODA] = dict(kind='series coda',number='')
+    symbols = json.dumps(notation.glossary(scopes,files=(symbol_file,)),ensure_ascii=False).replace('</',r'<\/')
     html = re.sub(r'doi:(10\.[^\s<>]+)\.(?=</p>)',r'<a href="https://doi.org/\1">doi:\1</a>.',html)
     html = re.sub(r'arXiv:(\d{4}\.\d+(?:v\d+)?)',r'<a href="https://arxiv.org/abs/\1">arXiv:\1</a>',html)
     routes = [f'paper/{alias}/' for alias in PROGRAMME.values()]
