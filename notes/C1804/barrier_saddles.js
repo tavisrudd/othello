@@ -16,7 +16,7 @@ function barrierSaddles(host,annotate=()=>{}) {
       <i style="color:var(--muted);white-space:nowrap">local argument</i>
     </div>
     <svg viewBox="0 0 360 254" role="group" aria-label="Four limiting saddles and their sign partitions"
-         style="width:100%;max-width:435px;margin:.2em auto;display:block;font:18px 'STIX Two Text',serif;text-anchor:middle;fill:var(--ink)">
+         style="width:100%;max-width:435px;margin:.2em auto;display:block;font:var(--svg) 'STIX Two Text',serif;text-anchor:middle;fill:var(--ink)">
       <path d="M31 39H143V151H31Z" stroke="var(--blue)" stroke-width="1.6"
             fill="var(--blue)" fill-opacity=".055"/>
       <path d="M12 95H151m-5 -4 5 4 -5 4M87 168V20m-4 5 4 -5 4 5"

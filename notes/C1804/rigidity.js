@@ -103,7 +103,7 @@ function createGuide($,element,jump,root){
     });
     xy.forEach(([cx,cy],i)=>{
       mark('circle',{cx,cy,r:15,fill:active.includes(i)?blue:ink});
-      mark('text',{x:cx,y:cy+6,style:'fill:var(--paper);font-size:20px'},i);
+      mark('text',{x:cx,y:cy+6,style:'fill:var(--paper)'},i);
     });
     const label=support?'Change '+support.join(', '):count?'Chord '+edge.join('–'):'Six columns';
     box.append(element('div',label,'r-label'));
@@ -149,7 +149,7 @@ function createGuide($,element,jump,root){
       if(vertex){
         const column=A.findIndex(v=>v.every((a,k)=>a===p[k]));
         circle(9,latest||support?.includes(column)?blue:ink);
-        mark('text',{x,y:y+5,style:'fill:var(--paper);font-size:15px'},column);
+        mark('text',{x,y:y+5,style:'fill:var(--paper);font-size:var(--svg-small)'},column);
       }else if(!multiplicity)circle(5.6,'none',red,1.8);
       else circle(3+multiplicity,blue,'none',0,.25+.23*multiplicity);
       if(latest)circle(11,'none',blue,1.5);

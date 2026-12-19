@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>Type size in Reader figures</title>
+<script type="module">
+// The type scale in notes/visual-proof-design.md, measured on rendered text.
+// Every size is a ratio to the prose beside the figure.
+const MAX=1.12,MIN=.68;
+const site='/math-papers-summary/',errors=[],seen={};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(f,n=150)=>{for(let i=0;i<n;i++){try{const v=f();if(v)return v}catch(e){}await wait(20)}return null};
+const own=el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim()).join(' ').trim();
+function* texts(root){
+ const w=root.ownerDocument.defaultView;
+ for(const el of root.querySelectorAll('*')){
+  if(el.tagName==='IFRAME'){yield* texts(el.contentDocument.body);continue}
+  const text=own(el);if(!text||['SCRIPT','STYLE','OPTION'].includes(el.tagName)||el.closest('.katex-mathml,sub,sup'))continue;
+  const box=el.getBoundingClientRect(),style=w.getComputedStyle(el);
+  if(!box.width||!box.height||style.visibility==='hidden')continue;
+  let size=parseFloat(style.fontSize);
+  if(el.ownerSVGElement){const m=el.getScreenCTM();size*=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))}
+  yield {text:text.slice(0,24),size,small:!!el.closest('tspan')||el.hasAttribute('baseline-shift')||!!el.closest('.katex')};
+ }
+}
+try{
+const list=new DOMParser().parseFromString(await (await fetch(site+'papers/')).text(),'text/html');
+const readers=[...list.querySelectorAll('a.reader-sigil')].map(a=>a.getAttribute('href').split('/')[1]);
+if(readers.length<20)errors.push('only '+readers.length+' readers listed');
+for(const [width,page] of [[1440,'read/'],[1300,'proof/'],[390,'proof/']])for(const alias of readers){
+ const frame=document.createElement('iframe');frame.width=width;frame.height=1000;
+ const loaded=new Promise(r=>frame.onload=r);frame.src=site+'paper/'+alias+'/'+page;document.body.replaceChildren(frame);await loaded;
+ const w=frame.contentWindow,d=w.document;await d.fonts.ready;
+ const profile=JSON.parse(d.getElementById('sources').textContent).profile;
+ const steps=[...d.querySelectorAll('.chapters a:not(#indexLink)')].map(a=>decodeURIComponent(a.hash.slice(1))).filter(Boolean);
+ const keys=profile?.visuals?Object.keys(profile.visuals):steps.length?steps:['thm:graph','thm:bridge'];
+ const scope=page==='read/'?'#companion ':'';
+ for(const key of keys){
+  w.location.hash=key;await wait(60);
+  const figure=await until(()=>{const f=[...d.querySelectorAll(scope+'figure')].find(f=>f.getBoundingClientRect().width>60);return f},40);
+  const prose=[...d.querySelectorAll(scope+'#text p')].find(p=>p.getBoundingClientRect().width>60);
+  // A step may open on another tab in the book. It must be measured somewhere.
+  seen[alias+' '+key]||=Boolean(figure&&prose);
+  if(!figure||!prose)continue;
+  const inner=figure.querySelector('iframe');
+  if(inner)await until(()=>inner.contentWindow.demo&&parseInt(inner.style.height)>200);
+  // Let the drawing's resize observer run before measuring.
+  for(let i=0;i<3;i++)await new Promise(r=>w.requestAnimationFrame(r));
+  const T=parseFloat(w.getComputedStyle(prose).fontSize);
+  let big=null,tiny=null;
+  for(const item of texts(figure)){const r=item.size/T;if(!big||r>big.r)big={...item,r};if(!item.small&&(!tiny||r<tiny.r))tiny={...item,r}}
+  const note=(x,what)=>errors.push(`${alias} ${width} ${key}: ${what} “${x.text}” ${x.r.toFixed(2)}`);
+  if(big?.r>MAX)note(big,'large');if(tiny?.r<MIN)note(tiny,'small');
+ }
+}
+for(const [step,ok] of Object.entries(seen))if(!ok)errors.push(step+': figure never shown');
+}catch(e){errors.push(String(e.stack||e))}
+await fetch('/report',{method:'POST',body:JSON.stringify({errors})});
+</script>

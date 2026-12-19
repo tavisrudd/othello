@@ -40,7 +40,7 @@ SECTION_PROOFS = {
         'thm:list': ['sec:inverse'], 'thm:settings': ['sec:settings', 'sec:adaptive']},
     'repair-prices': {'thm:depth': ['sec:depth']},
 }
-REAL_TIME = {'balanceQA.html'}
+REAL_TIME = {'balanceQA.html', 'typeQA.html'}
 WIDTH_PAPER = 'surviving-block-loss'
 
 
@@ -219,6 +219,27 @@ class LocalHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+SIZED = re.compile(r'font(?:-size)?\s*[:=]\s*["\']?[^;}"\']*?(?<![\w.-])\.?\d[\d.]*(?:px|rem|em|pt|cqi|vw)'
+                   r'|["\']?font-size["\']?\s*[:=]\s*["\']?\d+(?![\d.]*%)')
+
+
+def type_scale():
+    """Figure files name a size from figure_type.css and never write a number."""
+    demo = HERE.parent/'C1852/demo'
+    guides = [HERE/f'{name}.{kind}' for name in ('ame','barrier_network','chordal','m1','plates','recovery','rigidity','skewness')
+              for kind in ('css','js')] + [HERE/'barrier.js', HERE/'barrier_saddles.js', *sorted(demo.glob('*.html'))]
+    found = []
+    for path in guides:
+        for n, line in enumerate(path.read_text().splitlines() if path.is_file() else [], 1):
+            # The prose beside a figure and fluid sizes between two named sizes are exempt.
+            for rule in re.split(r'(?<=})', line):
+                if '#text' not in rule and '#paperText' not in rule and 'clamp(var(--' not in rule and SIZED.search(rule):
+                    found.append(f'{path.name}:{n}')
+    if found:
+        raise ValueError(f'Use a size from figure_type.css: {found[:8]}')
+    print('figure type scale: local styles name their sizes')
+
+
 def real_time(url, server):
     """Animated figures need real frames. An accelerated clock starves them."""
     server.reported = threading.Event()
@@ -228,8 +249,8 @@ def real_time(url, server):
             '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--window-size=1400,1100',
             '--user-data-dir='+profile,url],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
-            if not server.reported.wait(120):
-                return ['no report within two minutes']
+            if not server.reported.wait(240):
+                return ['no report within four minutes']
             return server.report['errors']
         finally:
             process.terminate()
@@ -303,6 +324,7 @@ def main():
     parser.add_argument('site',type=Path)
     parser.add_argument('--browser',action='store_true')
     args = parser.parse_args()
+    type_scale()
     site = args.site.resolve()
     readers = paper_routes.pages(site/'paper', '*/read/index.html')
     if not readers:

@@ -417,6 +417,33 @@ breadcrumbs without a Home prefix, 7% separators and no permanently visible
 index scrollbar. Check keyboard, touch and narrow screens. Preserve the
 reader's place and make the starting state recoverable.
 
+### Type in interactive figures
+
+Text in a figure matches the prose beside it. Hierarchy comes from weight,
+colour, italics and space. One shared scale serves every Reader. It lives in
+`notes/C1804/figure_type.css` and `figure_type.js`, which the build adds to
+every Reader and to the stand-alone plates.
+
+| Size          | Relative to the prose | Use                                              |
+|---------------|-----------------------|--------------------------------------------------|
+| `--fs`        | 1                     | Controls, results, panel headings, evidence labels |
+| `--fs-note`   | 0.9                   | Captions and secondary rows                      |
+| `--fs-mono`   | 0.86                  | Numbers and labels in IBM Plex Mono              |
+| `--fs-small`  | 0.76                  | Dense grids only                                 |
+| `--svg`       | 1                     | Labels inside a drawing                          |
+| `--svg-small` | 0.88                  | Axis ticks and crowded marks in a drawing        |
+
+- [ ] Name one of these sizes. Never write a number in a figure's CSS, SVG or
+  script. A drawing scales with its width, so a fixed label size grows with it.
+  `--svg` corrects for that, and gives way slightly in narrow drawings.
+- [ ] Leave headings inside a figure at `--fs`. Keep result lines in regular
+  weight. The page title and the prose carry the larger type.
+- [ ] Run `python3 notes/C1804/check_readers.py papers/summary --browser`. It refuses
+  hard-coded sizes. `typeQA.html` then measures the rendered text of every step at
+  three widths. No text may exceed 1.12 times the prose or fall below 0.68 times.
+- [ ] If one figure looks wrong, change the shared scale or the drawing. Do not
+  add a local exception.
+
 ## Sign-off
 
 - [ ] **Story and exposition.** Read the final main guide alone. Can a
@@ -442,6 +469,8 @@ reader's place and make the starting state recoverable.
   Inspect the README at reading width. Check alt text, relative PNG paths,
   image order and count, Pages PDF links and page fragments. Test the live
   PDF after deployment. If deployment is pending, record the outstanding check.
+- [ ] **Interactive type.** Complete the checklist under
+  [Type in interactive figures](#type-in-interactive-figures).
 - [ ] **Interactive notation.** For native Reader guides, keep
   notation.json beside the guide source. Reuse the paper's scoped
   notation/symbols.tex entries. Run papers/scripts/guide_author.py with

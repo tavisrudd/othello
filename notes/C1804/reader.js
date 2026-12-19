@@ -95,6 +95,7 @@ function choose(i) {
   $('figtitle').textContent=next?'Choose the second state':'The graph & the ten phases';
   draw();
 }
+figureType($('argument').parentElement);
 const visual=profile && createGuide($,element,jump,root);
 const selectors=document.createElement('div');
 selectors.className='vertices';

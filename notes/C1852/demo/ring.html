@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A ring of neurons splits in two</title>
-<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="../../C1804/figure_type.css"><link rel="stylesheet" href="atlas.css">
 </head>
 <body>
 <main>
@@ -45,6 +45,7 @@
 </div>
 <p class="note">Private working demo. The count is from the structural balance working note, Theorem 2. The flow is computed in floating point in this page.</p>
 </main>
+<script src="../../C1804/figure_type.js"></script>
 <script src="flow.js"></script>
 <script>
 'use strict';
@@ -81,9 +82,9 @@ function scatter(){
   el('path',{d:'M'+Array.from({length:61},(_,i)=>x(3*i)+' '+y(Z0[0][1]/Math.cos(2*Math.PI/n)*Math.cos(Math.PI*i/60))).join('L'),fill:'none',stroke:'var(--ochre)','stroke-width':1.5},s);
   for(const d of [1,-1])el('line',{x1:60,x2:500,y1:y(d*LIMIT),y2:y(d*LIMIT),stroke:'var(--muted)','stroke-dasharray':'2 4'},s);
   for(let i=0;i<n;i++)for(let j=0;j<i;j++){const d=Math.min(i-j,n-i+j)*360/n,z=Z[i][j];el('circle',{cx:x(d)+((i*7+j*3)%11-5)*.9,cy:y(z),r:2.6,fill:z>0?'var(--blue)':'var(--paper)',stroke:z>0?'var(--blue)':'var(--rust)','stroke-width':1.2},s)}
-  el('text',{x:52,y:y(0)+5,'text-anchor':'end','font-size':14},s,0);
-  for(const d of [0,90,180])el('text',{x:x(d),y:228,'text-anchor':'middle','font-size':14},s,d+'°');
-  el('text',{x:60,y:14,'font-size':15},s,'strength');el('text',{x:500,y:14,'text-anchor':'end','font-size':14},s,'curve: the cosine ring. Dotted: two equal levels.');
+  el('text',{x:52,y:y(0)+5,'text-anchor':'end',class:'sm'},s,0);
+  for(const d of [0,90,180])el('text',{x:x(d),y:228,'text-anchor':'middle',class:'sm'},s,d+'°');
+  el('text',{x:60,y:14},s,'strength');el('text',{x:500,y:14,'text-anchor':'end',class:'sm'},s,'curve: the cosine ring. Dotted: two equal levels.');
   s.setAttribute('aria-label','Strength of every connection against the angle between its neurons');
 }
 function trace(){
@@ -92,9 +93,9 @@ function trace(){
   const line=(k,a)=>el('path',{d:'M'+hist.map(h=>x(h[0]).toFixed(1)+' '+y(h[k]).toFixed(1)).join('L'),fill:'none','stroke-width':2.4,...a},s);
   line(1,{stroke:'var(--blue)'});line(2,{stroke:'var(--rust)','stroke-dasharray':'7 5'});
   const a=hist.at(-1),apart=y(a[2])-y(a[1])>18;
-  el('text',{x:x(a[0])+8,y:y(a[1])+(apart?5:-4),'font-size':14},s,'first');el('text',{x:x(a[0])+8,y:y(a[2])+(apart?5:13),'font-size':14},s,'second');
-  for(const v of [0,1])el('text',{x:52,y:y(v)+5,'text-anchor':'end','font-size':14},s,v);
-  el('text',{x:460,y:186,'text-anchor':'end','font-size':14,fill:'var(--muted)'},s,'flow time →');
+  el('text',{x:x(a[0])+8,y:y(a[1])+(apart?5:-4),class:'sm'},s,'first');el('text',{x:x(a[0])+8,y:y(a[2])+(apart?5:13),class:'sm'},s,'second');
+  for(const v of [0,1])el('text',{x:52,y:y(v)+5,'text-anchor':'end',class:'sm'},s,v);
+  el('text',{x:460,y:186,'text-anchor':'end',class:'sm',fill:'var(--muted)'},s,'flow time →');
   s.setAttribute('aria-label',`Leading eigenvalues ${a[1].toFixed(2)} and ${a[2].toFixed(2)}`);
 }
 function arcs(){const v=ev[n-1].vector;let turns=0;for(let i=0;i<n;i++)if(v[i]*v[(i+1)%n]<0)turns++;const a=v.filter(x=>x*v[pick]>0).length;return {turns,a}}

@@ -92,6 +92,7 @@ const PLATES=[['entropy','Entropy'],['three','Three variables'],['rest','Unstabl
 const EMBED=parent!==window&&new URLSearchParams(location.search).has('embed');
 let repaint=()=>{};
 function page(name){
+  figureType(document.body);
   const root=document.documentElement,h=$('head'),k=PLATES.findIndex(p=>p[0]===name);
   const back=PUBLIC?'<a href="../../">← Structural balance</a>':'INTERACTIVE / STRUCTURAL BALANCE';
   h.innerHTML=`<div class="trail"><span>${back}</span><button id="theme" type="button"></button></div><nav class="plates" aria-label="Plates"></nav>`;
@@ -101,7 +102,9 @@ function page(name){
     root.classList.add('embed');
     const outer=parent.document.documentElement,follow=()=>theme(outer.dataset.theme==='carbon'?'carbon':'atlas');
     follow();new MutationObserver(follow).observe(outer,{attributes:true,attributeFilter:['data-theme']});
-    const main=document.querySelector('main');
+    const main=document.querySelector('main'),pane=frameElement.parentElement;
+    const size=()=>{const px=parent.getComputedStyle(pane).fontSize;if(document.body.style.fontSize!==px){document.body.style.fontSize=px;repaint()}};
+    size();new parent.ResizeObserver(size).observe(pane);
     new ResizeObserver(()=>parent.postMessage({plateHeight:Math.ceil(main.getBoundingClientRect().height)},location.origin)).observe(main);
     return;
   }

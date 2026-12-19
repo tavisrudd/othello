@@ -157,7 +157,7 @@ for asset in ('reader.js','reader.css'):
     if prefix and flags == ['--barrier']:
         prefix = (here/'barrier_saddles.js').read_bytes() + (here/'barrier.js').read_bytes() + prefix
     viewer = here/asset.replace('reader.', 'plate_viewer.')
-    content = prefix + (here/asset).read_bytes() + b'\n' + viewer.read_bytes()
+    content = (here/asset.replace('reader.', 'figure_type.')).read_bytes() + prefix + (here/asset).read_bytes() + b'\n' + viewer.read_bytes()
     (dest/asset).write_bytes(content)
 # The document base is the portfolio root. Keep native open-in-new-tab
 # navigation pointed at the manuscript even before the reader JS runs.

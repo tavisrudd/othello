@@ -5,7 +5,8 @@ and theme, and leaves out plates that are not part of the paper.
 """
 from pathlib import Path
 
-NOTES = Path(__file__).resolve().parents[1]
+TYPE = Path(__file__).resolve().parent
+NOTES = TYPE.parent
 PLATES = {
     'structural-balance-almost-every-start': (NOTES/'C1852/demo', ('entropy', 'three', 'rest', 'convex', 'race', 'spread')),
 }
@@ -25,13 +26,16 @@ def publish(alias, paper):
     out = paper/'interactive'
     out.mkdir(exist_ok=True)
     css = (source/'atlas.css').read_text()
-    (out/'atlas.css').write_text(''.join(line for line in css.splitlines(True) if not line.startswith('@font-face')))
-    (out/'flow.js').write_text(swap((source/'flow.js').read_text(), 'const PUBLIC=false;', 'const PUBLIC=true;'))
+    (out/'atlas.css').write_text((TYPE/'figure_type.css').read_text() + ''.join(line for line in css.splitlines(True) if not line.startswith('@font-face')))
+    (out/'flow.js').write_text((TYPE/'figure_type.js').read_text() + swap((source/'flow.js').read_text(), 'const PUBLIC=false;', 'const PUBLIC=true;'))
     for name in names:
         page = (source/f'{name}.html').read_text()
         page = swap(page, '<link rel="stylesheet" href="atlas.css">',
                     '<link rel="stylesheet" href="../../../../assets/fonts.css"><link rel="stylesheet" href="../atlas.css">')
         page = swap(page, 'src="flow.js"', 'src="../flow.js"')
+        # The shared type scale is bundled with the copies of atlas.css and flow.js.
+        page = swap(page, '<link rel="stylesheet" href="../../C1804/figure_type.css">', '')
+        page = swap(page, '<script src="../../C1804/figure_type.js"></script>\n', '')
         if 'Private' in page or 'working note' in page:
             raise ValueError(f'Private wording in {name}')
         (out/name).mkdir(exist_ok=True)

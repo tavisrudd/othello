@@ -74,6 +74,8 @@ The AME and Clebsch generators may fetch missing public blobs on rebuild.
   mathematical operation and limiting assumptions. Check guide page
   numbers, lettering, thumbnails, captions and alt text against the
   released guide. Do not infer semantic agreement from matching counts.
+- [ ] Keep to the shared type scale. See "Type in interactive figures" in
+  notes/visual-proof-design.md. check_readers.py enforces it.
 - [ ] Inspect keyboard, touch, Back, reload, split panes, Atlas and Carbon.
   Confirm all math renders and diagrams stay legible at phone widths.
 

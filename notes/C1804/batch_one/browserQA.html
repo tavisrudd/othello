@@ -62,15 +62,12 @@ for(const [slug,alias,count,start,plate,proof,routes] of cases){
      return top>=box.top-1&&top<box.bottom};
    test(visible(id(start)),'initial position');
    test(id('plate').hash==='#page='+(plate+1),'guide '+id('plate').hash);
+   const callout=d.querySelector('.visualHeading a');
+   test(callout?.pathname.endsWith('/'+slug+'/proof/')&&decodeURIComponent(callout.hash)==='#'+start,'explorer link');
    const plateFrame=id('model').querySelector('iframe');
    test(Boolean(plateFrame)===Boolean(profile.visuals[start].interactive),'interactive figure');
    if(plateFrame){
-    for(let i=0;i<40&&!parseInt(plateFrame.style.height);i++)await delay();
-    const inner=plateFrame.contentWindow.document;
-    test(parseInt(plateFrame.style.height)>300,'interactive height');
-    test(inner.documentElement.classList.contains('embed')&&inner.getElementById('status').textContent.length>5,'interactive content');
-    test(inner.documentElement.scrollWidth<=inner.documentElement.clientWidth+1,'interactive overflow');
-    test(inner.documentElement.dataset.theme===d.documentElement.dataset.theme,'interactive theme');
+    // balanceQA.html works the figures in real time. Here only reach the printed plate.
     id('choices').querySelector('button').click();
     const picture=id('model').querySelector('img');
     for(let i=0;i<40&&!picture?.naturalWidth;i++)await delay();

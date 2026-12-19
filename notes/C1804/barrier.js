@@ -97,7 +97,7 @@ function mountBarrier(host,scene,annotate=()=>{},prose=host.closest("section")) 
         g+=circle(x,42,33,muted)+vector(x,42,30,angle,i===3?rust:blue)+label(x,99,'ABCW'[i]);
       });
       const xy=t=>[48+319*t,154+62*sin(t*PI/2)**3];
-      el('clocks').innerHTML=g+label(205,135,'ΔE / (8a<tspan baseline-shift="sub" font-size="12">∗</tspan>²ρ<tspan baseline-shift="sub" font-size="12">∗</tspan>)')+line(48,154,367,154)+line(48,154,48,216)+label(26,159,'0')
+      el('clocks').innerHTML=g+label(205,135,'ΔE / (8a<tspan baseline-shift="sub" font-size="70%">∗</tspan>²ρ<tspan baseline-shift="sub" font-size="70%">∗</tspan>)')+line(48,154,367,154)+line(48,154,48,216)+label(26,159,'0')
         +label(26,222,'−1')+label(60,238,'0°')+label(363,238,'90°')
         +curve(xy,blue,2.5)+dot(...xy(2*a/PI),rust,6);
       el('tval').value+= ' · '+(-Math.pow(sin(a),3)).toFixed(3).replace('-','−');
