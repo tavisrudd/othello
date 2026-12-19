@@ -36,6 +36,7 @@ routes = ['Discover', 'Papers', 'Visual Guides']
 atlas_data = json.loads((root/'docs/data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 headlines = {}
 atlas_routes = {}
+paths = catalogue.paper_paths(root)
 for key, entry in atlas_data['papers'].items():
     if key == 'ERG':
         continue
@@ -44,7 +45,7 @@ for key, entry in atlas_data['papers'].items():
         name = name.removesuffix(' (Working Notes)')
     if key == 'clebsch_rigidity__clebsch_rigidity_computational_companion':
         name += ' (companion)'
-    atlas_routes[key] = "../paper/" + catalogue.slug(name) + "/"
+    atlas_routes[key] = "../" + paths[name] + "/"
     assert name not in headlines
     headlines[name] = (atlas_data['fields'][entry['area']]['label'], entry['headline'])
 
@@ -55,8 +56,12 @@ pending_atlas = {
         'Coupled oscillators',
         'In the split square, escaping to lower energy and reaching synchrony cost the same to leading order. Every nearly optimal path passes close to one of four saddles in rescaled coordinates.',
     ),
+    'Uniform Line-Field Descent and Rank-Two Selmer Bases for Symmetric Cubes of Elliptic Curves': (
+        'Arithmetic geometry',
+        'On three curves the two Buhler–Schoen–Top cycles are independent modulo 5. Under the Extended Riemann Hypothesis they give an integral basis of the 5-adic Selmer group.',
+    ),
 }
-pending_routes = {'paper/' + catalogue.slug(t) + '/' for t in pending_atlas if t not in headlines}
+pending_routes = {paths[t] + '/' for t in pending_atlas if t not in headlines}
 for title, preview in pending_atlas.items():
     headlines.setdefault(title, preview)
 

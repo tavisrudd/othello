@@ -26,56 +26,56 @@ elif flags == ['--cycle']:
     guide = network
     alias = 'cycle-power-cusps'
     title = 'Rational Cusps of Lovász Theta'
-    route = 'paper/rational-cusps-of-lov-sz-theta-for-powers-of-cycles/proof/'
+    route = 'paper/cycle-power-cusps/proof/'
 elif flags == ['--skewness']:
     import skewness_manuscript as manuscript
     import skewness_network as network
     import skewness as guide
     alias = 'skewness-k3'
     title = 'Sample Skewness at Zero'
-    route = 'paper/a-k3-period-for-the-density-of-sample-skewness-at-zero/proof/'
+    route = 'paper/skewness-k3/proof/'
 elif flags == ['--barrier']:
     import barrier_manuscript as manuscript
     import barrier_network as network
     guide = network
     alias = 'kuramoto-split-square-barrier'
     title = 'The Energy Barrier to Synchrony'
-    route = 'paper/the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators/proof/'
+    route = 'paper/kuramoto-split-square-barrier/proof/'
 elif flags == ['--rigidity']:
     import rigidity_manuscript as manuscript
     import rigidity_network as network
     import rigidity as guide
     alias = 'clebsch-rigidity'
     title = 'The Clebsch Code'
-    route = 'paper/reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus/proof/'
+    route = 'paper/clebsch-rigidity/proof/'
 elif flags == ['--chordal']:
     import chordal_manuscript as manuscript
     import chordal_network as network
     import chordal as guide
     alias = 'chordal-conference-reconstruction'
     title = 'Chordal and Conference Cubics'
-    route = 'paper/chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil/proof/'
+    route = 'paper/chordal-conference-reconstruction/proof/'
 elif flags == ['--ame']:
     import ame_manuscript as manuscript
     import ame_network as network
     import ame as guide
     alias = 'ame_lu'
     title = 'Stabilizer AME States'
-    route = 'paper/robust-local-unitary-rigidity-of-stabilizer-ame-states/proof/'
+    route = 'paper/ame-lu/proof/'
 elif flags == ['--recovery']:
     import recovery_manuscript as manuscript
     import recovery_network as network
     import recovery as guide
     alias = 'compositional-recovery'
     title = 'Compositional Recovery'
-    route = 'paper/exact-compositional-transfer-of-bounded-linear-recovery/proof/'
+    route = 'paper/compositional-recovery/proof/'
 elif flags == ['--m1']:
     import m1_manuscript as manuscript
     import m1_network as network
     import m1 as guide
     alias = 'cubic-stabilization-m1'
     title = 'One-Stabilization Irrationality'
-    route = 'paper/one-stabilization-irrationality-and-hodge-conservation-for-fano-threefolds/proof/'
+    route = 'paper/cubic-stabilization-m1/proof/'
 else:
     if len(sys.argv) != 2:
         raise SystemExit('build.py SITE [--m1 | --recovery | --ame | --chordal | --rigidity | --barrier | --skewness | --cycle]')
@@ -83,7 +83,7 @@ else:
     import manuscript
     import formal
     import network
-    route = 'paper/noise-chooses-six-states-barrierless-switching-of-ten-kuramoto-oscillators/proof/'
+    route = 'paper/conference-noise-metastability/proof/'
 dest = site / route
 dest.mkdir(exist_ok=True)
 paper = dest.parent / 'index.html'

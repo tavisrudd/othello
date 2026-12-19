@@ -23,6 +23,9 @@ TRACE, LISTS, GRID, LOSS, COST, ACCESS, RECON, PROFILES, RADIAL, REPAIR = PAPERS
     'ordered-reconstruction', 'channel-information-profiles',
     'radial-moment-inversion', 'repair-prices')
 STEMS = {REPAIR: 'repair_prices'}
+# Papers edited here since their last export. The Reader keeps the released text.
+# Remove an entry when the paper is exported. C1845 added citations to COST.
+AWAITING_RELEASE = {COST}
 PROOFS = {
     RADIAL: 'lem:rolle lem:smooth-transfer lem:adaptive-interpolation thm:risk',
     REPAIR: ('lem:expose prop:visible-circuits prop:coefficient-port prop:small-fields thm:context '
@@ -95,7 +98,9 @@ def inputs(alias):
 
     def read(name):
         data = batch.local(root, name).read_bytes()
-        require(data == batch.local((PAPERS / alias).resolve(), name).read_bytes(), name+' differs')
+        if data != batch.local((PAPERS / alias).resolve(), name).read_bytes():
+            require(alias in AWAITING_RELEASE, name+' differs')
+            print(f'NOTE {alias}: Reader uses the released {name}', file=sys.stderr)
         return data
 
     stem = STEMS.get(alias, 'main')

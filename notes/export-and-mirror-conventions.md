@@ -308,6 +308,19 @@ The rule that keeps it accurate is in `literature-audit-conventions.md`
 \S "Novelty text has one home": every novelty or priority sentence here quotes a
 ledger row rather than restating it.
 
+### Paper paths on the summary site
+
+A paper's pages live at `paper/<alias>/`, with `read/` and `proof/` below it
+when it has a Reader. The alias is the repository name. A further manuscript in
+the same repository uses its own PDF name. `papers/scripts/paper_routes.py`
+derives the alias from the Pages PDF link in `ABSTRACTS.md`, so a change of
+title never moves a page. Published aliases are permanent. If one must change,
+add the old alias to `papers/summary/paper-redirects.json` and rebuild.
+
+That table also holds the former title paths. The site build writes a
+forwarding page for each, keeping the query and the theorem fragment. Never
+delete an entry, since people have shared those links.
+
 ## Lean export for a paper: finitegeom, certificate package, release chain
 
 This is the full chain that takes a validated Lean change from the authority

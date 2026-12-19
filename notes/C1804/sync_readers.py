@@ -12,6 +12,8 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / 'papers/scripts'))
+import paper_routes
 PAPERS = HERE.parents[1] / 'papers'
 SITE = PAPERS / 'summary'
 MIRRORS = Path.home() / 'src/math-papers'
@@ -129,7 +131,7 @@ def payload(path):
 
 def catalogue(site):
     found = {}
-    for file in sorted((site/'paper').glob('*/read/index.html')):
+    for file in paper_routes.pages(site/'paper', '*/read/index.html'):
         profile = payload(file)['profile']
         name = profile['directory'].strip('./') if profile else 'conference-noise-metastability'
         alias = 'ame_lu' if name=='ame-lu' else name
@@ -228,7 +230,7 @@ def rebuild(chosen):
     with tempfile.TemporaryDirectory() as tmp:
         site = Path(tmp)/'math-papers-summary'
         shutil.copytree(SITE/'assets',site/'assets')
-        for page in (SITE/'paper').glob('*/index.html'):
+        for page in paper_routes.pages(SITE/'paper', '*/index.html'):
             target = site/page.relative_to(SITE)
             target.parent.mkdir(parents=True)
             shutil.copyfile(page,target)

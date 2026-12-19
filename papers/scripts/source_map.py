@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import signal
 
+import paper_routes
+
 PAGES = Path(__file__).resolve().parents[2] / "papers/summary/paper"
 PDF = re.compile(r'href="\.\./([\w.-]+)/([^"]+\.pdf)">PDF</a>')
 EDGE = re.compile(r'^\s*"([^"]+)"\s*->\s*"([^"]+)"\s*\[([^]]+)\]', re.M)
@@ -16,7 +18,7 @@ BLOCK = re.compile(r'\\label\{([^{}]+)\}\s*(?:\\(?:coverage|uses|evidence)\{[^{}
 
 def catalogue(pages):
     papers = defaultdict(list)
-    for page in sorted(pages.glob("*/index.html")):
+    for page in paper_routes.pages(pages, "*/index.html"):
         match = PDF.search(page.read_text())
         if (not match or match[1] in (".", "..")
                 or Path(match[2]).is_absolute() or ".." in Path(match[2]).parts):

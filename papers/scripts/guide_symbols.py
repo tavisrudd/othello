@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+import paper_routes
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -32,7 +34,7 @@ def resolve(alias, titles, path):
     data = json.loads(path.read_text(), object_pairs_hook=unique)
     if data.get('titles') != titles:
         raise ValueError(f'{alias}: review changed plate order or titles in {path}')
-    slug = data['slug']
+    slug = paper_routes.current(data['slug'])
     reader = (HERE.parent/'summary/paper'/slug/'read/index.html').read_text()
 
     def script(name):

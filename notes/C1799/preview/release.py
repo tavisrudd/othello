@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as work:
     for alias in READERS:
         subprocess.run(build_command(alias, site), check=True)
     catalogue.mark_readers(site)
+    catalogue.paper_routes.redirects(site)
     subprocess.run([sys.executable, '-B', here/'check.py', site], check=True)
     files = [Path(name) for name in fixed]
     for section in sections:
@@ -34,8 +35,10 @@ with tempfile.TemporaryDirectory() as work:
     for folder in ('read', 'proof'):
         files.extend(p.relative_to(site) for p in sorted((site/'paper').glob('*/'+folder+'/*'))
                      if p.suffix in {'.css', '.js', '.svg'} or p.match('ame-*.png'))
-    # A new slug must not silently leave an old paper or subject behind.
+    # A changed path must not silently leave an old page or its assets behind.
+    # Keep former paper paths in papers/summary/paper-redirects.json.
     stale = {p.relative_to(root) for s in sections for p in (root/s).rglob('index.html')} - set(files)
+    stale |= {p.relative_to(root) for p in (root/'paper').rglob('*') if p.is_file()} - set(files)
     if stale:
         raise SystemExit(f'Review obsolete routes: {sorted(stale)[:5]}')
     changes = []

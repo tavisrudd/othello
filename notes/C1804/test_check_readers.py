@@ -11,9 +11,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 from check_readers import BASE, Page, check
 
 
-ACCESS = 'two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius'
-LOSS = 'minimum-cost-spanning-families-resilient-to-one-subspace-loss'
-BARRIER = 'the-energy-barrier-to-synchrony-in-a-split-square-of-kuramoto-oscillators'
+ACCESS = 'projective-block-recovery'
+LOSS = 'surviving-block-loss'
+BARRIER = 'kuramoto-split-square-barrier'
 
 
 def replace_once(source, old, new):

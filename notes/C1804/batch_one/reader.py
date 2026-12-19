@@ -9,7 +9,7 @@ from reader_notation import glossary
 
 # Each step selects a printed illustration. The guide's cover is page one.
 PAPERS = {
-    ms.RADIAL: ('sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise',
+    ms.RADIAL: ('radial-moment-inversion',
         'Radial Moments of Planar Random Walks', 'radial.pdf', {
             'thm:main': (7,'Identification','Six moments identify three steps'),
             'sec:1': (1,'Power','A walk observed only through its squared radius'),
@@ -25,7 +25,7 @@ PAPERS = {
         }, {'sec:2':'sec:1','sec:fold':'thm:fold','sec:upper':'sec:4.1',
             'sec:long':'thm:list','sec:inverse':'thm:list',
             'sec:settings':'thm:settings','sec:adaptive':'thm:settings','sec:9':'thm:risk'}),
-    ms.REPAIR: ('repair-prices-and-subspace-containment-in-linear-codes',
+    ms.REPAIR: ('repair-prices',
         'Repair Prices and Subspace Containment', 'repair_guide.pdf', {
             'thm:order': (3,'Implications','Which observations determine the others?'),
             'ex:axes': (1,'Supports','Four axes with the same minimal repairs'),
@@ -37,7 +37,7 @@ PAPERS = {
             'sec:ambiguity':'thm:ambiguity','sec:experiments':'thm:ambiguity','sec:improvement':'thm:ambiguity',
             'sec:omission':'thm:ambiguity','sec:depth':'thm:depth','sec:lifts':'prop:joint',
             'sec:separations':'thm:order','sec:joint':'prop:joint'}),
-    ms.RECON: ('minimax-reconstruction-of-ordered-families-in-total-variation',
+    ms.RECON: ('ordered-reconstruction',
         'Ordered Families in Total Variation', 'ordered.pdf', {
             'thm:path': (1,'Paths','A path of settings bounds the error'),
             'sec:1.1': (2,'Area','What adding the fair row costs'),
@@ -49,7 +49,7 @@ PAPERS = {
         }, {'sec:path':'thm:path','sec:binomial':'thm:binomial',
             'sec:search':'thm:binomial','sec:precision':'thm:precision',
             'sec:windows':'cor:full-overlap'}),
-    ms.PROFILES: ('which-information-profiles-can-finite-channels-realize',
+    ms.PROFILES: ('channel-information-profiles',
         'Information Profiles of Finite Channels', 'guide.pdf', {
             'sec:1': (1,'Parity','Shared parity hidden from each digit'),
             'thm:profiles': (2,'Order','A threshold decomposes the triangle'),
@@ -60,7 +60,7 @@ PAPERS = {
             'thm:binary': (7,'Privacy','How long must a private word be?'),
         }, {'sec:order':'sec:share','sec:ends':'sec:share','sec:ties':'thm:local',
             'sec:finite':'thm:binary','sec:rank-two':'thm:binary','app:signed':'thm:binary'}),
-    ms.LOSS: ('minimum-cost-spanning-families-resilient-to-one-subspace-loss',
+    ms.LOSS: ('surviving-block-loss',
         'Surviving One Subspace Loss', 'width.pdf', {
             'thm:algorithm': (1,'Cost','How the surviving rank changes the price'),
             'lem:path': (2,'Path','A spanning family after every deletion'),
@@ -74,7 +74,7 @@ PAPERS = {
             'thm:sharp': (13,'Sharpness','Doubling each projective direction'),
         }, {'sec:question':'thm:algorithm','sec:paths':'lem:path','sec:width':'lem:support',
             'sec:selection':'sec:4.1','sec:extremal':'thm:sharp'}),
-    ms.COST: ('sharp-support-bounds-for-offline-and-streaming-softmax-attention',
+    ms.COST: ('attention-subset-cost',
         'Softmax Attention', 'support.pdf', {
             'thm:seven-tokens': (1,'Endings','Which pair can the cache lose?'),
             'thm:finished': (2,'Offline','Matching derivatives of a ratio'),
@@ -84,7 +84,7 @@ PAPERS = {
             'thm:stream': (6,'Stream','The extra family of moments'),
         }, {'sec:game':'thm:seven-tokens','sec:finished':'thm:finished',
             'sec:stream':'thm:stream','sec:cost':'thm:stream'}),
-    ms.ACCESS: ('two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius',
+    ms.ACCESS: ('projective-block-recovery',
         'Projective Line Records', 'access.pdf', {
             'eq:record': (1,'Records','Reading a quotient on a line'),
             'sec:3.2': (2,'Prediction','A false prediction from a punctured plane'),
@@ -100,7 +100,7 @@ PAPERS = {
         }, {'sec:question':'thm:access','sec:records':'eq:record','sec:planes':'prop:star',
             'sec:integration':'prop:integration','sec:lift':'prop:lift','sec:batches':'thm:access',
             'sec:limits':'prop:verification'}),
-    ms.TRACE: ('robust-recovery-of-sign-matrices-from-balanced-fourth-traces',
+    ms.TRACE: ('balanced-trace-decoding',
         'Balanced Fourth Traces', 'matchings.pdf', {
             'thm:robust': (10,'Errors','Recovery from corrupted readings'),
             'eq:trace': (1,'Trace','Why the rounding threshold is strict'),
@@ -113,14 +113,14 @@ PAPERS = {
             'prop:vote': (13,'Votes','A vote from disjoint readings'),
         }, {'sec:1':'thm:robust','sec:2':'eq:trace','sec:clean':'thm:clean',
             'sec:matchings':'lem:seven','sec:checks':'thm:checks'}),
-    ms.LISTS: ('when-adaptation-saves-lists-in-two-resource-allocation',
+    ms.LISTS: ('ordered-allocation-tests',
         'Two-Resource Allocation', 'walk.pdf', {
             'thm:precision': (3,'Precision','When adaptive and fixed costs separate'),
             'sec:walk': (1,'Walk','Locating the boundary on a diagonal'),
             'thm:lists': (2,'Turn','Changing the high option at a turn'),
         }, {'sec:1':'thm:precision','sec:fixed':'thm:precision','sec:3':'thm:precision',
             'sec:4':'thm:precision','sec:6':'thm:lists'}),
-    ms.GRID: ('counting-grid-sets-with-few-predecessors',
+    ms.GRID: ('edit-robust-summaries',
         'Grid Sets with Few Predecessors', 'grid-guide.pdf', {
             'thm:sharp': (6,'Sharp rate','The lower bound at the sharp rate'),
             'prop:states': (1,'States','What a deletion can reveal'),

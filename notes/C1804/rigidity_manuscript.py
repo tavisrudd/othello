@@ -79,8 +79,8 @@ def article(dest):
                           diagrams={'fig:synthematic-petersen':petersen})
     assert f'id="proof-{JOINT}"' in html
     html = html.replace(f'id="{COROLLARY}" data-for=', f'id="{COROLLARY}" data-proof="{JOINT}" data-for=')
-    routes = {'Computational':'computational-strengthenings-of-clebsch-syndrome-rigidity-companion',
-              'Passant':'reconstructing-pg-2-13-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code'}
+    routes = {'Computational':'clebsch-rigidity-computational-companion',
+              'Passant':'q13-passant-code'}
     for key,slug in routes.items():
         assert (dest.parents[2]/'paper'/slug/'index.html').is_file()
         html,n = re.subn(r'(<li id="bib-Rudd'+key+r'2026">\s*<p>T\. Rudd, )(.*?)(, [Cc]ompanion)',

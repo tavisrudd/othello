@@ -11,6 +11,7 @@ import re
 from bs4 import BeautifulSoup, NavigableString
 import quickjs
 
+import paper_routes
 from reader_notation import glossary
 
 PAPERS = Path(__file__).resolve().parents[1]
@@ -160,7 +161,7 @@ def main():
         parser.error('--contexts requires --json')
     run = matcher(args.contexts)
     reports = []
-    for page in sorted((args.site / 'paper').glob('*/read/index.html')):
+    for page in paper_routes.pages(args.site / 'paper', '*/read/index.html'):
         report = audit(page, run, args.paper)
         if report:
             reports.append(report)

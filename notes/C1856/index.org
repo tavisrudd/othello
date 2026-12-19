@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1856
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for alias paths on the gh-pages reader with redirects so shared links keep working
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: dcbcae20-57e6-4e59-97a5-102a5a52bbe5
+:ID: org:01a28be8-d5dc-7174-a2da-79dc8b57111a
+:ADDED: [2026-12-18 Fri 18:27]
+:END:
+#+title: C1856 — Use paper aliases in the summary site paths and redirect the title paths
+#+date: 2026-12-18
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28be8-d5dc-7174-a2da-79dbf82372c5
+:ADDED: [2026-12-18 Fri 18:27]
+:END:
+
+Use paper aliases in the summary site paths and redirect the title paths
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28be8-d5db-7120-8b11-6446f10d72da
+:ADDED: [2026-12-18 Fri 18:27]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Use paper aliases in the summary site paths and redirect the title paths
+:PROPERTIES:
+:ID: org:01a28be8-d5db-7120-8b11-644533388895
+:ADDED: [2026-12-18 Fri 18:27]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.

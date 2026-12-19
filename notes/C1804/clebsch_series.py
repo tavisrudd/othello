@@ -51,12 +51,12 @@ def extract(source, pdf_path):
 def programme(body):
     """Reflow the six spokes in source order and link each to its paper."""
     routes = (
-        'reconstructing-the-clebsch-code-from-its-deep-hole-syndrome-locus',
-        'quadratic-trade-rigidity-and-cubic-orientation-in-conic-matching-quotients',
-        'the-clebsch-cubic-hitchin-s-icosahedral-double-cover-and-conference-matrix-rigidity',
-        'reconstructing-pg-2-13-its-conic-and-polarity-from-the-minimum-words-of-a-binary-conic-code',
-        'chordal-and-conference-cubics-golden-frame-determinants-of-the-icosahedral-pencil',
-        'equivariant-pfaffian-presentations-of-the-icosahedral-cubic-pencil')
+        'clebsch-rigidity',
+        'clebsch-factorization',
+        'clebsch-passages',
+        'q13-passant-code',
+        'chordal-conference-reconstruction',
+        'icosahedral-cubic-pencil')
     boxes = re.findall(r'\\node\[(?:paper|active)\] \(p(\d)\).*?\{\\textbf\{(\w+)\}\\\\(.*?)\};',body)
     spokes = re.findall(r'node\[spoke\]\{(.*?)\}\(p(\d)\);',body)
     assert len(boxes)==len(spokes)==6

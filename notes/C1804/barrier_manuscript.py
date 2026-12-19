@@ -139,7 +139,7 @@ def article(dest):
     for key, entry in entries.items():
         if key in ('skew','noise'):
             name = entry.split('T. Rudd, ')[1].split(',\n')[0]
-            slug = re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
+            slug = {'skew': 'skewness-k3', 'noise': 'conference-noise-metastability'}[key]
             page = dest.parents[2]/'paper'/slug/'index.html'
             doi = re.search(r'\\href\{(https://doi.org/[^}]+)\}',entry)[1]
             # The landing page lists the concept and first deposit only.

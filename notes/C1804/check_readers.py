@@ -9,9 +9,13 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 from urllib.parse import unquote, urljoin, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'papers/scripts'))
+import paper_routes
 
 HERE = Path(__file__).resolve().parent
 BASE = '/math-papers-summary/'
@@ -19,24 +23,24 @@ BASE = '/math-papers-summary/'
 # Keep these expectations independent of the manuscript converter. The same
 # theorem label can denote different arguments in different papers.
 SECTION_PROOFS = {
-    'counting-grid-sets-with-few-predecessors': {'thm:scores': ['sec:order']},
-    'minimax-reconstruction-of-ordered-families-in-total-variation': {
+    'edit-robust-summaries': {'thm:scores': ['sec:order']},
+    'ordered-reconstruction': {
         'thm:path': ['sec:path'], 'thm:binomial': ['sec:binomial'],
         'thm:precision': ['sec:precision']},
-    'robust-recovery-of-sign-matrices-from-balanced-fourth-traces': {
+    'balanced-trace-decoding': {
         'thm:robust': ['sec:protection'], 'thm:checks': ['sec:checks']},
-    'sharp-support-bounds-for-offline-and-streaming-softmax-attention': {
+    'attention-subset-cost': {
         'thm:finished': ['sec:finished'], 'thm:stream': ['sec:stream']},
-    'two-batch-recovery-of-projective-line-records-at-the-unique-decoding-radius': {
+    'projective-block-recovery': {
         'thm:access': ['sec:batches', 'sec:limits']},
-    'when-adaptation-saves-lists-in-two-resource-allocation': {
+    'ordered-allocation-tests': {
         'thm:precision': ['sec:fixed', 'sec:3', 'sec:4', 'sec:walk'], 'thm:lists': ['sec:6']},
-    'sharp-radial-moment-counts-for-planar-random-walks-with-unknown-gaussian-noise': {
+    'radial-moment-inversion': {
         'thm:main': ['sec:upper'], 'thm:fold': ['sec:fold'], 'thm:uniform': ['sec:long'],
         'thm:list': ['sec:inverse'], 'thm:settings': ['sec:settings', 'sec:adaptive']},
-    'repair-prices-and-subspace-containment-in-linear-codes': {'thm:depth': ['sec:depth']},
+    'repair-prices': {'thm:depth': ['sec:depth']},
 }
-WIDTH_PAPER = 'minimum-cost-spanning-families-resilient-to-one-subspace-loss'
+WIDTH_PAPER = 'surviving-block-loss'
 
 
 class Page(HTMLParser):
@@ -155,7 +159,7 @@ def check(site, path):
         require(key in nodes and attrs.get('data-for') == key, f'unindexed statement {key}')
         if key in routes:
             continue
-        if slug == 'repair-prices-and-subspace-containment-in-linear-codes' and key == 'ex:axes':
+        if slug == 'repair-prices' and key == 'ex:axes':
             require(nodes.get(key, {}).get('number') == 'Example 1.2'
                     and 'data-proof' not in attrs and key not in book.proofs.values(),
                     'ex:axes must be the four-axis example')
@@ -163,8 +167,8 @@ def check(site, path):
         target = attrs.get('data-proof',key)
         # The two opening summaries are proved through later results.
         summary = (path.parents[1].name,key) in {
-            ('robust-local-unitary-rigidity-of-stabilizer-ame-states','thm:quantitative-rounding'),
-            ('exact-compositional-transfer-of-bounded-linear-recovery','thm:main')}
+            ('ame-lu','thm:quantitative-rounding'),
+            ('compositional-recovery','thm:main')}
         if 'data-proof' in attrs or not (summary or key.startswith(('def:','rem:'))):
             require(book.proofs.get('proof-'+target)==target, f'{key} missing proof {target}')
     for anchor,key in book.proofs.items():
@@ -212,7 +216,7 @@ def browser(site, tests=None):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / BASE.strip('/')).symlink_to(site, target_is_directory=True)
-        for entry in sorted((site/'paper').glob('*/read/index.html')):
+        for entry in paper_routes.pages(site/'paper', '*/read/index.html'):
             profile = Page(entry).data['sources']['profile'] or {}
             alias = profile.get('directory','conference-noise-metastability').strip('./')
             if not re.fullmatch(r'[\w-]+',alias):
@@ -270,10 +274,10 @@ def main():
     parser.add_argument('--browser',action='store_true')
     args = parser.parse_args()
     site = args.site.resolve()
-    readers = sorted(site.glob('paper/*/read/index.html'))
+    readers = paper_routes.pages(site/'paper', '*/read/index.html')
     if not readers:
         parser.error('No generated readers found')
-    missing = [p for p in site.glob('paper/*/proof/index.html') if not (p.parents[1]/'read/index.html').is_file()]
+    missing = [p for p in paper_routes.pages(site/'paper', '*/proof/index.html') if not (p.parents[1]/'read/index.html').is_file()]
     if missing:
         parser.error(f'Missing reader for {missing[0]}')
     for reader in readers:

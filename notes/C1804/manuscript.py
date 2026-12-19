@@ -6,6 +6,7 @@ from html import escape
 import illustrations
 import numbering
 import notation
+import paper_routes  # notation adds papers/scripts to the path
 import json
 
 ROOT = numbering.ROOT
@@ -17,12 +18,10 @@ def link_local_paper(match, site):
     title = re.search(r'T\.\sRudd, <em>([^<]+)</em>', entry)
     doi = re.search(r'href="(https://doi.org/[^"]+)"', entry)
     if title and doi:
-        slug = re.sub('[^a-z0-9]+', '-', title[1].lower()).strip('-')
-        page = site/'paper'/slug/'index.html'
-        if page.is_file():
+        for page in paper_routes.pages(site/'paper', '*/index.html'):
             source = page.read_text()
             if f'<h1>{title[1]}</h1>' in source and doi[0] in source:
-                return entry.replace(title[1], f'<a href="paper/{slug}/">{title[1]}</a>', 1)
+                return entry.replace(title[1], f'<a href="paper/{page.parent.name}/">{title[1]}</a>', 1)
     return entry
 
 

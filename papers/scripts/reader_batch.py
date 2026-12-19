@@ -18,12 +18,13 @@ import shutil
 import subprocess
 
 import pymupdf
+import paper_routes
 from source_map import catalogue, PAGES, PDF
 
 
 def entries(pages):
     indexed = catalogue(pages)
-    for page in sorted(pages.glob("*/index.html")):
+    for page in paper_routes.pages(pages, "*/index.html"):
         text = page.read_text()
         alias, pdf = PDF.search(text).groups()
         if pdf not in indexed[alias]:

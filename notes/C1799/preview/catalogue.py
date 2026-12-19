@@ -1,8 +1,13 @@
 """Build the public subject and paper views from the portfolio reading guides."""
+from pathlib import Path
 import re
+import sys
 from html import escape
 
 import markdown
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'papers/scripts'))
+import paper_routes
 
 
 def slug(title):
@@ -13,7 +18,7 @@ def mark_readers(site):
     """Use the Readers built in this release, including newly added papers."""
     index = site/'papers/index.html'
     readers = {p.parent.parent.relative_to(site).as_posix() + '/'
-               for p in (site/'paper').glob('*/read/index.html')}
+               for p in paper_routes.pages(site/'paper', '*/read/index.html')}
 
     def mark(match):
         path, title = match.groups()
@@ -129,6 +134,15 @@ document.addEventListener("DOMContentLoaded", () => {
 """
 
 
+def paper_paths(root):
+    """Map each catalogue title to its page path."""
+    source = (root / "ABSTRACTS.md").read_text(encoding="utf-8")
+    entries = re.split(r"^#{3,4} (.+)$", re.sub(r"^## .+$", "", source, flags=re.M), flags=re.M)
+    pairs = [(title.replace("*(companion)*", "(companion)"), text)
+             for title, text in zip(entries[1::2], entries[2::2])]
+    return {title: "paper/" + alias for title, alias in paper_routes.aliases(pairs).items()}
+
+
 def generate(root, out, page):
     """Return (subject, URL, paper count) tuples in the source reading order."""
     source = (root / "ABSTRACTS.md").read_text(encoding="utf-8")
@@ -137,6 +151,7 @@ def generate(root, out, page):
     catalogue = ["""<div class="eyebrow">Papers</div><h1>Fields of research</h1>
 <p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>""", SEARCH]
     paths = set()
+    routes = paper_paths(root)
     for subject, section in zip(sections[1::2], sections[2::2]):
         group = "subject/" + slug(subject)
         entries = re.split(r"^#{3,4} (.+)$", section, flags=re.M)
@@ -144,7 +159,7 @@ def generate(root, out, page):
         back = f'<a href="{group}/">{escape(subject)}</a>'
         for title, text in zip(entries[1::2], entries[2::2]):
             title = title.replace("*(companion)*", "(companion)")
-            path = "paper/" + slug(title)
+            path = routes[title]
             if path in paths or text.count("> **Abstract.**") != 1:
                 raise ValueError(f"Check catalogue entry {title}")
             paths.add(path)
